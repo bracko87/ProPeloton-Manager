@@ -24,7 +24,13 @@ export default function FeatureDetailPage(): JSX.Element {
   }
 
   // Feature banners use their own artwork as images become available.
-  const heroImage = key === 'management' ? 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/Deep%20team%20management%201.png' : null
+  const heroImages: Partial<Record<(typeof FEATURE_KEYS)[number], string>> = {
+    management: 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/Deep%20team%20management%201.png',
+    squads: 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/Senior,%20U23%20and%20youth%20squads.png',
+    staff: 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/11%20active%20staff%20roles.png',
+    training: 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/Regular%20trainings.png',
+  }
+  const heroImage = heroImages[key] ?? null
 
   const contentKey = `why.features.${key}`
   const title = t(`${contentKey}.title`)
@@ -57,7 +63,7 @@ export default function FeatureDetailPage(): JSX.Element {
 
       <main>
         <section
-          className="relative isolate flex min-h-[350px] items-center overflow-hidden border-b border-yellow-400/20 bg-[#071426] px-6 py-12 text-white sm:min-h-[370px] sm:py-16"
+          className="relative isolate min-h-[350px] overflow-hidden border-b border-yellow-400/20 bg-[#071426] px-6 pb-10 pt-9 text-white sm:min-h-[370px] sm:pb-12 sm:pt-10"
           style={heroImage ? {
             backgroundImage: `linear-gradient(90deg, rgba(7,20,38,0.94) 0%, rgba(7,20,38,0.81) 48%, rgba(7,20,38,0.67) 100%), url("${heroImage}")`,
             backgroundPosition: 'center',
