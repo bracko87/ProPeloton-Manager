@@ -111,4 +111,31 @@ begin
 end;
 $function$;
 
+-- The stage-by-stage helper is defined above.  This season-level coordinator
+-- was absent from the fresh migration chain even though the following call
+-- and later invitation-sync routines require it.
+CREATE OR REPLACE FUNCTION public.ensure_youth_race_runtime_for_season_v1(p_season integer DEFAULT NULL::integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'private', 'pg_temp'
+AS $function$
+declare
+  v_season integer:=coalesce(p_season,public.get_current_season_number(),1);
+  v_race record;
+  v_count integer:=0;
+begin
+  for v_race in
+    select id from public.youth_races
+    where season_number=v_season and status='scheduled'
+    order by race_date,id
+  loop
+    perform private.ensure_youth_race_runtime_v1(v_race.id);
+    v_count:=v_count+1;
+  end loop;
+
+  return jsonb_build_object('season_number',v_season,'races_prepared',v_count);
+end;
+$function$;
+
 select public.ensure_youth_race_runtime_for_season_v1(public.get_current_season_number());

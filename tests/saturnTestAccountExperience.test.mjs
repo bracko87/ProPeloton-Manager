@@ -7,6 +7,16 @@ const dashboard = read('src/pages/dashboard/ClubDashboard.tsx')
 const notice = read('src/components/trial/TestAccountNotice.tsx')
 const conversion = read('src/pages/TestAccountRegister.tsx')
 
+const hero = read('src/components/home/Hero.tsx')
+
+test('homepage keeps the public guest entry available independently of backend approval', () => {
+  assert.ok(hero.includes('SATURN_TEST_ACCOUNTS_ENABLED &&'))
+  assert.ok(hero.includes('(hasUnfinishedGuest || !user)'))
+  assert.ok(hero.includes('to="/test-the-game"'))
+  assert.ok(hero.includes('Test the Game'))
+  assert.ok(!hero.includes('VITE_SATURN_PUBLIC_SIGNUP_ENABLED'))
+})
+
 test('in-game Register control is globally visible for active test accounts', () => {
   assert.match(dashboard, /<TestAccountNotice \/>/)
   assert.match(notice, /Register \/ Keep my team/)
@@ -22,9 +32,11 @@ test('introductory popup explains terms without generating duplicate accounts', 
   assert.doesNotMatch(notice, /signUp|signInAnonymously|apply_coin_delta|\.insert\(/)
 })
 test('conversion links current anonymous auth identity instead of signing up a new user', () => {
-  assert.match(app, /path="\/test-account-register" element=\{<TestAccountRegisterPage \/>\}/)
-  assert.match(conversion, /supabase\.auth\.updateUser\(\{ email: email\.trim\(\) \}\)/)
+  assert.match(app, /path="\/test-account-register" element=\{<RequireUnexpiredTestAccount><TestAccountRegisterPage \/><\/RequireUnexpiredTestAccount>\}/)
+  assert.match(conversion, /supabase\.auth\.updateUser\(\{ email: email\.trim\(\) \},\s*\{[\s\S]*?emailRedirectTo:/)
   assert.match(conversion, /supabase\.auth\.updateUser\(\{ password \}\)/)
+  assert.match(conversion, /testClient\.auth\.linkIdentity\(\{/)
+  assert.match(conversion, /original\.user\.id !== originId/)
   assert.match(conversion, /data\.user\?\.id !== originId/)
   assert.match(conversion, /result\?\.user_id === originId/)
   assert.match(conversion, /!user\.email_confirmed_at/)

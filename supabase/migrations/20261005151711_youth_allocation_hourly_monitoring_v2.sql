@@ -183,5 +183,27 @@ begin
 end;
 $function$;
 
-select public.process_youth_team_allocations_v2(public.get_current_game_date_date());
-select public.monitor_youth_competition_health_v1();
+-- The invitation-sync helper is first installed in the later 15:50 migration.
+-- On fresh installs, defer this bootstrap invocation until that dependency exists.
+-- The allocation routine itself is retained and subsequently replaced by later versions.
+do $migration$
+begin
+  if to_regprocedure('public.sync_youth_scheduled_race_invitations_v2(integer)') is not null then
+    perform public.process_youth_team_allocations_v2(public.get_current_game_date_date());
+  end if;
+end
+$migration$;
+-- Health monitoring references race runtime columns added in later migrations.
+-- Defer the first invocation on a fresh schema until the column exists.
+do $migration$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema='public'
+      and table_name='youth_races'
+      and column_name='planned_start_hour_number'
+  ) then
+    perform public.monitor_youth_competition_health_v1();
+  end if;
+end
+$migration$;
