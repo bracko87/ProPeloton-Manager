@@ -1009,7 +1009,7 @@ export default function HomePage(): JSX.Element {
             </div>
             <div className="mt-3">
               <a
-                href="https://browsergames.cc/vote/245?code=bg-ejl52PxC"
+                href="https://browsergames.cc/vote/246?code=bg-YbZyQDnn"
                 title="Browsergame Links"
                 target="_blank"
                 rel="noopener noreferrer"
