@@ -1007,6 +1007,17 @@ export default function HomePage(): JSX.Element {
                 Tennis Legacy: Rise to Glory ↗
               </a>
             </div>
+            <div className="mt-3">
+              <a
+                href="https://browsergames.cc/vote/245?code=bg-ejl52PxC"
+                title="Browsergame Links"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                Vote4Us
+              </a>
+            </div>
           </div>
 
           <div className="grid min-w-0 grid-cols-2 items-stretch" data-mobile-footer-links>
