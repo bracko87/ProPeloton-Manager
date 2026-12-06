@@ -1017,6 +1017,14 @@ export default function HomePage(): JSX.Element {
               >
                 Vote4Us
               </a>
+              <a
+                href="https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/"
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                OnlineSportManagers
+              </a>
             </div>
           </div>
 
