@@ -1,3 +1,4 @@
+import { facebookOrganicReferrer } from '../../lib/facebookAttribution.mjs'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { useAuth } from '../../context/AuthProvider'
@@ -112,7 +113,7 @@ export default function SiteAnalyticsTracker(): null {
           p_path: path,
           p_country_code: countryCode,
           p_device_type: deviceType(),
-          p_referrer_host: externalReferrerHost(),
+          p_referrer_host: facebookOrganicReferrer(window.location.search, externalReferrerHost(), location.search),
           p_hostname: hostname,
         })
 
@@ -129,7 +130,7 @@ export default function SiteAnalyticsTracker(): null {
     return () => {
       cancelled = true
     }
-  }, [loading, location.pathname, user?.id])
+  }, [loading, location.pathname, location.search, user?.id])
 
   // Online presence is separate from navigation analytics: heartbeats must not
   // increase pageviews or sessions. Supabase Auth guest users have a real user

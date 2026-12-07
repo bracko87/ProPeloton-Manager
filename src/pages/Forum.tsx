@@ -1,3 +1,4 @@
+import FacebookLink from '../components/layout/FacebookLink'
 /**
  * Forum.tsx
  * Community page with Discord notice / placeholder.
@@ -53,6 +54,7 @@ export default function ForumPage(): JSX.Element {
               >
                 {t('forum.join')}
               </a>
+              <FacebookLink className="rounded-md border border-white/60 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10" />
             </div>
           </div>
         </div>
