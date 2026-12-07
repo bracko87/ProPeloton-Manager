@@ -1038,9 +1038,9 @@ export default function HomePage(): JSX.Element {
                 target="_blank"
                 rel="noopener"
                 title="Vote for ProPeloton Manager on WebGameJp"
-                className="ml-2 inline-block align-middle"
+                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
               >
-                <img src="https://webgame.jp/in/4011?b=blue" alt="Vote for ProPeloton Manager on WebGameJp" loading="lazy" className="h-auto max-w-full align-middle" />
+                WebGameJp
               </a>
             </div>
           </div>
