@@ -1,3 +1,4 @@
+import { facebookOrganicReferrer } from '../../lib/facebookAttribution.mjs'
 import { useEffect } from 'react'
 import { useLocation } from 'react-router'
 import { useAuth } from '../../context/AuthProvider'
@@ -112,7 +113,7 @@ export default function SiteAnalyticsTracker(): null {
           p_path: path,
           p_country_code: countryCode,
           p_device_type: deviceType(),
-          p_referrer_host: externalReferrerHost(),
+          p_referrer_host: facebookOrganicReferrer(window.location.search, externalReferrerHost()),
           p_hostname: hostname,
         })
 

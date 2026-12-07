@@ -51,6 +51,8 @@
   }
 
   function referrerHost() {
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('utm_source')?.toLowerCase()==='facebook' && q.get('utm_medium')?.toLowerCase()==='social' && q.get('utm_campaign')?.toLowerCase()==='organic') return 'utm.facebook.social.organic'
     if (!document.referrer) return null
 
     try {

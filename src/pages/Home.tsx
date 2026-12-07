@@ -1,3 +1,4 @@
+import { PPM_FACEBOOK_URL } from '../lib/facebookCommunity'
 /**
  * Home.tsx
  * Extended landing page composed from small reusable sections.
@@ -84,7 +85,7 @@ const TENNIS_LEGACY_URL = 'https://tennislegacygame.com/?source=propeloton_manag
 const DISCORD_INVITE_URL = 'https://discord.gg/BpgqTXsjAW'
 
 const SOCIAL_LINKS = {
-  facebook: 'https://www.facebook.com/profile.php?id=61583549010426',
+  facebook: PPM_FACEBOOK_URL,
   discord: DISCORD_INVITE_URL,
   email: `mailto:${CONTACT_EMAIL}`,
 }
