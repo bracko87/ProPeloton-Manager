@@ -1025,6 +1025,14 @@ export default function HomePage(): JSX.Element {
               >
                 OnlineSportManagers
               </a>
+              <a
+                href="https://slowden.com/games/propeloton-manager/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                SlowDen
+              </a>
             </div>
           </div>
 
