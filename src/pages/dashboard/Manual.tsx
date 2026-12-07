@@ -1,3 +1,4 @@
+import FacebookLink from '../../components/layout/FacebookLink'
 /**
  * Manual.tsx
  * Full in-game manual for ProPeloton Manager.
@@ -3249,6 +3250,7 @@ export default function ManualPage(): JSX.Element {
           >
             {t('ui.askDiscord')}
           </a>
+          <FacebookLink className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white" />
         </div>
       </section>
 
@@ -3465,6 +3467,7 @@ export default function ManualPage(): JSX.Element {
           >
             {t('ui.askDiscord')}
           </a>
+          <FacebookLink className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white" />
         </div>
       </section>
     </div>

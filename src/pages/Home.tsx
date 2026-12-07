@@ -1,3 +1,4 @@
+import { PPM_FACEBOOK_URL } from '../lib/facebookCommunity'
 /**
  * Home.tsx
  * Extended landing page composed from small reusable sections.
@@ -84,7 +85,7 @@ const TENNIS_LEGACY_URL = 'https://tennislegacygame.com/?source=propeloton_manag
 const DISCORD_INVITE_URL = 'https://discord.gg/BpgqTXsjAW'
 
 const SOCIAL_LINKS = {
-  facebook: 'https://www.facebook.com/profile.php?id=61583549010426',
+  facebook: PPM_FACEBOOK_URL,
   discord: DISCORD_INVITE_URL,
   email: `mailto:${CONTACT_EMAIL}`,
 }
@@ -711,11 +712,10 @@ export default function HomePage(): JSX.Element {
                 </div>
               )}
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
                 {[
-                  // Product-requested audience metric: fixed baseline plus all
-                  // non-deleted guest and registered accounts, not live presence.
-                  [t('stats.onlineUsers'), 26 + (homeSnapshot?.total_player_accounts ?? 0)],
+                  [t('stats.onlineUsers'), homeSnapshot?.online_users],
+                  [t('stats.totalPlayerAccounts'), homeSnapshot?.total_player_accounts],
                   [t('stats.totalTeams'), homeSnapshot?.total_teams],
                   [t('stats.totalRacesTours'), homeSnapshot?.total_races],
                   [t('stats.totalStages'), homeSnapshot?.total_stages],

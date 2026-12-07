@@ -1,3 +1,4 @@
+import FacebookLink from '../layout/FacebookLink'
 /** Full-width official community banner, matching the Tennis Legacy Discord treatment. */
 import React from 'react'
 import { useTranslation } from 'react-i18next'
@@ -17,10 +18,13 @@ export default function HomeDiscord({ inviteUrl }: { inviteUrl: string }): JSX.E
           <h2 id="ppm-discord-title" className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-4xl">{t('discordCommunity.title')}</h2>
           <p className="mt-2 max-w-[720px] text-base leading-relaxed text-white">{t('discordCommunity.description')}</p>
         </div>
+        <div className="flex min-w-0 flex-col gap-3 sm:col-start-2 lg:col-start-3 lg:row-start-1">
         <a href={inviteUrl} target="_blank" rel="noopener noreferrer"
           className="inline-flex w-full items-center justify-center gap-3 rounded-lg bg-white px-5 py-3.5 text-center text-sm font-bold leading-relaxed text-[#3944b6] transition-colors hover:bg-[#eef0ff] hover:text-[#283493] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:col-start-2 sm:w-fit lg:col-start-3 lg:row-start-1">
           {t('discordCommunity.join')} <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
         </a>
+        <FacebookLink className="w-full rounded-lg border border-white/60 px-5 py-3.5 text-sm font-bold text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" />
+        </div>
       </div>
     </section>
   )

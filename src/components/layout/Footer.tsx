@@ -1,3 +1,4 @@
+import FacebookLink from './FacebookLink'
 /**
  * Footer.tsx
  * Global footer showing authoritative live game time and important public links.
@@ -206,6 +207,7 @@ export default function Footer({
           aria-label={t('navigation:footer.navigation')}
           className="flex flex-wrap items-center gap-x-4 gap-y-2"
         >
+          <FacebookLink compact className="text-sm font-semibold text-black hover:opacity-80" />
           <Link to="/about" className="text-sm font-semibold text-black hover:opacity-80">
             {t('navigation:footer.about')}
           </Link>
