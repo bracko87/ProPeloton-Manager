@@ -51,8 +51,13 @@
   }
 
   function referrerHost() {
-    const q = new URLSearchParams(window.location.search)
-    if (q.get('utm_source')?.toLowerCase()==='facebook' && q.get('utm_medium')?.toLowerCase()==='social' && q.get('utm_campaign')?.toLowerCase()==='organic') return 'utm.facebook.social.organic'
+    const matches = value => {
+      const q = new URLSearchParams(value)
+      return q.get('utm_source')?.toLowerCase() === 'facebook' && q.get('utm_medium')?.toLowerCase() === 'social' && q.get('utm_campaign')?.toLowerCase() === 'organic'
+    }
+    const hashQueryIndex = window.location.hash.indexOf('?')
+    const routeSearch = hashQueryIndex >= 0 ? window.location.hash.slice(hashQueryIndex + 1) : ''
+    if (matches(window.location.search) || matches(routeSearch)) return 'utm.facebook.social.organic'
     if (!document.referrer) return null
 
     try {
