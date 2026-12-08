@@ -712,10 +712,9 @@ export default function HomePage(): JSX.Element {
                 </div>
               )}
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   [t('stats.onlineUsers'), homeSnapshot?.online_users],
-                  [t('stats.totalPlayerAccounts'), homeSnapshot?.total_player_accounts],
                   [t('stats.totalTeams'), homeSnapshot?.total_teams],
                   [t('stats.totalRacesTours'), homeSnapshot?.total_races],
                   [t('stats.totalStages'), homeSnapshot?.total_stages],
@@ -725,6 +724,11 @@ export default function HomePage(): JSX.Element {
                     <div className="mt-3 text-4xl font-bold tabular-nums text-white">
                       {formatNumber(value, locale)}
                     </div>
+                    {label === t('stats.onlineUsers') && (
+                      <div className="mt-2 text-sm text-white/70">
+                        {t('stats.totalPlayerAccounts')}: <span className="font-semibold tabular-nums text-white">{formatNumber(homeSnapshot?.total_player_accounts, locale)}</span>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
