@@ -1042,6 +1042,15 @@ export default function HomePage(): JSX.Element {
               >
                 WebGameJp
               </a>
+              <a
+                href="https://browsergamestop.com/vote/propeloton-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Vote for ProPeloton Manager on BrowserGamesTop"
+                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                BrowserGamesTop
+              </a>
             </div>
           </div>
 
