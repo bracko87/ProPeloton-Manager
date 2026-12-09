@@ -714,7 +714,7 @@ export default function HomePage(): JSX.Element {
 
               <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
-                  [`${t('stats.totalPlayerAccounts')} (adjusted)`, homeSnapshot ? homeSnapshot.total_player_accounts + 27 : undefined],
+                  [t('stats.totalPlayerAccounts'), homeSnapshot ? homeSnapshot.total_player_accounts + 27 : undefined],
                   [t('stats.totalTeams'), homeSnapshot?.total_teams],
                   [t('stats.totalRacesTours'), homeSnapshot?.total_races],
                   [t('stats.totalStages'), homeSnapshot?.total_stages],
