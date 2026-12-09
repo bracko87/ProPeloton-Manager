@@ -1034,6 +1034,33 @@ export default function HomePage(): JSX.Element {
                 SlowDen
               </a>
               <a
+                href="https://webgame.jp?voted=4011"
+                target="_blank"
+                rel="noopener"
+                title="Vote for ProPeloton Manager on WebGameJp"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                WebGameJp
+              </a>
+              <a
+                href="https://browsergamestop.com/vote/propeloton-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Vote for ProPeloton Manager on BrowserGamesTop"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                BrowserGamesTop
+              </a>
+              <a
+                href="https://webgamecharts.com/vote/propeloton-manager"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Vote for ProPeloton Manager on Web Game Charts"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                Web Game Charts
+              </a>
+              <a
                 href="https://browsermmorpg.com/game-propeloton-manager--2040"
                 target="_blank"
                 rel="noopener noreferrer"
