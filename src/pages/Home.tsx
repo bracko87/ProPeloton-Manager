@@ -1069,6 +1069,14 @@ export default function HomePage(): JSX.Element {
               >
                 BrowserMMORPG
               </a>
+              <a
+                href="https://www.arena-top100.com/index.php?a=in&amp;u=Nextquest"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+              >
+                Arena Top100
+              </a>
             </div>
           </div>
 
