@@ -712,10 +712,9 @@ export default function HomePage(): JSX.Element {
                 </div>
               )}
 
-              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {[
                   [t('stats.onlineUsers'), homeSnapshot?.online_users],
-                  [t('stats.totalPlayerAccounts'), homeSnapshot?.total_player_accounts],
                   [t('stats.totalTeams'), homeSnapshot?.total_teams],
                   [t('stats.totalRacesTours'), homeSnapshot?.total_races],
                   [t('stats.totalStages'), homeSnapshot?.total_stages],
@@ -1007,76 +1006,79 @@ export default function HomePage(): JSX.Element {
                 Tennis Legacy: Rise to Glory ↗
               </a>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <a
-                href="https://browsergames.cc/vote/246?code=bg-YbZyQDnn"
-                title="Browsergame Links"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                Vote4Us
-              </a>
-              <a
-                href="https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/"
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                OnlineSportManagers
-              </a>
-              <a
-                href="https://slowden.com/games/propeloton-manager/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                SlowDen
-              </a>
-              <a
-                href="https://webgame.jp?voted=4011"
-                target="_blank"
-                rel="noopener"
-                title="Vote for ProPeloton Manager on WebGameJp"
-                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                WebGameJp
-              </a>
-              <a
-                href="https://browsergamestop.com/vote/propeloton-manager"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Vote for ProPeloton Manager on BrowserGamesTop"
-                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                BrowserGamesTop
-              </a>
-              <div className="w-full" />
-              <a
-                href="https://webgamecharts.com/vote/propeloton-manager"
-                target="_blank"
-                rel="noopener noreferrer"
-                title="Vote for ProPeloton Manager on Web Game Charts"
-                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                Web Game Charts
-              </a>
-              <a
-                href="https://browsermmorpg.com/game-propeloton-manager--2040"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                BrowserMMORPG
-              </a>
-              <a
-                href="https://www.arena-top100.com/index.php?a=in&amp;u=Nextquest"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
-              >
-                Arena Top100
-              </a>
+            <div className="mt-3 flex flex-col gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <a
+                  href="https://browsergames.cc/vote/246?code=bg-YbZyQDnn"
+                  title="Browsergame Links"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  Vote4Us
+                </a>
+                <a
+                  href="https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/"
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  OnlineSportManagers
+                </a>
+                <a
+                  href="https://slowden.com/games/propeloton-manager/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  SlowDen
+                </a>
+                <a
+                  href="https://webgame.jp?voted=4011"
+                  target="_blank"
+                  rel="noopener"
+                  title="Vote for ProPeloton Manager on WebGameJp"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  WebGameJp
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <a
+                  href="https://browsergamestop.com/vote/propeloton-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Vote for ProPeloton Manager on BrowserGamesTop"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  BrowserGamesTop
+                </a>
+                <a
+                  href="https://webgamecharts.com/vote/propeloton-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Vote for ProPeloton Manager on Web Game Charts"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  Web Game Charts
+                </a>
+                <a
+                  href="https://browsermmorpg.com/game-propeloton-manager--2040"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  BrowserMMORPG
+                </a>
+                <a
+                  href="https://www.arena-top100.com/index.php?a=in&amp;u=Nextquest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  Arena Top100
+                </a>
+              </div>
             </div>
           </div>
 
