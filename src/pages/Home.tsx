@@ -1007,7 +1007,7 @@ export default function HomePage(): JSX.Element {
                 Tennis Legacy: Rise to Glory ↗
               </a>
             </div>
-            <div className="mt-3">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               <a
                 href="https://browsergames.cc/vote/246?code=bg-YbZyQDnn"
                 title="Browsergame Links"
@@ -1021,7 +1021,7 @@ export default function HomePage(): JSX.Element {
                 href="https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/"
                 target="_blank"
                 rel="sponsored noopener noreferrer"
-                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
               >
                 OnlineSportManagers
               </a>
@@ -1029,7 +1029,7 @@ export default function HomePage(): JSX.Element {
                 href="https://slowden.com/games/propeloton-manager/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
               >
                 SlowDen
               </a>
@@ -1051,6 +1051,7 @@ export default function HomePage(): JSX.Element {
               >
                 BrowserGamesTop
               </a>
+              <div className="w-full" />
               <a
                 href="https://webgamecharts.com/vote/propeloton-manager"
                 target="_blank"
@@ -1064,7 +1065,7 @@ export default function HomePage(): JSX.Element {
                 href="https://browsermmorpg.com/game-propeloton-manager--2040"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="ml-2 inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
+                className="inline-block rounded border border-yellow-400/40 px-3 py-1 text-xs font-semibold text-yellow-300 hover:text-yellow-200"
               >
                 BrowserMMORPG
               </a>
