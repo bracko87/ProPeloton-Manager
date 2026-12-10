@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "Sie müssen RESTART genau eingeben, um diese Aktion zu bestätigen.",
     "failed": "Das Team konnte nicht neu gestartet werden.",
+    "failedSession": "Deine Sitzung ist nicht mehr gültig. Melde dich erneut an, bevor du dein Team neu startest.",
+    "failedFinance": "Der Team-Neustart konnte nicht abgeschlossen werden, da der Finanzsaldo nicht abgeglichen werden konnte. Bitte kontaktiere den Support.",
     "unexpected": "Das Team konnte aufgrund eines unerwarteten Fehlers nicht neu gestartet werden.",
     "close": "Bestätigung des Neustarts schließen",
     "title": "Team neu starten bestätigen",
