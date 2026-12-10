@@ -6073,9 +6073,9 @@ function MainSponsorPanel({ sponsor }: { sponsor: MainSponsor }) {
     .toUpperCase();
 
   return (
-    <div className="h-[220px] rounded-2xl border border-slate-200 bg-slate-50 p-3">
+    <div className="h-[220px] rounded-2xl border border-slate-200 bg-white p-3" style={{ background: "#ffffff" }}>
       {hasLogo ? (
-        <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-white">
+        <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl bg-white" style={{ background: "#ffffff" }}>
           <img
             src={sponsor.logoUrl}
             alt={sponsor.name || "Main Sponsor"}
@@ -10058,7 +10058,7 @@ export default function OverviewPage() {
 
             <div data-tutorial-target="overview-main-sponsor">
               <MobileOverviewSection sectionId="main-sponsor" title={t("sponsor.title")}>
-                <Card className="p-5">
+                <Card className="p-5" style={{ background: "#ffffff" }}>
                 <SectionTitle
                   title={t("sponsor.title")}
                   subtitle={t("sponsor.subtitle")}
