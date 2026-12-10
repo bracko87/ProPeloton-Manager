@@ -33,6 +33,69 @@ type InboxMessage = {
   created_at: string
 }
 
+type BugResolutionFeedback = {
+  delivery_id: string
+  message_id: string | null
+  page_label: string
+  response: 'fixed' | 'persists' | null
+  response_body: string | null
+  responded_at: string | null
+  can_respond: boolean
+}
+
+function ResolutionFeedback({ item, onChanged }: { item: BugResolutionFeedback; onChanged: () => Promise<void> }) {
+  const { t } = useTranslation('accountPages')
+  const [expanded, setExpanded] = React.useState(false)
+  const [body, setBody] = React.useState('')
+  const [busy, setBusy] = React.useState(false)
+  const [error, setError] = React.useState<string | null>(null)
+  const [submitted, setSubmitted] = React.useState<'fixed' | 'persists' | null>(null)
+  async function respond(response: 'fixed' | 'persists') {
+    if (busy || submitted || item.response || !item.can_respond || (response === 'persists' && !body.trim())) return
+    setBusy(true)
+    setError(null)
+    try {
+      const { error: rpcError } = await supabase.rpc('inbox_respond_bug_resolution_v1', {
+        p_delivery_id: item.delivery_id, p_response: response, p_body: response === 'persists' ? body.trim() : null,
+      })
+      if (rpcError) throw rpcError
+      setSubmitted(response)
+      await onChanged()
+    } catch (err) {
+      setError((err as { message?: string })?.message || t('inbox.bugFeedbackFailed', { defaultValue: 'Could not submit feedback. Please try again.' }))
+    } finally { setBusy(false) }
+  }
+  const response = item.response || submitted
+  return (
+    <div className="mt-3 space-y-3 rounded-xl border border-slate-300 bg-white p-3 text-sm text-slate-900">
+      <div className="font-semibold">{t('inbox.bugFeedbackTitle', { defaultValue: 'Bug report: {{page}}', page: item.page_label })}</div>
+      {response ? (
+        <div role="status" className="space-y-2">
+          <div className="font-medium">{response === 'fixed' ? t('inbox.bugFixedConfirmed', { defaultValue: 'Fix confirmed. Thank you!' }) : t('inbox.bugReopened', { defaultValue: 'Your report has been reopened. The administrator has received your feedback.' })}</div>
+          {response === 'persists' && (item.response_body || body) ? <div className="whitespace-pre-wrap break-words rounded-lg bg-slate-100 p-2">{item.response_body || body}</div> : null}
+        </div>
+      ) : !item.can_respond ? (
+        <div>{t('inbox.bugFeedbackUnavailable', { defaultValue: 'This resolution is not currently awaiting feedback.' })}</div>
+      ) : (
+        <>
+          <div>{t('inbox.bugFeedbackQuestion', { defaultValue: 'Has the reported issue been fixed?' })}</div>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" disabled={busy || expanded} onClick={() => void respond('fixed')} className="rounded-lg border border-emerald-500 px-3 py-2 font-medium text-emerald-800 disabled:opacity-50">{t('inbox.bugIssueFixed', { defaultValue: 'Issue fixed' })}</button>
+            <button type="button" disabled={busy} onClick={() => setExpanded(!expanded)} className="rounded-lg border border-amber-500 px-3 py-2 font-medium text-amber-900 disabled:opacity-50">{t('inbox.bugIssuePersists', { defaultValue: 'Issue still exists' })}</button>
+          </div>
+          {expanded ? (
+            <div className="space-y-2">
+              <textarea aria-label={t('inbox.bugFeedbackDescribe', { defaultValue: 'Describe what is still not working' })} placeholder={t('inbox.bugFeedbackDescribe', { defaultValue: 'Describe what is still not working' })} maxLength={4000} rows={4} value={body} onChange={e => setBody(e.target.value)} disabled={busy} className="w-full rounded-lg border border-slate-300 p-2"/>
+              <button type="button" disabled={busy || !body.trim()} onClick={() => void respond('persists')} className="rounded-lg bg-slate-900 px-3 py-2 font-medium text-white disabled:opacity-50">{busy ? t('inbox.sending') : t('inbox.bugFeedbackSend', { defaultValue: 'Send reply and reopen report' })}</button>
+            </div>
+          ) : null}
+        </>
+      )}
+      {error ? <div role="alert" className="text-red-700">{error}</div> : null}
+    </div>
+  )
+}
+
 type ComposeTarget = {
   userId: string
   displayName: string
@@ -76,6 +139,28 @@ export default function InboxPage(): JSX.Element {
   const [threads, setThreads] = React.useState<Thread[]>([])
   const [activeThreadId, setActiveThreadId] = React.useState<string | null>(null)
   const [messages, setMessages] = React.useState<InboxMessage[]>([])
+  const [bugFeedback, setBugFeedback] = React.useState<BugResolutionFeedback[]>([])
+  const [feedbackError, setFeedbackError] = React.useState<string | null>(null)
+  const feedbackRequest = React.useRef(0)
+  const loadBugFeedback = React.useCallback(async (conversationId: string) => {
+    const request = ++feedbackRequest.current
+    setFeedbackError(null)
+    const { data, error: rpcError } = await supabase.rpc('inbox_bug_resolution_feedback_v1', { p_conversation_id: conversationId })
+    if (request !== feedbackRequest.current) return
+    if (rpcError) {
+      setBugFeedback([])
+      setFeedbackError(rpcError.message)
+    } else {
+      setBugFeedback((data ?? []) as BugResolutionFeedback[])
+    }
+  }, [])
+  React.useEffect(() => {
+    ++feedbackRequest.current
+    setBugFeedback([])
+    setFeedbackError(null)
+    if (activeThreadId) void loadBugFeedback(activeThreadId)
+    return () => { ++feedbackRequest.current }
+  }, [activeThreadId, loadBugFeedback])
 
   const [search, setSearch] = React.useState('')
   const [draft, setDraft] = React.useState('')
@@ -291,6 +376,10 @@ export default function InboxPage(): JSX.Element {
 
   async function handleRefresh() {
     await loadThreads()
+    if (activeThreadId) {
+      await loadMessages(activeThreadId)
+      await loadBugFeedback(activeThreadId)
+    }
   }
 
   async function handleSendMessage(e: React.FormEvent) {
@@ -574,6 +663,7 @@ export default function InboxPage(): JSX.Element {
                 </header>
 
                 <div className="flex-1 space-y-4 overflow-y-auto bg-white px-5 py-5">
+                  {feedbackError && activeThread?.conversation_type === 'admin_direct' ? <div role="alert" className="text-sm text-red-700">{t('inbox.bugFeedbackFailed', { defaultValue: 'Could not load bug feedback. Please refresh.' })}</div> : null}
                   {composeTarget && !activeThread ? (
                     <div className="rounded-2xl border border-dashed border-slate-300 p-6">
                       <div className="text-sm font-medium text-slate-900">{t('inbox.newConversation')}</div>
@@ -625,6 +715,9 @@ export default function InboxPage(): JSX.Element {
                             <div className="whitespace-pre-wrap text-sm leading-6">
                               {message.body}
                             </div>
+                            {bugFeedback.filter(item => item.message_id === message.id).map(item => (
+                              <ResolutionFeedback key={item.delivery_id} item={item} onChanged={async () => { if (activeThreadId) await loadBugFeedback(activeThreadId) }}/>
+                            ))}
 
                             <div
                               className={`mt-2 text-[11px] ${
@@ -664,7 +757,7 @@ export default function InboxPage(): JSX.Element {
                       </div>
                     ) : (
                       <div className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-                        {t('inbox.adminNoReplies')}
+                        {bugFeedback.length ? t('inbox.bugFeedbackOnly', { defaultValue: 'Use the feedback options on the bug resolution message to respond to the administrator.' }) : t('inbox.adminNoReplies')}
                       </div>
                     )
                   ) : composeTarget ? (
