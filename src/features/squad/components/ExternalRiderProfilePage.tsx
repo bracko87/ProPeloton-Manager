@@ -1054,44 +1054,14 @@ async function fetchRiderLastFiveRacesById(
       }))
       .slice(0, 5);
 
-  try {
-    const { data, error } = await supabase.rpc("get_external_rider_last_five_races_premium_v1", {
-      p_rider_id: riderId,
-      p_limit: 5,
-    });
+  const { data, error } = await supabase.rpc("get_external_rider_last_five_races_premium_v1", {
+    p_rider_id: riderId,
+    p_limit: 5,
+  });
 
-    if (!error && Array.isArray(data) && data.length > 0) {
-      return normalizeRows(data);
-    }
-  } catch {
-    // fallback below
-  }
+  if (error) throw error;
 
-  const tableCandidates = [
-    "v_rider_recent_results",
-    "rider_race_results",
-    "race_results",
-    "v_rider_results",
-  ];
-
-  for (const tableName of tableCandidates) {
-    try {
-      const { data, error } = await supabase
-        .from(tableName)
-        .select("*")
-        .eq("rider_id", riderId)
-        .order("race_date", { ascending: false })
-        .limit(5);
-
-      if (!error && Array.isArray(data) && data.length > 0) {
-        return normalizeRows(data);
-      }
-    } catch {
-      // try next source
-    }
-  }
-
-  return [];
+  return normalizeRows(Array.isArray(data) ? data : []);
 }
 
 async function fetchRiderCareerHonoursById(
@@ -2025,8 +1995,6 @@ export default function ExternalRiderProfilePage({
 
     async function loadScoutTask() {
       if (!selectedRider?.id) return;
-
-      await supabase.rpc("complete_due_rider_scout_tasks");
 
       try {
         setScoutTaskLoading(true);
@@ -3448,7 +3416,7 @@ export default function ExternalRiderProfilePage({
               <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-600">
                 {t("scouting.loadingAvailable")}
               </div>
-            ) : availableScouts.length === 0 ? (
+            ) : availableScoutsError ? null : availableScouts.length === 0 ? (
               <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 text-sm text-slate-600">
                 {t("scouting.noneAvailable")}
               </div>
