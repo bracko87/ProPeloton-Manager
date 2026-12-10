@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { equipmentTerrainRoles, equipmentTerrainLabelKeys, readEquipmentTerrainRole as getOptionTerrainRole, getEquipmentTerrainStyle as getOptionTerrainStyle } from '../equipmentTerrain'
 import EquipmentOptionPreviewPopover from './EquipmentOptionPreviewPopover'
 import {
   calculateEquipmentCatalogSetupBonusPreview,
@@ -132,33 +133,6 @@ const bonusOrder = [
   'fatigue_reduction_pct',
 ]
 
-const terrainRolePalette: Record<string, React.CSSProperties> = {
-  aero_flat: {
-    backgroundColor: '#dbeafe',
-    color: '#1e3a8a',
-  },
-  climbing: {
-    backgroundColor: '#fee2e2',
-    color: '#991b1b',
-  },
-  endurance_cobble: {
-    backgroundColor: '#fef3c7',
-    color: '#92400e',
-  },
-  time_trial: {
-    backgroundColor: '#ede9fe',
-    color: '#5b21b6',
-  },
-  all_round: {
-    backgroundColor: '#dcfce7',
-    color: '#166534',
-  },
-  general: {
-    backgroundColor: '#f3f4f6',
-    color: '#374151',
-  },
-}
-
 function emptySelectedCatalogItemIds(): SelectedCatalogItemIds {
   return {
     frame: null,
@@ -220,31 +194,6 @@ function formatOptionLabel(option: SetupOption): string {
     /\((\d+)\s+available\s+\/\s+(\d+)\s+owned\)/i,
     '($1/$2)'
   )
-}
-
-function getOptionTerrainRole(option: SetupOption | null): string | null {
-  if (!option) return null
-
-  const metadataRole =
-    option.metadata && typeof option.metadata.terrain_role === 'string'
-      ? option.metadata.terrain_role
-      : null
-
-  const rawRole = option.terrain_role || metadataRole
-  if (!rawRole) return null
-
-  return rawRole
-    .trim()
-    .toLowerCase()
-    .replace(/[\s/_-]+/g, '_')
-    .replace(/^_+|_+$/g, '')
-}
-
-function getOptionTerrainStyle(
-  option: SetupOption | null
-): React.CSSProperties | undefined {
-  const terrainRole = getOptionTerrainRole(option)
-  return terrainRole ? terrainRolePalette[terrainRole] : undefined
 }
 
 function getOptionsForCategory(
@@ -642,7 +591,21 @@ export default function EquipmentSetupPresetsBox({
     <section className="rounded-lg bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold">{t('presets.title')}</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-semibold">{t('presets.title')}</h3>
+            <details className="relative">
+              <summary className="cursor-pointer rounded-full border border-gray-300 px-2 py-1 text-xs font-medium text-gray-700 hover:bg-gray-50">
+                <span aria-hidden="true">ⓘ </span>{t('terrain.allRoles')}
+              </summary>
+              <div className="absolute left-0 z-30 mt-2 w-56 space-y-2 rounded-lg border border-gray-200 bg-white p-3 shadow-lg">
+                {equipmentTerrainRoles.map(role => (
+                  <div key={role} className="rounded px-3 py-1.5 text-xs font-medium" style={getOptionTerrainStyle({ terrain_role: role })}>
+                    {t(equipmentTerrainLabelKeys[role])}
+                  </div>
+                ))}
+              </div>
+            </details>
+          </div>
           <p className="mt-1 text-sm text-gray-500">
             {t('presets.description')}
           </p>
