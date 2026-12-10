@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "Morate tačno uneti RESTART da biste potvrdili ovu akciju.",
     "failed": "Ponovno pokretanje tima nije uspelo.",
+    "failedSession": "Vaša sesija više nije važeća. Prijavite se ponovo pre ponovnog pokretanja tima.",
+    "failedFinance": "Ponovno pokretanje tima nije završeno jer finansijsko stanje nije moglo da se uskladi. Obratite se podršci.",
     "unexpected": "Ponovno pokretanje tima nije uspelo zbog neočekivane greške.",
     "close": "Zatvori potvrdu ponovnog pokretanja tima",
     "title": "Potvrda ponovnog pokretanja tima",
