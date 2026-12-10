@@ -1106,7 +1106,7 @@ export default function DevelopingTeamPage() {
         setCompetitionSummary(null)
       }
 
-      // Only the roster query blocks first paint.
+      // Load the roster and its full rider details before showing the table.
       const { data: roster, error: rosterErr } = await supabase
         .from('club_roster')
         .select(
@@ -1120,8 +1120,6 @@ export default function DevelopingTeamPage() {
       const rosterRows = (roster ?? []) as DevelopingRosterRow[]
       const riderIds = rosterRows.map((row) => row.rider_id)
 
-      setRows(rosterRows)
-      setLoading(false)
 
       /*
        * Hydrate seasonal access and movement-window data in the background.
@@ -1291,9 +1289,9 @@ export default function DevelopingTeamPage() {
         setFirstSquadRiderCount(0)
       }
 
-      // Hydrate advanced rider fields after the table is already visible.
+      // Resolve full names and advanced rider fields before revealing the table.
       if (riderIds.length > 0) {
-        void supabase
+        await supabase
           .from('riders')
           .select(
             `
@@ -1328,6 +1326,7 @@ export default function DevelopingTeamPage() {
                 'Failed to load Developing Team rider metadata:',
                 riderMetaErr
               )
+              setRows(rosterRows)
               return
             }
 
@@ -1420,6 +1419,8 @@ export default function DevelopingTeamPage() {
 
             setRows(mergedRows)
           })
+      } else {
+        setRows([])
       }
     } catch (e: any) {
       setIsPremium(false)
