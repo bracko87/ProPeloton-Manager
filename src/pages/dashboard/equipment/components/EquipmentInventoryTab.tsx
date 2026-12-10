@@ -8,7 +8,7 @@
  * Repair, Sell, and Discard actions live here instead of a separate Maintenance tab.
  */
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import {
@@ -72,7 +72,7 @@ type EquipmentInventoryGroup = {
   bonuses: Array<{ label: string; value: string }>
 }
 
-const PAGE_SIZE = 200
+const PAGE_SIZE = 100
 
 const activeStatusOptions: EquipmentStatus[] = [
   'ready',
@@ -372,13 +372,12 @@ export default function EquipmentInventoryTab({
 }: EquipmentInventoryTabProps): JSX.Element {
   const { t } = useTranslation('equipment')
   const [items, setItems] = useState<EquipmentInventoryItem[]>([])
-  const [totalCount, setTotalCount] = useState(0)
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<EquipmentCategory>('frame')
   const [status, setStatus] = useState<EquipmentStatus | ''>('')
   const [terrainRole, setTerrainRole] = useState<EquipmentTerrainRole | ''>('')
   const [sort, setSort] = useState('condition_asc')
-  const [page, setPage] = useState(0)
+  const inventoryRequestId = useRef(0)
 
   const [loading, setLoading] = useState(true)
   const [actionLoading, setActionLoading] = useState(false)
@@ -396,40 +395,63 @@ export default function EquipmentInventoryTab({
   const [bulkRepairLoading, setBulkRepairLoading] = useState(false)
 
   async function loadInventory(): Promise<void> {
+    const requestId = ++inventoryRequestId.current
     setLoading(true)
     setError(null)
+    setItems([])
 
     try {
-      const data = await getEquipmentInventory({
-        clubId,
-        category,
-        status: status || null,
-        search: search || null,
-        sort,
-        limit: PAGE_SIZE,
-        offset: page * PAGE_SIZE,
-      })
+      // The inventory RPC clamps each response to 100 rows. Load every page
+      // before filtering inactive equipment or calculating groups/counts.
+      const allItems: EquipmentInventoryItem[] = []
+      const seen = new Set<string>()
+      let offset = 0
+      let total: number | null = null
 
-      const activeItems = (data.items ?? []).filter(isActiveInventoryItem)
+      do {
+        const data = await getEquipmentInventory({
+          clubId,
+          category,
+          status: status || null,
+          search: search || null,
+          sort,
+          limit: PAGE_SIZE,
+          offset,
+        })
+        if (requestId !== inventoryRequestId.current) return
+        const batch = data.items ?? []
+        if (total === null) total = data.total_count
+        if (!Number.isSafeInteger(total) || total < 0 ||
+            data.total_count !== total || offset + batch.length > total ||
+            (batch.length === 0 && offset < total)) {
+          throw new Error(t('page.unable'))
+        }
+        for (const item of batch) {
+          if (seen.has(item.id)) throw new Error(t('page.unable'))
+          seen.add(item.id)
+          allItems.push(item)
+        }
+        offset += batch.length
+      } while (offset < total)
 
-      setItems(activeItems)
-      setTotalCount(activeItems.length)
+      setItems(allItems.filter(isActiveInventoryItem))
     } catch (err) {
-      setError(err instanceof Error ? err.message : t('page.unable'))
+      if (requestId === inventoryRequestId.current) {
+        setError(err instanceof Error ? err.message : t('page.unable'))
+      }
     } finally {
-      setLoading(false)
+      if (requestId === inventoryRequestId.current) setLoading(false)
     }
   }
 
   useEffect(() => {
     void loadInventory()
-  }, [clubId, category, status, sort, page])
+    return () => { inventoryRequestId.current += 1 }
+  }, [clubId, category, status, sort])
 
   useEffect(() => {
     setExpandedGroupKeys(new Set())
   }, [clubId, category, status, terrainRole, sort, search])
-
-  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE))
 
   const categoryOptions = useMemo(
     () =>
@@ -782,7 +804,6 @@ export default function EquipmentInventoryTab({
             onChange={event => setSearch(event.target.value)}
             onKeyDown={event => {
               if (event.key === 'Enter') {
-                setPage(0)
                 void loadInventory()
               }
             }}
@@ -794,7 +815,6 @@ export default function EquipmentInventoryTab({
             value={category}
             onChange={event => {
               setCategory(event.target.value as EquipmentCategory)
-              setPage(0)
             }}
             className="rounded border border-gray-200 px-3 py-2 text-sm"
           >
@@ -809,7 +829,6 @@ export default function EquipmentInventoryTab({
             value={status}
             onChange={event => {
               setStatus(event.target.value as EquipmentStatus | '')
-              setPage(0)
             }}
             className="rounded border border-gray-200 px-3 py-2 text-sm"
           >
@@ -825,7 +844,6 @@ export default function EquipmentInventoryTab({
             value={terrainRole}
             onChange={event => {
               setTerrainRole(event.target.value as EquipmentTerrainRole | '')
-              setPage(0)
             }}
             className="rounded border border-gray-200 px-3 py-2 text-sm"
           >
@@ -854,7 +872,6 @@ export default function EquipmentInventoryTab({
         <button
           type="button"
           onClick={() => {
-            setPage(0)
             void loadInventory()
           }}
           className="mt-3 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
@@ -1082,29 +1099,7 @@ export default function EquipmentInventoryTab({
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-gray-100 p-4">
-          <button
-            type="button"
-            disabled={page === 0}
-            onClick={() => setPage(current => Math.max(0, current - 1))}
-            className="rounded border border-gray-200 px-3 py-1 text-sm disabled:opacity-40"
-          >
-            {t('common.previous')}
-          </button>
 
-          <div className="text-sm text-gray-500">
-            {t('common.pageCount', { page: page + 1, pages: totalPages })}
-          </div>
-
-          <button
-            type="button"
-            disabled={page + 1 >= totalPages}
-            onClick={() => setPage(current => current + 1)}
-            className="rounded border border-gray-200 px-3 py-1 text-sm disabled:opacity-40"
-          >
-            {t('common.next')}
-          </button>
-        </div>
       </div>
 
       {modal ? (
