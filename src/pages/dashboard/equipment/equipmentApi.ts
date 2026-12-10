@@ -185,27 +185,34 @@ export async function getEquipmentMarket(params: {
 }
 
 /**
- * Catalog terrain lookup, using the same authorized market RPC as the market tab.
- * Exhaust server pages because the RPC may clamp the requested size.
+ * Read the authoritative catalog classification (including retired models).
+ * The catalog has an existing authenticated SELECT policy.
  */
 export async function getEquipmentCatalogTerrainRoles(
-  clubId: string,
+  _clubId: string,
   category?: string
 ): Promise<Map<string, EquipmentTerrainRole>> {
   const roles = new Map<string, EquipmentTerrainRole>()
+  const pageSize = 100
   let offset = 0
+
   while (true) {
-    const response = await getEquipmentMarket({
-      clubId, kind: 'durable', category, limit: 100, offset,
-    })
-    const items = response.items ?? []
+    let query = supabase
+      .from('equipment_catalog')
+      .select('id, metadata')
+      .eq('equipment_kind', 'durable')
+
+    if (category) query = query.eq('equipment_category', category)
+
+    const { data, error } = await query.order('id').range(offset, offset + pageSize - 1)
+    if (error) throw new Error(error.message)
+
+    const items = (data ?? []) as Array<{ id: string; metadata: Record<string, unknown> | null }>
     for (const item of items) {
-      const role = readEquipmentTerrainRole(item)
-      if (role) roles.set(item.id, role)
+      roles.set(item.id, readEquipmentTerrainRole(item) ?? 'general')
     }
+    if (items.length < pageSize) return roles
     offset += items.length
-    if (offset >= response.total_count) return roles
-    if (items.length === 0) throw new Error('Incomplete equipment catalog response')
   }
 }
 
