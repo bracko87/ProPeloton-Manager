@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "È necessario digitare RESTART esattamente per confermare questa azione.",
     "failed": "Riavviare il team non riuscito.",
+    "failedSession": "La sessione non è più valida. Accedi nuovamente prima di riavviare la tua squadra.",
+    "failedFinance": "Non è stato possibile completare il riavvio della squadra perché non è stato possibile riconciliare il saldo finanziario. Contatta l’assistenza.",
     "unexpected": "Riavviare il team non riuscito a causa di un errore inaspettato.",
     "close": "Chiude la conferma del team di riavvio",
     "title": "Conferma riavvio del team",
