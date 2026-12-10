@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router'
 import { Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import NationalAssociationTabs from './NationalAssociationTabs'
@@ -19,6 +20,7 @@ type Props = {
   isCoach?: boolean
   loading?: boolean
   onRefresh?: () => void
+  showGuide?: boolean
 }
 
 function flagUrl(code?: string | null): string | null {
@@ -33,6 +35,7 @@ export default function NationalAssociationHeader({
   isCoach = false,
   loading = false,
   onRefresh,
+  showGuide = false,
 }: Props): JSX.Element {
   const { t, i18n } = useTranslation('nations')
   const countryFlag = flagUrl(association?.country_code)
@@ -51,7 +54,7 @@ export default function NationalAssociationHeader({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+      <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-start 2xl:justify-between">
         <div className="flex items-start gap-3">
         {countryFlag ? (
           <img
@@ -107,7 +110,17 @@ export default function NationalAssociationHeader({
       </div>
 
         <div className="flex max-w-full flex-col items-end gap-2 self-start">
-          <NationalAssociationTabs isCoach={isCoach} />
+          <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
+            {showGuide ? (
+              <Link
+                to="/dashboard/manual?section=national-association-world-nations"
+                className="inline-flex shrink-0 items-center rounded bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800"
+              >
+                {t('association.openGuide')}
+              </Link>
+            ) : null}
+            <NationalAssociationTabs isCoach={isCoach} />
+          </div>
           {onRefresh ? (
             <div className="flex w-full justify-end">
               <button
