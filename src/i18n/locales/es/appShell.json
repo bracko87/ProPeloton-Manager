@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "Debe escribir RESTART exactamente para confirmar esta acción.",
     "failed": "No se pudo reiniciar el equipo.",
+    "failedSession": "Tu sesión ya no es válida. Vuelve a iniciar sesión antes de reiniciar tu equipo.",
+    "failedFinance": "No se pudo completar el reinicio del equipo porque no se pudo conciliar el saldo financiero. Contacta con el soporte.",
     "unexpected": "No se pudo reiniciar el equipo debido a un error inesperado.",
     "close": "Cerrar confirmación del equipo de reinicio",
     "title": "Confirmar reinicio del equipo",
