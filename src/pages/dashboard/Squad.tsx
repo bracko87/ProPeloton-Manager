@@ -675,10 +675,9 @@ export default function SquadPage() {
       const rosterRows = (roster ?? []) as SquadRosterRow[]
       const riderIds = rosterRows.map((row) => row.rider_id)
 
-      // First paint: show the roster immediately with the data already available
-      // from club_roster. Expensive dashboard/health/meta data hydrates below.
-      setRows(rosterRows)
-      setLoading(false)
+      // Keep the roster loading until the full rider names and table fields
+      // have been merged. Do not expose the abbreviated club_roster rows.
+      // Independent dashboard and health requests still hydrate in the background.
 
       // The RPC exposes the core season summary plus operational Last/Next Team Race
       // data to all club members, while detailed charts remain Premium-only.
@@ -705,6 +704,7 @@ export default function SquadPage() {
         })
 
       if (riderIds.length === 0) {
+        setRows([])
         setTransferListedRiderIds(new Set())
         return
       }
@@ -847,6 +847,7 @@ export default function SquadPage() {
       setHealthOverviewRows([])
       setSquadSeasonDashboardData(createEmptySquadSeasonDashboardData())
       setError(e?.message ?? t('roster.loadFailed'))
+    } finally {
       setLoading(false)
     }
   }, [t])
