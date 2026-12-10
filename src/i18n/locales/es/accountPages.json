@@ -35,7 +35,18 @@
     "loadMessagesFailed": "No se pudieron cargar los mensajes.",
     "signInRequired": "Debes iniciar sesión para ver tu bandeja de entrada.",
     "initializeFailed": "No se pudo inicializar el buzón de entrada.",
-    "sendFailed": "No se pudo enviar el mensaje."
+    "sendFailed": "No se pudo enviar el mensaje.",
+    "bugFeedbackTitle": "Informe de error: {{page}}",
+    "bugFixedConfirmed": "Corrección confirmada. ¡Gracias!",
+    "bugReopened": "Tu informe se ha reabierto. El administrador ha recibido tus comentarios.",
+    "bugFeedbackUnavailable": "Esta resolución no está pendiente de respuesta.",
+    "bugFeedbackQuestion": "¿Se ha solucionado el problema informado?",
+    "bugIssueFixed": "Problema solucionado",
+    "bugIssuePersists": "El problema persiste",
+    "bugFeedbackDescribe": "Describe qué sigue sin funcionar",
+    "bugFeedbackSend": "Enviar respuesta y reabrir informe",
+    "bugFeedbackFailed": "No se pudieron cargar o enviar los comentarios. Inténtalo de nuevo.",
+    "bugFeedbackOnly": "Usa las opciones de respuesta del mensaje de resolución para responder al administrador."
   },
   "profile": {
     "title": "Mi perfil",

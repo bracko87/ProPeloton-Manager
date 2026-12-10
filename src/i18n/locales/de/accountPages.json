@@ -35,7 +35,18 @@
     "loadMessagesFailed": "Nachrichten konnten nicht geladen werden.",
     "signInRequired": "Sie müssen angemeldet sein, um Ihren Posteingang anzuzeigen.",
     "initializeFailed": "Der Posteingang konnte nicht initialisiert werden.",
-    "sendFailed": "Die Nachricht konnte nicht gesendet werden."
+    "sendFailed": "Die Nachricht konnte nicht gesendet werden.",
+    "bugFeedbackTitle": "Fehlerbericht: {{page}}",
+    "bugFixedConfirmed": "Fehlerbehebung bestätigt. Vielen Dank!",
+    "bugReopened": "Dein Bericht wurde erneut geöffnet. Der Administrator hat deine Rückmeldung erhalten.",
+    "bugFeedbackUnavailable": "Für diese Fehlerbehebung wird derzeit keine Rückmeldung erwartet.",
+    "bugFeedbackQuestion": "Wurde der gemeldete Fehler behoben?",
+    "bugIssueFixed": "Fehler behoben",
+    "bugIssuePersists": "Fehler besteht weiterhin",
+    "bugFeedbackDescribe": "Beschreibe, was noch nicht funktioniert",
+    "bugFeedbackSend": "Antwort senden und Bericht erneut öffnen",
+    "bugFeedbackFailed": "Die Rückmeldung konnte nicht geladen oder gesendet werden. Bitte versuche es erneut.",
+    "bugFeedbackOnly": "Nutze die Antwortoptionen in der Nachricht zur Fehlerbehebung, um dem Administrator zu antworten."
   },
   "profile": {
     "title": "Mein Profil",

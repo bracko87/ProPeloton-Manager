@@ -35,7 +35,18 @@
     "loadMessagesFailed": "Impossible de charger les messages.",
     "signInRequired": "Vous devez être connecté pour consulter votre boîte de réception.",
     "initializeFailed": "Échec de l'initialisation de la boîte de réception.",
-    "sendFailed": "Impossible d’envoyer le message."
+    "sendFailed": "Impossible d’envoyer le message.",
+    "bugFeedbackTitle": "Rapport de bug : {{page}}",
+    "bugFixedConfirmed": "Correction confirmée. Merci !",
+    "bugReopened": "Ton rapport a été rouvert. L’administrateur a reçu ton retour.",
+    "bugFeedbackUnavailable": "Cette résolution n’attend actuellement aucun retour.",
+    "bugFeedbackQuestion": "Le problème signalé a-t-il été corrigé ?",
+    "bugIssueFixed": "Problème résolu",
+    "bugIssuePersists": "Le problème persiste",
+    "bugFeedbackDescribe": "Décris ce qui ne fonctionne toujours pas",
+    "bugFeedbackSend": "Envoyer la réponse et rouvrir le rapport",
+    "bugFeedbackFailed": "Impossible de charger ou d’envoyer le retour. Réessaie.",
+    "bugFeedbackOnly": "Utilise les options de réponse du message de résolution pour répondre à l’administrateur."
   },
   "profile": {
     "title": "Mon profil",

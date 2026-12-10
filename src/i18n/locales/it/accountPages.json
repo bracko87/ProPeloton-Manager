@@ -35,7 +35,18 @@
     "loadMessagesFailed": "Caricamento dei messaggi non riuscito.",
     "signInRequired": "Devi aver effettuato l'accesso per vedere la posta in arrivo.",
     "initializeFailed": "Inizializzazione della posta in arrivo non riuscita.",
-    "sendFailed": "Invio del messaggio non riuscito."
+    "sendFailed": "Invio del messaggio non riuscito.",
+    "bugFeedbackTitle": "Segnalazione bug: {{page}}",
+    "bugFixedConfirmed": "Correzione confermata. Grazie!",
+    "bugReopened": "La tua segnalazione è stata riaperta. L’amministratore ha ricevuto il tuo riscontro.",
+    "bugFeedbackUnavailable": "Questa risoluzione non è attualmente in attesa di risposta.",
+    "bugFeedbackQuestion": "Il problema segnalato è stato risolto?",
+    "bugIssueFixed": "Problema risolto",
+    "bugIssuePersists": "Il problema persiste",
+    "bugFeedbackDescribe": "Descrivi cosa non funziona ancora",
+    "bugFeedbackSend": "Invia risposta e riapri la segnalazione",
+    "bugFeedbackFailed": "Impossibile caricare o inviare il riscontro. Riprova.",
+    "bugFeedbackOnly": "Usa le opzioni di risposta nel messaggio di risoluzione per rispondere all’amministratore."
   },
   "profile": {
     "title": "Il mio profilo",

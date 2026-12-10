@@ -35,7 +35,18 @@
     "loadMessagesFailed": "Poruke nisu mogle da se učitaju.",
     "signInRequired": "Morate biti prijavljeni da biste otvorili sanduče.",
     "initializeFailed": "Sanduče nije moglo da se pokrene.",
-    "sendFailed": "Poruka nije mogla da se pošalje."
+    "sendFailed": "Poruka nije mogla da se pošalje.",
+    "bugFeedbackTitle": "Prijava pogreške: {{page}}",
+    "bugFixedConfirmed": "Potvrđeno da je pogreška ispravljena. Hvala!",
+    "bugReopened": "Tvoja prijava ponovno je otvorena. Administrator je primio tvoju povratnu informaciju.",
+    "bugFeedbackUnavailable": "Za ovo rješenje trenutačno se ne očekuje odgovor.",
+    "bugFeedbackQuestion": "Je li prijavljena pogreška ispravljena?",
+    "bugIssueFixed": "Pogreška ispravljena",
+    "bugIssuePersists": "Pogreška i dalje postoji",
+    "bugFeedbackDescribe": "Opiši što još ne radi",
+    "bugFeedbackSend": "Pošalji odgovor i ponovno otvori prijavu",
+    "bugFeedbackFailed": "Nije moguće učitati ili poslati povratnu informaciju. Pokušaj ponovno.",
+    "bugFeedbackOnly": "Upotrijebi opcije odgovora u poruci o rješenju pogreške za odgovor administratoru."
   },
   "profile": {
     "title": "Moj profil",

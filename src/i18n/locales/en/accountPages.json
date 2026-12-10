@@ -35,7 +35,18 @@
     "loadMessagesFailed": "Failed to load messages.",
     "signInRequired": "You must be signed in to view your inbox.",
     "initializeFailed": "Failed to initialize inbox.",
-    "sendFailed": "Failed to send message."
+    "sendFailed": "Failed to send message.",
+    "bugFeedbackTitle": "Bug report: {{page}}",
+    "bugFixedConfirmed": "Fix confirmed. Thank you!",
+    "bugReopened": "Your report has been reopened. The administrator has received your feedback.",
+    "bugFeedbackUnavailable": "This resolution is not currently awaiting feedback.",
+    "bugFeedbackQuestion": "Has the reported issue been fixed?",
+    "bugIssueFixed": "Issue fixed",
+    "bugIssuePersists": "Issue still exists",
+    "bugFeedbackDescribe": "Describe what is still not working",
+    "bugFeedbackSend": "Send reply and reopen report",
+    "bugFeedbackFailed": "Could not load or submit bug feedback. Please try again.",
+    "bugFeedbackOnly": "Use the feedback options on the bug resolution message to respond to the administrator."
   },
   "profile": {
     "title": "My Profile",
