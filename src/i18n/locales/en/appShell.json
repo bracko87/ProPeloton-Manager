@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "You must type RESTART exactly to confirm this action.",
     "failed": "Failed to restart team.",
+    "failedSession": "Your session is no longer valid. Sign in again before restarting your team.",
+    "failedFinance": "The team restart could not be completed because the finance balance could not be reconciled. Please contact support.",
     "unexpected": "Failed to restart team due to an unexpected error.",
     "close": "Close restart team confirmation",
     "title": "Confirm Team Restart",
