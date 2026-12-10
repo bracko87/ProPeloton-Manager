@@ -8,6 +8,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { getEquipmentTerrainRole as getTerrainRole, getEquipmentTerrainStyle, type EquipmentTerrainRole } from '../equipmentTerrain'
 import {
   getEquipmentMarket,
   purchaseEquipmentItem,
@@ -40,14 +41,6 @@ type MarketPurchaseDraft = {
   item: EquipmentMarketItem
   quantity: number
 }
-
-type EquipmentTerrainRole =
-  | 'all_round'
-  | 'endurance_cobble'
-  | 'climbing'
-  | 'aero_flat'
-  | 'time_trial'
-  | 'general'
 
 type EquipmentEffectEntry = {
   key: string
@@ -416,24 +409,6 @@ function getQualityBadgeClass(item: EquipmentMarketItem): string {
   return 'border-gray-200 bg-gray-50 text-gray-700'
 }
 
-function getTerrainRole(item: EquipmentMarketItem): EquipmentTerrainRole {
-  const role =
-    getMetadataString(item.metadata, 'terrain_role') ??
-    getMetadataString(item.metadata, 'market_role')
-
-  if (
-    role === 'all_round' ||
-    role === 'endurance_cobble' ||
-    role === 'climbing' ||
-    role === 'aero_flat' ||
-    role === 'time_trial'
-  ) {
-    return role
-  }
-
-  return 'general'
-}
-
 // The RPC sorts the complete category/search result, but does not filter terrain.
 // Exhaust its pages before applying terrain and UI pagination.
 async function fetchFilteredMarketPage(
@@ -465,19 +440,6 @@ async function fetchFilteredMarketPage(
     items: matchingItems.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE),
     totalCount: matchingItems.length,
   }
-}
-
-function getTerrainBadgeClass(item: EquipmentMarketItem): string {
-  const role =
-    getMetadataString(item.metadata, 'terrain_role') ??
-    getMetadataString(item.metadata, 'market_role')
-
-  if (role === 'time_trial') return 'border-indigo-200 bg-indigo-50 text-indigo-700'
-  if (role === 'climbing') return 'border-emerald-200 bg-emerald-50 text-emerald-700'
-  if (role === 'aero_flat') return 'border-sky-200 bg-sky-50 text-sky-700'
-  if (role === 'endurance_cobble') return 'border-orange-200 bg-orange-50 text-orange-700'
-
-  return 'border-gray-200 bg-gray-50 text-gray-700'
 }
 
 function getEffectEntries(
@@ -873,7 +835,7 @@ export default function EquipmentMarketTab({
                       <div className="mt-3 flex flex-wrap gap-2">
                         {isLowestPrice ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">{t('market.lowestPrice')}</span> : null}
                         <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-700">{getQualityTranslationKey(item) ? t(getQualityTranslationKey(item)!) : getQualityLabel(item)}</span>
-                        <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-700">{t(terrainRoleLabelKeys[getTerrainRole(item)])}</span>
+                        <span className="rounded-full px-2 py-0.5 text-xs font-medium" style={getEquipmentTerrainStyle(item)}>{t(terrainRoleLabelKeys[getTerrainRole(item)])}</span>
                       </div>
                       <div className="mt-4 text-2xl font-semibold text-slate-900">{formatMoney(getEffectivePriceCash(item))}</div>
                       <div className="mt-4 space-y-2">
@@ -1021,10 +983,8 @@ export default function EquipmentMarketTab({
                       </span>
 
                       <span
-                        className={[
-                          'rounded-full border px-2 py-1 text-xs font-medium',
-                          getTerrainBadgeClass(item),
-                        ].join(' ')}
+                        className="rounded-full border border-gray-200 px-2 py-1 text-xs font-medium"
+                        style={getEquipmentTerrainStyle(item)}
                       >
                         {t(terrainRoleLabelKeys[getTerrainRole(item)])}
                       </span>
