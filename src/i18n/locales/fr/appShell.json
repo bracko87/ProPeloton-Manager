@@ -40,6 +40,8 @@
   "restartModal": {
     "confirmExact": "Vous devez taper RESTART exactement pour confirmer cette action.",
     "failed": "Le redémarrage de l’équipe a échoué.",
+    "failedSession": "Votre session n’est plus valide. Reconnectez-vous avant de réinitialiser votre équipe.",
+    "failedFinance": "La réinitialisation de l’équipe n’a pas pu aboutir car le solde financier n’a pas pu être rapproché. Veuillez contacter l’assistance.",
     "unexpected": "Le redémarrage de l’équipe a échoué en raison d’une erreur inattendue.",
     "close": "Fermer la confirmation du redémarrage",
     "title": "Confirmer le redémarrage de l'équipe",
