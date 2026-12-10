@@ -4,6 +4,7 @@
  */
 
 import { supabase } from '@/lib/supabase'
+import { readEquipmentTerrainRole, type EquipmentTerrainRole } from './equipmentTerrain'
 import type {
   EquipmentDashboard,
   EquipmentDefaultSetupOptionsResponse,
@@ -181,6 +182,31 @@ export async function getEquipmentMarket(params: {
     p_limit: params.limit ?? 100,
     p_offset: params.offset ?? 0,
   })
+}
+
+/**
+ * Catalog terrain lookup, using the same authorized market RPC as the market tab.
+ * Exhaust server pages because the RPC may clamp the requested size.
+ */
+export async function getEquipmentCatalogTerrainRoles(
+  clubId: string,
+  category?: string
+): Promise<Map<string, EquipmentTerrainRole>> {
+  const roles = new Map<string, EquipmentTerrainRole>()
+  let offset = 0
+  while (true) {
+    const response = await getEquipmentMarket({
+      clubId, kind: 'durable', category, limit: 100, offset,
+    })
+    const items = response.items ?? []
+    for (const item of items) {
+      const role = readEquipmentTerrainRole(item)
+      if (role) roles.set(item.id, role)
+    }
+    offset += items.length
+    if (offset >= response.total_count) return roles
+    if (items.length === 0) throw new Error('Incomplete equipment catalog response')
+  }
 }
 
 /**
