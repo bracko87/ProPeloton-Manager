@@ -10,10 +10,12 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
+import { getEquipmentTerrainRole, type EquipmentTerrainRole } from '../equipmentTerrain'
 import { useTranslation } from 'react-i18next'
 import {
   discardEquipmentItem,
   getEquipmentInventory,
+  getEquipmentCatalogTerrainRoles,
   quoteEquipmentMaintenance,
   quoteEquipmentSale,
   sellEquipmentItem,
@@ -44,14 +46,6 @@ type EquipmentInventoryTabProps = {
 }
 
 type ActionMode = 'repair' | 'sell' | 'discard'
-
-type EquipmentTerrainRole =
-  | 'all_round'
-  | 'endurance_cobble'
-  | 'climbing'
-  | 'aero_flat'
-  | 'time_trial'
-  | 'general'
 
 type ActionModalState = {
   mode: ActionMode
@@ -172,74 +166,6 @@ function getEquipmentCategoryDisplayLabel(
   t: TFunction<'equipment'>,
 ): string {
   return t(equipmentCategoryTranslationKeys[category])
-}
-
-function getInventoryItemMetadata(
-  item: EquipmentInventoryItem
-): Record<string, unknown> {
-  const metadata = (
-    item as EquipmentInventoryItem & {
-      metadata?: Record<string, unknown> | null
-    }
-  ).metadata
-
-  return metadata ?? {}
-}
-
-function getInventoryItemTerrainRole(
-  item: EquipmentInventoryItem
-): EquipmentTerrainRole {
-  const metadata = getInventoryItemMetadata(item)
-  const metadataRole =
-    typeof metadata.terrain_role === 'string'
-      ? metadata.terrain_role
-      : typeof metadata.market_role === 'string'
-        ? metadata.market_role
-        : null
-
-  if (
-    metadataRole === 'all_round' ||
-    metadataRole === 'endurance_cobble' ||
-    metadataRole === 'climbing' ||
-    metadataRole === 'aero_flat' ||
-    metadataRole === 'time_trial'
-  ) {
-    return metadataRole
-  }
-
-  const effects = item.effects ?? {}
-  const effectValue = (key: string): number => Number(effects[key] ?? 0)
-
-  const scoredRoles: Array<{ role: EquipmentTerrainRole; score: number }> = [
-    {
-      role: 'endurance_cobble',
-      score: Math.max(
-        effectValue('cobble_bonus_pct'),
-        effectValue('fatigue_reduction_pct')
-      ),
-    },
-    { role: 'climbing', score: effectValue('mountain_bonus_pct') },
-    {
-      role: 'aero_flat',
-      score: Math.max(
-        effectValue('flat_bonus_pct'),
-        effectValue('sprint_bonus_pct')
-      ),
-    },
-    { role: 'time_trial', score: effectValue('time_trial_bonus_pct') },
-    {
-      role: 'all_round',
-      score: Math.min(
-        Math.max(effectValue('flat_bonus_pct'), 0),
-        Math.max(effectValue('hilly_bonus_pct'), 0),
-        Math.max(effectValue('mountain_bonus_pct'), 0)
-      ),
-    },
-  ]
-
-  const bestMatch = scoredRoles.sort((a, b) => b.score - a.score)[0]
-
-  return bestMatch && bestMatch.score > 0 ? bestMatch.role : 'general'
 }
 
 function isActiveInventoryItem(item: EquipmentInventoryItem): boolean {
@@ -434,7 +360,12 @@ export default function EquipmentInventoryTab({
         offset += batch.length
       } while (offset < total)
 
-      setItems(allItems.filter(isActiveInventoryItem))
+      const catalogRoles = await getEquipmentCatalogTerrainRoles(clubId, category)
+      if (requestId !== inventoryRequestId.current) return
+      setItems(allItems.filter(isActiveInventoryItem).map(item => ({
+        ...item,
+        terrain_role: catalogRoles.get(item.catalog_item_id) ?? getEquipmentTerrainRole(item),
+      })))
     } catch (err) {
       if (requestId === inventoryRequestId.current) {
         setError(err instanceof Error ? err.message : t('page.unable'))
@@ -465,7 +396,7 @@ export default function EquipmentInventoryTab({
   const filteredItems = useMemo(
     () =>
       terrainRole
-        ? items.filter(item => getInventoryItemTerrainRole(item) === terrainRole)
+        ? items.filter(item => getEquipmentTerrainRole(item) === terrainRole)
         : items,
     [items, terrainRole]
   )
