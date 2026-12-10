@@ -8,12 +8,14 @@
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { getEquipmentTerrainStyle, type EquipmentTerrainRole } from '../equipmentTerrain'
 import EquipmentSetupPresetsBox from './EquipmentSetupPresetsBox'
 import EquipmentOptionPreviewPopover from './EquipmentOptionPreviewPopover'
 import {
   getActiveTechnicalSponsorSupport,
   getEquipmentDashboard,
   getEquipmentDefaultSetupOptions,
+  getEquipmentCatalogTerrainRoles,
   saveEquipmentDefaultSetupTypes,
 } from '../equipmentApi'
 import type {
@@ -172,6 +174,7 @@ export default function EquipmentOverviewTab({
     shoes: '',
   })
 
+  const [catalogRoles, setCatalogRoles] = useState<Map<string, EquipmentTerrainRole>>(new Map())
   const [loading, setLoading] = useState(true)
   const [savingSetup, setSavingSetup] = useState(false)
   const [setupMessage, setSetupMessage] = useState<string | null>(null)
@@ -235,13 +238,15 @@ export default function EquipmentOverviewTab({
     setSetupMessage(null)
 
     try {
-      const [dashboardData, setupOptionsData, technicalSupportData] =
+      const [dashboardData, setupOptionsData, technicalSupportData, terrainRoles] =
         await Promise.all([
           getEquipmentDashboard(clubId),
           getEquipmentDefaultSetupOptions(clubId),
           getActiveTechnicalSponsorSupport(clubId).catch(() => null),
+          getEquipmentCatalogTerrainRoles(clubId).catch(() => new Map<string, EquipmentTerrainRole>()),
         ])
 
+      setCatalogRoles(terrainRoles)
       setDashboard(dashboardData)
       setSetupOptions(setupOptionsData)
       setTechnicalSupport(
@@ -421,6 +426,7 @@ export default function EquipmentOverviewTab({
           <div className="mt-4 space-y-3">
             {setupCategories.map(category => {
               const selectedValue = selection[category.equipment_category] ?? ''
+              const selectedRole = catalogRoles.get(selectedValue)
 
               return (
                 <div
@@ -454,6 +460,7 @@ export default function EquipmentOverviewTab({
                             [category.equipment_category]: event.target.value,
                           }))
                         }
+                        style={selectedValue ? getEquipmentTerrainStyle({ terrain_role: selectedRole }) : undefined}
                         className="w-full rounded border border-gray-200 px-3 py-2 text-sm disabled:bg-gray-50 disabled:text-gray-400"
                       >
                         {category.options.length === 0 ? (
@@ -470,6 +477,7 @@ export default function EquipmentOverviewTab({
                             <option
                               key={option.catalog_item_id}
                               value={option.catalog_item_id}
+                              style={getEquipmentTerrainStyle({ terrain_role: catalogRoles.get(option.catalog_item_id) })}
                             >
                               {getDefaultSetupOptionLabel(option)}
                             </option>
