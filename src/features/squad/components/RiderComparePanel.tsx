@@ -41,6 +41,7 @@ interface RiderSummary {
   teamwork?: number | null
   image_url?: string | null
   club_id?: string | null
+  metricLabels?: Record<string, string>
 }
 
 interface RosterMembershipRow {
@@ -67,6 +68,7 @@ interface RiderComparePanelProps {
   leftRiderId: string | null
   clubId?: string | null
   initialRightRiderId?: string | null
+  scoutingSafe?: boolean
 }
 
 const SKILL_KEYS: Array<{
@@ -246,6 +248,7 @@ export default function RiderComparePanel({
   leftRiderId,
   clubId,
   initialRightRiderId = null,
+  scoutingSafe = false,
 }: RiderComparePanelProps): JSX.Element {
   const { t } = useTranslation('riderProfile')
   const [leftRider, setLeftRider] = useState<RiderSummary | null>(null)
@@ -262,6 +265,39 @@ export default function RiderComparePanel({
   }, [initialRightRiderId])
 
   async function loadRiderById(riderId: string): Promise<RiderSummary | null> {
+    if (scoutingSafe) {
+      const { data, error } = await supabase.rpc('get_external_rider_profile', { p_rider_id: riderId })
+      if (error) throw error
+      if (!data?.profile) return null
+      const profile = data.profile
+      const report = data.scoutReport?.report
+      const visible = data.isOwnRider ? data.publicView : report ?? data.publicView
+      const rider: RiderSummary = {
+        id: profile.id,
+        display_name: profile.displayName,
+        first_name: profile.firstName,
+        last_name: profile.lastName,
+        country_code: profile.countryCode,
+        birth_date: profile.birthDate,
+        role: profile.role,
+        image_url: profile.imageUrl,
+        metricLabels: {},
+      }
+      for (const { key } of SKILL_KEYS) {
+        const metric = key === 'overall' || key === 'potential'
+          ? visible?.[key]
+          : (data.isOwnRider || report ? visible?.attributes?.[key] : null)
+        const exact = metric?.exact
+        const numeric = (typeof exact === 'number' || (typeof exact === 'string' && exact.trim() !== ''))
+          ? Number(exact) : NaN
+        if (Number.isFinite(numeric)) {
+          Object.assign(rider, { [key]: numeric })
+        } else if (typeof metric?.label === 'string' && metric.label.trim()) {
+          rider.metricLabels![key] = metric.label
+        }
+      }
+      return rider
+    }
     const { data: riderData, error: riderError } = await supabase
       .from('riders')
       .select(
@@ -429,6 +465,31 @@ export default function RiderComparePanel({
           }))
           .filter((row) => row.id && row.id !== excludeId) ?? []
 
+      if (scoutingSafe) {
+        const { data: reports, error: reportError } = await supabase
+          .from('rider_scout_reports')
+          .select('rider_id')
+          .eq('club_id', forClubId)
+        if (reportError) throw reportError
+        const existing = new Set([excludeId, ...nextOptions.map(option => option.id)])
+        const ids = [...new Set((reports ?? []).map(row => String(row.rider_id ?? '')))]
+          .filter(id => id && !existing.has(id))
+        // Only public identity fields are read for the dropdown; skills always
+        // come from the server's secure, requester-specific profile RPC.
+        for (let offset = 0; offset < ids.length; offset += 100) {
+          const { data: names, error: namesError } = await supabase
+            .from('riders')
+            .select('id, display_name, first_name, last_name')
+            .in('id', ids.slice(offset, offset + 100))
+          if (namesError) throw namesError
+          for (const row of names ?? []) {
+            nextOptions.push({
+              id: row.id,
+              label: row.display_name || [row.first_name, row.last_name].filter(Boolean).join(' ') || t('common.unknown'),
+            })
+          }
+        }
+      }
       setOptions(nextOptions)
     } catch (e: any) {
       setOptions([])
@@ -485,7 +546,7 @@ export default function RiderComparePanel({
     return () => {
       cancelled = true
     }
-  }, [leftRiderId, clubId, initialRightRiderId, t])
+  }, [leftRiderId, clubId, initialRightRiderId, scoutingSafe, t])
 
   useEffect(() => {
     let cancelled = false
@@ -519,7 +580,7 @@ export default function RiderComparePanel({
     return () => {
       cancelled = true
     }
-  }, [selectedRightId, t])
+  }, [selectedRightId, scoutingSafe, t])
 
   const emptyState = !leftRiderId ? (
     <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-6 text-sm text-slate-600">
@@ -539,7 +600,8 @@ export default function RiderComparePanel({
     return SKILL_KEYS.map((entry) => {
       const leftVal = leftRider ? (leftRider[entry.key] as number | null | undefined) : null
       const rightVal = rightRider ? (rightRider[entry.key] as number | null | undefined) : null
-      const classes = diffClasses(leftVal, rightVal)
+      const classes = scoutingSafe && (leftVal == null || rightVal == null)
+        ? diffClasses(null, null) : diffClasses(leftVal, rightVal)
       const leftDiff =
         leftVal == null || rightVal == null ? null : Number(leftVal) - Number(rightVal)
       const rightDiff =
@@ -550,12 +612,14 @@ export default function RiderComparePanel({
         label: t(entry.labelKey),
         leftVal,
         rightVal,
+        leftLabel: leftRider?.metricLabels?.[entry.key],
+        rightLabel: rightRider?.metricLabels?.[entry.key],
         leftDiff,
         rightDiff,
         classes,
       }
     })
-  }, [leftRider, rightRider, t])
+  }, [leftRider, rightRider, scoutingSafe, t])
 
   const maxAbsDiff = useMemo(() => {
     const values = comparisonRows
@@ -718,7 +782,7 @@ export default function RiderComparePanel({
                     className="grid grid-cols-[96px_minmax(180px,1fr)_180px_minmax(180px,1fr)_96px] items-center gap-4 py-3"
                   >
                     <div className={`text-left text-base font-semibold ${row.classes.leftClass}`}>
-                      {displayNum(row.leftVal)}
+                      {row.leftLabel ?? displayNum(row.leftVal)}
                     </div>
 
                     <DiffBar value={row.leftDiff} align="left" />
@@ -730,7 +794,7 @@ export default function RiderComparePanel({
                     <DiffBar value={row.rightDiff} align="right" />
 
                     <div className={`text-right text-base font-semibold ${row.classes.rightClass}`}>
-                      {loadingRight ? t('compare.loading') : displayNum(row.rightVal)}
+                      {loadingRight ? t('compare.loading') : (row.rightLabel ?? displayNum(row.rightVal))}
                     </div>
                   </div>
                 ))}
