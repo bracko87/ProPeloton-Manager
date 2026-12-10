@@ -101,7 +101,21 @@ export default function RestartTeamModal({
 
       if (rpcError) {
         console.error('Failed to restart team', rpcError)
-        setError(t('restartModal.failed'))
+        const message = rpcError.message ?? ''
+        const code = rpcError.code ?? ''
+        const failureKey =
+          /authenticated to restart|jwt expired|invalid jwt/i.test(message) ||
+          ['PGRST301', 'PGRST303', '28000'].includes(code)
+            ? 'restartModal.failedSession'
+            : /cash_balance is managed|cash reconciliation|ledger balance|starter cash profile|insufficient funds/i.test(message)
+              ? 'restartModal.failedFinance'
+              : /no main club found/i.test(message)
+                ? 'access.noActiveClub'
+                : /restart confirmation is invalid/i.test(message)
+                  ? 'restartModal.confirmExact'
+                  : 'restartModal.failed'
+        const diagnosticCode = /^[A-Z0-9]{5,12}$/.test(code) ? ` (${code})` : ''
+        setError(t(failureKey) + diagnosticCode)
         setIsRestarting(false)
         return
       }
