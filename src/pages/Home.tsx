@@ -644,7 +644,7 @@ export default function HomePage(): JSX.Element {
             <img
               src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/transparent%20logo%20hhh.png?v=20261120-header-2"
               alt="ProPeloton Manager"
-              className="h-12 w-auto shrink-0 object-contain sm:h-14 lg:h-16"
+              className="h-12 w-auto shrink-0 object-contain bg-white rounded p-1 sm:h-14 lg:h-16"
             />
             <div className="min-w-0 break-words border-l border-yellow-400/50 pl-4 text-base font-semibold tracking-tight sm:text-xl">ProPeloton Manager</div>
           </div>

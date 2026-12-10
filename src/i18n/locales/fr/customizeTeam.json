@@ -109,7 +109,7 @@
     "previewText": "C'est le maillot qui apparaîtra sur le profil de l'équipe et les écrans de course.",
     "unsaved": "Changements non enregistrés",
     "alt": "Jersey actuel",
-    "fileRules": "Les images URL peuvent être n'importe quelle taille et sont installées dans l'aperçu. Les fichiers téléchargés doivent être JPG, PNG, ou WEBP, max 2 MB et max 512 × 512 px.",
+    "fileRules": "Les images JPG, PNG ou WEBP sont acceptées. L’aperçu adapte l’image sans limite de taille ou de pixels imposée par le jeu.",
     "invalidType": "Seules les images JPG, PNG ou WEBP sont autorisées pour les maillots.",
     "tooLarge": "L'image de Jersey ne doit pas dépasser 2 Mo.",
     "dimensions": "L'image du maillot téléchargé doit être de 512 × 512 px ou plus petite.",

@@ -1,11 +1,13 @@
 import React from 'react'
-import { NavLink } from 'react-router'
+import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 
 export default function NationalAssociationTabs({
   isCoach = false,
+  showGuide = false,
 }: {
   isCoach?: boolean
+  showGuide?: boolean
 }): JSX.Element {
   const { t: navigationT } = useTranslation('navigation')
   const { t: nationsT } = useTranslation('nations')
@@ -20,6 +22,12 @@ export default function NationalAssociationTabs({
 
   return (
     <div className="inline-flex max-w-full flex-nowrap overflow-x-auto rounded-lg border border-gray-100 bg-white p-1 shadow-sm">
+      {showGuide ? (
+        <Link to="/dashboard/manual?section=national-association-world-nations"
+          className="mr-2 inline-flex shrink-0 items-center whitespace-nowrap rounded bg-slate-900 px-3 py-2 text-sm font-semibold text-white hover:bg-slate-800">
+          {nationsT('association.openGuide')}
+        </Link>
+      ) : null}
       <NavLink to="/dashboard/national-association" end className={linkClass}>
         {navigationT('overview')}
       </NavLink>

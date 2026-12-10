@@ -178,7 +178,7 @@ function EquipmentImagePreviewModal({
           </button>
         </div>
 
-        <div className="flex max-h-[75vh] items-center justify-center bg-gray-50 p-6">
+        <div className="flex max-h-[75vh] items-center justify-center bg-white p-6">
           <img
             src={preview.imageUrl}
             alt={preview.title}

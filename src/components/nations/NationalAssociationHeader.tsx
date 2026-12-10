@@ -1,5 +1,4 @@
 import React from 'react'
-import { Link } from 'react-router'
 import { Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import NationalAssociationTabs from './NationalAssociationTabs'
@@ -109,18 +108,8 @@ export default function NationalAssociationHeader({
         </div>
       </div>
 
-        <div className="flex max-w-full flex-col items-end gap-2 self-start">
-          <div className="flex max-w-full flex-wrap items-center justify-end gap-2">
-            {showGuide ? (
-              <Link
-                to="/dashboard/manual?section=national-association-world-nations"
-                className="inline-flex shrink-0 items-center rounded bg-slate-900 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800"
-              >
-                {t('association.openGuide')}
-              </Link>
-            ) : null}
-            <NationalAssociationTabs isCoach={isCoach} />
-          </div>
+        <div className="flex min-w-0 max-w-full flex-col items-end gap-2 self-start">
+          <NationalAssociationTabs isCoach={isCoach} showGuide={showGuide} />
           {onRefresh ? (
             <div className="flex w-full justify-end">
               <button

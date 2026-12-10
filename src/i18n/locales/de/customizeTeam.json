@@ -109,7 +109,7 @@
     "previewText": "Dies ist das Trikot, das auf Teamprofil und Rennbildschirmen erscheinen wird.",
     "unsaved": "Unersparte Änderungen",
     "alt": "Aktuelle Trikot",
-    "fileRules": "URL-Bilder können beliebig groß sein und sind in der Vorschau eingebaut. Hochgeladene Dateien müssen JPG, PNG, oder WEBP, max 2 MB und max 512 × 512 px.",
+    "fileRules": "JPG-, PNG- und WEBP-Bilder werden unterstützt. Die Vorschau passt das Bild ohne spielseitige Größen- oder Pixelbegrenzung an.",
     "invalidType": "Nur JPG, PNG, oder WEBP Bilder sind für Trikots erlaubt.",
     "tooLarge": "Jersey-Bild darf nicht größer als 2 MB sein.",
     "dimensions": "Hochgeladene Trikot-Bild muss 512 × 512 px oder kleiner.",

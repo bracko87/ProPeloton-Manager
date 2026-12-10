@@ -109,7 +109,7 @@
     "previewText": "This is the jersey that will appear on team profile and race screens.",
     "unsaved": "Unsaved changes",
     "alt": "Current jersey",
-    "fileRules": "URL images can be any size and are fitted inside the preview. Uploaded files must be JPG, PNG, or WEBP, max 2 MB and max 512 × 512 px.",
+    "fileRules": "JPG, PNG or WEBP images are supported. Images are fitted inside the preview without a game-imposed size or pixel limit.",
     "invalidType": "Only JPG, PNG, or WEBP images are allowed for jerseys.",
     "tooLarge": "Jersey image must be no larger than 2 MB.",
     "dimensions": "Uploaded jersey image must be 512 × 512 px or smaller.",

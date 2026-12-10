@@ -1,5 +1,6 @@
 name: Saturn - single combined verified Netlify release
 
+# 2026-12-10: request one verified linked release for jersey uploads, flat UI and pending main fixes.
 # First addition to main initiates one linked build. Later code changes do not
 # trigger this workflow automatically; manual operator dispatch remains possible.
 on:

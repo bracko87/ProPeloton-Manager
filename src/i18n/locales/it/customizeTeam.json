@@ -109,7 +109,7 @@
     "previewText": "Questa è la maglia che apparirà sul profilo di squadra e schermate di gara.",
     "unsaved": "Modifiche non salvate",
     "alt": "Maglia corrente",
-    "fileRules": "Le immagini URL possono essere di qualsiasi dimensione e sono installate all'interno dell'anteprima. I file caricati devono essere JPG, PNG o WEBP, max 2 MB e max 512 × 512 px.",
+    "fileRules": "Sono supportate immagini JPG, PNG o WEBP. L’anteprima adatta l’immagine senza limiti di dimensioni o pixel imposti dal gioco.",
     "invalidType": "Solo le immagini JPG, PNG o WEBP sono consentite per le maglie.",
     "tooLarge": "L'immagine del Jersey non deve essere superiore a 2 MB.",
     "dimensions": "L'immagine in maglia caricata deve essere di 512 × 512 px o più piccola.",

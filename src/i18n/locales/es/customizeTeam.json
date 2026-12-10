@@ -109,7 +109,7 @@
     "previewText": "Esta es la camiseta que aparecerá en el perfil del equipo y las pantallas de carreras.",
     "unsaved": "Cambios no guardados",
     "alt": "maillot actual",
-    "fileRules": "Las imágenes URL pueden ser de cualquier tamaño y están instaladas dentro de la vista previa. Los archivos cargados deben ser JPG, PNG, o WEBP, max 2 MB y max 512 × 512 px.",
+    "fileRules": "Se admiten imágenes JPG, PNG o WEBP. La vista previa ajusta la imagen sin límites de tamaño o píxeles impuestos por el juego.",
     "invalidType": "Sólo se permiten imágenes JPG, PNG o WEBP para camisetas.",
     "tooLarge": "La imagen de maillot no debe ser mayor de 2 MB.",
     "dimensions": "La imagen de maillot cargada debe ser 512 × 512 px o menor.",

@@ -848,7 +848,7 @@ function LogoPlaceholder({
     <div
       className={[
         sizeClass,
-        size === 'offer' ? 'bg-white border-0' : 'bg-gray-100 border',
+        size === 'offer' ? 'bg-white border-0' : 'bg-white border',
         'flex items-center justify-center overflow-hidden shrink-0',
       ].join(' ')}
     >
@@ -1584,7 +1584,7 @@ function MainSponsorHero({
               ) : null}
             </div>
 
-            <div className="mt-5 rounded-2xl border bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+            <div className="mt-5 rounded-2xl border bg-white overflow-hidden">
               <div className="h-[320px] md:h-[420px]">
                 {resolvedLogoUrl ? (
                   <img
@@ -1593,7 +1593,7 @@ function MainSponsorHero({
                     className="w-full h-full object-contain p-4 md:p-6"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-gray-100">
+                  <div className="w-full h-full flex items-center justify-center bg-white">
                     <div className="text-7xl md:text-8xl font-semibold text-gray-500">
                       {sponsor.name
                         .split(' ')

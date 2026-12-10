@@ -109,7 +109,7 @@
     "previewText": "Ovo je dres koji će se prikazivati na profilu tima i ekranima trka.",
     "unsaved": "Nesačuvane promene",
     "alt": "Trenutni dres",
-    "fileRules": "Slike sa URL-a mogu biti bilo koje veličine i uklapaju se u pregled. Otpremljeni fajlovi moraju biti JPG, PNG ili WEBP, najviše 2 MB i najviše 512 × 512 px.",
+    "fileRules": "Podržane su JPG, PNG i WEBP slike. Pregled prilagođava sliku bez ograničenja veličine ili piksela koje nameće igra.",
     "invalidType": "Za dresove su dozvoljene samo JPG, PNG ili WEBP slike.",
     "tooLarge": "Slika dresa ne sme biti veća od 2 MB.",
     "dimensions": "Otpremljena slika dresa mora biti 512 × 512 px ili manja.",

@@ -119,8 +119,6 @@ type TeamKitRow = {
 const MAX_FILE_SIZE = 2 * 1024 * 1024 // 2 MB
 const LOGO_BUCKET = 'club-logos'
 
-const MAX_JERSEY_FILE_SIZE = 2 * 1024 * 1024 // 2 MB
-const MAX_JERSEY_DIMENSION = 512
 const DEFAULT_TEAM_KIT_NAME = 'home'
 
 function isValidHexColor(value: string): boolean {
@@ -206,26 +204,12 @@ function validateJerseyUploadFile(file: File): Promise<string | null> {
     return Promise.resolve(appI18n.t('jersey.invalidType', { ns: 'customizeTeam' }))
   }
 
-  if (file.size > MAX_JERSEY_FILE_SIZE) {
-    return Promise.resolve(appI18n.t('jersey.tooLarge', { ns: 'customizeTeam' }))
-  }
-
   return new Promise(resolve => {
     const objectUrl = window.URL.createObjectURL(file)
     const image = new Image()
 
     image.onload = () => {
-      const tooLarge =
-        image.naturalWidth > MAX_JERSEY_DIMENSION ||
-        image.naturalHeight > MAX_JERSEY_DIMENSION
-
       window.URL.revokeObjectURL(objectUrl)
-
-      if (tooLarge) {
-        resolve(appI18n.t('jersey.dimensions', { ns: 'customizeTeam' }))
-        return
-      }
-
       resolve(null)
     }
 
@@ -541,6 +525,20 @@ function KitDesigner({
   const [originalGenericKitUrl, setOriginalGenericKitUrl] = useState<string | null>(null)
   const [jerseyUrlInput, setJerseyUrlInput] = useState('')
   const [kitNotice, setKitNotice] = useState<string | null>(null)
+  const [kitNoticeError, setKitNoticeError] = useState(false)
+  const [preparing, setPreparing] = useState(false)
+  const [pendingJersey, setPendingJersey] = useState<{ file: File; preview: string } | null>(null)
+  const uploadedJersey = useRef<{ file: File; url: string } | null>(null)
+  const saveInFlight = useRef(false)
+
+  useEffect(() => {
+    return () => { if (pendingJersey) URL.revokeObjectURL(pendingJersey.preview) }
+  }, [pendingJersey])
+
+  function showKitNotice(message: string, isError = false): void {
+    setKitNoticeError(isError)
+    setKitNotice(message)
+  }
 
   useEffect(() => {
     let active = true
@@ -549,6 +547,8 @@ function KitDesigner({
       try {
         setLoaded(false)
         setKitNotice(null)
+        setPendingJersey(null)
+        uploadedJersey.current = null
 
         const { data, error } = await supabase
           .from('team_kits')
@@ -611,35 +611,38 @@ function KitDesigner({
   }, [teamId])
 
   async function handleJerseyUpload(event: React.ChangeEvent<HTMLInputElement>): Promise<void> {
-    const file = event.target.files?.[0]
-    if (!file) return
+    const input = event.currentTarget
+    const file = input.files?.[0]
+    input.value = ''
+    if (!file || saveInFlight.current || preparing) return
 
-    const validationError = await validateJerseyUploadFile(file)
-    if (validationError) {
-      setKitNotice(validationError)
-      event.target.value = ''
-      return
-    }
-
+    setPreparing(true)
+    setKitNotice(null)
     try {
-      const previewUrl = await fileToDataUrl(file)
+      const validationError = await validateJerseyUploadFile(file)
+      if (validationError) {
+        showKitNotice(validationError, true)
+        return
+      }
 
+      const preview = URL.createObjectURL(file)
+      setPendingJersey({ file, preview })
+      uploadedJersey.current = null
       setDraftKitConfig({
         version: 1,
         template: 'striped-tshirt',
         mode: 'uploaded_image',
         image_url: null,
-        image_data_url: previewUrl,
+        image_data_url: preview,
         original_generic_image_url: originalGenericKitUrl,
         source: 'customize_team_upload',
       })
-
       setJerseyUrlInput('')
-      setKitNotice(t('jersey.ready'))
-    } catch {
-      setKitNotice(t('jersey.previewFailed'))
+      showKitNotice(t('jersey.ready'))
+    } catch (error) {
+      showKitNotice(error instanceof Error ? error.message : t('jersey.previewFailed'), true)
     } finally {
-      event.target.value = ''
+      setPreparing(false)
     }
   }
 
@@ -654,16 +657,18 @@ function KitDesigner({
       const parsed = new URL(trimmedUrl)
 
       if (!['http:', 'https:'].includes(parsed.protocol)) {
-        setKitNotice(t('jersey.urlProtocol'))
+        showKitNotice(t('jersey.urlProtocol'), true)
         return false
       }
 
       const validationError = await validateRemoteJerseyImage(trimmedUrl)
       if (validationError) {
-        setKitNotice(validationError)
+        showKitNotice(validationError, true)
         return false
       }
 
+      setPendingJersey(null)
+      uploadedJersey.current = null
       setDraftKitConfig({
         version: 1,
         template: 'striped-tshirt',
@@ -674,15 +679,17 @@ function KitDesigner({
         source: 'customize_team_url',
       })
 
-      setKitNotice(t('jersey.urlAccepted'))
+      showKitNotice(t('jersey.urlAccepted'))
       return true
     } catch {
-      setKitNotice(t('jersey.urlInvalid'))
+      showKitNotice(t('jersey.urlInvalid'), true)
       return false
     }
   }
 
   function handleRestoreOriginalJersey(): void {
+    setPendingJersey(null)
+    uploadedJersey.current = null
     const restored = createGenericKitConfig(originalGenericKitUrl)
     setDraftKitConfig(restored)
     setJerseyUrlInput('')
@@ -694,71 +701,87 @@ function KitDesigner({
   }
 
   async function handleApplyJersey(): Promise<void> {
-    let nextConfig = draftKitConfig
-
-    const typedUrl = jerseyUrlInput.trim()
-
-    if (typedUrl && (draftKitConfig.mode !== 'image_url' || draftKitConfig.image_url !== typedUrl)) {
-      const committed = await handleJerseyUrlCommit()
-      if (!committed) return
-
-      nextConfig = {
-        version: 1,
-        template: 'striped-tshirt',
-        mode: 'image_url',
-        image_url: typedUrl,
-        image_data_url: null,
-        original_generic_image_url: originalGenericKitUrl,
-        source: 'customize_team_url',
-      }
-    }
-
+    if (saveInFlight.current || preparing || !loaded) return
+    saveInFlight.current = true
+    setSaving(true)
+    setKitNotice(null)
     try {
-      setSaving(true)
-      setKitNotice(null)
+      let nextConfig = draftKitConfig
+      const typedUrl = jerseyUrlInput.trim()
+      if (typedUrl && (draftKitConfig.mode !== 'image_url' || draftKitConfig.image_url !== typedUrl)) {
+        const committed = await handleJerseyUrlCommit()
+        if (!committed) return
+        nextConfig = {
+          version: 1, template: 'striped-tshirt', mode: 'image_url',
+          image_url: typedUrl, image_data_url: null,
+          original_generic_image_url: originalGenericKitUrl,
+          source: 'customize_team_url',
+        }
+      } else if (pendingJersey) {
+        // Keep the original file in Storage, not a huge base64 JSON database value.
+        let publicUrl = uploadedJersey.current?.file === pendingJersey.file
+          ? uploadedJersey.current.url : null
+        if (!publicUrl) {
+          const { data: auth, error: authError } = await supabase.auth.getUser()
+          if (authError || !auth.user) throw authError ?? new Error(t('jersey.saveFailed'))
+          const ext = pendingJersey.file.type === 'image/png' ? 'png'
+            : pendingJersey.file.type === 'image/webp' ? 'webp' : 'jpg'
+          const path = `${auth.user.id}/jerseys/${teamId}/${crypto.randomUUID()}.${ext}`
+          const bucket = supabase.storage.from(LOGO_BUCKET)
+          const { error: uploadError } = await bucket.upload(path, pendingJersey.file, {
+            upsert: false, contentType: pendingJersey.file.type, cacheControl: '31536000',
+          })
+          if (uploadError) throw uploadError
+          publicUrl = bucket.getPublicUrl(path).data.publicUrl
+          uploadedJersey.current = { file: pendingJersey.file, url: publicUrl }
+        }
+        nextConfig = {
+          ...nextConfig, mode: 'image_url', image_url: publicUrl,
+          image_data_url: null, source: 'customize_team_upload',
+        }
+      }
 
+      if (areKitConfigsEqual(nextConfig, appliedKitConfig)) {
+        showKitNotice(t('jersey.urlAccepted'))
+        return
+      }
       const nextSavedConfig = {
         version: 1,
         template: nextConfig.mode === 'generic_pool' ? 'generic_pool' : 'striped-tshirt',
         mode: nextConfig.mode,
-        image_url:
-          nextConfig.mode === 'generic_pool' || nextConfig.mode === 'image_url'
-            ? nextConfig.image_url
-            : null,
+        image_url: nextConfig.mode === 'generic_pool' || nextConfig.mode === 'image_url' ? nextConfig.image_url : null,
         image_data_url: nextConfig.mode === 'uploaded_image' ? nextConfig.image_data_url : null,
         original_generic_image_url: nextConfig.original_generic_image_url ?? originalGenericKitUrl,
         source: nextConfig.source ?? 'customize_team',
       } satisfies TeamKitConfig
 
       const { data, error } = await supabase.rpc('customize_team_save_home_kit_v1', {
-        p_club_id: teamId,
-        p_config: nextSavedConfig,
+        p_club_id: teamId, p_config: nextSavedConfig,
       })
-
-      setSaving(false)
-
-      if (error) {
-        setKitNotice(t('jersey.saveFailedWithError', { error: error.message }))
-        return
-      }
-
+      if (error) throw error
       const savedRow = (Array.isArray(data) ? data[0] : data) as TeamKitRow | null
-      const normalized = normalizeTeamKitConfig(savedRow?.config ?? nextSavedConfig)
+      if (!savedRow?.config) throw new Error(t('jersey.saveFailed'))
+      const normalized = normalizeTeamKitConfig(savedRow.config)
       const originalUrl = getOriginalGenericKitUrl(normalized) ?? originalGenericKitUrl
-
       setAppliedKitConfig(normalized)
       setDraftKitConfig(normalized)
       setOriginalGenericKitUrl(originalUrl)
       setJerseyUrlInput(normalized.mode === 'image_url' ? normalized.image_url ?? '' : '')
-      await onCustomizationChanged()
-      setKitNotice(
-        customizationAccess?.jersey_change_cost
-          ? t('jersey.savedPaid', { cost: customizationAccess.jersey_change_cost })
-          : t('jersey.savedFree'),
-      )
+      setPendingJersey(null)
+      uploadedJersey.current = null
+      showKitNotice(customizationAccess?.jersey_change_cost
+        ? t('jersey.savedPaid', { cost: customizationAccess.jersey_change_cost })
+        : t('jersey.savedFree'))
+      // A balance refresh failure must not make an already saved jersey look failed.
+      try { await onCustomizationChanged() } catch (refreshError) {
+        console.warn('Jersey saved; customization refresh failed', refreshError)
+      }
     } catch (err) {
+      const message = err && typeof err === 'object' && 'message' in err ? String(err.message) : t('jersey.saveFailed')
+      showKitNotice(t('jersey.saveFailedWithError', { error: message }), true)
+    } finally {
       setSaving(false)
-      setKitNotice(err instanceof Error ? err.message : t('jersey.saveFailed'))
+      saveInFlight.current = false
     }
   }
 
@@ -779,14 +802,15 @@ function KitDesigner({
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm space-y-5">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-5">
         <div className="flex flex-col gap-3 lg:flex-row">
           <label className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-900 shadow-sm cursor-pointer hover:bg-slate-50">
-            <span>{t('jersey.upload')}</span>
+            <span>{preparing ? t('jersey.applying') : t('jersey.upload')}</span>
             <input
               type="file"
               accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
               className="hidden"
+              disabled={saving || preparing || !loaded}
               onChange={handleJerseyUpload}
             />
           </label>
@@ -794,13 +818,11 @@ function KitDesigner({
           <input
             value={jerseyUrlInput}
             onChange={event => setJerseyUrlInput(event.target.value)}
-            onBlur={() => {
-              void handleJerseyUrlCommit()
-            }}
+            disabled={saving || preparing}
             onKeyDown={event => {
               if (event.key === 'Enter') {
                 event.preventDefault()
-                void handleJerseyUrlCommit()
+                void handleApplyJersey()
               }
             }}
             placeholder={t('jersey.urlPlaceholder')}
@@ -812,7 +834,7 @@ function KitDesigner({
             onClick={() => {
               void handleApplyJersey()
             }}
-            disabled={saving}
+            disabled={saving || preparing || !loaded || (!hasUnsavedChanges && jerseyUrlInput.trim() === (appliedKitConfig.mode === 'image_url' ? appliedKitConfig.image_url ?? '' : ''))}
             className="rounded-lg border border-slate-900 bg-slate-900 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving
@@ -823,6 +845,12 @@ function KitDesigner({
           </button>
         </div>
 
+        {kitNotice ? (
+          <div role={kitNoticeError ? 'alert' : 'status'} aria-live={kitNoticeError ? 'assertive' : 'polite'}
+            className={kitNoticeError ? 'rounded border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800' : 'rounded border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800'}>
+            {kitNotice}
+          </div>
+        ) : null}
         <div className="rounded-2xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between gap-3 mb-4">
             <div>
@@ -865,11 +893,7 @@ function KitDesigner({
           {t('jersey.fileRules')}
         </div>
 
-        {kitNotice ? (
-          <div className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
-            {kitNotice}
-          </div>
-        ) : null}
+
       </div>
     </div>
   )
