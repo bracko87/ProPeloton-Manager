@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { supabase } from "../../../lib/supabase";
+import RiderComparePanel from "./RiderComparePanel";
 import RiderShortlistButton from "../../../pages/dashboard/transfers/RiderShortlistButton";
 import RiderPowerProfile from "../../../components/riders/RiderPowerProfile";
 import NationalChampionBadge from "../../../components/riders/NationalChampionBadge";
@@ -23,7 +24,7 @@ import {
   getRiderImageUrl,
 } from "../utils/rider-ui";
 
-type ExternalRiderProfileTab = "overview" | "history";
+type ExternalRiderProfileTab = "overview" | "history" | "compare";
 
 type PremiumStatusRow = {
   is_premium: boolean;
@@ -2996,6 +2997,11 @@ export default function ExternalRiderProfilePage({
           <button type="button" onClick={() => setActiveTab("history")} className={tabButtonClass("history")}>
             <span>{t("tabs.history")}</span>
           </button>
+          {effectiveIsScouted && selectedRider?.id && secureProfile?.clubId ? (
+            <button type="button" onClick={() => setActiveTab("compare")} className={tabButtonClass("compare")}>
+              {t("tabs.compare")}
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -3276,6 +3282,10 @@ export default function ExternalRiderProfilePage({
                 </SectionCard>
               </div>
             </div>
+          )}
+
+          {activeTab === "compare" && effectiveIsScouted && secureProfile?.clubId && (
+            <RiderComparePanel leftRiderId={selectedRider.id} clubId={secureProfile.clubId} scoutingSafe />
           )}
 
           {activeTab === "history" && (
