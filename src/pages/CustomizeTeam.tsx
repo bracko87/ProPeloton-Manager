@@ -687,6 +687,13 @@ function KitDesigner({
     }
   }
 
+  async function handlePreviewJerseyUrl(): Promise<void> {
+    if (preparing || saveInFlight.current) return
+    setPreparing(true)
+    try { await handleJerseyUrlCommit() }
+    finally { setPreparing(false) }
+  }
+
   function handleRestoreOriginalJersey(): void {
     setPendingJersey(null)
     uploadedJersey.current = null
@@ -822,7 +829,7 @@ function KitDesigner({
             onKeyDown={event => {
               if (event.key === 'Enter') {
                 event.preventDefault()
-                void handleApplyJersey()
+                void handlePreviewJerseyUrl()
               }
             }}
             placeholder={t('jersey.urlPlaceholder')}
