@@ -56,6 +56,7 @@ type EquipmentEffectEntry = {
 }
 
 const PAGE_SIZE = 20
+const MARKET_FETCH_SIZE = 200
 
 const terrainRoleOptions: Array<{
   value: EquipmentTerrainRole
@@ -433,6 +434,39 @@ function getTerrainRole(item: EquipmentMarketItem): EquipmentTerrainRole {
   return 'general'
 }
 
+// The RPC sorts the complete category/search result, but does not filter terrain.
+// Exhaust its pages before applying terrain and UI pagination.
+async function fetchFilteredMarketPage(
+  params: Parameters<typeof getEquipmentMarket>[0],
+  terrainRole: EquipmentTerrainRole | '',
+  page: number
+): Promise<{ items: EquipmentMarketItem[]; totalCount: number }> {
+  const allItems: EquipmentMarketItem[] = []
+  let offset = 0
+
+  while (true) {
+    const response = await getEquipmentMarket({
+      ...params,
+      limit: MARKET_FETCH_SIZE,
+      offset,
+    })
+    const batch = response.items ?? []
+    allItems.push(...batch)
+    offset += batch.length
+
+    if (batch.length === 0 || offset >= response.total_count) break
+  }
+
+  const matchingItems = terrainRole
+    ? allItems.filter(item => getTerrainRole(item) === terrainRole)
+    : allItems
+
+  return {
+    items: matchingItems.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE),
+    totalCount: matchingItems.length,
+  }
+}
+
 function getTerrainBadgeClass(item: EquipmentMarketItem): string {
   const role =
     getMetadataString(item.metadata, 'terrain_role') ??
@@ -552,6 +586,8 @@ export default function EquipmentMarketTab({
   const [items, setItems] = useState<EquipmentMarketItem[]>([])
   const [totalCount, setTotalCount] = useState(0)
   const [search, setSearch] = useState('')
+  const [appliedSearch, setAppliedSearch] = useState('')
+  const [refreshVersion, setRefreshVersion] = useState(0)
   const [category, setCategory] = useState<EquipmentCategory>('frame')
   const [terrainRole, setTerrainRole] = useState<EquipmentTerrainRole | ''>('')
   const [sort, setSort] = useState('price_asc')
@@ -569,61 +605,69 @@ export default function EquipmentMarketTab({
   const [comparisonIds, setComparisonIds] = useState<string[]>([])
   const [comparisonExpanded, setComparisonExpanded] = useState(true)
 
-  async function loadMarket(): Promise<void> {
-    setLoading(true)
-    setError(null)
-    setSponsorDiscountsByItemId({})
+  useEffect(() => {
+    let cancelled = false
 
-    try {
-      const response = await getEquipmentMarket({
-        clubId,
-        kind: 'durable',
-        category,
-        search: search || null,
-        sort,
-        limit: PAGE_SIZE,
-        offset: page * PAGE_SIZE,
-      })
-
-      const marketItems = response.items ?? []
-
-      setItems(marketItems)
-      setTotalCount(response.total_count ?? 0)
-
-      const itemIds = marketItems.map(item => item.id)
-
-      if (itemIds.length > 0) {
-        const discounts = (await quoteTechnicalSponsorDiscountsBatch(
-          clubId,
-          itemIds,
-          1
-        )) as Record<string, SponsorDiscountQuote>
-
-        setSponsorDiscountsByItemId(discounts)
-      }
-    } catch (err) {
-      setItems([])
-      setTotalCount(0)
+    async function loadMarket(): Promise<void> {
+      setLoading(true)
+      setError(null)
       setSponsorDiscountsByItemId({})
-      setError(err instanceof Error ? err.message : 'Failed to load equipment market')
-    } finally {
-      setLoading(false)
+
+      try {
+        const response = await fetchFilteredMarketPage(
+          {
+            clubId,
+            kind: 'durable',
+            category,
+            search: appliedSearch || null,
+            sort,
+          },
+          terrainRole,
+          page
+        )
+        if (cancelled) return
+
+        if (page > 0 && page * PAGE_SIZE >= response.totalCount) {
+          setPage(0)
+          return
+        }
+
+        setItems(response.items)
+        setTotalCount(response.totalCount)
+
+        const itemIds = response.items.map(item => item.id)
+        if (itemIds.length > 0) {
+          const discounts = (await quoteTechnicalSponsorDiscountsBatch(
+            clubId,
+            itemIds,
+            1
+          )) as Record<string, SponsorDiscountQuote>
+
+          if (!cancelled) setSponsorDiscountsByItemId(discounts)
+        }
+      } catch (err) {
+        if (cancelled) return
+        setItems([])
+        setTotalCount(0)
+        setSponsorDiscountsByItemId({})
+        setError(err instanceof Error ? err.message : 'Failed to load equipment market')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
     }
+
+    void loadMarket()
+    return () => { cancelled = true }
+  }, [clubId, category, terrainRole, sort, page, appliedSearch, refreshVersion])
+
+  function submitSearch(): void {
+    setAppliedSearch(search.trim())
+    setPage(0)
+    setRefreshVersion(current => current + 1)
   }
 
-  useEffect(() => {
-    void loadMarket()
-  }, [clubId, category, sort, page])
-
-  const filteredItems = useMemo(
-    () =>
-      terrainRole
-        ? items.filter(item => getTerrainRole(item) === terrainRole)
-        : items,
-    [items, terrainRole]
-  )
-
-  const filteredTotalCount = terrainRole ? filteredItems.length : totalCount
+  const filteredItems = items
+  const filteredTotalCount = totalCount
   const totalPages = Math.max(1, Math.ceil(filteredTotalCount / PAGE_SIZE))
 
   const categoryOptions = useMemo(
@@ -699,7 +743,7 @@ export default function EquipmentMarketTab({
         })
       )
       setPurchaseDraft(null)
-      await loadMarket()
+      setRefreshVersion(current => current + 1)
     } catch (err) {
       setError(
         err instanceof Error
@@ -720,8 +764,7 @@ export default function EquipmentMarketTab({
             onChange={event => setSearch(event.target.value)}
             onKeyDown={event => {
               if (event.key === 'Enter') {
-                setPage(0)
-                void loadMarket()
+                submitSearch()
               }
             }}
             placeholder={t('market.searchPlaceholder')}
@@ -778,10 +821,7 @@ export default function EquipmentMarketTab({
 
         <button
           type="button"
-          onClick={() => {
-            setPage(0)
-            void loadMarket()
-          }}
+          onClick={submitSearch}
           className="mt-3 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
           {t('common.search')}
