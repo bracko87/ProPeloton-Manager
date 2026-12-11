@@ -1,8 +1,8 @@
-/** Cinematic race schedule: real yesterday/today/tomorrow events with filter controls. */
+/** Calendar-style race schedule with yesterday/today/tomorrow filters. */
 import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { CalendarDays, ChevronRight, Mountain } from 'lucide-react'
+import { CalendarDays, ChevronRight } from 'lucide-react'
 
 export type HomepageRaceDayItem = {
   id: string
@@ -38,23 +38,21 @@ function RaceCard({ item }: { item: HomepageRaceDayItem }): JSX.Element {
   const href = normalizedHref(item.href)
   const flag = flagUrl(item.countryCode)
   const content = (
-    <div className="group relative flex min-h-[135px] items-center gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-white/95 p-4 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-yellow-400/70 hover:shadow-lg sm:p-5">
-      <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-yellow-400/40 to-transparent" aria-hidden="true" />
-      <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl border border-yellow-400/30 bg-amber-50 text-amber-600" aria-hidden="true">
-        <Mountain size={37} strokeWidth={1.4} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2">
-          {flag && <img src={flag} alt="" className="h-3.5 w-5 shrink-0 rounded-[2px] object-cover" loading="lazy" />}
-          <span className="line-clamp-2 text-base font-semibold leading-5 text-slate-950 group-hover:text-amber-700">{item.title}</span>
-        </span>
-        <span className="mt-2 block text-sm text-slate-600">{item.subtitle}</span>
-        <span className="mt-2 block text-xs font-medium text-amber-700">{item.dateLabel || item.timeLabel}</span>
-      </span>
-      {href && <ChevronRight size={20} className="shrink-0 text-amber-600 transition-transform group-hover:translate-x-1" aria-hidden="true" />}
+    <div className="flex min-w-0 items-center gap-3 rounded-md border border-gray-200 bg-white p-4 text-gray-900 transition-colors hover:border-gray-400">
+      <div className="w-[62px] shrink-0 text-center text-sm font-semibold leading-5 text-black">
+        {item.dateLabel || item.timeLabel}
+      </div>
+      <div aria-hidden="true" className="h-14 w-1 shrink-0 rounded-full bg-green-400" />
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-2 font-medium text-gray-900">
+          {flag && <img src={flag} alt="" className="h-4 w-6 shrink-0 rounded-[2px] object-cover" loading="lazy" />}
+          <span className="break-words group-hover:underline">{item.title}</span>
+        </div>
+        <div className="mt-1 text-xs text-gray-500">{item.subtitle}</div>
+      </div>
     </div>
   )
-  return href ? <Link to={href} className="block min-w-0">{content}</Link> : <div className="min-w-0">{content}</div>
+  return href ? <Link to={href} className="group block min-w-0">{content}</Link> : <div className="min-w-0">{content}</div>
 }
 export default function HomepageRaceDays({ data, loading = false }: {
   data: HomepageRaceDaysData | null
@@ -112,7 +110,7 @@ export default function HomepageRaceDays({ data, loading = false }: {
               </div>
               <div className="space-y-3">
                 {group.items.length ? group.items.slice(0, filter === 'all' ? 3 : 10).map(item => <RaceCard key={item.id} item={item} />) : (
-                  <div className="rounded-2xl border border-dashed border-slate-300 bg-white/90 px-5 py-8 text-sm text-slate-600">{group.empty}</div>
+                  <div className="rounded-md border border-dashed border-slate-300 bg-white/90 px-4 py-4 text-sm text-slate-600">{group.empty}</div>
                 )}
               </div>
             </div>
