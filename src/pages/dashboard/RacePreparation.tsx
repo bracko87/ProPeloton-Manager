@@ -325,6 +325,21 @@ const RACE_PREP_LOCALES: Record<string, string> = {
   ru: "ru-RU",
 };
 
+// Bound individual initial read steps so a stalled request cannot leave the page loading forever.
+async function withRacePrepReadTimeout<T>(request: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      request,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error(racePrepText("screen.loadPageFailed"))), 20000);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
+
 function racePrepText(key: string, options: Record<string, unknown> = {}): string {
   return String(appI18n.t(key, { ns: "racePreparation", ...options }));
 }
@@ -2539,7 +2554,7 @@ export default function RacePreparationPage(): JSX.Element {
     let nextSquadIsDeveloping = false;
 
     if (currentClubId) {
-      const [squadOptionResult, selectableResult] = await Promise.all([
+      const [squadOptionResult, selectableResult] = await withRacePrepReadTimeout(Promise.all([
         loadRacePreparationSquadOptions(currentClubId),
         loadRacePreparationSelectableData(
           currentClubId,
@@ -2547,7 +2562,7 @@ export default function RacePreparationPage(): JSX.Element {
           prepId,
           nextParticipatingClubId,
         ),
-      ]);
+      ]));
 
       setSquadOptions(squadOptionResult);
       setSelectableData(selectableResult);
@@ -2565,7 +2580,7 @@ export default function RacePreparationPage(): JSX.Element {
     }
 
     if (prepId) {
-      const draft = await loadExistingRacePreparationDraft(prepId);
+      const draft = await withRacePrepReadTimeout(loadExistingRacePreparationDraft(prepId));
       setSelectedRiderIds(draft.riderIds);
       setSelectedStaffIds(draft.staffIds);
       setSelectedAssets({
@@ -2599,22 +2614,14 @@ export default function RacePreparationPage(): JSX.Element {
   async function applyNoVisibleAcceptedRaceState(
     resolvedClubId: UUID,
   ): Promise<void> {
-    const [squadOptionResult, selectableResult] = await Promise.all([
-      loadRacePreparationSquadOptions(resolvedClubId),
-      loadRacePreparationSelectableData(
-        resolvedClubId,
-        null,
-        null,
-        resolvedClubId,
-      ),
-    ]);
-
+    // A club without an accepted race cannot prepare a race. Do not fetch
+    // riders, staff, equipment, supplies or squad options until a race is selected.
     setAcceptedRaces([]);
     setSelectedRaceId(null);
-    setSquadOptions(squadOptionResult);
+    setSquadOptions([]);
     setParticipatingClubId(resolvedClubId);
     setPendingParticipatingClubId(null);
-    setSelectableData(selectableResult);
+    setSelectableData(null);
     setSelectedRiderIds([]);
     setSelectedStaffIds([]);
     setTacticalPlannerChoice("sport_director");
@@ -2634,11 +2641,11 @@ export default function RacePreparationPage(): JSX.Element {
     setQuote(null);
 
     try {
-      const resolvedClubId = await resolveCurrentClubId();
+      const resolvedClubId = await withRacePrepReadTimeout(resolveCurrentClubId());
       setClubId(resolvedClubId);
 
       const rawAcceptedResult =
-        await loadAcceptedRacePreparations(resolvedClubId);
+        await withRacePrepReadTimeout(loadAcceptedRacePreparations(resolvedClubId));
 
       /*
        * The first pass does not need the game date to remove cancelled races.
@@ -2672,10 +2679,10 @@ export default function RacePreparationPage(): JSX.Element {
         return;
       }
 
-      let context = await loadRacePreparationContext(
+      let context = await withRacePrepReadTimeout(loadRacePreparationContext(
         resolvedClubId,
         raceToLoad,
-      );
+      ));
 
       /*
        * The selected context contains the authoritative current game date.
@@ -2696,15 +2703,18 @@ export default function RacePreparationPage(): JSX.Element {
           return;
         }
 
-        context = await loadRacePreparationContext(
+        context = await withRacePrepReadTimeout(loadRacePreparationContext(
           resolvedClubId,
           raceToLoad,
-        );
+        ));
       }
 
       setAcceptedRaces(visibleAcceptedResult);
       await applyContext(context, resolvedClubId);
     } catch (error) {
+      // A context may have been partly loaded; never expose a half-ready plan.
+      setTarget(null);
+      setSelectableData(null);
       setErrorMessage(
         error instanceof Error ? localizeRacePrepBackendText(error.message) : racePrepText("screen.loadPageFailed"),
       );
@@ -3428,7 +3438,11 @@ export default function RacePreparationPage(): JSX.Element {
     return (
       <div className="p-6">
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-red-800">
-          {errorMessage}
+          <div>{errorMessage}</div>
+          <button type="button" className="mt-4 rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium hover:bg-red-100" onClick={() => {
+            const raceIdFromUrl = searchParams.get("raceId");
+            void loadPage(isUuid(raceIdFromUrl) ? raceIdFromUrl : null);
+          }}>{t("equipment:common.refresh")}</button>
         </div>
       </div>
     );
