@@ -1486,7 +1486,8 @@ async function fetchCurrentRiderTeamById(
       { p_rider_id: riderId },
     );
 
-    if (!error) {
+    if (error) throw error;
+    {
       const rawPayload = Array.isArray(data) ? data[0] : data;
       const payload =
         rawPayload && typeof rawPayload === "object"
@@ -1543,45 +1544,13 @@ async function fetchCurrentRiderTeamById(
       }
     }
   } catch (error) {
-    console.warn(
-      "Current-team RPC failed for external rider; using direct fallback:",
-      error,
-    );
-  }
-
-  try {
-    const { data: riderRow, error: riderError } = await supabase
-      .from("riders")
-      .select("club_id")
-      .eq("id", riderId)
-      .maybeSingle();
-
-    if (riderError) throw riderError;
-
-    const clubId = normalizeString(riderRow?.club_id);
-    if (!clubId) return null;
-
-    const { data: clubRow, error: clubError } = await supabase
-      .from("clubs")
-      .select("id, name, logo_path")
-      .eq("id", clubId)
-      .maybeSingle();
-
-    if (clubError) throw clubError;
-    if (!clubRow) return null;
-
-    return {
-      clubId,
-      teamName: normalizeString(clubRow.name) ?? "Current Team",
-      logoUrl: normalizeString(clubRow.logo_path),
-    };
-  } catch (error) {
-    console.warn(
-      "Direct current-team lookup failed for external rider:",
-      error,
-    );
+    console.warn("Current-team RPC failed for external rider:", error);
     return null;
   }
+
+  // found:false is a valid response for a rider without a club.
+  // Never query riders.club_id: membership belongs to club_riders.
+  return null;
 }
 
 async function fetchActivePremiumBidForRider(
