@@ -1855,6 +1855,7 @@ function RichRiderPerformanceAnalysisPage({
   seasonOverview,
   seasonStats,
   recentRaces,
+  recentRacesUnavailable,
   monthlyPointsHistory,
   recentTrainingSessions,
   skillProgressHistory,
@@ -1875,6 +1876,7 @@ function RichRiderPerformanceAnalysisPage({
   seasonOverview: RiderSeasonOverview
   seasonStats: RiderSeasonStatsBox
   recentRaces: RiderRecentRaceRow[]
+  recentRacesUnavailable: boolean
   monthlyPointsHistory: RiderMonthlyPointsRow[]
   recentTrainingSessions: RiderTrainingSessionPoint[]
   skillProgressHistory: RiderSkillProgressPoint[]
@@ -2232,7 +2234,7 @@ function RichRiderPerformanceAnalysisPage({
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <AnalysisMetric
               label={rp('ownedAnalysis.racesUsed')}
-              value={String(recentRaces.length)}
+              value={recentRacesUnavailable ? '—' : String(recentRaces.length)}
               note={rp('ownedAnalysis.latestResults')}
             />
             <AnalysisMetric
@@ -2247,7 +2249,7 @@ function RichRiderPerformanceAnalysisPage({
             />
             <AnalysisMetric
               label={rp('ownedAnalysis.recentPoints')}
-              value={String(totalRecentPoints)}
+              value={recentRacesUnavailable ? '—' : String(totalRecentPoints)}
               note={rp('ownedAnalysis.fromLoadedRaces')}
             />
           </div>
@@ -2310,7 +2312,7 @@ function RichRiderPerformanceAnalysisPage({
             </>
           ) : (
             <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
-              {rp('ownedAnalysis.noRecentData')}
+              {rp(recentRacesUnavailable ? 'common.unavailable' : 'ownedAnalysis.noRecentData')}
             </div>
           )}
         </AnalysisCard>
@@ -2364,7 +2366,11 @@ function RichRiderPerformanceAnalysisPage({
               </div>
             </div>
 
-            {monthlyCareerTrendSeries.length > 0 ? (
+            {monthlyPointsHistory.length === 0 ? (
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
+                {rp('common.unavailable')}
+              </div>
+            ) : monthlyCareerTrendSeries.length > 0 ? (
               <MultiLineTrendChart
                 series={monthlyCareerTrendSeries}
                 labels={monthlyCareerTrendLabels}
@@ -2695,11 +2701,13 @@ function RichRiderPerformanceAnalysisPage({
             <AnalysisMetric
               label={rp('owned.recentRacing')}
               value={
-                averageFinish == null
+                recentRacesUnavailable
+                  ? rp('common.unavailable')
+                  : averageFinish == null
                   ? rp('owned.noSample')
                   : rp('ownedAnalysis.averagePositionValue', { value: averageFinish })
               }
-              note={rp('ownedAnalysis.racesUsedNote', {
+              note={recentRacesUnavailable ? '—' : rp('ownedAnalysis.racesUsedNote', {
                 count: Math.min(recentRaces.length, 5),
               })}
             />
@@ -3900,21 +3908,6 @@ function normalizeLastTwelveMonthPointRows(
   return buckets
 }
 
-function buildMonthlyPointsFromRecentRaces(
-  races: RiderRecentRaceRow[],
-  gameDate?: string | null,
-): RiderMonthlyPointsRow[] {
-  return normalizeLastTwelveMonthPointRows(
-    races.map((race) => ({
-      race_end_date: race.race_end_date ?? race.race_date ?? race.race_start_date,
-      international_points: race.ci_points ?? 0,
-      sprint_points: 0,
-      climb_points: 0,
-    })),
-    gameDate,
-  )
-}
-
 async function fetchRiderLastTwelveMonthPointsById(
   riderId: string,
   gameDate?: string | null,
@@ -3933,8 +3926,9 @@ async function fetchRiderLastTwelveMonthPointsById(
       })
       return null
     }
-    if (!Array.isArray(data)) return null
-    return normalizeLastTwelveMonthPointRows(data, gameDate)
+    if (!Array.isArray(data) || data.length !== 12 || data.some((row) => !row?.month_start)) return null
+    // The RPC owns the game-calendar month axis, including when the game date is still loading.
+    return normalizeLastTwelveMonthPointRows(data, data[data.length - 1].month_start)
   } catch {
     return null
   }
@@ -3985,36 +3979,14 @@ async function fetchRiderLastFiveRacesById(riderId: string): Promise<RiderRecent
       })
       .slice(0, 5)
 
-  try {
-    const { data, error } = await supabase.rpc('get_rider_last_five_races', {
-      p_rider_id: riderId,
-      p_limit: 5,
-    })
-    if (!error && Array.isArray(data) && data.length > 0) return normalizeRows(data)
-  } catch {
-    // fallback below
-  }
-
-  for (const tableName of [
-    'v_rider_recent_results',
-    'rider_race_results',
-    'race_results',
-    'v_rider_results',
-  ]) {
-    try {
-      const { data, error } = await supabase
-        .from(tableName)
-        .select('*')
-        .eq('rider_id', riderId)
-        .order('race_date', { ascending: false })
-        .limit(5)
-      if (!error && Array.isArray(data) && data.length > 0) return normalizeRows(data)
-    } catch {
-      // try next source
-    }
-  }
-
-  return []
+  const { data, error } = await supabase.rpc('get_rider_last_five_races', {
+    p_rider_id: riderId,
+    p_limit: 5,
+  })
+  if (error) throw new Error(error.message)
+  if (!Array.isArray(data)) throw new Error('Invalid recent race results response')
+  // An empty result is a successful response for a rider who has not raced.
+  return normalizeRows(data)
 }
 
 async function fetchRiderCareerHonoursById(riderId: string): Promise<RiderCareerHonourRow[]> {
@@ -4531,6 +4503,7 @@ export default function RiderProfilePage({
   const [seasonOverview, setSeasonOverview] = useState<RiderSeasonOverview>({ points: 0, podiums: 0, jerseys: 0 })
   const [seasonStats, setSeasonStats] = useState<RiderSeasonStatsBox>({ races: 0, wins: 0, podiums: 0, top10: 0, points: 0 })
   const [recentRaces, setRecentRaces] = useState<RiderRecentRaceRow[]>([])
+  const [recentRacesUnavailable, setRecentRacesUnavailable] = useState(false)
   const [monthlyPointsHistory, setMonthlyPointsHistory] = useState<RiderMonthlyPointsRow[]>([])
   const [careerHonours, setCareerHonours] = useState<RiderCareerHonourRow[]>([])
   const [raceSharpness, setRaceSharpness] = useState<RiderRaceSharpnessUiRow | null>(null)
@@ -4850,6 +4823,8 @@ export default function RiderProfilePage({
       setSeasonOverview({ points: 0, podiums: 0, jerseys: 0 })
       setSeasonStats({ races: 0, wins: 0, podiums: 0, top10: 0, points: 0 })
       setRecentRaces([])
+      setRecentRacesUnavailable(false)
+      setMonthlyPointsHistory([])
       setRaceSharpness(null)
       setImageUrlInput('')
       setImageSaveMessage(null)
@@ -4914,9 +4889,11 @@ export default function RiderProfilePage({
       const loadedRaces = racesResult.status === 'fulfilled' ? racesResult.value : []
       if (overviewResult.status === 'fulfilled') setSeasonOverview(overviewResult.value)
       if (statsResult.status === 'fulfilled') setSeasonStats(statsResult.value)
-      if (racesResult.status === 'fulfilled') setRecentRaces(loadedRaces)
+      setRecentRaces(loadedRaces)
+      setRecentRacesUnavailable(racesResult.status === 'rejected')
       const authoritativeMonthlyPoints = monthlyPointsResult.status === 'fulfilled' ? monthlyPointsResult.value : null
-      setMonthlyPointsHistory(authoritativeMonthlyPoints ?? buildMonthlyPointsFromRecentRaces(loadedRaces, gameDate))
+      // Do not turn a failed twelve-month request into misleading zero or five-race totals.
+      setMonthlyPointsHistory(authoritativeMonthlyPoints ?? [])
       if (sharpnessResult.status === 'fulfilled') setRaceSharpness(sharpnessResult.value)
       if (honoursResult.status === 'fulfilled') setCareerHonours(honoursResult.value)
       setOverviewLoading(false)
@@ -5750,7 +5727,7 @@ export default function RiderProfilePage({
                 </SectionCard>
 
                 <SectionCard title={t('ownedProfile.lastFiveRaces')} subtitle={t('ownedProfile.lastFiveSubtitle')}>
-                  {overviewLoading ? <div className="text-sm text-slate-500">{t('ownedProfile.loadingRecentRaces')}</div> : recentRaces.length === 0 ? <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{t('ownedProfile.noRecentRaces')}</div> : (
+                  {overviewLoading ? <div className="text-sm text-slate-500">{t('ownedProfile.loadingRecentRaces')}</div> : recentRacesUnavailable ? <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{t('common.unavailable')}</div> : recentRaces.length === 0 ? <div className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">{t('ownedProfile.noRecentRaces')}</div> : (
                     <div className="space-y-1.5">
                       {recentRaces.map((race, index) => {
                         const dateLabel = formatRecentRaceDateRange(race)
@@ -5910,7 +5887,7 @@ export default function RiderProfilePage({
                       </Link>
                     </div>
                   </SectionCard>
-                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} skillProgressHistory={skillProgressHistory} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
+                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} skillProgressHistory={skillProgressHistory} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
                 </>
               )}
             </div>
