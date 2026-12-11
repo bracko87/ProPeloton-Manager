@@ -1078,6 +1078,15 @@ export default function HomePage(): JSX.Element {
                 >
                   Arena Top100
                 </a>
+                <a
+                  href="https://www.browsergameradar.com/vote/propeloton-manager"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Vote for ProPeloton Manager on Browser Game Radar"
+                  className="inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded border border-yellow-400/40 px-1.5 py-1 text-[11px] font-semibold text-yellow-300 hover:text-yellow-200"
+                >
+                  Browser Game Radar
+                </a>
               </div>
             </div>
           </div>
