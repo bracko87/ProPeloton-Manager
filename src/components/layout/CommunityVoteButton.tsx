@@ -34,6 +34,192 @@ const selfConfirmation:Record<string,string> = {
  fr:'Autodéclaration dans le jeu, non vérifiée par le site.',
  ru:'Самоподтверждение в игре, без проверки сайтом.'
 }
+const challengeCopy = {
+  "en": {
+    "heading": "Voting Challenge",
+    "rules": "Complete each eligible website before 00:00 UTC. Confirm only votes you actually completed and follow each website’s rules. Missing a day resets both streaks and cancels pending Coins. Secured rewards remain unless abuse is confirmed.",
+    "consent": "Accept the rules once to activate your challenge.",
+    "accept": "I accept — activate challenge",
+    "accepted": "Participation rules accepted · Challenge active",
+    "suspended": "Participation suspended.",
+    "retry": "Unable to activate. Please try again.",
+    "pending": "Pending",
+    "secured": "Secured this month",
+    "daily": "Completed today",
+    "day": "Day",
+    "weekly": "10 Coins secured after seven completed days. Pending rewards are cancelled if a day is missed.",
+    "monthly": "30-day challenge",
+    "days": "days",
+    "total": "45 Coins total + 10 days of limited Premium after 30 consecutive days.",
+    "confirm": "Confirm completed vote",
+    "completed": "Completed today",
+    "start": "Start vote",
+    "error": "Unable to process confirmation. Please try again.",
+    "dailyLimit": "One completion per UTC day",
+    "cooldown": "Follow the website’s voting interval"
+  },
+  "de": {
+    "heading": "Abstimmungs-Challenge",
+    "rules": "Schließe jede berechtigte Website vor 00:00 UTC ab. Bestätige nur tatsächlich abgegebene Stimmen und beachte die Regeln der Websites. Ein verpasster Tag setzt beide Serien zurück und löscht vorgemerkte Coins. Gesicherte Belohnungen bleiben außer bei nachgewiesenem Missbrauch erhalten.",
+    "consent": "Akzeptiere einmalig die Regeln, um die Challenge zu aktivieren.",
+    "accept": "Ich akzeptiere — Challenge aktivieren",
+    "accepted": "Teilnahmeregeln akzeptiert · Challenge aktiv",
+    "suspended": "Teilnahme gesperrt.",
+    "retry": "Aktivierung fehlgeschlagen. Bitte erneut versuchen.",
+    "pending": "Vorgemerkt",
+    "secured": "Diesen Monat gesichert",
+    "daily": "Heute abgeschlossen",
+    "day": "Tag",
+    "weekly": "10 Coins nach sieben abgeschlossenen Tagen gesichert. Bei einem verpassten Tag verfallen vorgemerkte Coins.",
+    "monthly": "30-Tage-Challenge",
+    "days": "Tage",
+    "total": "45 Coins insgesamt + 10 Tage eingeschränktes Premium nach 30 aufeinanderfolgenden Tagen.",
+    "confirm": "Abgegebene Stimme bestätigen",
+    "completed": "Heute abgeschlossen",
+    "start": "Abstimmung starten",
+    "error": "Bestätigung fehlgeschlagen. Bitte erneut versuchen.",
+    "dailyLimit": "Ein Abschluss pro UTC-Tag",
+    "cooldown": "Beachte das Abstimmungsintervall der Website"
+  },
+  "sr": {
+    "heading": "Izazov glasanja",
+    "rules": "Završi glasanje na svakom prihvatljivom sajtu pre 00:00 UTC. Potvrdi samo stvarno date glasove i poštuj pravila sajtova. Propušten dan poništava oba niza i Coins na čekanju. Osigurane nagrade ostaju osim kod potvrđene zloupotrebe.",
+    "consent": "Prihvati pravila jednom da aktiviraš izazov.",
+    "accept": "Prihvatam — aktiviraj izazov",
+    "accepted": "Pravila prihvaćena · Izazov aktivan",
+    "suspended": "Učešće je suspendovano.",
+    "retry": "Aktivacija nije uspela. Pokušaj ponovo.",
+    "pending": "Na čekanju",
+    "secured": "Osigurano ovog meseca",
+    "daily": "Završeno danas",
+    "day": "Dan",
+    "weekly": "10 Coins je osigurano nakon sedam završenih dana. Propušten dan poništava Coins na čekanju.",
+    "monthly": "30-dnevni izazov",
+    "days": "dana",
+    "total": "Ukupno 45 Coins + 10 dana ograničenog Premiuma nakon 30 uzastopnih dana.",
+    "confirm": "Potvrdi završeno glasanje",
+    "completed": "Završeno danas",
+    "start": "Započni glasanje",
+    "error": "Potvrda nije uspela. Pokušaj ponovo.",
+    "dailyLimit": "Jednom po UTC danu",
+    "cooldown": "Poštuj interval glasanja sajta"
+  },
+  "hr": {
+    "heading": "Izazov glasanja",
+    "rules": "Završi glasanje na svakoj prihvatljivoj stranici prije 00:00 UTC. Potvrdi samo stvarno dane glasove i poštuj pravila stranica. Propušten dan poništava oba niza i Coins na čekanju. Osigurane nagrade ostaju osim kod potvrđene zlouporabe.",
+    "consent": "Prihvati pravila jednom za aktivaciju izazova.",
+    "accept": "Prihvaćam — aktiviraj izazov",
+    "accepted": "Pravila prihvaćena · Izazov aktivan",
+    "suspended": "Sudjelovanje je obustavljeno.",
+    "retry": "Aktivacija nije uspjela. Pokušaj ponovno.",
+    "pending": "Na čekanju",
+    "secured": "Osigurano ovaj mjesec",
+    "daily": "Završeno danas",
+    "day": "Dan",
+    "weekly": "10 Coins osigurano je nakon sedam završenih dana. Propušten dan poništava Coins na čekanju.",
+    "monthly": "30-dnevni izazov",
+    "days": "dana",
+    "total": "Ukupno 45 Coins + 10 dana ograničenog Premiuma nakon 30 uzastopnih dana.",
+    "confirm": "Potvrdi završeno glasanje",
+    "completed": "Završeno danas",
+    "start": "Započni glasanje",
+    "error": "Potvrda nije uspjela. Pokušaj ponovno.",
+    "dailyLimit": "Jednom po UTC danu",
+    "cooldown": "Poštuj interval glasanja stranice"
+  },
+  "es": {
+    "heading": "Desafío de votación",
+    "rules": "Completa cada sitio elegible antes de las 00:00 UTC. Confirma únicamente los votos que realmente emitiste y respeta las reglas de cada sitio. Omitir un día reinicia ambas rachas y cancela las Coins pendientes. Las recompensas aseguradas se conservan salvo abuso confirmado.",
+    "consent": "Acepta las reglas una vez para activar el desafío.",
+    "accept": "Acepto — activar desafío",
+    "accepted": "Reglas aceptadas · Desafío activo",
+    "suspended": "Participación suspendida.",
+    "retry": "No se pudo activar. Inténtalo de nuevo.",
+    "pending": "Pendientes",
+    "secured": "Aseguradas este mes",
+    "daily": "Completado hoy",
+    "day": "Día",
+    "weekly": "10 Coins aseguradas tras siete días completados. Si omites un día, se cancelan las Coins pendientes.",
+    "monthly": "Desafío de 30 días",
+    "days": "días",
+    "total": "45 Coins en total + 10 días de Premium limitado tras 30 días consecutivos.",
+    "confirm": "Confirmar voto emitido",
+    "completed": "Completado hoy",
+    "start": "Iniciar voto",
+    "error": "No se pudo confirmar. Inténtalo de nuevo.",
+    "dailyLimit": "Una confirmación por día UTC",
+    "cooldown": "Respeta el intervalo de votación del sitio"
+  },
+  "it": {
+    "heading": "Sfida di voto",
+    "rules": "Completa ogni sito idoneo prima delle 00:00 UTC. Conferma solo i voti effettivamente espressi e rispetta le regole dei siti. Saltare un giorno azzera entrambe le serie e annulla i Coins in sospeso. I premi acquisiti restano salvo abuso accertato.",
+    "consent": "Accetta le regole una volta per attivare la sfida.",
+    "accept": "Accetto — attiva sfida",
+    "accepted": "Regole accettate · Sfida attiva",
+    "suspended": "Partecipazione sospesa.",
+    "retry": "Attivazione non riuscita. Riprova.",
+    "pending": "In sospeso",
+    "secured": "Acquisiti questo mese",
+    "daily": "Completato oggi",
+    "day": "Giorno",
+    "weekly": "10 Coins acquisiti dopo sette giorni completati. Saltare un giorno annulla i Coins in sospeso.",
+    "monthly": "Sfida di 30 giorni",
+    "days": "giorni",
+    "total": "45 Coins totali + 10 giorni di Premium limitato dopo 30 giorni consecutivi.",
+    "confirm": "Conferma voto espresso",
+    "completed": "Completato oggi",
+    "start": "Avvia voto",
+    "error": "Conferma non riuscita. Riprova.",
+    "dailyLimit": "Una conferma per giorno UTC",
+    "cooldown": "Rispetta l’intervallo di voto del sito"
+  },
+  "fr": {
+    "heading": "Défi de vote",
+    "rules": "Termine chaque site éligible avant 00 h 00 UTC. Confirme uniquement les votes réellement effectués et respecte les règles des sites. Un jour manqué réinitialise les deux séries et annule les Coins en attente. Les récompenses acquises sont conservées sauf abus confirmé.",
+    "consent": "Accepte les règles une fois pour activer le défi.",
+    "accept": "J’accepte — activer le défi",
+    "accepted": "Règles acceptées · Défi actif",
+    "suspended": "Participation suspendue.",
+    "retry": "Activation impossible. Réessaie.",
+    "pending": "En attente",
+    "secured": "Acquis ce mois-ci",
+    "daily": "Terminé aujourd’hui",
+    "day": "Jour",
+    "weekly": "10 Coins acquis après sept jours terminés. Un jour manqué annule les Coins en attente.",
+    "monthly": "Défi de 30 jours",
+    "days": "jours",
+    "total": "45 Coins au total + 10 jours de Premium limité après 30 jours consécutifs.",
+    "confirm": "Confirmer le vote effectué",
+    "completed": "Terminé aujourd’hui",
+    "start": "Commencer le vote",
+    "error": "Confirmation impossible. Réessaie.",
+    "dailyLimit": "Une confirmation par jour UTC",
+    "cooldown": "Respecte l’intervalle de vote du site"
+  },
+  "ru": {
+    "heading": "Испытание голосования",
+    "rules": "Завершайте голосование на каждом подходящем сайте до 00:00 UTC. Подтверждайте только действительно отданные голоса и соблюдайте правила сайтов. Пропущенный день обнуляет обе серии и отменяет ожидающие Coins. Полученные награды сохраняются, кроме случаев подтверждённых нарушений.",
+    "consent": "Примите правила один раз для активации испытания.",
+    "accept": "Принимаю — активировать испытание",
+    "accepted": "Правила приняты · Испытание активно",
+    "suspended": "Участие приостановлено.",
+    "retry": "Не удалось активировать. Повторите попытку.",
+    "pending": "Ожидают",
+    "secured": "Получено за месяц",
+    "daily": "Сегодня завершено",
+    "day": "День",
+    "weekly": "10 Coins начисляются после семи завершённых дней. Пропуск дня отменяет ожидающие Coins.",
+    "monthly": "Испытание на 30 дней",
+    "days": "дней",
+    "total": "Всего 45 Coins + 10 дней ограниченного Premium после 30 дней подряд.",
+    "confirm": "Подтвердить отданный голос",
+    "completed": "Сегодня завершено",
+    "start": "Начать голосование",
+    "error": "Не удалось подтвердить. Повторите попытку.",
+    "dailyLimit": "Одно подтверждение в день UTC",
+    "cooldown": "Соблюдайте интервал голосования сайта"
+  }
+} as Record<string,Record<string,string>>
 const unavailableSites = new Set(['Web Game Charts'])
 const publicationCopy: Record<string,[string,string,string,string]> = {
  en:['Not yet published','Listing not confirmed','Unavailable','Rate game · no reward'],
@@ -68,7 +254,7 @@ const labels: Record<string, [string,string,string,string]> = {
 }
 
 // Display-only proposed rates; never authorize a wallet credit from this catalog.
-const hours: Record<string, number> = {'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12,'Browser Game Radar':24}
+const hours: Record<string, number> = {'Vote4Us':24,'WebGameJp':24,'BrowserMMORPG':24,'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12,'Browser Game Radar':24}
 const weeklyCopy: Record<string,[string,string,string]> = {
  en:['Weekly reward limit','Verified votes across all sites','Resets Monday at 00:00 UTC'],
  de:['Wöchentliches Belohnungslimit','Bestätigte Stimmen auf allen Seiten','Reset montags um 00:00 UTC'],
@@ -110,6 +296,7 @@ export default function CommunityVoteButton() {
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase().split('-')[0]
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
+  const c=challengeCopy[lang] || challengeCopy.en
   
   const publication=publicationCopy[lang] || publicationCopy.en
   const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
@@ -133,7 +320,7 @@ export default function CommunityVoteButton() {
       const {data,error}=await supabase.functions.invoke('community-vote-claim',{body:{action:'start',provider:providerIds[name]}})
       if(error||data?.status!=='started')throw Error('start')
       setIntents(prev=>({...prev,[name]:data}))
-    }catch{setVoteError(d[4])}finally{setRemoteBusy(false)}
+    }catch{setVoteError(c.error)}finally{setRemoteBusy(false)}
   }
   const claimRemote=async(name:string)=>{
     const intent=intents[name];if(!intent||remoteBusy)return
@@ -143,7 +330,7 @@ export default function CommunityVoteButton() {
       if(error||!['self_confirmed','duplicate','daily_limit'].includes(data?.status))throw Error('claim')
       setIntents(prev=>{const next={...prev};delete next[name];return next})
       await refreshRemote()
-    }catch{setVoteError(d[4])}finally{setRemoteBusy(false)}
+    }catch{setVoteError(c.error)}finally{setRemoteBusy(false)}
   }
   const ready=!!remote&&remote.providers?.length===6
   const [knownOnly,setKnownOnly]=useState(false)
@@ -164,17 +351,17 @@ export default function CommunityVoteButton() {
       </div>
       <div className="space-y-4 p-4 sm:p-7">
         <section className="rounded-xl border bg-white p-4">
-          <h3 className="font-semibold">Voting Challenge</h3>
-          <p className="mt-1 text-sm text-slate-600">Complete every eligible website each day before 00:00 UTC. Opening a link is not a completed vote. Follow each website's rules; false confirmations or manipulation may result in suspension. Missing a required vote resets both streaks and cancels pending Coins. Previously secured rewards remain unless abuse is confirmed.</p>
+          <h3 className="font-semibold">{c.heading}</h3>
+          <p className="mt-1 text-sm text-slate-600">{c.rules}</p>
           {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is a separate monthly rating.</p>
-          {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>I accept — activate challenge</button></div>:<p className="mt-3 text-sm text-green-700" role="status">✓ Participation rules accepted · Challenge active</p>}
+          {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">{c.consent}</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>{c.accept}</button></div>:<p className="mt-3 text-sm text-green-700" role="status">{c.accepted}</p>}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
-          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote&&ready?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">Participation suspended.</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">Participation rules accepted · Challenge active</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">I accept — activate challenge</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">Unable to activate. Please try again.</p>}<div className="text-sm">Pending: {remote.pendingCoins} Coins · Secured this month: {remote.monthlyPaid} Coins · Completed today: {remote.completed.length}</div></div>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
-          <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${(localTest?sim.cycle:remote?.cycle??0)>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>Day {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
-          <p className="mt-2 text-xs text-slate-600">10 Coins secured after seven completed days. Pending rewards are cancelled if a day is missed.</p>
-          <div className="mt-4 text-sm">30-day challenge: {localTest?sim.streak:remote?.streak??0} / 30 days</div>
+          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote&&ready?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">{c.suspended}</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">{c.accepted}</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">{c.consent}</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">{c.accept}</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">{c.retry}</p>}<div className="text-sm">{c.pending}: {remote.pendingCoins} Coins · {c.secured}: {remote.monthlyPaid} Coins · {c.daily}: {remote.completed.length} / 6</div></div>:<p className="mt-2 text-sm text-amber-800">{note}</p>}
+          <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${(localTest?sim.cycle:remote?.cycle??0)>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>{c.day} {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
+          <p className="mt-2 text-xs text-slate-600">{c.weekly}</p>
+          <div className="mt-4 text-sm">{c.monthly}: {localTest?sim.streak:remote?.streak??0} / 30 {c.days}</div>
           <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${(localTest?sim.streak:remote?.streak??0)/30*100}%`}}/></div>
-          <p className="mt-2 text-sm">45 Coins total + 10 days of limited Premium after 30 consecutive days.</p>
+          <p className="mt-2 text-sm">{c.total}</p>
           {localTest&&<button type="button" className="mt-2 text-xs underline" onClick={()=>setSim(prev=>({...initialSimulation(),accepted:prev.accepted}))}>Reset local test progress</button>}
         </section>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white p-4">
@@ -189,7 +376,7 @@ export default function CommunityVoteButton() {
         {ready&&<button type="button" onClick={()=>void refreshRemote()} className="rounded-lg border bg-white px-3 py-2 text-sm">{d[9]}</button>}
         <div className="space-y-2">
           {sites.filter(([name])=>!knownOnly||hours[name]).map(([name,url])=>{
-            const interval=hours[name]
+            
             const unavailable=unavailableSites.has(name)
             const provider=remote?.providers?.find(p=>p.provider===providerIds[name])
             const active=ready&&remote?.enrolled&&!remote.suspended&&!!provider&&provider.self_claim_allowed
@@ -200,8 +387,8 @@ export default function CommunityVoteButton() {
             return <article key={name} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto] ${unavailable?"bg-slate-100 opacity-60 grayscale":"bg-white"}`}>
               <SiteIcon url={url} name={name}/>
               <div className="min-w-0"><h3 className="font-semibold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{unavailable?(name==='Web Game Charts'?publication[0]:publication[1]):ratingOnly?publication[3]:localTest ? "Local test · one completion per UTC day" : provider?.self_claim_allowed ? (selfConfirmation[lang]||selfConfirmation.en) : d[4]}</div></div>
-              {unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 rounded-lg border px-3 py-2 text-sm font-semibold sm:col-start-5">{publication[3]} <ExternalLink size={14} className="inline"/></a>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-semibold text-green-700">Completed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'Confirm completed vote'}</button>:simulationOnly?<button type="button" disabled={!sim.accepted} onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={e=>{if(!sim.accepted){e.preventDefault();return}const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">{d[5]}<ExternalLink size={15}/></a>}</div> : completed?<span className="col-start-3 row-start-1 text-sm text-green-700 sm:col-start-5" aria-label="Completed">✓</span>:active?<div className="col-start-3 row-start-1 space-y-1 sm:col-start-5">{validIntent?<><a href={url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border px-3 py-2 text-sm">{d[5]} <ExternalLink size={14} className="inline"/></a>{provider?.self_claim_allowed?<button type="button" disabled={remoteBusy||now<Date.parse(intent.claim_after)} onClick={()=>void claimRemote(name)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm disabled:opacity-50">{now<Date.parse(intent.claim_after)?Math.ceil((Date.parse(intent.claim_after)-now)/1000)+'s':'Confirm completed vote'}</button>:<button type="button" onClick={()=>void refreshRemote()} className="rounded-lg border px-3 py-2 text-sm">{d[9]}</button>}</>:<button type="button" disabled={remoteBusy} onClick={()=>void startRemote(name)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm">{d[5]}</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
-              <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
+              {unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 rounded-lg border px-3 py-2 text-sm font-semibold sm:col-start-5">{publication[3]} <ExternalLink size={14} className="inline"/></a>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-semibold text-green-700">{c.completed}</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':c.confirm}</button>:simulationOnly?<button type="button" disabled={!sim.accepted} onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={e=>{if(!sim.accepted){e.preventDefault();return}const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">{d[5]}<ExternalLink size={15}/></a>}</div> : completed?<span className="col-start-3 row-start-1 text-sm text-green-700 sm:col-start-5" aria-label={c.completed}>✓</span>:active?<div className="col-start-3 row-start-1 space-y-1 sm:col-start-5">{validIntent?<><a href={url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border px-3 py-2 text-sm">{d[5]} <ExternalLink size={14} className="inline"/></a>{provider?.self_claim_allowed?<button type="button" disabled={remoteBusy||now<Date.parse(intent.claim_after)} onClick={()=>void claimRemote(name)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm disabled:opacity-50">{now<Date.parse(intent.claim_after)?Math.ceil((Date.parse(intent.claim_after)-now)/1000)+'s':c.confirm}</button>:<button type="button" onClick={()=>void refreshRemote()} className="rounded-lg border px-3 py-2 text-sm">{d[9]}</button>}</>:<button type="button" disabled={remoteBusy} onClick={()=>void startRemote(name)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm">{c.start}</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
+              <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{!unavailable&&!ratingOnly?c.dailyLimit:ratingOnly?c.cooldown:d[1]}</span>{!unavailable&&!ratingOnly?<div className="mt-1">{c.cooldown}</div>:null}</div>
               <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-semibold text-amber-800">{unavailable||ratingOnly?'—':'Challenge'}</div></div>
             </article>
           })}
