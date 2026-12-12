@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4'
-const providers=new Set(['vote4us','webgamejp','browsergamestop','onlinesportmanagers','browsermmorpg','arena_top100'])
+const providers=new Set(['vote4us','webgamejp','browsergamestop','onlinesportmanagers','browsermmorpg','arena_top100','browsergameradar'])
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||''
  const allowed=(Deno.env.get('COMMUNITY_CLAIM_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)
@@ -25,6 +25,11 @@ Deno.serve(async req=>{
   if(result.error)return reply(503,{status:'retry'})
   return reply(200,{status:'enrolled'})
  }
+ if(body.action==='redeem_premium'){
+  const result=await db.rpc('redeem_community_vote_premium_v1',{p_user:user.id})
+  if(result.error)return reply(503,{status:'retry'})
+  return reply(200,result.data)
+ }
  if(body.action==='status'){
   const {data,error}=await db.from('community_vote_balances').select('accepted_at,suspended,last_completed,cycle_day,streak,pending_coins,monthly_paid').eq('user_id',user.id).maybeSingle()
   if(error)return reply(503,{status:'retry'})
@@ -33,7 +38,9 @@ Deno.serve(async req=>{
   const expired=!!data?.last_completed&&data.last_completed<yesterday
   const events=await db.from('community_vote_events').select('provider,confirmation_method').eq('user_id',user.id).gte('received_at',today+'T00:00:00Z')
   if(events.error)return reply(503,{status:'retry'})
-  return reply(200,{status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
+  const vouchers=await db.from('community_vote_premium_entitlements').select('completed_day,starts_at,ends_at').eq('user_id',user.id)
+  if(vouchers.error)return reply(503,{status:'retry'})
+  return reply(200,{premiumVouchers:vouchers.data??[],status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
  }
  if(!providers.has(body.provider))return reply(400,{status:'invalid_provider'})
  let result
@@ -42,5 +49,11 @@ Deno.serve(async req=>{
  result=await db.rpc('apply_verified_community_vote_v1',{p_provider:body.provider,p_event_id:'self:'+body.token,p_token:body.token,p_claim_user:user.id})
  }else return reply(400,{status:'invalid_action'})
  if(result.error){console.error('community claim failed',result.error.code);return reply(503,{status:'retry'})}
+ // A settlement is already committed; redemption is retryable and never replays Coins.
+ if(body.action==='claim'&&['verified','self_confirmed','duplicate'].includes(result.data?.status)){
+  const premium=await db.rpc('redeem_community_vote_premium_v1',{p_user:user.id})
+  if(premium.error)console.error('community premium redemption deferred',premium.error.code)
+  return reply(200,{...result.data,premium:premium.error?{status:'retry'}:premium.data})
+ }
  return reply(200,result.data)
 })
