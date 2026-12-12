@@ -13,6 +13,23 @@ const sites = [
   ['Browser Game Radar', 'https://www.browsergameradar.com/vote/propeloton-manager'],
 ] as const
 
+// Link navigation is a voluntary player action, never a proof of vote.
+const votingMode: Record<string, 'direct'|'external'|'listing'> = {
+ Vote4Us:'direct', WebGameJp:'direct', BrowserGamesTop:'external',
+ 'Web Game Charts':'external', BrowserMMORPG:'listing',
+ 'Arena Top100':'external', 'Browser Game Radar':'external',
+}
+const votingInstructions: Record<string,[string,string,string]> = {
+ en:['Direct voting link · check result','Complete voting on the website','Open listing and select vote'],
+ de:['Direkter Abstimmungslink · Ergebnis prüfen','Stimme auf der Website abgeben','Eintrag öffnen und abstimmen'],
+ sr:['Direktan link · proveri rezultat','Završi glasanje na sajtu','Otvori stranicu i glasaj'],
+ hr:['Izravna poveznica · provjeri rezultat','Dovrši glasanje na stranici','Otvori stranicu i glasaj'],
+ es:['Enlace directo · comprueba el resultado','Completa el voto en el sitio','Abre la ficha y vota'],
+ it:['Link diretto · controlla il risultato','Completa il voto sul sito','Apri la scheda e vota'],
+ fr:['Lien direct · vérifier le résultat','Terminer le vote sur le site','Ouvrir la fiche et voter'],
+ ru:['Прямая ссылка · проверьте результат','Завершите голосование на сайте','Откройте страницу игры и проголосуйте'],
+}
+
 const labels: Record<string, [string,string,string,string]> = {
   en: ['Vote for us','Support ProPeloton Manager','Vote rewards are not active yet.','Close'],
   de: ['Stimme für uns ab','Unterstütze ProPeloton Manager','Abstimmungsbelohnungen sind noch nicht aktiv.','Schließen'],
@@ -106,8 +123,8 @@ export default function CommunityVoteButton() {
             const interval=hours[name]
             return <article key={name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto]">
               <SiteIcon url={url} name={name}/>
-              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{d[4]}</div></div>
-              <a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>
+              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{d[4]}</div></div>
+              <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
               <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{'≤ 1 Coin'}</div></div>
             </article>
