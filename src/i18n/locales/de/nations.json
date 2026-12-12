@@ -55,7 +55,7 @@
     "summary": {
       "association": "Verband",
       "members": "Mitglieder",
-      "membersHint": "Für die Aktivierung sind fünf berechtigte Manager erforderlich.",
+      "membersHint": "Für die Aktivierung sind {{count}} berechtigte Manager erforderlich.",
       "coach": "Nationaltrainer",
       "coachSeason": "Saison {{season}} · {{term}}",
       "operations": "Betrieb",
@@ -254,7 +254,7 @@
       "title": "Leitfaden zum Nationalverband",
       "expand": "Leitfaden öffnen",
       "activationTitle": "So funktioniert die Aktivierung",
-      "activationText": "Ein neuer Verband startet mit dem Status „In Gründung“. Er wird aktiv, sobald mindestens fünf berechtigte Manager beigetreten sind und die einmalige Gründungsanforderung von 50 Coins vollständig finanziert ist. Diese Gründungszahlung ist dauerhaft und keine Verbandskasse. Nach der Aktivierung bleibt der Verband bis zum 1. Februar der folgenden Saison gültig. Ab dem 1. Januar können die Mitglieder gemeinsam die Verlängerung über 30 Coins finanzieren; bis zum 1. Februar müssen sowohl die Verlängerung als auch die Fünf-Mitglieder-Anforderung erfüllt sein, sonst wird der Verband inaktiv.",
+      "activationText": "Ein neuer Verband startet mit dem Status „In Gründung“. Er wird aktiv, sobald mindestens drei berechtigte Manager beigetreten sind und die einmalige Gründungsanforderung von 50 Coins vollständig finanziert ist. Diese Gründungszahlung ist dauerhaft und keine Verbandskasse. Nach der Aktivierung bleibt der Verband bis zum 1. Februar der folgenden Saison gültig. Ab dem 1. Januar können die Mitglieder gemeinsam die Verlängerung über 30 Coins finanzieren; bis zum 1. Februar müssen die Verlängerung abgeschlossen sein, sonst wird der Verband inaktiv.",
       "electionsTitle": "Wahl des Nationaltrainers",
       "electionsText": "Sobald der Verband aktiv ist, wählen seine Mitglieder den Nationaltrainer. Zuerst öffnet die Kandidatenregistrierung, anschließend wird abgestimmt. Bei Gleichstand folgen Stichwahlrunden, bis es einen eindeutigen Sieger gibt. Jedes aktive Mitglied hat in jeder Wahlrunde genau eine Stimme, auch Kandidaten. Coin-Beiträge beeinflussen das Stimmrecht nicht. Der Tab „Wahlen“ zeigt den aktuellen Trainer, die Wahlphase, Termine der laufenden Saison, Kandidaten, Programme und Abstimmungsaktionen.",
       "selectionTitle": "Nominierungen, Kader und Auswahl pro Renntag",
