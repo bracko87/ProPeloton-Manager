@@ -1413,5 +1413,13 @@
   "youthAcademyStarted": {
     "title": "Votre Académie Jeunes est prête",
     "message": "Votre programme U16 est actif. Vérifiez les responsabilités, le scouting, les courses et le budget dédié de l'Académie avant les premières épreuves."
+  },
+  "automaticLineup": {
+    "reminderTitle": "Date limite de sélection : {{raceName}}",
+    "reminder": "Soumets ton plan de course avant la date limite. En cas d'oubli, le jeu sélectionnera automatiquement le nombre minimal de coureurs admissibles.",
+    "submittedTitle": "Sélection automatique : {{raceName}}",
+    "submitted": "Ton plan de course a été soumis avec {{count}} coureurs admissibles ({{added}} sélectionnés automatiquement). Aucune sanction pour oubli de sélection n'a été appliquée.",
+    "withdrawnTitle": "Sélection indisponible : {{raceName}}",
+    "withdrawn": "Aucune sélection valide n'a pu être constituée avant le départ. Ton équipe a été retirée sans sanction pour oubli de sélection."
   }
 }

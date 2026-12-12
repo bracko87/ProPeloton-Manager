@@ -1413,5 +1413,13 @@
   "youthAcademyStarted": {
     "title": "Deine Youth Academy ist bereit",
     "message": "Dein U16-Programm ist aktiv. Prüfe Verantwortlichkeiten, Scouting, Rennen und das eigene Akademiebudget vor den ersten Events."
+  },
+  "automaticLineup": {
+    "reminderTitle": "Fahrermeldefrist: {{raceName}}",
+    "reminder": "Reiche deinen Rennplan vor Fristablauf ein. Falls du es vergisst, wählt das Spiel automatisch die Mindestzahl teilnahmeberechtigter Fahrer aus.",
+    "submittedTitle": "Automatische Rennaufstellung: {{raceName}}",
+    "submitted": "Dein Rennplan wurde mit {{count}} teilnahmeberechtigten Fahrern eingereicht ({{added}} automatisch ausgewählt). Es wurde keine Strafe für die versäumte Meldung verhängt.",
+    "withdrawnTitle": "Keine gültige Rennaufstellung: {{raceName}}",
+    "withdrawn": "Vor Rennbeginn konnte keine gültige Aufstellung erstellt werden. Dein Team wurde ohne Strafe für die versäumte Meldung zurückgezogen."
   }
 }
