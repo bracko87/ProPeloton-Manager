@@ -38,9 +38,16 @@ Deno.serve(async req=>{
   const expired=!!data?.last_completed&&data.last_completed<yesterday
   const events=await db.from('community_vote_events').select('provider,confirmation_method').eq('user_id',user.id).gte('received_at',today+'T00:00:00Z')
   if(events.error)return reply(503,{status:'retry'})
+  // Retry queued vouchers on return visits, including after a paid subscription expires.
+  if(data&&!data.suspended){
+   const premium=await db.rpc('redeem_community_vote_premium_v1',{p_user:user.id})
+   if(premium.error)console.error('community premium redemption deferred',premium.error.code)
+  }
+  const config=await db.from('community_vote_providers').select('provider,enabled,self_claim_allowed').eq('enabled',true)
+  if(config.error)return reply(503,{status:'retry'})
   const vouchers=await db.from('community_vote_premium_entitlements').select('completed_day,starts_at,ends_at').eq('user_id',user.id)
   if(vouchers.error)return reply(503,{status:'retry'})
-  return reply(200,{premiumVouchers:vouchers.data??[],status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
+  return reply(200,{providers:config.data??[],premiumVouchers:vouchers.data??[],status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
  }
  if(!providers.has(body.provider))return reply(400,{status:'invalid_provider'})
  let result
