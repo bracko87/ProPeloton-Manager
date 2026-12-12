@@ -100,7 +100,7 @@ export default function CommunityVoteButton() {
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase().split('-')[0]
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
-  const weekly=weeklyCopy[lang] || weeklyCopy.en
+  
   const publication=publicationCopy[lang] || publicationCopy.en
   const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
   const simulationOnly = localTest && new URLSearchParams(window.location.search).get('voteTest')==='1'
@@ -135,7 +135,7 @@ export default function CommunityVoteButton() {
       await refreshRemote()
     }catch{setVoteError(d[4])}finally{setRemoteBusy(false)}
   }
-  const ready=!!remote&&remote.providers?.length===7
+  const ready=!!remote&&remote.providers?.length===6
   const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -156,7 +156,7 @@ export default function CommunityVoteButton() {
         <section className="rounded-xl border bg-white p-4">
           <h3 className="font-semibold">Voting Challenge</h3>
           <p className="mt-1 text-sm text-slate-600">Complete every eligible website each day before 00:00 UTC. Opening a link is not a completed vote. Follow each website's rules; false confirmations or manipulation may result in suspension. Missing a required vote resets both streaks and cancels pending Coins. Previously secured rewards remain unless abuse is confirmed.</p>
-          {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is simulated; daily rating eligibility must be confirmed before launch.</p>
+          {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is a separate monthly rating.</p>
           {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>I accept — activate challenge</button></div>:<p className="mt-3 text-sm text-green-700" role="status">✓ Participation rules accepted · Challenge active</p>}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
           <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote&&ready?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">Participation suspended.</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">Participation rules accepted · Challenge active</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">I accept — activate challenge</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">Unable to activate. Please try again.</p>}<div className="text-sm">Pending: {remote.pendingCoins} Coins · Secured this month: {remote.monthlyPaid} Coins · Completed today: {remote.completed.length}</div></div>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
@@ -186,7 +186,7 @@ export default function CommunityVoteButton() {
             const completed=remote?.completed.some(e=>e.provider===providerIds[name])
             const intent=intents[name]
             const validIntent=intent&&Date.parse(intent.expires_at)>now
-            const ratingOnly=name==='OnlineSportManagers'&&!localTest&&!active
+            const ratingOnly=name==='OnlineSportManagers'
             return <article key={name} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto] ${unavailable?"bg-slate-100 opacity-60 grayscale":"bg-white"}`}>
               <SiteIcon url={url} name={name}/>
               <div className="min-w-0"><h3 className="font-semibold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{unavailable?(name==='Web Game Charts'?publication[0]:publication[1]):ratingOnly?publication[3]:localTest ? "Local test · one completion per UTC day" : d[4]}</div></div>
