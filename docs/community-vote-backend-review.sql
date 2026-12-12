@@ -4,6 +4,8 @@ begin;
 create table public.community_vote_providers (
  provider text primary key,
  enabled boolean not null default false,
+ self_claim_allowed boolean not null default false,
+ check(not self_claim_allowed or provider <> 'browsergameradar'),
  cooldown_seconds integer check(cooldown_seconds between 3600 and 31536000),
  utc_period_hours integer check(utc_period_hours in (12,24)),
  check(not enabled or ((cooldown_seconds is not null) <> (utc_period_hours is not null)))
@@ -29,6 +31,7 @@ create table public.community_vote_events (
  token uuid not null unique references public.community_vote_intents(token),
  user_id uuid not null references auth.users(id) on delete cascade,
  received_at timestamptz not null,
+ confirmation_method text not null check(confirmation_method in ('verified','self_confirmed')),
  week_start date not null,
  vote_number integer not null check(vote_number>0),
  reward_quarters integer not null check(reward_quarters in (0,1,2,4)),
@@ -48,7 +51,7 @@ grant select on public.community_vote_events,public.community_vote_balances to a
 create policy community_vote_own_events on public.community_vote_events for select to authenticated using ((select auth.uid())=user_id);
 create policy community_vote_own_balance on public.community_vote_balances for select to authenticated using ((select auth.uid())=user_id);
 
-create function public.apply_verified_community_vote_v1(p_provider text,p_event_id text,p_token uuid)
+create function public.apply_verified_community_vote_v1(p_provider text,p_event_id text,p_token uuid,p_claim_user uuid default null)
 returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $$
 declare
  cfg public.community_vote_providers%rowtype;
@@ -66,6 +69,7 @@ begin
  if not found or not cfg.enabled then return jsonb_build_object('status','disabled'); end if;
  select * into intent from public.community_vote_intents where token=p_token and provider=p_provider for update;
  if not found then return jsonb_build_object('status','unknown_token'); end if;
+ if p_claim_user is not null and (not cfg.self_claim_allowed or intent.user_id<>p_claim_user) then return jsonb_build_object('status','not_allowed'); end if;
  -- Global per-account serialization also covers concurrent callbacks from different providers.
  insert into public.community_vote_balances(user_id,week_start) values(intent.user_id,wk) on conflict do nothing;
  select * into strict bal from public.community_vote_balances where user_id=intent.user_id for update;
@@ -74,6 +78,8 @@ begin
    if prev.user_id<>intent.user_id or prev.token<>p_token then raise exception 'event ownership mismatch'; end if;
    return jsonb_build_object('status','duplicate','coin_delta',0);
  end if;
+ t:=clock_timestamp(); wk:=date_trunc('week',t at time zone 'UTC')::date;
+ if p_claim_user is not null and t<intent.created_at+interval '30 seconds' then return jsonb_build_object('status','too_early'); end if;
  if intent.expires_at<t then return jsonb_build_object('status','expired'); end if;
  -- The service adapter must also verify permanent account eligibility when issuing the token.
  select max(received_at) into last_vote from public.community_vote_events where user_id=intent.user_id and provider=p_provider;
@@ -85,14 +91,30 @@ begin
  q:=case when n<=5 then 4 when n<=15 then 2 when n<=35 then 1 else 0 end;
  paid:=(bal.carry_quarters+q)/4;
  carry:=(bal.carry_quarters+q)%4;
- insert into public.community_vote_events values(p_provider,p_event_id,p_token,intent.user_id,t,wk,n,q,paid,carry);
+ insert into public.community_vote_events values(p_provider,p_event_id,p_token,intent.user_id,t,case when p_claim_user is null then 'verified' else 'self_confirmed' end,wk,n,q,paid,carry);
  if paid>0 then
    perform public.apply_coin_delta(intent.user_id,paid,'community_vote_reward',
-     jsonb_build_object('system_key','community_vote_'||p_provider||'_'||p_event_id,'category','community_vote','provider',p_provider,'event_id',p_event_id));
+     jsonb_build_object('system_key','community_vote_'||p_provider||'_'||p_event_id,'category','community_vote','provider',p_provider,'event_id',p_event_id,'confirmation_method',case when p_claim_user is null then 'verified' else 'self_confirmed' end));
  end if;
  update public.community_vote_balances set week_start=wk,vote_count=n,carry_quarters=carry where user_id=intent.user_id;
- return jsonb_build_object('status','verified','coin_delta',paid,'reward_quarters',q,'carry_quarters',carry,'vote_number',n);
+ return jsonb_build_object('status',case when p_claim_user is null then 'verified' else 'self_confirmed' end,'coin_delta',paid,'reward_quarters',q,'carry_quarters',carry,'vote_number',n);
 end $$;
-revoke all on function public.apply_verified_community_vote_v1(text,text,uuid) from public,anon,authenticated;
-grant execute on function public.apply_verified_community_vote_v1(text,text,uuid) to service_role;
+revoke all on function public.apply_verified_community_vote_v1(text,text,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.apply_verified_community_vote_v1(text,text,uuid,uuid) to service_role;
+-- Authenticated edge function supplies the user ID from a validated session, never from client input.
+create function public.start_community_vote_claim_v1(p_user uuid,p_provider text)
+returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $
+declare cfg public.community_vote_providers%rowtype; i public.community_vote_intents%rowtype;
+begin
+ if current_user <> 'service_role' then raise exception 'service role required'; end if;
+ select * into cfg from public.community_vote_providers where provider=p_provider for share;
+ if not found or not cfg.enabled or not cfg.self_claim_allowed then return jsonb_build_object('status','disabled'); end if;
+ if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null) then return jsonb_build_object('status','ineligible'); end if;
+ perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||p_provider,0));
+ select * into i from public.community_vote_intents where user_id=p_user and provider=p_provider and expires_at>now() and not exists(select 1 from public.community_vote_events e where e.token=community_vote_intents.token) order by created_at desc limit 1;
+ if not found then insert into public.community_vote_intents(user_id,provider) values(p_user,p_provider) returning * into i; end if;
+ return jsonb_build_object('status','started','token',i.token,'claim_after',i.created_at+interval '30 seconds','expires_at',i.expires_at);
+end $;
+revoke all on function public.start_community_vote_claim_v1(uuid,text) from public,anon,authenticated;
+grant execute on function public.start_community_vote_claim_v1(uuid,text) to service_role;
 commit;
