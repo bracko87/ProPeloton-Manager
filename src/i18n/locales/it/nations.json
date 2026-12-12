@@ -55,7 +55,7 @@
     "summary": {
       "association": "Associazione",
       "members": "Membri",
-      "membersHint": "Per l’attivazione sono necessari cinque manager idonei.",
+      "membersHint": "Per l’attivazione sono necessari {{count}} manager idonei.",
       "coach": "CT della Nazionale",
       "coachSeason": "Stagione {{season}} · {{term}}",
       "operations": "Operazioni",
@@ -254,7 +254,7 @@
       "title": "Guida dell’Associazione Nazionale",
       "expand": "Apri guida",
       "activationTitle": "Come funziona l’attivazione",
-      "activationText": "Una nuova Associazione inizia con lo stato In formazione. Diventa attiva quando aderiscono almeno cinque manager idonei e viene finanziato interamente il requisito fondativo una tantum di 50 Coins. Quel versamento fondativo è permanente e non costituisce una tesoreria. Dopo l’attivazione, l’Associazione resta valida fino al 1° febbraio della Stagione successiva. Dal 1° gennaio i membri possono finanziare insieme il rinnovo di 30 Coins; entro il 1° febbraio devono essere soddisfatti sia il rinnovo sia il requisito dei cinque membri, altrimenti l’Associazione diventa inattiva.",
+      "activationText": "Una nuova Associazione inizia con lo stato In formazione. Diventa attiva quando aderiscono almeno tre manager idonei e viene finanziato interamente il requisito fondativo una tantum di 50 Coins. Quel versamento fondativo è permanente e non costituisce una tesoreria. Dopo l’attivazione, l’Associazione resta valida fino al 1° febbraio della Stagione successiva. Dal 1° gennaio i membri possono finanziare insieme il rinnovo di 30 Coins; entro il 1° febbraio deve essere completato il rinnovo, altrimenti l’Associazione diventa inattiva.",
       "electionsTitle": "Elezioni del Commissario Tecnico",
       "electionsText": "Quando l’Associazione è attiva, i membri eleggono il Commissario Tecnico. Prima si apre la registrazione dei candidati, poi i membri votano e, in caso di parità, si svolgono ulteriori turni fino a ottenere un vincitore unico. Ogni membro attivo ha esattamente un voto per turno, candidati compresi. I contributi in Coins non influenzano mai il potere di voto. La scheda Elezioni mostra il CT attuale, la fase elettorale, le date della Stagione, i candidati, i programmi e le azioni di voto.",
       "selectionTitle": "Convocazioni, rosa e selezione per giornata di gara",
