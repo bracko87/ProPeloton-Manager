@@ -102,8 +102,8 @@ export default function CommunityVoteButton() {
   const publication=publicationCopy[lang] || publicationCopy.en
   const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
   const simulationOnly = localTest && new URLSearchParams(window.location.search).get('voteTest')==='1'
-  const [sim,setSim]=useState(()=>{if(localTest){try{const saved=sessionStorage.getItem('ppm-vote-challenge-v3');if(saved)return JSON.parse(saved)}catch{}}return initialSimulation()})
-  useEffect(()=>{if(localTest){try{sessionStorage.setItem('ppm-vote-challenge-v3',JSON.stringify(sim))}catch{}}},[localTest,sim])
+  const [sim,setSim]=useState(()=>{if(localTest){try{const saved=localStorage.getItem('ppm-vote-challenge-v3') || sessionStorage.getItem('ppm-vote-challenge-v3');if(saved)return JSON.parse(saved)}catch{}}return initialSimulation()})
+  useEffect(()=>{if(localTest){try{localStorage.setItem('ppm-vote-challenge-v3',JSON.stringify(sim))}catch{}}},[localTest,sim])
   const [now,setNow]=useState(Date.now)
   useEffect(()=>{if(!localTest)return;const tick=()=>{const time=Date.now();setNow(time);setSim(prev=>reconcileSimulation(prev,time))};const id=window.setInterval(tick,500);window.addEventListener('focus',tick);document.addEventListener('visibilitychange',tick);return ()=>{window.clearInterval(id);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',tick)}},[localTest])
   const [knownOnly,setKnownOnly]=useState(false)
@@ -127,7 +127,7 @@ export default function CommunityVoteButton() {
           <h3 className="font-semibold">Voting Challenge</h3>
           <p className="mt-1 text-sm text-slate-600">Complete every eligible website each day before 00:00 UTC. Opening a link is not a completed vote. Follow each website's rules; false confirmations or manipulation may result in suspension. Missing a required vote resets both streaks and cancels pending Coins. Previously secured rewards remain unless abuse is confirmed.</p>
           {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is simulated; daily rating eligibility must be confirmed before launch.</p>
-          {!sim.accepted?<label className="mt-3 flex items-start gap-2 text-sm"><input type="checkbox" checked={sim.accepted} onChange={e=>{if(e.target.checked)setSim(prev=>({...prev,accepted:true}))}}/>I accept the participation rules and activate the test challenge.</label>:<p className="mt-2 text-sm text-green-700">Challenge active</p>}
+          {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>I accept — activate challenge</button></div>:<p className="mt-3 text-sm text-green-700" role="status">✓ Participation rules accepted · Challenge active</p>}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
           <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
           <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${localTest&&sim.cycle>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>Day {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
@@ -135,7 +135,7 @@ export default function CommunityVoteButton() {
           <div className="mt-4 text-sm">30-day challenge: {localTest?sim.streak:0} / 30 days</div>
           <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${localTest?sim.streak/30*100:0}%`}}/></div>
           <p className="mt-2 text-sm">45 Coins total + 10 days of limited Premium after 30 consecutive days.</p>
-          {localTest&&<button type="button" className="mt-2 text-xs underline" onClick={()=>setSim(initialSimulation())}>Reset local test</button>}
+          {localTest&&<button type="button" className="mt-2 text-xs underline" onClick={()=>setSim(prev=>({...initialSimulation(),accepted:prev.accepted}))}>Reset local test progress</button>}
         </section>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white p-4">
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-2xl font-semibold text-white" aria-hidden="true">f</span><div><div className="font-semibold">{facebookLabel(lang)}</div><p className="text-sm text-slate-600">{d[8]}</p></div></div>
