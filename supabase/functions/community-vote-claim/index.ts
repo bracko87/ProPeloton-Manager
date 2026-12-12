@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.49.4'
-const providers=new Set(['vote4us','webgamejp','browsergamestop','webgamecharts','browsermmorpg','arena_top100'])
+const providers=new Set(['vote4us','webgamejp','browsergamestop','onlinesportmanagers','browsermmorpg','arena_top100'])
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||''
  const allowed=(Deno.env.get('COMMUNITY_CLAIM_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)
@@ -18,7 +18,24 @@ Deno.serve(async req=>{
  if(authError||!user||user.is_anonymous||!user.email_confirmed_at)return reply(403,{status:'ineligible'})
  let body
  try{const raw=await req.text();if(raw.length>1024)return reply(413,{status:'size'});body=JSON.parse(raw)}catch{return reply(400,{status:'invalid'})}
- if(!body||!providers.has(body.provider))return reply(400,{status:'invalid_provider'})
+ if(!body||typeof body!=='object')return reply(400,{status:'invalid'})
+ if(body.action==='enroll'){
+  if(body.accepted!==true)return reply(400,{status:'consent_required'})
+  const result=await db.rpc('enroll_community_vote_v1',{p_user:user.id})
+  if(result.error)return reply(503,{status:'retry'})
+  return reply(200,{status:'enrolled'})
+ }
+ if(body.action==='status'){
+  const {data,error}=await db.from('community_vote_balances').select('accepted_at,suspended,last_completed,cycle_day,streak,pending_coins,monthly_paid').eq('user_id',user.id).maybeSingle()
+  if(error)return reply(503,{status:'retry'})
+  const today=new Date().toISOString().slice(0,10)
+  const yesterday=new Date(Date.now()-86400000).toISOString().slice(0,10)
+  const expired=!!data?.last_completed&&data.last_completed<yesterday
+  const events=await db.from('community_vote_events').select('provider,confirmation_method').eq('user_id',user.id).gte('received_at',today+'T00:00:00Z')
+  if(events.error)return reply(503,{status:'retry'})
+  return reply(200,{status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
+ }
+ if(!providers.has(body.provider))return reply(400,{status:'invalid_provider'})
  let result
  if(body.action==='start')result=await db.rpc('start_community_vote_claim_v1',{p_user:user.id,p_provider:body.provider})
  else if(body.action==='claim'&&body.confirmed===true&&typeof body.token==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.token)){
