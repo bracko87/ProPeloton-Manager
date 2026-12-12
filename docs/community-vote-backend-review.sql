@@ -108,7 +108,7 @@ begin
    bal.cycle_day:=0; bal.streak:=0; bal.pending_coins:=0; bal.monthly_paid:=0; bal.last_completed:=null;
    update public.community_vote_balances set cycle_day=0,streak=0,pending_coins=0,monthly_paid=0,last_completed=null where user_id=intent.user_id;
  end if;
- if bal.last_completed is distinct from today and not exists(
+ if bal.last_completed is distinct from today and (select count(*) from public.community_vote_providers where enabled)=7 and not exists(
    select 1 from public.community_vote_providers p where p.enabled and not exists(
      select 1 from public.community_vote_events e where e.provider=p.provider and e.user_id=intent.user_id and (e.received_at at time zone 'UTC')::date=today
    )
@@ -139,11 +139,11 @@ declare cfg public.community_vote_providers%rowtype; i public.community_vote_int
 begin
  if current_user <> 'service_role' then raise exception 'service role required'; end if;
  select * into cfg from public.community_vote_providers where provider=p_provider for share;
- if not found or not cfg.enabled or not cfg.self_claim_allowed then return jsonb_build_object('status','disabled'); end if;
+ if not found or not cfg.enabled then return jsonb_build_object('status','disabled'); end if;
  if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null) then return jsonb_build_object('status','ineligible'); end if;
  if not exists(select 1 from public.community_vote_balances where user_id=p_user and not suspended) then return jsonb_build_object('status','not_enrolled_or_suspended'); end if;
  perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||p_provider,0));
- select * into i from public.community_vote_intents where user_id=p_user and provider=p_provider and expires_at>now() and not exists(select 1 from public.community_vote_events e where e.token=community_vote_intents.token) order by created_at desc limit 1;
+ select * into i from public.community_vote_intents where user_id=p_user and provider=p_provider and expires_at>now() and (created_at at time zone 'UTC')::date=(now() at time zone 'UTC')::date and not exists(select 1 from public.community_vote_events e where e.token=community_vote_intents.token) order by created_at desc limit 1;
  if not found then insert into public.community_vote_intents(user_id,provider) values(p_user,p_provider) returning * into i; end if;
  return jsonb_build_object('status','started','token',i.token,'claim_after',i.created_at+interval '30 seconds','expires_at',i.expires_at);
 end $;
@@ -154,6 +154,7 @@ create function public.enroll_community_vote_v1(p_user uuid)
 returns void language plpgsql security invoker set search_path=public,pg_temp as $
 begin
  if current_user <> 'service_role' then raise exception 'service role required'; end if;
+ if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null and deleted_at is null) then raise exception 'ineligible'; end if;
  insert into public.community_vote_balances(user_id) values(p_user) on conflict do nothing;
 end $;
 revoke all on function public.enroll_community_vote_v1(uuid) from public,anon,authenticated;
