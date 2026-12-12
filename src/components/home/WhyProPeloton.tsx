@@ -1,8 +1,8 @@
 /** Compact homepage feature links; paid-access explanations live on detail pages only. */
-import React from 'react'
+import React, { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, ChevronDown } from 'lucide-react'
 import { FEATURE_KEYS } from './featureCatalog'
 
 const METRICS = [
@@ -13,15 +13,24 @@ const METRICS = [
 
 export default function WhyProPeloton(): JSX.Element {
   const { t } = useTranslation('home')
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <section id="why-propeloton" aria-labelledby="ppm-why-title"
-      className="border-y border-yellow-400/15 bg-[#071426] py-12 text-white sm:py-14">
+      className="border-y border-yellow-400/15 bg-[#071426] py-6 text-white sm:py-14">
       <div className="mx-auto max-w-[1510px] px-6 sm:px-10 lg:px-12">
+        <button type="button" aria-expanded={expanded} aria-controls="ppm-why-content" onClick={() => setExpanded(value => !value)} className="flex w-full items-center justify-between gap-4 rounded-lg text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400 sm:hidden">
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-yellow-300">{t('why.eyebrow')}</span>
+            <span className="mt-2 block text-xl font-semibold text-white">{t('why.title')}</span>
+          </span>
+          <ChevronDown size={24} aria-hidden="true" className={`shrink-0 text-yellow-300 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+        </button>
+        <div id="ppm-why-content" className={`${expanded ? 'block mt-5' : 'hidden'} sm:block sm:mt-0`}>
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end lg:gap-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-300">{t('why.eyebrow')}</p>
-            <h2 id="ppm-why-title" className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t('why.title')}</h2>
+            <p className="hidden text-xs font-semibold uppercase tracking-[0.2em] text-yellow-300 sm:block">{t('why.eyebrow')}</p>
+            <h2 id="ppm-why-title" className="mt-2 text-3xl font-semibold tracking-tight text-white sr-only sm:not-sr-only sm:text-4xl">{t('why.title')}</h2>
             <p className="mt-2 text-sm leading-6 text-slate-200 sm:text-base">{t('why.subtitle')}</p>
           </div>
           <div className="grid grid-cols-3 gap-3 sm:gap-5" aria-label={t('why.eyebrow')}>
@@ -52,6 +61,7 @@ export default function WhyProPeloton(): JSX.Element {
               </span>
             </Link>
           ))}
+        </div>
         </div>
       </div>
     </section>
