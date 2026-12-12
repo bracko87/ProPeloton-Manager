@@ -3,6 +3,9 @@ import { ThumbsUp, Coins, Clock, ExternalLink, Heart, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PPM_FACEBOOK_URL, facebookLabel } from '../../lib/facebookCommunity'
 
+import { initialSimulation, startSimulation, claimSimulation } from '../../lib/communityVoteSimulation.mjs'
+import { utcWeekStart } from '../../lib/communityVoteRewards.mjs'
+
 const sites = [
   ['Vote4Us', 'https://browsergames.cc/vote/246?code=bg-YbZyQDnn'],
   ['WebGameJp', 'https://webgame.jp?voted=4011'],
@@ -84,6 +87,10 @@ export default function CommunityVoteButton() {
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
   const weekly=weeklyCopy[lang] || weeklyCopy.en
+  const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('voteTest')==='1'
+  const [sim,setSim]=useState(initialSimulation)
+  const [now,setNow]=useState(Date.now)
+  useEffect(()=>{if(!localTest)return;const id=window.setInterval(()=>setNow(Date.now()),500);return ()=>window.clearInterval(id)},[localTest])
   const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -101,6 +108,7 @@ export default function CommunityVoteButton() {
         <button type="button" aria-label={close} title={close} onClick={() => dialog.current?.close()} className="rounded-lg border bg-white p-2 hover:bg-slate-100"><X size={20}/></button>
       </div>
       <div className="space-y-4 p-4 sm:p-7">
+        {localTest && <section className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4"><strong>LOCAL TEST ONLY — simulated wallet, no real votes or Coins</strong><div className="mt-2 flex flex-wrap gap-4"><span>Test wallet: <b>{sim.wallet} Coins</b></span><span>Weekly earned: <b>{sim.events.filter(e=>e.week===utcWeekStart(now)).reduce((sum,e)=>sum+e.quarters,0)/4} / 15</b></span><span>Fractional balance: {sim.carry/4}</span><button type="button" className="underline" onClick={()=>setSim(initialSimulation())}>Reset test</button></div><p className="mt-2 text-sm">Simulate a visit, wait 30 seconds, then confirm. All seven sites are simulated, including Browser Game Radar. No external site opens in test mode.</p></section>}
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Coins size={18}/>{d[6]}</div><div className="mt-1 text-lg font-bold">{d[7]}</div></div>
           <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Clock size={18}/>{d[11]}</div><div className="mt-1 text-2xl font-bold">{Object.keys(hours).length} / {sites.length}</div></div>
@@ -124,12 +132,13 @@ export default function CommunityVoteButton() {
             return <article key={name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto]">
               <SiteIcon url={url} name={name}/>
               <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{d[4]}</div></div>
-              <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>
+              {localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-bold text-green-700">Claimed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'Confirm test vote'}</button>:<button type="button" onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">Simulate vote</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
               <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{'≤ 1 Coin'}</div></div>
             </article>
           })}
         </div>
+        {localTest&&<section className="rounded-xl border bg-white p-4"><h3 className="font-bold">Simulated reward history</h3>{sim.events.slice().reverse().map(e=><div key={e.provider+e.day} className="flex justify-between border-t py-2 text-sm"><span>{e.provider} · {e.day}</span><span>+{e.quarters/4} earned / +{e.coins} credited</span></div>)}</section>}
       </div>
     </dialog>
   </>
