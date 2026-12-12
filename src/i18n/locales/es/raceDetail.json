@@ -11,6 +11,7 @@
     "stageCountOne": "{{count}} etapa"
   },
   "summary": {
+    "autoLineupDeadlineNote": "Si no se envía una alineación válida antes del plazo, el juego selecciona automáticamente el mínimo de ciclistas aptos en las carreras regulares de clubes.",
     "teams": "Equipos",
     "acceptedMax": "{{accepted}} aceptado · max {{max}}",
     "ridersMinMax": "ciclista min/max",

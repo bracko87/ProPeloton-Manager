@@ -11,6 +11,7 @@
     "stageCountOne": "{{count}} Etappe"
   },
   "summary": {
+    "autoLineupDeadlineNote": "Falls bis zu dieser Frist keine gültige Aufstellung eingereicht wird, wählt das Spiel bei regulären Vereinsrennen automatisch die Mindestzahl teilnahmeberechtigter Fahrer aus.",
     "teams": "Teams",
     "acceptedMax": "{{accepted}} angenommen · max. {{max}}",
     "ridersMinMax": "Fahrer min./max.",

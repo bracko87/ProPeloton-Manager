@@ -11,6 +11,7 @@
     "stageCountOne": "Étape {{count}}"
   },
   "summary": {
+    "autoLineupDeadlineNote": "Sans sélection valide à la date limite, le jeu sélectionne automatiquement le nombre minimal de coureurs admissibles pour les courses régulières de clubs.",
     "teams": "Équipes",
     "acceptedMax": "{{accepted}} accepté · max {{max}}",
     "ridersMinMax": "Rouleaux min/max",
