@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "No se pudo cancelar la negociación de transferencia."
   },
   "negotiation": {
+    "recommendedAmount": "Importe recomendado",
+    "nonnegativeAmount": "Introduce un importe válido igual o superior a cero.",
     "loadingTransfer": "Cargando negociación de transferencia...",
     "loadingTransferDots": "Cargando negociación de transferencia...",
     "loadingFreeAgent": "Cargando negociación de agente gratis...",

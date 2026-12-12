@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Failed to cancel transfer negotiation."
   },
   "negotiation": {
+    "recommendedAmount": "Recommended amount",
+    "nonnegativeAmount": "Enter a valid amount of zero or more.",
     "loadingTransfer": "Loading transfer negotiation…",
     "loadingTransferDots": "Loading transfer negotiation...",
     "loadingFreeAgent": "Loading free-agent negotiation...",

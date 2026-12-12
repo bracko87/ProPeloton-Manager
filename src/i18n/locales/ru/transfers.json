@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Не удалось отменить переговоры о передаче."
   },
   "negotiation": {
+    "recommendedAmount": "Рекомендуемая сумма",
+    "nonnegativeAmount": "Введите допустимую сумму, равную нулю или больше.",
     "loadingTransfer": "Загрузка переговоров о передаче...",
     "loadingTransferDots": "Загрузка переговоров о передаче...",
     "loadingFreeAgent": "Загрузка свободного агента...",

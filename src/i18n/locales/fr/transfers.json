@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Impossible de annuler les négociations de transfert."
   },
   "negotiation": {
+    "recommendedAmount": "Montant recommandé",
+    "nonnegativeAmount": "Saisis un montant valide supérieur ou égal à zéro.",
     "loadingTransfer": "Chargement de la négociation de transfert...",
     "loadingTransferDots": "Chargement de la négociation de transfert...",
     "loadingFreeAgent": "Chargement de la négociation libre-agent...",

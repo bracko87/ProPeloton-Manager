@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Es ist nicht gelungen, die Transfer zu stornieren."
   },
   "negotiation": {
+    "recommendedAmount": "Empfohlener Betrag",
+    "nonnegativeAmount": "Gib einen gültigen Betrag von null oder mehr ein.",
     "loadingTransfer": "Transfer Verhandlungen...",
     "loadingTransferDots": "Transfer Verhandlungen...",
     "loadingFreeAgent": "Verhandlung mit vertragslosem Fahrer wird geladen...",

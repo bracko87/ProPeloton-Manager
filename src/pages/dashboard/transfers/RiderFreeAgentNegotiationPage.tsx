@@ -355,12 +355,12 @@ function formatMoney(value?: number | null): string {
   return `${sign}${Math.abs(amount).toLocaleString('en-US')}`
 }
 
-function calculateMinimumSigningBonus(marketValue?: number | null): number {
+function calculateRecommendedSigningBonus(marketValue?: number | null): number {
   const safeValue = Math.max(0, Number(marketValue ?? 0))
   return Math.floor(safeValue * 0.1)
 }
 
-function calculateMinimumAgentFee(marketValue?: number | null): number {
+function calculateRecommendedAgentFee(marketValue?: number | null): number {
   const safeValue = Math.max(0, Number(marketValue ?? 0))
   return Math.floor(safeValue * 0.15)
 }
@@ -805,15 +805,9 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
         1
     )
 
-    const initialSigningBonus = Math.max(
-      Number(typedContext.offer_signing_bonus ?? 0),
-      calculateMinimumSigningBonus(typedContext.rider_market_value ?? 0)
-    )
+    const initialSigningBonus = Math.max(0, Number(typedContext.offer_signing_bonus ?? calculateRecommendedSigningBonus(typedContext.rider_market_value ?? 0)))
 
-    const initialAgentFee = Math.max(
-      Number(typedContext.offer_agent_fee ?? 0),
-      calculateMinimumAgentFee(typedContext.rider_market_value ?? 0)
-    )
+    const initialAgentFee = Math.max(0, Number(typedContext.offer_agent_fee ?? calculateRecommendedAgentFee(typedContext.rider_market_value ?? 0)))
 
     setSalaryInput(String(defaultSalary > 0 ? defaultSalary : 0))
     setDurationInput(String(defaultDuration > 0 ? defaultDuration : 1))
@@ -912,10 +906,10 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
           setSalaryInput(String(defaultSalary > 0 ? defaultSalary : 0))
           setDurationInput(String(defaultDuration > 0 ? defaultDuration : 1))
 
-          const initialSigningBonus = calculateMinimumSigningBonus(
+          const initialSigningBonus = calculateRecommendedSigningBonus(
             typedRiderProfile.profile?.marketValue ?? 0
           )
-          const initialAgentFee = calculateMinimumAgentFee(
+          const initialAgentFee = calculateRecommendedAgentFee(
             typedRiderProfile.profile?.marketValue ?? 0
           )
 
@@ -964,15 +958,9 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
             1
         )
 
-        const initialSigningBonus = Math.max(
-          Number(typedContext.offer_signing_bonus ?? 0),
-          calculateMinimumSigningBonus(typedContext.rider_market_value ?? 0)
-        )
+        const initialSigningBonus = Math.max(0, Number(typedContext.offer_signing_bonus ?? calculateRecommendedSigningBonus(typedContext.rider_market_value ?? 0)))
 
-        const initialAgentFee = Math.max(
-          Number(typedContext.offer_agent_fee ?? 0),
-          calculateMinimumAgentFee(typedContext.rider_market_value ?? 0)
-        )
+        const initialAgentFee = Math.max(0, Number(typedContext.offer_agent_fee ?? calculateRecommendedAgentFee(typedContext.rider_market_value ?? 0)))
 
         setSalaryInput(String(defaultSalary > 0 ? defaultSalary : 0))
         setDurationInput(String(defaultDuration > 0 ? defaultDuration : 1))
@@ -1072,21 +1060,21 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
 
   const riderMarketValue = effectiveRiderProfile?.marketValue ?? null
 
-  const minimumSigningBonus = useMemo(
-    () => calculateMinimumSigningBonus(riderMarketValue),
+  const recommendedSigningBonus = useMemo(
+    () => calculateRecommendedSigningBonus(riderMarketValue),
     [riderMarketValue]
   )
 
-  const minimumAgentFee = useMemo(
-    () => calculateMinimumAgentFee(riderMarketValue),
+  const recommendedAgentFee = useMemo(
+    () => calculateRecommendedAgentFee(riderMarketValue),
     [riderMarketValue]
   )
 
   const parsedSigningBonusPreview =
-    normalizeMoneyInput(signingBonusInput) ?? minimumSigningBonus
+    normalizeMoneyInput(signingBonusInput) ?? 0
 
   const parsedAgentFeePreview =
-    normalizeMoneyInput(agentFeeInput) ?? minimumAgentFee
+    normalizeMoneyInput(agentFeeInput) ?? 0
 
   const estimatedUpfrontCost =
     parsedSigningBonusPreview + parsedAgentFeePreview
@@ -1186,7 +1174,7 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
       }
 
       try {
-        if (active) setPreviewLoading(true)
+        if (active) { setOfferPreview(null); setPreviewLoading(true) }
 
         const { data, error } = await supabase.rpc(
           'preview_rider_free_agent_offer',
@@ -1248,21 +1236,13 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
       return
     }
 
-    if (parsedSigningBonus == null || parsedSigningBonus < minimumSigningBonus) {
-      setSubmitError(
-        t('negotiation.signingMinimum', {
-          amount: formatMoney(minimumSigningBonus),
-        })
-      )
+    if (parsedSigningBonus == null || parsedSigningBonus < 0) {
+      setSubmitError(t('negotiation.nonnegativeAmount'))
       return
     }
 
-    if (parsedAgentFee == null || parsedAgentFee < minimumAgentFee) {
-      setSubmitError(
-        t('negotiation.agentMinimum', {
-          amount: formatMoney(minimumAgentFee),
-        })
-      )
+    if (parsedAgentFee == null || parsedAgentFee < 0) {
+      setSubmitError(t('negotiation.nonnegativeAmount'))
       return
     }
 
@@ -1734,8 +1714,8 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
                   placeholder="20000"
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  {t('negotiation.minimum')}{' '}
-                  <span className="font-medium">{formatMoney(minimumSigningBonus)}</span>
+                  {t('negotiation.recommendedAmount')}{' '}
+                  <span className="font-medium">{formatMoney(recommendedSigningBonus)}</span>
                 </p>
               </div>
 
@@ -1752,8 +1732,8 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
                   placeholder="30000"
                 />
                 <p className="mt-1 text-xs text-slate-500">
-                  {t('negotiation.minimum')}{' '}
-                  <span className="font-medium">{formatMoney(minimumAgentFee)}</span>
+                  {t('negotiation.recommendedAmount')}{' '}
+                  <span className="font-medium">{formatMoney(recommendedAgentFee)}</span>
                 </p>
               </div>
             </div>

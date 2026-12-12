@@ -39,8 +39,10 @@ function formatMoney(value: number): string {
   }).format(Number.isFinite(value) ? value : 0)
 }
 
-function scoreLabel(value: number | null | undefined, t: (key: string) => string): string {
-  const score = Number(value ?? 0)
+function scoreLabel(value: number | null | undefined, target: number, t: (key: string) => string): string {
+  if (value == null) return '—'
+  // Each evaluator factor is a weighted contribution, not a 0–100 score.
+  const score = Math.max(0, Math.min(100, Number(value) / target * 80))
   if (score >= 80) return t('negotiationIntel.strong')
   if (score >= 60) return t('negotiationIntel.good')
   if (score >= 40) return t('negotiationIntel.average')
@@ -317,19 +319,19 @@ export default function TransferNegotiationIntelligence({
               </div>
               <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
                 {[
-                  [t('negotiationIntel.salary'), salaryScore],
-                  [t('negotiationIntel.duration'), durationScore],
-                  [t('negotiationIntel.signingBonus'), bonusScore],
-                  [t('negotiationIntel.agentFee'), feeScore],
-                  [t('negotiationIntel.clubLevel'), tierScore],
-                ].map(([label, value]) => (
+                  [t('negotiationIntel.salary'), salaryScore, 50],
+                  [t('negotiationIntel.duration'), durationScore, 18],
+                  [t('negotiationIntel.signingBonus'), bonusScore, 12],
+                  [t('negotiationIntel.agentFee'), feeScore, 9],
+                  [t('negotiationIntel.clubLevel'), tierScore, 6],
+                ].map(([label, value, target]) => (
                   <div
                     key={String(label)}
                     className="rounded border border-slate-200 bg-white px-2 py-1.5"
                   >
                     <div className="text-slate-500">{label}</div>
                     <div className="mt-0.5 font-semibold text-slate-800">
-                      {scoreLabel(value as number | null | undefined, t)}
+                      {scoreLabel(value as number | null | undefined, Number(target), t)}
                     </div>
                   </div>
                 ))}

@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Transfer pregovori nisu mogli biti otkazani."
   },
   "negotiation": {
+    "recommendedAmount": "Preporučeni iznos",
+    "nonnegativeAmount": "Unesi valjan iznos od nula ili više.",
     "loadingTransfer": "Učitavanje transfer pregovora…",
     "loadingTransferDots": "Učitavanje transfer pregovora...",
     "loadingFreeAgent": "Učitavanje pregovora sa slobodnim vozačem...",

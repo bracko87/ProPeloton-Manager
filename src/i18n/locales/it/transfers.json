@@ -394,6 +394,8 @@
     "negotiationCancelFailed": "Annullamento della negoziazione di trasferimento non riuscito."
   },
   "negotiation": {
+    "recommendedAmount": "Importo consigliato",
+    "nonnegativeAmount": "Inserisci un importo valido pari o superiore a zero.",
     "loadingTransfer": "Caricamento negoziazione trasferimento...",
     "loadingTransferDots": "Caricamento negoziazione trasferimento...",
     "loadingFreeAgent": "Caricamento negoziazione free-agent...",
