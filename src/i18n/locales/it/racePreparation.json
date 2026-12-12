@@ -697,5 +697,22 @@
     "noEquipment": "Nessuna configurazione completa dell'attrezzatura disponibile.",
     "suppliesLocked": "Il materiale delle gare nazionali è fornito dal sistema e non può essere modificato.",
     "finalReadOnly": "La simulazione finale è di sola lettura per le gare nazionali."
+  },
+  "hover": {
+    "age": "Età",
+    "overall": "OVR",
+    "keySkills": "Abilità chiave",
+    "noSkills": "I dettagli delle abilità non sono ancora disponibili.",
+    "skills": {
+      "Flat": "Pianura",
+      "Hills": "Collina",
+      "Mountain": "Montagna",
+      "Sprint": "Sprint",
+      "Time Trial": "Cronometro",
+      "Stamina": "Resistenza",
+      "Recovery": "Recupero",
+      "Downhill": "Discesa",
+      "Cobbles": "Pavé"
+    }
   }
 }

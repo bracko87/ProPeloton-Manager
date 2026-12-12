@@ -697,5 +697,22 @@
     "noEquipment": "Još nema potpunog podešavanja opreme.",
     "suppliesLocked": "Oprema za nacionalnu trku obezbeđena je sistemom i ne može se menjati.",
     "finalReadOnly": "Završni proračun je dostupan samo za pregled na nacionalnim trkama."
+  },
+  "hover": {
+    "age": "Godine",
+    "overall": "OVR",
+    "keySkills": "Ključne veštine",
+    "noSkills": "Detalji veština još nisu dostupni.",
+    "skills": {
+      "Flat": "Ravnica",
+      "Hills": "Brda",
+      "Mountain": "Planine",
+      "Sprint": "Sprint",
+      "Time Trial": "Hronometar",
+      "Stamina": "Izdržljivost",
+      "Recovery": "Oporavak",
+      "Downhill": "Spust",
+      "Cobbles": "Kaldrma"
+    }
   }
 }

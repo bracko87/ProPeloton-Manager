@@ -697,5 +697,22 @@
     "noEquipment": "Aún no hay una configuración completa de equipamiento.",
     "suppliesLocked": "El sistema proporciona los suministros nacionales y no pueden modificarse.",
     "finalReadOnly": "La vista final del motor es de solo lectura para carreras nacionales."
+  },
+  "hover": {
+    "age": "Edad",
+    "overall": "VAL",
+    "keySkills": "Habilidades clave",
+    "noSkills": "Los detalles de habilidades aún no están disponibles.",
+    "skills": {
+      "Flat": "Llano",
+      "Hills": "Colinas",
+      "Mountain": "Montaña",
+      "Sprint": "Sprint",
+      "Time Trial": "Contrarreloj",
+      "Stamina": "Resistencia",
+      "Recovery": "Recuperación",
+      "Downhill": "Descenso",
+      "Cobbles": "Adoquines"
+    }
   }
 }

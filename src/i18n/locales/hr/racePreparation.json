@@ -697,5 +697,22 @@
     "noEquipment": "Još nema potpunog podešavanja opreme.",
     "suppliesLocked": "Oprema za nacionalnu utrku osigurana je sustavom i ne može se mijenjati.",
     "finalReadOnly": "Završni izračun služi samo za pregled nacionalnih utrka."
+  },
+  "hover": {
+    "age": "Dob",
+    "overall": "OVR",
+    "keySkills": "Ključne vještine",
+    "noSkills": "Pojedinosti o vještinama još nisu dostupne.",
+    "skills": {
+      "Flat": "Ravnica",
+      "Hills": "Brda",
+      "Mountain": "Planine",
+      "Sprint": "Sprint",
+      "Time Trial": "Kronometar",
+      "Stamina": "Izdržljivost",
+      "Recovery": "Oporavak",
+      "Downhill": "Spust",
+      "Cobbles": "Kaldrma"
+    }
   }
 }

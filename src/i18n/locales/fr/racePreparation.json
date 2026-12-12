@@ -697,5 +697,22 @@
     "noEquipment": "Aucune configuration complète de matériel n'est encore disponible.",
     "suppliesLocked": "Le ravitaillement des courses nationales est fourni par le système et ne peut être modifié.",
     "finalReadOnly": "La simulation finale est en lecture seule pour les courses nationales."
+  },
+  "hover": {
+    "age": "Âge",
+    "overall": "GEN",
+    "keySkills": "Compétences clés",
+    "noSkills": "Les compétences du coureur ne sont pas encore disponibles.",
+    "skills": {
+      "Flat": "Plat",
+      "Hills": "Vallons",
+      "Mountain": "Montagne",
+      "Sprint": "Sprint",
+      "Time Trial": "Contre-la-montre",
+      "Stamina": "Endurance",
+      "Recovery": "Récupération",
+      "Downhill": "Descente",
+      "Cobbles": "Pavés"
+    }
   }
 }

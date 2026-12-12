@@ -697,5 +697,22 @@
     "noEquipment": "No complete equipment setup is available yet.",
     "suppliesLocked": "National race supplies are provided by the system and cannot be changed.",
     "finalReadOnly": "Final engine preview is read-only for national races."
+  },
+  "hover": {
+    "age": "Age",
+    "overall": "OVR",
+    "keySkills": "Key skills",
+    "noSkills": "Rider skill details are not available yet.",
+    "skills": {
+      "Flat": "Flat",
+      "Hills": "Hills",
+      "Mountain": "Mountain",
+      "Sprint": "Sprint",
+      "Time Trial": "Time Trial",
+      "Stamina": "Stamina",
+      "Recovery": "Recovery",
+      "Downhill": "Downhill",
+      "Cobbles": "Cobbles"
+    }
   }
 }
