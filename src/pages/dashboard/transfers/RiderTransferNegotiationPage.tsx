@@ -718,6 +718,7 @@ export default function RiderTransferNegotiationPage(): JSX.Element {
       return
     }
 
+    setOfferPreview(null)
     setPreviewLoading(true)
 
     const timeoutId = window.setTimeout(async () => {
