@@ -39,6 +39,7 @@ create table public.community_vote_events (
  carry_quarters integer not null check(carry_quarters between 0 and 3),
  primary key(provider,event_id)
 );
+create unique index community_vote_one_per_utc_day on public.community_vote_events(user_id,provider,((received_at at time zone 'UTC')::date));
 create index community_vote_user_provider_time on public.community_vote_events(user_id,provider,received_at desc);
 alter table public.community_vote_providers enable row level security;
 alter table public.community_vote_intents enable row level security;
@@ -83,6 +84,10 @@ begin
  if intent.expires_at<t then return jsonb_build_object('status','expired'); end if;
  -- The service adapter must also verify permanent account eligibility when issuing the token.
  select max(received_at) into last_vote from public.community_vote_events where user_id=intent.user_id and provider=p_provider;
+ -- Independent global reward rule: one rewarded vote per provider/account/UTC calendar day.
+ if last_vote is not null and (last_vote at time zone 'UTC')::date >= (t at time zone 'UTC')::date then
+   return jsonb_build_object('status','daily_limit','coin_delta',0,'next_daily_reset',((t at time zone 'UTC')::date+1)::timestamp at time zone 'UTC');
+ end if;
  if last_vote is not null and (
    (cfg.cooldown_seconds is not null and t<last_vote+make_interval(secs=>cfg.cooldown_seconds)) or
    (cfg.utc_period_hours is not null and floor(extract(epoch from t)/(cfg.utc_period_hours*3600))=floor(extract(epoch from last_vote)/(cfg.utc_period_hours*3600)))
