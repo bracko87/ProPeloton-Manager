@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ThumbsUp, Coins, Clock, ExternalLink, Heart, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { supabase } from '../../lib/supabase'
 import { PPM_FACEBOOK_URL, facebookLabel } from '../../lib/facebookCommunity'
 
 import { initialSimulation, startSimulation, claimSimulation, reconcileSimulation, PROVIDERS } from '../../lib/communityVoteSimulation.mjs'
@@ -106,6 +107,11 @@ export default function CommunityVoteButton() {
   useEffect(()=>{if(localTest){try{localStorage.setItem('ppm-vote-challenge-v3',JSON.stringify(sim))}catch{}}},[localTest,sim])
   const [now,setNow]=useState(Date.now)
   useEffect(()=>{if(!localTest)return;const tick=()=>{const time=Date.now();setNow(time);setSim(prev=>reconcileSimulation(prev,time))};const id=window.setInterval(tick,500);window.addEventListener('focus',tick);document.addEventListener('visibilitychange',tick);return ()=>{window.clearInterval(id);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',tick)}},[localTest])
+  const [remote,setRemote]=useState<{enrolled:boolean;suspended:boolean;cycle:number;streak:number;pendingCoins:number;monthlyPaid:number;completed:{provider:string;confirmation_method:string}[]}|null>(null)
+  const [remoteBusy,setRemoteBusy]=useState(false)
+  const [remoteError,setRemoteError]=useState(false)
+  const refreshRemote=async()=>{if(localTest)return;setRemote(null);setRemoteError(false);try{const {data,error}=await supabase.functions.invoke('community-vote-claim',{body:{action:'status'}});if(error||data?.status!=='ok')return;setRemote(data)}catch{/* service unavailable: voluntary links only */}}
+  const enrollRemote=async()=>{if(localTest||remoteBusy)return;setRemoteBusy(true);setRemoteError(false);try{const {data,error}=await supabase.functions.invoke('community-vote-claim',{body:{action:'enroll',accepted:true}});if(error||data?.status!=='enrolled'){setRemoteError(true);return}await refreshRemote()}catch{setRemoteError(true)}finally{setRemoteBusy(false)}}
   const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -114,7 +120,7 @@ export default function CommunityVoteButton() {
     return () => { if (node?.open) node.close() }
   }, [])
   return <>
-    <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
+    <button ref={trigger} type="button" onClick={() => {dialog.current?.showModal();void refreshRemote()}} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
       <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span>
     </button>
     <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-auto rounded-2xl bg-slate-50 p-0 text-slate-900 shadow-2xl backdrop:bg-black/65">
@@ -129,11 +135,11 @@ export default function CommunityVoteButton() {
           {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is simulated; daily rating eligibility must be confirmed before launch.</p>
           {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>I accept — activate challenge</button></div>:<p className="mt-3 text-sm text-green-700" role="status">✓ Participation rules accepted · Challenge active</p>}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
-          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
-          <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${localTest&&sim.cycle>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>Day {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
+          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">Participation suspended.</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">Participation rules accepted · Challenge active</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">I accept — activate challenge</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">Unable to activate. Please try again.</p>}<div className="text-sm">Pending: {remote.pendingCoins} Coins · Secured this month: {remote.monthlyPaid} Coins · Completed today: {remote.completed.length}</div></div>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
+          <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${(localTest?sim.cycle:remote?.cycle??0)>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>Day {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
           <p className="mt-2 text-xs text-slate-600">10 Coins secured after seven completed days. Pending rewards are cancelled if a day is missed.</p>
-          <div className="mt-4 text-sm">30-day challenge: {localTest?sim.streak:0} / 30 days</div>
-          <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${localTest?sim.streak/30*100:0}%`}}/></div>
+          <div className="mt-4 text-sm">30-day challenge: {localTest?sim.streak:remote?.streak??0} / 30 days</div>
+          <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${(localTest?sim.streak:remote?.streak??0)/30*100}%`}}/></div>
           <p className="mt-2 text-sm">45 Coins total + 10 days of limited Premium after 30 consecutive days.</p>
           {localTest&&<button type="button" className="mt-2 text-xs underline" onClick={()=>setSim(prev=>({...initialSimulation(),accepted:prev.accepted}))}>Reset local test progress</button>}
         </section>
