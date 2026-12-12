@@ -1,0 +1,166 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { ThumbsUp, Coins, Clock, ExternalLink, Heart, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { PPM_FACEBOOK_URL, facebookLabel } from '../../lib/facebookCommunity'
+
+import { initialSimulation, startSimulation, claimSimulation, reconcileSimulation, PROVIDERS } from '../../lib/communityVoteSimulation.mjs'
+
+const sites = [
+  ['Vote4Us', 'https://browsergames.cc/vote/246?code=bg-YbZyQDnn'],
+  ['OnlineSportManagers', 'https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/'],
+  ['WebGameJp', 'https://webgame.jp/en/ranking?q=propeloton'],
+  ['BrowserGamesTop', 'https://browsergamestop.com/vote/propeloton-manager'],
+  ['Web Game Charts', 'https://webgamecharts.com/vote/propeloton-manager'],
+  ['BrowserMMORPG', 'https://browsermmorpg.com/game-propeloton-manager--2040'],
+  ['Arena Top100', 'https://www.arena-top100.com/index.php?a=in&u=Nextquest'],
+  ['Browser Game Radar', 'https://www.browsergameradar.com/vote/propeloton-manager'],
+] as const
+
+// Link navigation is a voluntary player action, never a proof of vote.
+const votingMode: Record<string, 'direct'|'external'|'listing'> = {
+ OnlineSportManagers:'listing', Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
+ 'Web Game Charts':'external', BrowserMMORPG:'listing',
+ 'Arena Top100':'external', 'Browser Game Radar':'external',
+}
+const unavailableSites = new Set(['Web Game Charts'])
+const publicationCopy: Record<string,[string,string,string,string]> = {
+ en:['Not yet published','Listing not confirmed','Unavailable','Rate game · no reward'],
+ de:['Noch nicht veröffentlicht','Eintrag nicht bestätigt','Nicht verfügbar','Spiel bewerten · keine Belohnung'],
+ sr:['Još nije objavljeno','Objava nije potvrđena','Nedostupno','Oceni igru · bez nagrade'],
+ hr:['Još nije objavljeno','Objava nije potvrđena','Nedostupno','Ocijeni igru · bez nagrade'],
+ es:['Aún no publicado','Ficha sin confirmar','No disponible','Valora el juego · sin recompensa'],
+ it:['Non ancora pubblicato','Scheda non confermata','Non disponibile','Valuta il gioco · nessuna ricompensa'],
+ fr:['Pas encore publié','Fiche non confirmée','Indisponible','Noter le jeu · sans récompense'],
+ ru:['Ещё не опубликовано','Публикация не подтверждена','Недоступно','Оценить игру · без награды'],
+}
+const votingInstructions: Record<string,[string,string,string]> = {
+ en:['Direct voting link · check result','Complete voting on the website','Open listing and select vote'],
+ de:['Direkter Abstimmungslink · Ergebnis prüfen','Stimme auf der Website abgeben','Eintrag öffnen und abstimmen'],
+ sr:['Direktan link · proveri rezultat','Završi glasanje na sajtu','Otvori stranicu i glasaj'],
+ hr:['Izravna poveznica · provjeri rezultat','Dovrši glasanje na stranici','Otvori stranicu i glasaj'],
+ es:['Enlace directo · comprueba el resultado','Completa el voto en el sitio','Abre la ficha y vota'],
+ it:['Link diretto · controlla il risultato','Completa il voto sul sito','Apri la scheda e vota'],
+ fr:['Lien direct · vérifier le résultat','Terminer le vote sur le site','Ouvrir la fiche et voter'],
+ ru:['Прямая ссылка · проверьте результат','Завершите голосование на сайте','Откройте страницу игры и проголосуйте'],
+}
+
+const labels: Record<string, [string,string,string,string]> = {
+  en: ['Vote for us','Support ProPeloton Manager','Vote rewards are not active yet.','Close'],
+  de: ['Stimme für uns ab','Unterstütze ProPeloton Manager','Abstimmungsbelohnungen sind noch nicht aktiv.','Schließen'],
+  sr: ['Glasaj za nas','Podrži ProPeloton Manager','Nagrade za glasanje još nisu aktivne.','Zatvori'],
+  hr: ['Glasaj za nas','Podrži ProPeloton Manager','Nagrade za glasanje još nisu aktivne.','Zatvori'],
+  es: ['Vota por nosotros','Apoya a ProPeloton Manager','Las recompensas por votar aún no están activas.','Cerrar'],
+  it: ['Vota per noi','Sostieni ProPeloton Manager','Le ricompense per i voti non sono ancora attive.','Chiudi'],
+  fr: ['Votez pour nous','Soutenez ProPeloton Manager','Les récompenses de vote ne sont pas encore actives.','Fermer'],
+  ru: ['Голосуйте за нас','Поддержите ProPeloton Manager','Награды за голосование пока не активны.','Закрыть'],
+}
+
+// Display-only proposed rates; never authorize a wallet credit from this catalog.
+const hours: Record<string, number> = {'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12,'Browser Game Radar':24}
+const weeklyCopy: Record<string,[string,string,string]> = {
+ en:['Weekly reward limit','Verified votes across all sites','Resets Monday at 00:00 UTC'],
+ de:['Wöchentliches Belohnungslimit','Bestätigte Stimmen auf allen Seiten','Reset montags um 00:00 UTC'],
+ sr:['Nedeljni limit nagrada','Potvrđeni glasovi na svim sajtovima','Reset ponedeljkom u 00:00 UTC'],
+ hr:['Tjedni limit nagrada','Potvrđeni glasovi na svim stranicama','Reset ponedjeljkom u 00:00 UTC'],
+ es:['Límite semanal de recompensas','Votos verificados en todos los sitios','Reinicio el lunes a las 00:00 UTC'],
+ it:['Limite settimanale delle ricompense','Voti verificati su tutti i siti','Reset lunedì alle 00:00 UTC'],
+ fr:['Limite hebdomadaire des récompenses','Votes vérifiés sur tous les sites','Réinitialisation lundi à 00:00 UTC'],
+ ru:['Недельный лимит наград','Подтверждённые голоса на всех сайтах','Сброс в понедельник в 00:00 UTC'],
+}
+const details: Record<string, string[]> = {
+ en:['Proposed reward','Frequency unconfirmed','Every {{n}} hours','{{n}} times per day','Verification not connected','Vote now','Coins earned','Not available','Community support · no reward','Refresh status','All sites','Known intervals','Rewards require a verified vote. No Coins are awarded for opening a link.'],
+ de:['Geplante Belohnung','Intervall unbestätigt','Alle {{n}} Stunden','{{n}} Mal pro Tag','Bestätigung nicht verbunden','Jetzt abstimmen','Verdiente Coins','Nicht verfügbar','Community unterstützen · keine Belohnung','Status aktualisieren','Alle Seiten','Bekannte Intervalle','Coins gibt es nur für bestätigte Stimmen, nicht für das Öffnen eines Links.'],
+ sr:['Planirana nagrada','Interval nije potvrđen','Svakih {{n}} sati','{{n}} puta dnevno','Verifikacija nije povezana','Glasaj sada','Zarađeni Coins','Nedostupno','Podrška zajednici · bez nagrade','Osveži status','Svi sajtovi','Poznati intervali','Coins se dodeljuju samo za potvrđene glasove, ne za otvaranje linka.'],
+ hr:['Planirana nagrada','Interval nije potvrđen','Svakih {{n}} sati','{{n}} puta dnevno','Provjera nije povezana','Glasaj sada','Zarađeni Coins','Nedostupno','Podrška zajednici · bez nagrade','Osvježi status','Sve stranice','Poznati intervali','Coins se dodjeljuju samo za potvrđene glasove, ne za otvaranje poveznice.'],
+ es:['Recompensa prevista','Intervalo sin confirmar','Cada {{n}} horas','{{n}} veces al día','Verificación no conectada','Votar ahora','Coins ganadas','No disponible','Apoyo a la comunidad · sin recompensa','Actualizar estado','Todos los sitios','Intervalos conocidos','Solo los votos verificados dan Coins, no abrir un enlace.'],
+ it:['Ricompensa prevista','Intervallo non confermato','Ogni {{n}} ore','{{n}} volte al giorno','Verifica non collegata','Vota ora','Coins guadagnati','Non disponibile','Supporto alla comunità · nessuna ricompensa','Aggiorna stato','Tutti i siti','Intervalli noti','Solo i voti verificati danno Coins, non l’apertura di un link.'],
+ fr:['Récompense prévue','Intervalle non confirmé','Toutes les {{n}} heures','{{n}} fois par jour','Vérification non connectée','Voter maintenant','Coins gagnés','Indisponible','Soutien à la communauté · sans récompense','Actualiser le statut','Tous les sites','Intervalles connus','Seuls les votes vérifiés donnent des Coins, pas l’ouverture d’un lien.'],
+ ru:['Планируемая награда','Интервал не подтверждён','Каждые {{n}} ч','{{n}} раз в день','Проверка не подключена','Голосовать','Заработано Coins','Недоступно','Поддержка сообщества · без награды','Обновить статус','Все сайты','Известные интервалы','Coins начисляются только за подтверждённые голоса, а не за открытие ссылки.'],
+}
+function CustomSiteLogo({name}:{name:string}) {
+  const frame = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200'
+  if (name === 'Vote4Us') return <span className={frame+' bg-[#17325c]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 19.8 11 28.5 12 22 18 23.8 27 16 22.5 8.2 27 10 18 3.5 12 12.2 11Z" fill="#facc15"/><path d="m11 16 3.5 3.5 7-8" fill="none" stroke="#17325c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+  if (name === 'WebGameJp') return <span className={frame+' bg-white'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="#dc2626"/><path d="M9 15h14c3 0 5 4 6 9 .5 3-2.5 4.5-4.5 2.5L20 23h-8l-4.5 3.5C5.5 28.5 2.5 27 3 24c1-5 3-9 6-9Z" fill="#172338"/><path d="M8 20h6m-3-3v6" stroke="#fff" strokeWidth="1.7" strokeLinecap="round"/><circle cx="23" cy="19" r="1.5" fill="#fff"/><circle cx="26" cy="22" r="1.5" fill="#fff"/></svg></span>
+  if (name === 'Browser Game Radar') return <span className={frame+' bg-[#0f172a]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="#22c55e" strokeWidth="1.5" fill="none"/><circle cx="16" cy="16" r="7.5" stroke="#22c55e" strokeWidth="1.2" fill="none" opacity=".65"/><path d="M16 4v24M4 16h24" stroke="#22c55e" strokeWidth=".8" opacity=".45"/><path d="M16 16 26 9A12 12 0 0 1 28 16Z" fill="#22c55e" opacity=".35"/><path d="m16 16 10-7" stroke="#86efac" strokeWidth="1.8" strokeLinecap="round"/><circle cx="16" cy="16" r="2" fill="#86efac"/><circle cx="11" cy="10" r="1.7" fill="#22c55e"/></svg></span>
+  if (name === 'OnlineSportManagers') return <span className={frame+' bg-emerald-800'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25h5V15H5zm9 0h5V9h-5zm9 0h5V4h-5z" fill="#fff"/><path d="M4 28h25" stroke="#facc15" strokeWidth="2"/></svg></span>
+  return null
+}
+function SiteIcon({url,name}:{url:string;name:string}) {
+ const [failed,setFailed]=useState(false)
+ if (['Vote4Us','WebGameJp','Browser Game Radar','OnlineSportManagers'].includes(name)) return <CustomSiteLogo name={name}/>
+ // First-party favicon URL; generic icon if unavailable. No third-party favicon proxy.
+ return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600">
+ {failed ? <span className="text-xs font-extrabold text-slate-700" aria-hidden="true">{({Vote4Us:'V4',WebGameJp:'WJ',BrowserGamesTop:'BT','Web Game Charts':'WC',BrowserMMORPG:'BM','Arena Top100':'A100','Browser Game Radar':'BR'} as Record<string,string>)[name]}</span> : <img alt="" title={name} width={24} height={24} loading="lazy" referrerPolicy="no-referrer" src={new URL('/favicon.ico',url).href} onError={()=>setFailed(true)}/>}
+ </span>
+}
+export default function CommunityVoteButton() {
+  const { i18n } = useTranslation()
+  const lang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase().split('-')[0]
+  const [title, subtitle, note, close] = labels[lang] || labels.en
+  const d=details[lang] || details.en
+  const weekly=weeklyCopy[lang] || weeklyCopy.en
+  const publication=publicationCopy[lang] || publicationCopy.en
+  const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
+  const simulationOnly = localTest && new URLSearchParams(window.location.search).get('voteTest')==='1'
+  const [sim,setSim]=useState(()=>{if(localTest){try{const saved=localStorage.getItem('ppm-vote-challenge-v3') || sessionStorage.getItem('ppm-vote-challenge-v3');if(saved)return JSON.parse(saved)}catch{}}return initialSimulation()})
+  useEffect(()=>{if(localTest){try{localStorage.setItem('ppm-vote-challenge-v3',JSON.stringify(sim))}catch{}}},[localTest,sim])
+  const [now,setNow]=useState(Date.now)
+  useEffect(()=>{if(!localTest)return;const tick=()=>{const time=Date.now();setNow(time);setSim(prev=>reconcileSimulation(prev,time))};const id=window.setInterval(tick,500);window.addEventListener('focus',tick);document.addEventListener('visibilitychange',tick);return ()=>{window.clearInterval(id);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',tick)}},[localTest])
+  const [knownOnly,setKnownOnly]=useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    const node = dialog.current
+    return () => { if (node?.open) node.close() }
+  }, [])
+  return <>
+    <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
+      <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span>
+    </button>
+    <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-auto rounded-2xl bg-slate-50 p-0 text-slate-900 shadow-2xl backdrop:bg-black/65">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
+        <div className="flex items-center gap-3"><span className="rounded-xl bg-yellow-400 p-3 text-slate-950"><ThumbsUp size={23}/></span><div><h2 id="community-vote-title" className="text-xl font-semibold sm:text-2xl">{title}</h2><p className="text-sm text-slate-600">{subtitle}</p></div></div>
+        <button type="button" aria-label={close} title={close} onClick={() => dialog.current?.close()} className="rounded-lg border bg-white p-2 hover:bg-slate-100"><X size={20}/></button>
+      </div>
+      <div className="space-y-4 p-4 sm:p-7">
+        <section className="rounded-xl border bg-white p-4">
+          <h3 className="font-semibold">Voting Challenge</h3>
+          <p className="mt-1 text-sm text-slate-600">Complete every eligible website each day before 00:00 UTC. Opening a link is not a completed vote. Follow each website's rules; false confirmations or manipulation may result in suspension. Missing a required vote resets both streaks and cancels pending Coins. Previously secured rewards remain unless abuse is confirmed.</p>
+          {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is simulated; daily rating eligibility must be confirmed before launch.</p>
+          {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">Accept the participation rules once to activate your Voting Challenge.</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>I accept — activate challenge</button></div>:<p className="mt-3 text-sm text-green-700" role="status">✓ Participation rules accepted · Challenge active</p>}
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
+          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:<p className="mt-2 text-sm text-amber-800">Challenge rewards are not active yet.</p>}
+          <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${localTest&&sim.cycle>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>Day {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
+          <p className="mt-2 text-xs text-slate-600">10 Coins secured after seven completed days. Pending rewards are cancelled if a day is missed.</p>
+          <div className="mt-4 text-sm">30-day challenge: {localTest?sim.streak:0} / 30 days</div>
+          <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${localTest?sim.streak/30*100:0}%`}}/></div>
+          <p className="mt-2 text-sm">45 Coins total + 10 days of limited Premium after 30 consecutive days.</p>
+          {localTest&&<button type="button" className="mt-2 text-xs underline" onClick={()=>setSim(prev=>({...initialSimulation(),accepted:prev.accepted}))}>Reset local test progress</button>}
+        </section>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white p-4">
+          <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-2xl font-semibold text-white" aria-hidden="true">f</span><div><div className="font-semibold">{facebookLabel(lang)}</div><p className="text-sm text-slate-600">{d[8]}</p></div></div>
+          <a href={PPM_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label={facebookLabel(lang)} className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Heart size={16}/><ExternalLink size={16}/></a>
+        </div>
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{localTest ? <><strong>Test rewards only.</strong> Actual game wallet remains unchanged.</> : <><strong>{note}</strong> {d[12]}</>}</div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={d[10]}>
+          {[false,true].map(value=><button key={String(value)} type="button" aria-pressed={knownOnly===value} onClick={()=>setKnownOnly(value)} className={`rounded-lg border px-3 py-2 text-sm font-semibold ${knownOnly===value?'bg-slate-900 text-white':'bg-white text-slate-700'}`}>{value?d[11]:d[10]}</button>)}
+        </div>
+        <div className="space-y-2">
+          {sites.filter(([name])=>!knownOnly||hours[name]).map(([name,url])=>{
+            const interval=hours[name]
+            const unavailable=unavailableSites.has(name)
+            const ratingOnly=name==='OnlineSportManagers'&&!localTest
+            return <article key={name} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto] ${unavailable?"bg-slate-100 opacity-60 grayscale":"bg-white"}`}>
+              <SiteIcon url={url} name={name}/>
+              <div className="min-w-0"><h3 className="font-semibold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{unavailable?(name==='Web Game Charts'?publication[0]:publication[1]):ratingOnly?publication[3]:localTest ? "Local test · one completion per UTC day" : d[4]}</div></div>
+              {unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 rounded-lg border px-3 py-2 text-sm font-semibold sm:col-start-5">{publication[3]} <ExternalLink size={14} className="inline"/></a>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-semibold text-green-700">Completed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'Confirm completed vote'}</button>:simulationOnly?<button type="button" disabled={!sim.accepted} onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={e=>{if(!sim.accepted){e.preventDefault();return}const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">{d[5]}<ExternalLink size={15}/></a>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
+              <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
+              <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-semibold text-amber-800">{unavailable||ratingOnly?'—':'Challenge'}</div></div>
+            </article>
+          })}
+        </div>
+        {localTest&&<section className="rounded-xl border bg-white p-4"><h3 className="font-semibold">Simulated challenge history</h3>{sim.history.slice().reverse().map((e,i)=><p key={i} className="border-t py-2 text-sm">{e.day} · {e.message}</p>)}{sim.events.slice().reverse().map(e=><div key={e.provider+e.day} className="flex justify-between border-t py-2 text-sm"><span>{e.provider} · {e.day}</span><span>Self-confirmed test</span></div>)}</section>}
+      </div>
+    </dialog>
+  </>
+}
