@@ -1416,9 +1416,9 @@
   },
   "automaticLineup": {
     "reminderTitle": "Plazo de selección: {{raceName}}",
-    "reminder": "Envía tu plan de carrera antes del plazo. Si lo olvidas, el juego seleccionará automáticamente el mínimo de ciclistas aptos.",
+    "reminder": "Envía tu Race Plan antes del plazo. Si lo olvidas, el juego seleccionará automáticamente el mínimo de ciclistas aptos.",
     "submittedTitle": "Alineación automática: {{raceName}}",
-    "submitted": "Tu plan de carrera se envió con {{count}} ciclistas aptos ({{added}} seleccionados automáticamente). No se aplicó ninguna sanción por omitir la selección.",
+    "submitted": "Tu Race Plan se envió con {{count}} ciclistas aptos ({{added}} seleccionados automáticamente). No se aplicó ninguna sanción por omitir la selección.",
     "withdrawnTitle": "Alineación no disponible: {{raceName}}",
     "withdrawn": "No se pudo completar una alineación válida antes de la salida. Tu equipo se retiró sin sanción por omitir la selección."
   }

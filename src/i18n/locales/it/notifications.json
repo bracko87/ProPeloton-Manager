@@ -1416,9 +1416,9 @@
   },
   "automaticLineup": {
     "reminderTitle": "Scadenza selezione corridori: {{raceName}}",
-    "reminder": "Invia il piano di gara prima della scadenza. Se lo dimentichi, il gioco selezionerà automaticamente il minimo di corridori idonei.",
+    "reminder": "Invia il Race Plan prima della scadenza. Se lo dimentichi, il gioco selezionerà automaticamente il minimo di corridori idonei.",
     "submittedTitle": "Formazione automatica: {{raceName}}",
-    "submitted": "Il piano di gara è stato inviato con {{count}} corridori idonei ({{added}} selezionati automaticamente). Non è stata applicata alcuna penalità per la mancata selezione.",
+    "submitted": "Il Race Plan è stato inviato con {{count}} corridori idonei ({{added}} selezionati automaticamente). Non è stata applicata alcuna penalità per la mancata selezione.",
     "withdrawnTitle": "Formazione non disponibile: {{raceName}}",
     "withdrawn": "Non è stato possibile creare una formazione valida prima della partenza. La squadra è stata ritirata senza penalità per la mancata selezione."
   }
