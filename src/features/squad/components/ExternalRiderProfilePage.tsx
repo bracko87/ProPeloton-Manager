@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { supabase } from "../../../lib/supabase";
+import { resolveClubLogoDisplayUrl } from "../../../lib/clubLogoDisplay";
+import PlaceholderLogo from "../../../components/profile/PlaceholderLogo";
 import RiderComparePanel from "./RiderComparePanel";
 import RiderShortlistButton from "../../../pages/dashboard/transfers/RiderShortlistButton";
 import RiderPowerProfile from "../../../components/riders/RiderPowerProfile";
@@ -1477,6 +1479,17 @@ function getEffectiveScoutBlockingReason(
   return normalizeString(scout.blocking_reason) ?? cannotStartFallback;
 }
 
+const riderTeamLinkClass = "no-underline hover:no-underline focus-visible:no-underline hover:text-yellow-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500";
+
+function RiderTeamLogo({ src, name }: { src: string | null; name: string }) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  return src && failedSrc !== src ? (
+    <img src={src} alt={name} className="mx-auto block max-h-36 max-w-[280px] object-contain" onError={() => setFailedSrc(src)} />
+  ) : (
+    <PlaceholderLogo name={name} size={100} />
+  );
+}
+
 async function fetchCurrentRiderTeamById(
   riderId: string,
 ): Promise<CurrentRiderTeamInfo | null> {
@@ -1525,6 +1538,8 @@ async function fetchCurrentRiderTeamById(
           payload?.logo_url ??
             payload?.club_logo_url ??
             payload?.team_logo_url ??
+            payload?.logo_path ??
+            payload?.club_logo_path ??
             nestedTeam?.logo_url ??
             nestedTeam?.logo_path,
         ) ?? null;
@@ -1535,10 +1550,26 @@ async function fetchCurrentRiderTeamById(
         payload.found !== false &&
         (clubId || teamName)
       ) {
+        // Current branding is authoritative, not the RPC's cached logo snapshot.
+        let currentLogoPath = logoUrl;
+        if (clubId) {
+          try {
+            const { data: branding, error: brandingError } = await supabase
+              .from("clubs")
+              .select("logo_path")
+              .eq("id", clubId)
+              .maybeSingle();
+            if (!brandingError && branding) {
+              currentLogoPath = normalizeString(branding.logo_path);
+            }
+          } catch (brandingError) {
+            console.warn("Could not refresh current rider team logo:", brandingError);
+          }
+        }
         return {
           clubId,
           teamName: teamName ?? "Current Team",
-          logoUrl,
+          logoUrl: currentLogoPath,
         };
       }
     }
@@ -2218,7 +2249,8 @@ export default function ExternalRiderProfilePage({
     currentTeamInfo?.teamName === "Current Team"
       ? t("external.currentTeamFallback")
       : currentTeamInfo?.teamName ?? "—";
-  const currentTeamLogoUrl = currentTeamInfo?.logoUrl ?? null;
+  const currentTeamLogoUrl = resolveClubLogoDisplayUrl(currentTeamInfo?.logoUrl);
+  const currentTeamClubId = currentTeamInfo?.clubId ?? null;
 
   const tabButtonClass = (tab: ExternalRiderProfileTab) =>
     `border-b-2 px-4 py-3 text-sm font-medium transition ${
@@ -3105,15 +3137,21 @@ export default function ExternalRiderProfilePage({
                         <div>
                           <div className="flex flex-wrap items-baseline gap-2 border-b border-slate-100 pb-3">
                             <span className="text-sm text-slate-500">{t("external.currentTeam")}</span>
-                            <span className="text-base font-semibold text-slate-900">{currentTeamDisplayName}</span>
+                            {currentTeamClubId ? (
+                              <Link to={`/dashboard/teams/${encodeURIComponent(currentTeamClubId)}`} className={`text-base font-semibold text-slate-900 ${riderTeamLinkClass}`}>{currentTeamDisplayName}</Link>
+                            ) : (
+                              <span className="text-base font-semibold text-slate-900">{currentTeamDisplayName}</span>
+                            )}
                           </div>
-                          {currentTeamLogoUrl ? (
+                          {currentTeamClubId || currentTeamLogoUrl ? (
                             <div className="mt-5 flex min-h-[130px] w-full items-center justify-center">
-                              <img
-                                src={currentTeamLogoUrl}
-                                alt={currentTeamDisplayName}
-                                className="mx-auto block max-h-36 max-w-[280px] object-contain"
-                              />
+                              {currentTeamClubId ? (
+                                <Link to={`/dashboard/teams/${encodeURIComponent(currentTeamClubId)}`} aria-label={currentTeamDisplayName} className={riderTeamLinkClass}>
+                                  <RiderTeamLogo key={currentTeamClubId} src={currentTeamLogoUrl} name={currentTeamDisplayName} />
+                                </Link>
+                              ) : (
+                                <RiderTeamLogo src={currentTeamLogoUrl} name={currentTeamDisplayName} />
+                              )}
                             </div>
                           ) : null}
                         </div>
@@ -3353,7 +3391,11 @@ export default function ExternalRiderProfilePage({
                                     ) : null}
                                   </div>
                                 </td>
-                                <td className="py-3 pr-4 text-slate-700">{displayedTeam}</td>
+                                <td className="py-3 pr-4 text-slate-700">
+                                  {row.club_id ? (
+                                    <Link to={`/dashboard/teams/${encodeURIComponent(row.club_id)}`} className={riderTeamLinkClass}>{displayedTeam}</Link>
+                                  ) : displayedTeam}
+                                </td>
                                 <td className="py-3 text-right font-semibold text-slate-900">{row.points}</td>
                               </tr>
                             );
