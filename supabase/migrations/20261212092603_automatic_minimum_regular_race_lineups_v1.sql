@@ -177,6 +177,10 @@ declare
   v_reminder record;
   v_reminders integer:=0;
 begin
+  -- Both the notification scheduler and race watchdog call this routine.
+  IF NOT pg_try_advisory_xact_lock(hashtextextended('automatic-race-lineup-deadline-processor',0)) THEN
+    RETURN jsonb_build_object('success',true,'mode','already_running');
+  END IF;
   v_current_game_date := public.get_current_game_date_date();
   v_current_game_at := public.get_current_game_timestamp()::timestamp without time zone;
   -- Dedicated once-per-entry reminder in the 24 game hours before the deadline.
@@ -206,7 +210,7 @@ begin
   END LOOP;
   for v_row in
     with accepted_entries as (
-      select rte.id race_team_entry_id,rte.race_id,rte.club_id,rte.participating_club_id,rte.status entry_status,rte.missed_startlist_at,r.category race_category,rte.entry_source,
+      select rte.id race_team_entry_id,rte.race_id,rte.club_id,rte.participating_club_id,rte.status entry_status,rte.missed_startlist_at,r.category race_category,r.status race_status,rte.entry_source,
              r.name race_name,r.start_date::date race_start_date,
              coalesce((select rs.stage_date::timestamp + make_interval(
                hours=>coalesce(rs.planned_start_hour_number,r.planned_start_hour_number,12),
@@ -240,6 +244,13 @@ begin
       select exists(select 1 from public.clubs c where c.id=v_row.club_id and c.owner_user_id is not null and c.club_type='main' and c.is_active and c.deleted_at is null)
         and v_row.entry_status='accepted' and v_row.entry_source='user' and v_row.race_category in ('1.2','2.2','1.1','2.1','1.HC','2.HC','1.Pro','2.Pro','1.UWT','2.UWT') into v_regular;
       if v_regular then
+        -- Never alter completed/cancelled or historical race entries.
+        if v_row.race_status not in ('scheduled','active') or v_row.race_start_date<v_current_game_date then continue; end if;
+        -- Recheck after the entry lock in case a manager submitted while the deadline batch was loading.
+        perform 1 from public.race_team_entries where id=v_row.race_team_entry_id and status='accepted' and missed_startlist_at is null for update;
+        if not found then continue; end if;
+        perform 1 from public.race_preparations where race_id=v_row.race_id and club_id=v_row.club_id for update;
+        if exists(select 1 from public.race_preparations where race_id=v_row.race_id and club_id=v_row.club_id and (status<>'draft' or startlist_status<>'draft' or finance_transaction_id is not null)) then continue; end if;
         if v_current_game_at < v_row.race_start_game_at then
           v_result:=private.complete_regular_race_lineup_v1(v_row.race_team_entry_id);
         else
@@ -253,7 +264,7 @@ begin
           where id=v_row.race_team_entry_id and status='accepted' and missed_startlist_at is null;
           update public.race_preparations set status='cancelled',startlist_status='missed_startlist',locked_at=now(),
             metadata=metadata||jsonb_build_object('automatic_lineup_withdrawn',true,'reason',v_result->>'mode'),updated_at=now()
-          where id=v_row.race_preparation_id and status='draft' and finance_transaction_id is null;
+          where race_id=v_row.race_id and club_id=v_row.club_id and status='draft' and finance_transaction_id is null;
           v_result:=v_result||jsonb_build_object('success',true,'mode','withdrawn_without_penalty');
           if v_owner_user_id is not null then
             perform public.create_user_game_notification_v1(v_owner_user_id,'RACE_PLAN_NEEDS_ATTENTION','Race lineup unavailable: '||v_row.race_name,
