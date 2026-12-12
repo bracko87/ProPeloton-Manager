@@ -12906,7 +12906,7 @@ function getRiderOverall(rider: JsonRecord): string {
     rider.ovr ??
     rider.current_ability;
 
-  const numberValue = Number(value);
+  const numberValue = value == null || value === "" ? NaN : Number(value);
 
   return Number.isFinite(numberValue) ? numberValue.toFixed(0) : "—";
 }
@@ -12927,7 +12927,7 @@ function getRiderSkillEntries(rider: JsonRecord) {
   return skills
     .map(([label, value]) => ({
       label: String(label),
-      value: Number(value),
+      value: value == null || value === "" ? NaN : Number(value),
     }))
     .filter((skill) => Number.isFinite(skill.value))
     .sort((a, b) => b.value - a.value);

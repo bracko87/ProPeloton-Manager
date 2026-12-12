@@ -162,7 +162,7 @@ export default function RiderProfileModal({
     illness: 'availability.sick',
   }
 
-  const displayedRole = roleKeys[roleToken]
+  const displayedRole = /^ttt?$/i.test(roleToken) ? roleToken.toUpperCase() : roleKeys[roleToken]
     ? t(roleKeys[roleToken])
     : rider.role || '—'
 

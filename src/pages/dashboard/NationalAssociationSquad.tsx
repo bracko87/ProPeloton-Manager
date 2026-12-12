@@ -153,6 +153,7 @@ function flagUrl(code?: string | null): string | null {
 
 function humanize(value?: string | null): string {
   if (!value) return '—'
+  if (/^ttt?$/i.test(value.trim())) return value.toUpperCase()
   return value.replaceAll('_', ' ').replace(/\b\w/g, letter => letter.toUpperCase())
 }
 

@@ -10543,7 +10543,7 @@ export function StageProfileChart({
     elevation_m: Number(point.elevation),
   }))
 
-  const width = compact ? 1000 : 1000
+  const width = 1000
   const height = compact ? 242 : 280
   const padding = compact
     ? { top: 34, right: 18, bottom: 42, left: 64 }
@@ -11059,7 +11059,7 @@ export function StageProfileChart({
           const x = xForKm(Number(marker.km))
           // Stagger neighboring labels while retaining the exact route marker x-coordinate.
           const closeBefore = index > 0 && x - xForKm(Number(chartMarkers[index - 1].km)) < 54
-          const labelOffset = !compact && !roadReplayCompactUi && closeBefore ? 15 : 0
+          const labelOffset = !compact && !roadReplayCompactUi && closeBefore ? 19 : 0
           const markerType = marker.chartType
           const isFinish = markerType === 'finish'
           const isSprint = markerType === 'sprint'

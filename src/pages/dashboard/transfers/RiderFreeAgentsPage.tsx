@@ -433,7 +433,7 @@ function MarketListRow({
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <InfoPair label={`${t('common.role')}:`} value={item.role || '—'} />
+            <InfoPair label={`${t('common.role')}:`} value={item.role && /^ttt?$/i.test(item.role.trim()) ? item.role.toUpperCase() : item.role || '—'} />
             <InfoPair label="OVR:" value={item.overall_label ?? '—'} />
             {item.is_scouted ? (
               <InfoPair label="POT:" value={item.potential_label ?? '—'} />

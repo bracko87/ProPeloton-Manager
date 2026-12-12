@@ -95,6 +95,7 @@ function money(value: number | null | undefined): string {
 
 function humanize(value: string | null | undefined): string {
   if (!value) return '—'
+  if (/^ttt?$/i.test(value.trim())) return value.toUpperCase()
   return value.replaceAll('_', ' ').replace(/\b\w/g, char => char.toUpperCase())
 }
 
