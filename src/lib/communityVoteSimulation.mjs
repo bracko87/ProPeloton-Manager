@@ -1,5 +1,5 @@
 import {calculateVoteReward,utcWeekStart} from './communityVoteRewards.mjs'
-export const PROVIDERS=['Vote4Us','WebGameJp','BrowserGamesTop','Web Game Charts','BrowserMMORPG','Arena Top100','Browser Game Radar']
+export const PROVIDERS=['Vote4Us','WebGameJp','BrowserGamesTop','BrowserMMORPG','Arena Top100','Browser Game Radar']
 export const initialSimulation=()=>({wallet:100,carry:0,events:[],pending:{}})
 export function startSimulation(s,provider,now){
  if(!PROVIDERS.includes(provider))return s
