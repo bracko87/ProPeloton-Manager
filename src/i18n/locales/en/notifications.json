@@ -1326,5 +1326,13 @@
   "youthAcademyStarted": {
     "title": "Your Youth Academy is ready",
     "message": "Your U16 programme is active. Review responsibilities, scouting, racing and the dedicated Academy budget before the first events."
+  },
+  "automaticLineup": {
+    "reminderTitle": "Rider selection deadline: {{raceName}}",
+    "reminder": "Submit your Race Plan before the deadline. If you forget, the game will select the minimum eligible riders automatically.",
+    "submittedTitle": "Automatic race lineup: {{raceName}}",
+    "submitted": "Your Race Plan was submitted with {{count}} eligible riders ({{added}} automatically selected). No missed-selection penalty was applied.",
+    "withdrawnTitle": "Race lineup unavailable: {{raceName}}",
+    "withdrawn": "Your team could not be given a valid lineup before the race start. It was withdrawn without a missed-selection penalty."
   }
 }

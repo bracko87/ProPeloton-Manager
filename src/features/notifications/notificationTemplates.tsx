@@ -10,7 +10,7 @@ import {
   getNotificationImageSrc as getLegacyNotificationImageSrc,
   getNotificationIntroText as getLegacyNotificationIntroText,
 } from './notificationTemplatesLegacy'
-import { translateNotificationKey } from './notificationLocalization'
+import { translateNotificationKey, automaticLineupNotificationCopy } from './notificationLocalization'
 
 export * from './notificationTemplatesBase'
 
@@ -382,7 +382,7 @@ export function getNotificationImageSrc(item: NotificationItem): string | null {
 }
 
 export function getNotificationIntroText(item: NotificationItem): string | null {
-  return readableDailyIntro(item) ?? getLegacyNotificationIntroText(item)
+  return automaticLineupNotificationCopy(item)?.message ?? readableDailyIntro(item) ?? getLegacyNotificationIntroText(item)
 }
 
 export function getNotificationDetailRows(item: NotificationItem): NotificationDetailRow[] {
@@ -396,6 +396,7 @@ export function getNotificationDetailRows(item: NotificationItem): NotificationD
 }
 
 export function getNotificationExtraText(item: NotificationItem): string | null {
+  if (automaticLineupNotificationCopy(item)) return null
   return getLegacyNotificationExtraText(item)
 }
 

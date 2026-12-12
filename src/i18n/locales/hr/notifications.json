@@ -1416,5 +1416,13 @@
   "youthAcademyStarted": {
     "title": "Tvoja Akademija mladih je spremna",
     "message": "Tvoj U16 program je aktivan. Pregledaj odgovornosti, scouting, utrke i poseban budžet Akademije prije prvih događaja."
+  },
+  "automaticLineup": {
+    "reminderTitle": "Rok za odabir vozača: {{raceName}}",
+    "reminder": "Predaj plan utrke prije isteka roka. Ako zaboraviš, igra će automatski odabrati minimalan broj prihvatljivih vozača.",
+    "submittedTitle": "Automatski sastav: {{raceName}}",
+    "submitted": "Plan utrke predan je s {{count}} prihvatljivih vozača ({{added}} automatski odabrano). Nije primijenjena kazna za propušteni odabir.",
+    "withdrawnTitle": "Sastav nije dostupan: {{raceName}}",
+    "withdrawn": "Prije početka utrke nije bilo moguće sastaviti valjan sastav. Momčad je povučena bez kazne za propušteni odabir."
   }
 }

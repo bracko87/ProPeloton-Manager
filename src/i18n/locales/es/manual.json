@@ -690,7 +690,8 @@
         "Previsualización de presupuesto muestra los costos y bonos de apoyo del personal, activos, equipo y políticas.",
         "Después de enviar Race Plan, se habilitan Stage Plans. Stage Plans define los roles de los ciclistas, las tácticas de equipo, las tácticas individuales, el equipamiento y los suministros de cada etapa.",
         "La preparación del Stage Plan rastrea los planes guardados, los planes utilizables, los planes perdidos, los planes vacíos, los suministros perdidos, la integridad táctica y la acción recomendada.",
-        "Las sugerencias del Director de Deportes pueden ayudar con el equipo, tácticas de equipo, tácticas individuales y suministros, pero son guía, no garantizan planes perfectos."
+        "Las sugerencias del Director de Deportes pueden ayudar con el equipo, tácticas de equipo, tácticas individuales y suministros, pero son guía, no garantizan planes perfectos.",
+        "En las carreras regulares de clubes aceptadas, al vencer el plazo el juego completa la alineación con el mínimo de ciclistas aptos y conserva las selecciones válidas. Se aplican los costes normales, sin multa ni pérdida de puntos de compromiso. Si no hay suficientes ciclistas aptos, el equipo se retira sin esa sanción."
       ],
       "facts": [
         {
