@@ -8,6 +8,8 @@ import { utcWeekStart } from '../../lib/communityVoteRewards.mjs'
 
 const sites = [
   ['Vote4Us', 'https://browsergames.cc/vote/246?code=bg-YbZyQDnn'],
+  ['OnlineSportManagers', 'https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/'],
+  ['SlowDen', 'https://slowden.com/games/propeloton-manager/'],
   ['WebGameJp', 'https://webgame.jp/en/ranking?q=propeloton'],
   ['BrowserGamesTop', 'https://browsergamestop.com/vote/propeloton-manager'],
   ['Web Game Charts', 'https://webgamecharts.com/vote/propeloton-manager'],
@@ -18,9 +20,20 @@ const sites = [
 
 // Link navigation is a voluntary player action, never a proof of vote.
 const votingMode: Record<string, 'direct'|'external'|'listing'> = {
- Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
+ OnlineSportManagers:'listing', SlowDen:'listing', Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
  'Web Game Charts':'external', BrowserMMORPG:'listing',
  'Arena Top100':'external', 'Browser Game Radar':'external',
+}
+const unavailableSites = new Set(['Web Game Charts','SlowDen'])
+const publicationCopy: Record<string,[string,string,string,string]> = {
+ en:['Not yet published','Listing not confirmed','Unavailable','Rate game · no reward'],
+ de:['Noch nicht veröffentlicht','Eintrag nicht bestätigt','Nicht verfügbar','Spiel bewerten · keine Belohnung'],
+ sr:['Još nije objavljeno','Objava nije potvrđena','Nedostupno','Oceni igru · bez nagrade'],
+ hr:['Još nije objavljeno','Objava nije potvrđena','Nedostupno','Ocijeni igru · bez nagrade'],
+ es:['Aún no publicado','Ficha sin confirmar','No disponible','Valora el juego · sin recompensa'],
+ it:['Non ancora pubblicato','Scheda non confermata','Non disponibile','Valuta il gioco · nessuna ricompensa'],
+ fr:['Pas encore publié','Fiche non confirmée','Indisponible','Noter le jeu · sans récompense'],
+ ru:['Ещё не опубликовано','Публикация не подтверждена','Недоступно','Оценить игру · без награды'],
 }
 const votingInstructions: Record<string,[string,string,string]> = {
  en:['Direct voting link · check result','Complete voting on the website','Open listing and select vote'],
@@ -71,11 +84,13 @@ function CustomSiteLogo({name}:{name:string}) {
   if (name === 'Vote4Us') return <span className={frame+' bg-[#17325c]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 19.8 11 28.5 12 22 18 23.8 27 16 22.5 8.2 27 10 18 3.5 12 12.2 11Z" fill="#facc15"/><path d="m11 16 3.5 3.5 7-8" fill="none" stroke="#17325c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
   if (name === 'WebGameJp') return <span className={frame+' bg-white'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="#dc2626"/><path d="M9 15h14c3 0 5 4 6 9 .5 3-2.5 4.5-4.5 2.5L20 23h-8l-4.5 3.5C5.5 28.5 2.5 27 3 24c1-5 3-9 6-9Z" fill="#172338"/><path d="M8 20h6m-3-3v6" stroke="#fff" strokeWidth="1.7" strokeLinecap="round"/><circle cx="23" cy="19" r="1.5" fill="#fff"/><circle cx="26" cy="22" r="1.5" fill="#fff"/></svg></span>
   if (name === 'Browser Game Radar') return <span className={frame+' bg-[#0f172a]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="#22c55e" strokeWidth="1.5" fill="none"/><circle cx="16" cy="16" r="7.5" stroke="#22c55e" strokeWidth="1.2" fill="none" opacity=".65"/><path d="M16 4v24M4 16h24" stroke="#22c55e" strokeWidth=".8" opacity=".45"/><path d="M16 16 26 9A12 12 0 0 1 28 16Z" fill="#22c55e" opacity=".35"/><path d="m16 16 10-7" stroke="#86efac" strokeWidth="1.8" strokeLinecap="round"/><circle cx="16" cy="16" r="2" fill="#86efac"/><circle cx="11" cy="10" r="1.7" fill="#22c55e"/></svg></span>
+  if (name === 'OnlineSportManagers') return <span className={frame+' bg-emerald-800'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25h5V15H5zm9 0h5V9h-5zm9 0h5V4h-5z" fill="#fff"/><path d="M4 28h25" stroke="#facc15" strokeWidth="2"/></svg></span>
+  if (name === 'SlowDen') return <span className={frame+' bg-indigo-900'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" rx="6" fill="#c4b5fd"/><path d="M8 16h8m-4-4v8" stroke="#312e81" strokeWidth="2.5"/><circle cx="23" cy="14" r="2" fill="#312e81"/><circle cx="25" cy="19" r="2" fill="#312e81"/></svg></span>
   return null
 }
 function SiteIcon({url,name}:{url:string;name:string}) {
  const [failed,setFailed]=useState(false)
- if (['Vote4Us','WebGameJp','Browser Game Radar'].includes(name)) return <CustomSiteLogo name={name}/>
+ if (['Vote4Us','WebGameJp','Browser Game Radar','OnlineSportManagers','SlowDen'].includes(name)) return <CustomSiteLogo name={name}/>
  // First-party favicon URL; generic icon if unavailable. No third-party favicon proxy.
  return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600">
  {failed ? <span className="text-xs font-extrabold text-slate-700" aria-hidden="true">{({Vote4Us:'V4',WebGameJp:'WJ',BrowserGamesTop:'BT','Web Game Charts':'WC',BrowserMMORPG:'BM','Arena Top100':'A100','Browser Game Radar':'BR'} as Record<string,string>)[name]}</span> : <img alt="" title={name} width={24} height={24} loading="lazy" referrerPolicy="no-referrer" src={new URL('/favicon.ico',url).href} onError={()=>setFailed(true)}/>}
@@ -87,6 +102,7 @@ export default function CommunityVoteButton() {
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
   const weekly=weeklyCopy[lang] || weeklyCopy.en
+  const publication=publicationCopy[lang] || publicationCopy.en
   const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
   const simulationOnly = localTest && new URLSearchParams(window.location.search).get('voteTest')==='1'
   const [sim,setSim]=useState(()=>{if(localTest){try{const saved=sessionStorage.getItem('ppm-vote-local-v2');if(saved)return JSON.parse(saved)}catch{}}return initialSimulation()})
@@ -131,12 +147,14 @@ export default function CommunityVoteButton() {
         <div className="space-y-2">
           {sites.filter(([name])=>!knownOnly||hours[name]).map(([name,url])=>{
             const interval=hours[name]
-            return <article key={name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto]">
+            const unavailable=unavailableSites.has(name)
+            const ratingOnly=name==='OnlineSportManagers'
+            return <article key={name} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto] ${unavailable?"bg-slate-100 opacity-60 grayscale":"bg-white"}`}>
               <SiteIcon url={url} name={name}/>
-              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{localTest ? "Local test · 1 reward per UTC day" : d[4]}</div></div>
-              {localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-bold text-green-700">Claimed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'I voted · claim test reward'}</button>:simulationOnly?<button type="button" onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={()=>{const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">{d[5]}<ExternalLink size={15}/></a>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
+              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{unavailable?(name==='Web Game Charts'?publication[0]:publication[1]):ratingOnly?publication[3]:localTest ? "Local test · 1 reward per UTC day" : d[4]}</div></div>
+              {unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 rounded-lg border px-3 py-2 text-sm font-bold sm:col-start-5">{publication[3]} <ExternalLink size={14} className="inline"/></a>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-bold text-green-700">Claimed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'I voted · claim test reward'}</button>:simulationOnly?<button type="button" onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={()=>{const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">{d[5]}<ExternalLink size={15}/></a>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
-              <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{'≤ 1 Coin'}</div></div>
+              <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{unavailable||ratingOnly?'—':'≤ 1 Coin'}</div></div>
             </article>
           })}
         </div>
