@@ -393,7 +393,7 @@
     "jerseyNegative1": "Bez kompleta dresa: vozač nastupa u standardnoj timskoj odeći, a tim dobija proporcionalnu kaznu performansi",
     "jerseyNegative2": "Istrošeni kompleti više se ne mogu koristiti",
     "rainStage": "Opciono u Stage Plans: nijedan ili svi vozači.",
-    "rainDurability": "Višekratna oprema. Svaka jakna ima 25 korišćenja na etapama. Jedno korišćenje se računa svaki put kada je jakna dodijeljena/korišćena na etapi.",
+    "rainDurability": "25 korištenja po jakni, jedno po dodijeljenoj etapi.",
     "rainPositive1": "Zaštita od lošeg vremena: rizik bolesti ×0.50 po kiši/hladnoći/lošem vremenu",
     "rainPositive2": "Podrška umoru po hladnoći/kiši: -0.5% pritiska umora",
     "rainNegative1": "Kazna efikasnosti: -1% brzine/efikasnosti vozača kada se koristi",

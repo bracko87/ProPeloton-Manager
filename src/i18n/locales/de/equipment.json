@@ -393,7 +393,7 @@
     "jerseyNegative1": "Fehlendes Trikot: Der Fahrer startet in normaler Teamkleidung, und das Team erhält einen proportionalen Leistungsabzug.",
     "jerseyNegative2": "Verschlissene Sets sind nicht mehr nutzbar",
     "rainStage": "Optional in Stage Plans: Keine oder alle Fahrer.",
-    "rainDurability": "Langlebiger wiederverwendbarer Gegenstand. Jede Jacke kann 25 Etappen lang verwendet werden. Eine Nutzung wird gezählt, wenn die Jacke einer Etappe zugewiesen/verwendet wird.",
+    "rainDurability": "Pro Jacke 25 Einsätze, einer je zugewiesener Etappe.",
     "rainPositive1": "Schutz bei schlechtem Wetter: Krankheitsrisiko ×0,50 bei Regen/Kälte/schlechtem Wetter",
     "rainPositive2": "Unterstützung bei Kälte/Regen: -0,5 % Ermüdungsdruck",
     "rainNegative1": "Effizienznachteil: -1 % Fahrergeschwindigkeit/-effizienz bei Nutzung",

@@ -393,7 +393,7 @@
     "jerseyNegative1": "Missing jersey kit: rider races in normal team clothing and the team receives a proportional performance penalty",
     "jerseyNegative2": "Los kits de desgaste ya no son utilizables",
     "rainStage": "Opcional en Stage Plans: ninguno o todos los ciclistas.",
-    "rainDurability": "Artículo reutilizable duradero. Cada chaqueta tiene 25 usos de etapa. Un uso se cuenta cuando la chaqueta se asigna/utiliza para una etapa.",
+    "rainDurability": "25 usos por chaqueta, uno por etapa asignada.",
     "rainPositive1": "Protección contra las inclemencias del tiempo: riesgo de enfermedad ×0.50 en caso de lluvia/frío/mal tiempo",
     "rainPositive2": "Soporte de fatiga por frío/lluvia: -0,5% presión de fatiga",
     "rainNegative1": "Pena de eficiencia: -1% de velocidad/eficiencia del ciclista cuando se utiliza",
