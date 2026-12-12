@@ -1,5 +1,5 @@
 // Local simulation only. Never writes to a real wallet or Premium entitlement.
-export const PROVIDERS=['Vote4Us','WebGameJp','BrowserGamesTop','BrowserMMORPG','Arena Top100','Browser Game Radar','OnlineSportManagers']
+export const PROVIDERS=['Vote4Us','WebGameJp','BrowserGamesTop','BrowserMMORPG','Arena Top100','Browser Game Radar']
 const DAY=86400000
 const date=t=>new Date(t).toISOString().slice(0,10)
 const previous=t=>date(t-DAY)
