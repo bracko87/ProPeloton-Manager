@@ -1,5 +1,5 @@
 -- REVIEW ONLY: not a migration. Apply only to isolated staging after wallet contract tests.
--- All providers disabled; trusted callback adapters must authenticate events before invoking.
+-- All providers initially disabled. First-party self-confirmation is explicitly recorded as self_confirmed, never external proof.
 begin;
 -- Service-only account eligibility checks need these columns, not full auth table access.
 grant select(id,is_anonymous,email_confirmed_at,deleted_at) on auth.users to service_role;
@@ -7,7 +7,7 @@ create table public.community_vote_providers (
  provider text primary key,
  enabled boolean not null default false,
  self_claim_allowed boolean not null default false,
- check(not self_claim_allowed or provider not in ('browsergameradar','arena_top100','onlinesportmanagers')),
+ check(not self_claim_allowed or provider in ('vote4us','webgamejp','browsergamestop','browsermmorpg','arena_top100','browsergameradar')),
  check(not enabled or provider in ('vote4us','webgamejp','browsergamestop','browsermmorpg','arena_top100','browsergameradar')),
  cooldown_seconds integer check(cooldown_seconds between 3600 and 31536000),
  utc_period_hours integer check(utc_period_hours in (12,24)),
