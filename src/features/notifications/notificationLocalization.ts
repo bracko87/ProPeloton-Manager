@@ -1061,7 +1061,18 @@ export function localizeNotificationFeedCopy(
   }
 }
 
+export function automaticLineupNotificationCopy(item: NotificationItem): { title: string; message: string } | null {
+  const payload = payloadOf(item)
+  const event = readString(payload, ['event_type'])
+  const kind = event === 'automatic_lineup_reminder' ? 'reminder' : event === 'automatic_lineup_submitted' ? 'submitted' : event === 'automatic_lineup_withdrawn' ? 'withdrawn' : null
+  if (!kind) return null
+  const params = { raceName: readString(payload, ['race_name']) || extractNameFromTitle(item.title) || '—', count: readNumber(payload, ['rider_count']) ?? 0, added: readNumber(payload, ['added']) ?? 0 }
+  return { title: nt(`automaticLineup.${kind}Title`, params), message: nt(`automaticLineup.${kind}`, params) }
+}
+
 export function localizeNotificationItem(item: NotificationItem): NotificationItem {
+  const automatic = automaticLineupNotificationCopy(item)
+  if (automatic) return { ...item, ...automatic }
   if (!shouldLocalizeNotifications()) return item
 
   const payload = payloadOf(item)
@@ -1196,6 +1207,10 @@ export function localizeNotificationNarrative(
   item?: NotificationItem
 ): string | null {
   if (!text) return null
+  if (item) {
+    const automatic = automaticLineupNotificationCopy(item)
+    if (automatic) return text.trim() === String(item.title ?? '').trim() ? automatic.title : automatic.message
+  }
   if (!shouldLocalizeNotifications()) return text
 
   const value = text.trim()
