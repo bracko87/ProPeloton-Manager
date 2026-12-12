@@ -23,6 +23,7 @@ Deno.serve(async req=>{
   if(body.accepted!==true)return reply(400,{status:'consent_required'})
   const result=await db.rpc('enroll_community_vote_v1',{p_user:user.id})
   if(result.error)return reply(503,{status:'retry'})
+  await db.rpc('flush_community_vote_notifications_v1',{p_user:user.id})
   return reply(200,{status:'enrolled'})
  }
  if(body.action==='redeem_premium'){
@@ -31,6 +32,8 @@ Deno.serve(async req=>{
   return reply(200,result.data)
  }
  if(body.action==='status'){
+  const notices=await db.rpc('flush_community_vote_notifications_v1',{p_user:user.id})
+  if(notices.error)console.error('community notification delivery deferred',notices.error.code)
   const {data,error}=await db.from('community_vote_balances').select('accepted_at,suspended,last_completed,cycle_day,streak,pending_coins,monthly_paid').eq('user_id',user.id).maybeSingle()
   if(error)return reply(503,{status:'retry'})
   const today=new Date().toISOString().slice(0,10)
@@ -60,6 +63,7 @@ Deno.serve(async req=>{
  if(body.action==='claim'&&['verified','self_confirmed','duplicate'].includes(result.data?.status)){
   const premium=await db.rpc('redeem_community_vote_premium_v1',{p_user:user.id})
   if(premium.error)console.error('community premium redemption deferred',premium.error.code)
+  await db.rpc('flush_community_vote_notifications_v1',{p_user:user.id})
   return reply(200,{...result.data,premium:premium.error?{status:'retry'}:premium.data})
  }
  return reply(200,result.data)
