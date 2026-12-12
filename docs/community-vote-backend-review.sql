@@ -7,14 +7,15 @@ create table public.community_vote_providers (
  provider text primary key,
  enabled boolean not null default false,
  self_claim_allowed boolean not null default false,
- check(not self_claim_allowed or provider <> 'browsergameradar'),
+ check(not self_claim_allowed or provider not in ('browsergameradar','arena_top100','onlinesportmanagers')),
+ check(not enabled or provider in ('vote4us','webgamejp','browsergamestop','browsermmorpg','arena_top100','browsergameradar')),
  cooldown_seconds integer check(cooldown_seconds between 3600 and 31536000),
  utc_period_hours integer check(utc_period_hours in (12,24)),
  check(not enabled or ((cooldown_seconds is not null) <> (utc_period_hours is not null)))
 );
 insert into public.community_vote_providers(provider,cooldown_seconds,utc_period_hours) values
  ('vote4us',null,null),('webgamejp',null,null),('browsergamestop',86400,null),
- ('webgamecharts',43200,null),('browsermmorpg',null,null),('arena_top100',null,12),('browsergameradar',null,24),('onlinesportmanagers',null,24);
+ ('webgamecharts',43200,null),('browsermmorpg',null,null),('arena_top100',null,12),('browsergameradar',null,24),('onlinesportmanagers',null,null);
 create table public.community_vote_intents (
  token uuid primary key default gen_random_uuid(),
  user_id uuid not null references auth.users(id) on delete cascade,
@@ -110,7 +111,7 @@ begin
    bal.cycle_day:=0; bal.streak:=0; bal.pending_coins:=0; bal.monthly_paid:=0; bal.last_completed:=null;
    update public.community_vote_balances set cycle_day=0,streak=0,pending_coins=0,monthly_paid=0,last_completed=null where user_id=intent.user_id;
  end if;
- if bal.last_completed is distinct from today and (select count(*) from public.community_vote_providers where enabled)=7 and not exists(
+ if bal.last_completed is distinct from today and (select count(*) from public.community_vote_providers where enabled and provider in ('vote4us','webgamejp','browsergamestop','browsermmorpg','arena_top100','browsergameradar'))=6 and not exists(
    select 1 from public.community_vote_providers p where p.enabled and not exists(
      select 1 from public.community_vote_events e where e.provider=p.provider and e.user_id=intent.user_id and (e.received_at at time zone 'UTC')::date=today
    )
@@ -142,7 +143,7 @@ begin
  if current_user <> 'service_role' then raise exception 'service role required'; end if;
  select * into cfg from public.community_vote_providers where provider=p_provider for share;
  if not found or not cfg.enabled then return jsonb_build_object('status','disabled'); end if;
- if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null) then return jsonb_build_object('status','ineligible'); end if;
+ if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null and deleted_at is null) then return jsonb_build_object('status','ineligible'); end if;
  if not exists(select 1 from public.community_vote_balances where user_id=p_user and not suspended) then return jsonb_build_object('status','not_enrolled_or_suspended'); end if;
  perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||p_provider,0));
  select * into i from public.community_vote_intents where user_id=p_user and provider=p_provider and expires_at>now() and (created_at at time zone 'UTC')::date=(now() at time zone 'UTC')::date and not exists(select 1 from public.community_vote_events e where e.token=community_vote_intents.token) order by created_at desc limit 1;
