@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react'
-import { ThumbsUp } from 'lucide-react'
+import React, { useEffect, useRef, useState } from 'react'
+import { ThumbsUp, Coins, Clock, ExternalLink, Globe, Heart, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PPM_FACEBOOK_URL, facebookLabel } from '../../lib/facebookCommunity'
 
@@ -24,10 +24,31 @@ const labels: Record<string, [string,string,string,string]> = {
   ru: ['Голосуйте за нас','Поддержите ProPeloton Manager','Награды за голосование пока не активны.','Закрыть'],
 }
 
+// Display-only proposed rates; never authorize a wallet credit from this catalog.
+const hours: Record<string, number> = {'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12}
+const details: Record<string, string[]> = {
+ en:['Proposed reward','Frequency unconfirmed','Every {{n}} hours','{{n}} times per day','Verification not connected','Vote now','Coins earned','Not available','Community support · no reward','Refresh status','All sites','Known intervals','Rewards require a verified vote. No Coins are awarded for opening a link.'],
+ de:['Geplante Belohnung','Intervall unbestätigt','Alle {{n}} Stunden','{{n}} Mal pro Tag','Bestätigung nicht verbunden','Jetzt abstimmen','Verdiente Coins','Nicht verfügbar','Community unterstützen · keine Belohnung','Status aktualisieren','Alle Seiten','Bekannte Intervalle','Coins gibt es nur für bestätigte Stimmen, nicht für das Öffnen eines Links.'],
+ sr:['Planirana nagrada','Interval nije potvrđen','Svakih {{n}} sati','{{n}} puta dnevno','Verifikacija nije povezana','Glasaj sada','Zarađeni Coins','Nedostupno','Podrška zajednici · bez nagrade','Osveži status','Svi sajtovi','Poznati intervali','Coins se dodeljuju samo za potvrđene glasove, ne za otvaranje linka.'],
+ hr:['Planirana nagrada','Interval nije potvrđen','Svakih {{n}} sati','{{n}} puta dnevno','Provjera nije povezana','Glasaj sada','Zarađeni Coins','Nedostupno','Podrška zajednici · bez nagrade','Osvježi status','Sve stranice','Poznati intervali','Coins se dodjeljuju samo za potvrđene glasove, ne za otvaranje poveznice.'],
+ es:['Recompensa prevista','Intervalo sin confirmar','Cada {{n}} horas','{{n}} veces al día','Verificación no conectada','Votar ahora','Coins ganadas','No disponible','Apoyo a la comunidad · sin recompensa','Actualizar estado','Todos los sitios','Intervalos conocidos','Solo los votos verificados dan Coins, no abrir un enlace.'],
+ it:['Ricompensa prevista','Intervallo non confermato','Ogni {{n}} ore','{{n}} volte al giorno','Verifica non collegata','Vota ora','Coins guadagnati','Non disponibile','Supporto alla comunità · nessuna ricompensa','Aggiorna stato','Tutti i siti','Intervalli noti','Solo i voti verificati danno Coins, non l’apertura di un link.'],
+ fr:['Récompense prévue','Intervalle non confirmé','Toutes les {{n}} heures','{{n}} fois par jour','Vérification non connectée','Voter maintenant','Coins gagnés','Indisponible','Soutien à la communauté · sans récompense','Actualiser le statut','Tous les sites','Intervalles connus','Seuls les votes vérifiés donnent des Coins, pas l’ouverture d’un lien.'],
+ ru:['Планируемая награда','Интервал не подтверждён','Каждые {{n}} ч','{{n}} раз в день','Проверка не подключена','Голосовать','Заработано Coins','Недоступно','Поддержка сообщества · без награды','Обновить статус','Все сайты','Известные интервалы','Coins начисляются только за подтверждённые голоса, а не за открытие ссылки.'],
+}
+function SiteIcon({url,name}:{url:string;name:string}) {
+ const [failed,setFailed]=useState(false)
+ // First-party favicon URL; generic icon if unavailable. No third-party favicon proxy.
+ return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600">
+ {failed ? <Globe size={21} aria-hidden="true"/> : <img alt="" title={name} width={24} height={24} loading="lazy" referrerPolicy="no-referrer" src={new URL('/favicon.ico',url).href} onError={()=>setFailed(true)}/>}
+ </span>
+}
 export default function CommunityVoteButton() {
   const { i18n } = useTranslation()
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase().split('-')[0]
   const [title, subtitle, note, close] = labels[lang] || labels.en
+  const d=details[lang] || details.en
+  const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -38,16 +59,34 @@ export default function CommunityVoteButton() {
     <button ref={trigger} type="button" onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
       <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span>
     </button>
-    <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[85dvh] w-[min(94vw,36rem)] overflow-auto rounded-xl bg-white p-5 text-slate-900 shadow-xl backdrop:bg-black/60">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="community-vote-title" className="text-xl font-bold">{title}</h2>
-        <button type="button" onClick={() => dialog.current?.close()} className="rounded border px-3 py-1">{close}</button>
+    <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-auto rounded-2xl bg-slate-50 p-0 text-slate-900 shadow-2xl backdrop:bg-black/65">
+      <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
+        <div className="flex items-center gap-3"><span className="rounded-xl bg-yellow-400 p-3 text-slate-950"><ThumbsUp size={23}/></span><div><h2 id="community-vote-title" className="text-xl font-bold sm:text-2xl">{title}</h2><p className="text-sm text-slate-600">{subtitle}</p></div></div>
+        <button type="button" aria-label={close} title={close} onClick={() => dialog.current?.close()} className="rounded-lg border bg-white p-2 hover:bg-slate-100"><X size={20}/></button>
       </div>
-      <p className="mt-2 text-sm text-slate-600">{subtitle}</p>
-      <a href={PPM_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" className="mt-4 block rounded-lg border p-3 font-semibold text-blue-700">{facebookLabel(lang)} ↗</a>
-      <p className="mt-4 text-sm text-slate-600">{note}</p>
-      <div className="mt-2 space-y-2">
-        {sites.map(([name,url]) => <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="block rounded-lg border p-3 font-semibold hover:bg-slate-50">{name} ↗</a>)}
+      <div className="space-y-4 p-4 sm:p-7">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Coins size={18}/>{d[6]}</div><div className="mt-1 text-lg font-bold">{d[7]}</div></div>
+          <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Clock size={18}/>{d[11]}</div><div className="mt-1 text-2xl font-bold">{Object.keys(hours).length} / {sites.length}</div></div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white p-4">
+          <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-2xl font-bold text-white" aria-hidden="true">f</span><div><div className="font-bold">{facebookLabel(lang)}</div><p className="text-sm text-slate-600">{d[8]}</p></div></div>
+          <a href={PPM_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label={facebookLabel(lang)} className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Heart size={16}/><ExternalLink size={16}/></a>
+        </div>
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><strong>{note}</strong> {d[12]}</div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label={d[10]}>
+          {[false,true].map(value=><button key={String(value)} type="button" aria-pressed={knownOnly===value} onClick={()=>setKnownOnly(value)} className={`rounded-lg border px-3 py-2 text-sm font-semibold ${knownOnly===value?'bg-slate-900 text-white':'bg-white text-slate-700'}`}>{value?d[11]:d[10]}</button>)}
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {sites.filter(([name])=>!knownOnly||hours[name]).map(([name,url])=>{
+            const interval=hours[name]
+            return <article key={name} className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <div className="flex items-center gap-3"><SiteIcon url={url} name={name}/><div className="min-w-0 flex-1"><h3 className="font-bold">{name}</h3><div className="text-xs text-slate-600">{interval?d[2].replace('{{n}}',String(interval)):d[1]}</div></div><div className="text-right"><div className="text-xs text-slate-600">{d[0]}</div><div className="font-bold text-amber-800">{interval?'+1 Coin':'—'}</div></div></div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[3].replace('{{n}}',String(24/interval)):d[1]}</span><span className="rounded bg-slate-100 px-2 py-1">{d[4]}</span></div>
+              <a href={url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-4 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300">{d[5]}<ExternalLink size={15}/></a>
+            </article>
+          })}
+        </div>
       </div>
     </dialog>
   </>
