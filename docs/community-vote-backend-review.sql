@@ -14,8 +14,8 @@ create table public.community_vote_providers (
  check(not enabled or ((cooldown_seconds is not null) <> (utc_period_hours is not null)))
 );
 insert into public.community_vote_providers(provider,cooldown_seconds,utc_period_hours) values
- ('vote4us',null,null),('webgamejp',null,null),('browsergamestop',86400,null),
- ('webgamecharts',43200,null),('browsermmorpg',null,null),('arena_top100',null,12),('browsergameradar',null,24),('onlinesportmanagers',null,null);
+ ('vote4us',null,24),('webgamejp',null,24),('browsergamestop',86400,null),
+ ('webgamecharts',43200,null),('browsermmorpg',null,24),('arena_top100',null,12),('browsergameradar',null,24),('onlinesportmanagers',null,null);
 create table public.community_vote_intents (
  token uuid primary key default gen_random_uuid(),
  user_id uuid not null references auth.users(id) on delete cascade,
