@@ -25,7 +25,17 @@ const labels: Record<string, [string,string,string,string]> = {
 }
 
 // Display-only proposed rates; never authorize a wallet credit from this catalog.
-const hours: Record<string, number> = {'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12}
+const hours: Record<string, number> = {'BrowserGamesTop':24,'Web Game Charts':12,'Arena Top100':12,'Browser Game Radar':24}
+const weeklyCopy: Record<string,[string,string,string]> = {
+ en:['Weekly reward limit','Verified votes across all sites','Resets Monday at 00:00 UTC'],
+ de:['Wöchentliches Belohnungslimit','Bestätigte Stimmen auf allen Seiten','Reset montags um 00:00 UTC'],
+ sr:['Nedeljni limit nagrada','Potvrđeni glasovi na svim sajtovima','Reset ponedeljkom u 00:00 UTC'],
+ hr:['Tjedni limit nagrada','Potvrđeni glasovi na svim stranicama','Reset ponedjeljkom u 00:00 UTC'],
+ es:['Límite semanal de recompensas','Votos verificados en todos los sitios','Reinicio el lunes a las 00:00 UTC'],
+ it:['Limite settimanale delle ricompense','Voti verificati su tutti i siti','Reset lunedì alle 00:00 UTC'],
+ fr:['Limite hebdomadaire des récompenses','Votes vérifiés sur tous les sites','Réinitialisation lundi à 00:00 UTC'],
+ ru:['Недельный лимит наград','Подтверждённые голоса на всех сайтах','Сброс в понедельник в 00:00 UTC'],
+}
 const details: Record<string, string[]> = {
  en:['Proposed reward','Frequency unconfirmed','Every {{n}} hours','{{n}} times per day','Verification not connected','Vote now','Coins earned','Not available','Community support · no reward','Refresh status','All sites','Known intervals','Rewards require a verified vote. No Coins are awarded for opening a link.'],
  de:['Geplante Belohnung','Intervall unbestätigt','Alle {{n}} Stunden','{{n}} Mal pro Tag','Bestätigung nicht verbunden','Jetzt abstimmen','Verdiente Coins','Nicht verfügbar','Community unterstützen · keine Belohnung','Status aktualisieren','Alle Seiten','Bekannte Intervalle','Coins gibt es nur für bestätigte Stimmen, nicht für das Öffnen eines Links.'],
@@ -48,6 +58,7 @@ export default function CommunityVoteButton() {
   const lang = (i18n.resolvedLanguage || i18n.language || 'en').toLowerCase().split('-')[0]
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
+  const weekly=weeklyCopy[lang] || weeklyCopy.en
   const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -69,6 +80,11 @@ export default function CommunityVoteButton() {
           <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Coins size={18}/>{d[6]}</div><div className="mt-1 text-lg font-bold">{d[7]}</div></div>
           <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Clock size={18}/>{d[11]}</div><div className="mt-1 text-2xl font-bold">{Object.keys(hours).length} / {sites.length}</div></div>
         </div>
+        <section className="rounded-xl border bg-white p-4">
+          <div className="flex items-center justify-between gap-2"><h3 className="font-bold">{weekly[0]}</h3><span className="font-bold text-amber-800">15 Coins</span></div>
+          <p className="mt-1 text-xs text-slate-600">{weekly[1]} · {weekly[2]}</p>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{[['1–5','1'],['6–15','0.50'],['16–35','0.25'],['36+','0']].map(([range,amount])=><div key={range} className="rounded-lg bg-slate-100 p-2 text-center"><div className="text-xs text-slate-600">{range}</div><div className="font-bold">{amount} Coins</div></div>)}</div>
+        </section>
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white p-4">
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-2xl font-bold text-white" aria-hidden="true">f</span><div><div className="font-bold">{facebookLabel(lang)}</div><p className="text-sm text-slate-600">{d[8]}</p></div></div>
           <a href={PPM_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label={facebookLabel(lang)} className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Heart size={16}/><ExternalLink size={16}/></a>
@@ -85,7 +101,7 @@ export default function CommunityVoteButton() {
               <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{d[4]}</div></div>
               <a href={url} target="_blank" rel="noopener noreferrer" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
-              <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{interval?'+1 Coin':d[7]}</div></div>
+              <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{'≤ 1 Coin'}</div></div>
             </article>
           })}
         </div>
