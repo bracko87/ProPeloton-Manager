@@ -5476,7 +5476,7 @@ export default function RiderProfilePage({
                   <span>{getCountryName(selectedRider.country_code)}</span>
                 </span>
                 <span className="rounded-full border border-yellow-600/25 bg-white/55 px-3 py-1.5 text-sm font-bold text-slate-950">
-                  {selectedRider.role || '—'}
+                  {selectedRider.role && /^ttt?$/i.test(selectedRider.role.trim()) ? selectedRider.role.toUpperCase() : selectedRider.role || '—'}
                 </span>
                 <span className="rounded-full border border-yellow-600/25 bg-white/55 px-3 py-1.5 text-sm font-bold text-slate-950">
                   {t('ownedProfile.age', { age: profileAge ?? '—' })}
@@ -5639,7 +5639,7 @@ export default function RiderProfilePage({
                   <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
                     <div className="divide-y divide-slate-100">
                       <DetailRow label={t('common.country')} value={<span className="inline-flex items-center gap-2"><CountryFlag countryCode={selectedRider.country_code} /><span>{getCountryName(selectedRider.country_code)}</span></span>} />
-                      <DetailRow label={t('common.role')} value={selectedRider.role || '—'} />
+                      <DetailRow label={t('common.role')} value={selectedRider.role && /^ttt?$/i.test(selectedRider.role.trim()) ? selectedRider.role.toUpperCase() : selectedRider.role || '—'} />
                       <DetailRow label={t('common.age')} value={profileAge ?? '—'} />
                       <DetailRow label={t('common.overall')} value={`${selectedRider.overall ?? '—'}%`} />
                       <DetailRow label={t('common.potential')} value={potentialUi.label} />

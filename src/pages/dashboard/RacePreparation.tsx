@@ -28,6 +28,7 @@ import {
   saveTutorialProgress,
 } from "../../lib/tutorialProgress";
 import { supabase } from "../../lib/supabase";
+import { getRiderImageUrl } from "../../features/squad/utils/rider-ui";
 import RaceDetailPage, {
   StageProfileChart,
   getDisplayOnlyStageProfilePoints,
@@ -4705,7 +4706,7 @@ function StageHeaderMiniProfile({
                 x={padding.left - 8}
                 y={y + 4}
                 textAnchor="end"
-                fontSize="11"
+                fontSize="9.5"
                 fill="#64748b"
               >
                 {tick} m
@@ -4736,7 +4737,7 @@ function StageHeaderMiniProfile({
                   ? "end"
                   : "middle"
             }
-            fontSize="11"
+            fontSize="9.5"
             fontWeight="700"
             fill="#334155"
           >
@@ -12867,13 +12868,14 @@ function getRiderDisplayName(rider: JsonRecord) {
 }
 
 function getRiderRoleLabel(rider: JsonRecord): string {
-  return String(
+  const label = String(
     rider.role_label ??
       rider.assigned_role ??
       rider.specialty ??
       rider.rider_type ??
       "Rider",
   );
+  return /^ttt?$/i.test(label.trim()) ? label.toUpperCase() : label;
 }
 
 function getRiderAge(rider: JsonRecord): string {
@@ -12935,6 +12937,10 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
   const { t } = useTranslation("racePreparation");
   const skills = getRiderSkillEntries(rider);
   const topSkillNames = new Set(skills.slice(0, 3).map((skill) => skill.label));
+  const country = getRiderCountryCode(rider);
+  const photo = getRiderImageUrl(getOptionalText(rider, "image_url") ?? getOptionalText(rider, "rider_image_url"));
+  const fatigue = rider.fatigue == null ? null : Number(rider.fatigue);
+  const sharpness = rider.race_sharpness_percent == null ? null : Number(rider.race_sharpness_percent);
   const score = getRiderRaceScore(rider);
   const anchorRef = useRef<HTMLSpanElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
@@ -13038,20 +13044,28 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
         ? createPortal(
             <div
               ref={popoverRef}
-              className="pointer-events-none fixed z-[10000] w-80 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xl"
+              className="pointer-events-none fixed z-[10000] w-[320px] max-w-[calc(100vw-24px)] rounded-xl border border-slate-200 bg-white p-3 text-left shadow-2xl"
               style={{
                 left: position.left,
                 top: position.top,
                 visibility: position.ready ? "visible" : "hidden",
               }}
             >
-              <div className="font-semibold text-slate-900">
-                {getRiderDisplayName(rider)}
+              <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
+                <img src={photo} alt="" className="h-16 w-14 shrink-0 rounded-md border border-slate-200 bg-slate-50 object-contain" onError={(event) => { const fallback = getRiderImageUrl(null); if (event.currentTarget.src !== fallback) event.currentTarget.src = fallback; }} />
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-bold text-slate-900">{getRiderDisplayName(rider)}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-600"><CountryFlag code={country} /> {country ?? "—"} · {t("hover.age")} {getRiderAge(rider)}</div>
+                  <div className="mt-1 text-xs font-medium text-slate-700">{getRiderRoleLabel(rider)}</div>
+                </div>
+                <div className="rounded-lg border border-yellow-200 bg-yellow-50 px-2 py-1 text-center">
+                  <div className="text-[10px] font-semibold uppercase text-amber-800">{t("hover.overall")}</div>
+                  <div className="text-lg font-bold tabular-nums text-slate-900">{getRiderOverall(rider)}</div>
+                </div>
               </div>
-
-              <div className="mt-1 text-xs text-slate-500">
-                Age {getRiderAge(rider)} · Overall {getRiderOverall(rider)} ·{" "}
-                {getRiderRoleLabel(rider)}
+              <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                <div className="rounded bg-slate-50 px-2 py-1"><span className="text-slate-500">{t("screen.fatigue")}</span><div className="font-semibold tabular-nums">{fatigue !== null && Number.isFinite(fatigue) ? Math.round(fatigue) + "%" : "—"}</div></div>
+                <div className="rounded bg-slate-50 px-2 py-1"><span className="text-slate-500">{t("national.sharpnessLabel")}</span><div className="font-semibold tabular-nums">{sharpness !== null && Number.isFinite(sharpness) ? Math.round(sharpness) + "%" : "—"}</div></div>
               </div>
 
               {classificationLive ? (
@@ -13091,9 +13105,10 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
                 </div>
               ) : null}
 
-              <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
+              <div className="mt-3 mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{t("hover.keySkills")}</div>
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
                 {skills.length > 0 ? (
-                  skills.slice(0, 8).map((skill) => {
+                  skills.slice(0, 6).map((skill) => {
                     const isTopSkill = topSkillNames.has(skill.label);
 
                     return (
@@ -13108,7 +13123,7 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
                               : "text-slate-500"
                           }
                         >
-                          {skill.label}
+                          {t(`hover.skills.${skill.label}`, { defaultValue: skill.label })}
                         </span>
                         <span
                           className={
@@ -13124,7 +13139,7 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
                   })
                 ) : (
                   <div className="col-span-2 text-slate-500">
-                    Rider skill details are not available yet.
+                    {t("hover.noSkills")}
                   </div>
                 )}
               </div>

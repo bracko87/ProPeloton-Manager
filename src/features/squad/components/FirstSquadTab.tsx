@@ -251,6 +251,7 @@ function getVisibleNextRaceSelection<T extends {
 function formatRaceRiderRole(role: string | null | undefined, t: TFunction<'squad'>): string {
   if (!role?.trim()) return '—'
   const normalized = role.trim().toLowerCase().replace(/[\s-]+/g, '_')
+  if (normalized === 'tt' || normalized === 'ttt') return normalized.toUpperCase()
   const human = normalized.replace(/_+/g, ' ').replace(/^./, letter => letter.toUpperCase())
   const knownRoles: Record<string, string> = {
     free_role: 'freeRole',
