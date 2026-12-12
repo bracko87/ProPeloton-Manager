@@ -28,6 +28,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import ReportPlayerButton from '../../components/dashboard/ReportPlayerButton'
 import { normalizeGameDateValue } from '../../features/squad/utils/dates'
 import { supabase } from '../../lib/supabase'
+import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 
 const RACE_PROFILE_RETURN_STORAGE_KEY = 'pro_peloton_race_profile_return_state_v1'
 
@@ -487,43 +488,6 @@ function getKitPreviewSrc(kitConfig: unknown): string | null {
   return null
 }
 
-function resolveClubLogoDisplayUrl(logoPath?: string | null): string | null {
-  const value = typeof logoPath === 'string' ? logoPath.trim() : ''
-  if (!value) return null
-
-  if (
-    value.startsWith('http://') ||
-    value.startsWith('https://') ||
-    value.startsWith('data:') ||
-    value.startsWith('blob:')
-  ) {
-    return value
-  }
-
-  if (value.startsWith('//')) {
-    return `https:${value}`
-  }
-
-  const publicStorageMatch = value.match(
-    /\/storage\/v1\/object\/public\/([^/?#]+)\/([^?#]+)/i
-  )
-
-  if (publicStorageMatch) {
-    const bucket = decodeURIComponent(publicStorageMatch[1])
-    const path = decodeURIComponent(publicStorageMatch[2])
-    const { data } = supabase.storage.from(bucket).getPublicUrl(path)
-    return data?.publicUrl ?? null
-  }
-
-  const cleanValue = value
-    .replace(/^public\//i, '')
-    .replace(/^\/+/, '')
-
-  // Create Club / Customize Team persist normal uploaded/generated logos
-  // as paths inside the club-logos bucket.
-  const { data } = supabase.storage.from('club-logos').getPublicUrl(cleanValue)
-  return data?.publicUrl ?? null
-}
 
 /**
  * TeamLogo
