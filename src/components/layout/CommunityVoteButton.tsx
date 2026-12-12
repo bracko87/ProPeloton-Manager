@@ -9,7 +9,6 @@ import { utcWeekStart } from '../../lib/communityVoteRewards.mjs'
 const sites = [
   ['Vote4Us', 'https://browsergames.cc/vote/246?code=bg-YbZyQDnn'],
   ['OnlineSportManagers', 'https://www.onlinesportmanagers.com/game-profile/cycling-238-propeloton-manager/'],
-  ['SlowDen', 'https://slowden.com/games/propeloton-manager/'],
   ['WebGameJp', 'https://webgame.jp/en/ranking?q=propeloton'],
   ['BrowserGamesTop', 'https://browsergamestop.com/vote/propeloton-manager'],
   ['Web Game Charts', 'https://webgamecharts.com/vote/propeloton-manager'],
@@ -20,11 +19,11 @@ const sites = [
 
 // Link navigation is a voluntary player action, never a proof of vote.
 const votingMode: Record<string, 'direct'|'external'|'listing'> = {
- OnlineSportManagers:'listing', SlowDen:'listing', Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
+ OnlineSportManagers:'listing', Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
  'Web Game Charts':'external', BrowserMMORPG:'listing',
  'Arena Top100':'external', 'Browser Game Radar':'external',
 }
-const unavailableSites = new Set(['Web Game Charts','SlowDen'])
+const unavailableSites = new Set(['Web Game Charts'])
 const publicationCopy: Record<string,[string,string,string,string]> = {
  en:['Not yet published','Listing not confirmed','Unavailable','Rate game · no reward'],
  de:['Noch nicht veröffentlicht','Eintrag nicht bestätigt','Nicht verfügbar','Spiel bewerten · keine Belohnung'],
@@ -85,12 +84,11 @@ function CustomSiteLogo({name}:{name:string}) {
   if (name === 'WebGameJp') return <span className={frame+' bg-white'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="#dc2626"/><path d="M9 15h14c3 0 5 4 6 9 .5 3-2.5 4.5-4.5 2.5L20 23h-8l-4.5 3.5C5.5 28.5 2.5 27 3 24c1-5 3-9 6-9Z" fill="#172338"/><path d="M8 20h6m-3-3v6" stroke="#fff" strokeWidth="1.7" strokeLinecap="round"/><circle cx="23" cy="19" r="1.5" fill="#fff"/><circle cx="26" cy="22" r="1.5" fill="#fff"/></svg></span>
   if (name === 'Browser Game Radar') return <span className={frame+' bg-[#0f172a]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="#22c55e" strokeWidth="1.5" fill="none"/><circle cx="16" cy="16" r="7.5" stroke="#22c55e" strokeWidth="1.2" fill="none" opacity=".65"/><path d="M16 4v24M4 16h24" stroke="#22c55e" strokeWidth=".8" opacity=".45"/><path d="M16 16 26 9A12 12 0 0 1 28 16Z" fill="#22c55e" opacity=".35"/><path d="m16 16 10-7" stroke="#86efac" strokeWidth="1.8" strokeLinecap="round"/><circle cx="16" cy="16" r="2" fill="#86efac"/><circle cx="11" cy="10" r="1.7" fill="#22c55e"/></svg></span>
   if (name === 'OnlineSportManagers') return <span className={frame+' bg-emerald-800'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25h5V15H5zm9 0h5V9h-5zm9 0h5V4h-5z" fill="#fff"/><path d="M4 28h25" stroke="#facc15" strokeWidth="2"/></svg></span>
-  if (name === 'SlowDen') return <span className={frame+' bg-indigo-900'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="17" rx="6" fill="#c4b5fd"/><path d="M8 16h8m-4-4v8" stroke="#312e81" strokeWidth="2.5"/><circle cx="23" cy="14" r="2" fill="#312e81"/><circle cx="25" cy="19" r="2" fill="#312e81"/></svg></span>
   return null
 }
 function SiteIcon({url,name}:{url:string;name:string}) {
  const [failed,setFailed]=useState(false)
- if (['Vote4Us','WebGameJp','Browser Game Radar','OnlineSportManagers','SlowDen'].includes(name)) return <CustomSiteLogo name={name}/>
+ if (['Vote4Us','WebGameJp','Browser Game Radar','OnlineSportManagers'].includes(name)) return <CustomSiteLogo name={name}/>
  // First-party favicon URL; generic icon if unavailable. No third-party favicon proxy.
  return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600">
  {failed ? <span className="text-xs font-extrabold text-slate-700" aria-hidden="true">{({Vote4Us:'V4',WebGameJp:'WJ',BrowserGamesTop:'BT','Web Game Charts':'WC',BrowserMMORPG:'BM','Arena Top100':'A100','Browser Game Radar':'BR'} as Record<string,string>)[name]}</span> : <img alt="" title={name} width={24} height={24} loading="lazy" referrerPolicy="no-referrer" src={new URL('/favicon.ico',url).href} onError={()=>setFailed(true)}/>}
