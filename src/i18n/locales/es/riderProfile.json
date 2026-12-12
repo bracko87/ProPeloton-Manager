@@ -381,6 +381,11 @@
     "injuryUnavailable": "No disponibilidad relacionada con el daño"
   },
   "ownedProfile": {
+    "uploadImage": "Subir imagen · 2 monedas",
+    "updateImageUpload": "Actualizar imagen · 2 monedas",
+    "imageUploadLimit": "JPG, PNG o WebP · máximo 2 MB por imagen",
+    "imageUploadTooLarge": "La imagen es demasiado grande. Máximo: 2 MB.",
+    "imageUploadInvalidType": "Selecciona una imagen JPG, PNG o WebP válida.",
     "title": "Perfil del ciclista",
     "age": "Edad {{age}}",
     "transferListed": "Transferencia incluida en la lista",

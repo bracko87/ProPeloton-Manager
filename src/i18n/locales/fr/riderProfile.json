@@ -381,6 +381,11 @@
     "injuryUnavailable": "Indisponibilité liée au préjudice"
   },
   "ownedProfile": {
+    "uploadImage": "Importer une image · 2 pièces",
+    "updateImageUpload": "Actualiser l’image · 2 pièces",
+    "imageUploadLimit": "JPG, PNG ou WebP · 2 Mo maximum par image",
+    "imageUploadTooLarge": "L’image est trop volumineuse. Maximum : 2 Mo.",
+    "imageUploadInvalidType": "Sélectionnez une image JPG, PNG ou WebP valide.",
     "title": "Profil du coureur",
     "age": "Âge {{age}}",
     "transferListed": "Transferts",

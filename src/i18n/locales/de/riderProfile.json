@@ -381,6 +381,11 @@
     "injuryUnavailable": "Verletzungsbedingte Nichtverfügbarkeit"
   },
   "ownedProfile": {
+    "uploadImage": "Bild hochladen · 2 Coins",
+    "updateImageUpload": "Bild aktualisieren · 2 Coins",
+    "imageUploadLimit": "JPG, PNG oder WebP · maximal 2 MB pro Bild",
+    "imageUploadTooLarge": "Das Bild ist zu groß. Maximale Größe: 2 MB.",
+    "imageUploadInvalidType": "Wählen Sie ein gültiges JPG-, PNG- oder WebP-Bild.",
     "title": "Fahrerprofil",
     "age": "Alter {{age}}",
     "transferListed": "Transfer aufgeführt",
