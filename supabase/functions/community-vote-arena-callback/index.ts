@@ -21,5 +21,14 @@ Deno.serve(async req=>{
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}})
  const {data,error}=await db.rpc('apply_verified_community_vote_v1',{p_provider:'arena_top100',p_event_id:'arena:'+token,p_token:token})
  if(error)return reply(503,{status:'retry'})
- return reply(200,data)
+ if(['verified','duplicate'].includes(data?.status)){
+    const intent=await db.from('community_vote_intents').select('user_id').eq('token',token).eq('provider','arena_top100').maybeSingle()
+    if(intent.data?.user_id){
+      const premium=await db.rpc('redeem_community_vote_premium_v1',{p_user:intent.data.user_id})
+      if(premium.error)console.error('community premium redemption deferred',premium.error.code)
+      const notifications=await db.rpc('flush_community_vote_notifications_v1',{p_user:intent.data.user_id})
+      if(notifications.error)console.error('community notifications deferred',notifications.error.code)
+    }
+  }
+  return reply(200,data)
 })
