@@ -23,6 +23,7 @@ import {
   useSearchParams,
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
 import { isClubApplicationRestrictedRace } from '../../lib/raceClubApplicationPolicy'
 import { WorldChampionshipExpectedField } from './WorldChampionshipExpectedField'
@@ -1001,13 +1002,15 @@ function getParticipantTeamName(team: RaceParticipantTeam): string {
 // Public storage can temporarily return 503 while PostgreSQL restarts. An
 // image tag does not use the Supabase client fetch retry, so retry its original
 // asset before falling back to a generic logo/jersey.
-function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string) {
+function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string, preserveIdentity = false) {
   const [imageUrl, setImageUrl] = useState(preferredUrl)
+  const [imageFailed, setImageFailed] = useState(false)
   const retryCountRef = useRef(0)
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     retryCountRef.current = 0
+    setImageFailed(false)
     setImageUrl(preferredUrl)
     return () => {
       if (retryTimerRef.current !== null) {
@@ -1018,6 +1021,22 @@ function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string) {
   }, [preferredUrl])
 
   function handleError() {
+    setImageFailed(true)
+    if (preserveIdentity && preferredUrl && /^https:\/\//i.test(preferredUrl)) {
+      if (retryTimerRef.current !== null) return
+      const attempt = retryCountRef.current++
+      const delays = [2000, 5000, 10000, 20000, 60000]
+      retryTimerRef.current = setTimeout(() => {
+        retryTimerRef.current = null
+        try {
+          const url = new URL(preferredUrl)
+          url.searchParams.set('ppm_retry', String(attempt + 1))
+          setImageUrl(url.toString())
+          setImageFailed(false)
+        } catch { setImageUrl('') }
+      }, delays[Math.min(attempt, delays.length - 1)])
+      return
+    }
     if (!imageUrl || imageUrl === fallbackUrl || preferredUrl === fallbackUrl) {
       setImageUrl('')
       return
@@ -1044,7 +1063,7 @@ function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string) {
     setImageUrl(fallbackUrl)
   }
 
-  return { imageUrl, handleError }
+  return { imageUrl, handleError, imageFailed }
 }
 
 function TeamLogo({
@@ -1055,15 +1074,16 @@ function TeamLogo({
   className?: string
 }) {
   const teamName = getParticipantTeamName(team)
-  const preferredLogoUrl = normalizeTeamLogoUrl(team.logo_url_snapshot) || DEFAULT_TEAM_LOGO_URL
-  const { imageUrl: logoUrl, handleError: onLogoError } =
-    useResilientRaceAsset(preferredLogoUrl, DEFAULT_TEAM_LOGO_URL)
+  const savedLogoUrl = resolveClubLogoDisplayUrl(team.logo_url_snapshot)
+  const preferredLogoUrl = savedLogoUrl || DEFAULT_TEAM_LOGO_URL
+  const { imageUrl: logoUrl, handleError: onLogoError, imageFailed } =
+    useResilientRaceAsset(preferredLogoUrl, DEFAULT_TEAM_LOGO_URL, Boolean(savedLogoUrl && savedLogoUrl !== DEFAULT_TEAM_LOGO_URL))
 
   return (
     <div
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 text-sm font-bold text-slate-700 ${className}`}
     >
-      {logoUrl ? (
+      {logoUrl && !imageFailed ? (
         <img
           src={logoUrl}
           alt={`${teamName} logo`}
@@ -5151,41 +5171,7 @@ function getCurrentClubLogoUrlFromRecord(
     record.logo_path ?? record.logoPath
   )
 
-  if (rawLogoPath) {
-    if (/^(https?:\/\/|data:image\/|blob:|\/\/)/i.test(rawLogoPath)) {
-      return normalizeTeamLogoUrl(rawLogoPath)
-    }
-
-    const publicStorageMatch = rawLogoPath.match(
-      /\/storage\/v1\/object\/public\/([^/?#]+)\/([^?#]+)/i
-    )
-
-    if (publicStorageMatch) {
-      return getPublicStorageLogoUrl(
-        decodeURIComponent(publicStorageMatch[1]),
-        decodeURIComponent(publicStorageMatch[2])
-      )
-    }
-
-    const cleanValue = rawLogoPath
-      .replace(/^public\//i, '')
-      .replace(/^\/+/, '')
-
-    const [possibleBucket, ...pathParts] = cleanValue.split('/')
-
-    if (
-      possibleBucket &&
-      pathParts.length > 0 &&
-      TEAM_LOGO_STORAGE_BUCKETS.includes(possibleBucket)
-    ) {
-      return getPublicStorageLogoUrl(
-        possibleBucket,
-        pathParts.join('/')
-      )
-    }
-
-    return getPublicStorageLogoUrl('club-logos', cleanValue)
-  }
+  if (rawLogoPath) return resolveClubLogoDisplayUrl(rawLogoPath)
 
   // Legacy/default fields are only fallback when no current logo_path exists.
   return getTeamLogoUrlFromRecord(record)

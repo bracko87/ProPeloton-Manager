@@ -393,7 +393,7 @@
     "jerseyNegative1": "Missing jersey kit: rider races in normal team clothing and the team receives a proportional performance penalty",
     "jerseyNegative2": "Worn-out kits are no longer usable",
     "rainStage": "Optional in Stage Plans: None or All riders.",
-    "rainDurability": "Durable reusable item. Each jacket has 25 stage uses. One use is counted whenever the jacket is assigned/used for a stage.",
+    "rainDurability": "Reusable jacket: 25 uses, one per assigned stage.",
     "rainPositive1": "Bad-weather protection: sickness risk ×0.50 in rain/cold/bad weather",
     "rainPositive2": "Cold/rain fatigue support: -0.5% fatigue pressure",
     "rainNegative1": "Efficiency penalty: -1% rider speed/efficiency when used",

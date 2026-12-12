@@ -5417,6 +5417,7 @@ export default function RiderProfilePage({
         : {
             season: currentSeasonNumber,
             season_label: t('external.seasonLabel', { number: currentSeasonNumber }),
+            club_id: focusedTrainingRider?.club_id ?? historyRows.find((row) => row.is_current_season)?.club_id ?? null,
             team_name:
               focusedTrainingRider?.source_club_full_display_name ??
               focusedTrainingRider?.source_club_name ??
@@ -5909,7 +5910,7 @@ export default function RiderProfilePage({
                       <div className="overflow-x-auto">
                         <table className="w-full min-w-[520px] text-sm">
                           <thead><tr className="border-b border-slate-200 text-left text-slate-500"><th className="py-3 pr-4">{t('history.season')}</th><th className="py-3 pr-4">{t('history.team')}</th><th className="py-3 text-right">{t('history.points')}</th></tr></thead>
-                          <tbody>{displayHistoryRows.map((row, index) => <tr key={`${row.season_label}-${row.team_name}-${index}`} className="border-b border-slate-100 last:border-0"><td className="py-3 pr-4 font-medium text-slate-800"><div className="flex items-center gap-2"><span>{row.season_label}</span>{row.is_current_season ? <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-[11px] font-semibold text-yellow-800">{t('history.current')}</span> : null}</div></td><td className="py-3 pr-4 text-slate-700">{row.team_name}</td><td className="py-3 text-right font-semibold text-slate-900">{row.points}</td></tr>)}</tbody>
+                          <tbody>{displayHistoryRows.map((row, index) => <tr key={`${row.season_label}-${row.team_name}-${index}`} className="border-b border-slate-100 last:border-0"><td className="py-3 pr-4 font-medium text-slate-800"><div className="flex items-center gap-2"><span>{row.season_label}</span>{row.is_current_season ? <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-[11px] font-semibold text-yellow-800">{t('history.current')}</span> : null}</div></td><td className="py-3 pr-4 text-slate-700">{row.club_id ? <Link to={`/dashboard/teams/${encodeURIComponent(row.club_id)}`} className="no-underline hover:no-underline focus-visible:no-underline hover:text-yellow-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500">{row.team_name}</Link> : row.team_name}</td><td className="py-3 text-right font-semibold text-slate-900">{row.points}</td></tr>)}</tbody>
                         </table>
                       </div>
                     )}

@@ -393,7 +393,7 @@
     "jerseyNegative1": "Maglia mancante: il corridore gareggia con l'abbigliamento standard della squadra e la squadra subisce una penalità proporzionale alle prestazioni.",
     "jerseyNegative2": "I kit indossati non sono più utilizzabili",
     "rainStage": "Facoltativo in Stage Plans: Nessuno o tutti i ciclisti.",
-    "rainDurability": "Articolo durevole e riutilizzabile. Ogni giacca ha 25 utilizzi di tappa. Un utilizzo viene conteggiato ogni volta che la giacca viene assegnata o usata in una tappa.",
+    "rainDurability": "25 utilizzi per giacca, uno per tappa assegnata.",
     "rainPositive1": "Protezione contro le intemperie: rischio di malattia ×0,50 in caso di pioggia/freddo/temperature cattive",
     "rainPositive2": "Supporto per la fatica a freddo/pioggia: -0,5% pressione di fatica",
     "rainNegative1": "Pena di efficienza: -1% velocità/efficienza del ciclista se utilizzato",

@@ -393,7 +393,7 @@
     "jerseyNegative1": "Missing jersey kit: rider races in normal team clothing and the team receives a proportional performance penalty",
     "jerseyNegative2": "Les kits worn-out ne sont plus utilisables",
     "rainStage": "Optionnel en Stage Plans: Aucun ou Tous les coureurs.",
-    "rainDurability": "Objet durable et réutilisable. Chaque veste dispose de 25 utilisations d’étape. Une utilisation est comptée chaque fois que la veste est attribuée ou utilisée pour une étape.",
+    "rainDurability": "25 utilisations par veste, une par étape assignée.",
     "rainPositive1": "Protection contre les intempéries: risque de maladie ×0.50 en cas de pluie/froid/mauvais temps",
     "rainPositive2": "Support de fatigue à froid/à l'eau: -0,5 % de pression de fatigue",
     "rainNegative1": "Pénalité d'efficacité: -1 % de vitesse/efficacité du coureur en cas d'utilisation",
