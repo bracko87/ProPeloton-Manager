@@ -111,6 +111,7 @@ type RiderCurrentRaceClassificationUiRow = {
 };
 
 type CurrentRaceClassificationSnapshot = {
+  raceId: UUID | null;
   hasPublishedClassification: boolean;
   afterStageId: UUID | null;
   afterStageNumber: number | null;
@@ -118,6 +119,7 @@ type CurrentRaceClassificationSnapshot = {
 };
 
 const EMPTY_CURRENT_RACE_CLASSIFICATION_SNAPSHOT: CurrentRaceClassificationSnapshot = {
+  raceId: null,
   hasPublishedClassification: false,
   afterStageId: null,
   afterStageNumber: null,
@@ -560,49 +562,39 @@ async function fetchCurrentRaceClassifications(
     );
   });
 
+  // A calculated standings row does not mean results have been published.
+  // Match Race Detail's official results_visible gate and use the newest
+  // published stage only, never a precomputed future stage.
+  const candidateStageIds = [...new Set(
+    rows.map((row) => String(row.after_stage_id ?? ""))
+      .filter((stageId) => stageNumberById.has(stageId)),
+  )].sort((a, b) => (stageNumberById.get(b) ?? 0) - (stageNumberById.get(a) ?? 0));
+
   let latestStageId: string | null = null;
-  let latestStageNumber = -1;
-  let latestCreatedAt = -1;
-
-  rows.forEach((row) => {
-    const stageId = String(row.after_stage_id ?? "");
-    if (!stageId) return;
-
-    const stageNumber = stageNumberById.get(stageId) ?? -1;
-    const createdAt = Date.parse(String(row.created_at ?? ""));
-    const createdAtValue = Number.isFinite(createdAt) ? createdAt : 0;
-
-    if (
-      stageNumber > latestStageNumber ||
-      (stageNumber === latestStageNumber && createdAtValue > latestCreatedAt)
-    ) {
+  for (const stageId of candidateStageIds) {
+    const { data: liveData, error: liveError } = await supabase.rpc(
+      "get_race_stage_live_state_v1",
+      { p_stage_id: stageId },
+    );
+    if (liveError) continue;
+    const liveState = asRecord(Array.isArray(liveData) ? liveData[0] : liveData);
+    if (liveState.results_visible === true) {
       latestStageId = stageId;
-      latestStageNumber = stageNumber;
-      latestCreatedAt = createdAtValue;
+      break;
     }
-  });
-
-  if (!latestStageId) {
-    const latestRow = [...rows].sort((a, b) => {
-      return (
-        Date.parse(String(b.created_at ?? "")) -
-        Date.parse(String(a.created_at ?? ""))
-      );
-    })[0];
-
-    latestStageId = latestRow ? String(latestRow.after_stage_id ?? "") : null;
-    latestStageNumber = latestStageId
-      ? (stageNumberById.get(latestStageId) ?? -1)
-      : -1;
   }
 
-  const latestRows = latestStageId
-    ? rows.filter((row) => String(row.after_stage_id ?? "") === latestStageId)
-    : rows;
+  if (!latestStageId) {
+    return { ...EMPTY_CURRENT_RACE_CLASSIFICATION_SNAPSHOT, byRiderId: new Map() };
+  }
+
+  const latestStageNumber = stageNumberById.get(latestStageId) ?? -1;
+  const latestRows = rows.filter((row) => String(row.after_stage_id ?? "") === latestStageId);
 
   const byRiderId = new Map<UUID, RiderCurrentRaceClassificationUiRow>();
 
-  riderIds.forEach((riderId) => {
+  const classifiedRiderIds = new Set(latestRows.map((row) => String(row.rider_id ?? "")));
+  riderIds.filter((riderId) => classifiedRiderIds.has(riderId)).forEach((riderId) => {
     byRiderId.set(riderId, {
       rider_id: riderId,
       gc_position: null,
@@ -663,8 +655,9 @@ async function fetchCurrentRaceClassifications(
   });
 
   return {
+    raceId,
     hasPublishedClassification: true,
-    afterStageId: latestStageId || null,
+    afterStageId: latestStageId,
     afterStageNumber: latestStageNumber > 0 ? latestStageNumber : null,
     byRiderId,
   };
@@ -2042,8 +2035,11 @@ export default function RacePreparationPage(): JSX.Element {
       const riderId = String(rider.rider_id ?? rider.id ?? "");
       const raceSharpness = riderRaceSharpnessById.get(riderId);
       const currentRaceClassification =
-        currentRaceClassificationSnapshot.byRiderId.get(riderId);
+        currentRaceClassificationSnapshot.raceId === raceId
+          ? currentRaceClassificationSnapshot.byRiderId.get(riderId)
+          : undefined;
       const raceHasPublishedClassification =
+        currentRaceClassificationSnapshot.raceId === raceId &&
         currentRaceClassificationSnapshot.hasPublishedClassification;
 
       return {
@@ -2059,7 +2055,7 @@ export default function RacePreparationPage(): JSX.Element {
               overload_warning: raceSharpness.overload_warning,
             }
           : {}),
-        current_race_classification_live: raceHasPublishedClassification,
+        current_race_classification_live: raceHasPublishedClassification && Boolean(currentRaceClassification),
         current_race_classification_after_stage_id:
           currentRaceClassificationSnapshot.afterStageId,
         current_race_classification_after_stage_number:
@@ -2087,6 +2083,7 @@ export default function RacePreparationPage(): JSX.Element {
   }, [
     cleanSelectedRiderIds,
     currentRaceClassificationSnapshot,
+    raceId,
     riderRaceSharpnessById,
     selectableData,
   ]);
@@ -12935,6 +12932,7 @@ function getRiderSkillEntries(rider: JsonRecord) {
 }
 
 function RiderHoverCard({ rider }: { rider: JsonRecord }) {
+  const { t } = useTranslation("racePreparation");
   const skills = getRiderSkillEntries(rider);
   const topSkillNames = new Set(skills.slice(0, 3).map((skill) => skill.label));
   const score = getRiderRaceScore(rider);
@@ -13056,40 +13054,42 @@ function RiderHoverCard({ rider }: { rider: JsonRecord }) {
                 {getRiderRoleLabel(rider)}
               </div>
 
-              <div className="mt-3 rounded-xl border border-yellow-200 bg-yellow-50 p-3">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-amber-800">{t('screen.currentClassifications')}</div>
-                  <div className="text-[10px] font-semibold text-amber-700">
-                    {classificationLive && afterStageNumber > 0
-                      ? `After Stage ${afterStageNumber}`
-                      : "Race not started"}
+              {classificationLive ? (
+                <div className="mt-3 rounded-xl border border-yellow-200 bg-yellow-50 p-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <div className="text-[11px] font-semibold uppercase tracking-wide text-amber-800">{t("screen.currentClassifications", { defaultValue: "Current race classifications" })}</div>
+                    <div className="text-[10px] font-semibold text-amber-700">
+                      {afterStageNumber > 0
+                        ? `After Stage ${afterStageNumber}`
+                        : null}
+                    </div>
+                  </div>
+  
+                  <div className="space-y-2 text-xs">
+                    <div className="grid grid-cols-2 gap-2">
+                      <RiderRaceScorePopoverItem
+                        label="GC #"
+                        value={score.position}
+                      />
+                      <RiderRaceScorePopoverItem
+                        label="Time"
+                        value={score.time}
+                      />
+                    </div>
+  
+                    <div className="grid grid-cols-2 gap-2">
+                      <RiderRaceScorePopoverItem
+                        label="Sprint"
+                        value={score.sprintPoints}
+                      />
+                      <RiderRaceScorePopoverItem
+                        label="KOM"
+                        value={score.mountainPoints}
+                      />
+                    </div>
                   </div>
                 </div>
-
-                <div className="space-y-2 text-xs">
-                  <div className="grid grid-cols-2 gap-2">
-                    <RiderRaceScorePopoverItem
-                      label="GC #"
-                      value={score.position}
-                    />
-                    <RiderRaceScorePopoverItem
-                      label="Time"
-                      value={score.time}
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2">
-                    <RiderRaceScorePopoverItem
-                      label="Sprint"
-                      value={score.sprintPoints}
-                    />
-                    <RiderRaceScorePopoverItem
-                      label="KOM"
-                      value={score.mountainPoints}
-                    />
-                  </div>
-                </div>
-              </div>
+              ) : null}
 
               <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
                 {skills.length > 0 ? (
