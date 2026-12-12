@@ -1,3 +1,4 @@
+import CommunityVoteButton from './CommunityVoteButton'
 import { usePermanentRegistration } from '../trial/PermanentRegistrationGate'
 /**
  * Header.tsx
@@ -1142,6 +1143,7 @@ export default function Header({
       </div>
 
       <div className="flex items-center gap-3 shrink-0">
+        <CommunityVoteButton />
         <button
           type="button"
           data-tutorial-target="header-membership"

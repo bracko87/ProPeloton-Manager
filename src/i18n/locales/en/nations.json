@@ -55,7 +55,7 @@
     "summary": {
       "association": "Association",
       "members": "Members",
-      "membersHint": "Five eligible managers are required for activation.",
+      "membersHint": "{{count}} eligible managers are required for activation.",
       "coach": "National Coach",
       "coachSeason": "Season {{season}} · {{term}}",
       "operations": "Operations",
@@ -254,7 +254,7 @@
       "title": "National Association guide",
       "expand": "Open guide",
       "activationTitle": "How activation works",
-      "activationText": "A new Association starts in Forming status. It becomes active after at least five eligible managers join and the shared one-time 50-Coin founding requirement is fully funded. That founding payment is permanent and is not a treasury. After activation, the Association remains valid through 1 February of the following Season. Beginning on 1 January, members can jointly fund the 30-Coin renewal; it must be complete by 1 February together with the five-member requirement or the Association becomes inactive.",
+      "activationText": "A new Association starts in Forming status. It becomes active after at least three eligible managers join and the shared one-time 50-Coin founding requirement is fully funded. That founding payment is permanent and is not a treasury. After activation, the Association remains valid through 1 February of the following Season. Beginning on 1 January, members can jointly fund the 30-Coin renewal; it must be complete by 1 February or the Association becomes inactive.",
       "electionsTitle": "National Coach elections",
       "electionsText": "Once the Association is active, its members elect the National Coach. Candidate registration opens first, then members vote, and tied leaders can continue into runoff rounds until there is a unique winner. Every active member has exactly one vote in each election round, including candidates. Coin contributions never affect voting power. The Elections tab shows the current coach, election phase, dates within the current Season, candidates, manifestos and voting actions.",
       "selectionTitle": "Call-ups, squad and race-day selection",

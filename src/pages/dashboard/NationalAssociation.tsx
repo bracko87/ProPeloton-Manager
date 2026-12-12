@@ -779,10 +779,10 @@ export default function NationalAssociationPage(): JSX.Element {
                   {t('association.summary.members')}
                 </div>
                 <div className="mt-2 text-lg font-semibold text-slate-900">
-                  {association.member_count ?? 0} / {association.minimum_members ?? 5}
+                  {association.member_count ?? 0} / {association.minimum_members ?? 3}
                 </div>
                 <p className="mt-1 text-xs text-slate-500">
-                  {t('association.summary.membersHint')}
+                  {t('association.summary.membersHint', { count: association.minimum_members ?? 3 })}
                 </p>
               </div>
 
@@ -996,7 +996,7 @@ export default function NationalAssociationPage(): JSX.Element {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-4">
               <p className="text-xs leading-5 text-slate-500">
                 {t('association.activation.requirements', {
-                  members: association.minimum_members ?? 5,
+                  members: association.minimum_members ?? 3,
                   coins: association.activation_coin_target ?? 50,
                 })}
               </p>

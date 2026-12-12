@@ -55,7 +55,7 @@
     "summary": {
       "association": "Savez",
       "members": "Članovi",
-      "membersHint": "Za aktivaciju je potrebno pet podobnih menadžera.",
+      "membersHint": "Za aktivaciju je potrebno {{count}} podobnih menadžera.",
       "coach": "Selektor reprezentacije",
       "coachSeason": "Sezona {{season}} · {{term}}",
       "operations": "Operacije",
@@ -254,7 +254,7 @@
       "title": "Vodič za Nacionalni savez",
       "expand": "Otvori vodič",
       "activationTitle": "Kako funkcioniše aktivacija",
-      "activationText": "Novi savez počinje sa statusom U formiranju. Aktivira se kada se pridruži najmanje pet podobnih menadžera i u potpunosti se finansira jednokratni osnivački zahtev od 50 Coins. Ta osnivačka uplata je trajna i nije kasa saveza. Nakon aktivacije savez važi do 1. februara sledeće Sezone. Od 1. januara članovi mogu zajednički da finansiraju obnovu od 30 Coins; do 1. februara moraju da budu ispunjeni i obnova i uslov od pet članova, inače savez postaje neaktivan.",
+      "activationText": "Novi savez počinje sa statusom U formiranju. Aktivira se kada se pridruži najmanje tri podobna menadžera i u potpunosti se finansira jednokratni osnivački zahtev od 50 Coins. Ta osnivačka uplata je trajna i nije kasa saveza. Nakon aktivacije savez važi do 1. februara sledeće Sezone. Od 1. januara članovi mogu zajednički da finansiraju obnovu od 30 Coins; do 1. februara mora da bude završena obnova, inače savez postaje neaktivan.",
       "electionsTitle": "Izbori selektora reprezentacije",
       "electionsText": "Kada je savez aktivan, članovi biraju selektora reprezentacije. Prvo se otvara prijava kandidata, zatim članovi glasaju, a u slučaju izjednačenja slede dodatni krugovi dok se ne dobije jedinstveni pobednik. Svaki aktivni član ima tačno jedan glas u svakom krugu, uključujući kandidate. Doprinosi u Coins ne utiču na glasačku snagu. Kartica Izbori prikazuje trenutnog selektora, fazu izbora, datume u trenutnoj Sezoni, kandidate, programe i akcije glasanja.",
       "selectionTitle": "Pozivi, sastav i izbor za dan trke",

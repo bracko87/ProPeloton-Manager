@@ -1,0 +1,21 @@
+name: Community voting regression (no deploy)
+on:
+  pull_request:
+    paths:
+      - 'src/lib/communityVoteSimulation.mjs'
+      - 'tests/communityVoteSimulation.test.mjs'
+      - 'src/components/layout/CommunityVoteButton.tsx'
+      - 'docs/community-vote-*.sql'
+      - 'supabase/functions/community-vote-*/**'
+      - '.github/workflows/community-vote-regression.yml'
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/communityVoteSimulation.test.mjs

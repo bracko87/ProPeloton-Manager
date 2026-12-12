@@ -55,7 +55,7 @@
     "summary": {
       "association": "Asociación",
       "members": "Miembros",
-      "membersHint": "Se requieren cinco managers elegibles para la activación.",
+      "membersHint": "Se requieren {{count}} managers elegibles para la activación.",
       "coach": "Seleccionador nacional",
       "coachSeason": "Temporada {{season}} · {{term}}",
       "operations": "Operaciones",
@@ -254,7 +254,7 @@
       "title": "Guía de la Asociación Nacional",
       "expand": "Abrir guía",
       "activationTitle": "Cómo funciona la activación",
-      "activationText": "Una nueva Asociación comienza en estado En formación. Se activa cuando se unen al menos cinco managers elegibles y se financia por completo el requisito fundacional único de 50 Coins. Ese pago fundacional es permanente y no constituye una tesorería. Tras la activación, la Asociación sigue siendo válida hasta el 1 de febrero de la temporada siguiente. Desde el 1 de enero, los miembros pueden financiar conjuntamente la renovación de 30 Coins; debe completarse antes del 1 de febrero junto con el requisito de cinco miembros, o la Asociación pasa a estar inactiva.",
+      "activationText": "Una nueva Asociación comienza en estado En formación. Se activa cuando se unen al menos tres managers elegibles y se financia por completo el requisito fundacional único de 50 Coins. Ese pago fundacional es permanente y no constituye una tesorería. Tras la activación, la Asociación sigue siendo válida hasta el 1 de febrero de la temporada siguiente. Desde el 1 de enero, los miembros pueden financiar conjuntamente la renovación de 30 Coins; debe completarse antes del 1 de febrero, o la Asociación pasa a estar inactiva.",
       "electionsTitle": "Elecciones del Seleccionador Nacional",
       "electionsText": "Cuando la Asociación está activa, sus miembros eligen al Seleccionador Nacional. Primero se abre el registro de candidatos, después se vota y, si hay empate, pueden celebrarse rondas de desempate hasta que exista un ganador único. Cada miembro activo tiene exactamente un voto en cada ronda, incluidos los candidatos. Las contribuciones de Coins nunca afectan al poder de voto. La pestaña Elecciones muestra el seleccionador actual, la fase electoral, las fechas de la temporada, candidatos, programas y acciones de voto.",
       "selectionTitle": "Convocatorias, plantilla y selección por día de carrera",

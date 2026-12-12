@@ -55,7 +55,7 @@
     "summary": {
       "association": "Association",
       "members": "Membres",
-      "membersHint": "Cinq managers éligibles sont requis pour l’activation.",
+      "membersHint": "{{count}} managers éligibles sont requis pour l’activation.",
       "coach": "Sélectionneur national",
       "coachSeason": "Saison {{season}} · {{term}}",
       "operations": "Fonctionnement",
@@ -254,7 +254,7 @@
       "title": "Guide de l’Association nationale",
       "expand": "Ouvrir le guide",
       "activationTitle": "Fonctionnement de l’activation",
-      "activationText": "Une nouvelle Association commence avec le statut En formation. Elle devient active après l’adhésion d’au moins cinq managers éligibles et le financement complet de l’exigence fondatrice unique de 50 Coins. Ce paiement fondateur est définitif et ne constitue pas une trésorerie. Après activation, l’Association reste valide jusqu’au 1er février de la Saison suivante. À partir du 1er janvier, les membres peuvent financer ensemble le renouvellement de 30 Coins ; celui-ci doit être terminé avant le 1er février, avec l’exigence de cinq membres, faute de quoi l’Association devient inactive.",
+      "activationText": "Une nouvelle Association commence avec le statut En formation. Elle devient active après l’adhésion d’au moins trois managers éligibles et le financement complet de l’exigence fondatrice unique de 50 Coins. Ce paiement fondateur est définitif et ne constitue pas une trésorerie. Après activation, l’Association reste valide jusqu’au 1er février de la Saison suivante. À partir du 1er janvier, les membres peuvent financer ensemble le renouvellement de 30 Coins ; celui-ci doit être terminé avant le 1er février, faute de quoi l’Association devient inactive.",
       "electionsTitle": "Élections du Sélectionneur national",
       "electionsText": "Une fois l’Association active, ses membres élisent le Sélectionneur national. Les candidatures ouvrent d’abord, puis les membres votent. En cas d’égalité, des tours de scrutin supplémentaires peuvent avoir lieu jusqu’à obtenir un vainqueur unique. Chaque membre actif dispose exactement d’une voix par tour, candidats compris. Les contributions en Coins n’influencent jamais le pouvoir de vote. L’onglet Élections affiche le sélectionneur actuel, la phase électorale, les dates de la Saison, les candidats, leurs programmes et les actions de vote.",
       "selectionTitle": "Convocations, effectif et sélection par jour de course",

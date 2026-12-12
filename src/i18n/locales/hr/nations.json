@@ -55,7 +55,7 @@
     "summary": {
       "association": "Savez",
       "members": "Članovi",
-      "membersHint": "Za aktivaciju je potrebno pet podobnih menadžera.",
+      "membersHint": "Za aktivaciju je potrebno {{count}} podobnih menadžera.",
       "coach": "Izbornik",
       "coachSeason": "Sezona {{season}} · {{term}}",
       "operations": "Operacije",
@@ -254,7 +254,7 @@
       "title": "Vodič za Nacionalni savez",
       "expand": "Otvori vodič",
       "activationTitle": "Kako funkcionira aktivacija",
-      "activationText": "Novi savez počinje sa statusom U osnivanju. Aktivira se kada se pridruži najmanje pet podobnih menadžera i u cijelosti se financira jednokratni osnivački zahtjev od 50 Coins. Ta osnivačka uplata je trajna i nije blagajna saveza. Nakon aktivacije savez vrijedi do 1. veljače sljedeće Sezone. Od 1. siječnja članovi mogu zajednički financirati obnovu od 30 Coins; do 1. veljače mora biti dovršena zajedno sa zahtjevom od pet članova, inače savez postaje neaktivan.",
+      "activationText": "Novi savez počinje sa statusom U osnivanju. Aktivira se kada se pridruži najmanje tri podobna menadžera i u cijelosti se financira jednokratni osnivački zahtjev od 50 Coins. Ta osnivačka uplata je trajna i nije blagajna saveza. Nakon aktivacije savez vrijedi do 1. veljače sljedeće Sezone. Od 1. siječnja članovi mogu zajednički financirati obnovu od 30 Coins; do 1. veljače mora biti dovršena, inače savez postaje neaktivan.",
       "electionsTitle": "Izbori nacionalnog izbornika",
       "electionsText": "Kada je savez aktivan, članovi biraju nacionalnog izbornika. Najprije se otvara prijava kandidata, zatim članovi glasuju, a u slučaju izjednačenja slijede dodatni krugovi dok se ne dobije jedinstveni pobjednik. Svaki aktivni član ima točno jedan glas u svakom krugu, uključujući kandidate. Doprinosi u Coins ne utječu na glasačku snagu. Kartica Izbori prikazuje aktualnog izbornika, fazu izbora, datume u trenutnoj Sezoni, kandidate, programe i akcije glasovanja.",
       "selectionTitle": "Pozivi, sastav i odabir za dan utrke",
