@@ -134,7 +134,7 @@ revoke all on function public.apply_verified_community_vote_v1(text,text,uuid,uu
 grant execute on function public.apply_verified_community_vote_v1(text,text,uuid,uuid) to service_role;
 -- Authenticated edge function supplies the user ID from a validated session, never from client input.
 create function public.start_community_vote_claim_v1(p_user uuid,p_provider text)
-returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $
+returns jsonb language plpgsql security invoker set search_path=public,pg_temp as $$
 declare cfg public.community_vote_providers%rowtype; i public.community_vote_intents%rowtype;
 begin
  if current_user <> 'service_role' then raise exception 'service role required'; end if;
@@ -146,17 +146,17 @@ begin
  select * into i from public.community_vote_intents where user_id=p_user and provider=p_provider and expires_at>now() and (created_at at time zone 'UTC')::date=(now() at time zone 'UTC')::date and not exists(select 1 from public.community_vote_events e where e.token=community_vote_intents.token) order by created_at desc limit 1;
  if not found then insert into public.community_vote_intents(user_id,provider) values(p_user,p_provider) returning * into i; end if;
  return jsonb_build_object('status','started','token',i.token,'claim_after',i.created_at+interval '30 seconds','expires_at',i.expires_at);
-end $;
+end $$;
 revoke all on function public.start_community_vote_claim_v1(uuid,text) from public,anon,authenticated;
 grant execute on function public.start_community_vote_claim_v1(uuid,text) to service_role;
 -- Only the trusted session-validating endpoint may enroll an account after explicit consent.
 create function public.enroll_community_vote_v1(p_user uuid)
-returns void language plpgsql security invoker set search_path=public,pg_temp as $
+returns void language plpgsql security invoker set search_path=public,pg_temp as $$
 begin
  if current_user <> 'service_role' then raise exception 'service role required'; end if;
  if not exists(select 1 from auth.users where id=p_user and not is_anonymous and email_confirmed_at is not null and deleted_at is null) then raise exception 'ineligible'; end if;
  insert into public.community_vote_balances(user_id) values(p_user) on conflict do nothing;
-end $;
+end $$;
 revoke all on function public.enroll_community_vote_v1(uuid) from public,anon,authenticated;
 grant execute on function public.enroll_community_vote_v1(uuid) to service_role;
 commit;
