@@ -46,8 +46,16 @@ const details: Record<string, string[]> = {
  fr:['Récompense prévue','Intervalle non confirmé','Toutes les {{n}} heures','{{n}} fois par jour','Vérification non connectée','Voter maintenant','Coins gagnés','Indisponible','Soutien à la communauté · sans récompense','Actualiser le statut','Tous les sites','Intervalles connus','Seuls les votes vérifiés donnent des Coins, pas l’ouverture d’un lien.'],
  ru:['Планируемая награда','Интервал не подтверждён','Каждые {{n}} ч','{{n}} раз в день','Проверка не подключена','Голосовать','Заработано Coins','Недоступно','Поддержка сообщества · без награды','Обновить статус','Все сайты','Известные интервалы','Coins начисляются только за подтверждённые голоса, а не за открытие ссылки.'],
 }
+function CustomSiteLogo({name}:{name:string}) {
+  const frame = 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200'
+  if (name === 'Vote4Us') return <span className={frame+' bg-[#17325c]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 19.8 11 28.5 12 22 18 23.8 27 16 22.5 8.2 27 10 18 3.5 12 12.2 11Z" fill="#facc15"/><path d="m11 16 3.5 3.5 7-8" fill="none" stroke="#17325c" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"/></svg></span>
+  if (name === 'WebGameJp') return <span className={frame+' bg-white'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="7" fill="#dc2626"/><path d="M9 15h14c3 0 5 4 6 9 .5 3-2.5 4.5-4.5 2.5L20 23h-8l-4.5 3.5C5.5 28.5 2.5 27 3 24c1-5 3-9 6-9Z" fill="#172338"/><path d="M8 20h6m-3-3v6" stroke="#fff" strokeWidth="1.7" strokeLinecap="round"/><circle cx="23" cy="19" r="1.5" fill="#fff"/><circle cx="26" cy="22" r="1.5" fill="#fff"/></svg></span>
+  if (name === 'Browser Game Radar') return <span className={frame+' bg-[#0f172a]'}><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="#22c55e" strokeWidth="1.5" fill="none"/><circle cx="16" cy="16" r="7.5" stroke="#22c55e" strokeWidth="1.2" fill="none" opacity=".65"/><path d="M16 4v24M4 16h24" stroke="#22c55e" strokeWidth=".8" opacity=".45"/><path d="M16 16 26 9A12 12 0 0 1 28 16Z" fill="#22c55e" opacity=".35"/><path d="m16 16 10-7" stroke="#86efac" strokeWidth="1.8" strokeLinecap="round"/><circle cx="16" cy="16" r="2" fill="#86efac"/><circle cx="11" cy="10" r="1.7" fill="#22c55e"/></svg></span>
+  return null
+}
 function SiteIcon({url,name}:{url:string;name:string}) {
  const [failed,setFailed]=useState(false)
+ if (['Vote4Us','WebGameJp','Browser Game Radar'].includes(name)) return <CustomSiteLogo name={name}/>
  // First-party favicon URL; generic icon if unavailable. No third-party favicon proxy.
  return <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600">
  {failed ? <span className="text-xs font-extrabold text-slate-700" aria-hidden="true">{({Vote4Us:'V4',WebGameJp:'WJ',BrowserGamesTop:'BT','Web Game Charts':'WC',BrowserMMORPG:'BM','Arena Top100':'A100','Browser Game Radar':'BR'} as Record<string,string>)[name]}</span> : <img alt="" title={name} width={24} height={24} loading="lazy" referrerPolicy="no-referrer" src={new URL('/favicon.ico',url).href} onError={()=>setFailed(true)}/>}
