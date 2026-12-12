@@ -2,18 +2,19 @@ import { createClient } from 'npm:@supabase/supabase-js@2.49.4'
 const providers=new Set(['vote4us','webgamejp','browsergamestop','onlinesportmanagers','browsermmorpg','arena_top100','browsergameradar'])
 Deno.serve(async req=>{
  const origin=req.headers.get('origin')||''
- const allowed=(Deno.env.get('COMMUNITY_CLAIM_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)
+ const allowed=['https://propelotonmanager.com','https://www.propelotonmanager.com',...(Deno.env.get('COMMUNITY_CLAIM_ORIGINS')||'').split(',').map(s=>s.trim()).filter(Boolean)]
  if(origin&&!allowed.includes(origin)) return new Response(null,{status:403})
  const headers={'Cache-Control':'no-store','Access-Control-Allow-Origin':origin||'null','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-client-info','Access-Control-Allow-Methods':'POST, OPTIONS','Vary':'Origin'}
  const reply=(status:number,body:unknown)=>Response.json(body,{status,headers})
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers})
  if(req.method!=='POST')return reply(405,{status:'method'})
- if(Deno.env.get('COMMUNITY_SELF_CLAIM_ENABLED')!=='true')return reply(503,{status:'disabled'})
  const jwt=req.headers.get('authorization')?.match(/^Bearer (\S+)$/i)?.[1]
  const url=Deno.env.get('SUPABASE_URL'),service=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')
  if(!jwt)return reply(401,{status:'unauthorized'})
  if(!url||!service)return reply(503,{status:'configuration'})
  const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}})
+ const {data:rollout,error:rolloutError}=await db.from('community_vote_rollout').select('enabled').eq('id',true).maybeSingle()
+ if(rolloutError||!rollout?.enabled)return reply(503,{status:'disabled'})
  const {data:{user},error:authError}=await db.auth.getUser(jwt)
  if(authError||!user||user.is_anonymous||!user.email_confirmed_at)return reply(403,{status:'ineligible'})
  let body
