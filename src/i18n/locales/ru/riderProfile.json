@@ -381,6 +381,11 @@
     "injuryUnavailable": "Отсутствие в стране травматизма"
   },
   "ownedProfile": {
+    "uploadImage": "Загрузить фото · 2 монеты",
+    "updateImageUpload": "Обновить фото · 2 монеты",
+    "imageUploadLimit": "JPG, PNG или WebP · не более 2 МБ на изображение",
+    "imageUploadTooLarge": "Изображение слишком большое. Максимум: 2 МБ.",
+    "imageUploadInvalidType": "Выберите допустимое изображение JPG, PNG или WebP.",
     "title": "Профиль гонщика",
     "age": "Возраст {{age}}",
     "transferListed": "Переведено в список",

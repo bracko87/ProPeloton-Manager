@@ -381,6 +381,11 @@
     "injuryUnavailable": "Injury-related unavailability"
   },
   "ownedProfile": {
+    "uploadImage": "Upload image · 2 coins",
+    "updateImageUpload": "Update image · 2 coins",
+    "imageUploadLimit": "JPG, PNG or WebP · maximum 2 MB per image",
+    "imageUploadTooLarge": "Image is too large. Maximum size: 2 MB.",
+    "imageUploadInvalidType": "Select a valid JPG, PNG or WebP image.",
     "title": "Rider Profile",
     "age": "Age {{age}}",
     "transferListed": "Transfer Listed",

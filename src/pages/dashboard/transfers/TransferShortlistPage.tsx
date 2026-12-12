@@ -279,7 +279,7 @@ export default function TransferShortlistPage({
                         <strong className="text-slate-900">
                           {t('shortlist.role')}
                         </strong>{' '}
-                        {row.role ?? '—'}
+                        {row.role && /^ttt?$/i.test(row.role.trim()) ? row.role.toUpperCase() : row.role ?? '—'}
                       </span>
                       <span>
                         <strong className="text-slate-900">

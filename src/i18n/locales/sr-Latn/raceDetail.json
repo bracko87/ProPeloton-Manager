@@ -11,6 +11,7 @@
     "stageCountOne": "{{count}} etapa"
   },
   "summary": {
+    "autoLineupDeadlineNote": "Ako do roka nije predat važeći sastav, igra automatski bira minimalan broj podobnih vozača za redovne klupske trke.",
     "teams": "Timovi",
     "acceptedMax": "{{accepted}} prihvaćeno · maks. {{max}}",
     "ridersMinMax": "Vozači min/maks",

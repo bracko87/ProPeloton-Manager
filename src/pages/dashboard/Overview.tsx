@@ -1724,6 +1724,7 @@ function formatOverviewRiderRole(value: unknown): string | null {
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase()
+  if (text === "tt" || text === "ttt") return text.toUpperCase()
   return text ? text.charAt(0).toUpperCase() + text.slice(1) : null
 }
 

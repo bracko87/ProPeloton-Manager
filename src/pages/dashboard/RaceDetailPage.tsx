@@ -157,6 +157,7 @@ type Race = {
   team_list_announcement_season_number?: number | null
   team_list_announcement_month_number?: number | null
   team_list_announcement_day_number?: number | null
+  rider_submission_deadline_game_at?: string | null
   rider_submission_deadline_game_date?: string | null
   rider_submission_deadline_display?: string | null
   rider_submission_deadline_season_number?: number | null
@@ -291,6 +292,7 @@ type RaceEntryRulesRow = Pick<
   | 'team_list_announcement_season_number'
   | 'team_list_announcement_month_number'
   | 'team_list_announcement_day_number'
+  | 'rider_submission_deadline_game_at'
   | 'rider_submission_deadline_season_number'
   | 'rider_submission_deadline_month_number'
   | 'rider_submission_deadline_day_number'
@@ -1866,6 +1868,8 @@ function humanizeCode(value?: string | null): string {
 function formatRiderRole(role?: string | null): string {
   if (!role) return 'Role —'
 
+  if (/^tt$/i.test(role.trim())) return 'TT'
+  if (/^ttt$/i.test(role.trim())) return 'TTT'
   return humanizeCode(role)
 }
 
@@ -3852,6 +3856,7 @@ type RaceRewardsEntryOverview = {
   team_list_announcement_season_number?: number | null
   team_list_announcement_month_number?: number | null
   team_list_announcement_day_number?: number | null
+  rider_submission_deadline_game_at?: string | null
   rider_submission_deadline_game_date?: string | null
   rider_submission_deadline_display?: string | null
   rider_submission_deadline_season_number?: number | null
@@ -4104,10 +4109,20 @@ function RaceEntryHeaderSummary({
     },
   ]
 
+  const withGameTime = (date: string, exact?: string | null) => {
+    // Game timestamps are wall-clock simulation times, never browser-local time.
+    const timestamp = exact?.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/)
+    if (timestamp) {
+      const [, year, month, day, hour, minute, second = '00'] = timestamp
+      const exactDate = formatGameDateFromParts(Number(year) - 1999, Number(month), Number(day))
+      return `${exactDate} · ${hour}:${minute}:${second}`
+    }
+    return date === '—' ? date : `${date} · 00:00:00`
+  }
   const bottomRowItems = [
     {
       label: t('summary.applicationsOpen'),
-      value: formatSeasonChipDate(
+      value: withGameTime(formatSeasonChipDate(
         race?.applications_open_season_number ?? entry?.applications_open_season_number,
         race?.applications_open_month_number ?? entry?.applications_open_month_number,
         race?.applications_open_day_number ?? entry?.applications_open_day_number,
@@ -4115,11 +4130,11 @@ function RaceEntryHeaderSummary({
           race?.applications_open_game_date ??
           entry?.applications_open_display ??
           entry?.applications_open_game_date
-      ),
+      )),
     },
     {
       label: t('summary.applicationsClose'),
-      value: formatSeasonChipDate(
+      value: withGameTime(formatSeasonChipDate(
         race?.applications_close_season_number ?? entry?.applications_close_season_number,
         race?.applications_close_month_number ?? entry?.applications_close_month_number,
         race?.applications_close_day_number ?? entry?.applications_close_day_number,
@@ -4127,28 +4142,28 @@ function RaceEntryHeaderSummary({
           race?.applications_close_game_date ??
           entry?.applications_close_display ??
           entry?.applications_close_game_date
-      ),
+      )),
     },
     {
       label: t('summary.teamListAnnouncement'),
-      value: formatGameDateFromParts(
+      value: withGameTime(formatGameDateFromParts(
         race?.team_list_announcement_season_number ??
           entry?.team_list_announcement_season_number,
         race?.team_list_announcement_month_number ??
           entry?.team_list_announcement_month_number,
         race?.team_list_announcement_day_number ?? entry?.team_list_announcement_day_number
-      ),
+      )),
     },
     {
       label: t('summary.riderSubmissionDeadline'),
-      value: formatGameDateFromParts(
+      value: withGameTime(formatGameDateFromParts(
         race?.rider_submission_deadline_season_number ??
           entry?.rider_submission_deadline_season_number,
         race?.rider_submission_deadline_month_number ??
           entry?.rider_submission_deadline_month_number,
         race?.rider_submission_deadline_day_number ??
           entry?.rider_submission_deadline_day_number
-      ),
+      ), entry?.rider_submission_deadline_game_at ?? race?.rider_submission_deadline_game_at),
     },
   ]
 
@@ -4177,6 +4192,9 @@ function RaceEntryHeaderSummary({
           </div>
         ))}
       </div>
+      {race && !isClubApplicationRestrictedRace(race) && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) ? (
+        <p className="text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
+      ) : null}
     </div>
   )
 }
@@ -10525,11 +10543,11 @@ export function StageProfileChart({
     elevation_m: Number(point.elevation),
   }))
 
-  const width = compact ? 1000 : 920
-  const height = compact ? 242 : 320
+  const width = 1000
+  const height = compact ? 242 : 280
   const padding = compact
     ? { top: 34, right: 18, bottom: 42, left: 64 }
-    : { top: 38, right: 18, bottom: 52, left: 70 }
+    : { top: 52, right: 46, bottom: 46, left: 66 }
   const safeDistanceKm = Math.max(1, Number(distanceKm))
   const innerHeight = height - padding.top - padding.bottom
   const innerWidth = width - padding.left - padding.right
@@ -10805,7 +10823,7 @@ export function StageProfileChart({
                 x={padding.left - 12}
                 y={y + 4}
                 textAnchor="end"
-                fontSize={roadReplayCompactUi ? '9' : '12'}
+                fontSize={roadReplayCompactUi ? '9' : '10'}
                 fill="#64748b"
               >
                 {tick} m
@@ -11039,6 +11057,9 @@ export function StageProfileChart({
 
         {chartMarkers.map((marker, index) => {
           const x = xForKm(Number(marker.km))
+          // Stagger neighboring labels while retaining the exact route marker x-coordinate.
+          const closeBefore = index > 0 && x - xForKm(Number(chartMarkers[index - 1].km)) < 54
+          const labelOffset = !compact && !roadReplayCompactUi && closeBefore ? 19 : 0
           const markerType = marker.chartType
           const isFinish = markerType === 'finish'
           const isSprint = markerType === 'sprint'
@@ -11060,18 +11081,18 @@ export function StageProfileChart({
                 strokeWidth={roadReplayCompactUi ? '1.1' : '1.5'}
               />
               <rect
-                x={x - (roadReplayCompactUi ? 22 : 28)}
-                y={padding.top - (roadReplayCompactUi ? 20 : 24)}
-                width={roadReplayCompactUi ? 44 : 56}
-                height={roadReplayCompactUi ? 16 : 20}
+                x={x - (roadReplayCompactUi ? 22 : 25)}
+                y={padding.top - (roadReplayCompactUi ? 20 : 22) - labelOffset}
+                width={roadReplayCompactUi ? 44 : 50}
+                height={roadReplayCompactUi ? 16 : 17}
                 rx={roadReplayCompactUi ? 8 : 10}
                 fill={fill}
               />
               <text
                 x={x}
-                y={padding.top - (roadReplayCompactUi ? 9 : 10)}
+                y={padding.top - (roadReplayCompactUi ? 9 : 10) - labelOffset}
                 textAnchor="middle"
-                fontSize={roadReplayCompactUi ? '8' : '10'}
+                fontSize={roadReplayCompactUi ? '8' : '9'}
                 fontWeight="700"
                 fill="white"
               >
@@ -11080,9 +11101,9 @@ export function StageProfileChart({
 
               <text
                 x={x}
-                y={height - 14}
+                y={height - 17 + labelOffset / 1.5}
                 textAnchor="middle"
-                fontSize={roadReplayCompactUi ? '9' : '12'}
+                fontSize={roadReplayCompactUi ? '9' : '10'}
                 fontWeight="700"
                 fill="#334155"
               >
@@ -18242,6 +18263,7 @@ const RACE_ENTRY_RULES_DETAIL_SELECT = `
   team_list_announcement_season_number,
   team_list_announcement_month_number,
   team_list_announcement_day_number,
+  rider_submission_deadline_game_at,
   rider_submission_deadline_season_number,
   rider_submission_deadline_month_number,
   rider_submission_deadline_day_number,
@@ -18980,6 +19002,7 @@ export default function RaceDetailPage({
               releaseData.race.team_list_announcement_day_number ??
               loadedEntry?.team_list_announcement_day_number ??
               null,
+            rider_submission_deadline_game_at: loadedEntry?.rider_submission_deadline_game_at ?? releaseData.race.rider_submission_deadline_game_at ?? null,
             rider_submission_deadline_game_date:
               releaseData.race.rider_submission_deadline_game_date ??
               loadedEntry?.rider_submission_deadline_game_date ??

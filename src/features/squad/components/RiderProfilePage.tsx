@@ -11,7 +11,7 @@
  * - Localized rendered rider-profile UI through riderProfile resources
  */
 
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router'
 import appI18n from '../../../i18n'
@@ -4511,6 +4511,8 @@ export default function RiderProfilePage({
 
   const [imageUrlInput, setImageUrlInput] = useState('')
   const [imageSaving, setImageSaving] = useState(false)
+  const imageFileInputRef = useRef<HTMLInputElement | null>(null)
+  const imageOperationRef = useRef(false)
   const [imageSaveMessage, setImageSaveMessage] = useState<string | null>(null)
 
   const [renewalBusy, setRenewalBusy] = useState(false)
@@ -5119,7 +5121,8 @@ export default function RiderProfilePage({
   }, [activeTab, selectedRider?.id, t])
 
   async function applyImageChange() {
-    if (!selectedRider) return
+    if (!selectedRider || imageOperationRef.current) return
+    imageOperationRef.current = true
     setImageSaving(true)
     setImageSaveMessage(null)
     try {
@@ -5139,7 +5142,62 @@ export default function RiderProfilePage({
     } catch (e: any) {
       setImageSaveMessage(e?.message ?? t('ownedProfile.imageUpdateFailed'))
     } finally {
+      imageOperationRef.current = false
       setImageSaving(false)
+    }
+  }
+
+  async function uploadRiderImage(file: File | undefined) {
+    if (!file || !selectedRider || imageOperationRef.current) return
+    setImageSaveMessage(null)
+    if (file.size > 2 * 1024 * 1024) {
+      setImageSaveMessage(t('ownedProfile.imageUploadTooLarge'))
+      return
+    }
+    const extensions: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
+    const extension = extensions[file.type]
+    if (!extension || file.size === 0) {
+      setImageSaveMessage(t('ownedProfile.imageUploadInvalidType'))
+      return
+    }
+    imageOperationRef.current = true
+    setImageSaving(true)
+    const riderId = selectedRider.id
+    try {
+      // Check decoding before upload; never charge for a failed file upload.
+      const objectUrl = URL.createObjectURL(file)
+      try {
+        const image = new Image()
+        image.src = objectUrl
+        await image.decode()
+      } finally {
+        URL.revokeObjectURL(objectUrl)
+      }
+      const { data: authData, error: authError } = await supabase.auth.getUser()
+      if (authError || !authData.user) throw authError ?? new Error(t('ownedProfile.imageUpdateFailed'))
+      const path = `${authData.user.id}/${riderId}/${crypto.randomUUID()}.${extension}`
+      const bucket = supabase.storage.from('rider-custom-images')
+      const { error: uploadError } = await bucket.upload(path, file, { contentType: file.type, upsert: false, cacheControl: '31536000' })
+      if (uploadError) throw uploadError
+      const nextImageUrl = bucket.getPublicUrl(path).data.publicUrl
+      // Same ownership, wallet lock, two-coin charge and ledger transaction as URL save.
+      const { data, error } = await supabase.rpc('update_owned_rider_image_with_coins_v1', {
+        p_rider_id: riderId,
+        p_image_url: nextImageUrl,
+      })
+      if (error) throw error
+      const result = Array.isArray(data) ? data[0] : data
+      const savedImageUrl = String(result?.image_url ?? nextImageUrl)
+      setSelectedRider(current => current?.id === riderId ? { ...current, image_url: savedImageUrl } : current)
+      setImageUrlInput(savedImageUrl)
+      setImageSaveMessage(t('ownedProfile.imageUpdated', { coins: Number(result?.coins_charged ?? 2) }))
+      window.dispatchEvent(new CustomEvent('coin-balance-changed'))
+    } catch (e: any) {
+      setImageSaveMessage(e?.message ?? t('ownedProfile.imageUpdateFailed'))
+    } finally {
+      imageOperationRef.current = false
+      setImageSaving(false)
+      if (imageFileInputRef.current) imageFileInputRef.current.value = ''
     }
   }
 
@@ -5476,7 +5534,7 @@ export default function RiderProfilePage({
                   <span>{getCountryName(selectedRider.country_code)}</span>
                 </span>
                 <span className="rounded-full border border-yellow-600/25 bg-white/55 px-3 py-1.5 text-sm font-bold text-slate-950">
-                  {selectedRider.role || '—'}
+                  {selectedRider.role && /^ttt?$/i.test(selectedRider.role.trim()) ? selectedRider.role.toUpperCase() : selectedRider.role || '—'}
                 </span>
                 <span className="rounded-full border border-yellow-600/25 bg-white/55 px-3 py-1.5 text-sm font-bold text-slate-950">
                   {t('ownedProfile.age', { age: profileAge ?? '—' })}
@@ -5588,6 +5646,11 @@ export default function RiderProfilePage({
                     >
                       {imageSaving ? t('ownedProfile.savingImage') : t('ownedProfile.saveImage')}
                     </button>
+                    <input ref={imageFileInputRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(event) => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void uploadRiderImage(file) }} />
+                    <button type="button" disabled={imageSaving} onClick={() => imageFileInputRef.current?.click()} className="mt-2 w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 hover:border-yellow-400 hover:bg-yellow-50 disabled:opacity-60">
+                      {imageSaving ? t('ownedProfile.savingImage') : selectedRider.image_url?.includes('/rider-custom-images/') ? t('ownedProfile.updateImageUpload') : t('ownedProfile.uploadImage')}
+                    </button>
+                    <p className="mt-1 text-xs text-slate-500">{t('ownedProfile.imageUploadLimit')}</p>
                     {imageSaveMessage ? <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600">{imageSaveMessage}</div> : null}
                   </div>
                 </SectionCard>
@@ -5639,7 +5702,7 @@ export default function RiderProfilePage({
                   <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
                     <div className="divide-y divide-slate-100">
                       <DetailRow label={t('common.country')} value={<span className="inline-flex items-center gap-2"><CountryFlag countryCode={selectedRider.country_code} /><span>{getCountryName(selectedRider.country_code)}</span></span>} />
-                      <DetailRow label={t('common.role')} value={selectedRider.role || '—'} />
+                      <DetailRow label={t('common.role')} value={selectedRider.role && /^ttt?$/i.test(selectedRider.role.trim()) ? selectedRider.role.toUpperCase() : selectedRider.role || '—'} />
                       <DetailRow label={t('common.age')} value={profileAge ?? '—'} />
                       <DetailRow label={t('common.overall')} value={`${selectedRider.overall ?? '—'}%`} />
                       <DetailRow label={t('common.potential')} value={potentialUi.label} />

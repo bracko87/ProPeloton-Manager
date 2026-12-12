@@ -381,6 +381,11 @@
     "injuryUnavailable": "Non disponibilità correlata al pregiudizio"
   },
   "ownedProfile": {
+    "uploadImage": "Carica immagine · 2 monete",
+    "updateImageUpload": "Aggiorna immagine · 2 monete",
+    "imageUploadLimit": "JPG, PNG o WebP · massimo 2 MB per immagine",
+    "imageUploadTooLarge": "L’immagine è troppo grande. Massimo: 2 MB.",
+    "imageUploadInvalidType": "Seleziona un’immagine JPG, PNG o WebP valida.",
     "title": "Profilo del ciclista",
     "age": "Età {{age}}",
     "transferListed": "Trasferimento elencato",

@@ -11,6 +11,7 @@
     "stageCountOne": "{{count}} stage"
   },
   "summary": {
+    "autoLineupDeadlineNote": "If no valid lineup is submitted by this deadline, the game automatically selects the minimum number of eligible riders for regular club races.",
     "teams": "Teams",
     "acceptedMax": "{{accepted}} accepted · max {{max}}",
     "ridersMinMax": "Riders min/max",

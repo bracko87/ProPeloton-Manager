@@ -11,6 +11,7 @@
     "stageCountOne": "Tappa {{count}}"
   },
   "summary": {
+    "autoLineupDeadlineNote": "Se non viene inviata una formazione valida entro la scadenza, il gioco seleziona automaticamente il minimo di corridori idonei nelle gare ordinarie di club.",
     "teams": "Squadre",
     "acceptedMax": "Accettato {{accepted}} · max {{max}}",
     "ridersMinMax": "Ciclisti min/max",

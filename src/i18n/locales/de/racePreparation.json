@@ -697,5 +697,22 @@
     "noEquipment": "Noch kein vollständiges Ausrüstungssetup verfügbar.",
     "suppliesLocked": "Rennausrüstung wird vom System bereitgestellt und kann nicht geändert werden.",
     "finalReadOnly": "Die abschließende Rennsimulation ist bei nationalen Rennen schreibgeschützt."
+  },
+  "hover": {
+    "age": "Alter",
+    "overall": "GES",
+    "keySkills": "Wichtige Fähigkeiten",
+    "noSkills": "Fahrerdetails sind noch nicht verfügbar.",
+    "skills": {
+      "Flat": "Flach",
+      "Hills": "Hügel",
+      "Mountain": "Berg",
+      "Sprint": "Sprint",
+      "Time Trial": "Zeitfahren",
+      "Stamina": "Ausdauer",
+      "Recovery": "Regeneration",
+      "Downhill": "Abfahrt",
+      "Cobbles": "Kopfsteinpflaster"
+    }
   }
 }

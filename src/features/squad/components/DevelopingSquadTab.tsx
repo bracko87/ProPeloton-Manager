@@ -1205,7 +1205,7 @@ export default function DevelopingSquadTab({
                       className={`p-2 ${activeListView === 'skills' ? 'truncate' : ''}`}
                       title={r.role ?? undefined}
                     >
-                      {r.role ?? '—'}
+                      {r.role && /^ttt?$/i.test(r.role.trim()) ? r.role.toUpperCase() : r.role ?? '—'}
                     </td>
 
                     <td className="p-2">
@@ -1485,7 +1485,7 @@ export default function DevelopingSquadTab({
                       {visibleLastTeamRace.rows.map((row) => (
                         <tr key={row.riderId} className="border-b border-gray-100 last:border-0">
                           <td className="py-3 pr-4 font-medium text-gray-800">{row.riderName}</td>
-                          <td className="py-3 pr-4 text-gray-600">{row.role ?? '—'}</td>
+                          <td className="py-3 pr-4 text-gray-600">{row.role && /^ttt?$/i.test(row.role.trim()) ? row.role.toUpperCase() : row.role ?? '—'}</td>
                           <td className="py-3 pr-4 text-gray-700">
                             {row.resultLabel || formatOrdinal(row.position)}
                           </td>
@@ -1533,7 +1533,7 @@ export default function DevelopingSquadTab({
                       {visibleNextRaceSelection.rows.map((row) => (
                         <tr key={row.riderId} className="border-b border-gray-100 last:border-0">
                           <td className="py-3 pr-4 font-medium text-gray-800">{row.riderName}</td>
-                          <td className="py-3 pr-4 text-gray-600">{row.role ?? '—'}</td>
+                          <td className="py-3 pr-4 text-gray-600">{row.role && /^ttt?$/i.test(row.role.trim()) ? row.role.toUpperCase() : row.role ?? '—'}</td>
                           <td className="py-3 text-right font-semibold text-emerald-700">
                             {row.raceSharpness !== null && row.raceSharpness !== undefined
                               ? `${Math.round(row.raceSharpness)}/100`

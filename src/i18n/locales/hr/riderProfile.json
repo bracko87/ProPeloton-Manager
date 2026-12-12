@@ -381,6 +381,11 @@
     "injuryUnavailable": "Nedostupnost zbog ozljede"
   },
   "ownedProfile": {
+    "uploadImage": "Prenesi sliku · 2 novčića",
+    "updateImageUpload": "Ažuriraj sliku · 2 novčića",
+    "imageUploadLimit": "JPG, PNG ili WebP · najviše 2 MB po slici",
+    "imageUploadTooLarge": "Slika je prevelika. Najviše: 2 MB.",
+    "imageUploadInvalidType": "Odaberi valjanu JPG, PNG ili WebP sliku.",
     "title": "Profil vozača",
     "age": "Godine {{age}}",
     "transferListed": "Na transfer listi",

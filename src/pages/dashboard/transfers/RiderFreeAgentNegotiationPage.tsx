@@ -1583,7 +1583,7 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
 
                   {effectiveRiderProfile?.role ? (
                     <span className="rounded-full bg-slate-50 px-2 py-0.5 font-medium">
-                      {effectiveRiderProfile.role}
+                      {/^ttt?$/i.test(effectiveRiderProfile.role.trim()) ? effectiveRiderProfile.role.toUpperCase() : effectiveRiderProfile.role}
                     </span>
                   ) : null}
                 </div>
