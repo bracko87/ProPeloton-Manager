@@ -1416,10 +1416,10 @@
   },
   "automaticLineup": {
     "reminderTitle": "Fahrermeldefrist: {{raceName}}",
-    "reminder": "Reiche deinen Rennplan vor Fristablauf ein. Falls du es vergisst, wählt das Spiel automatisch die Mindestzahl teilnahmeberechtigter Fahrer aus.",
+    "reminder": "Reichen Sie Ihren Race Plan vor Fristablauf ein. Andernfalls wählt das Spiel automatisch die Mindestzahl teilnahmeberechtigter Fahrer aus.",
     "submittedTitle": "Automatische Rennaufstellung: {{raceName}}",
-    "submitted": "Dein Rennplan wurde mit {{count}} teilnahmeberechtigten Fahrern eingereicht ({{added}} automatisch ausgewählt). Es wurde keine Strafe für die versäumte Meldung verhängt.",
+    "submitted": "Ihr Race Plan wurde mit {{count}} teilnahmeberechtigten Fahrern eingereicht ({{added}} automatisch ausgewählt). Es wurde keine Strafe für die versäumte Meldung verhängt.",
     "withdrawnTitle": "Keine gültige Rennaufstellung: {{raceName}}",
-    "withdrawn": "Vor Rennbeginn konnte keine gültige Aufstellung erstellt werden. Dein Team wurde ohne Strafe für die versäumte Meldung zurückgezogen."
+    "withdrawn": "Vor Rennbeginn konnte keine gültige Aufstellung erstellt werden. Ihr Team wurde ohne Strafe für die versäumte Meldung zurückgezogen."
   }
 }
