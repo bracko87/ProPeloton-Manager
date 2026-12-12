@@ -8,7 +8,7 @@ import { utcWeekStart } from '../../lib/communityVoteRewards.mjs'
 
 const sites = [
   ['Vote4Us', 'https://browsergames.cc/vote/246?code=bg-YbZyQDnn'],
-  ['WebGameJp', 'https://webgame.jp?voted=4011'],
+  ['WebGameJp', 'https://webgame.jp/en/ranking?q=propeloton'],
   ['BrowserGamesTop', 'https://browsergamestop.com/vote/propeloton-manager'],
   ['Web Game Charts', 'https://webgamecharts.com/vote/propeloton-manager'],
   ['BrowserMMORPG', 'https://browsermmorpg.com/game-propeloton-manager--2040'],
@@ -18,7 +18,7 @@ const sites = [
 
 // Link navigation is a voluntary player action, never a proof of vote.
 const votingMode: Record<string, 'direct'|'external'|'listing'> = {
- Vote4Us:'direct', WebGameJp:'direct', BrowserGamesTop:'external',
+ Vote4Us:'direct', WebGameJp:'listing', BrowserGamesTop:'external',
  'Web Game Charts':'external', BrowserMMORPG:'listing',
  'Arena Top100':'external', 'Browser Game Radar':'external',
 }
@@ -87,10 +87,12 @@ export default function CommunityVoteButton() {
   const [title, subtitle, note, close] = labels[lang] || labels.en
   const d=details[lang] || details.en
   const weekly=weeklyCopy[lang] || weeklyCopy.en
-  const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('voteTest')==='1'
-  const [sim,setSim]=useState(initialSimulation)
+  const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
+  const simulationOnly = localTest && new URLSearchParams(window.location.search).get('voteTest')==='1'
+  const [sim,setSim]=useState(()=>{if(localTest){try{const saved=sessionStorage.getItem('ppm-vote-local-v2');if(saved)return JSON.parse(saved)}catch{}}return initialSimulation()})
+  useEffect(()=>{if(localTest){try{sessionStorage.setItem('ppm-vote-local-v2',JSON.stringify(sim))}catch{}}},[localTest,sim])
   const [now,setNow]=useState(Date.now)
-  useEffect(()=>{if(!localTest)return;const id=window.setInterval(()=>setNow(Date.now()),500);return ()=>window.clearInterval(id)},[localTest])
+  useEffect(()=>{if(!localTest)return;const tick=()=>setNow(Date.now());const id=window.setInterval(tick,500);window.addEventListener('focus',tick);document.addEventListener('visibilitychange',tick);return ()=>{window.clearInterval(id);window.removeEventListener('focus',tick);document.removeEventListener('visibilitychange',tick)}},[localTest])
   const [knownOnly,setKnownOnly]=useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -108,9 +110,9 @@ export default function CommunityVoteButton() {
         <button type="button" aria-label={close} title={close} onClick={() => dialog.current?.close()} className="rounded-lg border bg-white p-2 hover:bg-slate-100"><X size={20}/></button>
       </div>
       <div className="space-y-4 p-4 sm:p-7">
-        {localTest && <section className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4"><strong>LOCAL TEST ONLY — simulated wallet, no real votes or Coins</strong><div className="mt-2 flex flex-wrap gap-4"><span>Test wallet: <b>{sim.wallet} Coins</b></span><span>Weekly earned: <b>{sim.events.filter(e=>e.week===utcWeekStart(now)).reduce((sum,e)=>sum+e.quarters,0)/4} / 15</b></span><span>Fractional balance: {sim.carry/4}</span><button type="button" className="underline" onClick={()=>setSim(initialSimulation())}>Reset test</button></div><p className="mt-2 text-sm">Simulate a visit, wait 30 seconds, then confirm. All seven sites are simulated, including Browser Game Radar. No external site opens in test mode.</p></section>}
+        {localTest && <section className="rounded-xl border-2 border-amber-400 bg-amber-50 p-4"><strong>LOCAL TEST ONLY — simulated wallet, no real Coin payments</strong><div className="mt-2 flex flex-wrap gap-4"><span>Test wallet: <b>{sim.wallet} Coins</b></span><span>Weekly earned: <b>{sim.events.filter(e=>e.week===utcWeekStart(now)).reduce((sum,e)=>sum+e.quarters,0)/4} / 15</b></span><span>Fractional balance: {sim.carry/4}</span><button type="button" className="underline" onClick={()=>setSim(initialSimulation())}>Reset test</button></div><p className="mt-2 text-sm">{simulationOnly?'Simulate a visit, wait 30 seconds, then confirm. No external site opens.':'Open the voting website, vote voluntarily, then return after 30 seconds and confirm. The test reward is self-confirmed, not externally verified.'}</p></section>}
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Coins size={18}/>{d[6]}</div><div className="mt-1 text-lg font-bold">{d[7]}</div></div>
+          <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Coins size={18}/>{d[6]}</div><div className="mt-1 text-lg font-bold">{localTest?sim.wallet-100:d[7]}</div></div>
           <div className="rounded-xl border bg-white p-4"><div className="flex items-center gap-2 text-sm text-slate-600"><Clock size={18}/>{d[11]}</div><div className="mt-1 text-2xl font-bold">{Object.keys(hours).length} / {sites.length}</div></div>
         </div>
         <section className="rounded-xl border bg-white p-4">
@@ -122,7 +124,7 @@ export default function CommunityVoteButton() {
           <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-2xl font-bold text-white" aria-hidden="true">f</span><div><div className="font-bold">{facebookLabel(lang)}</div><p className="text-sm text-slate-600">{d[8]}</p></div></div>
           <a href={PPM_FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label={facebookLabel(lang)} className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800"><Heart size={16}/><ExternalLink size={16}/></a>
         </div>
-        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950"><strong>{note}</strong> {d[12]}</div>
+        <div role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{localTest ? <><strong>Test rewards only.</strong> Actual game wallet remains unchanged.</> : <><strong>{note}</strong> {d[12]}</>}</div>
         <div className="flex flex-wrap gap-2" role="group" aria-label={d[10]}>
           {[false,true].map(value=><button key={String(value)} type="button" aria-pressed={knownOnly===value} onClick={()=>setKnownOnly(value)} className={`rounded-lg border px-3 py-2 text-sm font-semibold ${knownOnly===value?'bg-slate-900 text-white':'bg-white text-slate-700'}`}>{value?d[11]:d[10]}</button>)}
         </div>
@@ -131,8 +133,8 @@ export default function CommunityVoteButton() {
             const interval=hours[name]
             return <article key={name} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto]">
               <SiteIcon url={url} name={name}/>
-              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{d[4]}</div></div>
-              {localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-bold text-green-700">Claimed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'Confirm test vote'}</button>:<button type="button" onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">Simulate vote</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
+              <div className="min-w-0"><h3 className="font-bold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{localTest ? "Local test · 1 reward per UTC day" : d[4]}</div></div>
+              {localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.events.some(e=>e.provider===name&&e.day===new Date(now).toISOString().slice(0,10))?<span className="text-sm font-bold text-green-700">Claimed today</span>:sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold disabled:opacity-50">{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':'I voted · claim test reward'}</button>:simulationOnly?<button type="button" onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={()=>{const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold">{d[5]}<ExternalLink size={15}/></a>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{interval?d[2].replace('{{n}}',String(interval)):d[1]}</span>{interval?<div className="mt-1">{d[3].replace('{{n}}',String(24/interval))}</div>:null}</div>
               <div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-bold text-amber-800">{'≤ 1 Coin'}</div></div>
             </article>
