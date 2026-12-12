@@ -1026,8 +1026,9 @@ function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string, preser
     setImageFailed(true)
     if (preserveIdentity && preferredUrl && /^https:\/\//i.test(preferredUrl)) {
       if (retryTimerRef.current !== null) return
-      const attempt = retryCountRef.current++
       const delays = [2000, 5000, 10000, 20000, 60000]
+      if (retryCountRef.current >= delays.length) return
+      const attempt = retryCountRef.current++
       retryTimerRef.current = setTimeout(() => {
         retryTimerRef.current = null
         try {
@@ -1057,12 +1058,14 @@ function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string, preser
         } catch {
           setImageUrl(fallbackUrl)
         }
+        setImageFailed(false)
         retryTimerRef.current = null
       }, delaysMs[attempt])
       return
     }
 
     setImageUrl(fallbackUrl)
+    setImageFailed(false)
   }
 
   return { imageUrl, handleError, imageFailed }
@@ -1111,14 +1114,14 @@ function TeamJerseyImage({
   const teamName = getParticipantTeamName(team)
   const preferredJerseyUrl =
     normalizeTeamLogoUrl(team.jersey_url_snapshot) || DEFAULT_TEAM_JERSEY_URL
-  const { imageUrl: jerseyUrl, handleError: onJerseyError } =
+  const { imageUrl: jerseyUrl, handleError: onJerseyError, imageFailed } =
     useResilientRaceAsset(preferredJerseyUrl, DEFAULT_TEAM_JERSEY_URL)
 
   return (
     <div
       className={`flex shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 text-center text-xs font-semibold text-slate-400 ${className}`}
     >
-      {jerseyUrl ? (
+      {jerseyUrl && !imageFailed ? (
         <img
           src={jerseyUrl}
           alt={`${teamName} jersey`}
@@ -5078,7 +5081,7 @@ const TEAM_LOGO_STORAGE_BUCKETS = [
   'team_jerseys',
   'jerseys',
   'kits',
-  'logos',
+  // 'logos/' is a folder inside club-logos, not a bucket.
   'images',
   'public',
 ]
@@ -5148,6 +5151,8 @@ function normalizeTeamLogoUrl(value?: string | null): string | null {
 }
 
 function getTeamLogoUrlFromRecord(record: Record<string, unknown>): string | null {
+  const canonicalLogoPath = getLogoStringFromUnknown(record.logo_path ?? record.logoPath)
+  if (canonicalLogoPath) return resolveClubLogoDisplayUrl(canonicalLogoPath)
   for (const key of TEAM_LOGO_FIELD_KEYS) {
     const rawLogoValue = getLogoStringFromUnknown(record[key])
     if (!rawLogoValue) continue
@@ -5171,7 +5176,7 @@ function getTeamLogoUrlFromRecord(record: Record<string, unknown>): string | nul
       /\/storage\/v1\/object\/public\//i.test(rawLogoValue)
 
     if (!isAbsoluteOrEmbedded && !hasExplicitStorageBucket && !isPublicStorageUrl) {
-      return getPublicStorageLogoUrl('club-logos', rawLogoValue)
+      return resolveClubLogoDisplayUrl(rawLogoValue)
     }
 
     return logoUrl
@@ -5268,7 +5273,8 @@ function getTeamJerseyUrlFromRecord(record: Record<string, unknown>): string | n
     .map((key) => getRecord(record[key]))
     .filter((nestedRecord) => Object.keys(nestedRecord).length > 0)
 
-  for (const candidateRecord of [record, ...nestedRecords]) {
+  // Saved kit config is authoritative over generic/stale row-level previews.
+  for (const candidateRecord of [...nestedRecords, record]) {
     for (const key of TEAM_JERSEY_FIELD_KEYS) {
       const rawJerseyValue = getLogoStringFromUnknown(candidateRecord[key])
       const jerseyUrl = normalizeTeamLogoUrl(rawJerseyValue)
@@ -5780,13 +5786,7 @@ function applyCurrentClubLogosAsSourceOfTruth(
   })
 
   return teams.map((team) => {
-    const preferredClubIds = [
-      team.participating_club_id,
-      team.club_id,
-      team.parent_club_id,
-      team.owner_club_id,
-      ...getParticipantTeamAssetLookupIds(team),
-    ]
+    const preferredClubIds = getParticipantTeamAssetLookupIds(team)
       .map((value) => value?.trim())
       .filter((value): value is string => Boolean(value))
 
@@ -6005,6 +6005,23 @@ async function loadParticipantTeamLogos(
       teamsWithLogos,
       enrichedTeamKitRows
     )
+  }
+
+  // Other players' clubs are intentionally protected by RLS. Use the same
+  // public branding projection as TeamProfilePage for rows not visible here.
+  // Fetch only public branding, not private club information.
+  const visibleClubIds = new Set(clubRows.map((record) => getStringField(record, ['id'])))
+  const missingClubIds = teamIds.filter((id) => !visibleClubIds.has(id))
+  if (missingClubIds.length > 0) {
+    const { data: publicBranding, error: publicBrandingError } = await supabase
+      .from('club_profile_popup_view')
+      .select('club_id, logo_path')
+      .in('club_id', missingClubIds)
+    if (publicBrandingError) {
+      console.warn('Could not load public participant branding:', publicBrandingError.message)
+    } else {
+      clubRows = [...clubRows, ...(publicBranding ?? []).map((row) => getRecord(row))]
+    }
   }
 
   // Some later asset sources contain historical/default logo snapshots.
