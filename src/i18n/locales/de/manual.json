@@ -690,7 +690,8 @@
         "Zitatvorschau zeigt Kosten und Unterstützungsbonus von Personal, Vermögenswerten, Ausrüstung und Richtlinien.",
         "Nach dem Einreichen des Race Plan werden die Stage Plans geöffnet. In den Stage Plans legen Sie Fahrerrollen, Teamtaktiken, individuelle Taktiken, Ausrüstung und Vorräte für jede Etappe fest.",
         "Die Bereitschaft des Bühnenplans verfolgt gespeicherte Pläne, brauchbare Pläne, fehlende Pläne, leere Pläne, fehlende Vorräte, taktische Vollständigkeit und empfohlene Maßnahmen.",
-        "Sportdirektor Vorschläge können mit Ausrüstung, Teamtaktik, individuelle Taktik und Zubehör helfen, aber sie sind Führung, nicht garantiert perfekte Pläne."
+        "Sportdirektor Vorschläge können mit Ausrüstung, Teamtaktik, individuelle Taktik und Zubehör helfen, aber sie sind Führung, nicht garantiert perfekte Pläne.",
+        "Bei regulären Vereinsrennen ergänzt das Spiel zur Meldefrist fehlende Aufstellungen mit der Mindestzahl teilnahmeberechtigter Fahrer und behält gültige gespeicherte Auswahlen bei. Normale Rennkosten fallen an, aber keine Geldstrafe und kein Punkteabzug für die versäumte Meldung. Bei zu wenigen Fahrern wird das Team ohne diese Strafe zurückgezogen."
       ],
       "facts": [
         {

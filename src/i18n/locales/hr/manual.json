@@ -690,7 +690,8 @@
         "Pregled ponude prikazuje troškove i bonuse podrške osoblja, vozila, opreme i politika.",
         "Nakon slanja Race Plan-a otvaraju se Stage Plans. Oni postavljaju uloge vozača, timske taktike, individualne taktike, opremu i zalihe za svaku etapu.",
         "Spremnost Stage Plan-a prati sačuvane planove, upotrebljive planove, nedostajuće planove, prazne planove, nedostajuće zalihe, taktičku kompletnost i preporučenu akciju.",
-        "Prijedlozi Sportskog direktora mogu pomoći sa opremom, timskim taktikama, individualnim taktikama i zalihama, ali predstavljaju smernice, a ne garantovano savršene planove."
+        "Prijedlozi Sportskog direktora mogu pomoći sa opremom, timskim taktikama, individualnim taktikama i zalihama, ali predstavljaju smernice, a ne garantovano savršene planove.",
+        "Za prihvaćene redovne klupske utrke igra na isteku roka dopunjava sastav do minimalnog broja prihvatljivih vozača i zadržava valjane odabire. Primjenjuju se redovni troškovi utrke, bez novčane kazne ili odbitka bodova predanosti. Ako nema dovoljno vozača, momčad se povlači bez te kazne."
       ],
       "facts": [
         {

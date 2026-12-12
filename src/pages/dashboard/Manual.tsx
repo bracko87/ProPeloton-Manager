@@ -435,6 +435,7 @@ const manualSections: ManualSection[] = [
       'After Race Plan is submitted, Stage Plans open. Stage Plans set rider roles, team tactics, individual tactics, equipment and supplies for each stage.',
       'Stage plan readiness tracks saved plans, usable plans, missing plans, empty plans, missing supplies, tactical completeness and recommended action.',
       'Sport Director suggestions can help with equipment, team tactics, individual tactics and supplies, but they are guidance, not guaranteed perfect plans.',
+      "At the rider deadline, the game fills missing lineups for accepted regular club races with the minimum number of eligible riders, retaining valid saved selections. Normal race costs apply, but no missed-selection fine or commitment deduction. If too few riders qualify, the team is withdrawn without that penalty.",
     ],
     tips: ['Prepare before deadlines.', 'Use different plans for different stage types.', 'Do not ignore supplies and weather.'],
     relatedLinks: [{ label: 'Open Race Preparation', to: '/dashboard/race-preparation' }],
