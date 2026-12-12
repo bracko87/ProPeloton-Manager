@@ -1,6 +1,8 @@
 -- REVIEW ONLY: not a migration. Apply only to isolated staging after wallet contract tests.
 -- All providers disabled; trusted callback adapters must authenticate events before invoking.
 begin;
+-- Service-only account eligibility checks need these columns, not full auth table access.
+grant select(id,is_anonymous,email_confirmed_at,deleted_at) on auth.users to service_role;
 create table public.community_vote_providers (
  provider text primary key,
  enabled boolean not null default false,
