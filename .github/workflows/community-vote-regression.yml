@@ -1,21 +1,34 @@
 name: Community voting regression (no deploy)
 on:
-  pull_request:
+  push:
+    branches: [main]
     paths:
       - 'src/lib/communityVoteSimulation.mjs'
-      - 'tests/communityVoteSimulation.test.mjs'
+      - 'tests/communityVote*.test.mjs'
       - 'src/components/layout/CommunityVoteButton.tsx'
       - 'docs/community-vote-*.sql'
       - 'supabase/functions/community-vote-*/**'
       - '.github/workflows/community-vote-regression.yml'
+  pull_request:
+    paths:
+      - 'src/lib/communityVoteSimulation.mjs'
+      - 'tests/communityVote*.test.mjs'
+      - 'src/components/layout/CommunityVoteButton.tsx'
+      - 'docs/community-vote-*.sql'
+      - 'supabase/functions/community-vote-*/**'
+      - '.github/workflows/community-vote-regression.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  simulation:
+  simulation-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/communityVoteSimulation.test.mjs
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/communityVoteSimulation.test.mjs tests/communityVoteOptionalRating.test.mjs
+      - run: npm run build
