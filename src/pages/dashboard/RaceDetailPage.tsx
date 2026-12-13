@@ -5306,7 +5306,12 @@ function getTeamJerseyUrlFromRecord(record: Record<string, unknown>, kitSource =
     .map((key) => ({ key, value: getRecord(record[key]) }))
     .filter(({value}) => Object.keys(value).length > 0)
   const nestedRecords = candidates.map(({value}) => value)
-  const knownLogo = getCurrentClubLogoUrlFromRecord(record)
+  // On kit-specific rows image_url can legitimately be the actual kit,
+  // so compare only explicitly designated logo fields in that context.
+  const explicitLogo = getLogoStringFromUnknown(record.logo_path ?? record.logoPath ??
+    record.logo_url_snapshot ?? record.logo_url ?? record.custom_logo_url ?? record.team_logo_url)
+  const knownLogo = explicitLogo ? normalizeTeamLogoUrl(explicitLogo) :
+    kitSource ? null : getCurrentClubLogoUrlFromRecord(record)
 
   // Generic image_url/path fields on club and race records may be LOGOS.
   // Only a known kit source or an explicitly identified kit config may use
