@@ -14951,15 +14951,18 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
       const above = roomAbove >= box.height || roomAbove > roomBelow
       const left = Math.max(padding, Math.min(rect.left, window.innerWidth - box.width - padding))
       const top = Math.max(padding, Math.min(above ? rect.top - box.height - gap : rect.bottom + gap, window.innerHeight - box.height - padding))
-      setPosition({ left, top, ready: true })
+      setPosition(current => current.ready && current.left === left && current.top === top
+        ? current : { left, top, ready: true })
     }
-    updatePosition()
-    window.addEventListener('resize', updatePosition)
-    window.addEventListener('scroll', updatePosition, true)
-    return () => {
-      window.removeEventListener('resize', updatePosition)
-      window.removeEventListener('scroll', updatePosition, true)
+    // During playback the standings reorder without a scroll event. Track
+    // the anchor only while its card is open, without re-rendering unchanged positions.
+    let frame = 0
+    const trackAnchor = () => {
+      updatePosition()
+      frame = window.requestAnimationFrame(trackAnchor)
     }
+    trackAnchor()
+    return () => window.cancelAnimationFrame(frame)
   }, [open, details])
 
   // No overall or attributes for unscouted opponents, even if public estimates exist.
