@@ -24,6 +24,7 @@ import {
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
 import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
+import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
 import { isClubApplicationRestrictedRace } from '../../lib/raceClubApplicationPolicy'
 import { WorldChampionshipExpectedField } from './WorldChampionshipExpectedField'
@@ -14859,6 +14860,180 @@ function buildUniversalShadowClassifications(
   return classifications
 }
 
+// Use only the permission-filtered profile, never private replay engine skills.
+type ReplayHoverMetric = { exact?: number | string | null; label?: string | null }
+type ReplayHoverSkills = {
+  overall?: ReplayHoverMetric
+  attributes?: Record<string, ReplayHoverMetric>
+}
+type ReplayHoverProfile = {
+  isOwnRider?: boolean
+  profile?: { id?: string; imageUrl?: string | null; ageYears?: number | null; role?: string | null }
+  publicView?: ReplayHoverSkills
+  scoutReport?: { report?: ReplayHoverSkills | null } | null
+}
+
+const REPLAY_HOVER_SKILLS = [
+  ['flat', 'skills.flat'], ['climbing', 'skills.climbing'],
+  ['sprint', 'skills.sprint'], ['time_trial', 'skills.timeTrial'],
+  ['endurance', 'skills.endurance'], ['recovery', 'skills.recovery'],
+  ['resistance', 'skills.resistance'], ['race_iq', 'skills.raceIq'],
+  ['teamwork', 'skills.teamwork'],
+] as const
+
+function replayHoverMetricLabel(metric?: ReplayHoverMetric | null): string | null {
+  const exact = metric?.exact
+  if (typeof exact === 'number' && Number.isFinite(exact)) return String(exact)
+  if (typeof exact === 'string' && exact.trim() && Number.isFinite(Number(exact))) return exact.trim()
+  return typeof metric?.label === 'string' && metric.label.trim() ? metric.label.trim() : null
+}
+
+function ReplayRiderHoverImage({ src, fallback, className }: {
+  src: string; fallback: string; className: string
+}) {
+  const [failed, setFailed] = useState(false)
+  const [fallbackFailed, setFallbackFailed] = useState(false)
+  return fallbackFailed ? <span aria-hidden="true" className={className} /> : (
+    <img alt="" src={failed ? fallback : src} className={className} referrerPolicy="no-referrer"
+      onError={() => {
+        if (failed || src === fallback) setFallbackFailed(true)
+        else setFailed(true)
+      }} />
+  )
+}
+
+function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participant }: {
+  riderId: string
+  name: string
+  countryCode?: string | null
+  teamName?: string | null
+  participant?: { rider: RaceParticipantRider; team: RaceParticipantTeam }
+}) {
+  const { t } = useTranslation('riderProfile')
+  const { t: prepText } = useTranslation('racePreparation')
+  const anchorRef = useRef<HTMLSpanElement>(null)
+  const popoverRef = useRef<HTMLDivElement>(null)
+  const tooltipId = useId()
+  const [open, setOpen] = useState(false)
+  const [details, setDetails] = useState<ReplayHoverProfile | null>(null)
+  const [position, setPosition] = useState({ left: 0, top: 0, ready: false })
+
+  // Fetch only on deliberate hover/focus. Cancel stale responses on exit.
+  useEffect(() => {
+    setDetails(null)
+    if (!open || !riderId) return
+    let cancelled = false
+    const timer = window.setTimeout(async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_external_rider_profile', { p_rider_id: riderId })
+        if (!cancelled && !error && data?.profile?.id === riderId) {
+          setDetails(data as ReplayHoverProfile)
+        }
+      } catch {
+        // Fail closed: never show skills if the secure profile is unavailable.
+      }
+    }, 140)
+    return () => { cancelled = true; window.clearTimeout(timer) }
+  }, [open, riderId])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    const updatePosition = () => {
+      const anchor = anchorRef.current
+      const popover = popoverRef.current
+      if (!anchor || !popover) return
+      const rect = anchor.getBoundingClientRect()
+      const box = popover.getBoundingClientRect()
+      const padding = 12
+      const gap = 8
+      const roomAbove = rect.top - padding - gap
+      const roomBelow = window.innerHeight - rect.bottom - padding - gap
+      const above = roomAbove >= box.height || roomAbove > roomBelow
+      const left = Math.max(padding, Math.min(rect.left, window.innerWidth - box.width - padding))
+      const top = Math.max(padding, Math.min(above ? rect.top - box.height - gap : rect.bottom + gap, window.innerHeight - box.height - padding))
+      setPosition({ left, top, ready: true })
+    }
+    updatePosition()
+    window.addEventListener('resize', updatePosition)
+    window.addEventListener('scroll', updatePosition, true)
+    return () => {
+      window.removeEventListener('resize', updatePosition)
+      window.removeEventListener('scroll', updatePosition, true)
+    }
+  }, [open, details])
+
+  // No overall or attributes for unscouted opponents, even if public estimates exist.
+  const currentDetails = details?.profile?.id === riderId ? details : null
+  const allowedSkills = currentDetails?.isOwnRider === true
+    ? currentDetails.publicView : currentDetails?.scoutReport?.report
+  const overall = replayHoverMetricLabel(allowedSkills?.overall)
+  const skills = REPLAY_HOVER_SKILLS.flatMap(([key, label]) => {
+    const value = replayHoverMetricLabel(allowedSkills?.attributes?.[key])
+    return value === null ? [] : [{ key, label, value }]
+  })
+  const photoFallback = getRiderImageUrl(null)
+  const photo = getRiderImageUrl(currentDetails?.profile?.imageUrl)
+  const jersey = raceJerseyAssetUrl(
+    normalizeTeamLogoUrl(participant?.team.jersey_url_snapshot),
+    participant?.team.logo_url_snapshot
+  ) || DEFAULT_TEAM_JERSEY_URL
+  const age = currentDetails?.profile?.ageYears ?? participant?.rider.age_snapshot
+  const role = currentDetails?.profile?.role ?? participant?.rider.role_snapshot
+  const show = () => {
+    if (!open) {
+      setPosition(current => ({ ...current, ready: false }))
+      setOpen(true)
+    }
+  }
+  const hide = () => { setOpen(false); setDetails(null) }
+
+  return (
+    <>
+      <span ref={anchorRef} tabIndex={0} aria-describedby={open ? tooltipId : undefined}
+        className="min-w-0 max-w-full cursor-help truncate font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+        onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}
+        onKeyDown={event => { if (event.key === 'Escape') hide() }}>
+        {name}
+      </span>
+      {open && typeof document !== 'undefined' ? createPortal(
+        <div id={tooltipId} role="tooltip" ref={popoverRef}
+          className="pointer-events-none fixed z-[10000] w-[310px] max-w-[calc(100vw-24px)] rounded-xl border border-slate-200 bg-white p-3 text-left text-xs shadow-2xl"
+          style={{ left: position.left, top: position.top, visibility: position.ready ? 'visible' : 'hidden' }}>
+          <div className="flex items-center gap-2.5">
+            <ReplayRiderHoverImage key={photo} src={photo} fallback={photoFallback} className="h-16 w-14 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
+            <div className="min-w-0 flex-1">
+              <div className="break-words text-sm font-bold text-slate-900">{name}</div>
+              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-slate-600">
+                <SmallCountryFlag code={countryCode} />
+                {age != null ? <span>{t('common.age')} {age}</span> : null}
+              </div>
+              {role ? <div className="mt-1 font-medium text-slate-700">{formatRiderRole(role)}</div> : null}
+              {teamName ? <div className="mt-1 break-words text-slate-500">{teamName}</div> : null}
+            </div>
+            <ReplayRiderHoverImage key={jersey} src={jersey} fallback={DEFAULT_TEAM_JERSEY_URL} className="h-16 w-16 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
+          </div>
+          {overall !== null || skills.length > 0 ? (
+            <div className="mt-3 border-t border-slate-100 pt-2">
+              <div className="mb-1.5 flex items-center justify-between gap-2">
+                <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{prepText('hover.keySkills')}</div>
+                {overall !== null ? <div className="rounded border border-yellow-200 bg-yellow-50 px-1.5 py-0.5 font-bold text-slate-900">{prepText('hover.overall')} {overall}</div> : null}
+              </div>
+              <div className="grid grid-cols-2 gap-1.5">
+                {skills.map(skill => (
+                  <div key={skill.key} className="flex items-center justify-between gap-1 rounded bg-slate-50 px-2 py-1">
+                    <span className="text-slate-600">{t(skill.label)}</span>
+                    <span className="shrink-0 font-semibold tabular-nums text-slate-900">{skill.value}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>, document.body
+      ) : null}
+    </>
+  )
+}
+
 function UniversalRaceReplayPage({
   race,
   stage,
@@ -17724,9 +17899,15 @@ function UniversalRaceReplayPage({
                                   {isIndividualTimeTrialReplay ? (
                                     <SmallCountryFlag code={unit.countryCode} />
                                   ) : null}
-                                  <span className="truncate font-semibold text-slate-950">
-                                    {unit.label}
-                                  </span>
+                                  {isIndividualTimeTrialReplay && unit.riderIds[0] ? (
+                                    <ReplayRiderNameHover
+                                      key={unit.riderIds[0]} riderId={unit.riderIds[0]} name={unit.label}
+                                      countryCode={unit.countryCode} teamName={unit.secondaryLabel}
+                                      participant={participantRiderLookup.get(unit.riderIds[0])}
+                                    />
+                                  ) : (
+                                    <span className="truncate font-semibold text-slate-950">{unit.label}</span>
+                                  )}
                                 </div>
                                 <div className="mt-0.5 truncate text-[11px] text-slate-500">
                                   {unit.secondaryLabel}
@@ -17874,9 +18055,11 @@ function UniversalRaceReplayPage({
                                   <SmallCountryFlag
                                     code={row.countryCode}
                                   />
-                                  <span className="truncate font-semibold text-slate-950">
-                                    {row.riderName}
-                                  </span>
+                                  <ReplayRiderNameHover
+                                    key={row.riderId} riderId={row.riderId} name={row.riderName}
+                                    countryCode={row.countryCode} teamName={row.teamName}
+                                    participant={participantRiderLookup.get(row.riderId)}
+                                  />
                                 </div>
                                 <div className="mt-0.5 truncate text-[10px] text-slate-500">
                                   {row.teamName}
