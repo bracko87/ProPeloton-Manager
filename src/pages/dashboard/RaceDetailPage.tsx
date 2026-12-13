@@ -14881,11 +14881,34 @@ const REPLAY_HOVER_SKILLS = [
   ['teamwork', 'skills.teamwork'],
 ] as const
 
-function replayHoverMetricLabel(metric?: ReplayHoverMetric | null): string | null {
-  const exact = metric?.exact
-  if (typeof exact === 'number' && Number.isFinite(exact)) return String(exact)
-  if (typeof exact === 'string' && exact.trim() && Number.isFinite(Number(exact))) return exact.trim()
-  return typeof metric?.label === 'string' && metric.label.trim() ? metric.label.trim() : null
+function replayHoverNumericValue(value: unknown): number | null {
+  if (typeof value !== 'number' && (typeof value !== 'string' || !value.trim())) return null
+  const numeric = Number(value)
+  return Number.isFinite(numeric) && numeric >= 0 && numeric <= 100 ? numeric : null
+}
+
+function replayHoverRange(label?: string | null): [number, number] | null {
+  const match = label?.trim().match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)$/)
+  if (!match) return null
+  const lower = replayHoverNumericValue(match[1])
+  const upper = replayHoverNumericValue(match[2])
+  return lower !== null && upper !== null && lower <= upper ? [lower, upper] : null
+}
+
+// Rank from authorized data only. Exact own-team values stay exact; for
+// opponents display the report's range, or the transfer-style 20-point band
+// if a report supplies a single numeric estimate.
+function replayHoverMetricDisplay(metric: ReplayHoverMetric | null | undefined, own: boolean): { label: string; rank: number } | null {
+  const exact = replayHoverNumericValue(metric?.exact)
+  const numericLabel = replayHoverNumericValue(metric?.label)
+  const range = replayHoverRange(metric?.label)
+  if (own && exact !== null) return { label: String(exact), rank: exact }
+  if (range) return { label: range.join('–'), rank: (range[0] + range[1]) / 2 }
+  const value = exact ?? numericLabel
+  if (value === null) return null
+  if (own) return { label: String(value), rank: value }
+  const lower = Math.min(80, Math.floor(value / 20) * 20)
+  return { label: lower + '–' + (lower + 20), rank: value }
 }
 
 function ReplayRiderHoverImage({ src, fallback, className }: {
@@ -14902,15 +14925,17 @@ function ReplayRiderHoverImage({ src, fallback, className }: {
   )
 }
 
-function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participant }: {
+function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participant, preStage }: {
   riderId: string
   name: string
   countryCode?: string | null
   teamName?: string | null
   participant?: { rider: RaceParticipantRider; team: RaceParticipantTeam }
+  preStage?: ReplayPreStageStanding | null
 }) {
   const { t } = useTranslation('riderProfile')
   const { t: prepText } = useTranslation('racePreparation')
+  const { t: raceText } = useTranslation('raceDetail')
   const anchorRef = useRef<HTMLSpanElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
   const tooltipId = useId()
@@ -14967,13 +14992,22 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
 
   // No overall or attributes for unscouted opponents, even if public estimates exist.
   const currentDetails = details?.profile?.id === riderId ? details : null
-  const allowedSkills = currentDetails?.isOwnRider === true
-    ? currentDetails.publicView : currentDetails?.scoutReport?.report
-  const overall = replayHoverMetricLabel(allowedSkills?.overall)
+  const own = currentDetails?.isOwnRider === true
+  const allowedSkills = own
+    ? currentDetails?.publicView : currentDetails?.scoutReport?.report
+  const overall = replayHoverMetricDisplay(allowedSkills?.overall, own)?.label ?? null
   const skills = REPLAY_HOVER_SKILLS.flatMap(([key, label]) => {
-    const value = replayHoverMetricLabel(allowedSkills?.attributes?.[key])
-    return value === null ? [] : [{ key, label, value }]
-  })
+    const value = replayHoverMetricDisplay(allowedSkills?.attributes?.[key], own)
+    return value === null ? [] : [{ key, label, value: value.label, rank: value.rank }]
+  }).sort((a, b) => b.rank - a.rank).slice(0, 4)
+  // Use exactly the pre-stage classification visible in replay standings.
+  // Never substitute final results from the stage currently being replayed.
+  const raceScores = [
+    { label: 'GC #', value: preStage?.generalRank ?? '—' },
+    { label: raceText('results.time'), value: preStage ? formatClassificationGap(preStage.generalGapSeconds) : '—' },
+    { label: raceText('results.sprintPoints'), value: preStage?.sprintPoints ?? '—' },
+    { label: 'KOM', value: preStage?.mountainPoints ?? '—' },
+  ]
   const photoFallback = getRiderImageUrl(null)
   const photo = getRiderImageUrl(currentDetails?.profile?.imageUrl)
   const jersey = raceJerseyAssetUrl(
@@ -15014,6 +15048,17 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
               {teamName ? <div className="mt-1 break-words text-slate-500">{teamName}</div> : null}
             </div>
             <ReplayRiderHoverImage key={jersey} src={jersey} fallback={DEFAULT_TEAM_JERSEY_URL} className="h-16 w-16 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
+          </div>
+          <div className="mt-3 rounded-xl border border-yellow-200 bg-yellow-50 p-2.5">
+            <div className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-amber-800">{prepText('screen.currentClassifications')}</div>
+            <div className="grid grid-cols-2 gap-1.5">
+              {raceScores.map(score => (
+                <div key={score.label} className="flex items-center justify-between gap-1 rounded-lg border border-yellow-200 bg-yellow-100 px-2 py-1">
+                  <span className="font-medium text-amber-800">{score.label}</span>
+                  <span className="shrink-0 font-semibold tabular-nums text-slate-900">{score.value}</span>
+                </div>
+              ))}
+            </div>
           </div>
           {overall !== null || skills.length > 0 ? (
             <div className="mt-3 border-t border-slate-100 pt-2">
@@ -17907,6 +17952,7 @@ function UniversalRaceReplayPage({
                                       key={unit.riderIds[0]} riderId={unit.riderIds[0]} name={unit.label}
                                       countryCode={unit.countryCode} teamName={unit.secondaryLabel}
                                       participant={participantRiderLookup.get(unit.riderIds[0])}
+                                      preStage={preStageStandingByRiderId[unit.riderIds[0]]}
                                     />
                                   ) : (
                                     <span className="truncate font-semibold text-slate-950">{unit.label}</span>
@@ -18062,6 +18108,7 @@ function UniversalRaceReplayPage({
                                     key={row.riderId} riderId={row.riderId} name={row.riderName}
                                     countryCode={row.countryCode} teamName={row.teamName}
                                     participant={participantRiderLookup.get(row.riderId)}
+                                    preStage={preStage}
                                   />
                                 </div>
                                 <div className="mt-0.5 truncate text-[10px] text-slate-500">
