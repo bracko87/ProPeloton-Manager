@@ -7464,10 +7464,12 @@ function RaceResultsHub({
   onOpenRiderProfile,
   restoreRaceInformationOpen = false,
   restoreRaceInformationTab,
+  preferredStageId,
   stageResultsOverride = null,
 }: {
   race: Race
   stages: RaceStage[]
+  preferredStageId?: string | null
   participantTeams: RaceParticipantTeam[]
   participantsLoading: boolean
   participantsError: string | null
@@ -7487,7 +7489,7 @@ function RaceResultsHub({
   const raceInformationSectionRef = useRef<HTMLElement | null>(null)
   const [classificationView, setClassificationView] =
     useState<ClassificationView>('general')
-  const [stageId, setStageId] = useState<string>(stages[0]?.id ?? '')
+  const [stageId, setStageId] = useState<string>(preferredStageId ?? stages[0]?.id ?? '')
   const [stageResultView, setStageResultView] =
     useState<StageResultView>('stage_general')
   const [isExpanded, setIsExpanded] = useState(Boolean(restoreRaceInformationOpen))
@@ -7633,6 +7635,13 @@ function RaceResultsHub({
       )
     }
   }, [publishedStages, stageId])
+
+  // Sync a newly selected stage once its official results are available.
+  // Keep the result dropdown independently usable after that selection.
+  const preferredStageIsPublished = publishedStages.some(stage => stage.id === preferredStageId)
+  useEffect(() => {
+    if (preferredStageId && preferredStageIsPublished) setStageId(preferredStageId)
+  }, [preferredStageId, preferredStageIsPublished])
 
   const selectedStage =
     publishedStages.find(
@@ -14942,11 +14951,13 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
   const tooltipId = useId()
   const [open, setOpen] = useState(false)
   const [details, setDetails] = useState<ReplayHoverProfile | null>(null)
+  const [profileReady, setProfileReady] = useState(false)
   const [position, setPosition] = useState({ left: 0, top: 0, ready: false })
 
   // Fetch only on deliberate hover/focus. Cancel stale responses on exit.
   useEffect(() => {
     setDetails(null)
+    setProfileReady(false)
     if (!open || !riderId) return
     let cancelled = false
     const timer = window.setTimeout(async () => {
@@ -14957,13 +14968,15 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
         }
       } catch {
         // Fail closed: never show skills if the secure profile is unavailable.
+      } finally {
+        if (!cancelled) setProfileReady(true)
       }
     }, 140)
     return () => { cancelled = true; window.clearTimeout(timer) }
   }, [open, riderId])
 
   useLayoutEffect(() => {
-    if (!open) return
+    if (!open || !profileReady) return
     const updatePosition = () => {
       const anchor = anchorRef.current
       const popover = popoverRef.current
@@ -14989,7 +15002,7 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
     }
     trackAnchor()
     return () => window.cancelAnimationFrame(frame)
-  }, [open, details])
+  }, [open, profileReady, details])
 
   // All riders share the same layout. A completed scouting report is the
   // only source of more precise opponent skills; never fall back to exact
@@ -14999,7 +15012,6 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
   const report = currentDetails?.scoutReport?.report
   const precise = own || Boolean(report)
   const allowedSkills = own ? currentDetails?.publicView : report ?? currentDetails?.publicView
-  const overall = replayHoverMetricDisplay(allowedSkills?.overall, precise)?.label ?? null
   const skills = REPLAY_HOVER_SKILLS.flatMap(([key, label]) => {
     const value = replayHoverMetricDisplay(allowedSkills?.attributes?.[key], precise)
     return value === null ? [] : [{ key, label, value: value.label, rank: value.rank }]
@@ -15022,21 +15034,22 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
   const role = currentDetails?.profile?.role ?? participant?.rider.role_snapshot
   const show = () => {
     if (!open) {
+      setProfileReady(false)
       setPosition(current => ({ ...current, ready: false }))
       setOpen(true)
     }
   }
-  const hide = () => { setOpen(false); setDetails(null) }
+  const hide = () => { setOpen(false); setProfileReady(false); setDetails(null) }
 
   return (
     <>
-      <span ref={anchorRef} tabIndex={0} aria-describedby={open ? tooltipId : undefined}
+      <span ref={anchorRef} tabIndex={0} aria-describedby={open && profileReady && position.ready ? tooltipId : undefined}
         className="min-w-0 max-w-full cursor-help truncate font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
         onMouseEnter={show} onMouseLeave={hide} onFocus={show} onBlur={hide}
         onKeyDown={event => { if (event.key === 'Escape') hide() }}>
         {name}
       </span>
-      {open && typeof document !== 'undefined' ? createPortal(
+      {open && profileReady && typeof document !== 'undefined' ? createPortal(
         <div id={tooltipId} role="tooltip" ref={popoverRef}
           className="pointer-events-none fixed z-[10000] w-[310px] max-w-[calc(100vw-24px)] rounded-xl border border-slate-200 bg-white p-3 text-left text-xs shadow-2xl"
           style={{ left: position.left, top: position.top, visibility: position.ready ? 'visible' : 'hidden' }}>
@@ -15064,12 +15077,9 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
               ))}
             </div>
           </div>
-          {overall !== null || skills.length > 0 ? (
+          {skills.length > 0 ? (
             <div className="mt-3 border-t border-slate-100 pt-2">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{prepText('hover.keySkills')}</div>
-                {overall !== null ? <div className="rounded border border-yellow-200 bg-yellow-50 px-1.5 py-0.5 font-bold text-slate-900">{prepText('hover.overall')} {overall}</div> : null}
-              </div>
+              <div className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">{prepText('hover.keySkills')}</div>
               <div className="grid grid-cols-2 gap-1.5">
                 {skills.map(skill => (
                   <div key={skill.key} className="flex items-center justify-between gap-1 rounded bg-slate-50 px-2 py-1">
@@ -18646,6 +18656,8 @@ export default function RaceDetailPage({
   const navigate = useNavigate()
   const location = useLocation()
   const [searchParams, setSearchParams] = useSearchParams()
+  const requestedCalendarStageId = searchParams.get('stageId')
+  const requestedCalendarStageDate = searchParams.get('stageDate')
   const routeRaceId = useRaceIdFromRoute()
   const raceId = raceIdOverride ?? routeRaceId
   const explicitViewerClubId = getViewerTeamId(currentClubId)
@@ -19476,9 +19488,13 @@ export default function RaceDetailPage({
       setEntry(loadedEntry)
       setRaceEntryStatus(loadedRace?.existing_application_status ?? null)
       setStages(loadedStages)
-      setSelectedStage(
-        getStageForCurrentGameDate(loadedRace, loadedStages, gameDate || null)
-      )
+      // Prefer the calendar's exact stage id, then its date, before the
+      // usual current-game-day default. Only match stages of this loaded race.
+      const linkedStage = loadedStages.find(stage => stage.id === requestedCalendarStageId)
+        ?? (requestedCalendarStageDate
+          ? loadedStages.find(stage => getStageDateOrFallback(stage, loadedRace) === requestedCalendarStageDate)
+          : undefined)
+      setSelectedStage(linkedStage ?? getStageForCurrentGameDate(loadedRace, loadedStages, gameDate || null))
 
       try {
         let resolvedClubId: string | null = null
@@ -19526,7 +19542,7 @@ export default function RaceDetailPage({
     return () => {
       cancelled = true
     }
-  }, [raceId, raceDetailReloadKey])
+  }, [raceId, raceDetailReloadKey, requestedCalendarStageId, requestedCalendarStageDate])
 
   useEffect(() => {
     if (!raceId || !isUuid(raceId)) {
@@ -20862,6 +20878,7 @@ export default function RaceDetailPage({
             <RaceResultsHub
               race={race}
               stages={stages}
+              preferredStageId={selectedStage.id}
               participantTeams={participantTeams}
               participantsLoading={participantsLoading}
               participantsError={participantsError}
