@@ -1,0 +1,41 @@
+name: Race connection recovery (no deploy)
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/lib/supabase.ts'
+      - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'src/components/season/CyclingSeasonWindowBoundary.tsx'
+      - 'tests/raceConnectionRecovery.test.mjs'
+      - 'tests/cyclingTwoDaySeasonWindow.test.mjs'
+      - '.github/workflows/race-connection-recovery.yml'
+      - '.github/workflows/cycling-migration-inspector-netlify-publish.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/lib/supabase.ts'
+      - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'src/components/season/CyclingSeasonWindowBoundary.tsx'
+      - 'tests/raceConnectionRecovery.test.mjs'
+      - 'tests/cyclingTwoDaySeasonWindow.test.mjs'
+      - '.github/workflows/race-connection-recovery.yml'
+      - '.github/workflows/cycling-migration-inspector-netlify-publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Test connection recovery and preserve season protection
+        run: node --test tests/raceConnectionRecovery.test.mjs tests/cyclingTwoDaySeasonWindow.test.mjs tests/cyclingMigrationInspector.test.mjs tests/fullSeason1RestartMaintenanceGate.test.mjs tests/fullSeason1RestartSafety.test.mjs
+      - name: Validate production bundle
+        run: npm run build
+      - run: test -s dist/index.html && test -s dist/main.js
