@@ -434,7 +434,7 @@
 
 /* Flat application surfaces: remove decorative neutral gradients, not meaningful
  * team colors, status colors or actual artwork. All image display wells are white. */
-.ui-modernized-shell > div > main :is([class*="from-gray-"], [class*="from-slate-"], [class*="from-white"])[class*="bg-gradient"] {
+.ui-modernized-shell > div > main :is([class*="from-gray-"], [class*="from-slate-"], [class*="from-white"])[class*="bg-gradient"]:not([data-race-jersey-artwork]):not([data-race-jersey-strip] *) {
   background-image: none !important;
   background-color: #fff;
 }
