@@ -51,7 +51,19 @@ Deno.serve(async req=>{
   if(config.error)return reply(503,{status:'retry'})
   const vouchers=await db.from('community_vote_premium_entitlements').select('completed_day,starts_at,ends_at').eq('user_id',user.id)
   if(vouchers.error)return reply(503,{status:'retry'})
-  return reply(200,{providers:config.data??[],premiumVouchers:vouchers.data??[],status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
+  const optional=await db.rpc('community_vote_optional_rating_v1',{p_user:user.id,p_action:'status'})
+  if(optional.error)return reply(503,{status:'retry'})
+  const pending=await db.from('community_vote_intents').select('provider,token,created_at,expires_at').eq('user_id',user.id).gte('created_at',today+'T00:00:00Z').gt('expires_at',new Date().toISOString()).order('created_at',{ascending:false})
+  if(pending.error)return reply(503,{status:'retry'})
+  const completedProviders=new Set((events.data??[]).map(e=>e.provider))
+  const pendingIntents=(pending.data??[]).filter(i=>i.provider!=='onlinesportmanagers'&&!completedProviders.has(i.provider)).map(i=>({provider:i.provider,token:i.token,claim_after:new Date(Date.parse(i.created_at)+30000).toISOString(),expires_at:i.expires_at}))
+  return reply(200,{optionalRating:optional.data,pendingIntents,providers:config.data??[],premiumVouchers:vouchers.data??[],status:'ok',enrolled:!!data,suspended:data?.suspended??false,cycle:expired?0:data?.cycle_day??0,streak:expired?0:data?.streak??0,pendingCoins:expired?0:data?.pending_coins??0,monthlyPaid:expired?0:data?.monthly_paid??0,completed:events.data??[]})
+ }
+ if(body.provider==='onlinesportmanagers'){
+  if(body.action!=='start'&&!(body.action==='claim'&&body.confirmed===true&&typeof body.token==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(body.token)))return reply(400,{status:'invalid_action'})
+  const optional=await db.rpc('community_vote_optional_rating_v1',{p_user:user.id,p_action:body.action,p_token:body.action==='claim'?body.token:null})
+  if(optional.error)return reply(503,{status:'retry'})
+  return reply(200,optional.data)
  }
  if(!providers.has(body.provider))return reply(400,{status:'invalid_provider'})
  let result
