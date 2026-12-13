@@ -102,28 +102,61 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
   const [inspectorPassword, setInspectorPassword] = React.useState('')
   const [inspectorError, setInspectorError] = React.useState<string | null>(null)
   const [inspectorBusy, setInspectorBusy] = React.useState(false)
+  const gameContentRef = React.useRef<HTMLDivElement>(null)
+  const recoveryOverlayRef = React.useRef<HTMLDivElement>(null)
+  // Keep the mounted race/replay intact, but never permit interaction while
+  // availability is unknown. A real lock still renders the existing lock screen.
+  const canRetainView = !!windowStatus && !windowStatus.locked && !windowStatus.restart_locked
+  React.useLayoutEffect(() => {
+    const node = gameContentRef.current
+    if (!node) return
+    node.inert = fetchFailed
+    if (fetchFailed) recoveryOverlayRef.current?.focus()
+    return () => { node.inert = false }
+  }, [fetchFailed, canRetainView])
 
   React.useEffect(() => {
     let live = true
-    async function refresh() {
-      const { data, error } = await supabase.rpc('get_cycling_public_season_window_v1')
+    let inFlight = false
+    let timer: number | null = null
+    let failures = 0
+    function schedule(delay: number) {
       if (!live) return
-      if (error || !data || typeof data.locked !== 'boolean') {
-        // Fail closed. A missing status is NOT permission to bypass migration.
+      if (timer !== null) window.clearTimeout(timer)
+      timer = window.setTimeout(() => { timer = null; void refresh() }, delay)
+    }
+    async function refresh() {
+      if (!live || inFlight) return
+      if (timer !== null) window.clearTimeout(timer)
+      timer = null
+      inFlight = true
+      try {
+        const { data, error } = await supabase.rpc('get_cycling_public_season_window_v1')
+        if (!live) return
+        if (error || !data || typeof data.locked !== 'boolean' || typeof data.restart_locked !== 'boolean') {
+          throw new Error('Availability not verified')
+        }
+        failures = 0
+        setWindowStatus(data as CyclingSeasonWindow)
+        setFetchFailed(false)
+      } catch {
+        if (!live) return
+        failures += 1
         setFetchFailed(true)
-        return
+      } finally {
+        inFlight = false
+        if (live) schedule(failures ? Math.min(30000, 2000 * 2 ** Math.min(failures - 1, 4)) : 15000)
       }
-      setFetchFailed(false)
-      setWindowStatus(data as CyclingSeasonWindow)
     }
     void refresh()
-    const timer = window.setInterval(() => void refresh(), 15_000)
-    const focus = () => void refresh()
+    const focus = () => { if (!inFlight) void refresh() }
     window.addEventListener('focus', focus)
+    window.addEventListener('online', focus)
     return () => {
       live = false
-      window.clearInterval(timer)
+      if (timer !== null) window.clearTimeout(timer)
       window.removeEventListener('focus', focus)
+      window.removeEventListener('online', focus)
     }
   }, [])
 
@@ -211,7 +244,7 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
     navigate('/', { replace: true })
   }
 
-  if (!windowStatus || fetchFailed) {
+  if (!windowStatus || (fetchFailed && (!canRetainView || typeof HTMLElement === 'undefined' || !('inert' in HTMLElement.prototype)))) {
     return (
       <main role="status" className="min-h-screen bg-[#081224] grid place-items-center px-5 text-white">
         <p className="text-center text-sm text-slate-200">{fetchFailed ? t.unknown : t.checking}</p>
@@ -348,6 +381,7 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
 
   return (
     <WindowContext.Provider value={windowStatus}>
+      <div ref={gameContentRef} className={fetchFailed ? 'contents pointer-events-none' : 'contents'} aria-hidden={fetchFailed || undefined}>
       {windowStatus.preparation_active && (
         <div role="status" className="flex flex-wrap items-center justify-center gap-2 border-b border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-semibold text-amber-950">
           <CalendarClock size={16} aria-hidden="true" />
@@ -385,6 +419,15 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
               </button>
             </div>
           </section>
+        </div>
+      )}
+      </div>
+      {fetchFailed && (
+        <div ref={recoveryOverlayRef} tabIndex={-1} role="status" aria-live="polite" className="fixed inset-0 z-[3000] flex items-start justify-center bg-slate-950/25 p-4 outline-none">
+          <div className="mt-4 flex max-w-lg items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950 shadow-lg">
+            <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-amber-700/30 border-t-amber-700" aria-hidden="true" />
+            {t.unknown}
+          </div>
         </div>
       )}
     </WindowContext.Provider>
