@@ -27,7 +27,7 @@ const src=[
   "createRoot(document.getElementById('root')).render(<App/>);",
   `let tries=0; const timer=setInterval(()=>{
     const strips=[...document.querySelectorAll('[data-race-jersey-strip]')];
-    if(strips.length!==2||!strips.every(el=>el.querySelector('img')?.naturalWidth>0)||strips.some(el=>el.querySelector('.z-10'))){if(++tries<60)return;clearInterval(timer);document.body.dataset.result='images-not-ready';return}
+    if(strips.length!==3||!strips.every(el=>el.querySelector('img')?.naturalWidth>0)||strips.some(el=>el.querySelector('.z-10'))){if(++tries<60)return;clearInterval(timer);document.body.dataset.result='images-not-ready';return}
     const ok=strips.every(el=>{
       const shade=getComputedStyle(el.querySelector('[data-race-jersey-artwork="shade"]'));
       const fade=getComputedStyle(el.querySelector('[data-race-jersey-artwork="fade"]'));
@@ -39,7 +39,7 @@ const src=[
     });
     strips[0].click();
     const normal=getComputedStyle(document.getElementById('normal'));
-    const fallback=[...document.querySelectorAll('button')].some(el=>el.textContent.includes('Missing kit')&&el.getBoundingClientRect().height>0);
+    const fallback=strips[2].querySelector('img')?.getAttribute('src')===url&&strips[2].textContent.includes('Missing kit');
     document.body.dataset.result=ok&&normal.backgroundImage==='none'&&document.body.dataset.profile==='club-a'&&fallback?'PASS':'FAIL';
     clearInterval(timer)
   },100);`
@@ -56,5 +56,5 @@ try {
   const result=spawnSync(chrome,['--headless','--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--virtual-time-budget=9000','--dump-dom','file://'+join(dir,'test.html')],{encoding:'utf8',timeout:45000,maxBuffer:4*1024*1024})
   assert.equal(result.status,0,result.stderr)
   assert.match(result.stdout,/data-result="PASS"/,result.stdout.slice(-6000))
-  console.log('PASS: real browser displays loaded standard and NC jerseys, transparent gradients, missing-image name fallback and normal flattened controls.')
+  console.log('PASS: real browser displays loaded standard and NC jerseys, transparent gradients, neutral artwork fallback and normal flattened controls.')
 } finally {rmSync(dir,{recursive:true,force:true})}
