@@ -14895,20 +14895,21 @@ function replayHoverRange(label?: string | null): [number, number] | null {
   return lower !== null && upper !== null && lower <= upper ? [lower, upper] : null
 }
 
-// Rank from authorized data only. Exact own-team values stay exact; for
-// opponents display the report's range, or the transfer-style 20-point band
-// if a report supplies a single numeric estimate.
-function replayHoverMetricDisplay(metric: ReplayHoverMetric | null | undefined, own: boolean): { label: string; rank: number } | null {
+// Unscouted estimates use only 20-point bands, including for sorting:
+// equal bands never disclose which hidden exact value is higher.
+// Owned and scouted values retain the precision supplied by their profile/report.
+function replayHoverMetricDisplay(metric: ReplayHoverMetric | null | undefined, precise: boolean): { label: string; rank: number } | null {
   const exact = replayHoverNumericValue(metric?.exact)
   const numericLabel = replayHoverNumericValue(metric?.label)
   const range = replayHoverRange(metric?.label)
-  if (own && exact !== null) return { label: String(exact), rank: exact }
-  if (range) return { label: range.join('–'), rank: (range[0] + range[1]) / 2 }
-  const value = exact ?? numericLabel
+  if (precise && exact !== null) return { label: String(exact), rank: exact }
+  if (precise && range) return { label: range.join('–'), rank: (range[0] + range[1]) / 2 }
+  const value = exact ?? numericLabel ?? (range ? (range[0] + range[1]) / 2 : null)
   if (value === null) return null
-  if (own) return { label: String(value), rank: value }
-  const lower = Math.min(80, Math.floor(value / 20) * 20)
-  return { label: lower + '–' + (lower + 20), rank: value }
+  if (precise) return { label: String(value), rank: value }
+  const lower = Math.min(80, Math.floor((range?.[0] ?? value) / 20) * 20)
+  const upper = Math.min(100, Math.max(lower + 20, Math.ceil((range?.[1] ?? value) / 20) * 20))
+  return { label: lower + '–' + upper, rank: (lower + upper) / 2 }
 }
 
 function ReplayRiderHoverImage({ src, fallback, className }: {
@@ -14990,14 +14991,17 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
     return () => window.cancelAnimationFrame(frame)
   }, [open, details])
 
-  // No overall or attributes for unscouted opponents, even if public estimates exist.
+  // All riders share the same layout. A completed scouting report is the
+  // only source of more precise opponent skills; never fall back to exact
+  // public attributes when a scouting report is incomplete.
   const currentDetails = details?.profile?.id === riderId ? details : null
   const own = currentDetails?.isOwnRider === true
-  const allowedSkills = own
-    ? currentDetails?.publicView : currentDetails?.scoutReport?.report
-  const overall = replayHoverMetricDisplay(allowedSkills?.overall, own)?.label ?? null
+  const report = currentDetails?.scoutReport?.report
+  const precise = own || Boolean(report)
+  const allowedSkills = own ? currentDetails?.publicView : report ?? currentDetails?.publicView
+  const overall = replayHoverMetricDisplay(allowedSkills?.overall, precise)?.label ?? null
   const skills = REPLAY_HOVER_SKILLS.flatMap(([key, label]) => {
-    const value = replayHoverMetricDisplay(allowedSkills?.attributes?.[key], own)
+    const value = replayHoverMetricDisplay(allowedSkills?.attributes?.[key], precise)
     return value === null ? [] : [{ key, label, value: value.label, rank: value.rank }]
   }).sort((a, b) => b.rank - a.rank).slice(0, 4)
   // Use exactly the pre-stage classification visible in replay standings.
