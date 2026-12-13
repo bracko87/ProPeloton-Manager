@@ -677,7 +677,8 @@ type RaceDetailReturnState = {
 }
 
 const VIEWER_TEAM_ROW_HIGHLIGHT_CLASS =
-  'bg-yellow-100/80 shadow-[inset_4px_0_0_rgba(234,179,8,0.65)]'
+  // Own-team status must take precedence over the shell's zebra and hover backgrounds.
+  '!bg-yellow-100/80 shadow-[inset_4px_0_0_rgba(234,179,8,0.65)]'
 
 const RESULT_TEAM_NAME_TRUNCATE_CLASS =
   'block max-w-full truncate whitespace-nowrap text-left'
@@ -8380,7 +8381,7 @@ function RaceResultsHub({
       ) : (
         <div className="mt-6 space-y-6">
           <div className="grid gap-6 xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]">
-            <div className="rounded-2xl bg-slate-50 p-4">
+            <div className="flex flex-col rounded-2xl bg-slate-50 p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="font-semibold text-slate-950">
@@ -8428,7 +8429,7 @@ function RaceResultsHub({
                 />
               )}
 
-              <div className="mt-4 flex justify-end">
+              <div className="mt-auto flex justify-end pt-4">
                 <button
                   type="button"
                   onClick={() => setFullStandingModal('race')}
@@ -8438,7 +8439,7 @@ function RaceResultsHub({
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-50 p-4">
+            <div className="flex flex-col rounded-2xl bg-slate-50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-semibold text-slate-950">
                   {selectedStage
@@ -8515,7 +8516,7 @@ function RaceResultsHub({
                 )
               )}
 
-              <div className="mt-4 flex justify-end">
+              <div className="mt-auto flex justify-end pt-4">
                 <button
                   type="button"
                   onClick={() => setFullStandingModal('stage')}
@@ -8962,7 +8963,7 @@ function RaceClassificationTable({
         <tbody>
           {topRows.map(renderRow)}
 
-          {extraUserRows.length > 0 ? (
+          {rows.length > topRows.length ? (
             <EllipsisTableRow colSpan={columnCount} />
           ) : null}
 
@@ -9152,7 +9153,7 @@ function StageResultsTable({
         <tbody>
           {topRows.map(renderRow)}
 
-          {extraUserRows.length > 0 ? <EllipsisTableRow colSpan={4} /> : null}
+          {rows.length > topRows.length ? <EllipsisTableRow colSpan={4} /> : null}
 
           {extraUserRows.map(renderRow)}
         </tbody>
@@ -9309,7 +9310,7 @@ function StagePointResultsTable({
         <tbody>
           {topRows.map(renderRow)}
 
-          {extraUserRows.length > 0 ? (
+          {rows.length > topRows.length ? (
             <EllipsisTableRow colSpan={columnCount} />
           ) : null}
 
