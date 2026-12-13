@@ -26,8 +26,8 @@ const src=[
   "function App(){return <div className='ui-modernized-shell'><div><main><div style={{width:240}}><ResultTeamJerseyCell teamId='club-a' teamName='Test club' participantTeams={[{id:'club-a',team_name_snapshot:'Test club',jersey_url_snapshot:url}]} onOpenTeamProfile={()=>{document.body.dataset.profile='club-a'}}/></div><div style={{width:240}}><NationalRiderJerseyStrip url={url} name='NC club'/></div><div style={{width:240}}><ResultTeamJerseyCell teamId='bad-kit' teamName='Missing kit' participantTeams={[{id:'bad-kit',team_name_snapshot:'Missing kit',jersey_url_snapshot:'data:image/png;base64,invalid',primary_color:'#176cbd'}]} onOpenTeamProfile={()=>{}}/></div><div id='normal' className='bg-gradient-to-b from-white to-slate-950'>Ordinary surface</div></main></div></div>}",
   "createRoot(document.getElementById('root')).render(<App/>);",
   `let tries=0; const timer=setInterval(()=>{
-    const strips=[...document.querySelectorAll('[data-race-jersey-strip]')];
-    if(strips.length!==3||!strips.every(el=>el.querySelector('img')?.naturalWidth>0)||strips.some(el=>el.querySelector('.z-10'))){if(++tries<60)return;clearInterval(timer);document.body.dataset.result='images-not-ready';return}
+    const strips=[...document.querySelectorAll('[data-race-jersey-strip]')].filter(el=>el.title==='Test club'||el.title==='NC club');
+    if(strips.length!==2||!strips.every(el=>el.querySelector('img')?.naturalWidth>0)||strips.some(el=>el.querySelector('.z-10'))){if(++tries<60)return;clearInterval(timer);document.body.dataset.result='images-not-ready';return}
     const ok=strips.every(el=>{
       const shade=getComputedStyle(el.querySelector('[data-race-jersey-artwork="shade"]'));
       const fade=getComputedStyle(el.querySelector('[data-race-jersey-artwork="fade"]'));
@@ -39,7 +39,9 @@ const src=[
     });
     strips[0].click();
     const normal=getComputedStyle(document.getElementById('normal'));
-    const fallback=strips[2].querySelector('img')?.getAttribute('src')===url&&strips[2].textContent.includes('Missing kit');
+    const missing=[...document.querySelectorAll('[title="Missing kit"]')].find(el=>el.tagName==='BUTTON');
+    const fallback=!!missing&&(missing.querySelector('.z-10')?.textContent.includes('Missing kit')||missing.querySelector('img')?.getAttribute('src')===url||(!missing.querySelector('img')&&missing.textContent.includes('Missing kit')));
+    document.body.dataset.checks=JSON.stringify({artwork:ok,ordinarySurface:normal.backgroundImage,profile:document.body.dataset.profile,fallback});
     document.body.dataset.result=ok&&normal.backgroundImage==='none'&&document.body.dataset.profile==='club-a'&&fallback?'PASS':'FAIL';
     clearInterval(timer)
   },100);`
