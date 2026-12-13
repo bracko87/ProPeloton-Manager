@@ -103,16 +103,21 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
   const [inspectorError, setInspectorError] = React.useState<string | null>(null)
   const [inspectorBusy, setInspectorBusy] = React.useState(false)
   const gameContentRef = React.useRef<HTMLDivElement>(null)
-  const recoveryOverlayRef = React.useRef<HTMLDivElement>(null)
+  const recoveryOverlayRef = React.useRef<HTMLDialogElement>(null)
   // Keep the mounted race/replay intact, but never permit interaction while
   // availability is unknown. A real lock still renders the existing lock screen.
   const canRetainView = !!windowStatus && !windowStatus.locked && !windowStatus.restart_locked
   React.useLayoutEffect(() => {
     const node = gameContentRef.current
     if (!node) return
+    const overlay = recoveryOverlayRef.current
     node.inert = fetchFailed
-    if (fetchFailed) recoveryOverlayRef.current?.focus()
-    return () => { node.inert = false }
+    // A native modal also blocks any previously opened top-layer dialog.
+    if (fetchFailed && overlay && !overlay.open) overlay.showModal()
+    return () => {
+      if (overlay?.open) overlay.close()
+      node.inert = false
+    }
   }, [fetchFailed, canRetainView])
 
   React.useEffect(() => {
@@ -244,7 +249,7 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
     navigate('/', { replace: true })
   }
 
-  if (!windowStatus || (fetchFailed && (!canRetainView || typeof HTMLElement === 'undefined' || !('inert' in HTMLElement.prototype)))) {
+  if (!windowStatus || (fetchFailed && (!canRetainView || typeof HTMLElement === 'undefined' || !('inert' in HTMLElement.prototype) || typeof HTMLDialogElement === 'undefined' || typeof HTMLDialogElement.prototype.showModal !== 'function'))) {
     return (
       <main role="status" className="min-h-screen bg-[#081224] grid place-items-center px-5 text-white">
         <p className="text-center text-sm text-slate-200">{fetchFailed ? t.unknown : t.checking}</p>
@@ -423,12 +428,12 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
       )}
       </div>
       {fetchFailed && (
-        <div ref={recoveryOverlayRef} tabIndex={-1} role="status" aria-live="polite" className="fixed inset-0 z-[3000] flex items-start justify-center bg-slate-950/25 p-4 outline-none">
-          <div className="mt-4 flex max-w-lg items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950 shadow-lg">
+        <dialog ref={recoveryOverlayRef} onCancel={event => event.preventDefault()} aria-label={t.unknown} className="fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none border-0 bg-transparent p-4 outline-none backdrop:bg-slate-950/25">
+          <div role="status" aria-live="polite" className="mx-auto mt-4 flex max-w-lg items-center gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950 shadow-lg">
             <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-amber-700/30 border-t-amber-700" aria-hidden="true" />
             {t.unknown}
           </div>
-        </div>
+        </dialog>
       )}
     </WindowContext.Provider>
   )
