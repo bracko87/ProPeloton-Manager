@@ -130,11 +130,16 @@ const RETRYABLE_RACE_READ_RPCS = new Set([
   'get_race_results_view_v1',
   'get_full_race_standings_v1',
   'get_race_stage_live_state_v1',
+  'get_cycling_public_season_window_v1',
+  'get_race_stage_profile_detail_v1',
+  'get_race_stage_report_v1',
+  'get_race_stage_point_results_v1',
+  'get_club_display_names_v1',
   'get_authorized_race_stage_replay_payload_v1',
   'get_universal_race_stage_replay_payload_v1',
   'get_universal_race_stage_replay_availability_v1',
 ])
-const TRANSIENT_READ_HTTP_STATUS = new Set([408, 429, 502, 503, 504])
+const TRANSIENT_READ_HTTP_STATUS = new Set([408, 429, 502, 503, 504, 520, 521, 522, 523, 524])
 const READ_RETRY_DELAYS_MS = [400, 900, 1800, 3600]
 const SUPABASE_ORIGIN = new URL(SUPABASE_URL).origin
 
@@ -198,12 +203,46 @@ async function fetchWithReadRetry(
         !TRANSIENT_READ_HTTP_STATUS.has(response.status) ||
         attempt === READ_RETRY_DELAYS_MS.length
       ) return response
+      // Discard the failed response before retrying instead of retaining its stream.
+      void response.body?.cancel().catch(() => {})
     } catch (error) {
       if (signal?.aborted || attempt === READ_RETRY_DELAYS_MS.length) throw error
     }
-    await waitForReadRetry(READ_RETRY_DELAYS_MS[attempt], signal)
+    // Jitter prevents simultaneous clients from retrying in lockstep.
+    await waitForReadRetry(Math.round(READ_RETRY_DELAYS_MS[attempt] * (0.8 + Math.random() * 0.4)), signal)
   }
   throw new Error('Supabase read retry exhausted')
+}
+
+// Only identical, non-cancellable live-stage reads share an in-flight response.
+// Include all request headers (especially Authorization) and the request body,
+// so a viewer's authorized response can never be reused for a different session.
+const pendingLiveStageReads = new Map<string, Promise<Response>>()
+function coalesceLiveStageRead(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const request = input instanceof Request ? input : null
+  let url: URL
+  try { url = new URL(request?.url ?? String(input)) } catch {
+    return fetchWithReadRetry(input, init)
+  }
+  if (request || init?.signal || url.origin !== SUPABASE_ORIGIN ||
+      url.pathname !== '/rest/v1/rpc/get_race_stage_live_state_v1' ||
+      String(init?.method ?? 'GET').toUpperCase() !== 'POST' ||
+      typeof init?.body !== 'string') return fetchWithReadRetry(input, init)
+
+  const headers = new Headers(init.headers)
+  if (!headers.get('authorization')) return fetchWithReadRetry(input, init)
+  const entries: string[][] = []
+  headers.forEach((value, name) => entries.push([name, value]))
+  entries.sort((a, b) => a[0].localeCompare(b[0]))
+  const key = JSON.stringify([url.href, entries, init.body])
+  let pending = pendingLiveStageReads.get(key)
+  if (!pending) {
+    pending = fetchWithReadRetry(input, init).finally(() => {
+      pendingLiveStageReads.delete(key)
+    })
+    pendingLiveStageReads.set(key, pending)
+  }
+  return pending.then(response => response.clone())
 }
 
 /**
@@ -260,7 +299,7 @@ function raceIdentityAwareFetch(
   }
 
   if (method !== 'GET') {
-    return fetchWithReadRetry(input, init)
+    return coalesceLiveStageRead(input, init)
   }
 
   const isRidersEndpoint = url.pathname.endsWith('/rest/v1/riders')
