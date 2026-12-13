@@ -99,6 +99,7 @@ type RaceTeamEntry = {
 }
 
 type RaceStageCalendarRow = {
+  id?: string | null
   race_id: string
   stage_number: number | null
   stage_date: string
@@ -1236,7 +1237,7 @@ export default function CalendarPage(): JSX.Element {
                 supabase
                   .from('race_stages')
                   .select(
-                    'race_id, stage_number, stage_date, weather_cancelled, weather_cancellation_reason'
+                    'id, race_id, stage_number, stage_date, weather_cancelled, weather_cancellation_reason'
                   )
                   .in('race_id', chunk)
                   .order('stage_date', { ascending: true })
@@ -1258,6 +1259,7 @@ export default function CalendarPage(): JSX.Element {
             >((acc, stage) => {
               if (!acc[stage.race_id]) acc[stage.race_id] = []
               acc[stage.race_id].push({
+                id: stage.id ?? null,
                 race_id: stage.race_id,
                 stage_number: stage.stage_number,
                 stage_date: stage.stage_date,
@@ -1851,7 +1853,7 @@ export default function CalendarPage(): JSX.Element {
       `/dashboard/races/${race.id}?raceId=${race.id}`
   }
 
-  function openRaceDetail(raceOrId: RaceCalendarItem | string): void {
+  function openRaceDetail(raceOrId: RaceCalendarItem | string, stageDate?: string): void {
     const race =
       typeof raceOrId === 'string'
         ? races.find(candidate => candidate.id === raceOrId) ?? null
@@ -1861,7 +1863,19 @@ export default function CalendarPage(): JSX.Element {
       ? getCalendarRaceTarget(race)
       : `/dashboard/races/${raceId}?raceId=${raceId}`
 
-    navigate(target, {
+    // A dated calendar badge identifies a stage, not just its parent tour.
+    // Preserve dedicated championship routes and ordinary race-list links.
+    let destination = target
+    if (stageDate && race) {
+      const url = new URL(target, window.location.origin)
+      if (url.origin === window.location.origin && url.pathname === `/dashboard/races/${raceId}`) {
+        const matchingStage = (raceStagesByRaceId[raceId] ?? []).find(stage => stage.stage_date === stageDate)
+        if (matchingStage?.id) url.searchParams.set('stageId', matchingStage.id)
+        url.searchParams.set('stageDate', stageDate)
+        destination = url.pathname + url.search + url.hash
+      }
+    }
+    navigate(destination, {
       state: getCalendarReturnState(raceId),
     })
   }
@@ -2189,7 +2203,7 @@ export default function CalendarPage(): JSX.Element {
                           >
                             <button
                               type="button"
-                              onClick={() => openRaceDetail(race)}
+                              onClick={() => openRaceDetail(race, day.canonicalDateString)}
                               className="text-left hover:underline"
                             >
                               {formatRaceBadgeLabel(race, day.canonicalDateString, raceStagesByRaceId, t)}
