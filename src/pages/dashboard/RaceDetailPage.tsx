@@ -12,7 +12,7 @@
 
 // Phase 9 remains engine-owned: this page consumes the completed deterministic
 // result, exposes its verification report, and never recalculates modifiers.
-import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
 import {
@@ -1012,7 +1012,8 @@ function useResilientRaceAsset(preferredUrl: string, fallbackUrl: string, preser
   const retryCountRef = useRef(0)
   const retryTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => {
+  // Reset the previous artwork before the browser paints a changed source.
+  useLayoutEffect(() => {
     retryCountRef.current = 0
     setImageFailed(false)
     setImageUrl(preferredUrl)
@@ -1115,7 +1116,7 @@ function TeamJerseyImage({
 }) {
   const teamName = getParticipantTeamName(team)
   const preferredJerseyUrl =
-    normalizeTeamLogoUrl(team.jersey_url_snapshot) || DEFAULT_TEAM_JERSEY_URL
+    raceJerseyAssetUrl(normalizeTeamLogoUrl(team.jersey_url_snapshot), team.logo_url_snapshot) || DEFAULT_TEAM_JERSEY_URL
   const { imageUrl: jerseyUrl, handleError: onJerseyError, imageFailed } =
     useResilientRaceAsset(preferredJerseyUrl, DEFAULT_TEAM_JERSEY_URL)
 
@@ -1137,6 +1138,23 @@ function TeamJerseyImage({
       )}
     </div>
   )
+}
+
+// Logo and jersey URLs can share a storage bucket, so distinguish the object
+// path and the known club logo, not the bucket name alone.
+function raceJerseyAssetUrl(value?: string | null, logoUrl?: string | null): string | null {
+  const url = value?.trim()
+  if (!url) return null
+  const identity = (raw: string) => {
+    let path = raw.split(/[?#]/)[0]
+    try { path = decodeURIComponent(path) } catch { /* keep original */ }
+    return path.replace(/^https?:\/\/[^/]+\/storage\/v1\/object\/public\//i, '').replace(/^\/+/, '').toLowerCase()
+  }
+  const path = identity(url)
+  if (logoUrl?.trim() && path === identity(logoUrl.trim())) return null
+  if (/(?:^|\/)(?:ai teams logo|team[-_]logos|logos|club[-_]crests|crests|badges)(?:\/|$)/i.test(path)) return null
+  if (/(?:^|\/)(?:default[ _-]?logo|logo|crest|badge)(?:[._-]|$)/i.test(path)) return null
+  return url
 }
 
 function normalizeResultTeamLookupName(value?: string | null): string {
@@ -1245,10 +1263,8 @@ function ResultTeamJerseyCell({
    * team-profile link, even when the result contains a raw team_id.
    */
   const preferredJerseyUrl =
-    participantTeam?.jersey_url_snapshot?.trim() ||
-    (isOrphanResultTeam || participantTeam
-      ? ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL
-      : null)
+    raceJerseyAssetUrl(participantTeam?.jersey_url_snapshot, participantTeam?.logo_url_snapshot) ||
+    (participantTeam ? ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL : null)
   const teamCellTitle = isOrphanResultTeam
     ? `${resolvedTeamName} · profile unavailable because this team is not in the race participant list`
     : resolvedTeamName
@@ -1286,6 +1302,7 @@ function ResultTeamJerseyCell({
   const jerseyPreview = (
     <>
       <img
+        key={jerseyUrl}
         src={jerseyUrl}
         alt=""
         aria-hidden="true"
@@ -5050,6 +5067,9 @@ const TEAM_JERSEY_FIELD_KEYS = [
   'teamJerseyUrl',
   'ai_kit_preview_url',
   'aiKitPreviewUrl',
+]
+
+const KIT_ONLY_IMAGE_FIELD_KEYS = [
   'image_src',
   'imageSrc',
   'image_data_url',
@@ -5281,17 +5301,24 @@ function getGenericTeamJerseyDataUrl(
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`
 }
 
-function getTeamJerseyUrlFromRecord(record: Record<string, unknown>): string | null {
-  const nestedRecords = TEAM_JERSEY_NESTED_RECORD_KEYS
-    .map((key) => getRecord(record[key]))
-    .filter((nestedRecord) => Object.keys(nestedRecord).length > 0)
+function getTeamJerseyUrlFromRecord(record: Record<string, unknown>, kitSource = false): string | null {
+  const candidates = TEAM_JERSEY_NESTED_RECORD_KEYS
+    .map((key) => ({ key, value: getRecord(record[key]) }))
+    .filter(({value}) => Object.keys(value).length > 0)
+  const nestedRecords = candidates.map(({value}) => value)
+  const knownLogo = getCurrentClubLogoUrlFromRecord(record)
 
-  // Saved kit config is authoritative over generic/stale row-level previews.
-  for (const candidateRecord of [...nestedRecords, record]) {
-    for (const key of TEAM_JERSEY_FIELD_KEYS) {
-      const rawJerseyValue = getLogoStringFromUnknown(candidateRecord[key])
-      const jerseyUrl = normalizeTeamLogoUrl(rawJerseyValue)
-
+  // Generic image_url/path fields on club and race records may be LOGOS.
+  // Only a known kit source or an explicitly identified kit config may use
+  // those fields. Actual jersey-specific fields remain valid everywhere.
+  for (const {key, value} of [...candidates, {key:'row', value:record}]) {
+    const mode = getStringField(value, ['mode', 'type', 'kind'])?.toLowerCase() ?? ''
+    const isKit = kitSource || /^(kit|jersey)(?:_?config)?$/i.test(key) ||
+      (key !== 'row' && ['generic','generic_pool','image_url','custom','generated','upload','custom_image'].includes(mode))
+    const keys = isKit ? [...TEAM_JERSEY_FIELD_KEYS, ...KIT_ONLY_IMAGE_FIELD_KEYS] : TEAM_JERSEY_FIELD_KEYS
+    for (const field of keys) {
+      const rawJerseyValue = getLogoStringFromUnknown(value[field])
+      const jerseyUrl = raceJerseyAssetUrl(normalizeTeamLogoUrl(rawJerseyValue), knownLogo)
       if (jerseyUrl) return jerseyUrl
     }
   }
@@ -5715,7 +5742,8 @@ function getTeamAssetRowPriority(record: Record<string, unknown>): number {
 
 function mergeParticipantTeamLogoUrls(
   teams: RaceParticipantTeam[],
-  logoRows: unknown
+  logoRows: unknown,
+  kitSource = false
 ): RaceParticipantTeam[] {
   if (!Array.isArray(logoRows) || logoRows.length === 0) return teams
 
@@ -5768,7 +5796,7 @@ function mergeParticipantTeamLogoUrls(
 
     const liveJerseyUrl =
       assetRecords
-        .map((record) => getTeamJerseyUrlFromRecord(record))
+        .map((record) => getTeamJerseyUrlFromRecord(record, kitSource))
         .find((value): value is string => Boolean(value)) ?? null
 
     if (
@@ -5781,7 +5809,7 @@ function mergeParticipantTeamLogoUrls(
     return {
       ...team,
       logo_url_snapshot: liveLogoUrl || team.logo_url_snapshot,
-      jersey_url_snapshot: liveJerseyUrl || team.jersey_url_snapshot,
+      jersey_url_snapshot: liveJerseyUrl || raceJerseyAssetUrl(team.jersey_url_snapshot, liveLogoUrl || team.logo_url_snapshot),
     }
   })
 }
@@ -5814,7 +5842,7 @@ function applyCurrentClubLogosAsSourceOfTruth(
       .find((value): value is string => Boolean(value)) ?? team.primary_color
     const secondaryColor = records.map(record => getStringField(record, ['secondary_color']))
       .find((value): value is string => Boolean(value)) ?? team.secondary_color
-    const backupJersey = records.map(getTeamJerseyUrlFromRecord)
+    const backupJersey = records.map(record => getTeamJerseyUrlFromRecord(record))
       .find((value): value is string => Boolean(value)) ?? null
     return {
       ...team,
@@ -5981,7 +6009,7 @@ async function loadParticipantTeamLogos(
       onAssetError()
     console.warn('Could not load participant AI jersey previews:', aiKitError.message)
   } else {
-    teamsWithLogos = mergeParticipantTeamLogoUrls(teamsWithLogos, aiKitData)
+    teamsWithLogos = mergeParticipantTeamLogoUrls(teamsWithLogos, aiKitData, true)
   }
 
   /*
@@ -6023,7 +6051,8 @@ async function loadParticipantTeamLogos(
 
     teamsWithLogos = mergeParticipantTeamLogoUrls(
       teamsWithLogos,
-      enrichedTeamKitRows
+      enrichedTeamKitRows,
+      true
     )
   }
 
@@ -6725,7 +6754,7 @@ export function NationalRiderJerseyStrip({
   url: string | null | undefined
   name: string
 }): JSX.Element {
-  const preferredUrl = url?.trim() || NATIONAL_FREE_AGENT_JERSEY_URL
+  const preferredUrl = raceJerseyAssetUrl(url) || NATIONAL_FREE_AGENT_JERSEY_URL
   const { imageUrl, handleError, imageFailed } = useResilientRaceAsset(preferredUrl, NATIONAL_FREE_AGENT_JERSEY_URL, true)
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null)
   const ready = Boolean(imageUrl && !imageFailed && loadedUrl === imageUrl)
@@ -6737,6 +6766,7 @@ export function NationalRiderJerseyStrip({
       title={name}
     >
       {imageUrl && !imageFailed && <img
+        key={imageUrl}
         src={imageUrl}
         alt=""
         aria-hidden="true"
@@ -19403,7 +19433,7 @@ export default function RaceDetailPage({
           const old = previous.find(candidate => candidate.id === team.id || candidate.team_id === team.team_id)
           return old ? {
             ...team,
-            jersey_url_snapshot: old.jersey_url_snapshot || team.jersey_url_snapshot,
+            jersey_url_snapshot: raceJerseyAssetUrl(old.jersey_url_snapshot, old.logo_url_snapshot) || raceJerseyAssetUrl(team.jersey_url_snapshot, team.logo_url_snapshot),
             logo_url_snapshot: old.logo_url_snapshot || team.logo_url_snapshot,
             primary_color: team.primary_color || old.primary_color,
             secondary_color: team.secondary_color || old.secondary_color,
