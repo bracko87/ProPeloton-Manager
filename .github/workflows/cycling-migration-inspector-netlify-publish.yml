@@ -1,4 +1,4 @@
-name: Publish protected Season 1 restart maintenance UI
+name: Validate protected Season 1 restart UI (manual publish only)
 
 on:
   workflow_dispatch:
@@ -34,12 +34,14 @@ jobs:
       - name: Build website without changing game state
         run: npm run build
       - name: Check deployment credentials
+        if: github.event_name == 'workflow_dispatch'
         run: |
           if [ -z "${NETLIFY_AUTH_TOKEN:-}" ]; then
             echo "::error::NETLIFY_AUTH_TOKEN is missing; production remains unchanged."
             exit 1
           fi
       - name: Validate linked Netlify main site
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -56,6 +58,7 @@ jobs:
             console.log("Verified approved main-branch Netlify project");
           '
       - name: Request linked production build
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
