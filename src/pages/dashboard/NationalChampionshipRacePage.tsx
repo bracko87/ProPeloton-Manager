@@ -5,12 +5,10 @@ import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabase'
 import RaceDetailPage, {
   StageProfileChart,
+  NationalRiderJerseyStrip,
   getDisplayOnlyProfileMinimumVerticalSpan,
   getDisplayOnlyStageProfilePoints,
 } from './RaceDetailPage'
-
-const FREE_AGENT_JERSEY_URL =
-  'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/AI%20Teams%20Kits/Genkit53.png'
 
 type ProfilePoint = {
   km: number
@@ -249,43 +247,8 @@ function CountryCell({
   )
 }
 
-function TeamKitStrip({
-  url,
-  name,
-}: {
-  url?: string | null
-  name: string
-}): JSX.Element {
-  const preferredUrl = url?.trim() || FREE_AGENT_JERSEY_URL
-  const [src, setSrc] = useState(preferredUrl)
-
-  useEffect(() => {
-    setSrc(preferredUrl)
-  }, [preferredUrl])
-
-  return (
-    <div
-      className="group relative h-9 w-full min-w-[150px] max-w-[230px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
-      title={name}
-    >
-      <img
-        src={src}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-[5] object-contain opacity-95"
-        style={{
-          objectPosition: '50% 37%',
-          transformOrigin: '50% 37%',
-        }}
-        loading="lazy"
-        onError={() => {
-          if (src !== FREE_AGENT_JERSEY_URL) setSrc(FREE_AGENT_JERSEY_URL)
-        }}
-      />
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-slate-950/5" />
-      <span className="sr-only">{name}</span>
-    </div>
-  )
+function TeamKitStrip({url, name}: {url?: string | null; name: string}): JSX.Element {
+  return <NationalRiderJerseyStrip url={url} name={name} />
 }
 
 function TerrainSplit({
