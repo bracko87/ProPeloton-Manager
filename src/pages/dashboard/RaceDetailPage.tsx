@@ -1188,6 +1188,19 @@ function getResultParticipantTeam(
   )
 }
 
+// These overlays are intentional artwork, not decorative application gradients.
+// Share the original cropped jersey and white fade with all race result types.
+function RaceJerseyArtworkOverlay({name}: {name: string}) {
+  return <>
+    <span aria-hidden="true" data-race-jersey-artwork="shade" className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'linear-gradient(to bottom, rgba(255,255,255,.05), transparent, rgba(2,6,23,.05))' }} />
+    <span aria-hidden="true" data-race-jersey-artwork="fade" className="pointer-events-none absolute inset-y-0 right-0 w-[38%] transition-all duration-500 ease-out group-hover:w-[90%] group-focus-visible:w-[90%]" style={{ backgroundImage: 'linear-gradient(to left, #fff, rgba(255,255,255,.95), transparent)' }} />
+    <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-[10%] right-0 flex translate-x-3 items-center justify-end px-3 text-right text-xs font-semibold text-slate-900 opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+      <span className="block max-w-full truncate">{name}</span>
+    </span>
+    <span className="sr-only">{name}</span>
+  </>
+}
+
 function ResultTeamJerseyCell({
   teamId,
   teamName,
@@ -1242,7 +1255,7 @@ function ResultTeamJerseyCell({
   const { imageUrl: jerseyUrl, handleError: onJerseyError, imageFailed } =
     useResilientRaceAsset(preferredJerseyUrl ?? '', ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL, true)
   const [loadedJerseyUrl, setLoadedJerseyUrl] = useState<string | null>(null)
-  const jerseyReady = Boolean(jerseyUrl && !imageFailed && loadedJerseyUrl === jerseyUrl && participantTeam?.jersey_url_snapshot?.trim())
+  const jerseyReady = Boolean(jerseyUrl && !imageFailed && loadedJerseyUrl === jerseyUrl)
   const primaryColor = participantTeam?.primary_color
   const secondaryColor = participantTeam?.secondary_color
   const fallbackSwatch = primaryColor && /^#[0-9a-f]{6}$/i.test(primaryColor)
@@ -1295,15 +1308,7 @@ function ResultTeamJerseyCell({
           {fallbackSwatch}<span className="truncate">{resolvedTeamName}</span>
         </span>
       )}
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-slate-950/5" />
-
-      <span className="pointer-events-none absolute inset-y-0 right-0 w-[38%] bg-gradient-to-l from-white via-white/95 to-transparent transition-all duration-500 ease-out group-hover:w-[90%] group-focus-visible:w-[90%]" />
-
-      <span className="pointer-events-none absolute inset-y-0 left-[10%] right-0 flex translate-x-3 items-center justify-end px-3 text-right text-xs font-semibold text-slate-900 opacity-0 transition-all duration-500 ease-out group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
-        <span className="block max-w-full truncate">{resolvedTeamName}</span>
-      </span>
-
-      <span className="sr-only">{resolvedTeamName}</span>
+      <RaceJerseyArtworkOverlay name={resolvedTeamName} />
     </>
   )
 
@@ -1312,7 +1317,7 @@ function ResultTeamJerseyCell({
 
   if (!resolvedTeamId) {
     return (
-      <div className={`${sharedClassName} cursor-default`} title={teamCellTitle}>
+      <div data-race-jersey-strip="true" className={`${sharedClassName} cursor-default`} title={teamCellTitle}>
         {jerseyPreview}
       </div>
     )
@@ -1322,6 +1327,7 @@ function ResultTeamJerseyCell({
     <button
       type="button"
       onClick={() => onOpenTeamProfile(resolvedTeamId)}
+      data-race-jersey-strip="true"
       className={sharedClassName}
       title={teamCellTitle}
       aria-label={`Open ${resolvedTeamName} team profile`}
@@ -6712,7 +6718,7 @@ function isNationalChampionshipRace(race: Race): boolean {
   )
 }
 
-function NationalRiderJerseyStrip({
+export function NationalRiderJerseyStrip({
   url,
   name,
 }: {
@@ -6720,34 +6726,29 @@ function NationalRiderJerseyStrip({
   name: string
 }): JSX.Element {
   const preferredUrl = url?.trim() || NATIONAL_FREE_AGENT_JERSEY_URL
-  const [imageUrl, setImageUrl] = useState(preferredUrl)
-
-  useEffect(() => {
-    setImageUrl(preferredUrl)
-  }, [preferredUrl])
+  const { imageUrl, handleError, imageFailed } = useResilientRaceAsset(preferredUrl, NATIONAL_FREE_AGENT_JERSEY_URL, true)
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null)
+  const ready = Boolean(imageUrl && !imageFailed && loadedUrl === imageUrl)
 
   return (
     <div
-      className="relative h-9 w-full min-w-[150px] max-w-[240px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
+      data-race-jersey-strip="true"
+      className="group relative h-9 w-full min-w-[150px] max-w-[240px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
       title={name}
     >
-      <img
+      {imageUrl && !imageFailed && <img
         src={imageUrl}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full scale-[5] object-contain"
+        className="pointer-events-none absolute inset-0 h-full w-full scale-[5] object-contain opacity-95 transition-transform duration-500 ease-out group-hover:scale-[5.2] group-focus-visible:scale-[5.2]"
         style={{ objectPosition: '50% 37%', transformOrigin: '50% 37%' }}
         loading="lazy"
         referrerPolicy="no-referrer"
-        onError={() => {
-          setImageUrl(current =>
-            current !== NATIONAL_FREE_AGENT_JERSEY_URL
-              ? NATIONAL_FREE_AGENT_JERSEY_URL
-              : current
-          )
-        }}
-      />
-      <span className="sr-only">{name}</span>
+        onLoad={() => setLoadedUrl(imageUrl)}
+        onError={() => { setLoadedUrl(null); handleError() }}
+      />}
+      <RaceJerseyArtworkOverlay name={name} />
+      {!ready && <span className="pointer-events-none absolute inset-0 z-10 flex items-center bg-white px-3 text-xs font-semibold text-slate-700"><span className="truncate">{name}</span></span>}
     </div>
   )
 }
