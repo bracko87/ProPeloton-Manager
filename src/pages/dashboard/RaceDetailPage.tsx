@@ -1237,15 +1237,12 @@ function ResultTeamJerseyCell({
   const teamCellTitle = isOrphanResultTeam
     ? `${resolvedTeamName} · profile unavailable because this team is not in the race participant list`
     : resolvedTeamName
-  const [jerseyUrl, setJerseyUrl] = useState<string | null>(
-    preferredJerseyUrl
-  )
+  const { imageUrl: jerseyUrl, handleError: onJerseyError, imageFailed } =
+    useResilientRaceAsset(preferredJerseyUrl ?? '', ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL, true)
+  const [loadedJerseyUrl, setLoadedJerseyUrl] = useState<string | null>(null)
+  const jerseyReady = Boolean(jerseyUrl && !imageFailed && loadedJerseyUrl === jerseyUrl)
 
-  useEffect(() => {
-    setJerseyUrl(preferredJerseyUrl)
-  }, [preferredJerseyUrl])
-
-  if (!jerseyUrl) {
+  if (!jerseyUrl || imageFailed) {
     if (!resolvedTeamId) {
       return (
         <span className={RESULT_TEAM_NAME_TRUNCATE_CLASS} title={teamCellTitle}>
@@ -1279,15 +1276,18 @@ function ResultTeamJerseyCell({
         }}
         loading="lazy"
         referrerPolicy="no-referrer"
+        onLoad={() => setLoadedJerseyUrl(jerseyUrl)}
         onError={() => {
-          setJerseyUrl((current) =>
-            current && current !== ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL
-              ? ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL
-              : null
-          )
+          setLoadedJerseyUrl(null)
+          onJerseyError()
         }}
       />
 
+      {!jerseyReady && (
+        <span className="pointer-events-none absolute inset-0 z-10 flex items-center bg-white px-3 text-xs font-semibold text-slate-700">
+          <span className="truncate">{resolvedTeamName}</span>
+        </span>
+      )}
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-slate-950/5" />
 
       <span className="pointer-events-none absolute inset-y-0 right-0 w-[38%] bg-gradient-to-l from-white via-white/95 to-transparent transition-all duration-500 ease-out group-hover:w-[90%] group-focus-visible:w-[90%]" />
@@ -5813,7 +5813,8 @@ function applyCurrentClubLogosAsSourceOfTruth(
 
 async function loadParticipantTeamLogos(
   teams: RaceParticipantTeam[],
-  raceId?: string | null
+  raceId?: string | null,
+  onAssetError: () => void = () => {}
 ): Promise<RaceParticipantTeam[]> {
   let teamsWithLogos = teams
 
@@ -5831,6 +5832,7 @@ async function loadParticipantTeamLogos(
       .eq('race_id', raceId)
 
     if (raceEntryIdentityError) {
+      onAssetError()
       console.warn(
         'Could not resolve race participant club ids from race entries:',
         raceEntryIdentityError.message
@@ -5920,6 +5922,7 @@ async function loadParticipantTeamLogos(
     .in('id', teamIds)
 
   if (clubError) {
+      onAssetError()
     console.warn('Could not load participant club logos:', clubError.message)
   } else {
     clubRows = (clubData ?? []).map((row) => getRecord(row))
@@ -5960,6 +5963,7 @@ async function loadParticipantTeamLogos(
     .in('club_id', teamIds)
 
   if (aiKitError) {
+      onAssetError()
     console.warn('Could not load participant AI jersey previews:', aiKitError.message)
   } else {
     teamsWithLogos = mergeParticipantTeamLogoUrls(teamsWithLogos, aiKitData)
@@ -5980,6 +5984,7 @@ async function loadParticipantTeamLogos(
     .in('team_id', teamIds)
 
   if (teamKitError) {
+      onAssetError()
     console.warn('Could not load participant custom team kits:', teamKitError.message)
   } else {
     const clubRecordById = new Map<string, Record<string, unknown>>()
@@ -6018,6 +6023,7 @@ async function loadParticipantTeamLogos(
       .select('club_id, logo_path')
       .in('club_id', missingClubIds)
     if (publicBrandingError) {
+      onAssetError()
       console.warn('Could not load public participant branding:', publicBrandingError.message)
     } else {
       clubRows = [...clubRows, ...(publicBranding ?? []).map((row) => getRecord(row))]
@@ -7303,6 +7309,8 @@ function usePublishedRaceStageIds(
     let cancelled = false
     let requestInFlight = false
     let allPublished = false
+    const confirmedStageIds = new Set<string>()
+    setPublishedStageIds([])
 
     async function loadPublishedStages() {
       // Stage tours previously triggered overlapping multi-stage RPC batches
@@ -7346,11 +7354,8 @@ function usePublishedRaceStageIds(
 
       if (cancelled) return
 
-      const nextPublishedStageIds =
-        results.filter(
-          (stageId): stageId is string =>
-            Boolean(stageId)
-        )
+      results.forEach((stageId) => { if (stageId) confirmedStageIds.add(stageId) })
+      const nextPublishedStageIds = stageIds.filter((stageId) => confirmedStageIds.has(stageId))
 
       allPublished = nextPublishedStageIds.length === stageIds.length
 
@@ -14964,13 +14969,23 @@ function UniversalRaceReplayPage({
   useEffect(() => {
     let cancelled = false
 
+    let requestInFlight = false
+    let nextAttemptAt = 0
+    let failures = 0
     async function refreshPersistedLiveReplayState(): Promise<void> {
+      if (cancelled || requestInFlight || Date.now() < nextAttemptAt) return
+      requestInFlight = true
+      try {
       const { data, error } = await raceDetailReadRpc(
         'get_race_stage_live_state_v1',
         { p_stage_id: stage.id }
       )
 
-      if (cancelled || error) return
+      if (cancelled) return
+      if (error) {
+        nextAttemptAt = Date.now() + Math.min(30000, 2000 * 2 ** Math.min(failures++, 4))
+        return
+      }
 
       const rawValue = Array.isArray(data) ? data[0] : data
       const nextLiveState =
@@ -15009,7 +15024,6 @@ function UniversalRaceReplayPage({
         nextLiveState?.results_visible === true &&
         !visibleResultsPayloadSyncedRef.current
       ) {
-        visibleResultsPayloadSyncedRef.current = true
         if (liveReplayWasActiveRef.current) {
           setPlaying(false)
           setReplayProgress(1)
@@ -15020,7 +15034,11 @@ function UniversalRaceReplayPage({
           { p_stage_id: stage.id }
         )
 
-        if (cancelled || payloadResponse.error) return
+        if (cancelled) return
+        if (payloadResponse.error) {
+          nextAttemptAt = Date.now() + Math.min(30000, 2000 * 2 ** Math.min(failures++, 4))
+          return
+        }
 
         const payloadValue = Array.isArray(payloadResponse.data)
           ? payloadResponse.data[0]
@@ -15035,9 +15053,20 @@ function UniversalRaceReplayPage({
         if (nextPayload) {
           setAuthoritativePayload(nextPayload)
           if (nextPayload.status === 'available') {
+            visibleResultsPayloadSyncedRef.current = true
             setInputSource('production_authoritative_run')
+            setLoadError(null)
+          } else if (nextPayload.reason === 'replay_archived') {
+            visibleResultsPayloadSyncedRef.current = true
           }
         }
+      }
+      failures = 0
+      nextAttemptAt = 0
+      } catch {
+        nextAttemptAt = Date.now() + Math.min(30000, 2000 * 2 ** Math.min(failures++, 4))
+      } finally {
+        requestInFlight = false
       }
     }
 
@@ -18583,6 +18612,7 @@ export default function RaceDetailPage({
   const [participantsLoading, setParticipantsLoading] = useState(false)
   const [participantsError, setParticipantsError] = useState<string | null>(null)
   const [participantsRetryKey, setParticipantsRetryKey] = useState(0)
+  const participantRecoveryRef = useRef<{ raceId: string; teams: RaceParticipantTeam[] } | null>(null)
   const [applicationActionLoading, setApplicationActionLoading] = useState<
     'apply' | 'cancel' | null
   >(null)
@@ -19190,15 +19220,43 @@ export default function RaceDetailPage({
 
   useEffect(() => {
     if (!raceId || !isUuid(raceId)) {
+      participantRecoveryRef.current = null
       setParticipantTeams([])
       setParticipantsLoading(false)
       return
     }
 
     let cancelled = false
+    let inFlight = false
+    let retryTimer: ReturnType<typeof setTimeout> | null = null
+    let attempts = 0
+    const delays = [2000, 5000, 10000, 20000, 60000]
+    const currentRaceId = raceId
+    if (participantRecoveryRef.current?.raceId !== currentRaceId) {
+      participantRecoveryRef.current = { raceId: currentRaceId, teams: [] }
+      setParticipantTeams([])
+    }
+    function scheduleRetry() {
+      if (cancelled || retryTimer !== null || attempts >= delays.length) return
+      retryTimer = setTimeout(() => {
+        retryTimer = null
+        void loadParticipants()
+      }, delays[attempts++])
+    }
+    function retryAfterReconnect() {
+      if (cancelled || inFlight) return
+      if (retryTimer !== null) clearTimeout(retryTimer)
+      retryTimer = null
+      attempts = 0
+      void loadParticipants()
+    }
 
     async function loadParticipants() {
-      setParticipantsLoading(true)
+      if (cancelled || inFlight) return
+      inFlight = true
+      let assetsIncomplete = false
+      try {
+      if (!participantRecoveryRef.current?.teams.length) setParticipantsLoading(true)
       setParticipantsError(null)
 
       const { data: teamsData, error: teamsError } = await supabase
@@ -19211,8 +19269,8 @@ export default function RaceDetailPage({
       if (teamsError) {
         if (!cancelled) {
           setParticipantsError(teamsError.message)
-          setParticipantTeams([])
           setParticipantsLoading(false)
+          scheduleRetry()
         }
         return
       }
@@ -19244,15 +19302,16 @@ export default function RaceDetailPage({
       if (ridersError) {
         if (!cancelled) {
           setParticipantsError(ridersError.message)
-          setParticipantTeams([])
           setParticipantsLoading(false)
+          scheduleRetry()
         }
         return
       }
 
       const teams = await loadParticipantTeamLogos(
         normalizeRaceParticipantTeamViewRows(teamsData),
-        raceId
+        raceId,
+        () => { assetsIncomplete = true }
       )
       const normalizedViewRiders = normalizeRaceParticipantRiderRows(ridersData)
 
@@ -19302,15 +19361,39 @@ export default function RaceDetailPage({
       )
 
       if (!cancelled) {
-        setParticipantTeams(teamsWithRiders)
+        const previous = participantRecoveryRef.current?.teams ?? []
+        const recoveredTeams = assetsIncomplete ? teamsWithRiders.map((team) => {
+          const old = getResultParticipantTeam(previous, team.team_id, team.team_name_snapshot)
+          return old ? {
+            ...team,
+            jersey_url_snapshot: old.jersey_url_snapshot || team.jersey_url_snapshot,
+            logo_url_snapshot: old.logo_url_snapshot || team.logo_url_snapshot,
+          } : team
+        }) : teamsWithRiders
+        participantRecoveryRef.current = { raceId: currentRaceId, teams: recoveredTeams }
+        setParticipantTeams(recoveredTeams)
         setParticipantsLoading(false)
+        if (assetsIncomplete) scheduleRetry()
+        else attempts = 0
+      }
+      } catch (error) {
+        if (!cancelled) {
+          setParticipantsError(error instanceof Error ? error.message : String(error))
+          setParticipantsLoading(false)
+          scheduleRetry()
+        }
+      } finally {
+        inFlight = false
       }
     }
 
     void loadParticipants()
+    window.addEventListener('online', retryAfterReconnect)
 
     return () => {
       cancelled = true
+      if (retryTimer !== null) clearTimeout(retryTimer)
+      window.removeEventListener('online', retryAfterReconnect)
     }
   }, [raceId, participantsRetryKey])
 
@@ -19323,9 +19406,14 @@ export default function RaceDetailPage({
 
     let cancelled = false
 
+    let requestInFlight = false
+    let nextAttemptAt = 0
+    let failures = 0
+    setLiveState(null)
     async function loadSelectedStageLiveState() {
-      if (!selectedStage?.id) return
-
+      if (!selectedStage?.id || cancelled || requestInFlight || Date.now() < nextAttemptAt) return
+      requestInFlight = true
+      try {
       const { data, error } = await raceDetailReadRpc(
         'get_race_stage_live_state_v1',
         {
@@ -19340,10 +19428,12 @@ export default function RaceDetailPage({
           'Could not load race stage live state:',
           error
         )
-        setLiveState(null)
+        nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
         return
       }
 
+      failures = 0
+      nextAttemptAt = 0
       const value = Array.isArray(data) ? data[0] : data
 
       setLiveState(
@@ -19351,6 +19441,11 @@ export default function RaceDetailPage({
           ? (value as RaceStageLiveState)
           : null
       )
+      } catch {
+        nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
+      } finally {
+        requestInFlight = false
+      }
     }
 
     loadSelectedStageLiveState()
