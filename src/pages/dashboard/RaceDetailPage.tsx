@@ -371,6 +371,8 @@ type RaceParticipantTeam = {
   team_name_snapshot: string | null
   logo_url_snapshot: string | null
   jersey_url_snapshot?: string | null
+  primary_color?: string | null
+  secondary_color?: string | null
   country_code_snapshot: string | null
   ranking_snapshot: number | null
   competition_display?: string | null
@@ -1240,13 +1242,18 @@ function ResultTeamJerseyCell({
   const { imageUrl: jerseyUrl, handleError: onJerseyError, imageFailed } =
     useResilientRaceAsset(preferredJerseyUrl ?? '', ORPHAN_RESULT_TEAM_GENERIC_JERSEY_URL, true)
   const [loadedJerseyUrl, setLoadedJerseyUrl] = useState<string | null>(null)
-  const jerseyReady = Boolean(jerseyUrl && !imageFailed && loadedJerseyUrl === jerseyUrl)
+  const jerseyReady = Boolean(jerseyUrl && !imageFailed && loadedJerseyUrl === jerseyUrl && participantTeam?.jersey_url_snapshot?.trim())
+  const primaryColor = participantTeam?.primary_color
+  const secondaryColor = participantTeam?.secondary_color
+  const fallbackSwatch = primaryColor && /^#[0-9a-f]{6}$/i.test(primaryColor)
+    ? <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded border border-slate-200" style={{ background: secondaryColor && /^#[0-9a-f]{6}$/i.test(secondaryColor) ? `linear-gradient(135deg, ${primaryColor} 50%, ${secondaryColor} 50%)` : primaryColor }} />
+    : null
 
   if (!jerseyUrl || imageFailed) {
     if (!resolvedTeamId) {
       return (
-        <span className={RESULT_TEAM_NAME_TRUNCATE_CLASS} title={teamCellTitle}>
-          {resolvedTeamName}
+        <span className="flex items-center gap-2" title={teamCellTitle}>
+          {fallbackSwatch}<span className={RESULT_TEAM_NAME_TRUNCATE_CLASS}>{resolvedTeamName}</span>
         </span>
       )
     }
@@ -1255,10 +1262,10 @@ function ResultTeamJerseyCell({
       <button
         type="button"
         onClick={() => onOpenTeamProfile(resolvedTeamId)}
-        className={`${RESULT_TEAM_NAME_TRUNCATE_CLASS} text-slate-600 transition hover:text-slate-950`}
+        className="flex w-full items-center gap-2 text-left text-slate-600 transition hover:text-slate-950"
         title={teamCellTitle}
       >
-        {resolvedTeamName}
+        {fallbackSwatch}<span className={RESULT_TEAM_NAME_TRUNCATE_CLASS}>{resolvedTeamName}</span>
       </button>
     )
   }
@@ -1284,8 +1291,8 @@ function ResultTeamJerseyCell({
       />
 
       {!jerseyReady && (
-        <span className="pointer-events-none absolute inset-0 z-10 flex items-center bg-white px-3 text-xs font-semibold text-slate-700">
-          <span className="truncate">{resolvedTeamName}</span>
+        <span className="pointer-events-none absolute inset-0 z-10 flex items-center gap-2 bg-white px-3 text-xs font-semibold text-slate-700">
+          {fallbackSwatch}<span className="truncate">{resolvedTeamName}</span>
         </span>
       )}
       <span className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/5 via-transparent to-slate-950/5" />
@@ -5562,6 +5569,8 @@ function normalizeRaceParticipantTeamViewRow(
     jersey_url_snapshot:
       getTeamJerseyUrlFromRecord(row as unknown as Record<string, unknown>) ??
       getTeamJerseyUrlFromRecord(club),
+    primary_color: getStringField(club, ['primary_color']),
+    secondary_color: getStringField(club, ['secondary_color']),
     country_code_snapshot: countryCode,
     ranking_snapshot:
       asNumber(row.ranking_snapshot) ?? asNumber(club.ranking as number | string | null),
@@ -5790,23 +5799,23 @@ function applyCurrentClubLogosAsSourceOfTruth(
       .map((value) => value?.trim())
       .filter((value): value is string => Boolean(value))
 
-    const currentClubLogoUrl =
-      Array.from(new Set(preferredClubIds))
+    const records = Array.from(new Set(preferredClubIds))
         .map((lookupId) => clubRecordById.get(lookupId))
-        .filter(
-          (record): record is Record<string, unknown> =>
-            Boolean(record)
-        )
-        .map((record) => getCurrentClubLogoUrlFromRecord(record))
-        .find((value): value is string => Boolean(value)) ?? null
-
-    if (!currentClubLogoUrl || currentClubLogoUrl === team.logo_url_snapshot) {
-      return team
-    }
-
+        .filter((record): record is Record<string, unknown> => Boolean(record))
+    const currentClubLogoUrl = records.map(getCurrentClubLogoUrlFromRecord)
+      .find((value): value is string => Boolean(value)) ?? null
+    const primaryColor = records.map(record => getStringField(record, ['primary_color']))
+      .find((value): value is string => Boolean(value)) ?? team.primary_color
+    const secondaryColor = records.map(record => getStringField(record, ['secondary_color']))
+      .find((value): value is string => Boolean(value)) ?? team.secondary_color
+    const backupJersey = records.map(getTeamJerseyUrlFromRecord)
+      .find((value): value is string => Boolean(value)) ?? null
     return {
       ...team,
-      logo_url_snapshot: currentClubLogoUrl,
+      logo_url_snapshot: currentClubLogoUrl || team.logo_url_snapshot,
+      jersey_url_snapshot: team.jersey_url_snapshot || backupJersey,
+      primary_color: primaryColor,
+      secondary_color: secondaryColor,
     }
   })
 }
@@ -6020,7 +6029,7 @@ async function loadParticipantTeamLogos(
   if (missingClubIds.length > 0) {
     const { data: publicBranding, error: publicBrandingError } = await supabase
       .from('club_profile_popup_view')
-      .select('club_id, logo_path')
+      .select('club_id, logo_path, primary_color, secondary_color, kit_config')
       .in('club_id', missingClubIds)
     if (publicBrandingError) {
       onAssetError()
@@ -7346,9 +7355,9 @@ function usePublishedRaceStageIds(
               ? (value as RaceStageLiveState)
               : null
 
-          return liveState?.results_visible === true
-            ? stageId
-            : null
+          if (liveState?.results_visible === true) confirmedStageIds.add(stageId)
+          else if (liveState?.results_visible === false) confirmedStageIds.delete(stageId)
+          return liveState?.results_visible === true ? stageId : null
         })
       )
 
@@ -11303,8 +11312,14 @@ function StageReplayAccessCard({
 
     let cancelled = false
     let intervalId: number | null = null
+    let inFlight = false
+    let nextAttemptAt = 0
+    let failures = 0
 
     async function loadReplayAvailability(showLoading = false): Promise<void> {
+      if (cancelled || inFlight || Date.now() < nextAttemptAt) return
+      inFlight = true
+      try {
       if (showLoading) {
         setReplayAvailability((current) => ({ ...current, status: 'loading' }))
       }
@@ -11320,11 +11335,23 @@ function StageReplayAccessCard({
         data,
         error?.message ?? null
       )
+      if (nextAvailability.status === 'error') {
+        nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
+        setReplayAvailability(current => current.status === 'loading' ? nextAvailability : current)
+        return
+      }
+      failures = 0
+      nextAttemptAt = 0
       setReplayAvailability(nextAvailability)
 
       if (nextAvailability.status === 'available' && intervalId !== null) {
         window.clearInterval(intervalId)
         intervalId = null
+      }
+      } catch {
+        nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
+      } finally {
+        inFlight = false
       }
     }
 
@@ -14924,6 +14951,7 @@ function UniversalRaceReplayPage({
         authoritativeResult?.stageId === stage.id
 
       if (hasAuthoritativeReplay) {
+        if (nextAuthoritativePayload?.lifecycle?.results_visible === true) visibleResultsPayloadSyncedRef.current = true
         setInputSource('production_authoritative_run')
       } else {
         setInputSource('production_authoritative_pending')
@@ -15013,6 +15041,8 @@ function UniversalRaceReplayPage({
       liveReplayServerStateInitializedRef.current = true
 
       if (nextLiveState?.is_live === true) {
+        failures = 0
+        nextAttemptAt = 0
         liveReplayWasActiveRef.current = true
         visibleResultsPayloadSyncedRef.current = false
         setPlaybackSpeed(1)
@@ -15050,15 +15080,21 @@ function UniversalRaceReplayPage({
             ? (payloadValue as UniversalAuthoritativeReplayPayload)
             : null
 
-        if (nextPayload) {
+        const result = nextPayload?.output_snapshot?.universalResult
+        const input = nextPayload?.input_snapshot
+        if (nextPayload?.status === 'available' &&
+            nextPayload.output_snapshot?.contractVersion === 'universal_race_stage_output_v1' &&
+            input?.race?.raceId === race.id && input?.stage?.stageId === stage.id &&
+            result?.raceId === race.id && result?.stageId === stage.id) {
           setAuthoritativePayload(nextPayload)
-          if (nextPayload.status === 'available') {
-            visibleResultsPayloadSyncedRef.current = true
-            setInputSource('production_authoritative_run')
-            setLoadError(null)
-          } else if (nextPayload.reason === 'replay_archived') {
-            visibleResultsPayloadSyncedRef.current = true
-          }
+          visibleResultsPayloadSyncedRef.current = true
+          setInputSource('production_authoritative_run')
+          setLoadError(null)
+        } else if (nextPayload?.reason === 'replay_archived') {
+          visibleResultsPayloadSyncedRef.current = true
+        } else {
+          nextAttemptAt = Date.now() + Math.min(30000, 2000 * 2 ** Math.min(failures++, 4))
+          return
         }
       }
       failures = 0
@@ -19363,11 +19399,13 @@ export default function RaceDetailPage({
       if (!cancelled) {
         const previous = participantRecoveryRef.current?.teams ?? []
         const recoveredTeams = assetsIncomplete ? teamsWithRiders.map((team) => {
-          const old = getResultParticipantTeam(previous, team.team_id, team.team_name_snapshot)
+          const old = previous.find(candidate => candidate.id === team.id || candidate.team_id === team.team_id)
           return old ? {
             ...team,
             jersey_url_snapshot: old.jersey_url_snapshot || team.jersey_url_snapshot,
             logo_url_snapshot: old.logo_url_snapshot || team.logo_url_snapshot,
+            primary_color: team.primary_color || old.primary_color,
+            secondary_color: team.secondary_color || old.secondary_color,
           } : team
         }) : teamsWithRiders
         participantRecoveryRef.current = { raceId: currentRaceId, teams: recoveredTeams }
