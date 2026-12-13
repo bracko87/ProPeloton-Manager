@@ -5,6 +5,9 @@ on:
     paths:
       - 'src/lib/supabase.ts'
       - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'src/pages/dashboard/NationalChampionshipRacePage.tsx'
+      - 'src/ui-layout-modernization.css'
+      - 'tests/raceJerseyArtworkBrowser.mjs'
       - 'src/components/season/CyclingSeasonWindowBoundary.tsx'
       - 'tests/raceConnectionRecovery.test.mjs'
       - 'tests/cyclingTwoDaySeasonWindow.test.mjs'
@@ -15,6 +18,9 @@ on:
     paths:
       - 'src/lib/supabase.ts'
       - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'src/pages/dashboard/NationalChampionshipRacePage.tsx'
+      - 'src/ui-layout-modernization.css'
+      - 'tests/raceJerseyArtworkBrowser.mjs'
       - 'src/components/season/CyclingSeasonWindowBoundary.tsx'
       - 'tests/raceConnectionRecovery.test.mjs'
       - 'tests/cyclingTwoDaySeasonWindow.test.mjs'
@@ -39,3 +45,5 @@ jobs:
       - name: Validate production bundle
         run: npm run build
       - run: test -s dist/index.html && test -s dist/main.js
+      - name: Verify jersey artwork in real Chromium with production stylesheet
+        run: node tests/raceJerseyArtworkBrowser.mjs
