@@ -1,0 +1,24 @@
+name: POL-010 all engine lane validation
+on:
+  push:
+    branches: ['fix/pol-kom-all-engine-lanes']
+permissions:
+  contents: read
+jobs:
+  lane-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Execute each exact pinned and corrected race engine offline
+        run: node scripts/verify-pol-point-crossing-lanes.mjs
+      - name: Existing pilot and selector tests
+        if: always()
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/runSelectedRaceEngineV1.test.ts src/universal-race-engine/mountainEngineLaneV1.test.ts src/universal-race-engine/mountainOpeningBreakawayV1.test.ts src/universal-race-engine/breakawayFullPilotRealRoster.test.ts --reporter=dot
