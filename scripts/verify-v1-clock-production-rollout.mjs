@@ -30,9 +30,17 @@ for (const file of ['runMountainExperimentalEngineV1.ts', 'runBreakawayExperimen
   assert.ok(safe.includes(url(file)))
 }
 assert.ok(safe.includes(`const PROSPECTIVE_CLOCK_SOURCE_COMMIT = "${sha}";`))
-assert.ok(safe.includes('selectedCore=savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT'))
-assert.ok(safe.includes('const effectiveSourceCommit = step === 0'))
-assert.ok(safe.includes('? PROSPECTIVE_CLOCK_SOURCE_COMMIT'))
+// New baseline runs use the physical-point fork; older checkpoints keep their
+// immutable clock pin and original lane. The pilot lanes are still unchanged.
+const pointCrossingSha = '10aa4634882d0c8619a65c03595b960bde1c3996'
+assert.ok(safe.includes(`const POINT_CROSSING_SOURCE_COMMIT = "${pointCrossingSha}";`))
+assert.ok(safe.includes(`${pointCrossingSha}/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts`))
+assert.match(safe, /selectedCore=savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
+assert.match(safe, /const effectiveSourceCommit = step === 0\s*\? engineLaneV1 === "baseline_universal" \? POINT_CROSSING_SOURCE_COMMIT : PROSPECTIVE_CLOCK_SOURCE_COMMIT\s*:\s*text\(checkpoint\.selectedEngineSourceCommit\)/)
+assert.match(safe, /usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT/)
+assert.match(safe, /pointCrossingBaselineCore\.buildUniversalIntermediatePointPlan\([^;]+groupsAtKm\)/)
+assert.match(safe, /provisionalIntermediatePointBattles:correctedPointBattles/)
+assert.match(safe, /provisionalIntermediatePointFinalization:correctedPointFinalization/)
 // Historical in-flight stages must continue on their original, immutable engine.
 for (const oldSha of [
   '8db593c61bfe0193d281a116a0028d47b54dfee7',
