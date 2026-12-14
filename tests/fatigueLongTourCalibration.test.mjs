@@ -50,3 +50,13 @@ test('rest, doctor, activity, travel, fatigue cap and same-input late seed',()=>
  assert.equal(raceNight(100,{travel:99}),100)
  assert.equal(raceNight(17.6),raceNight(Math.round(17.6)))
 })
+
+test('30 calendar days with only one rest day or none: ordinary riders remain below severe fatigue',()=>{
+ for(const restDays of [[14],[]]){
+  const schedule=Array.from({length:30},(_,i)=>restDays.includes(i)?null:[10,9,15,12,16][i%5])
+  const normal=simulateTour(schedule)
+  const weaker=simulateTour(schedule,{recovery:40,doctor:0})
+  assert.ok(normal.peak<65)
+  assert.ok(weaker.peak<80)
+ }
+})
