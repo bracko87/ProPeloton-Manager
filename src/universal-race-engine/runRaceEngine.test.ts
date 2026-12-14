@@ -19172,7 +19172,7 @@ describe('POL-010 physical intermediate crossing order', () => {
     const input: UniversalRaceEngineInput = {
       ...base,
       points: base.points.map(point => point.pointId === 'point-kom'
-        ? {...point, pointType, pointsScheme: [5, 3, 2, 1], timeBonusSeconds: []}
+        ? {...point, pointType, komCategory: pointType === 'KOM' ? point.komCategory : null, pointsScheme: [5, 3, 2, 1], timeBonusSeconds: []}
         : point),
       stagePlans: base.stagePlans.map(plan => ({
         ...plan,
