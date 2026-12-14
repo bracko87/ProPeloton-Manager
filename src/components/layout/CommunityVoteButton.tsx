@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ThumbsUp, Coins, Clock, ExternalLink, Heart, X, Check } from 'lucide-react'
+import { ThumbsUp, Coins, Clock, ExternalLink, Heart, X, Check, Trophy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../lib/supabase'
 import { PPM_FACEBOOK_URL, facebookLabel } from '../../lib/facebookCommunity'
@@ -220,6 +220,89 @@ const challengeCopy = {
     "cooldown": "Соблюдайте интервал голосования сайта"
   }
 } as Record<string,Record<string,string>>
+const achievementCopy: Record<string,string[]> = {
+  "en": [
+    "Achievement unlocked!",
+    "Coins credited to your wallet.",
+    "Missing a day resets both streaks. Received rewards remain unless abuse is confirmed.",
+    "3 Coins on Day 2, 3 on Day 4 and 4 on Day 7. Coins are credited immediately.",
+    "Received in this streak",
+    "10-day limited Premium voucher earned.",
+    "Continue",
+    "Test Coins — no real wallet credit."
+  ],
+  "de": [
+    "Erfolg freigeschaltet!",
+    "Coins wurden deinem Konto gutgeschrieben.",
+    "Ein verpasster Tag setzt beide Serien zurück. Erhaltene Belohnungen bleiben außer bei nachgewiesenem Missbrauch erhalten.",
+    "3 Coins an Tag 2, 3 an Tag 4 und 4 an Tag 7. Coins werden sofort gutgeschrieben.",
+    "In dieser Serie erhalten",
+    "Gutschein für 10 Tage eingeschränktes Premium verdient.",
+    "Weiter",
+    "Test-Coins — keine echte Gutschrift."
+  ],
+  "sr": [
+    "Dostignuće otključano!",
+    "Coins su uplaćeni na tvoj nalog.",
+    "Propušten dan poništava oba niza. Primljene nagrade ostaju osim kod potvrđene zloupotrebe.",
+    "3 Coins drugog dana, 3 četvrtog i 4 sedmog. Coins se odmah uplaćuju.",
+    "Primljeno u ovom nizu",
+    "Osvojen vaučer za 10 dana ograničenog Premiuma.",
+    "Nastavi",
+    "Test Coins — bez stvarne uplate."
+  ],
+  "hr": [
+    "Postignuće otključano!",
+    "Coins su uplaćeni na tvoj račun.",
+    "Propušten dan poništava oba niza. Primljene nagrade ostaju osim kod potvrđene zlouporabe.",
+    "3 Coins drugog dana, 3 četvrtog i 4 sedmog. Coins se odmah uplaćuju.",
+    "Primljeno u ovom nizu",
+    "Osvojen vaučer za 10 dana ograničenog Premiuma.",
+    "Nastavi",
+    "Test Coins — bez stvarne uplate."
+  ],
+  "es": [
+    "¡Logro desbloqueado!",
+    "Coins abonadas a tu monedero.",
+    "Omitir un día reinicia ambas rachas. Conservas las recompensas recibidas salvo abuso confirmado.",
+    "3 Coins el día 2, 3 el día 4 y 4 el día 7. Se abonan de inmediato.",
+    "Recibidas en esta racha",
+    "Vale de 10 días de Premium limitado conseguido.",
+    "Continuar",
+    "Coins de prueba — sin abono real."
+  ],
+  "it": [
+    "Obiettivo sbloccato!",
+    "Coins accreditati sul tuo portafoglio.",
+    "Saltare un giorno azzera entrambe le serie. I premi ricevuti restano salvo abuso accertato.",
+    "3 Coins il giorno 2, 3 il giorno 4 e 4 il giorno 7. Accredito immediato.",
+    "Ricevuti in questa serie",
+    "Buono per 10 giorni di Premium limitato ottenuto.",
+    "Continua",
+    "Coins di prova — nessun accredito reale."
+  ],
+  "fr": [
+    "Succès débloqué !",
+    "Coins crédités sur ton portefeuille.",
+    "Un jour manqué réinitialise les deux séries. Les récompenses reçues restent acquises sauf abus confirmé.",
+    "3 Coins au jour 2, 3 au jour 4 et 4 au jour 7. Crédit immédiat.",
+    "Reçus dans cette série",
+    "Bon de 10 jours de Premium limité obtenu.",
+    "Continuer",
+    "Coins de test — aucun crédit réel."
+  ],
+  "ru": [
+    "Достижение получено!",
+    "Coins зачислены на ваш кошелёк.",
+    "Пропущенный день обнуляет обе серии. Полученные награды сохраняются, кроме случаев подтверждённых нарушений.",
+    "3 Coins на 2-й день, 3 на 4-й и 4 на 7-й. Начисление сразу.",
+    "Получено за эту серию",
+    "Получен ваучер на 10 дней ограниченного Premium.",
+    "Продолжить",
+    "Тестовые Coins — без реального начисления."
+  ]
+}
+type Achievement = { id:string; coins:number; milestone:number; test?:boolean }
 const unavailableSites = new Set(['Web Game Charts'])
 const publicationCopy: Record<string,[string,string,string,string]> = {
  en:['Not yet published','Listing not confirmed','Unavailable','Rate game · no reward'],
@@ -327,6 +410,7 @@ export default function CommunityVoteButton() {
   const c=challengeCopy[lang] || challengeCopy.en
   const rc=ratingCopy[lang] || ratingCopy.en
   const cc=completionCopy[lang] || completionCopy.en
+  const ac=achievementCopy[lang] || achievementCopy.en
   
   const publication=publicationCopy[lang] || publicationCopy.en
   const localTest = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
@@ -338,6 +422,40 @@ export default function CommunityVoteButton() {
   const [localRating,setLocalRating]=useState<OptionalRating>(()=>{if(localTest){try{const saved=localStorage.getItem('ppm-optional-rating-v1');if(saved)return JSON.parse(saved)}catch{}}return {status:'available'}})
   useEffect(()=>{if(localTest){try{localStorage.setItem('ppm-optional-rating-v1',JSON.stringify(localRating))}catch{}}},[localTest,localRating])
   const [remote,setRemote]=useState<{optionalRating?:OptionalRating;pendingIntents?:(VoteIntent&{provider:string})[];enrolled:boolean;suspended:boolean;cycle:number;streak:number;pendingCoins:number;monthlyPaid:number;completed:{provider:string;confirmation_method:string}[];providers:{provider:string;enabled:boolean;self_claim_allowed:boolean}[]}|null>(null)
+  const [achievements,setAchievements]=useState<Achievement[]>([])
+  const rewardDialog=useRef<HTMLDialogElement>(null)
+  const queued=useRef(new Set<string>())
+  const achievement=achievements[0]
+  useEffect(()=>{
+    if(!achievement)return
+    const node=rewardDialog.current
+    if(!node?.open)node?.showModal()
+    if(!achievement.test){try{localStorage.setItem(achievement.id,'1')}catch{}}
+  },[achievement])
+  const readAchievements=async()=>{
+    const {data:{session}}=await supabase.auth.getSession()
+    if(!session)return
+    const {data,error}=await supabase.from('user_coin_ledger').select('id,delta,payload_json').eq('user_id',session.user.id).eq('reason','community_vote_reward').order('created_at',{ascending:false}).limit(30)
+    if(error)return
+    const next:Achievement[]=[]
+    for(const row of (data??[]).slice().reverse()){
+      const milestone=Number(row.payload_json?.milestone),coins=Number(row.delta)
+      if(![2,4,7,30].includes(milestone)||!Number.isInteger(coins)||coins<=0)continue
+      const id='ppm-vote-achievement:'+session.user.id+':'+row.id
+      if(queued.current.has(id))continue
+      try{if(localStorage.getItem(id))continue}catch{}
+      queued.current.add(id)
+      next.push({id,coins,milestone})
+    }
+    if(next.length){setAchievements(prev=>[...prev,...next]);window.dispatchEvent(new Event('coin-balance-changed'))}
+  }
+  const claimLocal=(name:string)=>{
+    const next=claimSimulation(sim,name,Date.now())
+    setSim(next)
+    const coins=next.wallet-sim.wallet
+    if(coins>0){const milestone=next.limitedPremiumDays>sim.limitedPremiumDays?30:next.cycle===0?7:next.cycle
+      setAchievements(prev=>[...prev,{id:'test:'+next.lastCompleted+':'+milestone,coins,milestone,test:true}])}
+  }
   const [remoteBusy,setRemoteBusy]=useState(false)
   const [remoteError,setRemoteError]=useState(false)
   const refreshRemote=async()=>{if(localTest)return;setRemoteError(false);try{
@@ -349,6 +467,7 @@ export default function CommunityVoteButton() {
       if(name&&!pending[name])pending[name]=entry
     }
     setIntents(pending);setRemote(data)
+    await readAchievements()
   }catch{setRemoteError(true)}}
   const enrollRemote=async()=>{if(localTest||remoteBusy)return;setRemoteBusy(true);setRemoteError(false);try{const {data,error}=await supabase.functions.invoke('community-vote-claim',{body:{action:'enroll',accepted:true}});if(error||data?.status!=='enrolled'){setRemoteError(true);return}await refreshRemote()}catch{setRemoteError(true)}finally{setRemoteBusy(false)}}
   const [intents,setIntents]=useState<Record<string,VoteIntent>>({})
@@ -370,6 +489,7 @@ export default function CommunityVoteButton() {
       const {data,error}=await supabase.functions.invoke('community-vote-claim',{body:{action:'claim',provider:providerIds[name],token:intent.token,confirmed:true}})
       if(error||!['self_confirmed','duplicate','daily_limit'].includes(data?.status))throw Error('claim')
       setIntents(prev=>{const next={...prev};delete next[name];return next})
+      if(Number(data?.coin_delta)>0)window.dispatchEvent(new Event('coin-balance-changed'))
       await refreshRemote()
     }catch{setVoteError(c.error)}finally{setRemoteBusy(false)}
   }
@@ -420,13 +540,13 @@ export default function CommunityVoteButton() {
       <div className="space-y-4 p-4 sm:p-7">
         <section className="rounded-xl border bg-white p-4">
           <h3 className="font-semibold">{c.heading}</h3>
-          <p className="mt-1 text-sm text-slate-600">{c.rules}</p>
+          <p className="mt-1 text-sm text-slate-600">{c.rules.split(/(?<=[.!?])\s+/).slice(0,2).join(' ')} {ac[2]}</p>
           {localTest?<><p className="mt-2 text-xs text-amber-800">Local simulation only — no real Coins or Premium. OnlineSportManagers is an optional rating.</p>
           {!sim.accepted?<div className="mt-4 rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm text-slate-800">{c.consent}</p><button type="button" onClick={()=>setSim(prev=>({...prev,accepted:true}))} className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold text-slate-950 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 sm:w-auto"><ThumbsUp size={19} aria-hidden="true"/>{c.accept}</button></div>:<p className="mt-3 text-sm text-green-700" role="status">{c.accepted}</p>}
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 text-sm">
-          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote&&ready?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">{c.suspended}</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">{c.accepted}</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">{c.consent}</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">{c.accept}</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">{c.retry}</p>}<div className="text-sm">{c.pending}: {remote.pendingCoins} Coins · {c.secured}: {remote.monthlyPaid} Coins · {c.daily}: {remote.completed.length} / 6</div></div>:<p className="mt-2 text-sm text-amber-800">{note}</p>}
+          <div>Test wallet<div className="font-semibold">{sim.wallet} Coins</div></div><div>Pending<div className="font-semibold">{sim.pendingCoins} Coins</div></div><div>Daily progress<div className="font-semibold">{sim.events.filter(e=>e.day===new Date(now).toISOString().slice(0,10)).length} / {PROVIDERS.length}</div></div><div>Limited Premium<div className="font-semibold">{sim.limitedPremiumDays} days</div></div></div></>:remote&&ready?<div className="mt-3 space-y-2">{remote.suspended?<p role="status" className="text-sm text-amber-800">{c.suspended}</p>:remote.enrolled?<p role="status" className="text-sm text-green-700">{c.accepted}</p>:<div className="rounded-xl border-2 border-yellow-400 bg-yellow-50 p-4"><p className="text-sm">{c.consent}</p><button type="button" disabled={remoteBusy} onClick={()=>void enrollRemote()} className="mt-3 min-h-12 w-full rounded-lg bg-yellow-400 px-5 py-3 text-base font-semibold disabled:opacity-50 sm:w-auto">{c.accept}</button></div>}{remoteError&&<p role="alert" className="text-sm text-red-700">{c.retry}</p>}<div className="text-sm">{ac[4]}: {remote.monthlyPaid} Coins · {c.daily}: {remote.completed.length} / 6</div></div>:<p className="mt-2 text-sm text-amber-800">{note}</p>}
           <div className="mt-4 grid grid-cols-7 gap-1">{[1,2,3,4,5,6,7].map(day=><div key={day} className={`rounded-lg border p-2 text-center text-xs ${(localTest?sim.cycle:remote?.cycle??0)>=day?'bg-green-100 border-green-300':'bg-slate-50'}`}>{c.day} {day}<div className="mt-1">{day===2||day===4?'+3':day===7?'+4':'—'}</div></div>)}</div>
-          <p className="mt-2 text-xs text-slate-600">{c.weekly}</p>
+          <p className="mt-2 text-xs text-slate-600">{ac[3]}</p>
           <div className="mt-4 text-sm">{c.monthly}: {localTest?sim.streak:remote?.streak??0} / 30 {c.days}</div>
           <div className="mt-1 h-2 rounded-full bg-slate-200"><div className="h-full rounded-full bg-yellow-500" style={{width:`${(localTest?sim.streak:remote?.streak??0)/30*100}%`}}/></div>
           <p className="mt-2 text-sm">{c.total}</p>
@@ -457,7 +577,7 @@ export default function CommunityVoteButton() {
             return <article key={name} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl border border-slate-200 px-4 py-3 shadow-sm sm:grid-cols-[auto_minmax(0,1fr)_minmax(120px,1fr)_minmax(95px,auto)_auto] ${unavailable?"bg-slate-100 opacity-60 grayscale":"bg-white"}`}>
               <SiteIcon url={url} name={name}/>
               <div className="min-w-0"><h3 className="font-semibold break-words">{name}</h3><div className="text-xs text-slate-600">{(votingInstructions[lang] || votingInstructions.en)[votingMode[name]==='direct'?0:votingMode[name]==='listing'?2:1]}</div><div className="text-xs text-slate-500">{unavailable?(name==='Web Game Charts'?publication[0]:publication[1]):ratingOnly?<>{publication[3]} · {selfConfirmation[lang]||selfConfirmation.en}{optional?.confirmed_at&&<div>{rc[1]}: {new Date(optional.confirmed_at).toLocaleDateString(i18n.language)}</div>}</>:localTest ? "Local test · one completion per UTC day" : provider?.self_claim_allowed ? (selfConfirmation[lang]||selfConfirmation.en) : d[4]}</div></div>
-              {rowCompleted?<VoteCompleted label={ratingOnly?rc[0]:c.completed} thanks={cc[0]} next={completionNext}/>:unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<div className="col-start-3 row-start-1 sm:col-start-4 sm:col-span-2 sm:justify-self-end">{optionalPending?<button type="button" disabled={remoteBusy||now<Date.parse(optional?.claim_after??'')} onClick={()=>void confirmOptional()} className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-50 ${now<Date.parse(optional?.claim_after??'')?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now<Date.parse(optional?.claim_after??'')?Math.ceil((Date.parse(optional?.claim_after??'')-now)/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:<button type="button" disabled={remoteBusy||(!localTest&&!remote)} onClick={()=>void startOptional(url)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm text-slate-950 hover:bg-yellow-300 disabled:opacity-50">{c.start}</button>}</div>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>setSim(prev=>claimSimulation(prev,name,Date.now()))} className={`rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${now-sim.pending[name]<30000?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:simulationOnly?<button type="button" disabled={!sim.accepted} onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={e=>{if(!sim.accepted){e.preventDefault();return}const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">{d[5]}<ExternalLink size={15}/></a>}</div> : active?<div className="col-start-3 row-start-1 space-y-1 sm:col-start-5">{validIntent?<button type="button" disabled={remoteBusy||now<Date.parse(intent.claim_after)} onClick={()=>void claimRemote(name)} className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-50 ${now<Date.parse(intent.claim_after)?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now<Date.parse(intent.claim_after)?Math.ceil((Date.parse(intent.claim_after)-now)/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:<button type="button" disabled={remoteBusy} onClick={()=>{window.open(url,'_blank','noopener,noreferrer');void startRemote(name)}} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm disabled:opacity-50">{c.start}</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
+              {rowCompleted?<VoteCompleted label={ratingOnly?rc[0]:c.completed} thanks={cc[0]} next={completionNext}/>:unavailable?<button type="button" disabled className="col-start-3 row-start-1 rounded-lg bg-slate-200 px-3 py-2 text-sm text-slate-500 sm:col-start-5">{publication[2]}</button>:ratingOnly?<div className="col-start-3 row-start-1 sm:col-start-4 sm:col-span-2 sm:justify-self-end">{optionalPending?<button type="button" disabled={remoteBusy||now<Date.parse(optional?.claim_after??'')} onClick={()=>void confirmOptional()} className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-50 ${now<Date.parse(optional?.claim_after??'')?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now<Date.parse(optional?.claim_after??'')?Math.ceil((Date.parse(optional?.claim_after??'')-now)/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:<button type="button" disabled={remoteBusy||(!localTest&&!remote)} onClick={()=>void startOptional(url)} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm text-slate-950 hover:bg-yellow-300 disabled:opacity-50">{c.start}</button>}</div>:localTest ? <div className="col-start-3 row-start-1 sm:col-start-5">{sim.pending[name]!==undefined&&now-sim.pending[name]<1800000?<button type="button" disabled={now-sim.pending[name]<30000} onClick={()=>claimLocal(name)} className={`rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-50 ${now-sim.pending[name]<30000?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now-sim.pending[name]<30000?Math.ceil((30000-now+sim.pending[name])/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:simulationOnly?<button type="button" disabled={!sim.accepted} onClick={()=>setSim(prev=>startSimulation(prev,name,Date.now()))} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">Simulate vote</button>:<a href={url} target="_blank" rel="noopener" onClick={e=>{if(!sim.accepted){e.preventDefault();return}const time=Date.now();setNow(time);setSim(prev=>startSimulation(prev,name,time))}} className="inline-flex items-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold">{d[5]}<ExternalLink size={15}/></a>}</div> : active?<div className="col-start-3 row-start-1 space-y-1 sm:col-start-5">{validIntent?<button type="button" disabled={remoteBusy||now<Date.parse(intent.claim_after)} onClick={()=>void claimRemote(name)} className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-50 ${now<Date.parse(intent.claim_after)?'bg-yellow-400 text-slate-950':'bg-green-600 text-white hover:bg-green-700'}`}>{now<Date.parse(intent.claim_after)?Math.ceil((Date.parse(intent.claim_after)-now)/1000)+'s':<span className="inline-flex items-center gap-1.5"><Check size={17}/>{c.confirm}</span>}</button>:<button type="button" disabled={remoteBusy} onClick={()=>{window.open(url,'_blank','noopener,noreferrer');void startRemote(name)}} className="rounded-lg bg-yellow-400 px-3 py-2 text-sm disabled:opacity-50">{c.start}</button>}</div> : <a href={url} target="_blank" rel="noopener" className="col-start-3 row-start-1 flex items-center justify-center gap-2 rounded-lg bg-yellow-400 px-3 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 sm:col-start-5"><span>{d[5]}</span><ExternalLink size={15}/></a>}
               <div className="col-start-2 text-xs text-slate-600 sm:col-start-3 sm:row-start-1"><span className="inline-flex items-center gap-1"><Clock size={14}/>{!unavailable&&!ratingOnly?c.dailyLimit:ratingOnly?c.cooldown:d[1]}</span>{!unavailable&&!ratingOnly?<div className="mt-1">{c.cooldown}</div>:null}</div>
               {!ratingOnly&&!rowCompleted&&<div className="col-start-3 text-right sm:col-start-4 sm:row-start-1"><div className="text-xs text-slate-600">{d[0]}</div><div className="text-sm font-semibold text-amber-800">{unavailable?'—':'Challenge'}</div></div>}
             </article>
@@ -465,6 +585,9 @@ export default function CommunityVoteButton() {
         </div>
         {localTest&&<section className="rounded-xl border bg-white p-4"><h3 className="font-semibold">Simulated challenge history</h3>{sim.history.slice().reverse().map((e,i)=><p key={i} className="border-t py-2 text-sm">{e.day} · {e.message}</p>)}{sim.events.slice().reverse().map(e=><div key={e.provider+e.day} className="flex justify-between border-t py-2 text-sm"><span>{e.provider} · {e.day}</span><span>Self-confirmed test</span></div>)}</section>}
       </div>
+    </dialog>
+    <dialog ref={rewardDialog} onClose={()=>setAchievements(prev=>prev.slice(1))} aria-labelledby="vote-achievement-title" className="m-auto w-[min(92vw,28rem)] rounded-2xl bg-white p-6 text-center text-slate-900 shadow-2xl backdrop:bg-black/65">
+      {achievement&&<div className="space-y-4"><div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-yellow-100 text-amber-700"><Trophy size={34} aria-hidden="true"/></div><h2 id="vote-achievement-title" className="text-2xl font-semibold">{ac[0]}</h2><p className="text-sm text-slate-600">{c.heading} · {c.day} {achievement.milestone}</p><p className="text-3xl font-semibold text-amber-700">+{achievement.coins} Coins</p><p>{achievement.test?ac[7]:ac[1]}</p>{achievement.milestone===30&&<p className="text-sm font-medium">{ac[5]}</p>}<button autoFocus type="button" className="w-full rounded-lg bg-slate-900 px-4 py-3 font-semibold text-white" onClick={()=>rewardDialog.current?.close()}>{ac[6]}</button></div>}
     </dialog>
   </>
 }
