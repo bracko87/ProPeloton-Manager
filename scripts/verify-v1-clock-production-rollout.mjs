@@ -31,14 +31,14 @@ for (const file of ['runMountainExperimentalEngineV1.ts', 'runBreakawayExperimen
 }
 assert.ok(safe.includes(`const PROSPECTIVE_CLOCK_SOURCE_COMMIT = "${sha}";`))
 // New baseline runs use the physical-point fork; older checkpoints keep their
-// immutable clock pin and original lane. The pilot lanes are still unchanged.
+// immutable clock pin and original lane. New specialist stages use their own corrected pin.
 const pointCrossingSha = '10aa4634882d0c8619a65c03595b960bde1c3996'
 assert.ok(safe.includes(`const POINT_CROSSING_SOURCE_COMMIT = "${pointCrossingSha}";`))
 assert.ok(safe.includes(`${pointCrossingSha}/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts`))
-assert.match(safe, /selectedCore=savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
-assert.match(safe, /const effectiveSourceCommit = step === 0\s*\? engineLaneV1 === "baseline_universal" \? POINT_CROSSING_SOURCE_COMMIT : PROSPECTIVE_CLOCK_SOURCE_COMMIT\s*:\s*text\(checkpoint\.selectedEngineSourceCommit\)/)
-assert.match(safe, /usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT/)
-assert.match(safe, /pointCrossingBaselineCore\.buildUniversalIntermediatePointPlan\([^;]+groupsAtKm\)/)
+assert.match(safe, /savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
+assert.match(safe, /const effectiveSourceCommit = step === 0\s*\? engineLaneV1 === "baseline_universal" \? POINT_CROSSING_SOURCE_COMMIT : PILOT_POINT_CROSSING_SOURCE_COMMIT\s*:\s*text\(checkpoint\.selectedEngineSourceCommit\)/)
+assert.match(safe, /usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT \|\| effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT/)
+assert.match(safe, /\(selectedCore as typeof pointCrossingBaselineCore\)\.buildUniversalIntermediatePointPlan\([^;]+groupsAtKm\)/)
 assert.match(safe, /provisionalIntermediatePointBattles:correctedPointBattles/)
 assert.match(safe, /provisionalIntermediatePointFinalization:correctedPointFinalization/)
 // Historical in-flight stages must continue on their original, immutable engine.
@@ -50,7 +50,15 @@ for (const oldSha of [
 assert.match(safe, /savedEngineSourceCommit === FLAT_BASELINE_SOURCE_COMMIT/)
 assert.match(safe, /savedEngineSourceCommit === OPTIMIZED_MOUNTAIN_SOURCE_COMMIT/)
 assert.match(safe, /savedEngineSourceCommit === CALIBRATED_ROAD_SOURCE_COMMIT/)
-assert.ok(safe.includes('PROSPECTIVE_CLOCK_SOURCE_COMMIT, OPTIMIZED_MOUNTAIN_SOURCE_COMMIT, PREVIOUS_OPTIMIZED_MOUNTAIN_SOURCE_COMMIT'))
-assert.ok(safe.includes('CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT'))
+assert.ok(safe.includes('PILOT_POINT_CROSSING_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, OPTIMIZED_MOUNTAIN_SOURCE_COMMIT, PREVIOUS_OPTIMIZED_MOUNTAIN_SOURCE_COMMIT'))
+assert.ok(safe.includes('CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, PILOT_POINT_CROSSING_SOURCE_COMMIT'))
 assert.ok(pass1.includes('878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/buildProductionRaceInputScenarioV1.ts'))
+const pilotCrossingSha = '8decec6c4b7d1faf8045933a8086d2d27f8f38f3'
+assert.ok(safe.includes(`const PILOT_POINT_CROSSING_SOURCE_COMMIT = "${pilotCrossingSha}";`))
+for (const [core,file] of [['pointCrossingMountainCore','runMountainExperimentalEngineV1.ts'],['pointCrossingBreakawayCore','runBreakawayExperimentalEngineV1.ts']]) {
+  assert.ok(safe.includes(`import * as ${core} from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/${pilotCrossingSha}/src/universal-race-engine/${file}";`))
+}
+assert.match(safe, /savedEngineSourceCommit === PILOT_POINT_CROSSING_SOURCE_COMMIT && engineLaneV1 === "baseline_universal"/)
+assert.match(safe, /selectedCore=savedEngineSourceCommit === PILOT_POINT_CROSSING_SOURCE_COMMIT\s*\? \(engineLaneV1 === "experimental_breakaway_v1" \? pointCrossingBreakawayCore : pointCrossingMountainCore\)/)
+assert.match(safe, /physicalPointCrossingSourceCommit:effectiveSourceCommit/)
 console.log('PASS safe-resume prospective-only switch, historical recovery, pass1 unchanged')
