@@ -1,5 +1,6 @@
 -- FBT-001: candidate race-night recovery calibration. Not yet deployed.
--- Apply only after full race lifecycle and long-tour validation. No historical writes.
+-- Apply only after full race lifecycle and SQL integration validation. No historical writes.
+-- Cutover is the current in-game date; older race nights retain the old formula.
 begin;
 set local lock_timeout='5s';
 -- Reject deployment against a changed baseline.
@@ -23,6 +24,24 @@ as $curve$
 $curve$;
 revoke all on function private.race_night_recovery_points_v2(numeric,numeric,numeric) from public,anon,authenticated;
 grant execute on function private.race_night_recovery_points_v2(numeric,numeric,numeric) to service_role;
+-- Store the effective in-game day, not the real-world deployment date.
+create table private.race_night_recovery_cutover_v2 (
+ singleton boolean primary key default true check(singleton),
+ effective_game_date date not null
+);
+revoke all on private.race_night_recovery_cutover_v2 from public,anon,authenticated;
+insert into private.race_night_recovery_cutover_v2(singleton,effective_game_date)
+ values(true,public.get_current_game_date_date());
+create function private.race_night_recovery_for_date_v2(p_date date,p_fatigue numeric,p_recovery numeric,p_morale numeric)
+returns integer language sql stable security invoker set search_path=''
+as $dated$
+ select case when p_date >= (select effective_game_date from private.race_night_recovery_cutover_v2 where singleton)
+ then private.race_night_recovery_points_v2(p_fatigue,p_recovery,p_morale)
+ else greatest(3,round(4+least(greatest(coalesce(p_recovery,50),0),100)*0.07+
+     case when coalesce(p_morale,50)>=80 then 1 when coalesce(p_morale,50)<40 then -1 else 0 end)::integer) end
+$dated$;
+revoke all on function private.race_night_recovery_for_date_v2(date,numeric,numeric,numeric) from public,anon,authenticated;
+
 CREATE OR REPLACE FUNCTION public.process_daily_fatigue()
  RETURNS void
  LANGUAGE plpgsql
@@ -228,15 +247,10 @@ begin
     v_rested := v_total_load = 0;
     v_training_camp_today := r.activity_type = 'training_camp';
 
-    -- The universal engine's authoritative post-stage seed uses
-    -- max(3, round(4 + recovery*0.07 + morale_adjustment)).
-    -- The former 6 + recovery*0.10 overnight processor recovered 12-15
-    -- points immediately after most races, undoing 12-16-point stage loads
-    -- and allowing repeated breakaways to remain at 2-8 fatigue.
-    -- Use a fatigue-sensitive race-night curve, preserving legacy
-    -- rest/training/camp recovery and all approved staff/health modifiers.
+    -- Apply the dated race-night recovery curve only to authoritative race days.
+    -- Keep rest/training/camp and approved staff/health modifiers unchanged.
     if coalesce(r.authoritative_race_fatigue_applied, false) then
-      v_daily_recovery := private.race_night_recovery_points_v2(r.fatigue, r.recovery_stat, r.morale_value);
+      v_daily_recovery := private.race_night_recovery_for_date_v2(v_processed_date, r.fatigue, r.recovery_stat, r.morale_value);
     else
       v_daily_recovery := round(
         6
@@ -607,7 +621,7 @@ begin
 
     v_rec_stat:=coalesce((v_row->>'recovery')::numeric,50);
     v_morale:=coalesce((v_row->>'morale')::numeric,50);
-    v_recovery_points:=private.race_night_recovery_points_v2(v_prev_end::integer,v_rec_stat,v_morale)+coalesce(v_activity_bonus,0)+coalesce(v_doctor_bonus,0);
+    v_recovery_points:=private.race_night_recovery_for_date_v2(v_prev.stage_date,v_prev_end::integer,v_rec_stat,v_morale)+coalesce(v_activity_bonus,0)+coalesce(v_doctor_bonus,0);
 
     if coalesce(public.team_residential_campus_active_v1(v_club_id),false)
        and exists (select 1 from public.clubs c
@@ -617,7 +631,7 @@ begin
 
     v_travel_delta:=coalesce((v_travel_map->>v_rider_id::text)::integer,0);
     v_seed:=greatest(0,least(100,
-      v_prev_end::integer-v_recovery_points+greatest(0,v_travel_delta)));
+      greatest(0,v_prev_end::integer-v_recovery_points)+greatest(0,v_travel_delta)));
     v_original_fatigue:=coalesce((v_row->>'fatigue_before_stage')::numeric,
                                   (v_row->>'fatigue')::numeric,0);
     v_original_stamina:=coalesce((v_row->>'start_stamina')::numeric,
@@ -634,6 +648,7 @@ begin
   return jsonb_set(p_payload,'{rider_inputs}',v_output,false)
     ||jsonb_build_object('late_stage_recovery_audit',jsonb_build_object(
       'rule','previous_stage_post_tick_recovery_v2',
+      'recovery_curve',case when v_prev.stage_date >= (select effective_game_date from private.race_night_recovery_cutover_v2 where singleton) then 'fatigue_sensitive_v2' else 'legacy_v1' end,
       'previous_stage_id',v_prev.stage_id,
       'previous_stage_published_at',v_prev.published_at,
       'daily_receipt_at',v_receipt_at,
