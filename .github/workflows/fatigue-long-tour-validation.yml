@@ -5,6 +5,7 @@ on:
       - 'docs/fatigue-long-tour-balance-review.sql'
       - 'src/lib/server/fatigueLongTourCalibration.mjs'
       - 'tests/fatigueLongTourCalibration.test.mjs'
+      - 'tests/sql/fatigueLongTour*.sql'
       - 'src/universal-race-engine/fatigueLongTourLifecycle.test.ts'
       - '.github/workflows/fatigue-long-tour-validation.yml'
   workflow_dispatch:
@@ -29,3 +30,34 @@ jobs:
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/fatigueLongTourLifecycle.test.ts --reporter=verbose
       - name: Build application
         run: npm run build
+  sql-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: local_fixture_only
+          POSTGRES_DB: fatigue_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d fatigue_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: local_fixture_only
+      PGDATABASE: fatigue_fixture
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install original production functions into disposable PostgreSQL fixture
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/sql/fatigueLongTourFixture.sql
+      - name: Apply exact guarded candidate migration
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/fatigue-long-tour-balance-review.sql
+      - name: Exercise actual SQL paths, cutover and idempotency
+        run: psql -X -v ON_ERROR_STOP=1 -f tests/sql/fatigueLongTourIntegration.sql
