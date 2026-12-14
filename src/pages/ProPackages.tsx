@@ -414,6 +414,11 @@ function describeCoinTransaction(reason: string, payload: any) {
   if (reason === 'purchase' && packageCode) {
     return appI18n.t('transactions.purchase', { ns: 'proPackages', code: packageCode })
   }
+  if (reason === 'community_vote_reward') {
+    const labels: Record<string, string> = {"en":"Voting Challenge Reward","de":"Abstimmungs-Challenge-Belohnung","sr":"Nagrada za izazov glasanja","hr":"Nagrada za izazov glasanja","es":"Recompensa del desafío de votación","it":"Ricompensa della sfida di voto","fr":"Récompense du défi de vote","ru":"Награда за испытание голосования"}
+    const lang = (appI18n.resolvedLanguage || appI18n.language || 'en').toLowerCase().split('-')[0]
+    return labels[lang] || labels.en
+  }
   if (reason === 'daily_charge') return appI18n.t('transactions.dailyCharge', { ns: 'proPackages' })
   if (reason === 'daily_gameplay_unlock') return appI18n.t('transactions.dailyUnlock', { ns: 'proPackages' })
   if (reason === 'referral_reward') return appI18n.t('transactions.referral', { ns: 'proPackages' })
