@@ -5,6 +5,7 @@ on:
       - 'docs/fatigue-long-tour-balance-review.sql'
       - 'src/lib/server/fatigueLongTourCalibration.mjs'
       - 'tests/fatigueLongTourCalibration.test.mjs'
+      - 'src/universal-race-engine/fatigueLongTourLifecycle.test.ts'
       - '.github/workflows/fatigue-long-tour-validation.yml'
   workflow_dispatch:
 permissions:
@@ -24,5 +25,7 @@ jobs:
         run: node --test tests/fatigueLongTourCalibration.test.mjs
       - name: Verify unchanged full-engine three-day lifecycle
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=dot -t "runs the committed World Nations three-day TypeScript race-engine lifecycle"
+      - name: Simulate physical engine with fatigue carried across 23 and 30 calendar days
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/fatigueLongTourLifecycle.test.ts --reporter=verbose
       - name: Build application
         run: npm run build
