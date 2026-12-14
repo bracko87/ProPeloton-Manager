@@ -6,6 +6,8 @@ import * as pointCrossingBaselineCore from "https://raw.githubusercontent.com/br
 import * as clockFixedFlatBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/70553d2334f057f796d50a2bfa6ad5fec4da3da2/src/universal-race-engine/runRaceEngineReplayCpuOptimizedBreakawayTierPilotV1.ts";
 import * as clockFixedMountainCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/92de26698126e646f6ecc4ae74455bfc831e66c2/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
 import * as clockFixedBreakawayCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/92de26698126e646f6ecc4ae74455bfc831e66c2/src/universal-race-engine/runBreakawayExperimentalEngineV1.ts";
+import * as pointCrossingMountainCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/8decec6c4b7d1faf8045933a8086d2d27f8f38f3/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
+import * as pointCrossingBreakawayCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/8decec6c4b7d1faf8045933a8086d2d27f8f38f3/src/universal-race-engine/runBreakawayExperimentalEngineV1.ts";
 import * as acceptedCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/runRaceEngine.ts";
 import * as calibratedBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/726682eaf58385c4d60a9b664d2b9696b8cfc1a0/src/universal-race-engine/runRaceEngine.ts";
 import * as correctedFlatBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/8db593c61bfe0193d281a116a0028d47b54dfee7/src/universal-race-engine/runRaceEngine.ts";
@@ -70,8 +72,9 @@ type JsonObject = Record<string, unknown>;
 const CONTRACT = "universal_race_checkpointed_safe_mode_v2";
 const SOURCE_COMMIT = "878aa8ae0db95d97fa5385513d2c1394e3a791a2";
 const PROSPECTIVE_CLOCK_SOURCE_COMMIT = "92de26698126e646f6ecc4ae74455bfc831e66c2";
-// New baseline runs only. The previous checkpoint source stays frozen.
+// New runs use lane-specific physical scoring. Previous checkpoint sources stay frozen.
 const POINT_CROSSING_SOURCE_COMMIT = "10aa4634882d0c8619a65c03595b960bde1c3996";
+const PILOT_POINT_CROSSING_SOURCE_COMMIT = "8decec6c4b7d1faf8045933a8086d2d27f8f38f3";
 const OPTIMIZED_MOUNTAIN_SOURCE_COMMIT = "ef5f0d4f2a91be80834140fbda977b5da614908b";
 const PREVIOUS_OPTIMIZED_MOUNTAIN_SOURCE_COMMIT = "726682eaf58385c4d60a9b664d2b9696b8cfc1a0";
 const CALIBRATED_ROAD_SOURCE_COMMIT = "726682eaf58385c4d60a9b664d2b9696b8cfc1a0";
@@ -620,8 +623,8 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     engineLaneV1=isBreakawayOfficialPilotStageV1(input.stage)
       ? "experimental_breakaway_v1" : selectMountainEngineLaneV1(input.stage);
     selectedCore=engineLaneV1 === "experimental_breakaway_v1"
-      ? clockFixedBreakawayCore : engineLaneV1 === "experimental_mountain_v1"
-      ? clockFixedMountainCore : pointCrossingBaselineCore;
+      ? pointCrossingBreakawayCore : engineLaneV1 === "experimental_mountain_v1"
+      ? pointCrossingMountainCore : pointCrossingBaselineCore;
     phase9Modifiers=selectedCore.buildUniversalPhase9ModifierSummary(input);
     calculationInput=selectedCore.applyUniversalPhase9ModifiersToInput(input,phase9Modifiers);
   } else {
@@ -644,7 +647,12 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     if (savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT && engineLaneV1 !== "baseline_universal") {
       throw new Error("Point-crossing source pin is baseline-only.");
     }
-    selectedCore=savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT
+    if (savedEngineSourceCommit === PILOT_POINT_CROSSING_SOURCE_COMMIT && engineLaneV1 === "baseline_universal") {
+      throw new Error("Pilot point-crossing source pin requires a specialist lane.");
+    }
+    selectedCore=savedEngineSourceCommit === PILOT_POINT_CROSSING_SOURCE_COMMIT
+      ? (engineLaneV1 === "experimental_breakaway_v1" ? pointCrossingBreakawayCore : pointCrossingMountainCore)
+      : savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT
       ? pointCrossingBaselineCore
       : savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT
       ? (engineLaneV1 === "experimental_breakaway_v1"
@@ -668,7 +676,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) &&
       (engineLaneV1 !== "experimental_mountain_v1" ||
        !isMountainEnginePilotStageV1(calculationInput.stage) ||
-       (step > 0 && ![PROSPECTIVE_CLOCK_SOURCE_COMMIT, OPTIMIZED_MOUNTAIN_SOURCE_COMMIT, PREVIOUS_OPTIMIZED_MOUNTAIN_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
+       (step > 0 && ![PILOT_POINT_CROSSING_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, OPTIMIZED_MOUNTAIN_SOURCE_COMMIT, PREVIOUS_OPTIMIZED_MOUNTAIN_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
     throw new Error("Mandatory October Mountain V2 pilot checkpoint engine/source mismatch.");
   }
   // Preserve the solver and its reviewed source across every checkpoint.
@@ -677,11 +685,11 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   }
   if (engineLaneV1 === "experimental_breakaway_v1" &&
       (!isBreakawayOfficialPilotStageV1(calculationInput.stage) ||
-       (step > 0 && !["e00c4e694c0629efa5b06497dd514b505b166934", CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
+       (step > 0 && !["e00c4e694c0629efa5b06497dd514b505b166934", CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, PILOT_POINT_CROSSING_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
     throw new Error("Breakaway V1 checkpoint stage/source mismatch.");
   }
   const effectiveSourceCommit = step === 0
-    ? engineLaneV1 === "baseline_universal" ? POINT_CROSSING_SOURCE_COMMIT : PROSPECTIVE_CLOCK_SOURCE_COMMIT
+    ? engineLaneV1 === "baseline_universal" ? POINT_CROSSING_SOURCE_COMMIT : PILOT_POINT_CROSSING_SOURCE_COMMIT
     : text(checkpoint.selectedEngineSourceCommit) || PREVIOUS_SOURCE_COMMIT;
   let next: JsonObject={...checkpoint};
 
@@ -755,7 +763,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     let correctedPointPlan=checkpoint.intermediatePointPlan;
     let correctedPointBattles=checkpoint.provisionalIntermediatePointBattles;
     let correctedPointFinalization=checkpoint.provisionalIntermediatePointFinalization;
-    const usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT;
+    const usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT || effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT;
     const replayArgs=[
       calculationInput,
       checkpoint.riderReadiness as any,
@@ -767,10 +775,10 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       checkpoint.baseFinishResolution as any,
     ] as const;
     const builtBaseReplayTimeline=usePhysicalPointCrossings
-      ? pointCrossingBaselineCore.buildUniversalReplayTimeline(...replayArgs, (groupsAtKm) => {
-          const plan=pointCrossingBaselineCore.buildUniversalIntermediatePointPlan(calculationInput,checkpoint.roadCommandResolution as any,checkpoint.roadRaceResolution as any,groupsAtKm);
-          const battles=pointCrossingBaselineCore.buildUniversalIntermediatePointBattles(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadRaceResolution as any,plan);
-          const finalization=pointCrossingBaselineCore.buildUniversalIntermediatePointFinalization(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadCommandResolution as any,plan,battles);
+      ? (selectedCore as typeof pointCrossingBaselineCore).buildUniversalReplayTimeline(...replayArgs, (groupsAtKm) => {
+          const plan=(selectedCore as typeof pointCrossingBaselineCore).buildUniversalIntermediatePointPlan(calculationInput,checkpoint.roadCommandResolution as any,checkpoint.roadRaceResolution as any,groupsAtKm);
+          const battles=selectedCore.buildUniversalIntermediatePointBattles(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadRaceResolution as any,plan);
+          const finalization=selectedCore.buildUniversalIntermediatePointFinalization(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadCommandResolution as any,plan,battles);
           correctedPointPlan=plan;
           correctedPointBattles=battles;
           correctedPointFinalization=finalization;
@@ -809,7 +817,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         intermediatePointPlan:correctedPointPlan,
         provisionalIntermediatePointBattles:correctedPointBattles,
         provisionalIntermediatePointFinalization:correctedPointFinalization,
-        physicalPointCrossingSourceCommit:POINT_CROSSING_SOURCE_COMMIT,
+        physicalPointCrossingSourceCommit:effectiveSourceCommit,
       } : {}),
       ...(venetoLegacyReplayRecovery ? {
         legacyReplayOptimizationSourceCommit: "643039a7e78b814c62499eb3a84ed38b2d138e73",
