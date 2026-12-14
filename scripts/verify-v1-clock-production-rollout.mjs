@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 const sha = '92de26698126e646f6ecc4ae74455bfc831e66c2'
 const url = (file) => `https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/${sha}/src/universal-race-engine/${file}`
+const directPin = 'f86091cd650f33c1cacb8e62eb8953bafd4f9f27'
+const directUrl = (file) => `https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/${directPin}/src/universal-race-engine/${file}`
 const read = (slug) => readFileSync(`supabase/functions/${slug}/index.ts`, 'utf8')
 const runner = read('universal-race-stage-runner')
 const pass2 = read('universal-race-stage-pass2-resume')
@@ -9,12 +11,14 @@ const safe = read('universal-race-stage-safe-resume')
 const pass1 = read('universal-race-stage-pass1-resume')
 
 for (const [name, source] of [['runner', runner], ['pass2', pass2]]) {
-  assert.ok(source.includes(url('runRaceEngine.ts')))
-  assert.ok(source.includes(url('runMountainExperimentalEngineV1.ts')))
-  assert.ok(source.includes(url('runBreakawayExperimentalEngineV1.ts')))
-  assert.ok(source.includes(`const SOURCE_COMMIT = "${sha}";`))
-  assert.ok(source.includes(`const FLAT_BASELINE_SOURCE_COMMIT = "${sha}";`))
-  assert.ok(source.includes(`const MOUNTAIN_PILOT_SOURCE_COMMIT = "${sha}";`))
+  assert.ok(source.includes(directUrl('runRaceEngineDirectWorkerPointCrossingV1.ts')))
+  assert.ok(source.includes(directUrl('runMountainExperimentalEngineV1.ts')))
+  assert.ok(source.includes(directUrl('runBreakawayExperimentalEngineV1.ts')))
+  assert.ok(source.includes(`const SOURCE_COMMIT = "${directPin}";`))
+  assert.ok(source.includes(`const FLAT_BASELINE_SOURCE_COMMIT = "${directPin}";`))
+  assert.ok(source.includes(`const MOUNTAIN_PILOT_SOURCE_COMMIT = "${directPin}";`))
+  assert.ok(source.includes(directUrl(name === 'runner' ? 'runRaceEngineRunnerFallbackPointCrossingV1.ts' : 'runRaceEnginePass2FallbackPointCrossingV1.ts')))
+  assert.ok(source.includes(`const FALLBACK_SOURCE_COMMIT = "${directPin}";`))
   assert.match(source, name === 'runner'
     ? /Mandatory Breakaway V1 pilot cannot publish baseline fallback/
     : /Mandatory Breakaway V1 pilot cannot use sporting fallback/)
