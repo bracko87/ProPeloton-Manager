@@ -376,7 +376,8 @@ function createExpandedFieldInput(riderCount = 26): UniversalRaceEngineInput {
 describe('FBT full-engine long-tour release gate',()=>{
  for(const [calendarDays,restDays] of [[23,[8,16]],[30,[10,20]]] as const){
   it(`carries actual stage effort through a ${calendarDays}-day tour`,()=>{
-   const base=createExpandedFieldInput(12)
+   const mixed=process.env.FBT_MIXED_FIELD==='1'
+   const base=createExpandedFieldInput(mixed?72:12)
    const raceId='fbt-offline-'+calendarDays
    const fatigue=new Map(base.riders.map(r=>[r.riderId,0]))
    const eliminated=new Set<string>()
@@ -390,17 +391,19 @@ describe('FBT full-engine long-tour release gate',()=>{
      continue
     }
     const stageId=raceId+'-stage-'+(++stageNumber)
-    const hilly=stageNumber%3===0
-    const distance=hilly?180:140
+    const mountain=mixed&&stageNumber%5===0
+    const hilly=!mountain&&stageNumber%3===0
+    const distance=mountain?165:hilly?180:140
     const input:UniversalRaceEngineInput={
      ...base,
      engine:{...base.engine,deterministicSeed:stageId},
      race:{raceId,raceType:'stage_race',stageCount:calendarDays-restDays.length},
      stage:{...base.stage,raceId,stageId,stageNumber,distanceKm:distance,
-      terrainType:hilly?'hilly':'flat',profileType:hilly?'puncheur':'sprinter',
-      elevationGainM:hilly?1500:500,
-      terrainPercentages:hilly?{flat:35,hilly:60,mountain:5,cobbled:0}:base.stage.terrainPercentages,
-      profilePoints:hilly?[{km:0,elevationM:100},{km:distance*.25,elevationM:350},{km:distance*.5,elevationM:110},{km:distance*.75,elevationM:380},{km:distance,elevationM:100}]:[{km:0,elevationM:10},{km:distance*.5,elevationM:120},{km:distance,elevationM:15}]},
+      terrainType:mountain?'mountain':hilly?'hilly':'flat',profileType:mountain?'climber':hilly?'puncheur':'sprinter',
+      finishType:mountain?'summit_finish':'flat_finish',summitFinish:mountain,
+      elevationGainM:mountain?3200:hilly?1500:500,
+      terrainPercentages:mountain?{flat:15,hilly:20,mountain:65,cobbled:0}:hilly?{flat:35,hilly:60,mountain:5,cobbled:0}:base.stage.terrainPercentages,
+      profilePoints:mountain?[{km:0,elevationM:200},{km:distance*.15,elevationM:400},{km:distance*.35,elevationM:1600},{km:distance*.50,elevationM:400},{km:distance*.68,elevationM:1700},{km:distance*.82,elevationM:700},{km:distance,elevationM:2100}]:hilly?[{km:0,elevationM:100},{km:distance*.25,elevationM:350},{km:distance*.5,elevationM:110},{km:distance*.75,elevationM:380},{km:distance,elevationM:100}]:[{km:0,elevationM:10},{km:distance*.5,elevationM:120},{km:distance,elevationM:15}]},
      points:base.points.map(p=>({...p,stageId,kmFromStart:p.kmFromStart/120*distance})),
      riders:base.riders.map(r=>{
       const f=fatigue.get(r.riderId)!
@@ -431,7 +434,7 @@ describe('FBT full-engine long-tour release gate',()=>{
     audit.push({day,stageNumber,remaining:base.riders.length-eliminated.size,meanFatigue:[...fatigue.entries()].filter(([id])=>!eliminated.has(id)).reduce((sum,[,f])=>sum+f,0)/Math.max(1,base.riders.length-eliminated.size)})
     expect(result.finishResolution.winnerRiderId,stageId).toBeTruthy()
    }
-   console.info('FBT_LONG_TOUR',JSON.stringify({calendarDays,protectedPeak,audit,eliminated:[...eliminated]}))
+   console.info('FBT_LONG_TOUR',JSON.stringify({calendarDays,fieldSize:base.riders.length,mixed,protectedPeak,audit,eliminated:[...eliminated]}))
    expect(stageNumber).toBe(calendarDays-restDays.length)
    // Do not exempt riders from ordinary abandonment/time-limit rules.
    expect(protectedIds.filter(id=>!eliminated.has(id)).length).toBeGreaterThanOrEqual(Math.ceil(protectedIds.length*.6))
