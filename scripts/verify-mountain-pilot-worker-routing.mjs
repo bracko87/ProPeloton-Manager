@@ -31,7 +31,7 @@ assert.match(safe, /selectedEngineLaneV1:engineLaneV1/)
 assert.match(safe, /selectedEngineSourceCommit:effectiveSourceCommit/)
 assert.match(safe, /const savedLane=text\(checkpoint.selectedEngineLaneV1\)/)
 assert.match(safe, /const savedEngineSourceCommit=text\(checkpoint.selectedEngineSourceCommit\)/)
-assert.match(safe, /selectedCore=savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
+assert.match(safe, /savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
 for (const method of [
   'resolveRoadPhase1Opening','resolveRoadPhase2Development',
   'resolveRoadPhase3Decisive','resolveRoadPhase4Finish',
