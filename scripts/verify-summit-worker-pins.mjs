@@ -7,6 +7,7 @@ import { join } from 'node:path'
 
 const ROOT = process.cwd()
 const RELEASE_SHA = '878aa8ae0db95d97fa5385513d2c1394e3a791a2'
+const DIRECT_POINT_CROSSING_SHA = 'f86091cd650f33c1cacb8e62eb8953bafd4f9f27'
 const CLOCK_SHA = '92de26698126e646f6ecc4ae74455bfc831e66c2'
 // Stage selection was independently released and deliberately pins its own reviewed SHA.
 const SELECTOR_SHA = '7bb8cffa1631077d893f60ae0d10bbde3803b751'
@@ -40,7 +41,7 @@ for (const [name, requiredPrimaryModules] of workers) {
     join(ROOT, 'supabase/functions', name, 'index.ts'), 'utf8',
   )
   assert.ok(
-    source.includes(`const SOURCE_COMMIT = "${name === 'universal-race-stage-runner' || name === 'universal-race-stage-pass2-resume' ? CLOCK_SHA : RELEASE_SHA}"`),
+    source.includes(`const SOURCE_COMMIT = "${name === 'universal-race-stage-runner' || name === 'universal-race-stage-pass2-resume' ? DIRECT_POINT_CROSSING_SHA : RELEASE_SHA}"`),
     `${name}: source metadata does not match the summit release`,
   )
   for (const moduleName of requiredPrimaryModules) {
@@ -75,15 +76,16 @@ for (const [name, requiredPrimaryModules] of workers) {
     }
   }
   if (name === 'universal-race-stage-pass2-resume') {
-    assert.ok(source.includes('7e4299371f452e5d1d0a706e48fb083340362d11'), 'legacy fallback engine changed')
+    assert.ok(source.includes(`${prefix}${DIRECT_POINT_CROSSING_SHA}/src/universal-race-engine/runRaceEnginePass2FallbackPointCrossingV1.ts`), 'Missing exact pass2 scoring fork')
     assert.ok(source.includes('38fec7814395d77331ae255d1b9203edba0142c7'), 'legacy fallback adapter changed')
   }
   if (name === 'universal-race-stage-runner') {
-    assert.ok(source.includes('90fc6ce06197f4537b6088d30252b60025f39253'), 'legacy fallback changed')
+    assert.ok(source.includes(`${prefix}${DIRECT_POINT_CROSSING_SHA}/src/universal-race-engine/runRaceEngineRunnerFallbackPointCrossingV1.ts`), 'Missing exact runner scoring fork')
+    assert.ok(source.includes('90fc6ce06197f4537b6088d30252b60025f39253'), 'legacy fallback adapter changed')
   }
   if (name === 'universal-race-stage-runner' || name === 'universal-race-stage-pass2-resume') {
-    for (const file of ['runRaceEngine.ts', 'runMountainExperimentalEngineV1.ts', 'runBreakawayExperimentalEngineV1.ts']) {
-      assert.ok(source.includes(`${prefix}${CLOCK_SHA}/src/universal-race-engine/${file}`), `${name}: missing new V1 absolute clock in ${file}`)
+    for (const file of ['runRaceEngineDirectWorkerPointCrossingV1.ts', 'runMountainExperimentalEngineV1.ts', 'runBreakawayExperimentalEngineV1.ts']) {
+      assert.ok(source.includes(`${prefix}${DIRECT_POINT_CROSSING_SHA}/src/universal-race-engine/${file}`), `${name}: missing exact point crossing source in ${file}`)
     }
   }
   console.log(`PASS ${name}: pinned primary provenance and prospective clock source`)
