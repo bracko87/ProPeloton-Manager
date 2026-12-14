@@ -4,6 +4,9 @@ on:
     branches: ['fix/pol-kom-crossing-order']
 permissions:
   contents: read
+concurrency:
+  group: pol-010-isolated-validation
+  cancel-in-progress: true
 jobs:
   focused:
     runs-on: ubuntu-latest
@@ -44,4 +47,54 @@ jobs:
           node scripts/verify-mountain-pilot-worker-routing.mjs
       - name: Production build (local build only, no publishing)
         if: always()
+        run: npm run build
+  compare-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Compare legacy test failures against unchanged baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          baseline=40ca4370b570896c79c5eb2b5fc8505c34de1cc2
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=json --outputFile=/tmp/pol-candidate.json --pool=threads || true
+          git checkout --detach "$baseline"
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=json --outputFile=/tmp/pol-baseline.json --pool=threads || true
+          git checkout --detach "$candidate"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          const read = path => {
+            const report = JSON.parse(fs.readFileSync(path, 'utf8'))
+            const failed = report.testResults.flatMap(file => file.assertionResults || []).filter(t => t.status === 'failed').map(t => t.fullName)
+            return { total: report.numTotalTests, passed: report.numPassedTests, failed: report.numFailedTests, names: failed.sort() }
+          }
+          const base = read('/tmp/pol-baseline.json')
+          const next = read('/tmp/pol-candidate.json')
+          const introduced = next.names.filter(name => !base.names.includes(name))
+          const resolved = base.names.filter(name => !next.names.includes(name))
+          console.log(JSON.stringify({ baseline: base, candidate: next, introduced, resolved }, null, 2))
+          if (!base.total || !next.total || introduced.length || next.total < base.total) process.exitCode = 1
+          JS
+  footer-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ui/pol-005-persistent-game-footer
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Accepted footer production build only
         run: npm run build
