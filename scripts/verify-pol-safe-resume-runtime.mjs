@@ -62,7 +62,7 @@ function makeInput(f,lane,count){
 }
 async function steps(execute,input,from=0,to=8,serialized='{}',expectedPin){
   globalThis.__polTestInput=async()=>({input,scenario:false})
-  let saved=serialized, nextStep=from, chunks=[]
+  let saved=serialized, nextStep=from, chunks=[], submitted=null, completed=0
   const fake={rpc:async(name,a)=>{
     let data
     switch(name){
@@ -71,16 +71,46 @@ async function steps(execute,input,from=0,to=8,serialized='{}',expectedPin){
       case 'universal_race_stage_write_checkpoint_chunk_v1': assert.equal(a.p_chunk_index,chunks.length); chunks.push(a.p_chunk_text); data={status:'saved_chunk'}; break
       case 'universal_race_stage_finalize_checkpoint_chunks_v1': assert.equal(a.p_chunk_count,chunks.length); saved=chunks.join(''); chunks=[]; nextStep=a.p_next_step; data={status:'saved'}; break
       case 'universal_race_stage_prepare_checkpoint_shards_v1': data={status:'prepared'}; break
+      case 'universal_race_stage_submit_chunked_calculation_v1':
+        assert.equal(a.p_chunk_count,chunks.length)
+        assert.equal(submitted,null,'Duplicate publication')
+        submitted=JSON.parse(chunks.join('')); chunks=[]
+        assert.equal(submitted.universalResult.stageId,input.stage.stageId)
+        assert.equal(submitted.verification.primarySourceCommit,expectedPin)
+        data={status:'submitted'}; break
+      case 'universal_race_stage_complete_safe_mode_v2':
+        assert.ok(submitted,'Completed before submission'); completed++; data={status:'completed'}; break
       default: throw Error('Unexpected isolated RPC '+name)
     }
     return {data,error:null}
   }}
-  for(let step=from;step<=to;step++){
+  let invocations=0
+  for(let step=from;step<=to;step=nextStep){
+    assert.ok(++invocations<100,'Checkpoint did not progress')
     assert.equal(nextStep,step)
     const start=performance.now()
     const result=await execute(fake,{stage_id:input.stage.stageId,simulation_run_id:'pol-test',lease_token:'pol-test',step,checkpoint_text:saved})
+    if(step===10){
+      assert.equal(result.status,'completed')
+      assert.equal(completed,1)
+      assert.ok(submitted)
+      assert.equal(submitted.universalResult.stageId,input.stage.stageId)
+      assert.equal(submitted.universalResult.raceId,input.race.raceId)
+      assert.equal(submitted.calculationSurvival.sourceCommit,expectedPin)
+      const u=submitted.universalResult
+      assert.ok(u.replayTimeline.checkpoints.length>=2)
+      for(const battle of u.intermediatePointBattles.battles){
+        const marker=u.replayTimeline.checkpoints.find(f=>f.checkpointId.endsWith('|replay|point-'+battle.pointId))
+        if(!marker)continue
+        const event=marker.intermediateResults.find(e=>e.pointId===battle.pointId)
+        assert.ok(event,'Missing submitted replay award')
+        assert.deepEqual(event.rankings.map(r=>[r.riderId,r.rank,r.pointsAwarded]),battle.rankings.map(r=>[r.riderId,r.rank,r.pointsAwarded]))
+      }
+      console.log('PASS isolated complete output submission',JSON.stringify({lane:submitted.verification.engineLaneV1,riders:input.riders.length,bytes:Buffer.byteLength(JSON.stringify(submitted)),ms:Math.round(performance.now()-start)}))
+      return {saved,submitted}
+    }
     assert.equal(result.status,'step_completed')
-    assert.equal(nextStep,step+1)
+    assert.ok(nextStep===step+1 || step===9 && nextStep===9,'Unexpected step progression')
     const c=JSON.parse(saved)
     assert.equal(c.selectedEngineSourceCommit,expectedPin,'source switched on resume')
     if(step===7 && [correctedBase,correctedPilot].includes(expectedPin)){
@@ -124,8 +154,12 @@ try{
     console.log('PASS actual worker checkpoint steps 0-8 and unchanged old resume 5-7:',lane)
   }
   const heavy=makeInput(f,'baseline_universal',72)
-  await steps(current,heavy,0,8,'{}',correctedBase)
-  console.log('PASS 72-rider checkpoint serialization and scoring')
+  await steps(current,heavy,0,10,'{}',correctedBase)
+  console.log('PASS 72-rider checkpoint serialization, scoring and final submission')
+  for(const lane of ['baseline_universal','experimental_mountain_v1','experimental_breakaway_v1']){
+    const input=makeInput(f,lane,12)
+    await steps(current,input,0,10,'{}',lane==='baseline_universal'?correctedBase:correctedPilot)
+  }
 }finally{
   delete globalThis.__polTestInput
   rmSync(dir,{recursive:true,force:true})
