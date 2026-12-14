@@ -22,6 +22,7 @@ interface GameTimeRow {
 
 interface GameTimeProps {
   refreshIntervalMs?: number
+  persistent?: boolean
 }
 
 const MONTH_INDEX_BY_NAME: Record<string, number> = {
@@ -78,10 +79,13 @@ function formatTime(hour24: number, minute2: number): string {
 
 export default function Footer({
   refreshIntervalMs = 30000,
+  persistent = false,
 }: GameTimeProps): JSX.Element {
   const { t, i18n } = useTranslation(['navigation', 'calendar'])
   const [gameTime, setGameTime] = useState<GameTimeRow | null>(null)
   const [gameTimeUnavailable, setGameTimeUnavailable] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const navigationId = React.useId()
 
   function recordCrossGameClick(): void {
     void supabase.rpc('record_cross_game_referral_event_v1', {
@@ -180,59 +184,107 @@ export default function Footer({
     })
   }, [gameTime, gameTimeUnavailable, t])
 
+  const footerInfo = (
+    <div>
+      <div className="mt-1 text-xs text-black/70">
+        {t('navigation:footer.description')}
+      </div>
+
+      <div className="mt-2 text-xs text-black/70">
+        Also from our studio:{' '}
+        <a
+          href={TENNIS_LEGACY_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={recordCrossGameClick}
+          className="font-bold text-black underline decoration-black/30 underline-offset-2 hover:opacity-70"
+        >
+          Tennis Legacy: Rise to Glory ↗
+        </a>
+      </div>
+    </div>
+  )
+
+  const navigation = (
+    <nav
+      aria-label={t('navigation:footer.navigation')}
+      id={navigationId}
+      onClick={event => {
+        if ((event.target as Element).closest('a')) setMenuOpen(false)
+      }}
+      className={persistent
+        ? `${menuOpen ? 'flex' : 'hidden'} absolute inset-x-0 bottom-full max-h-[50dvh] flex-wrap items-center gap-x-4 gap-y-3 overflow-y-auto border-t border-yellow-500 bg-yellow-400 p-4 shadow-lg xl:static xl:flex xl:max-h-none xl:justify-end xl:gap-y-1 xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`
+        : 'flex flex-wrap items-center gap-x-4 gap-y-2'}
+    >
+      <FacebookLink compact className="text-sm font-semibold text-black hover:opacity-80" />
+      <Link to="/about" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.about')}
+      </Link>
+      <Link to="/how-to-play" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.howToPlay')}
+      </Link>
+      <Link to="/privacy-policy" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.privacyPolicy')}
+      </Link>
+      <Link to="/terms" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.terms')}
+      </Link>
+      <Link to="/refund-policy" className="text-sm font-semibold text-black hover:opacity-80">
+        {(i18n.resolvedLanguage ?? i18n.language).toLowerCase().startsWith('de') ? 'Erstattungen' : 'Refund policy'}
+      </Link>
+      <Link to="/support" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.support')}
+      </Link>
+      <Link to="/contact" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.contact')}
+      </Link>
+      <Link to="/dashboard/overview" className="text-sm font-semibold text-black hover:opacity-80">
+        {t('navigation:footer.dashboard')}
+      </Link>
+    </nav>
+  )
+
+  if (persistent) {
+    // Keep the information in normal document flow. The separate sticky row
+    // is a direct child of the dashboard column, not of a short footer wrapper.
+    return (
+      <>
+        <div className="border-t border-yellow-500 bg-yellow-400 px-6 py-3">
+          {footerInfo}
+        </div>
+        <footer
+          className="sticky bottom-0 z-30 flex min-h-11 shrink-0 items-center justify-between gap-3 border-t border-yellow-500 bg-yellow-400 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-2px_8px_rgba(0,0,0,0.12)] sm:px-6 xl:flex-wrap"
+          onKeyDown={event => {
+            if (event.key === 'Escape') setMenuOpen(false)
+          }}
+        >
+          <div className="min-w-0 text-sm font-bold tabular-nums text-black xl:shrink-0">
+            {gameTimeText}
+          </div>
+          <button
+            type="button"
+            className="shrink-0 rounded border border-black/25 px-2 py-1 text-sm font-semibold text-black xl:hidden"
+            aria-label={t('navigation:footer.navigation')}
+            aria-expanded={menuOpen}
+            aria-controls={navigationId}
+            onClick={() => setMenuOpen(value => !value)}
+          >
+            <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
+          </button>
+          {navigation}
+        </footer>
+      </>
+    )
+  }
+
   return (
     <footer className="border-t border-yellow-500 bg-yellow-400 px-6 py-4">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <div className="text-sm font-semibold text-black">{gameTimeText}</div>
-          <div className="mt-1 text-xs text-black/70">
-            {t('navigation:footer.description')}
-          </div>
-
-          <div className="mt-2 text-xs text-black/70">
-            Also from our studio:{' '}
-            <a
-              href={TENNIS_LEGACY_URL}
-              target="_blank"
-              rel="noreferrer"
-              onClick={recordCrossGameClick}
-              className="font-bold text-black underline decoration-black/30 underline-offset-2 hover:opacity-70"
-            >
-              Tennis Legacy: Rise to Glory ↗
-            </a>
-          </div>
+          {footerInfo}
         </div>
-
-        <nav
-          aria-label={t('navigation:footer.navigation')}
-          className="flex flex-wrap items-center gap-x-4 gap-y-2"
-        >
-          <FacebookLink compact className="text-sm font-semibold text-black hover:opacity-80" />
-          <Link to="/about" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.about')}
-          </Link>
-          <Link to="/how-to-play" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.howToPlay')}
-          </Link>
-          <Link to="/privacy-policy" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.privacyPolicy')}
-          </Link>
-          <Link to="/terms" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.terms')}
-          </Link>
-          <Link to="/refund-policy" className="text-sm font-semibold text-black hover:opacity-80">
-            {(i18n.resolvedLanguage ?? i18n.language).toLowerCase().startsWith('de') ? 'Erstattungen' : 'Refund policy'}
-          </Link>
-          <Link to="/support" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.support')}
-          </Link>
-          <Link to="/contact" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.contact')}
-          </Link>
-          <Link to="/dashboard/overview" className="text-sm font-semibold text-black hover:opacity-80">
-            {t('navigation:footer.dashboard')}
-          </Link>
-        </nav>
+        {navigation}
       </div>
     </footer>
   )
