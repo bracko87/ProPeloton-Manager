@@ -91,7 +91,22 @@ try {
     const next=await load(root+candidate)
     const previous=await load(pinned)
     let gates=0
-    for (const input of inputs) {
+    for (const sourceInput of inputs) {
+      // The specialist breakaway core deliberately refuses non-allowlisted
+      // stage IDs. Use one already-approved flat stage ID with synthetic riders;
+      // keep all allowlist checks intact and do not read/write the actual stage.
+      const stageId=lane==='breakaway pilot'?'5523cf76-8fd4-4a12-ab28-7f285c9829ff':
+        lane==='mountain pilot'?'62c7ca62-b6aa-470f-bf32-0822f64849c0':sourceInput.stage.stageId
+      const input={
+        ...sourceInput,
+        stage:{...sourceInput.stage,stageId,...(lane==='mountain pilot'?{
+          terrainType:'mountain',profileType:'climber',finishType:'summit_finish',
+          elevationGainM:2400,summitFinish:true,
+          terrainPercentages:{flat:20,hilly:25,mountain:55,cobbled:0},
+          profilePoints:[{km:0,elevationM:200},{km:35,elevationM:1200},{km:55,elevationM:350},{km:90,elevationM:1300},{km:105,elevationM:800},{km:120,elevationM:2000}],
+        }:{})},
+        points:sourceInput.points.map(p=>({...p,stageId})),
+      }
       const old=previous.runRaceEngine(input)
       const result=next.runRaceEngine(input)
       assert.deepEqual(result.roadRaceResolution,old.roadRaceResolution,lane+': upstream race physics changed')
