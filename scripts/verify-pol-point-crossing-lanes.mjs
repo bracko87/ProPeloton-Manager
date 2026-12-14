@@ -11,6 +11,7 @@ const raw = 'https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/'
 const pin = (sha, file) => raw + sha + '/' + root + file
 const clock = '92de26698126e646f6ecc4ae74455bfc831e66c2'
 const lanes = [
+  ['direct worker baseline', 'runRaceEngineDirectWorkerPointCrossingV1.ts', pin(clock, 'runRaceEngine.ts')],
   ['local baseline', 'runRaceEngine.ts', pin('40ca4370b570896c79c5eb2b5fc8505c34de1cc2', 'runRaceEngine.ts')],
   ['safe-resume optimized baseline', 'runRaceEngineReplayCpuOptimizedPointCrossingV1.ts', pin('70553d2334f057f796d50a2bfa6ad5fec4da3da2', 'runRaceEngineReplayCpuOptimizedBreakawayTierPilotV1.ts')],
   ['mountain pilot', 'runMountainExperimentalEngineV1.ts', pin(clock, 'runMountainExperimentalEngineV1.ts')],
@@ -85,6 +86,7 @@ try {
   const inputs = [
     fixture.createSuccessfulOpeningEscapeInput(),
     fixture.createExpandedFieldInput(12),
+    fixture.createExpandedFieldInput(72),
   ]
   const summaries=[]
   for (const [lane,candidate,pinned] of lanes) {
@@ -107,8 +109,16 @@ try {
         }:{})},
         points:sourceInput.points.map(p=>({...p,stageId})),
       }
+      global.gc?.()
+      const oldStart=performance.now()
       const old=previous.runRaceEngine(input)
+      const oldMs=performance.now()-oldStart
+      const oldMemory=process.memoryUsage()
+      const nextStart=performance.now()
       const result=next.runRaceEngine(input)
+      const newMs=performance.now()-nextStart
+      const newMemory=process.memoryUsage()
+      console.log('PROFILE',JSON.stringify({lane,riders:input.riders.length,oldMs:Math.round(oldMs),newMs:Math.round(newMs),oldHeapMiB:Math.round(oldMemory.heapUsed/1048576),combinedHeapMiB:Math.round(newMemory.heapUsed/1048576),rssMiB:Math.round(newMemory.rss/1048576)}))
       assert.deepEqual(result.roadRaceResolution,old.roadRaceResolution,lane+': upstream race physics changed')
       gates+=inspect(result,input,lane)
     }
