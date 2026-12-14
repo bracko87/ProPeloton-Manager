@@ -1,0 +1,47 @@
+name: POL-010 isolated race validation
+on:
+  push:
+    branches: ['fix/pol-kom-crossing-order']
+permissions:
+  contents: read
+jobs:
+  focused:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Compile corrected baseline, pinned worker fork and safe-resume
+        run: |
+          npx esbuild src/universal-race-engine/runRaceEngine.ts --bundle --platform=node --format=esm --outfile=/tmp/pol-engine.mjs
+          npx esbuild src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts --bundle --platform=neutral --format=esm --external:'https://*' --outfile=/tmp/pol-pinned.mjs
+          npx esbuild supabase/functions/universal-race-stage-safe-resume/index.ts --bundle --platform=neutral --format=esm --external:'https://*' --external:'npm:*' --external:'jsr:*' --outfile=/tmp/pol-safe-resume.mjs
+      - name: Focused crossing regression
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts -t 'POL-010 physical intermediate crossing order' --reporter=verbose
+  full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Existing complete engine regression suite
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=dot --pool=threads
+      - name: Existing routing and lane checks
+        if: always()
+        run: |
+          node scripts/verify-pinned-replay-cpu-fork.mjs
+          node scripts/verify-summit-worker-pins.mjs
+          node scripts/verify-mountain-pilot-worker-routing.mjs
+      - name: Production build (local build only, no publishing)
+        if: always()
+        run: npm run build
