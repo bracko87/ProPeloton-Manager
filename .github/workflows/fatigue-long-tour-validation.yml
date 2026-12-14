@@ -61,3 +61,38 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f docs/fatigue-long-tour-balance-review.sql
       - name: Exercise actual SQL paths, cutover and idempotency
         run: psql -X -v ON_ERROR_STOP=1 -f tests/sql/fatigueLongTourIntegration.sql
+  production-pinned-engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - lane: corrected-baseline
+            ref: 92de26698126e646f6ecc4ae74455bfc831e66c2
+          - lane: legacy-fallback
+            ref: 90fc6ce06197f4537b6088d30252b60025f39253
+    name: Pinned ${{ matrix.lane }} mixed-tour test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          path: pinned-engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact deployed worker source and copy only test harness
+        run: |
+          test "$(git -C pinned-engine rev-parse HEAD)" = "${{ matrix.ref }}"
+          cp src/universal-race-engine/fatigueLongTourLifecycle.test.ts pinned-engine/src/universal-race-engine/
+          mkdir -p pinned-engine/src/lib/server
+          cp src/lib/server/fatigueLongTourCalibration.mjs pinned-engine/src/lib/server/
+      - name: Install pinned engine dependencies
+        working-directory: pinned-engine
+        run: npm ci
+      - name: Run 72-rider mixed-terrain long tours without changing the engine
+        working-directory: pinned-engine
+        env:
+          FBT_MIXED_FIELD: '1'
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/fatigueLongTourLifecycle.test.ts --reporter=verbose
