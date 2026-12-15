@@ -40,8 +40,21 @@ jobs:
         run: |
           git diff --exit-code 05d3c571834129147077695ec3900ac0b226d92a HEAD -- src/pages/dashboard/manualEnglishRevision.ts supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
-      - name: Production build (no deployment)
-        run: npm run build
+      - name: Exact Netlify production build (no deployment)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, tomllib
+          from pathlib import Path
+          config = tomllib.loads(Path('netlify.toml').read_text())
+          env = dict(os.environ)
+          env.update(config.get('context', {}).get('production', {}).get('environment', {}))
+          subprocess.run(config['build']['command'], shell=True, executable='/bin/bash', check=True, env=env)
+          publish = Path(config['build']['publish'])
+          for name in ('index.html', 'main.js', 'main.css', 'ads.txt', 'robots.txt', 'sitemap.xml'):
+              assert (publish / name).is_file(), name
+          print('NETLIFY_BUILD_READY: exact configured command and public environment, no deployment')
+          PY
       - name: Install isolated browser test dependencies
         run: |
           npm install --prefix "$RUNNER_TEMP/manual-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1

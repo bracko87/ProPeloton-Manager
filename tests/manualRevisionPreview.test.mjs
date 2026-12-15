@@ -68,6 +68,7 @@ for(const [outfile,dev] of [[previewBundle,true],[productionBundle,false]]) {
 const executablePath=execFileSync('sh',['-c','command -v google-chrome || command -v chromium || command -v chromium-browser'],{encoding:'utf8'}).trim()
 const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']})
 try {
+  for (const [mode,bundle] of [['preview',previewBundle],['production',productionBundle]]) {
   const page=await browser.newPage({viewport:{width:1440,height:900}})
   await page.route('**/*',r=>r.abort())
   const errors=[]
@@ -79,7 +80,8 @@ try {
     await p.waitForFunction(()=>typeof window.__setManualLanguage==='function')
     await p.locator('#manual-section-quick-start').waitFor()
   }
-  await mount(page,previewBundle)
+  await mount(page,bundle)
+  assert.equal(await page.locator('[data-manual-preview-version]').count(),mode==='preview'?1:0,mode+' preview marker')
   for(const locale of languages){
     await page.evaluate(l=>window.__setManualLanguage(l),locale)
     const first=page.locator('#manual-section-quick-start')
@@ -134,18 +136,12 @@ try {
     await next.waitFor()
     assert.ok((await next.textContent()).includes(expected[locale][1].overview))
     await page.setViewportSize({width:1440,height:900})
-    console.log('MANUAL_BROWSER_PASS',locale,'105 sections, 398 links, text, search, categories, deep links, desktop and mobile')
+    console.log('MANUAL_BROWSER_PASS',mode,locale,'105 sections, 398 links, text, search, categories, deep links, desktop and mobile')
   }
   assert.deepEqual(errors,[],'browser errors')
-  const prod=await browser.newPage({viewport:{width:1440,height:900}})
-  await prod.route('**/*',r=>r.abort())
-  await mount(prod,productionBundle)
-  assert.equal(await prod.locator('article[id^="manual-section-"]').count(),105)
-  await prod.evaluate(()=>window.__setManualLanguage('de'))
-  await prod.waitForFunction(()=>!document.querySelector('[data-manual-revision-content="true"]'))
-  assert.equal(await prod.locator('article[id^="manual-section-"]').count(),97)
-  assert.equal(await prod.locator('[data-manual-preview-version]').count(),0)
-  console.log('PRODUCTION_GUARD_PASS: English revised, non-English legacy preserved')
+  await page.close()
+  }
+  console.log('PRODUCTION_MANUAL_PASS: all eight languages use revised reading layout; no production preview marker')
 } finally {
   await browser.close()
   await fs.rm(fixture,{force:true})

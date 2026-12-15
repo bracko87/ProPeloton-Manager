@@ -3140,8 +3140,9 @@ export default function ManualPage(): JSX.Element {
   const location = useLocation()
   const revisionLanguage = normalizeManualRevisionLanguage(i18n.resolvedLanguage ?? i18n.language)
   const englishRevision = revisionLanguage === 'en'
-  // Non-English drafts are reviewable locally; never replace the live manual before sign-off.
-  const localizedRevision = useMemo(() => import.meta.env.DEV ? getLocalizedManualRevision(revisionLanguage) : undefined, [revisionLanguage])
+  // Release candidate: complete translations in every supported language.
+  // The loader still rejects incomplete or structurally incompatible revisions.
+  const localizedRevision = useMemo(() => getLocalizedManualRevision(revisionLanguage), [revisionLanguage])
   const useRevisedLayout = englishRevision || Boolean(localizedRevision)
   const activeManualSections = englishRevision ? revisedManualSections : localizedRevision ?? manualSections
   const manualCategories = useMemo(() => Array.from(new Set(activeManualSections.map(section => section.category))), [activeManualSections])
