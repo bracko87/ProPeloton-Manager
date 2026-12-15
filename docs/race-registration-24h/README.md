@@ -1,6 +1,6 @@
 # Race registration 30/21/14/1 and editable Race Plans
 
-Status: revised policy reference implementation and 21 unit scenarios passed in an isolated JavaScript execution. Runtime SQL migration, production wiring, UI, notifications and isolated integration tests remain outstanding. No production writes or deployment.
+Status: implementation candidate committed on isolated GitHub branch; 21 policy JS checks, 12 read-only SQL arithmetic checks, 72 localized notification presentation cases and 3 timestamp/marker checks passed. No runtime SQL executed, no full frontend build, no production writes or deployment.
 
 ## Approved policy (supersedes 60/7/1 draft)
 
@@ -35,3 +35,12 @@ process_race_application_preselection_v1 currently limits its preliminary review
 ## Reference implementation
 
 src/lib/raceRegistrationPolicyV2.mjs implements date calculations, exact lineup cutoff, shortlist cap and partition, and initial rollout guard. tests/raceRegistrationPolicyV2.test.mjs contains the 21 scenarios exercised against the same functions in an isolated JS environment. This module is not yet imported by the application or implemented in SQL. It does not itself enforce the live lifecycle, notifications, ranking, or advance notice grace. The read-only SQL fixture is a companion arithmetic/audit, not a migration. No live changes. Runtime deployment is blocked until migration and integration tests are complete.
+
+
+## Implementation candidate — 15 December 2026
+
+The Race Detail timeline, version-gated preparation/stage UI, notification presentation (8 locales, existing generic artwork), SQL policy, guarded RPC hooks, notification triggers and scheduler wiring are now in this branch. SQL is deliberately outside supabase/migrations and must not run automatically.
+
+Isolated database execution order: runtime-policy-candidate.sql, runtime-hooks-candidate.sql, runtime-notifications-candidate.sql, runtime-rollout-candidate.sql. The rollout switch defaults OFF. Only enable on a disposable test database after installation checks. A disabled switch does not undo already marked races; rollback of activated races requires an explicit recovery plan.
+
+Before approval: verify full frontend build and all SQL functions on the isolated DB; test ordinary and UWT quotas, late applicants, final review, exact cutoff, plan edits, overlapping deadlines, finance/engine submission idempotency, fallback, notification delivery/deduplication (including existing opening digest and 24h reminder), direct guest writes, race reschedules and season rollover. Recheck candidate marker handling if race records are reused or schedule changes. The test branch creation was blocked by separate Supabase cost approval. No production changes were made.
