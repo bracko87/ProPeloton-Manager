@@ -147,30 +147,61 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'coins',
-    category: 'Coins and Account',
-    title: 'Coins, Coin Packages and Referral Rewards',
-    subtitle: 'The difference between account coins and club cash.',
-    overview:
-      'Coins are account currency. Club cash is the team economy. Do not confuse coins with in-game cash used for salaries, transfers, equipment and infrastructure.',
-    facts: [
-      { label: 'Current play cost constant', value: '2 coins per day in the current Pro Packages page' },
-      { label: 'Package source', value: 'coin_packages database table' },
-      { label: 'Checkout', value: 'create-coin-checkout Edge Function' },
-      { label: 'Invite reward', value: '40 coins when a referred friend creates a club and buys their first coin package' },
+    "id": "coins",
+    "category": "Coins and Account",
+    "title": "Coins — Account Wallet, Rewards and Optional Services",
+    "subtitle": "Keep account currency separate from the club's operating cash.",
+    "overview": "Coins belong to the user account. Club cash pays wages, transfers, equipment and infrastructure. The current Premium & Billing page describes core gameplay as free; Coins and Premium are optional services, not a requirement to buy ordinary race results.",
+    "facts": [
+      {
+        "label": "Welcome offer",
+        "value": "20 Coins and a seven-real-day welcome Premium trial for eligible new registered accounts, as displayed"
+      },
+      {
+        "label": "Referral rewards",
+        "value": "2 Coins after 3 distinct real activity days; 40 Coins for the first qualifying paid conversion"
+      },
+      {
+        "label": "Voting challenge",
+        "value": "10 Coins over a completed 7-day cycle; 45 total Coins and limited Premium for 30 consecutive completed days"
+      }
     ],
-    details: [
-      'The Pro Packages page loads active coin packages from the database. This means exact package sizes and prices are database-driven and should be trusted from the live shop page.',
-      'The page calculates price per coin and can highlight the best value package. Package labels such as Starter boost or Most popular are based on coin amount.',
-      'Purchase history is loaded from user_coin_ledger where reason is purchase. Stripe session details are intentionally not displayed to users.',
-      'Invite Friends creates a referral link. A referral is completed when the referred user creates a club and buys their first coin package. The current reward text says 40 coins.',
-      'Coins are attached to the user/account. If a club is liquidated, the user account and coins remain active; only that club is closed.',
+    "details": [
+      "Check the account Coin balance in the dashboard and Premium & Billing. Use Finance for the separate club cash balance. A club cash shortage cannot be covered simply by reading a positive Coin balance.",
+      "The game presents ordinary club management, racing, training, transfers, finance, equipment and infrastructure as core free gameplay. Older daily charge terminology can appear in historical Coin transaction labels; do not assume a recurring gameplay fee from those labels. Check the current account and service terms.",
+      "Coins can be used for optional services such as additional scouting, shortlist entries, replay access where a charge applies, permanent capacity unlocks, Association contributions and paid-Premium development programmes. Review the specific price and eligibility before confirming; some optional services require paid Premium in addition to Coins.",
+      "Coin Packages lists the available purchases and their real-money prices. Compare actual package size and price per Coin rather than assuming a larger package is needed. You can play the core game without buying a package.",
+      "Open the Coin transaction history to review purchases, grants, rewards and spending. Use the actual credited balance rather than an estimated reward or a checkout success screen. The current history displays up to twenty transactions per page.",
+      "Eligible registered accounts can earn rewards through referrals, supported earn-Coin services and the Community Voting Challenge. These are optional. A guest test account does not qualify for the authenticated voting reward flow.",
+      "A permanent Coin unlock and temporary access through Premium are not the same. Read the offer before spending; a trial or limited reward entitlement does not automatically waive a permanent unlock charge or satisfy a paid-Premium requirement.",
+      "Coins are account-level assets rather than club income. Liquidation or a team restart is not the same as closing the user account. Review destructive account/team actions separately before confirming."
     ],
-    tips: ['Use Pro Packages for exact live prices.', 'Use Invite Friends to share your referral link.'],
-    relatedLinks: [
-      { label: 'Coin Packages', to: '/dashboard/pro-packages' },
-      { label: 'Invite Friends', to: '/dashboard/invite-friends' },
+    "tips": [
+      "Check the ledger before reporting a missing reward; never purchase again solely because a payment confirmation is still processing.",
+      "Spend Coins on features you actually intend to use."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Premium & Billing",
+        "to": "/dashboard/pro-packages"
+      },
+      {
+        "label": "Open Invite Friends",
+        "to": "/dashboard/invite-friends"
+      },
+      {
+        "label": "Premium and subscriptions",
+        "to": "/dashboard/manual?section=pro-packages-deep"
+      },
+      {
+        "label": "Guest access",
+        "to": "/dashboard/manual?section=public-home-beta"
+      },
+      {
+        "label": "Club finances",
+        "to": "/dashboard/manual?section=finance"
+      }
+    ]
   },
   {
     id: 'club-identity',
@@ -1150,14 +1181,37 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "public-home-beta",
     "category": "Getting Started",
-    "title": "Public Home and Entering the Game",
-    "subtitle": "How to reach your team after opening the game website.",
-    "overview": "The public home page is the starting point for new and returning players. It provides game information and a public view of the cycling world before you open your own club.",
+    "title": "Entering the Game — Registered Accounts and Guest Testing",
+    "subtitle": "Choose ordinary registration or try the game temporarily when guest access is available.",
+    "overview": "The public home page provides information and access to the game. Registered managers can sign in to their existing club; the optional guest mode is a time-limited test of the actual game, not a permanent anonymous account.",
+    "facts": [
+      {
+        "label": "Guest test duration",
+        "value": "14 real-world days"
+      },
+      {
+        "label": "Guest introductory Premium window",
+        "value": "First 7 real-world days"
+      },
+      {
+        "label": "Guest registration deadline",
+        "value": "Before the 14-day test expiry; unregistered teams scheduled for removal on day 15"
+      }
+    ],
     "details": [
-      "Register or sign in to access your account. If you have not created a club yet, complete club creation first. Returning managers with an existing club can continue to Overview.",
-      "The public game clock and race information use the game's shared calendar. Yesterday, today and tomorrow refer to the displayed game dates, not necessarily the date on your device.",
-      "Use your signed-in dashboard for your club's own riders, finances, race entries and plans. The public homepage does not show all the information you need to manage your team.",
-      "Game features and balancing may change as updates are released. Read the current requirements and quotes in the game when making a decision."
+      "Register or sign in from the homepage. Complete any required email verification and club creation. Existing registered managers should use the same sign-in method and account so they return to their existing team.",
+      "If the Test Account option is available, follow the guest creation and verification steps. The test period starts with the official guest club lifecycle. The countdown on the dashboard uses real time, not the game calendar.",
+      "The first seven real-world days are the guest introductory Premium period; the remaining test period allows standard gameplay within the account's restrictions. Some features require permanent registration or paid Premium and are not enabled merely by guest trial access.",
+      "To keep your test team, use Register / Keep my team in the guest dashboard before the deadline. Complete verification and final registration in the same original browser/session. Do not create a separate ordinary account if your intention is to preserve the existing guest team.",
+      "For email conversion, link your email, open the verification message in the same browser and set a password to finish the process. Where available, you can instead link Google through the guest registration flow. Check the final registered-manager confirmation; simply opening a verification link is not necessarily the completed conversion.",
+      "Successful conversion retains the existing account/team identity and its sporting progress, riders, equipment, finances and results; it does not restart the original guest lifecycle clocks. Check the actual Premium entitlement date displayed after conversion rather than assuming another automatic trial.",
+      "If registration is not completed before expiry, access to the guest team ends and the unregistered team is scheduled for removal on day 15. Completed race history is retained; the expired test team cannot be restored through the ordinary registration flow. If a conversion error occurs before expiry, retain the original session and contact support.",
+      "The registered welcome trial is separate from guest access. Eligible new registered accounts can receive 20 welcome Coins and seven real-world days of complimentary Premium under the displayed offer. Neither trial automatically starts recurring billing.",
+      "Use the signed-in dashboard to manage your club. The public home page shows shared game-calendar information; it does not show all your private resources or obligations."
+    ],
+    "tips": [
+      "Register early if you want to keep a guest team; do not wait until its final minutes.",
+      "Keep access to your original browser/session until the conversion is confirmed."
     ],
     "relatedLinks": [
       {
@@ -1165,7 +1219,15 @@ export const revisedManualSections: ManualSection[] = [
         "to": "/dashboard/overview"
       },
       {
-        "label": "Your First Days as a Manager",
+        "label": "Club creation",
+        "to": "/dashboard/manual?section=club-creation-route"
+      },
+      {
+        "label": "Premium and Billing",
+        "to": "/dashboard/manual?section=pro-packages-deep"
+      },
+      {
+        "label": "First days as a manager",
         "to": "/dashboard/manual?section=quick-start"
       }
     ]
@@ -1205,148 +1267,229 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "profile-settings",
     "category": "Coins and Account",
-    "title": "My Profile",
-    "subtitle": "User profile data, username, email and password.",
-    "overview": "My Profile edits the user account profile. It is separate from the team name, team logo and jersey.",
+    "title": "My Profile — Account Details and Password Recovery",
+    "subtitle": "Manage your own login and profile without changing club identity.",
+    "overview": "My Profile contains user information, not the team name, logo or jersey. Keep login details current so you can recover access to your existing club.",
     "facts": [
       {
-        "label": "Username rule",
+        "label": "Username",
         "value": "3–24 characters; letters, numbers and underscores"
       },
       {
-        "label": "Birthday rule",
-        "value": "Saved once during registration and read-only later"
+        "label": "Birthday",
+        "value": "Read-only after saving; eligible accounts with a missing birthday can enter it once"
+      },
+      {
+        "label": "Password",
+        "value": "Password-reset email to authenticated account address"
       }
     ],
     "details": [
-      "The username is normalized by trimming spaces, changing spaces to underscores and removing unsupported characters.",
-      "Email changes use the auth system and may require confirmation.",
-      "First name, last name, city and country are optional profile fields.",
-      "Password can be changed from the profile page with confirmation.",
-      "Birthday is displayed but not saved again from My Profile."
+      "Open My Profile to review your username, account email, first name, last name, city and country as available. Username input is normalized by trimming, converting spaces to underscores and removing unsupported characters. Save changes and read any validation message.",
+      "An email change is an authentication action and may need confirmation. Use an address you control and complete the requested verification. A profile save is not proof that a new login email has already been confirmed.",
+      "To change your password, request the password-reset message from My Profile. Open the link sent to the authenticated account email and choose the new password on the reset page. Keep the password private and do not send reset links to support.",
+      "Birthday is normally saved once and locked. Converted guest accounts and direct Google signups with a genuinely missing birthday can have a one-time entry option; it locks after saving. Linking Google later does not unlock a previously stored birthday. Enter the date correctly before confirming.",
+      "Club name, logo and jersey are managed separately in club identity settings. Country or identity options in the personal profile should not be confused with a club competition transfer or national eligibility change.",
+      "Use Preferences for notification and development settings and the team Danger Zone. A password reset, team restart and team shutdown are different operations."
     ],
     "tips": [
-      "Tell users that profile display name and club name are different."
+      "Keep access to your verified email address.",
+      "Never include passwords or reset links in a support report."
     ],
     "relatedLinks": [
       {
-        "label": "My Profile",
+        "label": "Open My Profile",
         "to": "/dashboard/my-profile"
+      },
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Account entry and guest testing",
+        "to": "/dashboard/manual?section=public-home-beta"
+      },
+      {
+        "label": "Club identity",
+        "to": "/dashboard/manual?section=club-identity"
       }
     ]
   },
   {
     "id": "preferences-notifications",
     "category": "Coins and Account",
-    "title": "Preferences and Notification Settings",
-    "subtitle": "Where players control notifications and special team/account options.",
-    "overview": "Preferences stores notification controls, Developing Team purchase/status and danger zone actions.",
+    "title": "Preferences — Notifications, Development Services and Team Actions",
+    "subtitle": "Review optional settings and distinguish destructive team actions.",
+    "overview": "Preferences controls notification groups, the Developing Team service and team-level Danger Zone actions. Review the effect of each setting before saving or confirming.",
     "facts": [
       {
-        "label": "Notification storage",
-        "value": "Local preference settings"
+        "label": "Developing Team",
+        "value": "60 game days, paid Premium, configured 50 Coins activation/seasonal renewal"
       },
       {
-        "label": "Developing team RPCs",
-        "value": "get_developing_team_status and purchase_developing_team"
+        "label": "Shutdown confirmation",
+        "value": "DELETE"
       },
       {
-        "label": "Shutdown confirm",
-        "value": "User must type DELETE"
+        "label": "Restart confirmation",
+        "value": "RESTART"
       }
     ],
     "details": [
-      "Notification toggles decide which notification groups the player wants to receive.",
-      "Developing Team status shows requirements, coin cost, balance and movement-window information.",
-      "After Developing Team purchase, the active club context is pinned back to the main club.",
-      "Shutdown Team uses a backend Edge Function and requires the active session token.",
-      "Restart Team is currently a placeholder/action notice and should not be described as fully active."
+      "Open Preferences and review the notification groups available for your account. Choose which optional notifications you want to receive; continue checking race, contract and other deadlines directly in the game.",
+      "Review Developing Team status, eligibility, cost, balance, current season, renewal and movement-window information. Paid Premium and seasonal Coin renewal are separate requirements. See the dedicated development guide before enabling auto-renewal or allowing it to expire.",
+      "Restart Team opens the implemented shared confirmation dialog. Read what the server permits and what would be reset. A successful restart is destructive to sporting progression and is not the same as ordinary promotion, login recovery or correcting a transaction.",
+      "Shut Down Team is a separate server-side action requiring a valid session and the confirmation word DELETE. Read the actual confirmation and consequences; do not use it to troubleshoot a temporary login, billing or race issue.",
+      "If a team action is rejected, record the displayed reason and contact support when appropriate. Do not repeat destructive requests or attempt to circumvent an access restriction."
     ],
     "tips": [
-      "Use Preferences when users complain about too many notifications."
+      "Review seasonal development renewals well before the season changes.",
+      "Keep normal account settings separate from destructive team actions."
     ],
     "relatedLinks": [
       {
-        "label": "Preferences",
+        "label": "Open Preferences",
         "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Developing Team",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Emergency loans and restart",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "My Profile",
+        "to": "/dashboard/manual?section=profile-settings"
       }
     ]
   },
   {
     "id": "invite-friends",
     "category": "Coins and Account",
-    "title": "Invite Friends",
-    "subtitle": "Referral link, referral states and coin reward.",
-    "overview": "Invite Friends creates a referral link and shows referral activity. The reward is granted when a friend completes the required steps.",
+    "title": "Invite Friends and Community Voting Rewards",
+    "subtitle": "Earn optional rewards through qualifying referrals and consecutive voting days.",
+    "overview": "Referral rewards and the Community Voting Challenge are different programmes. Each has its own qualifying action, status and server-confirmed wallet credits. Neither requires ordinary gameplay to be paid.",
     "facts": [
       {
-        "label": "Referral URL",
-        "value": "/#/referral/:code"
+        "label": "Referral activity reward",
+        "value": "2 Coins after activity on 3 distinct real days"
       },
       {
-        "label": "Reward",
-        "value": "40 coins"
+        "label": "Referral paid reward",
+        "value": "40 Coins once after the first qualifying Premium or Coin package purchase"
       },
       {
-        "label": "Statuses",
-        "value": "Pending, completed, rejected"
+        "label": "Voting milestones",
+        "value": "Day 2: 3 Coins; day 4: 3 Coins; day 7: 4 Coins"
+      },
+      {
+        "label": "30 consecutive voting days",
+        "value": "45 Coins total, plus 10 days of limited Premium"
       }
     ],
     "details": [
-      "The page loads the current club referral code from the clubs table.",
-      "The referral link uses the current website origin plus the referral route.",
-      "Pending means a friend created a club but has not bought the first coin package yet.",
-      "Completed means the first coin purchase happened and the reward was granted.",
-      "User and club identifiers are masked for privacy."
+      "Open Invite Friends, copy your personal referral link and share it with someone who wants to try the game. Follow the referral activity list to see whether the referred account has completed the required actions. A link click or registration by itself is not a paid conversion.",
+      "The current referral programme awards 2 Coins when the referred player records qualifying activity on three distinct real-world days. A separate one-time reward of 40 Coins applies when that player first buys Premium or a Coin package. Subsequent purchases by the same referral do not repeat the first-conversion reward.",
+      "Check the activity and paid-conversion status and corresponding wallet entries. User and club information can be masked for privacy. If a referral is not credited, check the actual status before contacting support.",
+      "Open the community voting panel and accept the participation rules to enrol. The authenticated server reward flow requires an eligible registered account with confirmed email; guest accounts cannot claim. Use the required enabled voting sites shown in the panel rather than assuming every listed site counts toward the daily challenge.",
+      "Complete the real vote on each required site. Where self-confirmation is supported, start the vote, return to the panel, wait for the server-controlled 30-second confirmation interval and confirm the completed vote honestly. Some providers use their own verification. Opening a link alone does not award Coins.",
+      "Daily completion is based on the UTC calendar day, not the in-game calendar. The current challenge uses six required provider completions; duplicate completions for the same day do not create extra daily progress. Follow the displayed provider availability, countdown and confirmation status.",
+      "A seven-day cycle credits 3 Coins on day 2, 3 on day 4 and 4 on day 7, for 10 Coins total. Completed rewards already credited remain in the wallet; missing a day interrupts the streak and can remove unearned pending progress. The weekly cycle restarts after completion.",
+      "The thirty-consecutive-day challenge awards 45 Coins in total across its milestones and completion, not an additional 45 on top of the weekly milestone credits, and a 10-day limited Premium voucher. The server may queue redemption while paid access is active. Limited Premium does not automatically satisfy paid-Premium development requirements.",
+      "OnlineSportManagers is an optional rating, separate from the rewarded daily challenge. Its confirmation has a five-real-day interval under the repository rule and earns no challenge Coins or Premium. Other community links without verification are also not guaranteed reward sources.",
+      "After a successful milestone, check the reward confirmation and the Coin ledger. If confirmation is pending, reopen or refresh the panel; the server restores eligible pending intents. Do not repeatedly claim or pretend to have voted. If a site is unavailable, follow the displayed status and contact support if required."
     ],
     "tips": [
-      "Use Invite Friends to grow the community."
+      "Remember the UTC day boundary when keeping a streak.",
+      "Use the current panel's required providers; optional ratings do not complete the challenge."
     ],
     "relatedLinks": [
       {
-        "label": "Invite Friends",
+        "label": "Open Invite Friends",
         "to": "/dashboard/invite-friends"
+      },
+      {
+        "label": "Open Premium & Billing",
+        "to": "/dashboard/pro-packages"
+      },
+      {
+        "label": "Coin wallet",
+        "to": "/dashboard/manual?section=coins"
+      },
+      {
+        "label": "Premium access",
+        "to": "/dashboard/manual?section=pro-packages-deep"
       }
     ]
   },
   {
     "id": "pro-packages-deep",
     "category": "Coins and Account",
-    "title": "Coin Packages Shop",
-    "subtitle": "Package prices, checkout and purchase history.",
-    "overview": "Coin Packages loads live packages from the database, shows balance and starts checkout through an Edge Function.",
+    "title": "Premium & Billing — Free, Paid Premium and Coin Packages",
+    "subtitle": "Compare access, subscription terms, billing and optional development services.",
+    "overview": "Free accounts retain the core cycling management game. Premium adds planning, analysis and convenience tools plus access to separately funded development services. Premium does not directly boost rider skills or race-engine strength.",
     "facts": [
       {
-        "label": "Package source",
-        "value": "coin_packages"
+        "label": "Billing periods",
+        "value": "Monthly, quarterly or yearly, as available in the shop"
       },
       {
-        "label": "Balance source",
-        "value": "get_my_coin_status"
+        "label": "Paid Premium Coin grants",
+        "value": "30 per monthly payment; 90 quarterly or 360 yearly under the displayed plans"
       },
       {
-        "label": "Checkout",
-        "value": "create-coin-checkout"
+        "label": "Welcome trial",
+        "value": "7 real-world days; no payment card or automatic subscription"
       },
       {
-        "label": "Purchase history",
-        "value": "user_coin_ledger reason='purchase'"
+        "label": "U23 / U16",
+        "value": "Paid Premium plus 50 Coins activation and 50 Coins seasonal renewal each under the configured service rules"
       }
     ],
     "details": [
-      "Exact prices are database-driven and should not be hardcoded in the manual.",
-      "The shop calculates price per coin and can highlight best value.",
-      "Package taglines are generated from coin amount, such as Starter boost or Best for long-term play.",
-      "Purchase history intentionally does not show Stripe session technical information.",
-      "Coins are account currency, not club cash."
+      "Use Premium & Billing to compare current plans and package prices. The shop displays real-money prices in EUR and reads active billing plans. Prices and availability can change; rely on the current checkout total rather than an old manual price.",
+      "Free includes creating a club, core racing and manual management, training, transfers, finance, equipment and infrastructure. Optional Coin services may have charges or access conditions. Premium is not required simply to race and manage a First Squad.",
+      "Premium Command Center includes advanced planning workspaces such as Command Summary, Race Strategy Lab and Season Planner. It also offers Transfer Command, Financial Simulator, Sponsor Intelligence, Rider Development Lab, templates and Smart Prefill where enabled. Review proposed plans before saving; the tools do not guarantee results.",
+      "The comparison page lists two free shortlist additions per day, then one Coin each for additional Free additions, while Premium offers coin-free additions subject to the active-list limit. It lists world-race replay access as two Coins per race for Free and included for Premium. Check the actual replay access message for the event; access to your own race is not inferred from that world-replay comparison.",
+      "Paid monthly Premium includes 30 Coins after each successful monthly payment. For quarterly or yearly plans choose 30 Coins monthly, starting with the first grant and continuing on monthly anniversaries, or the full 90 or 360 Coins immediately, according to the displayed offer. The total for the same paid period is identical.",
+      "Choose a plan, review the actual price, billing interval, renewal and Coin delivery selection, then complete the secure checkout. A return from checkout may precede server confirmation. Refresh the billing status and Coin history if processing is pending; do not buy a second subscription to force a refresh.",
+      "Current Membership shows plan, access status, paid period end and renewal information. Manage Subscription opens the billing portal for payment details and invoices. Cancel future renewal there; normally access continues until the current paid period ends. A complimentary entitlement is not itself a recurring subscription.",
+      "The welcome trial grants eligible registered managers seven real-world days of Premium access without a payment card or automatic billing. When it ends, the core free game continues with the existing club and progress. Guest access has a separate expiry, explained in the guest guide.",
+      "Developing Team opens after 60 in-game days; Youth Academy after 90. Both require paid Premium and the configured 50-Coin activation and 50-Coin seasonal renewal. The fee is separate from real-money Premium billing and ordinary operating cash. A free trial or limited voting reward is not paid Premium for these requirements.",
+      "Seasonal auto-renewal is separate from recurring subscription renewal. Check Preferences or Development Services, keep enough Coins and verify paid Premium before rollover. Expired access can become read-only and unrenewed programmes can close at season end; review the respective development guide before allowing access to lapse.",
+      "Temporary Premium capacity benefits are not necessarily permanent Coin unlocks. Read the exact service quote; complimentary access does not automatically grant the permanent waivers reserved for eligible paid access.",
+      "Coin packages are optional one-time purchases. Check the quantity, price and receipt; the wallet ledger confirms the credited Coins. The purchase and subscription invoice histories are different records."
     ],
     "tips": [
-      "For current prices, trust the live Coin Packages page."
+      "Use the trial to decide whether the advanced tools are useful before subscribing.",
+      "Keep real-world subscription periods, in-game seasonal renewals and account Coin transactions separate."
     ],
     "relatedLinks": [
       {
-        "label": "Coin Packages",
+        "label": "Open Premium & Billing",
         "to": "/dashboard/pro-packages"
+      },
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Coin wallet and rewards",
+        "to": "/dashboard/manual?section=coins"
+      },
+      {
+        "label": "Developing Team",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Youth Academy",
+        "to": "/dashboard/manual?section=youth-academy"
+      },
+      {
+        "label": "Guest accounts and registration",
+        "to": "/dashboard/manual?section=public-home-beta"
       }
     ]
   },
@@ -1393,27 +1536,43 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "club-creation-route",
     "category": "Club Identity",
-    "title": "Club Creation and First Club Check",
-    "subtitle": "How authenticated users are routed into the game.",
-    "overview": "After login, the app checks whether the user has a club. Users without a club go to Create Club; users with a club go to Overview.",
+    "title": "Club Creation and Returning to Your Team",
+    "subtitle": "Understand account creation, club creation and guest conversion.",
+    "overview": "Your login identifies your user account; a club is the sporting organization attached to that account. Creating a second login is not the way to recover or convert an existing team.",
     "facts": [
       {
-        "label": "No club",
-        "value": "Route to /create-club"
+        "label": "Registered account without a club",
+        "value": "Create Club flow"
       },
       {
-        "label": "Has club",
-        "value": "Route to /dashboard/overview"
+        "label": "Account with a club",
+        "value": "Club Overview, subject to access status"
       }
     ],
     "details": [
-      "The public homepage calls get_my_club_id to choose the next route.",
-      "Club creation is separate from profile creation.",
-      "Starting money and exact starting resources should come from backend config, not guessed manual text.",
-      "After club creation, dashboard pages normally resolve the main club automatically."
+      "Sign in using the same account used to create your team. If you have no club, the game directs you to Create Club; otherwise it normally opens Overview. A liquidated or expired guest account can instead show its specific access screen.",
+      "Follow the club creation steps and review the current starting resources and competition provided by the game. Starting resources depend on the applicable configuration; do not assume a higher tier's package is available to every new manager.",
+      "A guest who wants to keep an existing test club must use the guest registration/conversion action, not the ordinary Create Club route. Finish conversion on the original account before expiry. The server confirms the existing identity; do not create duplicate accounts to bypass an error.",
+      "After creation or conversion, check club identity, competition, squad, Finance and equipment on the dashboard. Read the current entitlement and any access restrictions. The special approved guest-conversion placement procedure is not a general promotion benefit.",
+      "If an existing club is missing after sign-in, verify the login method and account before creating another team. If the correct account still cannot access its team, report the issue without exposing credentials."
     ],
-    "tips": [
-      "Do not invent starting cash unless backend config is provided."
+    "relatedLinks": [
+      {
+        "label": "Guest and registered accounts",
+        "to": "/dashboard/manual?section=public-home-beta"
+      },
+      {
+        "label": "First days",
+        "to": "/dashboard/manual?section=quick-start"
+      },
+      {
+        "label": "Club identity",
+        "to": "/dashboard/manual?section=club-identity"
+      },
+      {
+        "label": "Emergency liquidation",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      }
     ]
   },
   {
