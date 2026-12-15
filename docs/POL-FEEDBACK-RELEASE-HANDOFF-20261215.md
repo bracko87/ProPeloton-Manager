@@ -1,5 +1,5 @@
 # ProPeloton Manager — POL feedback release handoff
-Date: 15/12/2026. **Draft / production release not authorized.**
+Date: 15/12/2026. **Owner approved controlled release at 09:05 UTC; cutover still blocked until the current stage publishes and safety preflight passes.**
 
 ## Scope and evidence
 - Candidate: `test/pol-feedback-combined-20261215`, verified code HEAD `18ce667ed2ff282af92c9e24dcf4ae63043aed4a`; record the exact approved HEAD before release. Main/rollback baseline inspected: `40ca4370b570896c79c5eb2b5fc8505c34de1cc2`.
@@ -22,7 +22,7 @@ Live entrypoint source text matches main baseline (line endings normalized) on 1
 All three existing functions have gateway JWT verification disabled and perform their own authorization; preserve existing authorization/config, do not expose secrets. Runner also has an empty import map (`{"imports":{}}`). No production credentials are included here. Before release, download fresh exact sources/settings and record previous successful Netlify deployment ID. The live versions may change; a mismatch is a STOP gate requiring a new comparison.
 
 ## Preflight — read-only
-Re-run immediately before approval and again immediately before switching workers. The prior check found Aotearoa Cycling Classic stage 2 calculated_hidden, running simulation with complete output snapshot. Game clock at 09:03 UTC was 11/01/2000 05:54; scheduled stage start 08:00 game time. There were zero active safe jobs and zero active safe leases, but one running simulation. Do not recalculate or edit that stage. Wait for normal publication and a quiet interval.
+Re-run immediately before approval and again immediately before switching workers. The prior check found Aotearoa Cycling Classic stage 2 calculated_hidden, running simulation with complete output snapshot. Game clock at 09:05 UTC was 11/01/2000 05:58; scheduled stage start 08:00 game time. There were zero active safe jobs and zero active safe leases, but one running simulation. Do not recalculate or edit that stage. Wait for normal publication and a quiet interval.
 
 ```sql
 select now() as checked_at, public.get_current_game_timestamp() as game_clock;
@@ -61,7 +61,7 @@ STOP if any pending/running safe job, unfinished direct/pass2 job, active lease,
 - If a candidate checkpoint already exists, old workers may not recognize the new pins. Do NOT downgrade them while such jobs are active. Preserve the checkpoint, drain or explicitly recover under the candidate-compatible worker, then restore baseline only after an approved plan. If results have been published, do not delete/recalculate them as a rollback mechanism.
 - Release only after worker consistency, restored scheduler states, and correct lifecycle have been verified.
 
-## Owner decisions still required
-- Hosted staging test (new separate environment / possible cost) or explicitly accept remaining hosted risk.
-- Approve maintenance window and exact deployment only after gates pass.
+## Release decision and remaining gates
+- Owner approved proceeding with recommended controlled production release after the current race, without purchasing staging; hosted persistence and signed-in UI remain unverified until release smoke checks.
+- At 09:05 UTC, Aotearoa stage 2 remains calculated_hidden; no live deployment was executed. Recheck publication and safety gates before changing workers. Next scheduled race: Rio Summer Classic on 11/01/2000 16:15 game time, nominal calculation due 11:15 with current five-game-hour lead. No claim freeze, cron change, main merge, or Netlify publish has been executed.
 - Historical correction is not part of this release.
