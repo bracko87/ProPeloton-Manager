@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: registration-v2-hosted-rehearsal
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   hosted-rehearsal:
@@ -40,8 +40,9 @@ jobs:
         run: docker rm -f ppm-registration-rehearsal 2>/dev/null || true
 
   full-schema-rehearsal:
-    # Explicit, temporary owner opt-in only. Never run on a PR or fork.
-    if: github.ref == 'refs/heads/feature/race-registration-24h-lock-20261215' && vars.REGV2_SCHEMA_READY == 'YES'
+    # Protected schema use must be manually requested after credential-free preflight.
+    needs: hosted-rehearsal
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/race-registration-24h-lock-20261215' && vars.REGV2_SCHEMA_READY == 'YES'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment:
