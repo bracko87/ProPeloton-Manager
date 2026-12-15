@@ -118,7 +118,8 @@ BEGIN
   RETURN n;
 END $$;
 REVOKE ALL ON FUNCTION private.registration_v2_notice_entry(),private.registration_v2_enrich_notification(),private.registration_v2_due_notices() FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION private.registration_v2_due_notices() TO service_role;
+-- Internal scheduler helper; preserve the private-schema boundary.
+REVOKE ALL ON FUNCTION private.registration_v2_due_notices() FROM service_role;
 -- Deliver the race-start event when status changes, not just during a daily pass.
 CREATE OR REPLACE FUNCTION private.registration_v2_notice_race_start()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public','private','pg_temp' AS $$
