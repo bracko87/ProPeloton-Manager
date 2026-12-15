@@ -3216,7 +3216,7 @@ export default function ManualPage(): JSX.Element {
           {t('ui.title')}
         </h1>
         {import.meta.env.DEV && englishRevision ? (
-          <p data-manual-preview-version="reading-v2" className="mt-2 text-sm font-medium text-slate-600">English manual — reading layout preview v2</p>
+          <p data-manual-preview-version="reading-v3" className="mt-2 text-sm font-medium text-slate-600">English manual — full-width reading preview v3</p>
         ) : null}
 
         <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-700 md:text-base">
@@ -3364,7 +3364,7 @@ export default function ManualPage(): JSX.Element {
                 {isOpen ? (
                   <div className="border-t border-slate-100 px-5 py-5">
                     {englishRevision ? (
-                      <div data-manual-layout="reading" className="max-w-5xl space-y-6 py-1">
+                      <div data-manual-layout="reading" className="w-full min-w-0 space-y-6 py-1">
                         <p className="text-base leading-7 text-slate-800">{section.overview}</p>
                         {section.facts && section.facts.length > 0 ? (
                           <dl className="grid gap-x-8 gap-y-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 sm:grid-cols-2">
