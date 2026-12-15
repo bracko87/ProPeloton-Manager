@@ -880,32 +880,60 @@ export const revisedManualSections: ManualSection[] = [
     relatedLinks: [{ label: 'Open Finance', to: '/dashboard/finance' }],
   },
   {
-    id: 'sponsors-policies',
-    category: 'Finance',
-    title: 'Sponsors, Technical Sponsors and Team Policies',
-    subtitle: 'Guaranteed money, objectives, discounts, naming rights and operating standards.',
-    overview:
-      'Sponsors bring income and objectives. Team policies define travel, accommodation, housing, nutrition, recovery and bonuses. Both can improve the club but both can also create obligations or costs.',
-    facts: [
-      { label: 'Sponsor kinds', value: 'Main, secondary, technical' },
-      { label: 'Main sponsor objectives', value: 'Race start, win, podium, top 5, top 10, GC top 10/top 5, stage top 5, stage win, classification visibility' },
-      { label: 'Policy operations', value: 'Flights, accommodation, ground transport, logistics, staff travel accommodation' },
-      { label: 'Team policies', value: 'Housing, nutrition, recovery, staff equipment, rider bonus, staff bonus' },
+    "id": "sponsors-policies",
+    "category": "Finance",
+    "title": "Sponsors, Technical Sponsors and Team Policies",
+    "subtitle": "Separate guaranteed income, conditional rewards and operating expenses.",
+    "overview": "Sponsors help finance the club. The guaranteed payment, possible objective rewards and restricted equipment support are different forms of value. Team policies, by contrast, influence the club's expenses and sporting support.",
+    "facts": [
+      {
+        "label": "Sponsor slots per season",
+        "value": "1 main, 3 secondary, 1 technical"
+      },
+      {
+        "label": "Main and secondary guaranteed amount",
+        "value": "Paid at signing"
+      },
+      {
+        "label": "Technical sponsor",
+        "value": "Immediate cash plus restricted equipment fund"
+      }
     ],
-    details: [
-      'Main sponsors are the most visible. They can provide guaranteed money, bonus pools and objectives.',
-      'Secondary sponsors provide additional support through slots and are shown without logos/country in the current UI.',
-      'Technical sponsors can provide cash support, equipment support budget and category equipment discounts.',
-      'Sponsor objectives can be scheduled, checked, achieved, missed or paid. They can link to target races or calendar views.',
-      'Standard sponsor contracts give money without changing the team name. Naming-rights contracts usually pay more but temporarily change the team display name during the season.',
-      'Team Policies and Operations affect recurring and trip costs. Better travel, housing, nutrition or recovery policies can help the club but increase spending.',
-      'Policy estimates show weekly and monthly totals, last month actual costs and upcoming trip forecasts.',
+    "details": [
+      "Open Finance > Sponsors and review the current season's signed sponsors and available offers. The page refreshes daily offers when loaded. If a category already has its active sponsor or all secondary slots are filled, you cannot simply sign another offer in that category.",
+      "Use the available offer cards to compare terms. The current sponsor screen provides a Sign Offer action, not the same editable salary-and-fee negotiation process as rider transfers. Review the displayed terms, season coverage, guaranteed payment and objectives before signing.",
+      "Main sponsors can provide an immediate guaranteed payment and a conditional bonus pool. Secondary sponsors provide extra guaranteed support; a displayed monthly equivalent is a comparison figure, not another monthly payment on top of the guaranteed cash.",
+      "Technical sponsor offers split their contract value into an immediate cash component and an equipment fund that finances eligible sponsor-branded discounts. The fund is not spendable club cash and unused support expires at season end.",
+      "A naming-rights main sponsor may pay more in exchange for a temporary season display name and branding restrictions. Read the proposed name and lock conditions before accepting.",
+      "Use guaranteed payments actually received as part of your cash budget. Do not spend expected objective rewards before they are earned and paid. Review Finance transactions and applicable tax when checking the cash retained.",
+      "Team Policies and Operations are separate from sponsor contracts. Travel, accommodation, logistics, rider housing, nutrition, recovery and bonus policies can improve support but create costs. Check the weekly or monthly estimates and upcoming trip forecasts before upgrading."
     ],
-    tips: ['Check sponsor objectives before accepting offers.', 'Technical sponsors are valuable if buying equipment.', 'Do not upgrade policies if the club cannot afford recurring costs.'],
-    relatedLinks: [
-      { label: 'Sponsors', to: '/dashboard/finance?tab=sponsors' },
-      { label: 'Team Policies', to: '/dashboard/finance?tab=teamPoliciesOperations' },
+    "tips": [
+      "Sign suitable sponsor offers before making major purchases, but keep a reserve for running costs.",
+      "Compare the value you can actually use rather than the largest advertised contract total."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Sponsors",
+        "to": "/dashboard/finance?tab=sponsors"
+      },
+      {
+        "label": "Sponsor types and payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      },
+      {
+        "label": "Objectives and naming rights",
+        "to": "/dashboard/manual?section=sponsor-objectives-deep"
+      },
+      {
+        "label": "Technical sponsor equipment fund",
+        "to": "/dashboard/manual?section=technical-sponsor-deep"
+      },
+      {
+        "label": "Team policies",
+        "to": "/dashboard/manual?section=team-policies-deep"
+      }
+    ]
   },
   {
     id: 'emergency-liquidation',
@@ -2269,28 +2297,34 @@ export const revisedManualSections: ManualSection[] = [
     "id": "technical-sponsor-deep",
     "category": "Equipment",
     "title": "Technical Sponsor Equipment Support",
-    "subtitle": "Compare the actual discounted purchase price against your needs.",
-    "overview": "A technical sponsor may provide cash support, equipment support budget and discounts for eligible categories. The useful value depends on what your club needs to buy.",
+    "subtitle": "Separate immediate cash from a limited discount fund.",
+    "overview": "Technical sponsorship supports equipment purchases in addition to immediate cash. The equipment fund is restricted to eligible sponsor-branded discounts; it is not another balance that can pay salaries or transfer fees.",
     "facts": [
       {
-        "label": "Possible support",
-        "value": "Cash support, equipment support budget, eligible category discounts"
+        "label": "Cash paid now",
+        "value": "Immediate gross cash component"
       },
       {
-        "label": "Purchase decision",
-        "value": "Review the final quote and applicable discount"
+        "label": "Equipment support",
+        "value": "Restricted discount budget; no fixed unit cap"
+      },
+      {
+        "label": "Unused fund",
+        "value": "Expires at season end"
       }
     ],
     "details": [
-      "Check the current technical sponsor support on Equipment Overview. Review the supported categories and the active deal rather than assuming that all market items receive the same discount.",
-      "Before buying, compare the market's effective unit price and the quantity-specific purchase quote. The final amount is more important than a large advertised discount on an expensive model.",
-      "If a discounted model fits your next races and resolves a genuine inventory shortage, the sponsor support may be useful. If you already own enough of that model or do not enter those races, keep the cash for other needs.",
-      "Fast Purchase uses the existing supply purchase system and applicable discounts, not a separate pricing rule. Confirm the resulting purchase message and refreshed stock.",
-      "Sponsor support does not remove condition loss, equipment capacity restrictions or supply consumption. Keep a maintenance reserve even when purchases are discounted."
+      "Before signing a technical sponsor, open the offer's calculated package. Compare total contract value, cash paid now, equipment fund and the percentage discounts for eligible categories. A higher total does not necessarily mean more cash at signing.",
+      "Only the cash support component is credited as cash at signing. The equipment support budget is tracked separately and is used through eligible sponsor-branded equipment purchase discounts. You cannot withdraw it to pay wages, race entry costs or unrelated purchases.",
+      "Check Equipment Overview for the active sponsor and available support. The discount depends on the eligible brand and category and the remaining support budget. There is no fixed number of discounted units; the fund and purchase eligibility are the limits.",
+      "For example, an illustrative 30,000 package consisting of 10,000 cash and 20,000 equipment support gives 10,000 gross immediate cash, not 30,000. If an eligible item priced at 1,000 receives a 20% discount and the fund can cover it, the purchase quote would show 200 support and 800 to pay. Always use the actual quote, especially near fund exhaustion.",
+      "Compare the market's effective unit price and quantity-specific quote with alternatives. A discounted but unsuitable or unnecessary model still consumes club cash and support. Buy gear that addresses a genuine setup, condition or stock shortage.",
+      "Fast Purchase uses the same authorized supply purchase mechanism and any applicable discounts, not a separate price rule. Do not assume every race supply qualifies for technical sponsor support; check the actual purchase outcome.",
+      "Unused equipment support expires at season end. Plan eligible purchases you genuinely need before the fund expires, but do not spend cash unnecessarily just to use the fund. Maintenance, physical stock limits and condition loss still apply."
     ],
     "tips": [
-      "Do not buy an item solely because its discount is large.",
-      "Compare the expected value of a technical sponsorship with your actual equipment programme."
+      "A cash-heavy package may be better for a club already well equipped; a suitable equipment fund can help a club planning upgrades.",
+      "Compare actual purchase quotes, not discounts alone."
     ],
     "relatedLinks": [
       {
@@ -2298,7 +2332,19 @@ export const revisedManualSections: ManualSection[] = [
         "to": "/dashboard/equipment"
       },
       {
-        "label": "What should I buy first?",
+        "label": "Open Sponsors",
+        "to": "/dashboard/finance?tab=sponsors"
+      },
+      {
+        "label": "Sponsor types and payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      },
+      {
+        "label": "Equipment presets and capacity",
+        "to": "/dashboard/manual?section=equipment-caps-deep"
+      },
+      {
+        "label": "Beginner purchasing priorities",
         "to": "/dashboard/manual?section=first-purchases"
       }
     ]
@@ -3136,53 +3182,118 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "sponsors-deep",
     "category": "Finance",
-    "title": "Main, Secondary and Technical Sponsors",
-    "subtitle": "Income, visibility, support and contract differences.",
-    "overview": "Sponsors are one of the club’s main income systems. Different sponsor kinds provide different value: main sponsors focus on visibility and objectives, secondary sponsors add support slots, and technical sponsors connect strongly to equipment.",
+    "title": "Main, Secondary and Technical Sponsors — Compare the Offers",
+    "subtitle": "How seasonal slots, signing payments and remaining-season coverage work.",
+    "overview": "A sponsorship offer covers the current season through its end. Main, secondary and technical sponsors serve different purposes, so compare like-for-like offers within each available category.",
     "facts": [
-      { "label": "Main", "value": "High visibility, guaranteed money, bonus pool, objectives" },
-      { "label": "Secondary", "value": "Additional sponsor support through available slots" },
-      { "label": "Technical", "value": "Cash/equipment budget and equipment-category discounts" }
+      {
+        "label": "Main sponsor",
+        "value": "1 active contract; guaranteed cash and possible objective rewards"
+      },
+      {
+        "label": "Secondary sponsors",
+        "value": "3 slots; guaranteed cash"
+      },
+      {
+        "label": "Technical sponsor",
+        "value": "1 active contract; cash and equipment support"
+      }
     ],
     "details": [
-      "Main sponsors are the most visible commercial partners and can have season objectives that create bonus payments.",
-      "Secondary sponsors provide extra money/support and are shown in simpler slots in the current UI.",
-      "Technical sponsors can directly improve the economics of equipment purchasing.",
-      "Sponsor offers should be compared by guaranteed money, bonuses, objectives, restrictions and identity effects, not only by the headline number.",
-      "A weak team can fail unrealistic sponsor objectives even if the contract looks attractive.",
-      "Sponsor payments and bonuses can be taxable, so the gross sponsor value is not always the final cash retained by the club."
+      "Open Finance > Sponsors. Check which of the five seasonal sponsor positions are filled and review the offers for the remaining positions. If there are no available offers, check the page again after the normal offer refresh rather than expecting repeated clicks to generate unlimited choices.",
+      "The Main Sponsor offer shows guaranteed money, the bonus pool, contract coverage and deal type. The guaranteed amount is credited at signing through the finance system; the bonus pool is conditional. The headline total is not the amount you can immediately spend.",
+      "Secondary sponsors occupy up to three slots. Signing fills an available slot and pays the guaranteed amount immediately. The Monthly equivalent is the guaranteed amount expressed over its coverage period for comparison; it is not additional recurring income.",
+      "A technical contract's total value is divided into cash paid now and an equipment support budget. Compare the category discounts and remaining fund as well as the cash. Choose the offer that helps your planned equipment purchases rather than the one with the largest headline value.",
+      "Offers are for the current season and use remaining-season coverage and a proration factor. A late-season offer can be smaller than a full-season offer. Compare the displayed amounts already calculated for that offer; do not multiply them by twelve or apply the factor a second time.",
+      "For example, a main offer with 80,000 guaranteed and a 20,000 bonus pool provides 80,000 gross at signing, not 100,000 available cash. If a secondary offer shows 12,000 guaranteed and a 2,000 monthly equivalent over six months, count 12,000 gross at signing, not 12,000 plus six further payments. These are illustrative amounts.",
+      "Review all alternatives before using Sign Offer. Signing a main or technical sponsor closes competing offers of the same kind for that season; signing the third secondary sponsor closes other secondary offers. Do not expect to keep shopping for another active sponsor in an already-filled slot.",
+      "After signing, check the signed contract, cash transaction, coverage and objective cards or technical support information. The finance system can apply tax to qualifying income, so use the ledger and actual balance rather than assuming gross receipts equal spendable cash.",
+      "At season end, plan around the end of current contracts and equipment support. Review the next season's available offers when they become available; do not assume last season's income automatically repeats."
     ],
     "tips": [
-      "Accept objectives your current squad/calendar can realistically achieve.",
-      "Check tax impact after large sponsor payments."
+      "For a new club, guaranteed cash is generally safer to budget than a high conditional bonus.",
+      "Compare realistic objectives and future running costs before choosing a main sponsor."
     ],
     "relatedLinks": [
-      { "label": "Sponsors", "to": "/dashboard/finance?tab=sponsors" }
+      {
+        "label": "Open Sponsors",
+        "to": "/dashboard/finance?tab=sponsors"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Objectives and naming rights",
+        "to": "/dashboard/manual?section=sponsor-objectives-deep"
+      },
+      {
+        "label": "Technical sponsor support",
+        "to": "/dashboard/manual?section=technical-sponsor-deep"
+      },
+      {
+        "label": "Tax guide",
+        "to": "/dashboard/manual?section=tax-deep"
+      }
     ]
   },
   {
     "id": "sponsor-objectives-deep",
     "category": "Finance",
     "title": "Sponsor Objectives and Naming Rights",
-    "subtitle": "Race targets, bonus payouts and temporary club identity changes.",
-    "overview": "Sponsor contracts can include objectives tied to racing performance. Naming-rights contracts add an identity tradeoff by temporarily changing the public team name in exchange for higher commercial value.",
+    "subtitle": "Understand race targets, bonus progress, payout status and branding commitments.",
+    "overview": "Main sponsor objectives are conditional commercial rewards. Read the actual target and reward before signing. Naming rights are a separate commercial trade-off that affects the season's public club identity.",
     "facts": [
-      { "label": "Objective examples", "value": "Race start, win, podium, top 5, top 10, GC target, stage target, classification visibility" },
-      { "label": "Objective states", "value": "Scheduled, checked, achieved, missed, paid" },
-      { "label": "Naming rights", "value": "Usually higher pay but temporary public team-name change" }
+      {
+        "label": "Objective status",
+        "value": "Scheduled, Checked, Achieved, Missed, Paid"
+      },
+      {
+        "label": "Eligible events",
+        "value": "Club races; national-team and individual-only events excluded"
+      },
+      {
+        "label": "Naming-rights offer uplift",
+        "value": "Current preparation rule: 30–40% for guaranteed amount and bonus pool"
+      }
     ],
     "details": [
-      "Sponsor objectives can point to a specific race or a broader season performance condition.",
-      "Scheduled objectives should be reviewed early so the race is included in the team calendar and correct riders are available.",
-      "After the target race/event, the system checks whether the objective was achieved or missed.",
-      "Achieved objectives can create a bonus payment according to the contract.",
-      "Standard sponsor deals leave the normal team name unchanged.",
-      "Naming-rights deals can lock team-name editing and replace the visible season display name with the sponsor-related name.",
-      "The original club identity should return according to the season-end naming-rights rule."
+      "Read the objective preview on the main sponsor offer. Objectives can require a race start, win, podium, top-five or top-ten finish, stage result, general classification result, or visibility across specified eligible races, markets or categories. Use the actual target and reward shown on the offer rather than assuming all sponsors ask for the same results.",
+      "Understand which result counts. A stage win is not the same as winning the general classification; a podium means a top-three result, while a start objective is about participation. A visibility objective may count appearances in qualifying classifications or events, depending on its displayed requirement. Check the progress denominator and the exact target.",
+      "Club sponsorship objectives exclude National Championships, World Road Championships, World Nations races and other national-team or individual-only events. A rider representing their country does not automatically fulfil the commercial objective of their club. Choose eligible club races instead.",
+      "After signing, open the objective cards. For a specific race, use the race link or Show in Calendar to find the event and application deadline. Check eligibility, acceptance, route and roster before committing; a sponsor objective does not guarantee entry or override normal race rules.",
+      "Schedule objectives realistically. If a sponsor requests a top-five mountain result, review your climbers, condition and race preparation before accepting. A different offer with an achievable start or visibility target may be a better fit for a developing team, even when its maximum bonus is lower.",
+      "Scheduled means the objective is awaiting its relevant check or event; Checked can mean the check has occurred while the result is still pending. Achieved indicates the required result was recorded; Missed means it was not met. Paid means the payout is recorded. Do not treat Achieved as proof that the cash has already reached the club.",
+      "The bonus pool is conditional and rewards may be divided across objectives. Read the actual per-objective amounts and progress; do not expect the whole pool for completing just one target. The system evaluates eligible results and processes rewards; check the finance transaction and payout state afterwards.",
+      "A Standard main sponsor contract preserves the normal team name. A Naming Rights offer specifies a temporary season display name, which may be shown with the original club name in its history preview. The current offer preparation rule increases both guaranteed and bonus amounts by 30–40% relative to the corresponding prorated standard amounts; compare actual displayed offers rather than unrelated sponsor companies.",
+      "For example, if the comparable standard package is 80,000 guaranteed and 20,000 bonus pool, a 35% naming-rights uplift would give 108,000 guaranteed and 27,000 conditional bonus pool. The extra guaranteed amount is 28,000, not the full extra headline value. Actual values can differ because of rounding and offer terms.",
+      "While a naming-rights season identity is active, team name, primary colour and secondary colour changes are locked. The restriction is intended to last until the end of that season; review the displayed name and branding before signing. Do not accept solely for a larger payment if preserving your identity is important."
     ],
     "tips": [
-      "Read every objective before accepting the deal.",
-      "Do not sacrifice club identity for a naming-rights deal unless the extra value is worth it to you."
+      "Plan sponsor targets early but do not enter unsuitable races solely to pursue a bonus.",
+      "Check Paid status and the finance ledger before spending expected bonus income."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Sponsors",
+        "to": "/dashboard/finance?tab=sponsors"
+      },
+      {
+        "label": "Sponsor types and payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      },
+      {
+        "label": "Race calendar",
+        "to": "/dashboard/manual?section=race-calendar-deep"
+      },
+      {
+        "label": "Race preparation",
+        "to": "/dashboard/manual?section=race-preparation"
+      },
+      {
+        "label": "Club identity",
+        "to": "/dashboard/manual?section=club-identity"
+      }
     ]
   },
   {
