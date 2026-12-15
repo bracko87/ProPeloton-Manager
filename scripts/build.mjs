@@ -122,7 +122,14 @@ if (isProd) {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
   await publishPublicSite()
-  const { hosts, port } = await ctx.serve()
+  // A separate localhost port makes simultaneous worktree previews unambiguous.
+  const requestedPort = process.env.PPM_DEV_PORT?.trim()
+  const devPort = requestedPort ? Number(requestedPort) : undefined
+  if (devPort !== undefined && (!Number.isInteger(devPort) || devPort < 1024 || devPort > 65535)) {
+    await ctx.dispose()
+    throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
+  }
+  const { hosts, port } = await ctx.serve(devPort === undefined ? {} : { port: devPort })
   console.log(`Running on:`)
   hosts.forEach((host) => {
     console.log(`http://${host}:${port}`)
