@@ -1,3 +1,4 @@
+import { readRegistrationTimelineV2 } from '../../../lib/raceRegistrationPresentationV2';
 /**
  * racePreparationApi.ts
  * Data access layer for Race Preparation.
@@ -168,7 +169,13 @@ function resolveDeadlineFromRules(
   );
 }
 
-function resolveSetupWindowOpen(race: JsonRecord): string | null {
+function resolveSetupWindowOpen(race: JsonRecord, entryRules?: JsonRecord | null, currentGameDate?: string): string | null {
+  const timeline = readRegistrationTimelineV2(entryRules?.metadata);
+  if (timeline) {
+    const planned = toDateOnly(timeline.final_team_list_game_at);
+    // The callers load accepted entries only; early administrative acceptance may precede the planned list date.
+    return planned && currentGameDate && planned > currentGameDate ? currentGameDate : planned ?? currentGameDate ?? null;
+  }
   return addCanonicalDays(race.start_date, -15);
 }
 
@@ -621,7 +628,7 @@ export async function loadAcceptedRacePreparations(
     return [];
   }
 
-  const currentGameDate = await loadCurrentGameDate();
+  const [currentGameDate, currentGameTimestamp] = await Promise.all([loadCurrentGameDate(), loadCurrentGameTimestamp()]);
 
   const [racesResult, rulesResult, preparationsResult, stagesResult] =
     await Promise.all([
@@ -683,7 +690,7 @@ export async function loadAcceptedRacePreparations(
       const raceRecord = race as JsonRecord;
       const entryRules = rulesMap.get(raceId) ?? null;
       const preparation = prepMap.get(raceId) ?? null;
-      const setupWindow = resolveSetupWindowOpen(raceRecord);
+      const setupWindow = resolveSetupWindowOpen(raceRecord, entryRules, currentGameDate);
       const deadline = resolveDeadlineFromRules(raceRecord, entryRules);
       const stageCount =
         stageCountMap.get(raceId) ?? toNumber(race.stage_count, 0) ?? 0;
@@ -693,6 +700,7 @@ export async function loadAcceptedRacePreparations(
         race_id: raceId,
         club_id: clubId,
         entry_status: String(entry.status),
+        current_game_timestamp: currentGameTimestamp,
         race,
         entry_rules: entryRules,
         preparation,
@@ -768,7 +776,7 @@ export async function loadRacePreparationContext(
     ? asRecord(preparationResult.data)
     : null;
 
-  const setupWindow = resolveSetupWindowOpen(race);
+  const setupWindow = resolveSetupWindowOpen(race, entryRules, currentGameDate);
   const deadline = resolveDeadlineFromRules(race, entryRules);
 
   let stagePlans: JsonRecord[] = [];
