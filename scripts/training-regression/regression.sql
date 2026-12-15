@@ -74,7 +74,7 @@ begin
 end $$;
 \echo Baseline reproduced: 36 recovery-intensity cases and 36 generic specialist allocations.
 -- Execute the actual live fatigue legacy-load decision, before and after the patch.
-create function public.trn_test_install_fatigue() returns void language plpgsql as $
+create function public.trn_test_install_fatigue() returns void language plpgsql as $$
 declare src text; start_at int; end_at int; segment text;
 begin
   src := replace(pg_get_functiondef('public.process_daily_fatigue()'::regprocedure),chr(13),'');
@@ -93,7 +93,7 @@ begin
     end;
     $body$;
   $definition$,segment);
-end $;
+end $$;
 select public.trn_test_install_fatigue();
 create table public.trn_fatigue_before as
 select src,kind,participated,load,public.trn_test_fatigue(src,kind,participated,load) actual
@@ -101,12 +101,12 @@ from unnest(array['regular_training','race','training_camp',null]::text[]) src
 cross join unnest(array['recovery','training','race','training_camp',null]::text[]) kind
 cross join unnest(array[true,false,null]::boolean[]) participated
 cross join unnest(array[0,6,14,null]::integer[]) load;
-do $ begin
+do $$ begin
   if public.trn_test_fatigue('regular_training','recovery',true,0) <> 12 then raise exception 'downstream recovery baseline not reproduced'; end if;
-end $;
+end $$;
 \ir ../../supabase/patches/trn-001-002.sql
 select public.trn_test_install_fatigue();
-do $
+do $$
 declare r record; actual int;
 begin
   for r in select * from public.trn_fatigue_before loop
@@ -117,7 +117,7 @@ begin
       raise exception 'unrelated fatigue behavior changed: %',r;
     end if;
   end loop;
-end $;
+end $$;
 \echo PASS: 240 downstream fatigue-load cases, explicit recovery exempt and legacy race/camp behavior unchanged.
 
 select public.trn_test_install_decisions();
