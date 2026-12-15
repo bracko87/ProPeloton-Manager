@@ -1,17 +1,13 @@
 name: Deploy verified race replay CPU hotfix (single function)
+# POL release safety: a main merge must not deploy only one of three workers.
+# Manual-only legacy workflow; coordinated releases use an approved runbook.
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/deploy-verified-race-replay-cpu-hotfix.yml'
-      - 'supabase/functions/universal-race-stage-safe-resume/index.ts'
-      - 'scripts/verify-v1-clock-production-rollout.mjs'
-      - 'scripts/verify-summit-worker-pins.mjs'
-      - 'scripts/verify-breakaway-tier-pilot-v1.mjs'
-      - 'src/universal-race-engine/runRaceEngineReplayCpuOptimizedBreakawayTierPilotV1.ts'
-      - 'src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs'
-      - 'scripts/verify-universal-breakaway-recovery-v2.mjs'
   workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type DEPLOY SAFE RESUME to approve a single-function hotfix'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -22,6 +18,7 @@ concurrency:
 
 jobs:
   deploy-one-function:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'DEPLOY SAFE RESUME'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
