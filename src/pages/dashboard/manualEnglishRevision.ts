@@ -1,0 +1,3421 @@
+import type { ManualSection } from './Manual'
+
+export const revisedManualSections: ManualSection[] = [
+  {
+    "id": "quick-start",
+    "category": "Getting Started",
+    "title": "Your First Days as a Manager",
+    "subtitle": "What to check before you enter your first race.",
+    "overview": "You don't need to change everything as soon as you create a team. Your first job is to learn who you have, what you own and which races you can realistically enter.",
+    "facts": [
+      {
+        "label": "Your daily starting point",
+        "value": "Overview"
+      },
+      {
+        "label": "Before spending",
+        "value": "Finance and Equipment"
+      }
+    ],
+    "details": [
+      "Start on Overview. Look for urgent alerts, upcoming races and deadlines. If there are no urgent tasks, you can plan ahead instead of trying to do everything on your first visit.",
+      "Open Squad and look at the riders you already have. Open individual Rider Profiles to find riders suited to flat roads, climbing, sprint finishes and time trials, and check wages and contracts. Form & Development shows fatigue and health. Premium managers can also compare the roster in Skills View and Financial View. Choose riders for the route, not simply by Overall.",
+      "Open Training. Check the current plan before changing it. Riders who are racing soon may need lighter work or recovery; riders with time between races can work on their skills. The Head Coach can also manage a rolling training plan where delegation is available.",
+      "Open Equipment and check Inventory and Race Supplies. Find out which items and consumables you already own before visiting Market. You do not need to replace a usable setup simply because a better one is for sale.",
+      "Use Calendar to find a suitable race. Read the race profile, entry requirements and application deadline. After your team is accepted, open Race Preparation: select the riders and support resources in the Race Plan, then prepare the Stage Plans. Check the readiness status before the plans lock.",
+      "Open Finance and compare your available cash with the expenses you expect before your next income. A team needs money for wages, race travel and supplies even when it makes no new purchases. What Should I Buy First? explains which investments can wait."
+    ],
+    "tips": [
+      "For your first race, choose a route that suits several of your existing riders. You will learn more from that race than from buying a stronger rider without knowing what your team needs.",
+      "After a race, check the results and your riders' fatigue before entering them again. Change your next plan if necessary.",
+      "Use the clock in the footer to check deadlines. The dates on Calendar and Race Preparation are in-game dates."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "What Should I Buy First?",
+        "to": "/dashboard/manual?section=first-purchases"
+      }
+    ]
+  },
+  {
+    "id": "first-purchases",
+    "category": "Getting Started",
+    "title": "What Should I Buy First?",
+    "subtitle": "How to spend your starting budget without leaving the team short of money.",
+    "overview": "You may already have the equipment, riders and supplies you need to start racing. Buy something because it solves a real problem, not because it is available or has a higher rating.",
+    "details": [
+      "Keep a cash reserve. On Finance, check the balance, expected income and upcoming expenses. Leave enough for rider and staff wages, race costs, replacement equipment and unexpected expenses. Do not count an unsigned sponsor deal or an expected prize as money you already have. If a purchase leaves you unable to cover your normal costs, postpone it.",
+      "Race Supplies: check your stock before buying. Bidons / Water Bottles, Energy Gels and Nutrition Packs are consumed when used. A stage race needs supplies for several days, not just the first stage. Race Jersey Complete and Rain Jackets have limited uses rather than being consumed after a single stage. Buy for the number of riders and stages you expect to enter; use the Stage Plan requirements to decide how much you need.",
+      "Equipment: open Inventory and look at the condition and suitability of your gear. A reliable existing setup can be enough for the races you have chosen. Replace missing or worn gear if it is needed, and compare the repair quote with the replacement price. Visit Market when you have identified a useful upgrade. Paying extra for a small improvement in a category you rarely use may not be worth it yet.",
+      "Staff: start by looking at the jobs already covered. A Head Coach is useful for ongoing rider development; medical staff help with recovery and health, and a Mechanic supports equipment maintenance. A Sport Director supports race preparation. Consider which part of your team needs help most, then check salary and facility requirements before hiring. You do not have to fill every available position immediately.",
+      "Scouting and transfers: look for a particular gap in your squad, such as a rider suited to mountains or time trials. Use Scouting to reduce uncertainty about an external rider before committing to an important deal. Compare a transfer fee, wages and contract length together. A free agent can still be expensive to employ. Avoid buying one expensive rider if the rest of the team cannot support that investment.",
+      "Training: begin with Regular Training. Check whether the riders have a suitable plan and enough recovery time. Training Camps are a separate expense, so consider the timing, purpose, cost and riders' existing race commitments before booking. A camp is not automatically a better investment than a reliable everyday training plan.",
+      "Infrastructure: facilities and assets are long-term investments. Upgrade when you need more staff capacity, better support or a particular asset for your race programme. Check the cost, construction time and any ongoing costs before confirming. Avoid building everything at once simply because higher levels are available.",
+      "Other purchases: consider optional branding, premium services and other extras separately from essential team costs. Account Coins and club cash are different balances. Check which currency a purchase uses and what you receive before confirming it.",
+      "For example, if you have a hilly stage race coming up and already own suitable equipment, it may be better to rest tired riders, replenish Race Supplies and keep the remaining money for wages than to buy an expensive flat-race upgrade. A different team with worn equipment may need to spend on replacements first."
+    ],
+    "tips": [
+      "Use actual prices and available stock on the current game pages rather than a fixed shopping list. Different teams can make different sensible choices.",
+      "Before a large purchase, ask yourself whether the team will benefit in the next few races, whether a cheaper option is sufficient, and whether you can still pay your bills."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Inventory",
+        "to": "/dashboard/equipment?tab=inventory"
+      },
+      {
+        "label": "Open Race Supplies",
+        "to": "/dashboard/equipment?tab=race-supplies"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Open Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "game-time",
+    "category": "Getting Started",
+    "title": "Game Time and Deadlines",
+    "subtitle": "Work out how much real time you have before the next deadline.",
+    "overview": "All teams share the same in-game calendar. The clock in the footer shows the current season, date and time. The game continues when you sign out, so a deadline can pass while you are away.",
+    "facts": [
+      {
+        "label": "Normal game speed",
+        "value": "1 in-game day = 12 real-life hours"
+      },
+      {
+        "label": "1 in-game week",
+        "value": "3½ real-life days"
+      }
+    ],
+    "details": [
+      "At the normal speed, two days pass in the game during one real day. The season number tells you which season the competition is in; January in the game does not have to be January in real life.",
+      "Read the date and time on the actual deadline, not just the date of the race. For example, if it is 10 May at 08:00 in the game and your Race Plan closes on 11 May at 08:00, you normally have 12 real hours left. A deadline at 12:00 on the same game day would leave about two real hours.",
+      "Calendar shows race dates and application information. Race Preparation tells you when the Race Plan and Stage Plans must be completed. These are separate steps. An accepted race can still have an unfinished preparation plan.",
+      "Other systems use game time as well. A contract expiry, a training camp, a transfer offer or a scheduled payment may become due even if you have not logged in. Use the date shown for that action instead of counting days since your last visit.",
+      "The game clock can be paused or its speed changed by the game administration. The examples above assume normal speed without interruptions. If the clock is unavailable or appears not to be updating, refresh and check the current status before relying on an estimated deadline."
+    ],
+    "tips": [
+      "If you know you will be away overnight, finish plans that are due before your next visit. You can review or adjust them later if the editing window is still open."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Race Plan guide",
+        "to": "/dashboard/manual?section=race-plan-deep"
+      },
+      {
+        "label": "Stage Plan guide",
+        "to": "/dashboard/manual?section=stage-plan-deep"
+      }
+    ]
+  },
+  {
+    id: 'coins',
+    category: 'Coins and Account',
+    title: 'Coins, Coin Packages and Referral Rewards',
+    subtitle: 'The difference between account coins and club cash.',
+    overview:
+      'Coins are account currency. Club cash is the team economy. Do not confuse coins with in-game cash used for salaries, transfers, equipment and infrastructure.',
+    facts: [
+      { label: 'Current play cost constant', value: '2 coins per day in the current Pro Packages page' },
+      { label: 'Package source', value: 'coin_packages database table' },
+      { label: 'Checkout', value: 'create-coin-checkout Edge Function' },
+      { label: 'Invite reward', value: '40 coins when a referred friend creates a club and buys their first coin package' },
+    ],
+    details: [
+      'The Pro Packages page loads active coin packages from the database. This means exact package sizes and prices are database-driven and should be trusted from the live shop page.',
+      'The page calculates price per coin and can highlight the best value package. Package labels such as Starter boost or Most popular are based on coin amount.',
+      'Purchase history is loaded from user_coin_ledger where reason is purchase. Stripe session details are intentionally not displayed to users.',
+      'Invite Friends creates a referral link. A referral is completed when the referred user creates a club and buys their first coin package. The current reward text says 40 coins.',
+      'Coins are attached to the user/account. If a club is liquidated, the user account and coins remain active; only that club is closed.',
+    ],
+    tips: ['Use Pro Packages for exact live prices.', 'Use Invite Friends to share your referral link.'],
+    relatedLinks: [
+      { label: 'Coin Packages', to: '/dashboard/pro-packages' },
+      { label: 'Invite Friends', to: '/dashboard/invite-friends' },
+    ],
+  },
+  {
+    id: 'club-identity',
+    category: 'Club Identity',
+    title: 'Club Branding, Logo and Jersey',
+    subtitle: 'Team name, colors, logo, jersey and sponsor naming-rights locks.',
+    overview:
+      'Your club identity includes name, colors, logo and jersey. It is managed through Customize Team, but sponsor naming-rights deals can temporarily lock or change parts of the public display.',
+    facts: [
+      { label: 'Logo formats', value: 'JPG, PNG, WEBP' },
+      { label: 'Logo max size', value: '0.5 MB' },
+      { label: 'Jersey formats', value: 'JPG, PNG, WEBP' },
+      { label: 'Jersey max size', value: '1 MB and 512 × 512 px or smaller' },
+      { label: 'Logo storage', value: 'Uploaded logos are converted to PNG and stored in club-logos' },
+    ],
+    details: [
+      'Customize Team persists branding through backend functions, not only local UI state. This is important because sponsor naming-rights can lock the name or affect the display name.',
+      'Logo uploads are validated for type and file size, converted to PNG in-browser and stored in the club-logos bucket.',
+      'Removing a logo restores a generated base logo instead of leaving the club without a logo. The base logo uses the team colors.',
+      'The jersey system stores a home kit in team_kits. It can use generic pool jerseys, generic fallback, image URLs or uploaded images depending on the selected mode.',
+      'A naming-rights sponsor usually pays more, but temporarily changes the displayed team name during the season. The original name returns at the beginning of the next season.',
+    ],
+    tips: ['Use clear logos that still work at small sizes.', 'Do not accept naming rights only for money; understand the identity effect.'],
+    relatedLinks: [{ label: 'Customize Team', to: '/dashboard/customize-team' }],
+  },
+  {
+    "id": "overview",
+    "category": "Dashboard",
+    "title": "Overview — Your Daily Routine",
+    "subtitle": "What to check first when you log in.",
+    "overview": "Overview is the place to see what has changed at your club since your last visit. You do not need to visit every menu every day. Start with the items that need your attention, then work on your longer-term plans.",
+    "details": [
+      "Read Club Status & Team Copilot. The Team Copilot shows core reminders, such as a rider who is unwell, an expiring contract, a race or equipment issue, or low morale. Open the related page to see the full information. An all-clear message means no current reminder was found, not that every future race plan is complete.",
+      "Check Upcoming Schedule for your next commitment, then open Race Preparation to deal with anything that needs a lineup or Stage Plan. The race information guide explains the difference between Upcoming Schedule and Next Team Race.",
+      "Check unread Notifications and Inbox messages. Notifications include game events and warnings, while Inbox is where you read conversations. Deal with deadlines and rider availability before optional purchases.",
+      "Review Last Team Race before planning your next lineup. If the same riders are racing again soon, use Squad and Training to decide whether to rest them or change the selection.",
+      "Check your finances before committing to a new expense. Finance Health shows how your operating income compares with expenses, not just how much money is in the account. Open Finance if the balance is falling or a large payment is approaching.",
+      "Finally, review any ongoing work under Active Operations. For example, if you are waiting for an item to be repaired or a club activity to finish, check the relevant page rather than starting the same work again."
+    ],
+    "tips": [
+      "Example: if a Stage Plan is due tonight and a rider is tired, finish the lineup decision first. A transfer that has no immediate deadline can wait."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Open Notifications",
+        "to": "/dashboard/notifications"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Overview panels and Staff Advisory",
+        "to": "/dashboard/manual?section=overview-deep"
+      },
+      {
+        "label": "Race information on Overview",
+        "to": "/dashboard/manual?section=overview-race-world"
+      }
+    ]
+  },
+  {
+    id: 'notifications-inbox',
+    category: 'Dashboard',
+    title: 'Notifications and Inbox',
+    subtitle: 'System alerts, unread/read pages and conversations.',
+    overview:
+      'Notifications are game/admin alerts. Inbox is for direct or admin conversations. Together they help users avoid missed deadlines and communicate with other managers or admins.',
+    facts: [
+      { label: 'Notification tabs', value: 'Unread and Read' },
+      { label: 'Notification tools', value: 'Search, category filter, pagination, action links' },
+      { label: 'Inbox thread types', value: 'Direct and admin direct' },
+    ],
+    details: [
+      'Notifications can be searched by title, message, type, source, preference group or creation time.',
+      'Categories are resolved from preference group, source or type code. This helps separate finance, race, sponsor, transfer and system messages.',
+      'Notification preferences can control which notification types the user receives.',
+      'Inbox lists conversations, unread counts, last message preview and whether the conversation can be replied to.',
+      'Opening a conversation loads messages and marks it as read. Sending a message uses inbox RPCs.',
+    ],
+    tips: ['Check unread notifications before race deadlines.', 'Use Inbox for conversations, Notifications for system/game alerts.'],
+    relatedLinks: [
+      { label: 'Notifications', to: '/dashboard/notifications' },
+      { label: 'Inbox', to: '/dashboard/inbox' },
+      { label: 'Preferences', to: '/dashboard/preferences' },
+    ],
+  },
+  {
+    "id": "squad-riders",
+    "category": "Riders",
+    "title": "Squad — Getting to Know Your Riders",
+    "subtitle": "Use the roster views to understand your team before making changes.",
+    "overview": "Squad is where you manage the riders who belong to your club. Start with First Squad, which is your senior racing roster. You do not need to recruit new riders until you know the strengths and weaknesses of the ones you already have.",
+    "facts": [
+      {
+        "label": "First Squad capacity",
+        "value": "18 riders"
+      },
+      {
+        "label": "Free roster views",
+        "value": "General View, Form & Development"
+      },
+      {
+        "label": "Premium roster views",
+        "value": "Financial View, Skills View"
+      }
+    ],
+    "details": [
+      "General View shows each rider's name, country, Role, Activity, Age, Overall and Status. It is a useful starting point when you want to find someone for an upcoming race. Select a rider's name to open the full profile.",
+      "Activity tells you what the rider is currently doing. Race and Training camp indicate an ongoing commitment; Free means no current race or camp is shown. It does not automatically mean the rider is healthy or eligible for another event. Check Status and any selection restrictions too.",
+      "Form & Development brings Potential, Morale, Fatigue and Health together. Use it before selecting riders or changing training. If several riders are tired, you may need to rotate the squad rather than entering the same group in another race.",
+      "Financial View shows Value, Wage and Contract Expires for the whole roster. This Premium view is useful when comparing the cost of keeping several riders. Individual contract information is still available in the owned Rider Profile. Market Value is an estimate, not the amount you are guaranteed to receive in a sale.",
+      "Skills View is a Premium roster comparison with six attributes: SP (Sprint), CL (Climbing), TT (Time Trial), FL (Flat), EN (Endurance) and RC (Recovery). Open a rider's profile for all nine attributes, including Resistance, Race IQ and Teamwork. You can inspect your own riders individually without buying access to this roster view.",
+      "The other squad panels can show health concerns, results, recent races and the next race selection. Some consolidated reports require Premium. If a team-wide panel is locked, use the individual rider profiles and the normal warnings to make your decisions."
+    ],
+    "tips": [
+      "Before making your first transfer, identify two or three riders who suit your upcoming races and any real gaps in the roster. A full roster is not necessarily a balanced roster."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Rider Profile",
+        "to": "/dashboard/manual?section=rider-profile-deep"
+      }
+    ]
+  },
+  {
+    "id": "rider-profile-skills",
+    "category": "Riders",
+    "title": "Overall, Condition and Race Selection",
+    "subtitle": "Why a rider's current condition can matter as much as their skill ratings.",
+    "overview": "Overall (OVR) gives a quick summary of a rider's ability. It helps when browsing a roster, but it does not tell you how well the rider will handle a particular race today.",
+    "details": [
+      "Distinguish ability from condition. The nine attributes describe what a rider is capable of. Fatigue, Morale, availability and Race Sharpness describe the rider's present situation. A rider can have excellent attributes but arrive at a race in poor condition.",
+      "Fatigue measures accumulated tiredness. The visible labels are Fresh, Normal, Tired, Very Tired and Exhausted. A higher fatigue score means more tiredness, not greater fitness. A rider who is Fit can still be exhausted. High fatigue alone is a selection warning rather than an automatic medical ban.",
+      "Availability describes health and eligibility. Fit means no current health restriction of that type. Not fully fit means the rider has not completely recovered and may still be selectable. Injured or Sick riders can be unavailable. Check the actual Selection information in the profile and Race Preparation before confirming your lineup.",
+      "Morale describes the rider's current morale, shown from Bad through Low, Okay, Good and Great. If morale is poor, review the rider's recent situation and avoid assuming that another difficult race or more training will fix it.",
+      "Race Sharpness is the rider's racing rhythm, not the same as fatigue or skill. A fresh rider who has not raced for a while may lack sharpness. A rider with good sharpness may nevertheless need rest. The detailed Race Sharpness guide explains this balance.",
+      "Potential describes development prospects, not today's race ability. Read Rider Development, Age and Potential for the meaning of the Potential labels and how skills improve.",
+      "Example: two climbers have similar Climbing and Endurance. One is Fresh and Fit, while the other is Very Tired after several races. If both are eligible, the fresher rider may be the better choice for a new mountain stage. The more tired rider is not necessarily a worse long-term investment."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Fitness, fatigue and health",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      },
+      {
+        "label": "Race Sharpness",
+        "to": "/dashboard/manual?section=race-sharpness-deep"
+      },
+      {
+        "label": "The nine attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Rider Development, Age and Potential",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      }
+    ]
+  },
+  {
+    "id": "rider-development-potential",
+    "category": "Riders",
+    "title": "Rider Development, Age and Potential",
+    "subtitle": "How riders improve over time, why progress can be slow and what changes as they get older.",
+    "overview": "A rider does not become stronger simply because you sign them or select Hard training. Development comes from useful activity over time. Regular Training, Training Camps and racing can all contribute, while age, inactivity, health and the type of work influence the outcome.",
+    "details": [
+      "Start with a purpose for the rider. If a young rider already has good Climbing and Endurance, you might develop them for mountain stages. A rider with good Flat and Teamwork could become a useful helper. You can work on weaknesses too, but you do not need to turn every rider into an all-rounder.",
+      "Training produces small amounts of progress in individual attributes. A training focus usually favours certain skills while also working on related areas. Sprint training, for example, mainly helps sprinting, with some benefit to other skills. Repeatedly concentrating on one specialty can also contribute to small losses in neglected areas. Use a varied programme when you want to maintain a broader range of abilities.",
+      "Progress is accumulated rather than added as a whole skill point after every session. During the normal weekly development processing, which takes place on in-game Monday, earned changes are converted into visible attribute values when enough progress has accumulated. Smaller amounts carry forward. If Climbing is still 62 after several sessions, that does not necessarily mean the sessions produced nothing.",
+      "Racing also contributes to development. Completing races gives riders experience in areas such as Endurance, Resistance, Race IQ and Teamwork. The race profile and duties can influence additional progress: mountain racing offers climbing experience, time trials offer time-trial experience, and support duties can develop teamwork. A race result is not the only measure of what a rider learned. Racing too often, however, can leave the rider tired for the next event.",
+      "Potential describes a rider's development prospects. The labels are Limited, Average, Promising, High and Elite. A rider with higher Potential generally has a better opportunity to develop, especially while young, but Potential is not the same as Overall or a guaranteed future rating. Two riders with the same label can develop at different speeds.",
+      "Age matters. Younger riders generally benefit more from development and have longer to improve before age-related losses become important. Riders in their twenties can combine development with competitive results. As riders move into their later twenties and thirties, improvement generally becomes slower and age-related physical decline can gradually offset training gains. A rider does not automatically become unsuitable for racing on a particular birthday.",
+      "Older riders can remain valuable. An experienced specialist with strong current attributes may be the best choice for important races now, even when a younger rider has better development prospects. Consider the older rider's current ability, condition, wage and planned role rather than age alone. Continued suitable training and racing can help maintain useful skills.",
+      "Long periods without meaningful training or racing can lead to gradual skill losses. A short planned rest is different from abandoning a rider's development programme. Extended injury or illness can also interrupt progress; allow the rider to recover rather than forcing hard training to make up for missed work.",
+      "Developing Team and Youth Academy are separate routes for building younger riders over time. They have their own eligibility, management and access rules. If you have those programmes available, read their guides before moving a rider or recruiting a prospect. The aim is to give riders a suitable workload and opportunities, not merely to move them into another roster."
+    ],
+    "tips": [
+      "Think in in-game weeks and months rather than individual sessions. Review actual changes and condition together before increasing workload.",
+      "Example: a young climber with High Potential may be a good long-term signing, but an experienced climber who is already strong and fresh may still be your better leader for next week's tour. You can develop the younger rider without expecting them to win immediately."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Regular Training",
+        "to": "/dashboard/manual?section=regular-training-deep"
+      },
+      {
+        "label": "Training Camps",
+        "to": "/dashboard/manual?section=training-camps-deep"
+      },
+      {
+        "label": "Developing Team",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Youth Academy",
+        "to": "/dashboard/manual?section=youth-academy"
+      },
+      {
+        "label": "Following rider progress",
+        "to": "/dashboard/manual?section=rider-development-monitoring"
+      }
+    ]
+  },
+  {
+    "id": "rider-development-monitoring",
+    "category": "Riders",
+    "title": "Following Rider Progress",
+    "subtitle": "Understand visible skill changes, recorded history and pending progress.",
+    "overview": "You can follow the progress of a rider by comparing their actual attributes over time. Do not judge a development plan by a single race result, by Overall alone or by the expectation that every training session must produce a visible increase.",
+    "details": [
+      "Open an owned Rider Profile and look at Skill Attributes. When a recent change is available, a small positive or negative indicator can appear beside an attribute. This tells you what changed; the associated source information, where shown, helps explain whether training, racing, age or inactivity contributed.",
+      "Overall can stay the same even when one or more attributes change. For example, an increase from 62 to 63 in Climbing can be useful to a mountain rider even if the displayed Overall has not moved. Look at the skills that matter for the rider's intended role.",
+      "The Performance tab on the owned Rider Profile provides Premium analysis, including Skill progression over the last 26 or 52 in-game weeks where records exist. Use the longer view to distinguish a short plateau from a more persistent trend. The ordinary current skill values are still available without Premium.",
+      "Rider Development Lab is available through the development area in Training and Premium Center. It compares recorded skill changes across the latest eight in-game weeks. The figure is the combined net change across the nine attributes, not the change in Overall. A gain in one skill and a loss in another can offset one another.",
+      "Pending skill progress is earned progress that has not yet been converted into permanent attribute changes. It is not a forecast of the rider's eventual Potential and it should not be added directly to their visible ratings. Several small gains can be spread across different attributes; a positive pending total does not guarantee a particular attribute increase at the next update.",
+      "History coverage tells you how much recorded development information is available. If there are not enough comparable weekly records, the game cannot show a meaningful trend. No recorded change is different from no recorded history. Allow the game to collect real weekly records before drawing conclusions.",
+      "Development leaders, Prospect watch and Fatigue watch can help you decide which riders to inspect. A rider appearing in Prospect watch is worth reviewing, not automatically worth selecting or promoting. If a developing rider repeatedly appears in Fatigue watch, review their workload before adding more sessions. These tools provide information; they do not increase skills by themselves.",
+      "Example: a rider shows no visible change this week, but their pending progress has increased. If the training plan suits their role and they remain in good condition, there is no need to switch to Hard simply to make the numbers move faster. Check again after further weekly processing."
+    ],
+    "tips": [
+      "Compare similar periods with enough history. A rider returning from injury may need time to rebuild before a development trend becomes clear."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Rider Development Lab",
+        "to": "/dashboard/training?tab=development"
+      },
+      {
+        "label": "Open Premium Center",
+        "to": "/dashboard/premium-center?tab=development"
+      },
+      {
+        "label": "Rider Development, Age and Potential",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Regular Training",
+        "to": "/dashboard/manual?section=regular-training-deep"
+      }
+    ]
+  },
+  {
+    "id": "developing-team",
+    "category": "Riders",
+    "title": "Developing Team (U23) — Getting Started",
+    "subtitle": "Decide when to open a second squad and how to keep it operating.",
+    "overview": "The Developing Team is a second racing squad connected to your main club. It gives younger riders opportunities to train and compete while you continue to manage the First Squad. It is an optional paid Premium service, with a separate seasonal coin cost.",
+    "facts": [
+      {
+        "label": "First activation",
+        "value": "After 60 in-game days, with paid Premium and 50 coins"
+      },
+      {
+        "label": "Seasonal renewal",
+        "value": "50 coins, with paid Premium"
+      },
+      {
+        "label": "Roster capacity",
+        "value": "10 riders"
+      },
+      {
+        "label": "Entry age",
+        "value": "23 or younger"
+      },
+      {
+        "label": "Highest competition level",
+        "value": "Continental"
+      }
+    ],
+    "details": [
+      "Start in Preferences and find Developing Team. The service becomes available once the club has completed 60 in-game days. Having a paid Premium subscription and enough coins is also required. A free trial alone does not satisfy the paid Premium requirement. Waiting longer in real life does not replace the in-game day requirement.",
+      "First activation costs 50 coins. The new team is named after your main club with U23 added to its name. After activation, open Squad and select Developing Team to see the roster, current competition and movement-window information.",
+      "The Developing Team is not a storage area for unlimited spare riders. You have ten roster places. The First Squad has eighteen. Choose younger riders who still need development and meaningful racing opportunities instead of moving everyone who is temporarily out of your senior lineup.",
+      "Plan the financial commitment before activating. The seasonal coin fee is separate from the club's ordinary cash expenses. Riders have contracts and wages, and racing, staff and training can create additional costs. Review Finance and rider contracts before expanding the club structure.",
+      "Developing Team riders can participate in their own races when eligible and when the team has the required access. The team cannot advance above Continental level. It is intended as a development pathway, not a way to create a second top-tier senior squad.",
+      "Activation does not guarantee faster development for every rider. Their age, Potential, training, race activity, fatigue and staff support still matter. Give riders suitable opportunities and enough recovery rather than judging the service only by race wins.",
+      "Seasonal access is separate from your Premium subscription. Review the current season, access end, next renewal and Automatically renew each season setting in Preferences. Renewal costs 50 coins and requires paid Premium. Keep enough coins and check your subscription before the season changes.",
+      "If paid Premium expires during an already purchased season, ordinary U23 management becomes read-only. Eligible riders may finish already-scheduled races and can still move between squads during normal movement windows until the paid season ends. New race preparation and ordinary management are restricted.",
+      "Do not assume that an unpaid renewal simply freezes your roster for later use. At season rollover, an unrenewed Developing Team closes and its remaining riders become Free Agents. Reactivating the service does not automatically restore those riders. Review the roster and available movement windows before deciding not to renew."
+    ],
+    "tips": [
+      "Activate only if you can support the squad for the season and have a plan for moving its riders into the First Squad.",
+      "Keep renewal coins separate from coins you intend to spend on other optional services."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Developing Team roster and movement",
+        "to": "/dashboard/manual?section=developing-team-deep"
+      }
+    ]
+  },
+  {
+    "id": "staff",
+    "category": "Riders",
+    "title": "Staff — Building Your Support Team",
+    "subtitle": "Choose employees according to the work your club needs.",
+    "overview": "Staff salaries are recurring commitments. Start with the positions that solve your current problems rather than filling every available slot.",
+    "details": [
+      "Open Staff to review employees, their role, attributes, current assignments, contracts and available capacity. Use the Staff Market to recruit and Finance to check whether the club can sustain the additional wages.",
+      "A Head Coach is a useful first priority for a development-focused squad. A Team Doctor or Physio is worth considering when health and recovery are a recurring problem. A Mechanic helps protect equipment; a Sport Director is useful when race preparation becomes a priority.",
+      "Choose a Scout / Analyst when recruitment information is a genuine need. An additional Trainer is more useful when you already have a coaching structure and enough budget to support it.",
+      "Do not confuse ordinary employment with paid advisory reports. An employee's normal contribution does not require purchasing Staff Briefing Centre access.",
+      "Check availability before counting on an employee for a race or camp. Courses and overlapping assignments can reduce or suspend their contribution.",
+      "The Head Coach can optionally manage a rolling Today, Tomorrow and Day +2 training plan. Trainers support the plan but do not own this automation.",
+      "The U23 Head Coach can manage developing-team training and generate stage tactics when the relevant automation is enabled. Academy delegation is separate; see the Youth Academy guide."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "training",
+    "category": "Training",
+    "title": "Training — Planning the Rider's Workload",
+    "subtitle": "Choose useful training, allow recovery and prepare riders for the races that matter.",
+    "overview": "Training is a long-term investment in your riders. The aim is to improve their skills without leaving them too tired to race. Start with the race calendar, then decide what each rider needs between events.",
+    "details": [
+      "Regular Training is for everyday sessions when riders are free. Use Team Defaults for the usual plan and Rider Overrides when an individual rider needs something different. The Regular Training guide explains how to save and change these plans.",
+      "Training Camps are separately booked blocks of focused work. They involve travel, accommodation and other expenses, so choose a camp only when it fits your calendar and budget. A camp is not required for normal rider development.",
+      "The development area in Training provides Premium analysis of recorded progress. It does not replace the ordinary training controls, which are available to free managers.",
+      "Before increasing intensity, look at the rider's upcoming races, current fatigue, health and intended role. A rider preparing for an important event tomorrow may benefit more from rest than from another skill-building session.",
+      "Useful sessions contribute to gradual skill development; racing adds experience but also workload. Daily fatigue and longer-term attribute progression are separate processes. Check the rider again after the game has processed the activity rather than expecting immediate permanent gains."
+    ],
+    "tips": [
+      "Start with a manageable Team Default. Adjust riders individually when their health, race schedule or development needs differ."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "Regular Training",
+        "to": "/dashboard/manual?section=regular-training-deep"
+      },
+      {
+        "label": "Training focus and intensity",
+        "to": "/dashboard/manual?section=training-focus-intensity"
+      },
+      {
+        "label": "Training Camps",
+        "to": "/dashboard/manual?section=training-camps-deep"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Fatigue and health",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      }
+    ]
+  },
+  {
+    id: 'equipment',
+    category: 'Equipment',
+    title: 'Equipment, Setups, Inventory and Market',
+    subtitle: 'Durable race gear and performance bonuses.',
+    overview:
+      'Equipment controls race setups, owned gear, market purchases, maintenance and technical sponsor support. Good equipment can improve terrain performance and reduce fatigue.',
+    facts: [
+      { label: 'Equipment tabs', value: 'Overview, Inventory, Market, Race Supplies' },
+      { label: 'Durable categories', value: 'Frame, wheelset, tires, groupset, helmet, shoes' },
+      { label: 'Bonus types', value: 'Flat, hilly, mountain, cobble, time trial, sprint, fatigue reduction' },
+      { label: 'Quality labels', value: 'Basic, Good, Super' },
+    ],
+    details: [
+      'Overview shows readiness, category summaries, default setup, setup presets, race supplies and technical sponsor support.',
+      'Default Race Setup is used when no specific setup is chosen. Setup presets allow specialized setups for sprint, mountain, time trial or cobbled races.',
+      'Inventory shows active owned equipment. Sold and discarded items are hidden from active inventory.',
+      'Equipment statuses include ready, assigned, in maintenance and worn. Ready and worn items can usually be repaired/sold/discarded, while assigned items are restricted.',
+      'Repair is generally available when condition is 90% or lower and the item can run actions.',
+      'Market shows items with category, quality, terrain role, bonuses, sponsor discounts and buy action. Technical sponsor discounts can reduce purchase cost.',
+    ],
+    tips: ['Create setups for different race types.', 'Repair important equipment before key races.', 'Check sponsor discounts before buying.'],
+    relatedLinks: [{ label: 'Open Equipment', to: '/dashboard/equipment' }],
+  },
+  {
+    id: 'race-supplies',
+    category: 'Equipment',
+    title: 'Race Supplies',
+    subtitle: 'Consumables and durable stage-plan supplies.',
+    overview:
+      'Race Supplies are used by Race Preparation and Stage Plans. Some supplies are consumed every stage, while jerseys and rain jackets are durable reusable items with stage-use limits.',
+    facts: [
+      { label: 'Consumables', value: 'Bidons / Water Bottles, Energy Gels, Nutrition Packs' },
+      { label: 'Durable supplies', value: 'Race Jersey Complete, Rain Jackets' },
+      { label: 'Race Jersey Complete', value: 'Recommended; 10 stage uses per unit' },
+      { label: 'Rain Jackets', value: 'Optional weather item; 25 stage uses per unit' },
+    ],
+    details: [
+      'Bidons use 1–4 per rider in stage setup. They are one-use consumables and support hydration and fatigue control. Below minimum can increase fatigue risk.',
+      'Energy Gels use 0–4 per rider. They support stamina and final effort efficiency. There is no extra benefit after four gels per rider.',
+      'Nutrition Packs use 0–2 per rider. They support stamina stability and post-stage recovery. Long stages without nutrition can increase fatigue pressure.',
+      'Race Jersey Complete is strongly recommended in Stage Plans. A shortage never blocks participation: riders without a usable kit race in normal team clothing and the team receives a proportional performance penalty (up to -30% positive preparation bonuses, +8% energy use and +15% post-stage fatigue at a full shortage).',
+      'Rain Jackets are optional but valuable in wet/cold weather. Worn-out durable supplies are no longer usable.',
+      'Stage races consume supplies quickly because quantities are used per rider per stage.',
+    ],
+    tips: ['Buy supplies before deadlines.', 'Check stock before stage races.', 'Use rain jackets for bad-weather stages.'],
+    relatedLinks: [{ label: 'Race Supplies', to: '/dashboard/equipment?tab=race-supplies' }],
+  },
+  {
+    id: 'infrastructure',
+    category: 'Infrastructure',
+    title: 'Infrastructure Facilities and Assets',
+    subtitle: 'Long-term club buildings, staff capacity and support vehicles.',
+    overview:
+      'Infrastructure is your long-term development system. Facilities unlock staff capacity and improve training, health, scouting and mechanics. Assets provide vehicles and support resources for races and operations.',
+    facts: [
+      { label: 'Facilities', value: 'Club House, Training Center, Medical Center, Youth Academy, Mechanics Workshop, Scouting Office' },
+      { label: 'Facility max levels', value: 'Club House 5, Training Center 5, Medical Center 5, Youth Academy 2, Mechanics Workshop 4, Scouting Office 4' },
+      { label: 'Assets', value: 'Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van' },
+    ],
+    details: [
+      'Club House is the main administrative headquarters. It supports organization and future management systems.',
+      'Training Center improves coaching effectiveness, training quality, development support and overload-risk management.',
+      'Medical Center supports Team Doctors, Physios and Nutritionists and improves injury prevention/recovery support.',
+      'Youth Academy supports future riders and U23 development and can unlock U23 Head Coach systems.',
+      'Mechanics Workshop improves repairs, technical support and mechanic capacity.',
+      'Scouting Office improves scouting report quality cap, scouting capacity and market intelligence.',
+      'Infrastructure jobs cost cash and take game days. Active jobs show duration, completion date, paid cost and construction slots.',
+      'Jobs and assets can have cancellation, repair or sale quotes. Quotes show refund/cost/value and whether the action is allowed.',
+      'Assets have condition and status. Assigned or locked assets cannot be repaired or sold until free.',
+    ],
+    tips: ['Upgrade based on your bottleneck.', 'Do not start too many expensive jobs at once.', 'Keep race assets repaired.'],
+    relatedLinks: [{ label: 'Open Infrastructure', to: '/dashboard/infrastructure' }],
+  },
+  {
+    "id": "calendar-race-detail",
+    "category": "Calendar and Races",
+    "title": "Calendar — Planning Your Racing Season",
+    "subtitle": "Find suitable races and manage each entry from application to start.",
+    "overview": "Use Season to plan your club's time and Races to find competitions. An application, an accepted entry and a completed Race Plan are three different steps.",
+    "details": [
+      "Start by checking the current in-game date. All race deadlines follow game time, not the date or time on your computer.",
+      "Open Calendar and choose Season for a day-by-day overview or Races for the list of competitions. Open an individual race to inspect its dates, category, entry rules and route.",
+      "Choose races that suit the club's competition level and the strengths of its available riders. A prestigious race is not necessarily a good entry if the squad is tired or the trip is too expensive.",
+      "Check the application opening and closing dates, team announcement and rider submission deadline separately. They are different milestones; use the dates displayed for the particular race.",
+      "After applying, watch the entry status. Acceptance reserves a team place; it does not submit riders, staff, equipment or tactics for you.",
+      "National individual championships and national-association selections follow separate entry systems. A race appearing in Calendar does not mean your ordinary club can apply.",
+      "Use Race Preparation after acceptance, and Race Detail for the route, participants and eventual official results."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "race-preparation",
+    "category": "Calendar and Races",
+    "title": "Race Preparation — From Accepted Entry to Race Ready",
+    "subtitle": "Prepare the whole race first, then its individual stages.",
+    "overview": "Acceptance reserves your team's place. Race Preparation determines who actually travels and how the team will race.",
+    "details": [
+      "Open Accepted Races and select the event. Check when Race Plan opens, the rider deadline and the current submission status.",
+      "The Race Plan covers the entire event: participating squad, riders, staff, vehicles, equipment setup, supply reservations and costs. Stage Plans cover individual stages and open after submission.",
+      "Saving a Race Plan creates a draft. It does not charge the race costs or lock the selected resources. Refresh Quote to validate your latest selections before submitting.",
+      "Submitting confirms the race package, charges applicable costs and locks the selected riders, staff and assets. Check the confirmation and resulting status rather than assuming a saved draft is submitted.",
+      "At the rider deadline, the game fills missing lineups for accepted regular club races with the minimum number of eligible riders, retaining valid saved selections. Normal race costs apply, but no missed-selection fine or commitment deduction. If too few riders qualify, the team is withdrawn without that penalty.",
+      "Automatic deadline processing is a safety net, not a substitute for preparation. Missing optional support, equipment choices and tactical plans can leave the team poorly prepared.",
+      "After submission, open Stage Plans and check saved and usable stages, missing supplies and tactical warnings. Revisit upcoming stages after each result while editing remains available.",
+      "National and youth events may use separate preparation flows. Follow the specific event's rules and deadlines."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    id: 'team-ranking',
+    category: 'Rankings and Statistics',
+    title: 'Team Ranking, Tiers, Divisions and Playoffs',
+    subtitle: 'Promotion, relegation and standings structure.',
+    overview:
+      'Team Ranking shows your place in the cycling world. Teams earn international points from race results. Final standings can decide promotion, playoffs and relegation.',
+    facts: [
+      { label: 'Tiers', value: 'WorldTeam, ProTeam, Continental, Amateur' },
+      { label: 'Pro divisions', value: 'ProTeam West, ProTeam East' },
+      { label: 'Continental divisions', value: 'Europe, America, Asia, Africa, Oceania' },
+      { label: 'Amateur divisions', value: 'North America, South America, Western Europe, Central Europe, Southern & Balkan Europe, Northern & Eastern Europe, West & North Africa, Central & South Africa, West & Central Asia, South Asia, East & Southeast Asia, Oceania' },
+    ],
+    details: [
+      'WorldTeam is the top standing. The UI shows bottom five relegated.',
+      'ProTeam West and ProTeam East each show winner promoted directly, 2nd–4th enter World playoff and bottom five relegated.',
+      'Continental Europe and America feed Pro West playoff. Continental Asia, Africa and Oceania feed Pro East playoff.',
+      'Continental Europe and Asia show bottom six relegated. Continental America and Africa show bottom five relegated. Continental Oceania shows bottom three relegated.',
+      'Amateur Oceania shows top three promoted directly. European Amateur divisions show winner promoted directly and 2nd–3rd enter promotion playoff. Other Amateur divisions show winner promoted directly and 2nd–4th enter promotion playoff.',
+      'Inactive managers can stay visible in standings/results. The UI can show an Inactive manager badge for inactive and season-end-removal-pending teams.',
+    ],
+    tips: ['Use ranking as your long-term target.', 'Consistent points can be better than one lucky result.'],
+    relatedLinks: [{ label: 'Open Team Ranking', to: '/dashboard/team-ranking' }],
+  },
+  {
+    id: 'statistics-team-profile',
+    category: 'Rankings and Statistics',
+    title: 'Statistics and Team Profiles',
+    subtitle: 'Compare teams, riders and public club information.',
+    overview:
+      'Statistics helps identify strong teams and riders. Team Profiles show public information about user and AI clubs.',
+    facts: [
+      { label: 'Statistics tabs', value: 'Teams and Riders' },
+      { label: 'Team sub-tabs', value: 'Current and History' },
+      { label: 'Rider sub-tabs', value: 'Rankings and Breakdown' },
+      { label: 'Rider metrics', value: 'Overall season points, sprint points, climbing points' },
+    ],
+    details: [
+      'Team Current shows active/current team performance by tier, division and points.',
+      'Team History shows previous winners and snapshots once multiple seasons exist.',
+      'Rider Rankings show best riders by points and can include role, country, age, club, market value, salary, fatigue and availability.',
+      'Rider Breakdown helps find specialists, such as sprinters or climbers.',
+      'Team Profile shows logo, country, tier, division, sponsors, kit preview, public roster, points summary and recent races.',
+      'Team Profile can include a report button for moderation when needed.',
+    ],
+    tips: ['Use Statistics before buying riders.', 'Use Team Profiles to study rivals.'],
+    relatedLinks: [
+      { label: 'Open Statistics', to: '/dashboard/statistics' },
+      { label: 'Open Team Ranking', to: '/dashboard/team-ranking' },
+    ],
+  },
+  {
+    id: 'transfers-scouting',
+    category: 'Transfers',
+    title: 'Transfers, Free Agents, Negotiations and Scouting',
+    subtitle: 'How to sign riders and understand the market.',
+    overview:
+      'Transfers is where you improve the roster through transfer-listed riders, free agents, scouting reports and staff hiring.',
+    facts: [
+      { label: 'Transfer tabs', value: 'Riders and Staff' },
+      { label: 'Rider sub-tabs', value: 'Transfer List and Free Agents' },
+      { label: 'Negotiation statuses', value: 'Draft, open, pending, accepted, rejected, expired, declined, completed, countered' },
+      { label: 'Contract years in transfer negotiation UI', value: '1–5 years' },
+      { label: 'Scouting filters', value: 'All, New, Reviewed' },
+    ],
+    details: [
+      'Transfer-listed riders belong to another team. You first make a transfer offer to the selling club. If accepted, you negotiate the rider contract.',
+      'Free agents do not have a selling club. You negotiate directly with the rider.',
+      'Negotiation previews can show acceptance percent, acceptance band, predicted outcome, salary score, duration score, bonus score, fee score, tier score and hard-block reasons.',
+      'Repeated poor offers can use attempts and may lead to rejection, countering, expiry or closure.',
+      'Scouting reduces uncertainty. External rider profiles can hide exact data until a scout report exists.',
+      'Scout reports show rider, scout, completion date, overall, potential, strengths, notes and New/Reviewed status.',
+    ],
+    tips: ['Scout expensive riders before bidding.', 'Check salary and duration, not only transfer price.', 'Do not buy riders who do not fit your race calendar.'],
+    relatedLinks: [
+      { label: 'Open Transfers', to: '/dashboard/transfers' },
+      { label: 'Open Scouting', to: '/dashboard/scouting' },
+    ],
+  },
+  {
+    id: 'finance',
+    category: 'Finance',
+    title: 'Finance Overview, Transactions and Taxes',
+    subtitle: 'Balance, operating cashflow, statement rows and monthly tax audits.',
+    overview:
+      'Finance shows the long-term safety of your club. Strong riders do not matter if the club cannot pay salaries, taxes, policies, equipment or mandatory obligations.',
+    facts: [
+      { label: 'Finance tabs', value: 'Overview, Sponsors, Transactions, Tax, Team Policies & Operations' },
+      { label: 'Cashflow grouping', value: 'Daily, weekly, monthly' },
+      { label: 'Recent transactions', value: 'Last 30 game days' },
+      { label: 'Archive transactions', value: 'Older rows grouped by in-game month, previous 6 game months' },
+      { label: 'Tax audit statuses', value: 'OK, adjusted, refunded' },
+    ],
+    details: [
+      'Finance Overview separates real operating income/expenses from debt movement. Emergency loan disbursement is not operating income. Emergency loan principal repayment is not operating expense. Emergency loan interest is operating expense.',
+      'Transactions show the ledger. Use them to explain every balance movement: salaries, sponsor payments, tax, infrastructure, assets, equipment, training camps, bonuses and prize money.',
+      'Visible transaction dates should come from in-game date metadata, not real created_at timestamps.',
+      'Tax shows taxable income, expected tax, already withheld, adjustment amount and audit history. Tax rows include withholding, monthly adjustment and monthly refund.',
+      'If the club earns large sponsor or prize income, check the Tax tab for withholding and monthly audit results.',
+    ],
+    tips: ['Open Finance before big spending.', 'Use Transactions when balance changes unexpectedly.', 'Do not treat emergency loan money as profit.'],
+    relatedLinks: [{ label: 'Open Finance', to: '/dashboard/finance' }],
+  },
+  {
+    id: 'sponsors-policies',
+    category: 'Finance',
+    title: 'Sponsors, Technical Sponsors and Team Policies',
+    subtitle: 'Guaranteed money, objectives, discounts, naming rights and operating standards.',
+    overview:
+      'Sponsors bring income and objectives. Team policies define travel, accommodation, housing, nutrition, recovery and bonuses. Both can improve the club but both can also create obligations or costs.',
+    facts: [
+      { label: 'Sponsor kinds', value: 'Main, secondary, technical' },
+      { label: 'Main sponsor objectives', value: 'Race start, win, podium, top 5, top 10, GC top 10/top 5, stage top 5, stage win, classification visibility' },
+      { label: 'Policy operations', value: 'Flights, accommodation, ground transport, logistics, staff travel accommodation' },
+      { label: 'Team policies', value: 'Housing, nutrition, recovery, staff equipment, rider bonus, staff bonus' },
+    ],
+    details: [
+      'Main sponsors are the most visible. They can provide guaranteed money, bonus pools and objectives.',
+      'Secondary sponsors provide additional support through slots and are shown without logos/country in the current UI.',
+      'Technical sponsors can provide cash support, equipment support budget and category equipment discounts.',
+      'Sponsor objectives can be scheduled, checked, achieved, missed or paid. They can link to target races or calendar views.',
+      'Standard sponsor contracts give money without changing the team name. Naming-rights contracts usually pay more but temporarily change the team display name during the season.',
+      'Team Policies and Operations affect recurring and trip costs. Better travel, housing, nutrition or recovery policies can help the club but increase spending.',
+      'Policy estimates show weekly and monthly totals, last month actual costs and upcoming trip forecasts.',
+    ],
+    tips: ['Check sponsor objectives before accepting offers.', 'Technical sponsors are valuable if buying equipment.', 'Do not upgrade policies if the club cannot afford recurring costs.'],
+    relatedLinks: [
+      { label: 'Sponsors', to: '/dashboard/finance?tab=sponsors' },
+      { label: 'Team Policies', to: '/dashboard/finance?tab=teamPoliciesOperations' },
+    ],
+  },
+  {
+    id: 'emergency-liquidation',
+    category: 'Finance',
+    title: 'Emergency Rescues, Debt and Club Liquidation',
+    subtitle: 'What happens when a club cannot pay mandatory obligations.',
+    overview:
+      'The game has a rescue and liquidation system. Emergency rescue protects a club temporarily, but repeated failure to cover obligations can close the club.',
+    facts: [
+      { label: 'Lifetime rescues', value: '3' },
+      { label: 'Liquidation condition shown in UI', value: 'All 3 rescues used, then another mandatory obligation cannot be covered' },
+      { label: 'After liquidation', value: 'The club can no longer perform game actions' },
+      { label: 'Coins/account', value: 'User account and coins remain active' },
+    ],
+    details: [
+      'If a club is liquidated, the dashboard is replaced by a Club Liquidated screen.',
+      'The screen explains rescue count, liquidation reason and closure time when available.',
+      'Create new club clears stored club IDs and sends the user to club creation.',
+      'Restart team is currently a placeholder/notice. The future version would reset the liquidated club in the same competition with a fresh squad, no staff and zero points.',
+      'Emergency debt appears in Overview and Finance. Principal and interest should be read separately.',
+    ],
+    tips: ['Avoid risky spending after rescues are used.', 'Watch mandatory costs such as salaries, taxes and policies.'],
+  },
+  {
+    id: 'support-account',
+    category: 'Support and Account',
+    title: 'Profile, Preferences, Contact, Forum and Bug Reports',
+    subtitle: 'Account settings, notification settings and support channels.',
+    overview:
+      'Account and support pages help users manage profile data, notification preferences, developing-team purchase, invite links, Discord support and bug reports.',
+    facts: [
+      { label: 'Profile username rule', value: '3–24 characters, spaces become underscores, only letters/numbers/underscore' },
+      { label: 'Birthday rule', value: 'Saved once during registration and read-only later' },
+      { label: 'Shutdown confirmation', value: 'Type DELETE exactly' },
+      { label: 'Contact Us', value: 'Current form is UI-only and shows a thank-you message' },
+      { label: 'Forum', value: 'Community discussions move to Discord' },
+    ],
+    details: [
+      'My Profile edits user profile data such as username, email, first name, last name, city and country. It is separate from club branding.',
+      'Preferences stores notification settings and includes Developing Team purchase/status and Danger Zone actions.',
+      'Shutdown Team requires a valid session token and exact DELETE confirmation.',
+      'Contact Us currently shows a form and thank-you message, but backend submission still needs to be connected for production.',
+      'Forum is a Discord notice page. Community discussions, questions and manual help should go to Discord.',
+      'Bug report buttons should include current page/path context. Good reports include page name, team, rider, race, screenshots and reproduction steps.',
+    ],
+    tips: ['Use Contact Us for support details.', 'Use Discord for community help.', 'Never post sensitive account/payment data publicly.'],
+    relatedLinks: [
+      { label: 'My Profile', to: '/dashboard/my-profile' },
+      { label: 'Preferences', to: '/dashboard/preferences' },
+      { label: 'Contact Us', to: '/dashboard/contact-us' },
+      { label: 'Forum', to: '/dashboard/forum' },
+    ],
+  },
+
+  {
+    "id": "public-home-beta",
+    "category": "Getting Started",
+    "title": "Public Home and Entering the Game",
+    "subtitle": "How to reach your team after opening the game website.",
+    "overview": "The public home page is the starting point for new and returning players. It provides game information and a public view of the cycling world before you open your own club.",
+    "details": [
+      "Register or sign in to access your account. If you have not created a club yet, complete club creation first. Returning managers with an existing club can continue to Overview.",
+      "The public game clock and race information use the game's shared calendar. Yesterday, today and tomorrow refer to the displayed game dates, not necessarily the date on your device.",
+      "Use your signed-in dashboard for your club's own riders, finances, race entries and plans. The public homepage does not show all the information you need to manage your team.",
+      "Game features and balancing may change as updates are released. Read the current requirements and quotes in the game when making a decision."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Your First Days as a Manager",
+        "to": "/dashboard/manual?section=quick-start"
+      }
+    ]
+  },
+  {
+    "id": "sidebar-footer-layout",
+    "category": "Getting Started",
+    "title": "Finding Your Way Around the Game",
+    "subtitle": "Which menu to use for each management decision.",
+    "overview": "The sidebar is the main route to your club's management pages. On smaller screens, open the navigation menu when the sidebar is hidden. You can use Overview to get to the most urgent tasks without searching through every section.",
+    "details": [
+      "Squad is for your existing riders. Open Training to manage their workload and development. For staff appointments and contracts, use Staff; for new riders and recruitment, use Transfers and Scouting.",
+      "Calendar is where you look for races and their dates. Race Preparation is where you choose your lineup and prepare the team after acceptance. If your application is still pending, you should check its status rather than trying to create a Stage Plan.",
+      "Equipment is for gear, setups, Inventory, Market and Race Supplies. Infrastructure is for facilities and assets. Finance is where you check the cash needed for those decisions, along with sponsors, transactions, taxes and team policies.",
+      "Team Ranking, National Ranking and Statistics show different kinds of results and competition information. National Association is the area for national-team management. Youth Academy and Premium Center have their own access requirements; a locked feature is not necessarily a game error.",
+      "The footer contains the game clock. Use Game Time and Deadlines to work out how much time you have left. If an action is temporarily unavailable, read its warning or requirement first; the reason may be a deadline, an access restriction or another condition.",
+      "Report bug is available in the sidebar. If something is not working, include the page, the action you attempted, the expected result and what actually happened. A screenshot and the race or rider name are especially helpful when the issue is difficult to reproduce."
+    ],
+    "tips": [
+      "If you are looking for account settings or help rather than a team-management page, use the profile menu at the top."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Game Time and Deadlines",
+        "to": "/dashboard/manual?section=game-time"
+      },
+      {
+        "label": "Header and profile menu",
+        "to": "/dashboard/manual?section=top-menu"
+      },
+      {
+        "label": "Open Help",
+        "to": "/dashboard/help"
+      }
+    ]
+  },
+  {
+    "id": "profile-settings",
+    "category": "Coins and Account",
+    "title": "My Profile",
+    "subtitle": "User profile data, username, email and password.",
+    "overview": "My Profile edits the user account profile. It is separate from the team name, team logo and jersey.",
+    "facts": [
+      {
+        "label": "Username rule",
+        "value": "3–24 characters; letters, numbers and underscores"
+      },
+      {
+        "label": "Birthday rule",
+        "value": "Saved once during registration and read-only later"
+      }
+    ],
+    "details": [
+      "The username is normalized by trimming spaces, changing spaces to underscores and removing unsupported characters.",
+      "Email changes use the auth system and may require confirmation.",
+      "First name, last name, city and country are optional profile fields.",
+      "Password can be changed from the profile page with confirmation.",
+      "Birthday is displayed but not saved again from My Profile."
+    ],
+    "tips": [
+      "Tell users that profile display name and club name are different."
+    ],
+    "relatedLinks": [
+      {
+        "label": "My Profile",
+        "to": "/dashboard/my-profile"
+      }
+    ]
+  },
+  {
+    "id": "preferences-notifications",
+    "category": "Coins and Account",
+    "title": "Preferences and Notification Settings",
+    "subtitle": "Where players control notifications and special team/account options.",
+    "overview": "Preferences stores notification controls, Developing Team purchase/status and danger zone actions.",
+    "facts": [
+      {
+        "label": "Notification storage",
+        "value": "Local preference settings"
+      },
+      {
+        "label": "Developing team RPCs",
+        "value": "get_developing_team_status and purchase_developing_team"
+      },
+      {
+        "label": "Shutdown confirm",
+        "value": "User must type DELETE"
+      }
+    ],
+    "details": [
+      "Notification toggles decide which notification groups the player wants to receive.",
+      "Developing Team status shows requirements, coin cost, balance and movement-window information.",
+      "After Developing Team purchase, the active club context is pinned back to the main club.",
+      "Shutdown Team uses a backend Edge Function and requires the active session token.",
+      "Restart Team is currently a placeholder/action notice and should not be described as fully active."
+    ],
+    "tips": [
+      "Use Preferences when users complain about too many notifications."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Preferences",
+        "to": "/dashboard/preferences"
+      }
+    ]
+  },
+  {
+    "id": "invite-friends",
+    "category": "Coins and Account",
+    "title": "Invite Friends",
+    "subtitle": "Referral link, referral states and coin reward.",
+    "overview": "Invite Friends creates a referral link and shows referral activity. The reward is granted when a friend completes the required steps.",
+    "facts": [
+      {
+        "label": "Referral URL",
+        "value": "/#/referral/:code"
+      },
+      {
+        "label": "Reward",
+        "value": "40 coins"
+      },
+      {
+        "label": "Statuses",
+        "value": "Pending, completed, rejected"
+      }
+    ],
+    "details": [
+      "The page loads the current club referral code from the clubs table.",
+      "The referral link uses the current website origin plus the referral route.",
+      "Pending means a friend created a club but has not bought the first coin package yet.",
+      "Completed means the first coin purchase happened and the reward was granted.",
+      "User and club identifiers are masked for privacy."
+    ],
+    "tips": [
+      "Use Invite Friends to grow the community."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Invite Friends",
+        "to": "/dashboard/invite-friends"
+      }
+    ]
+  },
+  {
+    "id": "pro-packages-deep",
+    "category": "Coins and Account",
+    "title": "Coin Packages Shop",
+    "subtitle": "Package prices, checkout and purchase history.",
+    "overview": "Coin Packages loads live packages from the database, shows balance and starts checkout through an Edge Function.",
+    "facts": [
+      {
+        "label": "Package source",
+        "value": "coin_packages"
+      },
+      {
+        "label": "Balance source",
+        "value": "get_my_coin_status"
+      },
+      {
+        "label": "Checkout",
+        "value": "create-coin-checkout"
+      },
+      {
+        "label": "Purchase history",
+        "value": "user_coin_ledger reason='purchase'"
+      }
+    ],
+    "details": [
+      "Exact prices are database-driven and should not be hardcoded in the manual.",
+      "The shop calculates price per coin and can highlight best value.",
+      "Package taglines are generated from coin amount, such as Starter boost or Best for long-term play.",
+      "Purchase history intentionally does not show Stripe session technical information.",
+      "Coins are account currency, not club cash."
+    ],
+    "tips": [
+      "For current prices, trust the live Coin Packages page."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Coin Packages",
+        "to": "/dashboard/pro-packages"
+      }
+    ]
+  },
+  {
+    "id": "contact-forum-support",
+    "category": "Support and Account",
+    "title": "Contact Us, Forum and Discord",
+    "subtitle": "Where players ask questions or report problems.",
+    "overview": "Contact Us, Forum and Discord are support/community entry points. Current Contact Us is UI-only; Forum points users to Discord.",
+    "facts": [
+      {
+        "label": "Contact Us",
+        "value": "UI-only form in current code"
+      },
+      {
+        "label": "Forum",
+        "value": "Discord notice page"
+      },
+      {
+        "label": "Discord use",
+        "value": "Community, help, manuals and questions"
+      }
+    ],
+    "details": [
+      "Contact Us has name, email and message fields and shows a thank-you message after submit.",
+      "Forum explains there will not be an in-game forum on that page.",
+      "Discord is the community place for questions and manual help.",
+      "Bug reports should include page, expected behavior, actual behavior and screenshots."
+    ],
+    "tips": [
+      "Do not promise Contact Us backend delivery until it is wired."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Contact Us",
+        "to": "/dashboard/contact-us"
+      },
+      {
+        "label": "Forum",
+        "to": "/dashboard/forum"
+      }
+    ]
+  },
+  {
+    "id": "club-creation-route",
+    "category": "Club Identity",
+    "title": "Club Creation and First Club Check",
+    "subtitle": "How authenticated users are routed into the game.",
+    "overview": "After login, the app checks whether the user has a club. Users without a club go to Create Club; users with a club go to Overview.",
+    "facts": [
+      {
+        "label": "No club",
+        "value": "Route to /create-club"
+      },
+      {
+        "label": "Has club",
+        "value": "Route to /dashboard/overview"
+      }
+    ],
+    "details": [
+      "The public homepage calls get_my_club_id to choose the next route.",
+      "Club creation is separate from profile creation.",
+      "Starting money and exact starting resources should come from backend config, not guessed manual text.",
+      "After club creation, dashboard pages normally resolve the main club automatically."
+    ],
+    "tips": [
+      "Do not invent starting cash unless backend config is provided."
+    ]
+  },
+  {
+    "id": "customize-team-deep",
+    "category": "Club Identity",
+    "title": "Customize Team",
+    "subtitle": "Branding, team colors, logo, base logo and jersey.",
+    "overview": "Customize Team manages club name, primary/secondary colors, logo and home jersey configuration.",
+    "facts": [
+      {
+        "label": "Logo types",
+        "value": "JPG, PNG, WEBP"
+      },
+      {
+        "label": "Logo max",
+        "value": "0.5 MB"
+      },
+      {
+        "label": "Jersey max",
+        "value": "1 MB and 512 × 512 px"
+      },
+      {
+        "label": "Logo bucket",
+        "value": "club-logos"
+      }
+    ],
+    "details": [
+      "Uploaded logos are converted to PNG in-browser before storage.",
+      "Removing a logo restores a generated shield-style base logo instead of leaving no logo.",
+      "Team colors are validated as hex colors.",
+      "Jersey config is stored in team_kits with name home.",
+      "A jersey can be generic, from a generic pool, a remote image URL or an uploaded image."
+    ],
+    "tips": [
+      "Use small clean logos because they appear in tiny UI areas."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Customize Team",
+        "to": "/dashboard/customize-team"
+      }
+    ]
+  },
+  {
+    "id": "branding-locks",
+    "category": "Club Identity",
+    "title": "Branding Locks from Naming Rights",
+    "subtitle": "Why users may not be able to edit a team name or logo.",
+    "overview": "Sponsor naming-rights can temporarily lock branding fields and change the displayed club name.",
+    "facts": [
+      {
+        "label": "Lock status source",
+        "value": "club_branding_lock_status_v1"
+      },
+      {
+        "label": "Possible fields",
+        "value": "Name, colors and logo"
+      },
+      {
+        "label": "Display names",
+        "value": "Original, season and full display name"
+      }
+    ],
+    "details": [
+      "Customize Team reads the branding lock before allowing edits.",
+      "locked_by_sponsor means the club identity is controlled by a sponsor deal.",
+      "Standard sponsors normally do not rename the team.",
+      "Naming-rights sponsors usually pay more but affect public identity.",
+      "Display-name helpers should be used in rankings/profiles when sponsor names matter."
+    ],
+    "tips": [
+      "Warn players before they sign naming-rights deals."
+    ]
+  },
+  {
+    "id": "team-profile-deep",
+    "category": "Club Identity",
+    "title": "Team Profile",
+    "subtitle": "Public club page with identity, sponsors, roster and points.",
+    "overview": "Team Profile lets users inspect another club or their own club from rankings, races and statistics.",
+    "facts": [
+      {
+        "label": "Route",
+        "value": "/dashboard/teams/:clubId"
+      },
+      {
+        "label": "Shows",
+        "value": "Logo, country, tier, division, sponsors, kit, roster, points and recent races"
+      }
+    ],
+    "details": [
+      "The page shows whether the club is user or AI controlled.",
+      "It can show active sponsor count, monthly sponsor totals and main sponsor logo.",
+      "It can show kit preview from team_kits or AI kit preview rows.",
+      "It can show public roster and recent race results.",
+      "It includes a report player/team button for moderation."
+    ],
+    "tips": [
+      "Use Team Profile to study rivals before important races."
+    ]
+  },
+  {
+    "id": "overview-deep",
+    "category": "Dashboard",
+    "title": "Understanding the Overview Panels",
+    "subtitle": "Read squad, financial and staff information without misinterpreting the numbers.",
+    "overview": "The dashboard contains both quick figures and more detailed reports. Here is what each of the main panels tells you, and when it is worth opening another page.",
+    "details": [
+      "Squad Pulse is the detailed Premium squad summary. Fitness, Form, Morale and Readiness describe different aspects of the team's current state; they are not the same as a rider's long-term ability. The panel also counts Available Riders, Injured, Sick, Not Fully Fit and Expiring Contracts. A good team average can hide a rider who is unfit for the next race. Open Squad to check individual riders. Essential warnings remain available without this Premium summary.",
+      "Finance Health: Balance is cash currently held by the club. Weekly Net compares operating income with operating expenses for the week. A negative net means expenses were higher than income in that period, even if your balance is still positive. In Income & Expenses you can switch between Week, Month and Season to see whether the problem is temporary or recurring.",
+      "Sponsor Income, Recurring Policy Cost, Next Trip Forecast and Latest Major Transaction help explain the numbers. A forecast is an estimate, not money already paid. Open Finance for the complete transactions and repayment obligations; borrowed funds do not mean the club is earning a profit.",
+      "Active Operations lists current jobs or running club processes. Follow the relevant row to find out what is happening. An empty list means no operation is shown there at the moment; it does not mean you have no contracts or race deadlines.",
+      "Main Sponsor shows your current primary partnership. Use Finance to read the actual payment terms and objectives before deciding which races to target or whether to accept a different offer.",
+      "Club Honours highlights up to five of your club's best historical results. Season Snapshot focuses on the current season. Free accounts can see core wins, podiums and Top 10 totals there; Premium provides more detailed season analytics. The full Statistics page is the place to investigate individual results.",
+      "Staff Briefing Centre is separate from ordinary staff employment and Team Copilot. You can assign an eligible existing employee as a paid advisor. The current offer is 5 Coins for one in-game month per role; check the quote before confirming. This buys reports and interpretation, not better rider attributes, hidden information or extra race-engine bonuses. The employee still performs their normal job without advisory access.",
+      "Choose an advisor according to what you need help with. Head Coach reviews training load and development; Sports Director reviews race scheduling and preparation; Team Doctor reviews health and recovery; Chief Mechanic reviews equipment and supplies; Scout reviews known scouting information and recruitment needs. Most role reports are weekly, while the medical review may occur at most once per real-life day.",
+      "Advisory does not renew automatically. If an assigned role becomes vacant, unused paid time is preserved and resumes with an eligible replacement. Extending the entitlement is optional. You do not need to buy advisory again just because you hired a replacement."
+    ],
+    "tips": [
+      "If your squad readiness looks good but your chosen leader is not fully fit, check that rider's profile before selecting the lineup.",
+      "If your Balance is positive but Weekly Net stays negative, investigate wages and other recurring expenses before increasing the squad."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Open Statistics",
+        "to": "/dashboard/statistics"
+      },
+      {
+        "label": "Open Premium Center",
+        "to": "/dashboard/premium-center"
+      }
+    ]
+  },
+  {
+    "id": "overview-race-world",
+    "category": "Dashboard",
+    "title": "Race Information and News on Overview",
+    "subtitle": "Find your own races and follow the rest of the cycling world.",
+    "overview": "The race panels answer different questions. One shows what your club has prepared, another shows what is coming up, and the world news lets you follow other teams.",
+    "details": [
+      "Next Team Race displays the next submitted race that has not started, for either the First Team or Developing Team. Open it for race information. If a race has been accepted but does not appear here, the Race Plan may not yet be submitted. Check Race Preparation instead of applying for the same race again.",
+      "Last Team Race refers to the latest finished full race involving your club. A stage of an ongoing tour is not necessarily the latest completed full race. Open the race to review the available results and classifications.",
+      "Upcoming Schedule lists the next five accepted races, deadlines and club milestones within the overview window. It can include camps and infrastructure events. For a longer planning horizon, use Calendar.",
+      "This Day Races lists events taking place on the current game date, including races your own team has not entered. Use the listed time and race link to follow a competition.",
+      "In a stage race, the rider who wins today's stage is not necessarily the leader of the general classification (GC). The stage result covers that day's racing; GC covers the overall competition. Open the full race results to see both.",
+      "News Board contains in-game events, team news and world-peloton news. Select a row to read more or follow its related link. Cycling World News is a separate panel for real professional cycling headlines; those stories do not change your club's game results or schedule."
+    ],
+    "tips": [
+      "If you cannot find a race in Next Team Race, compare its application and preparation status on Calendar and Race Preparation before reporting a missing race."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Open Statistics",
+        "to": "/dashboard/statistics"
+      }
+    ]
+  },
+  {
+    "id": "notification-center-deep",
+    "category": "Dashboard",
+    "title": "Notification Center",
+    "subtitle": "Unread/read notification management with search and categories.",
+    "overview": "The full notification center helps users handle game/admin notifications without losing important deadlines.",
+    "facts": [
+      {
+        "label": "Tabs",
+        "value": "Unread and Read"
+      },
+      {
+        "label": "Tools",
+        "value": "Search, category filter, pagination, action buttons"
+      },
+      {
+        "label": "Local fetch size",
+        "value": "Up to 500 per tab in current page"
+      }
+    ],
+    "details": [
+      "Notifications can be searched by title, message, type, source, preference group and created time.",
+      "Category is derived from preference group, source or type code.",
+      "Templates can add image, intro text, details, extra text and actions.",
+      "Actions can link directly to race preparation, finance, infrastructure, transfers, rider profiles or races.",
+      "Preferences can prevent some notification types from showing."
+    ],
+    "tips": [
+      "Read notifications before race deadlines."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Notifications",
+        "to": "/dashboard/notifications"
+      }
+    ]
+  },
+  {
+    "id": "notification-examples",
+    "category": "Dashboard",
+    "title": "Important Notification Examples",
+    "subtitle": "Events users should not ignore.",
+    "overview": "Notifications can represent important state changes across race preparation, finance, infrastructure, transfers, developing team and sponsors.",
+    "facts": [
+      {
+        "label": "Examples",
+        "value": "Race plan reminders, stage plan reminders, developing window, emergency loan, facility complete, rider release, sponsor objective"
+      }
+    ],
+    "details": [
+      "Race preparation notifications warn when plans or stage plans need action.",
+      "Developing-team window notifications tell users when movement is possible.",
+      "Infrastructure completion notifications tell users that a facility/asset is ready.",
+      "Emergency loan notifications mean the club could not cover a mandatory cost.",
+      "Rider release notifications link to rider profile or free-agent market.",
+      "Sponsor objective notifications can link to calendar or target race."
+    ],
+    "tips": [
+      "Treat finance/deadline notifications as high priority."
+    ]
+  },
+  {
+    "id": "inbox-deep",
+    "category": "Dashboard",
+    "title": "Inbox",
+    "subtitle": "Direct and admin conversations.",
+    "overview": "Inbox is for conversations, unlike notifications which are system/game alerts.",
+    "facts": [
+      {
+        "label": "Conversation types",
+        "value": "Direct and admin direct"
+      },
+      {
+        "label": "Read logic",
+        "value": "Opening a thread marks it read"
+      },
+      {
+        "label": "Compose target",
+        "value": "Can be initialized from sessionStorage"
+      }
+    ],
+    "details": [
+      "The thread list shows display name, subject, preview, last message time and unread count.",
+      "Search filters threads by name, subject and preview.",
+      "Messages are loaded by conversation id and then marked read.",
+      "If the user opens compose to an existing direct contact, the existing conversation is reused.",
+      "Some conversations cannot be replied to depending on can_reply."
+    ],
+    "tips": [
+      "Use Inbox for conversations, Notifications for game events."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Inbox",
+        "to": "/dashboard/inbox"
+      }
+    ]
+  },
+  {
+    "id": "top-menu",
+    "category": "Dashboard",
+    "title": "Header and Profile Menu",
+    "subtitle": "Find account settings, messages, Coins and help.",
+    "overview": "The header shows your club and manager identity, account status, Coin balance and notifications. Use the profile menu to reach account tools that are separate from everyday club management.",
+    "details": [
+      "Open Notifications from the header to read game warnings and events. Open Inbox for conversations. An unread counter is a reminder to check the messages; it is not a count of tasks you must complete.",
+      "My Profile is for your personal game account settings. Customize Team is for your club name, colours, logo and jersey. Changing your account username does not rename your team.",
+      "Preferences contains your available game and notification settings. Review those settings if you want to change which notices you receive.",
+      "The account badge and Coin balance are separate from the club's cash shown in Finance. Pro Packages shows available account offers and their current prices. Invite Friends is the referral area. Some account options are unavailable while using a temporary guest account.",
+      "Help gives access to the full Manual and the existing tutorials. Use Forum or Contact Us for questions and support. Sign Out ends the session but does not stop the game's calendar or your club's ongoing commitments."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Notifications",
+        "to": "/dashboard/notifications"
+      },
+      {
+        "label": "Open Inbox",
+        "to": "/dashboard/inbox"
+      },
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Open Help",
+        "to": "/dashboard/help"
+      },
+      {
+        "label": "Open Pro Packages",
+        "to": "/dashboard/pro"
+      }
+    ]
+  },
+  {
+    "id": "first-squad-deep",
+    "category": "Riders",
+    "title": "Building a Balanced First Squad",
+    "subtitle": "Choose a roster that can handle different races and overlapping commitments.",
+    "overview": "A good squad is more than a collection of riders with high Overall ratings. You need riders who can pursue results, others who can support them, and enough depth to cover the calendar when someone needs rest.",
+    "details": [
+      "Look at your preferred races first. A team focusing on flat one-day races needs different strengths from a team aiming for mountain stage races. It is reasonable to specialize early rather than pay for a roster that can win every type of event.",
+      "Keep support riders as well as leaders. A rider with good Flat, Endurance and Teamwork may be useful for controlling pace or protecting a sprinter even if they rarely win. In a mountain race, support riders should be able to stay with the leader long enough to help.",
+      "Role in the roster describes the rider's current assigned type. It is not a permanent guarantee of their best use in every race. Stage Plans allow you to assign duties for the specific stage; read the race-tactics and role guides before setting them.",
+      "Do not fill every one of the 18 roster places simply because they are available. Each additional rider creates a wage commitment. However, a squad with too few suitable riders may struggle when races overlap or several riders are injured, sick or tired.",
+      "Before signing or promoting a rider, check capacity, the rider's existing commitments and the financial cost. Keep an eye on contract expiry so you do not lose an important specialist without a replacement plan.",
+      "Example: a team with two strong sprinters but no useful flat-road support may benefit more from an affordable helper than from signing a third expensive sprinter. A team that rarely enters sprint races might instead invest in a climber."
+    ],
+    "tips": [
+      "Set your race programme to suit the riders and budget you have. You can build toward a different type of team over several seasons."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Rider contracts",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
+      }
+    ]
+  },
+  {
+    "id": "rider-skills-deep",
+    "category": "Riders",
+    "title": "The Nine Rider Attributes Explained",
+    "subtitle": "Understand what each skill contributes and which riders suit a race.",
+    "overview": "Attributes describe a rider's underlying abilities. Higher values generally indicate greater ability in that area, but a skill is only useful if the race situation calls for it. No single attribute guarantees a result.",
+    "details": [
+      "Sprint (SP): the ability to produce a fast finishing effort. Useful for bunch finishes and intermediate sprint contests. A strong sprinter still needs enough energy and must reach the finish in a competitive group.",
+      "Climbing (CL): the ability to ride uphill. Look for this in riders targeting steep hills, mountain finishes or mountain points. Long climbs also make Endurance and Resistance important.",
+      "Time Trial (TT): the ability to sustain a fast individual effort against the clock. It matters in time trials, where riders cannot rely on ordinary bunch tactics in the same way as a road race. Consider the route: a hilly time trial also calls for Climbing.",
+      "Flat (FL): the ability to ride effectively on flat roads. It is useful for maintaining speed, chasing, supporting a sprinter and riding in flat breakaways. Flat ability is not the same as the short burst of speed represented by Sprint.",
+      "Endurance (EN): the ability to cope with long efforts and race distances. A rider with good Endurance may be better suited to long one-day races and demanding stages than a rider who is strong only in short efforts.",
+      "Recovery (RC): the ability to recover from accumulated workload. It is particularly useful in multi-stage races, where riders must perform again the following day. It does not mean you can ignore rest or medical problems.",
+      "Resistance: the ability to cope with demanding efforts and fatigue during racing. It is useful when the race is hard for a sustained period, or when repeated changes of pace place riders under pressure. Think of Endurance as coping with the length of the effort and Resistance as coping with its intensity; the two work together.",
+      "Race IQ: tactical awareness and decision-making ability during racing. It is useful in changing race situations. A high Race IQ does not replace sensible instructions from the manager or the physical ability to carry them out.",
+      "Teamwork: ability to contribute to coordinated team work and support other riders. Consider it when choosing helpers, riders to protect a leader or riders working toward a common objective. A support rider should also have the physical skills to keep up with the group.",
+      "Example: imagine a rider with Sprint 86, Climbing 42 and Overall 73, and another with Sprint 65, Climbing 75 and Overall 78. On a suitable flat sprint stage, the first rider may be a better finishing option despite the lower Overall. On a mountain stage, the second rider may be more useful. These are illustrative values, not victory thresholds."
+    ],
+    "tips": [
+      "Look at the route, stage distance, finish, current rider condition and intended race duty together. Do not rank all riders using a single number."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Rider condition and Overall",
+        "to": "/dashboard/manual?section=rider-profile-skills"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
+      },
+      {
+        "label": "Stage terrain and points",
+        "to": "/dashboard/manual?section=stage-terrain-points"
+      }
+    ]
+  },
+  {
+    "id": "rider-profile-deep",
+    "category": "Riders",
+    "title": "Using the Rider Profile and Compare",
+    "subtitle": "Find individual skills, health, contracts, training and career information.",
+    "overview": "Select a rider from Squad to open their profile. Your own riders have management controls that are not available when you inspect a rider from another club.",
+    "details": [
+      "Overview contains the rider's basic information, Form & Status, season information and Skill Attributes. Choose Basic view for the numbers or Modern view for a graphical presentation of the same attributes. Look for visible changes beside a skill when reviewing development.",
+      "Availability & Medical explains the rider's current health situation and whether they can be selected. If a medical case exists, check the stage of recovery and expected recovery information rather than relying only on the short label in Squad.",
+      "Contract contains the rider's agreement and available renewal, transfer or release actions. Read the wage and contract end before opening negotiations. Training lets you inspect and manage the rider's current training information.",
+      "Performance is the Premium analysis tab. It provides more detailed performance and development information, including skill progression when available. It is a way to investigate trends, not a requirement for using the ordinary rider profile or managing training.",
+      "Compare lets you put riders side by side. Green marks the higher attribute value and red the lower one. For a mountain race, focus on the climbing-related values; for a sprint finish, compare sprint-related strengths. Then return to their condition and eligibility before choosing.",
+      "History shows career information such as clubs, seasons and points, with career honours where available. When reviewing a rider's results, remember that a helper may have contributed to a teammate's win rather than finishing near the front.",
+      "The physique and power display, when available, shows height, weight, estimated FTP, watts per kilogram and short-effort power. FTP is a sustained power estimate; watts per kilogram expresses power relative to body weight. These figures are derived from existing visible attributes and physique data. They are illustrative, not measured race telemetry or extra inputs that improve a rider's race performance.",
+      "An external rider's profile may hide attributes or show estimated ranges after scouting. Missing values are unknown, not zero. Where Compare is available for a scouted rider, it must respect that uncertainty; do not treat an estimated range as a confirmed exact skill."
+    ],
+    "tips": [
+      "Compare is particularly useful when two riders have similar Overall but different strengths. Use the actual race route to decide which difference matters."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Rider contracts",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      }
+    ]
+  },
+  {
+    "id": "fitness-health-deep",
+    "category": "Riders",
+    "title": "Fitness, Fatigue, Rest and Medical Recovery",
+    "subtitle": "Understand workload, health restrictions and how to get riders ready to race.",
+    "overview": "Fatigue is accumulated tiredness, not a rider's long-term ability. Training, racing and repeated demanding days create workload; recovery reduces it. Health restrictions are a separate issue and can affect selection even when the fatigue score looks manageable.",
+    "facts": [
+      {
+        "label": "Fatigue scale",
+        "value": "0–100; higher means more tired"
+      },
+      {
+        "label": "Health labels",
+        "value": "Fit, Not fully fit, Injured, Sick"
+      }
+    ],
+    "details": [
+      "Read fatigue in Form & Development or the individual Rider Profile. Fresh means relatively little accumulated fatigue; Normal means a moderate level; Tired, Very Tired and Exhausted indicate increasing workload. Do not confuse a high fatigue value with a high skill value.",
+      "Fatigue changes as the game processes activities and recovery. Rest, the Recovery attribute and support can help riders recover; racing, travel and hard training may add workload. Riders do not all recover at the same speed. Compare fatigue before and after a completed game day or stage, not immediately after saving a plan.",
+      "High fatigue can reduce effective performance and make repeated heavy days a poor development choice. It can also increase overload risk. If your rider is Exhausted, consider resting them or using another rider before committing to a new race. High fatigue by itself is not the same as an injury or automatic exclusion from race selection.",
+      "Fit means there is no current medical restriction of that type. Not fully fit means the rider has not fully recovered and may remain selectable. Injured or Sick riders can be unavailable. Open Availability & Medical and check Selection, expected recovery and current medical case before planning a race.",
+      "A medical case can have an active unavailable phase and a later recovering phase. Being allowed to return to racing is not the same as being back at full fitness. A recovering rider may still have reduced sharpness or readiness. Do not force them back into Hard training just because selection is available.",
+      "Crashes do not always cause lasting injuries. Minor and moderate race injuries can leave a rider selectable but Not fully fit, with ongoing recovery effects. Major injuries can force abandonment and block subsequent participation until the rider recovers. Check the recorded case rather than guessing from the replay alone.",
+      "Team Doctor and Physio help with medical care and recovery, while Nutritionist supports recovery and fitness consistency. They can improve support but cannot guarantee that illness or injury will never happen.",
+      "When a race finishes, review riders' updated condition before the next stage or event. For a stage race, a rider may have accumulated fatigue even after overnight recovery. Adjust future tactics or select a different rider for the next event when the rules allow it.",
+      "Example: your best climber is Very Tired after a stage race and has an important mountain event soon. A rest day or recovery plan may offer more immediate value than another hard climbing session. If the rider has a medical restriction, follow that restriction first."
+    ],
+    "tips": [
+      "Use Day Off, Recovery focus or Recovery intensity for planned rest. If a rider's medical status or fatigue is still poor, reassess after processing instead of assuming a fixed number of rest days is sufficient."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "Training Focus, Intensity and Rest Days",
+        "to": "/dashboard/manual?section=training-focus-intensity"
+      },
+      {
+        "label": "Race Sharpness",
+        "to": "/dashboard/manual?section=race-sharpness-deep"
+      }
+    ]
+  },
+  {
+    "id": "race-sharpness-deep",
+    "category": "Riders",
+    "title": "Race Sharpness — Racing Rhythm and Freshness",
+    "subtitle": "Keep riders race-ready without overloading their schedule.",
+    "overview": "Race Sharpness describes how accustomed a rider is to racing. It is different from permanent attributes, health and fatigue. A rider can be well rested but short of racing rhythm, or race regularly and still be too tired for the next event.",
+    "details": [
+      "Useful race participation helps maintain competitive rhythm. A long period without racing, or time away because of a medical problem, can leave a rider less sharp. Check the rider's Race Sharpness display where available rather than judging by the last result alone.",
+      "Fatigue measures the workload a rider is carrying. Sharpness does not cancel that workload. A rider who has raced several times recently may have good rhythm but need rest before the next target.",
+      "Use the calendar to plan opportunities to race before important events, with enough recovery time in between. A smaller race may be useful preparation when the route and timing suit the rider, but entering every possible race is not necessary.",
+      "If a rider is recovering from an injury or illness, health and safe availability come first. Rebuild race rhythm when the rider is eligible and in a suitable condition.",
+      "Example: two riders have similar skills. One has been away from racing and is fresh; the other has good Race Sharpness but is Exhausted. Neither value alone settles the decision. Consider the upcoming route, their health and how much recovery time remains."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Fitness, fatigue and medical recovery",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      }
+    ]
+  },
+  {
+    "id": "contracts-renewals-release",
+    "category": "Riders",
+    "title": "Rider Contracts, Renewal and Release",
+    "subtitle": "How owned rider contracts are managed.",
+    "overview": "Owned rider profiles include contract data and may allow renewal, release or transfer-related actions.",
+    "facts": [
+      {
+        "label": "Contract fields",
+        "value": "Salary, start season, end season, status"
+      },
+      {
+        "label": "Decision factors",
+        "value": "Salary, duration, club/tier interest and rider willingness"
+      }
+    ],
+    "details": [
+      "Renewals should be considered before the contract gets too close to expiry.",
+      "Long contracts reduce immediate expiry risk but create salary commitments.",
+      "Releasing a rider can have financial or squad consequences.",
+      "Transfer-listed riders follow the transfer negotiation flow instead of simple release.",
+      "Keep First Squad capacity in mind before signing new riders."
+    ],
+    "tips": [
+      "Check Financial View and rider profile together before renewal."
+    ]
+  },
+  {
+    "id": "developing-team-deep",
+    "category": "Riders",
+    "title": "Developing Team — Roster, Movement and Racing",
+    "subtitle": "Manage younger riders, plan their next step and avoid missing an age-limit deadline.",
+    "overview": "Use the Developing Team to prepare younger riders for a useful future role. A good development plan includes racing, training, recovery and a realistic date for joining the First Squad. The right moment to move a rider depends on readiness and available roster space.",
+    "facts": [
+      {
+        "label": "Movement windows",
+        "value": "1–14 January, April, July and October (in-game)"
+      },
+      {
+        "label": "First Squad capacity",
+        "value": "18 riders"
+      },
+      {
+        "label": "Developing Team capacity",
+        "value": "10 riders"
+      },
+      {
+        "label": "Age-out",
+        "value": "24th birthday; move by the end of the required movement window"
+      }
+    ],
+    "details": [
+      "Open Squad, then Developing Team. The roster shows your riders and Current Competition. Open individual profiles to review their attributes, health, fatigue, contracts and development. The season charts and consolidated health report provide additional Premium analysis where available.",
+      "Riders can move in either direction between your First Squad and Developing Team only during the normal in-game movement windows: 1–14 January, April, July and October. Check the current or next window displayed on the page rather than using the real-life calendar.",
+      "To promote a rider, choose Move to First Squad from the Developing Team roster when the window is open. The First Squad must have a free place. For a move in the other direction, use the relevant action in the First Squad. The rider remains within your club structure; this is not a purchase or sale on the transfer market.",
+      "To join the Developing Team, the rider must be aged 23 or younger and there must be a free place. The game also checks their Overall against a permitted development-team strength limit based on the First Squad. A young rider can therefore be too strong for the U23 squad even when they meet the age requirement.",
+      "Promote a rider when their current ability and condition fit a meaningful senior role. A high Potential label by itself is not a reason to promote early. If the First Squad already has several specialists competing for the same races, the younger rider may benefit more from regular U23 participation until the next movement window.",
+      "An age warning is particularly important. When a rider turns 24, they must leave the Developing Team by the end of the required movement window. If their birthday falls inside a movement window, that window is the deadline. Otherwise the next window is the deadline. After that, the rider is no longer eligible for Developing Team races.",
+      "Example: a rider turns 24 on 20 February. Their required movement window is 1–14 April. Plan a senior roster place before that window closes. A rider who turns 24 on 5 April has until 14 April. Missing the deadline does not create an extra First Squad slot or an automatic promotion.",
+      "Age eligibility is only one part of race selection. Check the relevant race's requirements, accepted entries, preparation deadlines, rider health and existing commitments. Develop riders in races that suit their abilities instead of trying to enter every event. The paid-season grace period does not permit new race preparation when ordinary U23 management is restricted.",
+      "Choose training and racing together. Use the U23 scope in Regular Training for development-team plans. An eligible U23 Head Coach can support the team, subject to staff and infrastructure requirements; automatic training management has its own Premium and staffing conditions. Youth Academy is a separate programme, not another name for the Developing Team.",
+      "At the end of each season, review upcoming birthdays, senior roster space, contracts, finances and renewal status. If the U23 service is not renewed, remaining riders are released into Free Agents at rollover. Move riders you want to retain during an available movement window before closure, rather than expecting to recover them later."
+    ],
+    "tips": [
+      "Keep at least one senior roster place available when an age-out deadline is approaching.",
+      "Use the next movement-window label and the rider's birthday to plan ahead. Never leave a necessary movement until the last day."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Developing Team activation and renewal",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Regular Training",
+        "to": "/dashboard/manual?section=regular-training-deep"
+      },
+      {
+        "label": "Youth Academy",
+        "to": "/dashboard/manual?section=youth-academy"
+      }
+    ]
+  },
+  {
+    "id": "staff-roles-deep",
+    "category": "Riders",
+    "title": "Staff Roles and Attributes",
+    "subtitle": "Compare specialist skills rather than a single overall number.",
+    "overview": "The attributes relevant to each job are different. Read the role-specific information on Staff before choosing between candidates.",
+    "details": [
+      "Head Coach: Training supports session quality and focus precision; Recovery Planning supports load management; Youth Development supports younger riders. Experience and Leadership help consistency and coordination.",
+      "Trainer: Daily Training improves session delivery; Training Efficiency supports workload handling; Potential Growth supports long-term rider progression. Trainers contribute alongside the Head Coach.",
+      "Team Doctor: Recovery and Prevention support health and recovery; Diagnosis and Experience support medical cases. Leadership helps coordinate medical support.",
+      "Physio: Rehabilitation and Recovery Speed support return to fitness; Experience helps with rehabilitation cases. Medical contributions combine rather than replacing the need for rest.",
+      "Nutritionist: Nutrition Planning and Recovery Support improve medical support and fitness consistency. Race preparation can also benefit from feeding, hydration and post-stage recovery support.",
+      "Mechanic: Setup improves equipment configuration; Reliability reduces wear and mechanical risk. Experience supports technical work; workshop development matters for maintenance support.",
+      "Sport Director: Tactics supports race-plan quality; Organization supports execution; Motivation and Leadership support teamwork. Selected available directors can contribute capped Race Support, not guaranteed wins.",
+      "Scout / Analyst: Evaluation and Accuracy improve reports and confidence; Network supports discovery coverage. Prospect Sense and Communication provide supporting value.",
+      "U23 Head Coach: Youth Training, Training Efficiency and Youth Development support developing riders. Experience and Leadership help consistency and readiness.",
+      "Youth Academy Director: Expertise, Leadership, Efficiency and Experience support programme decisions, spending and delegated recruitment.",
+      "U16 Head Coach: Expertise supports training; Efficiency supports workload; Potential supports development decisions; Leadership supports race selection.",
+      "Youth Scout: Expertise and Efficiency support assessment quality; Experience supports discovery; Potential supports talent recognition. Scouting quality does not change a prospect's hidden Potential.",
+      "Loyalty and other secondary attributes contribute differently by role. Compare the skills that affect the job you need rather than assuming every attribute has equal weight."
+    ]
+  },
+  {
+    "id": "staff-capacity-deep",
+    "category": "Riders",
+    "title": "Staff Capacity and Hiring Requirements",
+    "subtitle": "Understand locked roles and available slots.",
+    "overview": "The live role-capacity display determines whether another employee can be hired. A visible candidate is not proof of eligibility.",
+    "details": [
+      "Club House development unlocks coaching and Sport Director positions. Training Center development can increase Trainer capacity and support coaching effectiveness.",
+      "Medical Center development supports doctors, physios and nutritionists; Mechanics Workshop supports mechanics; Scouting Office supports scouts.",
+      "The U23 Head Coach requires paid Premium, an active Developing Team and the relevant youth infrastructure requirement.",
+      "The U16 academy roles require paid Premium and active seasonal Academy access. The Director and U16 Head Coach are included on initial activation; the Youth Scout is optional. Initial Academy activation has no infrastructure dependency.",
+      "If the role is full, check the next facility requirement displayed by Staff. If eligibility is unknown, do not assume that hiring will work.",
+      "Only upgrade infrastructure when the extra capacity or facility benefits justify the investment and the resulting salary commitments."
+    ]
+  },
+  {
+    "id": "staff-courses-deep",
+    "category": "Riders",
+    "title": "Staff Courses and Career Development",
+    "subtitle": "Invest in useful specialist skills without disrupting operations.",
+    "overview": "Courses cost cash and take in-game days. Choose a course for a specific weakness and check the employee's availability before starting.",
+    "details": [
+      "Open the employee's course options and review the target attributes, price, duration and completion date before confirming.",
+      "For example, the Head Coach's Recovery Planning Seminar targets workload management, whereas the Youth Development Programme targets work with younger riders. Choose the course that matches your squad's needs.",
+      "A course can reduce or pause an employee's normal contribution. Avoid sending essential staff away when you need them for a race, camp or important training period.",
+      "After starting, check the active course status and completion date. Recent completed courses show recorded attribute gains; use those results rather than assuming a fixed gain.",
+      "Invest first in employees you expect to retain. Compare their contract situation and the club's cash reserve before spending on long courses."
+    ]
+  },
+  {
+    "id": "regular-training-deep",
+    "category": "Training",
+    "title": "Regular Training — Defaults, Overrides and Head Coach",
+    "subtitle": "Set a daily training plan manually or let an eligible coach manage it.",
+    "overview": "Regular Training lets you choose a Focus and Intensity for your riders. A saved plan controls what happens when the rider is free to train. It is not a request to train on top of a race or an active camp.",
+    "details": [
+      "Open Training, then Regular Training. Under Team Defaults, choose the team, Focus and Intensity. Enable Auto-apply when rider is free if you want this plan to run automatically on eligible days, then select Save Team Default. A draft is not an active saved plan.",
+      "Rider Overrides let you give a particular rider a different plan. For example, you can leave most riders on General while setting a sprinter to Sprint and giving a tired leader Day Off. When managing manually, Save Override or Create Override saves an individual plan that takes priority over the team default until you change or clear it.",
+      "Read Effective today before changing a plan. Team default means the rider follows the shared plan, Persistent override means an individual plan is saved, and No plan means there is no effective plan displayed. If a plan is marked Manual only, do not assume it will run automatically when the rider is free.",
+      "Head Coach Training Automation is optional and requires Premium and an eligible Head Coach (or U23 Head Coach for the relevant team). Once enabled, the coach prepares a rolling three-day plan. Only today's effective decision is shown; the plan is recalculated as the game moves forward and the rider's condition and commitments change.",
+      "You remain in control. For a coach-managed rider, Save Today Override changes the current game day only. The coach resumes the next game day. Clear Today Override restores the coach's current plan. If you disable automation, the saved Team Defaults and persistent overrides apply again.",
+      "Coach skills affect the quality of decisions: Training supports focus selection and session quality; Recovery Planning helps balance workload and rest; Youth Development helps with younger riders. Experience and Leadership also help planning. A coach who is unavailable because of another assignment or course may provide less support, and manual fallback can apply.",
+      "Races, active camps, existing daily activity and medical restrictions take priority. Injured or sick riders may be unable to train, and a Hard plan can be reduced if a rider is Not fully fit. A saved setting therefore does not guarantee that the exact session will be completed.",
+      "Manual training does not require Premium. Hiring a Head Coach and activating automated planning are separate decisions. Paid Staff Advisory is also separate from these training controls."
+    ],
+    "tips": [
+      "Check that the settings are saved, then look at Effective today and the rider's activity after processing. If the race calendar changes, review the plan before the next game day."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Regular Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Training focus and intensity",
+        "to": "/dashboard/manual?section=training-focus-intensity"
+      },
+      {
+        "label": "Fatigue and recovery",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      }
+    ]
+  },
+  {
+    "id": "training-focus-intensity",
+    "category": "Training",
+    "title": "Training Focus, Intensity and Rest Days",
+    "subtitle": "Choose what to work on and how demanding the session should be.",
+    "overview": "Focus describes the purpose of the session. Intensity describes how demanding it is. Choose the focus according to the rider's development needs, and the intensity according to their current condition and next race.",
+    "details": [
+      "General spreads development across the nine rider attributes. It is a useful starting point for riders who need broad development or for a squad whose future roles are not yet clear. It does not concentrate gains in one specialist skill.",
+      "Sprint prioritizes Sprint, with related work in Flat, Endurance and other skills. Use it for riders you intend to develop for sprint finishes; balance it with broader work if they also need to handle demanding routes.",
+      "Climbing prioritizes Climbing, with supporting development in Endurance, Recovery and Resistance. It suits riders targeting hills and mountains. A climber still needs to arrive fresh for important climbs.",
+      "Flat concentrates on flat-road ability and supports skills such as Sprint and Endurance. Consider it for flat-race specialists, helpers and riders expected to work on the front.",
+      "Time Trial prioritizes Time Trial, supported by Endurance and Resistance. It is useful when developing a rider for efforts against the clock. It does not replace climbing preparation for a hilly time trial.",
+      "Endurance prioritizes Endurance, with supporting development in Resistance, Flat, Time Trial and other skills. It suits riders preparing for long stages and sustained efforts.",
+      "Resistance prioritizes Resistance, with related development in Endurance and other physical skills. Use it for riders who need to cope with demanding efforts over time.",
+      "Race IQ prioritizes tactical awareness and also supports Teamwork and other skills. It can suit riders expected to make decisions in changing race situations.",
+      "Teamwork prioritizes coordinated riding, with supporting development in Race IQ, Endurance and Flat. It is useful for helpers and riders working toward a common team objective.",
+      "Recovery focus is for reducing workload and allowing fatigue recovery, not for earning skill gains. Day Off is a full rest choice: it produces no skill development or training staff boost and gives the rider a chance to recover.",
+      "Light is a less demanding skill-building session. It can suit riders returning to normal training or preparing for an approaching race, provided they are healthy enough to train. Normal is a reasonable starting intensity for ordinary development when the rider has enough time to recover. Hard can produce more development but creates more workload and greater risk; reserve it for suitable riders with room for recovery.",
+      "Recovery intensity takes priority over the selected training focus. For example, Sprint with Recovery intensity is a recovery session, not a sprint workout. It adds no training fatigue and earns no skill development. Day Off remains the dedicated full-rest choice.",
+      "Plan the next several game days, not only today. A healthy rider with no immediate races may have room for a demanding session. A Very Tired rider with a race approaching should usually recover first. Compare their actual condition again after daily processing.",
+      "Example: a sprinter with no races for several days might use Sprint training while a climber who has just finished a tour takes Day Off. You can use different plans on the same day instead of forcing the entire squad to train equally."
+    ],
+    "tips": [
+      "Training gains accumulate over time. Do not increase intensity solely because the visible attributes have not changed after a session."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "The nine attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "How skill progress becomes visible",
+        "to": "/dashboard/manual?section=rider-development-monitoring"
+      },
+      {
+        "label": "Fitness, fatigue and health",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      }
+    ]
+  },
+  {
+    "id": "training-camps-deep",
+    "category": "Training",
+    "title": "Training Camps — Choosing and Booking a Camp",
+    "subtitle": "Decide whether a camp is worth the cost and fits your racing calendar.",
+    "overview": "A Training Camp is a planned block of focused work away from the normal daily programme. It can support development, but it costs money and occupies riders and staff. Book a camp for a specific purpose rather than simply choosing the highest-rated location.",
+    "details": [
+      "Open Training, then Training Camps. Filter by region, camp type and cost. The available types are General, Sprint, Climbing, Flat and Time Trial. Choose one that matches the riders you want to develop or the races you are preparing for.",
+      "Read the location information: terrain, altitude, quality, recovery conditions and preferred or risky periods can affect suitability. Preferred periods may offer better conditions; risky weather may reduce gains or increase missed sessions. Closed periods cannot be booked.",
+      "Choose a start date and duration. The earliest start is normally the next in-game day, not today or a past day. Review Calendar and existing camps first. Camps may overlap for different riders, but a rider already booked into an overlapping camp cannot be selected for another one.",
+      "Select at least five riders. Pick riders who will benefit from that camp and check their upcoming race commitments. An injured rider may be allowed to attend but cannot train until recovered, so consider whether using a place on that rider is worthwhile.",
+      "Staff are optional. An available coach or other eligible staff member can provide support, but each selected staff member is charged like a rider. A staff member on a course or assigned to an overlapping camp may not be available. Check what support you actually need rather than automatically taking everybody.",
+      "Review Quote & Booking before confirming. The total includes travel, accommodation, camp fee and logistics, and depends on the number of charged participants. Consider the per-person cost alongside the full cost. Keep enough cash for wages, races and other expenses after paying.",
+      "Review weather warnings and booking validation. A high-quality location does not guarantee perfect sessions every day. Do not schedule a hard camp immediately before an important race unless there is enough time for recovery.",
+      "Cancellation may give only a partial refund or no refund when close to the start. Confirm the current cancellation conditions before cancelling. Once booked, use Current / Planned Training Camp to track the reservation.",
+      "Example: a modest climbing camp for several promising climbers may offer more value than an expensive general camp for a squad that is already racing frequently. If your budget is limited or the calendar is crowded, staying with Regular Training is a valid choice."
+    ],
+    "tips": [
+      "Check the full quote and race calendar before booking; leave recovery time after the camp."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Training Camps",
+        "to": "/dashboard/training?tab=camps"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Current Training Camp",
+        "to": "/dashboard/manual?section=current-camp-deep"
+      }
+    ]
+  },
+  {
+    "id": "current-camp-deep",
+    "category": "Training",
+    "title": "Current Training Camp — Daily Plans and Reports",
+    "subtitle": "Manage sessions, weather, recovery and rider progress while the camp is running.",
+    "overview": "Once the camp is booked, the full camp interface normally opens one in-game day before it begins, provided another camp is not currently active. Use it to manage the actual sessions rather than assuming the booking quote describes every day's outcome.",
+    "details": [
+      "Check the participants and assigned staff before the camp starts. A booked rider who is medically unavailable may miss training. An assigned staff member can provide support when available; the Staff boost summary shows the active effects.",
+      "Read Weather for the camp location and upcoming days. Rain, wind or poor conditions can affect the value of training, fatigue and risk. Consider a lighter day or a day off if conditions deteriorate.",
+      "Training program lets you set the whole team or individual riders for the next three camp days. Save training plans after making changes. The next training day's plan must be edited by 23:59 on the previous in-game day; once that deadline passes, the plan is locked.",
+      "Day off gives recovery without skill gains. Light training gives a smaller training benefit with an emphasis on recovering fatigue. Normal intensity is the usual camp workload. Hard intensity aims for greater gains but adds fatigue and risk. The actual result depends on the rider and conditions; these choices are not guaranteed outcomes.",
+      "Do not set the entire camp to Hard without checking the reports. For example, after two demanding sessions a tired rider may need a day off while a fresher teammate continues with Normal intensity.",
+      "Daily camp reports appear after completed days are processed. Use them to see session results, missed riders, fatigue movement and any warnings. Rider progress lets you review daily and total gains for the camp. Recorded camp progress is not necessarily an immediate whole-point increase in permanent skills.",
+      "Staff boost summary explains the available support, including development, recovery, organization and risk reduction. Staff improve the conditions of the camp; they do not remove the need to manage fatigue.",
+      "After the camp ends, review the completed summary and each rider's condition. Plan recovery and the next race accordingly, especially for riders who completed several demanding days."
+    ],
+    "tips": [
+      "Use in-game time for the plan deadline. If no future days are editable, check whether the camp is ending or the plan is already locked."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Training Camps",
+        "to": "/dashboard/training?tab=camps"
+      },
+      {
+        "label": "Training Camps booking",
+        "to": "/dashboard/manual?section=training-camps-deep"
+      },
+      {
+        "label": "Following rider progress",
+        "to": "/dashboard/manual?section=rider-development-monitoring"
+      },
+      {
+        "label": "Fitness, fatigue and rest",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      }
+    ]
+  },
+
+  {
+    "id": "equipment-category-deep",
+    "category": "Equipment",
+    "title": "Equipment Categories and Terrain Bonuses",
+    "subtitle": "What each durable equipment category contributes to race performance.",
+    "overview": "Equipment is split into durable categories. Each item can carry quality, terrain bonuses, fatigue-reduction value, condition and status. The best item is not always the one with the highest price; it is the one that fits the race profile and the setup you actually plan to use.",
+    "facts": [
+      { "label": "Durable categories", "value": "Frame, wheelset, tires, groupset, helmet, shoes" },
+      { "label": "Terrain bonuses", "value": "Flat, hilly, mountain, cobble, time trial, sprint" },
+      { "label": "Extra effect", "value": "Fatigue reduction" },
+      { "label": "Quality labels", "value": "Basic, Good, Super" }
+    ],
+    "details": [
+      "Frames are the foundation of a setup and can support different terrain strengths depending on the item.",
+      "Wheelsets can strongly affect flat, climbing or time-trial performance, so they should be matched to the course rather than used blindly in every event.",
+      "Tires matter especially when surface and terrain change. Cobbles and bad weather can make tire choice more important than on a normal flat stage.",
+      "Groupsets support drivetrain efficiency and can contribute to terrain-specific bonuses depending on the market item.",
+      "Helmets and shoes are smaller parts of the setup but still contribute bonuses and can matter when the whole setup is optimized.",
+      "Fatigue-reduction bonuses are useful when the rider needs to preserve energy across long stages or multi-day races.",
+      "A specialized setup can be stronger than a generic setup even if one individual item has a lower headline rating."
+    ],
+    "tips": [
+      "Create at least one sprint/flat setup, one mountain setup and one time-trial setup when your inventory allows it.",
+      "Check the stage profile before choosing equipment."
+    ],
+    "relatedLinks": [
+      { "label": "Equipment", "to": "/dashboard/equipment" }
+    ]
+  },
+  {
+    "id": "equipment-caps-deep",
+    "category": "Equipment",
+    "title": "Equipment Bonus Caps and Setup Logic",
+    "subtitle": "Why stacking every bonus does not create unlimited performance gains.",
+    "overview": "Equipment bonuses are useful but should stay inside the game’s designed limits. A setup is a package of equipment for a race type, and the manager should think about the combined effect instead of chasing one number without context.",
+    "facts": [
+      { "label": "Setup use", "value": "Default Race Setup plus saved specialized setup presets" },
+      { "label": "Common presets", "value": "Sprint, mountain, time trial, cobbled / specialist race setups" },
+      { "label": "Important limitation", "value": "Equipment bonuses are capped / bounded by the game system" }
+    ],
+    "details": [
+      "The Default Race Setup is used when no race-specific setup is selected.",
+      "Saved setup presets help managers avoid rebuilding the same combination before every race.",
+      "Terrain bonuses should be read as support for rider performance, not as a replacement for rider skill.",
+      "If several items provide the same type of bonus, the game can limit the total useful effect. Managers should therefore build balanced setups rather than assuming every extra point stacks forever.",
+      "A rider still needs the correct specialist attributes. Mountain equipment does not turn a weak climber into an elite climber.",
+      "Setup quality should also consider condition. A strong but worn item may be a worse practical choice than a slightly weaker item in good condition."
+    ],
+    "tips": [
+      "Think in complete setups, not isolated items.",
+      "Keep backup equipment for important race blocks."
+    ]
+  },
+  {
+    "id": "equipment-inventory-deep",
+    "category": "Equipment",
+    "title": "Equipment Inventory, Condition and Actions",
+    "subtitle": "Ready, assigned, maintenance and worn states plus repair/sell/discard rules.",
+    "overview": "Inventory shows equipment that the club still owns and can potentially use. Status and condition decide which actions are available.",
+    "facts": [
+      { "label": "Common statuses", "value": "Ready, Assigned, In Maintenance, Worn" },
+      { "label": "Active inventory", "value": "Sold and discarded items are hidden from normal active inventory" },
+      { "label": "Typical repair threshold", "value": "Condition 90% or lower when the item is otherwise eligible" }
+    ],
+    "details": [
+      "Ready items can normally be assigned to setups and can also become eligible for repair, sale or discard depending on condition and other rules.",
+      "Assigned items are currently in use or reserved by another game system. They should be freed before actions that would make them unavailable.",
+      "In Maintenance means the item is already being repaired and cannot be used normally until maintenance finishes.",
+      "Worn means condition has dropped enough that the item needs attention. Worn items can reduce reliability and should not be ignored before important races.",
+      "Repair quotes should show the cost before confirmation. The manager should compare repair cost with item value and replacement cost.",
+      "Selling converts an owned item into cash when sale is allowed. The item then leaves active inventory.",
+      "Discarding removes an item without a normal sale. This should be used only for gear the club no longer needs or cannot justify keeping.",
+      "Equipment that is actually used by your riders in a stage loses condition after that stage. Wear is linked to race use and distance, so repeated racing gradually creates maintenance and replacement decisions."
+    ],
+    "tips": [
+      "Repair important items before critical races.",
+      "Do not sell assigned gear without first changing the setup that uses it."
+    ]
+  },
+  {
+    "id": "race-supplies-deep",
+    "category": "Equipment",
+    "title": "Race Supplies Deep Guide",
+    "subtitle": "How consumables and durable stage supplies are counted and used.",
+    "overview": "Race Supplies connect Equipment with Race Preparation. The manager buys stock in advance, then Stage Plans consume or allocate the required amount per rider and per stage.",
+    "facts": [
+      { "label": "Bidons / Water Bottles", "value": "1–4 per rider; one-use consumable" },
+      { "label": "Energy Gels", "value": "0–4 per rider; one-use consumable" },
+      { "label": "Nutrition Packs", "value": "0–2 per rider; one-use consumable" },
+      { "label": "Race Jersey Complete", "value": "Recommended durable item; 10 stage uses per unit" },
+      { "label": "Rain Jackets", "value": "Optional weather item; 25 stage uses per unit" }
+    ],
+    "details": [
+      "Bidons support hydration and fatigue control. A stage plan below the required hydration minimum can increase fatigue pressure.",
+      "Energy Gels support stamina and final-effort efficiency. More than the useful cap does not create extra benefit.",
+      "Nutrition Packs support stamina stability and recovery, especially on long stages and stage races.",
+      "Race Jersey Complete is strongly recommended. A shortage does not block a stage or remove the team from the race; riders without a kit compete in normal team clothing and the team receives the proportional jersey-shortage performance penalty.",
+      "Rain Jackets are not mandatory on every stage but become valuable in cold/wet weather. The game should treat worn-out durable supply units as unusable.",
+      "Stage races multiply consumption because supplies are calculated per rider per stage. A stock that looks large for a one-day race may be too small for a seven-stage race."
+    ],
+    "tips": [
+      "Calculate stock before rider-submission and stage-plan deadlines.",
+      "Do not assume yesterday’s stock is still enough after several stages."
+    ],
+    "relatedLinks": [
+      { "label": "Race Supplies", "to": "/dashboard/equipment?tab=race-supplies" },
+      { "label": "Race Preparation", "to": "/dashboard/race-preparation" }
+    ]
+  },
+  {
+    "id": "technical-sponsor-deep",
+    "category": "Equipment",
+    "title": "Technical Sponsor Equipment Support",
+    "subtitle": "Cash support, equipment budget and market discounts from a technical sponsor.",
+    "overview": "Technical sponsors are different from normal main/secondary sponsors because they can directly support the equipment system.",
+    "facts": [
+      { "label": "Possible support", "value": "Cash support, equipment support budget, category discounts" },
+      { "label": "Applies to", "value": "Selected equipment categories / eligible market purchases" },
+      { "label": "Practical effect", "value": "Lower purchase cost and easier equipment development" }
+    ],
+    "details": [
+      "A technical sponsor can provide direct cash support and a separate equipment-support budget.",
+      "Category discounts can reduce the effective purchase cost of eligible market items.",
+      "The manager should check sponsor support before buying expensive equipment because the same item may cost less while the technical deal is active.",
+      "Technical sponsor value should be compared with the club’s actual equipment needs. A large discount is less useful if the discounted category is already strong.",
+      "Sponsor support can improve long-term equipment planning but does not remove condition, maintenance or inventory limits."
+    ],
+    "tips": [
+      "Buy important eligible equipment while useful sponsor discounts are active.",
+      "Do not evaluate technical sponsors only by guaranteed cash."
+    ]
+  },
+  {
+    "id": "facilities-overview-deep",
+    "category": "Infrastructure",
+    "title": "Facilities Deep Guide",
+    "subtitle": "Club House, Training Center, Medical Center, Youth Academy, Workshop and Scouting Office.",
+    "overview": "Facilities are permanent long-term investments that unlock capacity and improve the club’s ability to train, heal, scout, repair and develop riders.",
+    "facts": [
+      { "label": "Club House max", "value": "Level 5" },
+      { "label": "Training Center max", "value": "Level 5" },
+      { "label": "Medical Center max", "value": "Level 5" },
+      { "label": "Youth Academy max", "value": "Level 2" },
+      { "label": "Mechanics Workshop max", "value": "Level 4" },
+      { "label": "Scouting Office max", "value": "Level 4" }
+    ],
+    "details": [
+      "Club House supports administration and broader club organization. It can also act as a prerequisite for other systems.",
+      "Training Center improves training quality, coaching effectiveness and development support.",
+      "Medical Center increases medical staff capacity and improves injury/recovery support.",
+      "Youth Academy supports U23/development systems and future youth-related functionality.",
+      "Mechanics Workshop improves repairs and technical staff capacity.",
+      "Scouting Office improves scouting capacity and report-quality limits.",
+      "Facility upgrades cost cash, take game days and use construction capacity."
+    ],
+    "tips": [
+      "Upgrade the facility that solves the current bottleneck.",
+      "Do not upgrade everything at once if Finance cannot support it."
+    ],
+    "relatedLinks": [
+      { "label": "Infrastructure", "to": "/dashboard/infrastructure" }
+    ]
+  },
+  {
+    "id": "facility-jobs-deep",
+    "category": "Infrastructure",
+    "title": "Infrastructure Jobs, Quotes and Construction Slots",
+    "subtitle": "How upgrades, repairs and cancellations work over game time.",
+    "overview": "Infrastructure actions are not instant. Jobs have cost, duration, start/completion game dates and can use limited construction slots.",
+    "facts": [
+      { "label": "Job data", "value": "Cost, duration, start date, completion date, status" },
+      { "label": "Capacity", "value": "Construction slots can limit simultaneous projects" },
+      { "label": "Cancellation", "value": "Uses a quote/refund rule when cancellation is allowed" }
+    ],
+    "details": [
+      "Before starting a facility upgrade, the page should show whether prerequisites and cash requirements are satisfied.",
+      "An active job occupies a construction slot until completion or successful cancellation.",
+      "The completion date is an in-game date. The manager should compare it with the footer game time and future calendar plans.",
+      "Cancellation can return only part of the paid value. The quote should be reviewed before confirming.",
+      "A long upgrade can delay access to staff capacity or bonuses, so timing matters as much as price."
+    ],
+    "tips": [
+      "Start long jobs when the club can live without the missing upgrade for several game days.",
+      "Keep cash for salaries and tax while construction is active."
+    ]
+  },
+  {
+    "id": "assets-deep",
+    "category": "Infrastructure",
+    "title": "Race Assets and Support Vehicles",
+    "subtitle": "Team cars, bus, equipment van, mobile workshop and medical van.",
+    "overview": "Assets are club-owned support resources. They can be assigned to race plans and have condition, status, purchase value, repair cost and sale value.",
+    "facts": [
+      { "label": "Asset types", "value": "Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van" },
+      { "label": "Important values", "value": "Condition, status, purchase cost, repair quote, sale quote" },
+      { "label": "Race use", "value": "Selected in Race Plan logistics/support" }
+    ],
+    "details": [
+      "Team Cars support race operations and can be required in different quantities depending on the plan.",
+      "Team Bus supports transport and team logistics.",
+      "Equipment Van supports equipment movement and race setup logistics.",
+      "Mobile Workshop provides technical support during racing/travel.",
+      "Medical Van provides extra medical support.",
+      "Assigned or locked assets should not be repaired or sold until they are released from the race/job that uses them.",
+      "Condition should be checked before important races because a technically available asset can still be in poor shape.",
+      "Support assets that are actually used for a race can lose condition after the stage. Repeated race use therefore increases the need for repairs and replacement planning."
+    ],
+    "tips": [
+      "Repair support assets before important race blocks.",
+      "Do not sell an asset that is required by an upcoming Race Plan."
+    ]
+  },
+  {
+    "id": "season-calendar-deep",
+    "category": "Calendar and Races",
+    "title": "Season Calendar and Scheduling",
+    "subtitle": "Build a realistic programme around riders, staff and deadlines.",
+    "overview": "A good calendar gives riders time to recover and gives the manager time to prepare. Look ahead rather than reacting to the next race only.",
+    "details": [
+      "Use the Season view to see races, training camps, events and holidays. Move between dates and months to inspect upcoming commitments.",
+      "Check the game clock before acting on a deadline. An in-game day may progress while you are offline; do not rely on the real-world calendar.",
+      "Consider the entire duration of a stage race, not just its start date. Leave enough time for travel, recovery and subsequent commitments where applicable.",
+      "Avoid assigning the same rider or essential employee to overlapping races or camps. Check actual availability when creating each Race Plan; a calendar entry alone does not reserve every resource.",
+      "Plan around your strongest riders. For example, give a tired climber time to recover before a mountain stage race rather than entering every event that opens.",
+      "Premium season planning tools can show accepted events, planning states and saved stage-plan progress. They help identify missing preparation but do not replace the required submissions.",
+      "Check finances before adding another race. Compare likely travel, staff, equipment and supplies costs against your available cash; prize money is not guaranteed."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "race-calendar-deep",
+    "category": "Calendar and Races",
+    "title": "Race Applications and Team Selection",
+    "subtitle": "Understand eligibility, acceptance estimates and entry status.",
+    "overview": "An open application window is an opportunity to request entry, not a guarantee of acceptance. Read the actual race rules and review the outcome before committing resources.",
+    "details": [
+      "Use Races to compare categories, countries, dates, race types, team limits and application statuses. Some events are watch-only for ordinary clubs.",
+      "Not open means the application window has not started. Open means applications may be possible subject to eligibility. Closed means normal new applications are no longer available. Active, finished and cancelled races do not accept ordinary new entries.",
+      "Open Race Detail and review eligibility, minimum and maximum riders per team, target and maximum teams and the applicable deadlines. Competition or division restrictions may prevent entry even when the window is open.",
+      "The application preview can display an estimated acceptance chance and competition pressure. Treat this as an estimate, not a confirmed place or a promise that applying earlier improves selection odds.",
+      "Confirm the application and check the resulting club entry status. A pending application still needs a selection decision; do not confuse it with acceptance.",
+      "Check the final team-list announcement and your notifications for the outcome. Rejection means you should look for another suitable event rather than assume that a team place is reserved.",
+      "If you change your plans, use the cancellation option only when available. Wait for confirmation and check the updated status. Review any displayed financial consequences before confirming; do not assume withdrawal is always free or that re-entry is guaranteed.",
+      "Once accepted, open Race Preparation and complete the required plan before the event-specific submission deadline. Do not wait until race morning."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "race-detail-deep",
+    "category": "Calendar and Races",
+    "title": "Race Detail — Rules, Participants and Route",
+    "subtitle": "Read the event information before applying or preparing.",
+    "overview": "Race Detail is the reference for an individual event. Its dates and entry limits are more useful than a generic assumption about how many days before a race registration closes.",
+    "details": [
+      "Read the application window, team-list announcement and rider submission deadline as separate dates. Some events, particularly around the start of a season, can have different timing. Follow the actual event dates rather than applying a universal countdown.",
+      "Check the target and maximum team counts, rider limits, category and prize fund where displayed. The team participant list and the eventual rider start list are not the same thing.",
+      "Inspect every stage before choosing a squad. Distance, terrain, elevation, finish type, sprint and mountain points indicate which riders may be useful.",
+      "Weather and route information help with preparation; check updated conditions close to the race where available.",
+      "During or after the event, use the available live, replay, commentary and results views. Stage races can have General, Points, Mountain, Young and Team classifications depending on their rules.",
+      "Use the official results and classifications to review performance; an Overview notification is a summary rather than a replacement for the race record."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "stage-terrain-points",
+    "category": "Calendar and Races",
+    "title": "Terrain, Team Tactics and Points Objectives",
+    "subtitle": "Match your overall team strategy to the profile and classification you want to target.",
+    "overview": "Team tactics set the general approach. Individual phase commands refine it, but a plan still depends on rider ability, energy and race circumstances.",
+    "details": [
+      "Balanced: a sensible default when the outcome is uncertain or the squad lacks a clear specialist. It avoids committing the entire team to expensive early work.",
+      "Aggressive: encourages a higher rhythm and more active racing. Use when you need to create opportunities or disrupt a stronger team; avoid as a default for tired squads or long stage races because extra effort costs stamina.",
+      "Sprint Control: use on a plausible bunch-sprint stage with a capable sprinter and helpers. Control threatening moves and preserve the sprinter. Avoid spending the whole team chasing when a teammate is already in a useful breakaway.",
+      "Breakaway Support: use when a stage win from a move is more realistic than a bunch finish or when you want a suitable rider ahead. Avoid sacrificing a realistic GC or sprint objective without a reason.",
+      "GC Protection: use when defending or supporting a general-classification contender. Keep the leader sheltered and use helpers for work; this may sacrifice individual opportunities.",
+      "Climber Support: use on mountain or demanding uphill stages when you have a strong climber or GC contender. Avoid setting a hard mountain objective for riders who lack climbing ability or freshness.",
+      "Flat stages favor sprint and pace specialists; hilly stages can reward acceleration and climbing; mountain stages reward climbing and endurance. Cobbles and time trials require suitable rider skills and equipment.",
+      "Check where intermediate sprints and KOM gates occur. A rider ahead of the peloton may reach a gate first; a point contest in the peloton does not automatically award the highest available points.",
+      "Fight for Sprint Points and Fight for KOM Points appear in the interface, but the reviewed command mapping sends these choices as Follow Stage Role to the current engine. Do not rely on these options alone to force a point contest; use suitable roles, terrain and race objectives. The exact live point-award behavior requires further verification."
+    ]
+  },
+  {
+    "id": "replay-results-deep",
+    "category": "Calendar and Races",
+    "title": "Race Results, Classifications and Replays",
+    "subtitle": "Read the official result and learn from what happened.",
+    "overview": "Race Detail presents stage results, available classification snapshots and replay information. A replay explains the stored official calculation; it is not a second race.",
+    "details": [
+      "Open Race Detail, choose the correct stage and inspect its Results. A stage result describes that day's finish, while cumulative classifications describe the race up to the selected stage where standings are available.",
+      "Read elapsed times and gaps relative to the relevant leader. Riders may share an official group time; finishing position and time gap are not identical measures. Use the published result rather than estimating time from replay animation.",
+      "General Classification (GC) ranks eligible riders by cumulative official time, including applicable adjustments such as time bonuses when the race uses them. A stage winner is not necessarily the GC leader.",
+      "Points classification accumulates the applicable sprint and finish points under the event's scoring rules. A rider can collect useful points without winning a stage.",
+      "Mountain classification accumulates KOM points at designated climbs under the race's rules. Check actual point results and crossing order; riders already ahead can take points before the peloton arrives. The reviewed point-command limitations are explained in the tactics chapter.",
+      "Young classification compares eligible young riders according to the event's rules. Team classification compares eligible teams using the event's team scoring rules. Do not assume every race offers all five classifications.",
+      "Distinguish finished riders from DNS, DNF and other recorded non-finishing statuses. Check the full standings and any recorded reason before judging a missing rider's result.",
+      "Replay availability depends on stage state and access. The reviewed interface allows participating teams to view their own race replay independently of Premium; Premium or a coin unlock may provide access to other world races. Wait for the replay to become available and check the displayed access offer before paying.",
+      "Use the replay timeline, group positions, time gaps and commentary to see where an attack, chase, climb, mechanical incident or other event changed the race. Replay checkpoints summarize the official calculation, not every moment of a rider's movement.",
+      "If a replay is unavailable or appears inconsistent with the official result, note the race, stage and displayed message. A weather-cancelled stage may have no replay or result. Do not purchase access again just to troubleshoot a missing replay.",
+      "After a multi-day stage, review the cumulative standings and squad condition before editing the next unlocked Stage Plan. Protect a valuable GC position, adjust point objectives or give tired helpers a less demanding job as appropriate."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      }
+    ]
+  },
+  {
+    "id": "race-engine-basics",
+    "category": "Calendar and Races",
+    "title": "How the Race Engine Decides Results",
+    "subtitle": "Understand performance, race groups, energy and incidents.",
+    "overview": "A result reflects the interaction of rider ability, condition, preparation, tactics and the events of the race. No single rating or command guarantees victory.",
+    "details": [
+      "Route suitability matters more than a single Overall rating. Compare sprint, climbing, time-trial and endurance skills with the actual route and finish, not just the headline race category.",
+      "Fatigue represents accumulated workload before and after a race; remaining energy or stamina represents the rider's ability to sustain effort during the stage. They are related but are not interchangeable. Health, morale and sharpness also influence readiness.",
+      "Riding in a sheltered group can save energy compared with doing exposed work. Attacking, chasing and setting a hard pace can consume resources needed later. A strong rider who spends too much early may be unable to respond at the finish.",
+      "The peloton is the main group. A breakaway is a smaller group ahead; chase groups may form between the two, and dropped groups can lose contact behind. A breakaway's survival depends on the riders, terrain, gap, cooperation and pursuit, rather than a guaranteed success from selecting Attack.",
+      "Climbs and hard efforts can split groups. A rider who loses contact may have to work to return; conserving energy before decisive terrain can help avoid this situation.",
+      "Equipment, supplies, staff and support vehicles can help performance, efficiency, recovery or reliability through different channels. They cannot compensate for every tactical or fitness disadvantage.",
+      "Crashes and mechanical incidents can cost time, disrupt a group or prevent a rider from finishing. Medical and technical support can reduce certain risks or consequences, but cannot eliminate incidents.",
+      "DNS means Did Not Start; DNF means Did Not Finish. Neither is a normal finishing position. Check the recorded reason when available rather than assuming every missing rider crashed.",
+      "After a stage, persistent fatigue and health consequences can carry into the squad and affect subsequent stages. Check current condition before the next preparation decision; do not assume every overnight recovery is complete.",
+      "The current manual describes pre-race Stage Plans and stored official race calculations. It does not promise that changing commands while watching a replay alters the official result."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      }
+    ]
+  },
+  {
+    "id": "race-preparation-bonuses-deep",
+    "category": "Race Preparation",
+    "title": "Race Preparation Bonuses: What Connects to the Race",
+    "subtitle": "Where support points come from, what they affect and how to read the combined benefit.",
+    "overview": "Race Preparation does not create one single percentage bonus. Different choices feed different race-engine channels: direct rider performance, energy use, fatigue, recovery, injury protection, mechanical reliability, tactical support and resource wear. The same preparation can therefore help in several different ways without guaranteeing victory.",
+    "facts": [
+      { "label": "Five support groups", "value": "Race Support, Fatigue Control, Recovery Support, Health Protection, Mechanical Reliability" },
+      { "label": "Support-group cap", "value": "30 points in each group" },
+      { "label": "Separate channels", "value": "Equipment performance and race-supply effects are applied separately from the five support groups" },
+      { "label": "Passive staff with race effects", "value": "Team Doctor and Mechanic" },
+      { "label": "No passive race-speed bonus", "value": "Sport Director, Head Coach and Scout Analyst do not receive an invented flat performance bonus" }
+    ],
+    "details": [
+      "The Race Preparation preview first collects exact effects from selected support sources. Each mapped effect is placed into one of five support groups. For example, a +2% medical-response effect contributes 2 Health Protection points, while a +1% post-stage recovery effect contributes 1 Recovery Support point.",
+      "Race Support mainly represents feeding, team-car coverage, logistics, communication and incident support. It can reduce in-stage energy cost, improve non-neutral tactical capability and slightly strengthen health/mechanical protection.",
+      "Fatigue Control reduces race and travel fatigue pressure. Together with Recovery Support it lowers post-stage fatigue and improves recovery after the stage.",
+      "Recovery Support improves post-stage recovery. It is especially valuable during stage races where the next stage follows quickly.",
+      "Health Protection lowers the chance that a health incident becomes a meaningful injury or illness problem.",
+      "Mechanical Reliability lowers mechanical-problem probability and reduces time lost when a mechanical incident does happen.",
+      "Support vehicles feed these groups automatically when selected. Team cars can add race support, feeding, communication, mechanical response and incident response. Team buses can add fatigue and recovery support. Medical vans can add health protection and recovery. Equipment vans and mobile workshops can add mechanical reliability and equipment protection.",
+      "Team policies can also contribute. Better travel can improve morale-related support, better accommodation can improve recovery, and better logistics can add Race Support. Baseline policies may provide no extra points.",
+      "Team Doctor passive bonuses are automatic when the doctor is selected for Race Preparation. Existing doctor skills can lower injury/illness risk, shorten recovery duration, add daily recovery and lower the fatigue floor. These are real medical effects, not advice or automation.",
+      "Mechanic passive bonuses are automatic when the mechanic is selected. Existing mechanic skills can improve setup quality, reduce mechanical risk and reduce equipment condition loss. Maintenance-speed and maintenance-cost bonuses continue to matter outside the race as well.",
+      "Sport Director staff can provide tactical suggestions, advisory support and automation features, but there is currently no separate passive flat race-performance bonus just for having a Sport Director assigned. Head Coach bonuses belong primarily to training/development, and Scout Analyst bonuses belong to scouting.",
+      "Equipment is a separate rider-level performance channel. The engine calculates a stage-specific equipment percentage from the selected setup, terrain fit and equipment condition. A +5% equipment effect means a rider with a stage-specific skill score of 76 gains about 3.8 suitability points from equipment before other readiness adjustments.",
+      "Race supplies are also separate. Bidons, gels, nutrition packs and other usable supplies can reduce energy use, reduce fatigue, add recovery or provide weather-specific protection. Supply effects depend on what was actually selected and available in stock.",
+      "Do not add every displayed percentage together and call it total performance. A 10% energy saving, 6% fatigue reduction and 15% lower mechanical time loss affect different systems and are not a 31% speed bonus.",
+      "Example: a preparation with Race Support 9, Fatigue Control 2, Recovery Support 2, Health Protection 4 and Mechanical Reliability 7 gives about 1.95% lower in-stage energy cost, 3% lower post-stage fatigue, +0.6 recovery points, 6.6% lower health-incident risk, 19.3% lower mechanical-incident risk and 15.35% lower mechanical time loss before separate equipment, supply and weather effects are added.",
+      "A well-prepared team therefore gains better efficiency and reliability, but rider skills, terrain fit, fatigue, sharpness, tactics, race dynamics and incidents still decide the final result."
+    ],
+    "tips": [
+      "Read each bonus by its channel instead of looking for one total percentage.",
+      "Match equipment to the stage profile, carry enough supplies and select support assets/staff that solve the risks of the event.",
+      "For stage races, recovery and fatigue control can be as valuable as direct stage-performance bonuses."
+    ],
+    "relatedLinks": [
+      { "label": "Race Preparation", "to": "/dashboard/race-preparation" },
+      { "label": "Equipment", "to": "/dashboard/equipment" },
+      { "label": "Staff", "to": "/dashboard/staff" }
+    ]
+  },
+  {
+    "id": "race-plan-deep",
+    "category": "Race Preparation",
+    "title": "Race Plan — Riders, Staff, Vehicles and Costs",
+    "subtitle": "Build a balanced startlist and choose support that fits the event.",
+    "overview": "Choose resources according to the race profile, squad availability and budget. A more expensive package does not automatically produce a better result.",
+    "details": [
+      "Choose the participating squad first. Changing between the first squad and Developing Team resets selected riders and the tactical planner; support resources remain shared by the club.",
+      "Select at least the minimum and no more than the maximum number of riders shown for the race. Check fatigue, medical availability, terrain skills and existing commitments. A high Overall alone is not enough.",
+      "For a flat race, consider a sprinter and useful lead-out or support riders. For a mountain stage race, prioritize climbing, endurance and teammates who can support a protected leader. Do not select an unfit rider simply because their skills are high.",
+      "Select available race staff. A Sport Director can assist with tactical suggestions and contribute race support; doctors, physios and nutritionists address health and recovery, while mechanics support technical reliability. Check the actual bonus preview.",
+      "Choose assets from the available team bus, equipment van, mobile workshop, medical van and team-car slots. Check condition and overlapping assignments; the same vehicle cannot fill multiple slots.",
+      "Select an equipment setup that fits the event, and review inventory capacity. A setup may be limited by its least available component, so not every rider can necessarily use it.",
+      "Check water bottles, energy gels, nutrition packs, race jersey kits and rain jackets against stock and expected stage needs. Reserve supplies for the event and configure their use in Stage Plans.",
+      "Refresh Quote after changing the package. Review validation errors, warnings, costs and bonus breakdowns. Budget for normal race expenses rather than relying on possible prize money.",
+      "Save the draft if you are still deciding. When ready, submit and verify confirmation; resources may become unavailable for overlapping events after submission.",
+      "For eligible U23 entries, choose between manual Sport Director planning and automatic U23 Head Coach planning. Select the required coach before confirming automation."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "stage-plan-deep",
+    "category": "Race Preparation",
+    "title": "Stage Plans — Preparing Each Stage",
+    "subtitle": "Set roles, tactics, equipment and supplies before the stage locks.",
+    "overview": "A submitted Race Plan establishes the startlist. A Stage Plan tells those riders how to approach a particular stage.",
+    "details": [
+      "Select a stage and inspect its route, distance, terrain, finish, sprint and mountain points, and weather where available.",
+      "Choose an objective suited to the riders and stage: for example, protect a GC contender, support a sprinter, or give a suitable rider freedom to pursue a breakaway. Assign compatible roles and individual instructions.",
+      "Choose stage equipment with the terrain, weather and available setup capacity in mind. Check that the selected team-car and supplies choices are feasible.",
+      "Consumables are configured for the stage and deducted when the stage is processed. Race jersey kits are recommended but their shortage alone does not block participation; rain jackets are a team-wide choice.",
+      "Save each stage separately. A change to one stage does not save another. Check the last-saved timestamp and readiness warnings; saved does not necessarily mean complete.",
+      "Stage Plans normally lock three in-game hours before stage start. Check the actual lock displayed for your event and finish changes earlier.",
+      "A Sport Director suggestion is a starting point, not a guaranteed optimal plan. Review the proposed tactics and resources before saving.",
+      "When U23 Head Coach automation is enabled, the coach generates eligible plans stage by stage and they are view-only. Switch back to manual Sport Director planning if you need to edit them, subject to the lock.",
+      "Prepare future stages early but adjust the next available plan after a previous result, especially when riders are fatigued or the GC situation changes."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "stage-roles-deep",
+    "category": "Race Preparation",
+    "title": "Stage Roles — Giving Every Rider a Job",
+    "subtitle": "Choose a leader, specialists and helpers for the actual stage objective.",
+    "overview": "A role describes the rider's responsibility; phase commands tell the rider how to carry it out. Choose roles and instructions together.",
+    "details": [
+      "Team Leader (GC): protect a rider capable of finishing high in the general classification. Use helpers to keep the leader sheltered; avoid making the leader chase every early attack.",
+      "Sprinter: choose a fast finisher for suitable flat finishes. Preserve energy early and provide a sprint train and lead-out when the route and team allow it.",
+      "Climber: choose a strong uphill rider for mountain finishes or mountain-classification objectives. A climber may need support before the decisive climb; do not spend all their energy on early work.",
+      "Helper / Domestique: protect teammates, control pace or chase when needed. A low personal finishing position may be an acceptable result if the helper has supported the leader.",
+      "Breakaway Rider: choose a rider with endurance and terrain suitability to try to enter a move. Pair the role with suitable phase instructions; the role is not a guaranteed attack or successful escape.",
+      "Breakaway Chaser: use a strong, available worker to help close a threatening gap. Avoid assigning the protected leader to repeated pursuit work if teammates can do it.",
+      "Free Role: gives a rider no fixed team duty. Useful when you lack a clear specialist objective; less suitable when you need every available helper to support one leader.",
+      "Time-trial roles are used on appropriate stages. Prioritize time-trial ability and a sustainable pacing plan instead of road-race breakaway or sprint instructions.",
+      "Review fatigue, health, morale and sharpness before assigning roles. A fresh specialist can be a better choice than a tired rider with a higher Overall."
+    ]
+  },
+  {
+    "id": "stage-readiness-deep",
+    "category": "Race Preparation",
+    "title": "Stage Plan Readiness and Lock State",
+    "subtitle": "How to read green/yellow/orange/red/gray preparation states.",
+    "overview": "Readiness is a summary of whether Stage Plans exist and are usable. It is designed to warn managers before the deadline instead of letting an incomplete plan fail silently.",
+    "facts": [
+      { "label": "Checks", "value": "Saved plans, usable plans, missing plans, empty plans, supplies, tactical completeness" },
+      { "label": "Locking", "value": "Editing becomes unavailable after relevant deadline / race state" },
+      { "label": "Recommended action", "value": "Readiness panel can tell the manager what must be fixed" }
+    ],
+    "details": [
+      "Green generally represents a ready/complete state.",
+      "Yellow/orange indicate warnings or partial preparation that deserves attention.",
+      "Red means preparation is not usable or a critical requirement is missing.",
+      "Gray can represent a stage that is not yet relevant, unavailable or already locked depending on page state.",
+      "A plan can contain rider roles but still fail readiness if supplies or another required block is missing.",
+      "When editing is locked, the manager must accept the finalized stored plan."
+    ],
+    "tips": [
+      "Aim for all stages to show a usable readiness state before the final deadline."
+    ]
+  },
+  {
+    "id": "sport-director-deep",
+    "category": "Race Preparation",
+    "title": "Individual Phase Commands and Tactical Advice",
+    "subtitle": "Understand when to spend energy and when to save it.",
+    "overview": "Road stages have four planning phases. The available commands differ in the final phase. Set instructions before the Stage Plan locks; this guide does not promise live mid-race control.",
+    "details": [
+      "Follow Stage Role: the default. Use when the assigned role and team plan already express what you want; it avoids unnecessary overrides.",
+      "Protect Leader: assign helpers to support the protected rider through positioning and exposure. It costs the helper effort; do not ask every rider to protect if another job is essential.",
+      "Stay Near Front: useful before decisive climbs, technical sections or a finish where positioning matters. It can cost more energy than sitting sheltered.",
+      "Conserve Energy: useful for a sprinter or GC leader early in a stage, or a tired rider who needs to finish. Avoid using it for a helper who must actively close a dangerous gap.",
+      "Control Tempo: use workers to maintain a purposeful peloton pace and discourage moves. It consumes energy and is not the same as an all-out chase.",
+      "Chase Breakaway: use when an escape threatens your team's objective. Assign suitable workers rather than your protected finisher; chasing a harmless move can waste energy.",
+      "Attack: attempt to create a gap during an eligible phase. Choose terrain and a rider suited to the move; repeated attacks can leave the rider without energy for the finish.",
+      "Join Breakaway: attempt to follow or bridge to a move. Use a suitable endurance rider when the team benefits from being represented ahead; success is not guaranteed.",
+      "Avoid Risks: favors safety over aggressive moves and point contests. Useful for tired riders or when protecting a valuable finish; it does not eliminate incident risk.",
+      "In the final phase, Sprint Train Rider helps maintain pace and position, Lead-out Rider supports the final launch, and Final Sprint targets the finish when a sprint is available. Preserve the sprinter earlier; the reviewed mapping sends both train and lead-out instructions to the lead-out command.",
+      "Fight for Sprint Points and Fight for KOM Points are visible phase choices, but their current command mapping uses a neutral fallback. Do not interpret the labels as guaranteed direct control over point awards.",
+      "For time trials, choose Balanced Pace for a safe even effort, Fast Start for suitable short efforts, Negative Split for controlled early pacing and a stronger finish, or All-out Time Trial when the risk of exhaustion is acceptable.",
+      "Individual time-trial pacing options include Follow Team Plan, Controlled, Steady, Hard and Maximum Effort. Higher effort trades energy and fatigue for speed; avoid maximum effort throughout a long time trial with a weak or tired rider.",
+      "Use Sport Director suggestions as a starting point. Review every role, phase and resource against your goal, then save the selected stage. Advice is not a guarantee of success."
+    ]
+  },
+
+  {
+    "id": "ranking-tiers-deep",
+    "category": "Rankings and Statistics",
+    "title": "Competition Pyramid, Tiers and Divisions",
+    "subtitle": "How the world structure is organized from WorldTeam to Amateur.",
+    "overview": "The competition pyramid gives every club a long-term place in the world. Teams earn international points through race results and use standings to fight for promotion, avoid relegation or qualify for playoffs.",
+    "facts": [
+      { "label": "Tier 1", "value": "WorldTeam" },
+      { "label": "Tier 2", "value": "ProTeam West and ProTeam East" },
+      { "label": "Tier 3", "value": "Continental Europe, America, Asia, Africa, Oceania" },
+      { "label": "Tier 4", "value": "Regional Amateur divisions" }
+    ],
+    "details": [
+      "WorldTeam is the top division. Clubs there face the strongest competition and the most demanding long-term ranking pressure.",
+      "ProTeam is split into West and East. Clubs fight for direct promotion, playoff places and survival.",
+      "Continental is divided by continent. Europe and America feed the Pro West pathway while Asia, Africa and Oceania feed the Pro East pathway.",
+      "Amateur is divided into more detailed regional competitions so developing clubs can play against geographically appropriate rivals.",
+      "International points earned from race results build the official standings. A team should therefore care about consistent scoring across the whole season, not only occasional wins.",
+      "Inactive managers can remain visible for historical integrity and season-end processing even when they are no longer actively controlling the club."
+    ],
+    "tips": [
+      "Set a season objective based on the exact promotion/relegation zone of your division.",
+      "Use Team Ranking regularly instead of waiting for the final week."
+    ],
+    "relatedLinks": [
+      { "label": "Team Ranking", "to": "/dashboard/team-ranking" }
+    ]
+  },
+  {
+    "id": "promotion-relegation-deep",
+    "category": "Rankings and Statistics",
+    "title": "Promotion, Relegation and Playoff Rules",
+    "subtitle": "What different finishing positions mean at season end.",
+    "overview": "Promotion and relegation rules depend on tier and division. Some places promote directly, some enter playoffs and some relegate automatically. The manager should read the standing colors/notes as part of the season objective.",
+    "facts": [
+      { "label": "WorldTeam", "value": "Bottom 5 relegated" },
+      { "label": "Pro West / East", "value": "Winner direct up; 2nd–4th World playoff; bottom 5 down" },
+      { "label": "Continental Europe / Asia", "value": "Bottom 6 relegated" },
+      { "label": "Continental America / Africa", "value": "Bottom 5 relegated" },
+      { "label": "Continental Oceania", "value": "Bottom 3 relegated" },
+      { "label": "European Amateur", "value": "Winner direct up; 2nd–3rd playoff" },
+      { "label": "Other Amateur", "value": "Winner direct up; 2nd–4th playoff" },
+      { "label": "Amateur Oceania", "value": "Top 3 promoted directly" }
+    ],
+    "details": [
+      "WorldTeam clubs in the bottom five are shown in the relegation zone.",
+      "Each ProTeam division sends the winner directly to WorldTeam and sends 2nd–4th to the World playoff.",
+      "Continental Europe and America connect to the Pro West promotion route; Continental Asia, Africa and Oceania connect to Pro East.",
+      "Relegation depth is different by Continental division because division sizes and lower-tier structures are different.",
+      "Amateur European divisions use winner-direct plus 2nd–3rd playoff rules.",
+      "Most non-European Amateur divisions use winner-direct plus 2nd–4th playoff rules, while Amateur Oceania promotes its top three directly.",
+      "The standing page is the source of truth for the current season because future competition-rule changes should be shown there."
+    ],
+    "tips": [
+      "Know whether your target is direct promotion or simply reaching the playoff zone.",
+      "Near season end, protect points against direct rivals."
+    ]
+  },
+  {
+    "id": "statistics-deep",
+    "category": "Rankings and Statistics",
+    "title": "Statistics Deep Guide",
+    "subtitle": "Teams, riders, current rankings, history and specialist breakdowns.",
+    "overview": "Statistics is the analysis page for the wider game world. It helps users understand who is strong now, who was strong before and which riders dominate specific point classifications.",
+    "facts": [
+      { "label": "Team tabs", "value": "Current and History" },
+      { "label": "Rider tabs", "value": "Rankings and Breakdown" },
+      { "label": "Rider point types", "value": "Overall season points, sprint points, climbing points" },
+      { "label": "Useful context", "value": "Country, role, age, club, market value, salary, fatigue, availability" }
+    ],
+    "details": [
+      "Team Current lets the user compare active clubs by tier/division and points.",
+      "Team History becomes more useful after several completed seasons because it can show previous champions and snapshots.",
+      "Rider Rankings identify the highest-scoring riders in the current season.",
+      "Rider Breakdown helps identify specialists. A rider can rank highly in sprint or climbing points without leading the overall points table.",
+      "Statistics should be used together with rider profiles and team profiles. A ranking number tells the user who scored points; the profile explains why.",
+      "Historical information should remain unchanged by future engine upgrades because official past results are part of game history."
+    ],
+    "tips": [
+      "Use statistics before transfer windows to identify realistic targets.",
+      "Compare specialist points with the races you want to target."
+    ],
+    "relatedLinks": [
+      { "label": "Statistics", "to": "/dashboard/statistics" },
+      { "label": "Team Ranking", "to": "/dashboard/team-ranking" }
+    ]
+  },
+  {
+    "id": "transfer-list-deep",
+    "category": "Transfers and Scouting",
+    "title": "Transfer List Deep Guide",
+    "subtitle": "Buying a rider who is currently under contract with another club.",
+    "overview": "A transfer-listed rider has a current club. The buying manager first negotiates a transfer fee with that club. Only after the selling club accepts can the contract negotiation with the rider be completed.",
+    "facts": [
+      { "label": "Step 1", "value": "Find transfer-listed rider" },
+      { "label": "Step 2", "value": "Make offer to selling club" },
+      { "label": "Step 3", "value": "If accepted, negotiate rider contract" },
+      { "label": "Important costs", "value": "Transfer fee plus new salary / contract terms" }
+    ],
+    "details": [
+      "Transfer-list browsing should be filtered by the type of rider the squad actually needs.",
+      "The selling club evaluates the transfer fee and may accept, reject, counter or let the negotiation expire depending on the market logic.",
+      "An accepted club offer does not mean the rider automatically joins. The player must still agree contract terms with the rider.",
+      "Transfer spending should include both immediate fee and future salary commitment in the finance plan.",
+      "The manager should check roster capacity before finalizing a new signing.",
+      "A rider can be attractive on overall but still be a poor tactical fit for the club."
+    ],
+    "tips": [
+      "Scout expensive targets before bidding.",
+      "Leave enough money for salary and normal operating costs after the transfer fee."
+    ],
+    "relatedLinks": [
+      { "label": "Transfers", "to": "/dashboard/transfers" }
+    ]
+  },
+  {
+    "id": "free-agents-deep",
+    "category": "Transfers and Scouting",
+    "title": "Free Agents Deep Guide",
+    "subtitle": "Signing riders without paying a selling club transfer fee.",
+    "overview": "Free agents are riders without a current selling club. The manager negotiates directly with the rider, but the rider still evaluates salary, contract length, bonuses and sporting situation.",
+    "facts": [
+      { "label": "Selling club", "value": "None" },
+      { "label": "Transfer fee", "value": "No normal club-to-club transfer fee" },
+      { "label": "Still required", "value": "Acceptable rider contract and free roster capacity" }
+    ],
+    "details": [
+      "Free agent does not mean free total cost. Salary, signing/contract conditions and future wages still matter.",
+      "The rider can reject a club that offers poor salary, bad duration or an unattractive sporting situation.",
+      "Free agents can be useful when the squad needs depth without a large transfer fee.",
+      "Older or lower-potential free agents can solve short-term problems but should not block important development slots without a reason.",
+      "Young free agents can be valuable but still need scouting/analysis when information is uncertain."
+    ],
+    "tips": [
+      "Use free agents for depth when transfer-fee cash is limited.",
+      "Do not ignore long-term salary just because there is no transfer fee."
+    ]
+  },
+  {
+    "id": "transfer-negotiation-deep",
+    "category": "Transfers and Scouting",
+    "title": "Transfer and Contract Negotiation",
+    "subtitle": "Acceptance bands, attempts, counters and hard-block reasons.",
+    "overview": "Negotiations are probability/interest-based decisions with visible analysis. The manager should improve the complete offer rather than repeatedly changing only one number without understanding why the other side is unhappy.",
+    "facts": [
+      { "label": "Statuses", "value": "Draft, open, pending, accepted, rejected, expired, declined, completed, countered" },
+      { "label": "Contract duration UI", "value": "1–5 years" },
+      { "label": "Preview values", "value": "Acceptance %, band, predicted outcome and component scores" },
+      { "label": "Possible component scores", "value": "Salary, duration, bonus, fee, tier / sporting situation" }
+    ],
+    "details": [
+      "Acceptance percentage is a guide to how attractive the current offer is; it is not a guaranteed final result.",
+      "Acceptance bands/predicted outcome help the manager understand whether an offer is strong, borderline or unrealistic.",
+      "Salary score measures how the wage compares with rider expectations.",
+      "Duration score measures whether the contract length matches rider expectations and career situation.",
+      "Bonus and fee scores can improve attractiveness when those components apply.",
+      "Tier/sporting score represents how attractive the buying club is from a sporting perspective.",
+      "Hard-block reasons mean the deal cannot proceed under the current situation even if one number is high.",
+      "Repeated weak offers can consume attempts and lead to rejection, expiry or a counteroffer."
+    ],
+    "tips": [
+      "Use the preview before submitting.",
+      "Fix the weakest relevant component instead of blindly increasing every cost."
+    ]
+  },
+  {
+    "id": "scouting-deep",
+    "category": "Transfers and Scouting",
+    "title": "Scouting Reports and Information Uncertainty",
+    "subtitle": "Why external rider data may be hidden and how reports improve precision.",
+    "overview": "Scouting prevents the transfer market from becoming a perfect-information spreadsheet. Managers should invest in knowledge before making expensive or long-term transfer decisions.",
+    "facts": [
+      { "label": "Report filters", "value": "All, New, Reviewed" },
+      { "label": "Report content", "value": "Rider, scout, completion date, overall, potential, strengths, notes" },
+      { "label": "External profile", "value": "Exact values can remain hidden until scouting exists" }
+    ],
+    "details": [
+      "An unscouted rider can show approximate or limited information depending on page rules.",
+      "A completed report improves precision and can reveal overall, potential, specialist strengths and scout notes.",
+      "A report is linked to the scout who completed it, so staff quality/capacity matters to the wider scouting system.",
+      "New/Reviewed status helps users manage many reports without forgetting unread information.",
+      "Scouting should be focused on realistic transfer targets instead of spending resources on every rider in the database.",
+      "Reports should inform decisions but do not guarantee that the rider will accept the club or that the selling club will accept a bid."
+    ],
+    "tips": [
+      "Scout high-cost or high-potential targets first.",
+      "Review old reports before repeating unnecessary scouting."
+    ],
+    "relatedLinks": [
+      { "label": "Scouting", "to": "/dashboard/scouting" }
+    ]
+  },
+  {
+    "id": "staff-market-deep",
+    "category": "Transfers and Scouting",
+    "title": "Staff Market, Salaries and Contracts",
+    "subtitle": "Recruit, retain and release staff responsibly.",
+    "overview": "Use the Staff Market to find candidates and Staff to manage existing contracts. An affordable weekly salary matters as much as specialist quality.",
+    "details": [
+      "Filter candidates by the role you need. Compare relevant attributes, salary and role eligibility before making a decision.",
+      "Check the offer and any immediate cost, then budget for recurring weekly wages. For example, an extra $2,000 weekly salary adds $8,000 over four paid weeks.",
+      "For an existing employee, open the contract extension dialogue. Review the current salary, requested salary, minimum acceptable salary, willingness and reasons where displayed.",
+      "The extension interface offers one or two seasons. A proposed salary is not an accepted extension until the game confirms the outcome.",
+      "Before releasing an employee, review the compensation shown in the confirmation dialogue. Releasing staff is not a free way to remove wages; consider the cost and whether the role will need a replacement.",
+      "Do not hire a candidate merely because a slot is open. Keep enough cash for existing wages, race costs and essential operations."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
+  },
+  {
+    "id": "finance-health-deep",
+    "category": "Finance",
+    "title": "Finance Health and Operating Cashflow",
+    "subtitle": "How to separate real club economics from emergency debt movement.",
+    "overview": "Finance Health is about whether the normal club operation can support itself. Emergency borrowing can save the club temporarily, but loan money should not be mistaken for healthy operating income.",
+    "facts": [
+      { "label": "Operating income", "value": "Sponsor income, prize money and other genuine club income" },
+      { "label": "Operating expenses", "value": "Salaries, staff, policies, tax, equipment, camps, infrastructure and other real costs" },
+      { "label": "Not operating income", "value": "Emergency loan disbursement" },
+      { "label": "Not operating expense", "value": "Emergency loan principal repayment" },
+      { "label": "Operating expense", "value": "Emergency loan interest" }
+    ],
+    "details": [
+      "A positive balance does not automatically mean the club is healthy. The balance may include borrowed emergency money.",
+      "Operating income should come from real club activity such as sponsors and racing.",
+      "Operating expense includes recurring commitments that continue even when the club is not buying transfers.",
+      "Emergency loan principal is debt movement, not profit/loss. Interest is a real cost of using the rescue system.",
+      "Overview Finance Health should be used for quick risk detection, while the full Finance page explains the detailed numbers.",
+      "The manager should compare weekly/monthly recurring cost with expected sponsor and race income before making optional purchases."
+    ],
+    "tips": [
+      "Never spend emergency loan cash as if it were a bonus.",
+      "Use operating cashflow to decide whether the club can afford higher salaries or policies."
+    ],
+    "relatedLinks": [
+      { "label": "Finance", "to": "/dashboard/finance" }
+    ]
+  },
+  {
+    "id": "transactions-deep",
+    "category": "Finance",
+    "title": "Transactions and In-Game Statement History",
+    "subtitle": "How to explain every balance change without using real technical timestamps as game dates.",
+    "overview": "Transactions is the accounting trail. If the club balance changes unexpectedly, the manager should use this tab to identify the exact row instead of guessing which system caused it.",
+    "facts": [
+      { "label": "Recent window", "value": "Last 30 game days" },
+      { "label": "Archive", "value": "Older rows grouped by in-game month, previous 6 game months" },
+      { "label": "Date rule", "value": "Player-facing statement date should use stored game-date metadata" }
+    ],
+    "details": [
+      "Every important club cash movement should appear as a transaction row with type, description, amount and in-game date.",
+      "Salary, staff, tax, sponsor payments, prize money, policies, equipment, infrastructure, camps and bonuses should be traceable here.",
+      "Recent transactions keep everyday statement reading simple while older rows can be grouped into archive months.",
+      "created_at is a real technical timestamp used for database ordering/pagination. It should not replace the in-game transaction date in the UI.",
+      "Positive and negative rows should be interpreted in the context of their transaction type rather than color alone.",
+      "When investigating a finance bug, always compare the transaction row with the backend reason/source instead of editing the visible balance directly."
+    ],
+    "tips": [
+      "Use Transactions whenever a user asks ‘where did my money go?’",
+      "Check game date and transaction type before assuming the row is wrong."
+    ]
+  },
+  {
+    "id": "tax-deep",
+    "category": "Finance",
+    "title": "Tax, Withholding and Monthly Audits",
+    "subtitle": "How taxable income is charged, adjusted and sometimes refunded.",
+    "overview": "Tax is a real club expense connected to taxable income. The system can withhold tax during the month and then audit the final monthly amount, creating an adjustment or refund if necessary.",
+    "facts": [
+      { "label": "Tax view", "value": "Current taxable income, expected tax, withheld amount and adjustment" },
+      { "label": "Audit statuses", "value": "OK, adjusted, refunded" },
+      { "label": "Tax transaction types", "value": "Withholding, monthly adjustment, monthly refund" }
+    ],
+    "details": [
+      "Taxable income should be calculated from the game’s defined taxable transaction types, not from every positive balance movement.",
+      "Withholding removes part of taxable income during the month so the club is not surprised by the full tax bill at month end.",
+      "The monthly audit compares expected final tax with what was already withheld.",
+      "If too little was withheld, the audit creates an additional adjustment cost.",
+      "If too much was withheld, the audit can create a refund.",
+      "A refund is not new sponsor/race income. It is a correction of previously withheld tax.",
+      "Large sponsor or prize payments can create visible tax rows soon after the income transaction."
+    ],
+    "tips": [
+      "Keep cash available for tax even after a large prize/sponsor payment.",
+      "Use the Tax tab to distinguish withholding from final monthly adjustment."
+    ],
+    "relatedLinks": [
+      { "label": "Tax", "to": "/dashboard/finance?tab=tax" }
+    ]
+  },
+  {
+    "id": "sponsors-deep",
+    "category": "Finance",
+    "title": "Main, Secondary and Technical Sponsors",
+    "subtitle": "Income, visibility, support and contract differences.",
+    "overview": "Sponsors are one of the club’s main income systems. Different sponsor kinds provide different value: main sponsors focus on visibility and objectives, secondary sponsors add support slots, and technical sponsors connect strongly to equipment.",
+    "facts": [
+      { "label": "Main", "value": "High visibility, guaranteed money, bonus pool, objectives" },
+      { "label": "Secondary", "value": "Additional sponsor support through available slots" },
+      { "label": "Technical", "value": "Cash/equipment budget and equipment-category discounts" }
+    ],
+    "details": [
+      "Main sponsors are the most visible commercial partners and can have season objectives that create bonus payments.",
+      "Secondary sponsors provide extra money/support and are shown in simpler slots in the current UI.",
+      "Technical sponsors can directly improve the economics of equipment purchasing.",
+      "Sponsor offers should be compared by guaranteed money, bonuses, objectives, restrictions and identity effects, not only by the headline number.",
+      "A weak team can fail unrealistic sponsor objectives even if the contract looks attractive.",
+      "Sponsor payments and bonuses can be taxable, so the gross sponsor value is not always the final cash retained by the club."
+    ],
+    "tips": [
+      "Accept objectives your current squad/calendar can realistically achieve.",
+      "Check tax impact after large sponsor payments."
+    ],
+    "relatedLinks": [
+      { "label": "Sponsors", "to": "/dashboard/finance?tab=sponsors" }
+    ]
+  },
+  {
+    "id": "sponsor-objectives-deep",
+    "category": "Finance",
+    "title": "Sponsor Objectives and Naming Rights",
+    "subtitle": "Race targets, bonus payouts and temporary club identity changes.",
+    "overview": "Sponsor contracts can include objectives tied to racing performance. Naming-rights contracts add an identity tradeoff by temporarily changing the public team name in exchange for higher commercial value.",
+    "facts": [
+      { "label": "Objective examples", "value": "Race start, win, podium, top 5, top 10, GC target, stage target, classification visibility" },
+      { "label": "Objective states", "value": "Scheduled, checked, achieved, missed, paid" },
+      { "label": "Naming rights", "value": "Usually higher pay but temporary public team-name change" }
+    ],
+    "details": [
+      "Sponsor objectives can point to a specific race or a broader season performance condition.",
+      "Scheduled objectives should be reviewed early so the race is included in the team calendar and correct riders are available.",
+      "After the target race/event, the system checks whether the objective was achieved or missed.",
+      "Achieved objectives can create a bonus payment according to the contract.",
+      "Standard sponsor deals leave the normal team name unchanged.",
+      "Naming-rights deals can lock team-name editing and replace the visible season display name with the sponsor-related name.",
+      "The original club identity should return according to the season-end naming-rights rule."
+    ],
+    "tips": [
+      "Read every objective before accepting the deal.",
+      "Do not sacrifice club identity for a naming-rights deal unless the extra value is worth it to you."
+    ]
+  },
+  {
+    "id": "team-policies-deep",
+    "category": "Finance",
+    "title": "Team Policies and Operations Deep Guide",
+    "subtitle": "Travel, accommodation, logistics, housing, nutrition, recovery and bonuses.",
+    "overview": "Policies let the manager choose the club’s operating standard. Better options can improve comfort/support but create larger recurring and trip-specific costs.",
+    "facts": [
+      { "label": "Trip operations", "value": "Flights, accommodation, ground transport, logistics, staff travel accommodation" },
+      { "label": "Team policies", "value": "Housing, nutrition, recovery, staff equipment, rider bonus, staff bonus" },
+      { "label": "Finance output", "value": "Weekly estimate, monthly estimate, last-month actual and upcoming trip forecast" }
+    ],
+    "details": [
+      "Flight policy affects how the team travels to races/camps and can change trip cost.",
+      "Accommodation policy changes hotel/room standards and therefore travel expense.",
+      "Ground transport and logistics policies affect race support operations.",
+      "Housing, nutrition and recovery policies can improve the working environment for riders but create recurring cost.",
+      "Staff equipment and bonus policies affect staff operating cost and reward structure.",
+      "Rider bonus policies can increase expense after successful racing depending on configured rules.",
+      "The estimates panel should be used before increasing multiple policies at once."
+    ],
+    "tips": [
+      "Upgrade policies gradually when operating cashflow is stable.",
+      "Check upcoming trip forecast before expensive races or camps."
+    ],
+    "relatedLinks": [
+      { "label": "Team Policies", "to": "/dashboard/finance?tab=teamPoliciesOperations" }
+    ]
+  },
+  {
+    "id": "liquidation-deep",
+    "category": "Finance",
+    "title": "Emergency Rescue and Club Liquidation Deep Guide",
+    "subtitle": "What happens after repeated mandatory-payment failures.",
+    "overview": "Emergency rescue exists to stop one bad payment from immediately ending a club, but it is limited. A manager who repeatedly cannot cover mandatory obligations can eventually lose the club to liquidation.",
+    "facts": [
+      { "label": "Lifetime rescue limit", "value": "3" },
+      { "label": "Critical state", "value": "All three rescues used and another mandatory obligation cannot be covered" },
+      { "label": "Liquidated club", "value": "Game actions blocked" },
+      { "label": "User account / coins", "value": "Remain active" }
+    ],
+    "details": [
+      "A mandatory payment failure can trigger an emergency rescue when rescue capacity remains.",
+      "The rescue adds debt that must later be repaid; it should not be considered normal income.",
+      "Overview Emergency Debt Health shows rescue count, outstanding principal, repayment information and risk.",
+      "After all rescues are used, another uncovered mandatory obligation can trigger liquidation.",
+      "A liquidated club can no longer perform normal game actions. The dashboard shows the liquidation state instead.",
+      "The user account survives, including account-level coins.",
+      "Create new club starts the path toward a new club. Restart Team behavior is still a placeholder/future reset flow and should not be described as a completed production feature."
+    ],
+    "tips": [
+      "After the first rescue, immediately reduce optional spending and inspect recurring costs.",
+      "After the second/third rescue, treat every mandatory payment as critical."
+    ]
+  },
+
+  {
+    "id": "faq-application-blocked",
+    "category": "FAQ",
+    "title": "FAQ: Why can’t I apply for a race?",
+    "subtitle": "Check the application window, eligibility and existing entry.",
+    "overview": "A missing or disabled application action does not necessarily mean a technical problem.",
+    "details": [
+      "Check the in-game date and the race's application status. A race can be scheduled in the future but already closed for applications.",
+      "Check your club's eligibility and the race category. National championships, World Road Championship events and national-association selections use separate pipelines and may be watch-only for your club.",
+      "Check whether the club has already applied or been accepted. Do not submit a second application while an existing entry is active.",
+      "An active, completed, archived or cancelled race is not open to ordinary new entries. If a previous application was withdrawn, reapplying still depends on the available action and server eligibility.",
+      "If the application preview or confirmation returns a restriction, read the message and resolve that condition. If the displayed dates and status appear inconsistent, report the race and game date rather than repeatedly submitting."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Calendar",
+        "to": "/dashboard/calendar"
+      }
+    ]
+  },
+  {
+    "id": "faq-accepted-not-ready",
+    "category": "FAQ",
+    "title": "FAQ: My team was accepted. Why is the race not ready?",
+    "subtitle": "Find the missing preparation step.",
+    "overview": "Acceptance, draft saving, submission and stage readiness are separate statuses.",
+    "details": [
+      "Check whether Race Plan is open and whether your saved package has actually been submitted.",
+      "Refresh the quote and resolve blocking rider-count, medical availability, overlapping resource or other validation errors. Review warnings before confirming.",
+      "Once submitted, open Stage Plans. Save each applicable stage and check readiness, available supplies and the stage lock time.",
+      "For automatic U23 plans, check whether the coach is selected and the first eligible plan was generated. A submitted race package is not proof that automation succeeded.",
+      "If a deadline has passed, inspect the resulting status and notifications rather than repeatedly attempting a locked edit. Automatic finalization has its own eligibility rules."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
+  },
+  {
+    "id": "faq-rider-underperformed",
+    "category": "FAQ",
+    "title": "Why Did My Strong Rider Underperform?",
+    "subtitle": "Diagnose the result before changing your squad.",
+    "overview": "Judge the rider against the assigned job and the circumstances of the race, not only their Overall or finishing position.",
+    "details": [
+      "Check the route against the rider's specialist attributes. A strong sprinter may lose contact on a mountain stage, while a climber may lack the final speed needed on a flat finish.",
+      "Check pre-race condition if recorded: fatigue, health, morale and sharpness. Post-race fatigue is not the same as starting fatigue.",
+      "Review the saved Stage Plan. A domestique may have spent energy protecting a leader, a chaser may have closed gaps and a breakaway rider may have pursued points. A poor individual finish can still accompany a successful team objective.",
+      "Inspect the equipment, supplies and support used. Missing or unsuitable resources can contribute to inefficiency, but they are not the only explanation for a poor result.",
+      "Use available replay and official results to identify when contact was lost, whether a move was caught, or whether an incident occurred. Check DNS or DNF reasons when shown.",
+      "For example, if a sprinter repeatedly reaches the finish with little energy, consider reducing early work and improving support before replacing the rider. If a GC leader loses time on climbs, review climbing ability, fatigue and protection.",
+      "Look for patterns across comparable races before making expensive transfers or training changes. Report reproducible discrepancies between official results, point records and replay rather than assuming a surprising result is automatically a bug."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Condition and selection",
+        "to": "/dashboard/manual?section=rider-profile-skills"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
+      },
+      {
+        "label": "Race results and replay",
+        "to": "/dashboard/manual?section=replay-results-deep"
+      }
+    ]
+  },
+  {
+    "id": "faq-money",
+    "category": "FAQ",
+    "title": "FAQ: Where did my club money go?",
+    "subtitle": "How to investigate an unexpected balance decrease.",
+    "overview": "The correct answer should come from Finance Transactions. The game has many recurring and one-time costs, so guessing from the final balance is unreliable.",
+    "facts": [
+      { "label": "First page", "value": "Finance → Transactions" },
+      { "label": "Common costs", "value": "Rider salary, staff salary, tax, policies, trips, equipment, infrastructure, camps, transfers" },
+      { "label": "Debt note", "value": "Loan principal movement and loan interest must be separated" }
+    ],
+    "details": [
+      "Open Transactions and find the negative rows around the game date when the balance changed.",
+      "Check whether the cost is weekly, monthly, trip-based, one-time or tax-related.",
+      "Rider/staff salaries are recurring and can become large after several signings.",
+      "Team Policies and race travel can create costs even when the club has not bought a transfer.",
+      "Tax withholding can appear immediately after taxable income, so a large sponsor/prize payment may be followed by a tax row.",
+      "Emergency loan principal repayment is debt movement. Interest is a real expense."
+    ],
+    "tips": [
+      "Use transaction descriptions/types instead of guessing.",
+      "Compare Overview Finance Health with the detailed statement."
+    ],
+    "relatedLinks": [
+      { "label": "Transactions", "to": "/dashboard/finance?tab=transactions" }
+    ]
+  },
+  {
+    "id": "faq-equipment",
+    "category": "FAQ",
+    "title": "FAQ: Why can’t I use or repair an equipment item?",
+    "subtitle": "Status, condition and assignment restrictions.",
+    "overview": "Equipment actions depend on item status, condition and whether another system currently uses the item. An item can exist in inventory but still be temporarily unavailable for a specific action.",
+    "facts": [
+      { "label": "Possible blockers", "value": "Assigned, in maintenance, wrong condition, worn/locked state" },
+      { "label": "Repair", "value": "Usually available at condition 90% or lower when otherwise eligible" },
+      { "label": "Race use", "value": "Item must be available and selected through the relevant setup" }
+    ],
+    "details": [
+      "Assigned equipment is already used/reserved by a setup or event and cannot always be modified immediately.",
+      "In-maintenance equipment must finish repair before normal use.",
+      "Repair is not needed when condition is too high and can be blocked when the item is otherwise unavailable.",
+      "Worn items require attention and can become a risk for important events.",
+      "If an item cannot be sold/discarded, check whether it is assigned or locked by another action.",
+      "Change the setup/assignment first when the item is needed for another purpose."
+    ],
+    "tips": [
+      "Keep backup equipment so one repair does not block the whole race setup.",
+      "Check condition before Race Plan submission."
+    ],
+    "relatedLinks": [
+      { "label": "Equipment", "to": "/dashboard/equipment" }
+    ]
+  },
+  {
+    "id": "faq-staff-hiring",
+    "category": "FAQ",
+    "title": "FAQ: Why can’t I hire this staff member?",
+    "subtitle": "Check eligibility before changing the offer.",
+    "overview": "Hiring depends on the club's role capacity, access requirements and financial conditions.",
+    "details": [
+      "Check Staff for the role's available slots and any displayed lock reason.",
+      "If capacity is full, review the indicated facility upgrade. Some roles need paid Premium and an active Developing Team or renewed Youth Academy access.",
+      "The U16 Academy does not require infrastructure for initial activation; do not build a facility solely to unlock its initial staff.",
+      "If the role is eligible, review the contract offer and immediate and recurring costs. Do not repeatedly raise salary to overcome a capacity or access restriction."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
+  },
+
+  {
+    id: 'national-ranking-championships',
+    category: 'National Competitions',
+    title: 'National Ranking & National Championships — Complete Guide',
+    subtitle: 'How nationality rankings, invitations, qualification groups, finals, rider locks, race preparation and the World Road Championship work from start to finish.',
+    overview:
+      'National Ranking and National Championships are system-controlled competitions based on rider nationality. Every rider belongs to the national system of their nationality, regardless of which club employs them. The game automatically schedules eligible national competitions, freezes the National Ranking at the correct moment, creates qualification groups when required, sends participation decisions to club managers, locks confirmed riders for national competition dates, calculates qualification and final results, crowns the National Champion and can later invite that champion to the World Road Championship Grand Finale.',
+    facts: [
+      { label: 'Eligibility', value: 'Riders compete for their nationality, not for their club country' },
+      { label: 'Final field', value: 'Up to 96 riders; qualification groups are used when the eligible field is larger' },
+      { label: 'Qualification seeding', value: 'Top-ranked riders are distributed across groups so the strongest riders are not concentrated together' },
+      { label: 'Rider control', value: 'Club manager accepts or refuses participation; National Championship racing itself is individual' },
+      { label: 'Costs', value: 'Organizer/system covered; the club does not pay National Championship race costs' },
+      { label: 'Equipment', value: 'A standardized organizer package is supplied, while allowed individual setup/tactic controls remain available in Race Preparation' },
+      { label: 'National Champion', value: 'Winner of the National Championship final for that country and season' },
+      { label: 'World invitation', value: 'The National Champion can be invited to the World Road Championship Grand Finale' },
+    ],
+    details: [
+      '1. National Ranking is a nationality-specific rider ranking. A rider appears in the ranking of the rider’s own nationality even if the rider is employed by a club from another country. Club nationality does not change the rider’s national eligibility.',
+      '2. The National Ranking is built from eligible sporting results and is used as the sporting order for the national competition process. The ranking page shows the current order until the championship ranking-freeze date is reached.',
+      '3. Every country has its own National Championship schedule. Countries do not all race in the same month. The system chooses dates and routes according to the national scheduling rules and avoids unsuitable race profiles where possible.',
+      '4. A National Championship route must belong to the same country. Cross-border routes are excluded from this system. If a country has no usable route in the database, its edition can remain inactive/missing-route instead of creating a broken race.',
+      '5. The system uses climate and route suitability when assigning the championship calendar. The goal is to avoid unsuitable conditions and profiles such as TT/prologue-only or extreme mountain routes for the standard national road championship.',
+      '6. Before invitations are created, the National Ranking reaches its ranking-freeze date. At that moment the sporting order used for the championship field is locked for that edition. Later ordinary race results do not reshuffle that already-frozen championship field.',
+      '7. If the eligible national field is small enough, qualification is not required and the championship can proceed directly toward its final field. If the field is larger, all eligible riders enter qualification groups; there are no protected “safe finalists” who bypass qualification.',
+      '8. When qualification is required, the system creates enough groups to reduce the field to the target final size. The final field is designed for 96 riders when the country has enough eligible riders.',
+      '9. The highest-ranked riders are seeded across qualification groups. In particular, the strongest riders are distributed so one group does not accidentally contain all of the top-ranked riders.',
+      '10. Each qualification group has a fixed number of qualifying places. Together, the places from all groups produce the planned National Championship final field.',
+      '11. Club managers receive a participation decision for their riders. The decision belongs to the rider’s current club manager because the rider will become unavailable to the club during the national competition duty window.',
+      '12. Accepting participation confirms that the rider may take part in that National Championship step. Refusing participation removes the rider from that step and applies the configured morale consequence for refusing national selection.',
+      '13. If a participation decision is still pending when its deadline is reached, the system can automatically resolve the decision according to the championship rules so the event does not remain blocked by unanswered invitations.',
+      '14. Once participation is confirmed, the rider receives a National Championship duty/lock covering the required competition period. During that duty the rider cannot simultaneously be used by the club in a conflicting team race.',
+      '15. Qualification groups are held on separate race dates when multiple groups are needed. This prevents a rider from being expected to race simultaneous qualification groups and lets the lifecycle progress group by group.',
+      '16. National Championship racing is individual. There are no club team orders and no National Coach team commands in the National Championship. Riders compete for themselves and their nationality.',
+      '17. The organizer provides the standard race package. The club is not charged participation, travel, staff, car, supply or ordinary race-operation costs for National Championship participation.',
+      '18. Riders still bring their real sporting condition into the event. Fatigue, race sharpness, health and other rider state are not magically reset just because the event is system-covered.',
+      '19. Race Preparation for a National Championship is intentionally restricted. The parts that are meaningful for an individual rider can be managed, while team-only or organizer-owned areas remain locked.',
+      '20. Where enabled, the manager can choose the rider equipment setup and individual race tactics for the selected rider. Time-trial-specific setup controls are available when the actual championship event format requires them.',
+      '21. Race supplies and the final-stage calculation are organizer/engine controlled and cannot be manually changed by the club manager. The standardized competition package prevents richer clubs from buying a sporting advantage in national events.',
+      '22. After each qualification race is completed, results are processed automatically. Qualified riders are moved into the National Championship final process; riders who do not qualify are released from that next-stage obligation.',
+      '23. Reaching the final can require a second participation confirmation. This is deliberate: qualifying for the final creates another future rider commitment, so the club manager gets a fresh opportunity to confirm or refuse the final.',
+      '24. If the final confirmation is accepted, the rider is placed into the final start list and receives the corresponding final duty lock. If it is refused, the rider is removed from the final and the configured morale penalty applies.',
+      '25. A rider who has qualified can still be withdrawn before the final while withdrawal is allowed. Withdrawal removes the rider from the final start list and is treated like refusing the National Championship final for morale purposes.',
+      '26. The final is a normal race-engine event using the National Championship field. When it is completed, the result is stored, the winner becomes that country’s National Champion for the season, and the historical champion record is preserved.',
+      '27. National Championship results and historical champions can be reviewed from the National Ranking page. Rider names link to the normal rider profile so users can inspect the same rider statistics used elsewhere in the game.',
+      '28. The National Champion title is separate from the season-long National Ranking leader. One rider can lead the season ranking while another rider wins the one-day National Championship final.',
+      '29. Later in the season, National Champions can feed the World Road Championship Grand Finale. The World Road Championship is separate from World Nations: it is an individual champions event, not a National Association team competition.',
+      '30. A World Road Championship invitation again requires a manager decision. The invited rider can be accepted or refused, the rider is locked away from the club for the event if accepted, and refusing carries the larger world-championship morale consequence configured by the game.',
+      '31. The World Road Championship uses a warm-climate host rule and organizer-covered race operations. It crowns its own world champion and does not replace the separate season National Ranking standings.',
+      '32. Notifications are part of the lifecycle. Managers can receive messages for National Championship selection, participation decisions, rider locks, qualification results, final results, World Road Championship invitations and World results.',
+      '33. If a country has no usable route, that absence is treated as a scheduling limitation rather than a false critical race-calculation failure. The game can surface the missing-route state without pretending that a race exists.',
+      '34. The National Championship lifecycle is automatically monitored. Ranking freeze, invitations, decisions, rider duties, qualification results, final confirmations, start lists and champion creation are checked so an overdue step can be detected by operations monitoring.',
+      '35. For managers, the practical routine is simple: watch National Ranking and notifications, answer participation requests before their deadlines, open the National Duty/Race Preparation area for accepted riders, configure only the controls that are unlocked, and check qualification/final results after the races.',
+    ],
+    tips: [
+      'Do not schedule an important club race for a rider during a confirmed National Championship duty window.',
+      'Check fatigue and sharpness before accepting a national invitation; organizer-covered costs do not mean organizer-reset fitness.',
+      'Qualification acceptance and final acceptance can be separate decisions. Read both deadlines.',
+      'Use the National Duty tab to prepare accepted riders instead of looking for normal team-based race commands.',
+      'Remember that National Champion and National Ranking leader are two different achievements.',
+    ],
+    relatedLinks: [
+      { label: 'Open National Ranking', to: '/dashboard/national-ranking' },
+      { label: 'Open National Duty', to: '/dashboard/national-ranking?tab=duty' },
+      { label: 'Open National Championship History', to: '/dashboard/national-ranking?tab=history' },
+    ],
+  },
+  {
+    id: 'national-association-world-nations',
+    category: 'National Competitions',
+    title: 'National Association & World Nations — Complete Guide',
+    subtitle: 'How an Association is created, funded and renewed; how the National Coach is elected; how squads, lineups, race preparation, hosts and World Nations competition work.',
+    overview:
+      'National Association is the cooperative national-team system. Eligible managers from the same country can establish and fund their Association, elect a National Coach, maintain national branding, select National Team squads and compete in World Nations. World Nations is team-based and is separate from the individual National Ranking/National Championship system. The National Coach manages the sporting selections, while the game automatically creates competition structure, race entries and system-covered race operations.',
+    facts: [
+      { label: 'Association membership', value: 'Eligible active main-club managers join the Association of their club country' },
+      { label: 'Activation threshold', value: 'Minimum eligible members plus the configured Association activation coin target' },
+      { label: 'National Coach', value: 'Chosen through the Association election process; sporting controls are coach-only' },
+      { label: 'National Team squad', value: '10 riders selected for a World Nations competition cycle' },
+      { label: 'Race-day lineup', value: 'Exactly 7 riders submitted for each race day' },
+      { label: 'World Nations race days', value: 'Team Time Trial, Flat Road Race, Hilly/Mountain Road Race' },
+      { label: 'Race costs', value: 'System covered; no National Treasury or club race costs' },
+      { label: 'Scoring', value: 'Nation points determine advancement and final standings, with competition tie-break rules' },
+    ],
+    details: [
+      '1. National Association is based on the manager’s eligible main club and its country. It is a cooperative organization for managers of that nation; it is not the same system as the individual National Championship.',
+      '2. Only eligible active main clubs count as valid Association members. Technical teams, AI clubs, deleted clubs and other ineligible club records do not count toward the real membership requirement.',
+      '3. An Association begins in a forming/inactive state until the configured minimum membership and activation funding requirements are satisfied. The Association page shows the current member count and activation progress.',
+      '4. Activation uses account Coins contributed by Association members. Contributions move the Association toward the configured activation target. This is an activation mechanism, not a sporting-budget advantage.',
+      '5. There is no National Treasury that can be spent to improve race performance. Once active, National Team race participation, organizer equipment and race-operation costs are system covered.',
+      '6. After legitimate activation, the Association remains an established national organization. Later changes in eligible-member count do not erase its historical identity or remove it from already-established World Nations structures solely because membership later changes.',
+      '7. Associations have seasonal validity and renewal rules. The Association page shows the renewal target, renewal window, renewal deadline and how far the Association is funded for the next season.',
+      '8. Renewal is completed through the configured member Coin contributions. Managers should not wait until after the renewal deadline because an expired Association can lose access to future-season competition functions.',
+      '9. The Association has a National Coach. The coach is elected, not permanently assigned by the system. Election phases can include candidate registration, voting and a runoff when required.',
+      '10. Election timing is tied to the season calendar. If the National Coach position becomes vacant, the election system can open the appropriate replacement process so the Association is not permanently left without sporting control.',
+      '11. Association members can see Association information, but coach-only sporting actions are protected. Selecting the National Team, submitting lineups, saving race strategy and changing certain national presentation settings require the active National Coach.',
+      '12. The Association can have its own logo and National Team jersey. The national flag remains the permanent national identity fallback. If no custom Association logo exists, the flag can be used automatically.',
+      '13. National Team jerseys belong to World Nations/National Association races. National Championship riders continue to represent themselves/their clubs visually according to the National Championship presentation rules; the two systems should not be confused.',
+      '14. World Nations entry is automatic for Associations that meet the competition-field rules. Managers do not submit a normal club-style race application for World Nations.',
+      '15. Season 1 uses its special delayed-launch rule: the World Nations field is locked at the configured Season 1 field-lock date, and only Associations active at that lock are included. Associations activated after that lock wait for the next normal season cycle.',
+      '16. From the normal Season 2 cycle onward, Association elections, qualification structure and World Nations generation follow the regular season process rather than the Season 1 migration/launch exception.',
+      '17. The World Nations competition structure scales with the number of active Associations. When necessary, qualification rounds reduce the field before Final Qualification and the World Final.',
+      '18. The competition engine draws groups and applies the configured capacity/advancement rules. The field is designed to progress through qualification stages until the final group of nations is reached.',
+      '19. Hosts are assigned at group/round level. A host country supplies the routes for that group’s three race days. Hosting is a presentation/prestige role and does not give a sporting performance bonus.',
+      '20. A host package needs the required route types from the same country: a Team Time Trial route, a Flat road-race route and a Hilly/Mountain road-race route. Missing route types can block that country from being used as a complete host package.',
+      '21. The three World Nations race days are deliberately different. Day 1 is Team Time Trial, Day 2 is Flat Road Race, and Day 3 is Hilly/Mountain Road Race. This makes National Team selection reward a balanced national squad.',
+      '22. Before a competition cycle, the National Coach selects a 10-rider National Team squad from the eligible national rider pool. The squad page provides rider role, age, National Ranking, masked Overall information, core skills, fatigue and neutral selection calculations to support that choice.',
+      '23. The selection score is a planning aid, not a hidden race-engine boost. It helps the coach compare riders but does not secretly add performance to a selected rider.',
+      '24. The 10-rider squad is first prepared as a draft. Once locked, call-ups are sent and the selected riders/clubs enter the response process. Declined places can require replacements before the final squad is confirmed.',
+      '25. If a call-up is not answered by its deadline, the automatic response rule prevents one silent manager from blocking the whole nation. Accepted/auto-accepted riders continue toward the confirmed squad.',
+      '26. After the 10-rider squad is confirmed, the National Coach selects exactly 7 riders for each race day. The 7-rider lineup is separate from the 10-rider overall squad.',
+      '27. A later race-day lineup may change riders from the previous day only within the configured lineup-change limit. This prevents completely replacing the National Team between every race day while still allowing tactical rotation.',
+      '28. Each race-day lineup has an opening date and a submission deadline. The coach should confirm the seven riders before the deadline; late lineups can become locked and cannot be freely changed.',
+      '29. Once a lineup is confirmed, those seven riders are synchronized into the actual race participant/start-list system. They then appear on the race page under their National Team and can be used for race favorites, start numbers and race-engine input.',
+      '30. The race page shows Top 5 race favorites separately from the full nation-by-nation participant list. Favorites are calculated from the actual submitted race field, while each National Team card shows the seven riders submitted for that race day.',
+      '31. National Team Race Preparation uses the same unified preparation framework as normal racing but with national-team restrictions. The coach manages the areas that are meaningful for World Nations while organizer/system-owned costs stay locked.',
+      '32. Rider equipment, time-trial setup where applicable, and individual tactics can be adjusted according to the National Team preparation rules. This lets the National Coach prepare the seven selected riders without opening unrelated club-budget systems.',
+      '33. Race supplies and final-stage calculation remain locked/system controlled. Standardized supplies and organizer coverage prevent a richer club or Association from gaining an external spending advantage.',
+      '34. National Team staff selection is disabled for World Nations. The competition is not a contest over which club can bring the most expensive staff. The National Team uses the standardized national competition framework.',
+      '35. National Team cars are limited by the national package rules. The system can provide/use the allowed National Team car allocation while keeping all associated competition costs at zero for the user’s club.',
+      '36. Riders still carry their real fatigue, health and race sharpness into World Nations. The system covers logistics and standard equipment; it does not reset sporting condition.',
+      '37. Day 1 Team Time Trial produces the nation’s TTT result/points. Days 2 and 3 are rider road races; only the configured best-scoring riders from each nation count toward that day’s nation score.',
+      '38. Overall World Nations ranking is points-based rather than simply adding three race times. The scoring table shown on the World Nations page is the authoritative explanation of how places convert into nation points.',
+      '39. Tie-breaks are applied in the documented order when nations finish level on points. The current competition explanation uses race wins, podiums, TTT placing and the best-placed rider on Day 3 as successive tie-break information.',
+      '40. After all three race days of a group are completed, standings are finalized and the configured number of nations advance. Eliminated nations leave the active competition while advancing nations are placed into the next stage.',
+      '41. The World Final is another three-day National Team competition. It crowns one champion nation for the season and stores the completed final in World Nations history.',
+      '42. World Nations champion nation, National Champion rider and National Ranking leader are three different achievements. One is team-based international Association competition, one is a one-day national individual title, and one is a season ranking.',
+      '43. National Association notifications cover important state changes such as elections, coach results, squad/call-up actions, competition draws, lineups and World Nations progression so managers do not need to discover every deadline manually.',
+      '44. Operations monitoring checks Association integrity, coach/election availability, World Nations group scheduling, hosts, squads, lineups, overdue events and competition progression. Important failures can therefore appear in System Health/Control Center instead of silently stopping the competition.',
+      '45. For ordinary Association members, the practical routine is: keep the Association active/renewed, follow elections, answer rider call-ups if one of your riders is selected, and follow World Nations results.',
+      '46. For the National Coach, the practical routine is: monitor the competition cycle, build and confirm the 10-rider squad, replace declined call-ups, submit seven riders for each race day, open Race Preparation for each event, set permitted equipment/tactics, and review results/advancement after every race day.',
+    ],
+    tips: [
+      'Build the 10-rider squad for all three race types, not just one day.',
+      'Submit the 7-rider lineup before its deadline; a confirmed squad alone is not the race start list.',
+      'Use different riders strategically across TTT, flat and hilly/mountain days, while respecting the lineup-change limit.',
+      'National Association funds/Coins activate and renew the organization; they do not buy race performance.',
+      'If a race page shows the nation but no riders, verify the race-day lineup is confirmed—not only the 10-rider squad.',
+      'Treat World Nations and National Championship as separate systems: team-based Association racing versus individual nationality racing.',
+    ],
+    relatedLinks: [
+      { label: 'Open National Association', to: '/dashboard/national-association' },
+      { label: 'Open National Team Squad', to: '/dashboard/national-association/squad' },
+      { label: 'Open Elections', to: '/dashboard/national-association/elections' },
+      { label: 'Open World Nations', to: '/dashboard/world-nations' },
+      { label: 'Open National Ranking & Championships', to: '/dashboard/national-ranking' },
+    ],
+  },
+  {
+    "id": "youth-academy",
+    "category": "Riders",
+    "title": "Youth Academy (U16) — Getting Started",
+    "subtitle": "Open a youth programme, fund it responsibly and build a pathway to senior racing.",
+    "overview": "The Youth Academy is a separate programme for discovering and developing young riders before they join professional cycling. It is an optional paid Premium service. Unlike the Developing Team, it has its own youth riders, competition system, staff responsibilities and operating budget.",
+    "facts": [
+      {
+        "label": "Unlock",
+        "value": "90 in-game days after main club creation; paid Premium"
+      },
+      {
+        "label": "Activation and renewal",
+        "value": "50 coins each"
+      },
+      {
+        "label": "Capacity",
+        "value": "16 youth riders"
+      },
+      {
+        "label": "Starting package",
+        "value": "Six local riders, Youth Academy Director and U16 Head Coach"
+      },
+      {
+        "label": "Infrastructure prerequisite",
+        "value": "None"
+      }
+    ],
+    "details": [
+      "Open Youth Academy from the game menu when your main club has completed 90 in-game days. A paid Premium subscription is required; the free Premium trial is only a preview. The activation fee is 50 coins, separate from the cash budget you choose for the academy.",
+      "The academy begins with six local riders and two included staff members, the Youth Academy Director and U16 Head Coach. It can hold up to sixteen youth riders. Infrastructure can improve development, recovery and operating efficiency but does not increase this roster limit.",
+      "The Overview tab shows current funds, roster places, rider readiness and fatigue, recent development, staff coverage, scouting reach and race information. Use it to decide which areas need attention before opening the specialist tabs.",
+      "Decide what you want from the programme. A useful academy helps young riders develop and eventually gives your Developing Team a supply of prospects. Winning youth races can be valuable, but results alone do not tell you which riders will become useful professionals.",
+      "Budget for rider support, staff, equipment, racing and scouting. The initial cash allocation comes from your senior club, so an academy can be a poor investment if the senior team is struggling to meet its existing obligations.",
+      "Renewal costs 50 coins per in-game season and requires paid Premium. Review the auto-renew setting, coin balance and subscription before rollover. If paid Premium lapses during a renewed season, normal management becomes read-only; limited graduation decisions remain possible during the regular movement windows.",
+      "If you do not renew at season rollover, the academy closes and remaining academy and graduating riders are released. Youth staff contracts are also affected by closure. Historical records are retained, but reactivation does not promise to return the same roster. Review pending graduations before allowing access to end."
+    ],
+    "tips": [
+      "Do not activate solely because you have reached the unlock date. Make sure your senior club can fund the academy and that you have a plan for its future graduates."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy",
+        "to": "/dashboard/youth-academy"
+      },
+      {
+        "label": "Youth scouting and recruitment",
+        "to": "/dashboard/manual?section=youth-scouting-recruitment"
+      },
+      {
+        "label": "Youth staff and finances",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Youth racing and development",
+        "to": "/dashboard/manual?section=youth-racing-development"
+      },
+      {
+        "label": "Age-16 graduation",
+        "to": "/dashboard/manual?section=youth-graduation"
+      }
+    ]
+  },
+  {
+    "id": "youth-scouting-recruitment",
+    "category": "Riders",
+    "title": "Youth Scouting and Recruitment",
+    "subtitle": "Find prospects, interpret assessments and make affordable recruitment offers.",
+    "overview": "A Youth Scout helps discover riders who may be worth developing. Scouting reach determines where the scout searches; staff quality and the available candidate pool influence the reports. Exact hidden Potential is not shown.",
+    "facts": [
+      {
+        "label": "Youth Scout",
+        "value": "Optional; maximum one"
+      },
+      {
+        "label": "Weekly searches",
+        "value": "One free, up to three additional coin searches"
+      },
+      {
+        "label": "Additional search prices",
+        "value": "Local 2, Regional 5, Continental 8, Worldwide 12 coins"
+      }
+    ],
+    "details": [
+      "Hire a Youth Scout through Staff before running active prospect searches. Review expertise, experience and efficiency. Better scouts can produce more useful reports and more reports per search, but cannot guarantee an Exceptional prospect.",
+      "Open Scouting and review the programme and its geographic reach. Local searches focus on your own country; wider programmes extend the search area. The programme's seasonal cash commitment is separate from coins spent on extra searches. Check the programme choices and quoted cost actually available in your academy before committing money.",
+      "Run free weekly search first. You can buy up to three extra searches in the same in-game week. Each additional search costs 2 coins for Local, 5 for Regional, 8 for Continental or 12 for Worldwide. There is a maximum of four searches in total per week.",
+      "Open scouting reports and unfinished recruitment work are visible for the current game week. Monday resets the weekly allowance and expires old open reports. Complete important negotiations before the reset; do not assume an old report remains available for sixty days just because a date is stored in the system.",
+      "Talent assessment bands are Limited, Promising, Very Promising and Exceptional. They are estimates, not precise skill ceilings. Read assessment confidence, observed strengths, age, profile and relocation difficulty together. A promising rider who suits your plans may be more useful than a highly rated prospect whose costs are excessive.",
+      "The ordinary weekly search currently discovers unattached prospects. Do not expect it to find riders from other academies automatically. Where a separate direct scouting or approach action is available, an attached rider may require the existing academy's agreement and the rider or family's acceptance.",
+      "An offer can include weekly stipend, accommodation support and, for attached riders, one-time development compensation. Compare recurring support with the funds available throughout the season, not only the initial cost. An unattached rider does not require academy compensation.",
+      "Check the offer status. An academy rejection and a rider or family rejection are different: one concerns the academy agreement and the other the rider's decision. Improve an offer only if the expected benefit justifies the cost. A signed prospect joins the roster immediately, subject to available capacity.",
+      "Recruitment and negotiations can remain with you or be delegated to the Youth Academy Director. If both are delegated, set minimum assessment, maximum stipend, maximum compensation and free-slot safeguards before allowing automatic offers."
+    ],
+    "tips": [
+      "Use the free search before buying extra searches. Keep room for promising prospects rather than filling all sixteen places immediately.",
+      "A larger geographic search budget is not a guarantee of higher Potential."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy Scouting",
+        "to": "/dashboard/youth-academy?tab=scouting"
+      },
+      {
+        "label": "Youth staff and finances",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Youth Academy activation",
+        "to": "/dashboard/manual?section=youth-academy"
+      }
+    ]
+  },
+  {
+    "id": "youth-budget-responsibilities",
+    "category": "Riders",
+    "title": "Youth Academy Staff, Budget and Responsibilities",
+    "subtitle": "Manage everyday operations without losing control of costs.",
+    "overview": "The academy has a separate cash fund and its own staff duties. You can delegate routine decisions, but you remain responsible for setting sensible limits and monitoring spending.",
+    "details": [
+      "The Budget tab separates the original season allocation from current funds, spent money, commitments and available money. The original allocation is historical; current funds can change because of race income and transfers. Available money is what remains after spending and commitments.",
+      "Use Adjust Academy budget to deliberately transfer cash between the senior team and Youth Academy. A senior-to-youth transfer reduces senior cash; a youth-to-senior transfer is restricted to money that is not already spent or committed. Race prize income stays in the academy automatically.",
+      "Allow for weekly rider support and staff payroll before buying equipment or expanding scouting. Also reserve funds for accommodation, courses, race supplies, travel and event costs. The 50-coin access payment does not cover these expenses.",
+      "The Youth Academy Director handles management and recruitment-related decisions where delegated, and can support equipment purchasing. The U16 Head Coach influences training, development, readiness and racing decisions. The optional Youth Scout supports prospect discovery and assessment. Staff quality matters, but no employee guarantees a result.",
+      "Open Responsibilities to choose who handles recruitment, negotiations, training, race participation, race squad selection, camps and equipment. Save or confirm assignments as required. Automatic recruitment needs suitable limits and the relevant delegation settings; it is not permission to spend without restrictions.",
+      "Staff courses can temporarily remove a person's normal support. Check the staff availability and temporary responsibility handover. The manager can take over, or an available staff member may cover an eligible duty at reduced effectiveness. The original assignment can resume when the staff member returns.",
+      "Equipment & Assets contains separate youth inventory, market, transport assets and race supplies. The youth catalogue uses eligible lower-tier equipment. Buy what the academy actually needs, not a second copy of everything owned by the senior team.",
+      "If equipment purchasing is delegated, the Director can fill missing eligible categories within available funds. Configure race setups for the relevant terrain, check condition and supplies, and consider transport availability before race entry. Assets and consumables are funded from academy cash.",
+      "Facilities can improve relevant development, recovery and cost efficiency. They do not unlock additional youth roster places. Review Infrastructure before investing, and avoid spending on buildings simply because the academy is new."
+    ],
+    "tips": [
+      "Look at available funds after commitments before approving a purchase or expanding the scouting programme."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy Budget",
+        "to": "/dashboard/youth-academy?tab=budget"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Youth scouting and recruitment",
+        "to": "/dashboard/manual?section=youth-scouting-recruitment"
+      }
+    ]
+  },
+  {
+    "id": "youth-racing-development",
+    "category": "Riders",
+    "title": "Youth Racing and Rider Development",
+    "subtitle": "Build a balanced race calendar and understand youth competition.",
+    "overview": "Youth races provide competitive experience and development opportunities. They are separate from professional races and use results-only simulation rather than live commands or a race replay.",
+    "details": [
+      "Use Youth Riders to review attributes, profile, Talent assessment, Development focus, Readiness, fatigue and support agreement. Readiness is current preparedness, while attributes and assessment describe different aspects of longer-term ability. Review the recent development form on Overview rather than relying on a single result.",
+      "Choose development priorities that match each rider's role and allow recovery. The U16 Head Coach can manage the training philosophy when that responsibility is delegated. Repeated racing without adequate rest is not a substitute for useful development.",
+      "Open Calendar and select the in-game month. All races shows the broader schedule; My Academy opportunities narrows it to relevant events. Check invitations, applications, eligibility, response deadlines and estimated costs rather than assuming every listed event is open to your academy.",
+      "Approve or update the monthly race plan. The plan limits participation and spending by class and gives the coach a framework for entry decisions when race participation is delegated. Check the calendar again if the budget or roster changes.",
+      "Select eligible riders and a Conservative, Balanced or Aggressive race strategy where you manage lineups yourself. A coach can select the lineup and strategy when that responsibility is delegated. Youth racing normally covers ages 12–15 under the current U16 age rule; the event eligibility checks also consider readiness, fatigue and rolling start limits.",
+      "Different academy squads can enter overlapping events, but the same rider cannot be selected for overlapping races. Rotate riders so that useful racing opportunities are not limited to the strongest group. Do not enter a rider just because a lineup place is empty.",
+      "World Class, Continental West and East, and Regional divisions form the academy competition hierarchy. Academy standings use team race results, while rider rankings are separate. Check Rankings for current standings and competition class. The season-transition logic ranks places two through four in each Continental group in the promotion playoff comparison, with the top two advancing alongside the two group champions; World Class's bottom four are relegated.",
+      "Regional winners can advance to their mapped Continental group. Check your division and current standings before planning promotion goals. Regional division counts and exact competition allocations should be read from the current competition system rather than assumed from an older season.",
+      "Race prize money earned by the academy stays in its own budget. Review results and subsequent condition, and judge whether an event provided worthwhile experience relative to its costs and workload. Do not rely on winnings to fund essential weekly obligations."
+    ],
+    "tips": [
+      "Choose suitable events for younger riders, rotate lineups and check fatigue after each race."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Calendar",
+        "to": "/dashboard/youth-academy?tab=calendar"
+      },
+      {
+        "label": "Open Youth Rankings",
+        "to": "/dashboard/youth-academy?tab=rankings"
+      },
+      {
+        "label": "Youth Academy staff and budget",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Age-16 graduation",
+        "to": "/dashboard/manual?section=youth-graduation"
+      }
+    ]
+  },
+  {
+    "id": "youth-graduation",
+    "category": "Riders",
+    "title": "Age-16 Graduation and the Developing Team",
+    "subtitle": "Choose a pathway before a young rider leaves the academy.",
+    "overview": "A youth rider approaching age 16 needs a plan for the next stage of their career. Graduation is not a direct automatic promotion to the First Squad. Make room in your Developing Team or decide whether the rider should leave.",
+    "facts": [
+      {
+        "label": "Graduation age",
+        "value": "16"
+      },
+      {
+        "label": "Temporary pathway",
+        "value": "30 in-game days"
+      },
+      {
+        "label": "Developing Team route",
+        "value": "Active seasonal U23 access and free roster place"
+      }
+    ],
+    "details": [
+      "Open the graduation decisions when a rider becomes eligible at age 16. Review their profile and assessment, the current status of your Developing Team and its free roster places before making a decision.",
+      "Move to Developing Team creates the professional rider and places them in your active U23 team if there is space. The backend requires an active Developing Team for the current season and a free place within its ten-rider capacity. Graduation also creates a professional contract and salary commitment.",
+      "Choose 30-day Youth Graduate pathway if you need more time to arrange the next step. This temporary route provides thirty in-game days to complete the Developing Team move. It is not a permanent extension to the youth roster or a guarantee of later placement.",
+      "If the pathway expires without a completed move, the rider becomes a professional Free Agent. Release to Free Agents is also an explicit option when you decide not to retain the rider. Do not expect automatic transfer into the First Squad.",
+      "Paid Premium expiration normally makes academy management read-only. For an already renewed season, graduation decisions can still be made during the normal January, April, July and October movement windows, on days 1–14. Check your access and the graduation deadline rather than assuming the grace period lasts indefinitely.",
+      "Example: a promising rider reaches age 16 while your Developing Team is full. Review the U23 roster before the graduation deadline. You can use the temporary pathway if appropriate, but must actually create a free place and complete the move before it expires. Otherwise the rider becomes a Free Agent.",
+      "Plan for graduation before spending on more recruitment. The U23 team unlocks earlier than the academy, but still needs paid Premium and seasonal renewal. Keeping a suitable pathway open for graduates is part of managing the academy's long-term costs and purpose."
+    ],
+    "tips": [
+      "Review upcoming birthdays and U23 capacity regularly. Do not wait until a graduation deadline to discover that the Developing Team is full."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy",
+        "to": "/dashboard/youth-academy"
+      },
+      {
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Developing Team activation and renewal",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Developing Team roster and movement",
+        "to": "/dashboard/manual?section=developing-team-deep"
+      }
+    ]
+  }
+]
