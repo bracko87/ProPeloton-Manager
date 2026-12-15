@@ -14,6 +14,18 @@ RETURNS timestamp LANGUAGE sql STABLE SET search_path TO 'public','private','pg_
  FROM public.races r WHERE r.id=p_race_id
 $$;
 
+-- Shared quote timing predicate. All clocks are wall-clock game timestamps.
+CREATE OR REPLACE FUNCTION private.registration_v2_quote_closed(
+  p_now timestamp,p_lock timestamp,p_start timestamp,p_trusted_finalizer boolean)
+RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO 'pg_catalog' AS $
+ SELECT CASE
+   WHEN p_now IS NULL OR p_lock IS NULL OR p_start IS NULL OR p_lock>=p_start THEN true
+   WHEN p_now<p_lock THEN false
+   WHEN coalesce(p_trusted_finalizer,false) AND p_now<p_start THEN false
+   ELSE true END
+$;
+REVOKE ALL ON FUNCTION private.registration_v2_quote_closed(timestamp,timestamp,timestamp,boolean) FROM PUBLIC,anon,authenticated;
+
 -- Explicit opt-in; preserve existing final decisions and active preparation records.
 -- Two game days' notice is a conservative proposed rollout guard.
 CREATE OR REPLACE FUNCTION private.registration_v2_enable_race(p_race_id uuid)
@@ -34,7 +46,7 @@ BEGIN
     OR EXISTS(SELECT 1 FROM public.race_preparations WHERE race_id=p_race_id)
   THEN RETURN jsonb_build_object('enabled',false,'reason','protected_race'); END IF;
   IF private.registration_v2_enabled(p_race_id) THEN RETURN jsonb_build_object('enabled',true,'reason','already_enabled'); END IF;
-  v_now:=public.get_current_game_timestamp()::timestamp;
+  v_now:=(public.get_current_game_timestamp() AT TIME ZONE 'UTC');
   v_start:=private.registration_v2_stage1_at(p_race_id);
   IF v_now IS NULL OR v_start IS NULL OR v_start<=v_now THEN RETURN jsonb_build_object('enabled',false,'reason','invalid_or_elapsed_start'); END IF;
   v_early:=extract(month FROM r.start_date)=1 AND extract(day FROM r.start_date)<=15;
@@ -110,7 +122,7 @@ BEGIN
   SELECT * INTO rr FROM public.race_entry_rules WHERE race_id=p_race_id FOR UPDATE;
   IF NOT FOUND OR rr.metadata #>> '{registration_v2,version}' IS DISTINCT FROM '2' THEN RETURN 0; END IF;
   SELECT * INTO r FROM public.races WHERE id=p_race_id;
-  v:=rr.metadata->'registration_v2'; v_now:=public.get_current_game_timestamp()::timestamp;
+  v:=rr.metadata->'registration_v2'; v_now:=(public.get_current_game_timestamp() AT TIME ZONE 'UTC');
   IF r.status<>'scheduled' OR v->>'preliminary_game_at' IS NULL OR v_now IS NULL
     OR v_now<(v->>'preliminary_game_at')::timestamp OR v_now>=(v->>'application_close_game_at')::timestamp
     OR lower(coalesce(r.metadata->>'team_list_announcement_finalized','false')) IN ('true','1','yes')
@@ -159,7 +171,7 @@ BEGIN
 END $$;
 CREATE OR REPLACE FUNCTION private.registration_v2_review_due()
 RETURNS integer LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
-DECLARE rec record; n int:=0; v_now timestamp:=public.get_current_game_timestamp()::timestamp;
+DECLARE rec record; n int:=0; v_now timestamp:=(public.get_current_game_timestamp() AT TIME ZONE 'UTC');
 BEGIN
   FOR rec IN SELECT rr.race_id FROM public.race_entry_rules rr JOIN public.races r ON r.id=rr.race_id
     WHERE r.status='scheduled' AND rr.metadata #>> '{registration_v2,version}'='2'
