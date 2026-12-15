@@ -90,3 +90,58 @@ SELECT current_user, rolsuper FROM pg_roles WHERE rolname=current_user;
 SELECT current_database(), current_setting('cron.database_name'), current_setting('cron.launch_active_jobs');
 SQL
 echo 'PASS: disposable restore database bootstrapped without archive or production connection.'
+
+# Restore administrative ownership using the built-in superuser of this isolated
+# image only. Candidate installation later still runs as production's postgres.
+# Never use this role to connect to the production database.
+docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select rolsuper from pg_roles where rolname=current_user;" | grep -qx t
+echo 'PASS: isolated restore administrator has superuser permissions.'
+# These non-login placeholders represent existing production role names only.
+# No production role passwords or grants are transferred here. Archive restores
+# actual object-level grants. Existing managed role attributes are unchanged.
+docker exec -i "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 <<'SQL'
+DO $roles$
+DECLARE role_name text;
+BEGIN
+ FOREACH role_name IN ARRAY ARRAY[
+  'supabase_etl_admin','supabase_privileged_role','supabase_read_only_user',
+  'supabase_replication_admin','v4_historical_research_login',
+  'v4_historical_research_reader','v4_live_shadow_read_login'
+ ] LOOP
+  IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=role_name) THEN
+   EXECUTE format('CREATE ROLE %I NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT',role_name);
+  END IF;
+ END LOOP;
+END $roles$;
+-- Probe exact production extension installation and cross-owner restoration
+-- without ever receiving the protected archive. Roll back all probe DDL.
+BEGIN;
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE SCHEMA IF NOT EXISTS vault;
+CREATE EXTENSION IF NOT EXISTS pg_cron WITH SCHEMA pg_catalog VERSION '1.6.4';
+CREATE EXTENSION IF NOT EXISTS pg_net WITH SCHEMA public VERSION '0.19.5';
+CREATE EXTENSION IF NOT EXISTS pg_stat_statements WITH SCHEMA extensions VERSION '1.11';
+CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA extensions VERSION '1.3';
+CREATE EXTENSION IF NOT EXISTS supabase_vault WITH SCHEMA vault VERSION '0.3.1';
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions VERSION '1.1';
+CREATE SCHEMA registration_restore_probe AUTHORIZATION supabase_auth_admin;
+CREATE TABLE registration_restore_probe.probe(id integer);
+ALTER TABLE registration_restore_probe.probe OWNER TO supabase_auth_admin;
+GRANT SELECT ON registration_restore_probe.probe TO v4_historical_research_reader;
+ROLLBACK;
+SQL
+echo 'PASS: all six production extension versions and cross-owner DDL work under isolated restore administrator.'
+# Exercise custom-format restore with a harmless archive and preserved ownership.
+docker exec -i "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 <<'SQL'
+CREATE SCHEMA registration_restore_probe AUTHORIZATION supabase_auth_admin;
+CREATE TABLE registration_restore_probe.probe(id integer);
+ALTER TABLE registration_restore_probe.probe OWNER TO supabase_auth_admin;
+GRANT SELECT ON registration_restore_probe.probe TO v4_historical_research_reader;
+SQL
+docker exec "$name" pg_dump -U supabase_admin -d registration_v2_rehearsal --schema=registration_restore_probe --schema-only --format=custom --file=/tmp/registration-probe.dump
+docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA registration_restore_probe CASCADE;'
+docker exec "$name" pg_restore -U supabase_admin -d registration_v2_rehearsal --schema-only --exit-on-error --no-publications --no-subscriptions /tmp/registration-probe.dump
+docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select pg_get_userbyid(relowner)='supabase_auth_admin' and has_table_privilege('v4_historical_research_reader',oid,'SELECT') from pg_class where oid='registration_restore_probe.probe'::regclass;" | grep -qx t
+docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA registration_restore_probe CASCADE;'
+docker exec "$name" rm -f /tmp/registration-probe.dump
+echo 'PASS: synthetic custom archive restored with exact object owner and ACL preserved.'
