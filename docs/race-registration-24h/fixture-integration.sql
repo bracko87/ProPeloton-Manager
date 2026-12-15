@@ -61,3 +61,22 @@ SELECT private.assert_fixture((SELECT count(*)=12 FROM public.notifications WHER
 SELECT private.assert_fixture(NOT has_function_privilege('authenticated','private.registration_v2_enable_race(uuid)','execute') AND NOT has_function_privilege('anon','private.registration_v2_review_one(uuid)','execute'),'private policy writers not browser-executable');
 SELECT private.assert_fixture(NOT private.registration_v2_quote_closed(timestamp '2000-02-20 00:01',timestamp '2000-02-19 14:30',timestamp '2000-02-20 14:30',true),'scheduler quote succeeds after midnight');
 SELECT private.assert_fixture(private.registration_v2_quote_closed(timestamp '2000-02-20 00:01',timestamp '2000-02-19 14:30',timestamp '2000-02-20 14:30',false),'manager remains locked after midnight');
+
+-- Historical empty-race completion flags must not silently disable the new D-21 review.
+UPDATE private.fixture_clock SET now_game='2000-01-11 06:50+00';
+INSERT INTO public.races(id,name,category,start_date,end_date,metadata) VALUES
+ ('00000000-0000-0000-0000-000000000005','Stale empty legacy review','2.1','2000-04-20','2000-04-20','{"application_preselection_completed":true}'),
+ ('00000000-0000-0000-0000-000000000006','Stale review with pending applicants','2.1','2000-04-20','2000-04-20','{"application_preselection_completed":true}'),
+ ('00000000-0000-0000-0000-000000000007','Legacy review with a real decision','2.1','2000-04-20','2000-04-20','{"application_preselection_completed":true}');
+INSERT INTO public.race_entry_rules(race_id,applications_open_game_date,applications_close_game_date,applications_status)
+ SELECT id,'2000-02-20','2000-04-13','not_open' FROM public.races WHERE id IN ('00000000-0000-0000-0000-000000000005','00000000-0000-0000-0000-000000000006','00000000-0000-0000-0000-000000000007');
+INSERT INTO public.race_team_entries(race_id,club_id,acceptance_score,status,review_round) VALUES
+ ('00000000-0000-0000-0000-000000000006',md5('club1')::uuid,99,'under_review',0),
+ ('00000000-0000-0000-0000-000000000007',md5('club1')::uuid,99,'provisionally_accepted',1);
+SELECT private.assert_fixture((private.registration_v2_enable_race('00000000-0000-0000-0000-000000000005')->>'enabled')::boolean,'stale empty flag race opted in');
+SELECT private.assert_fixture((private.registration_v2_enable_race('00000000-0000-0000-0000-000000000006')->>'enabled')::boolean,'stale pending flag race opted in');
+SELECT private.assert_fixture((private.registration_v2_enable_race('00000000-0000-0000-0000-000000000007')->>'enabled')::boolean,'real legacy decision race opted in');
+SELECT private.assert_fixture((SELECT metadata #>> '{registration_v2,preliminary_game_at}'='2000-03-30T00:00:00' FROM public.race_entry_rules WHERE race_id='00000000-0000-0000-0000-000000000005'),'empty legacy flag cannot suppress D-21');
+SELECT private.assert_fixture((SELECT metadata #>> '{registration_v2,preliminary_game_at}'='2000-03-30T00:00:00' FROM public.race_entry_rules WHERE race_id='00000000-0000-0000-0000-000000000006'),'pending-only legacy flag cannot suppress D-21');
+SELECT private.assert_fixture((SELECT metadata #>> '{registration_v2,preliminary_game_at}' IS NULL FROM public.race_entry_rules WHERE race_id='00000000-0000-0000-0000-000000000007'),'real prior review protected from retrospective shortlist');
+SELECT private.assert_fixture((SELECT status='provisionally_accepted' FROM public.race_team_entries WHERE race_id='00000000-0000-0000-0000-000000000007'),'existing provisional selection unchanged');
