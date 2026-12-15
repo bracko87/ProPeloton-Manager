@@ -9,6 +9,7 @@ BEGIN
   IF md5(pg_get_functiondef('save_race_stage_plan_v1_legacy_before_tt_native(uuid,uuid,uuid,uuid,integer,jsonb,jsonb,jsonb,jsonb,jsonb)'::regprocedure)) IS DISTINCT FROM '05d124adc0e94efdea9d8c0fc3822437' THEN RAISE EXCEPTION 'Registration v2 baseline changed: save_race_stage_plan_v1_legacy_before_tt_native'; END IF;
   IF md5(pg_get_functiondef('submit_race_application_v1(uuid,uuid)'::regprocedure)) IS DISTINCT FROM 'f16df2a4d1952999d667b251a4d0901f' THEN RAISE EXCEPTION 'Registration v2 baseline changed: submit_race_application_v1'; END IF;
   IF md5(pg_get_functiondef('submit_race_preparation_v1(uuid,uuid,text)'::regprocedure)) IS DISTINCT FROM '5fae562c1de3521e09ce013ecbc34647' THEN RAISE EXCEPTION 'Registration v2 baseline changed: submit_race_preparation_v1'; END IF;
+  IF md5(pg_get_functiondef('public.quote_race_preparation_v1(uuid,uuid,uuid[],uuid[],jsonb,jsonb,uuid)'::regprocedure)) IS DISTINCT FROM '3f9342acf06db98c420c495c8a7a22a9' THEN RAISE EXCEPTION 'Registration v2 baseline changed: quote_race_preparation_v1'; END IF;
 END $guard$;
 CREATE OR REPLACE FUNCTION private.registration_v2_keep_rider_keys(p_value jsonb,p_preparation_id uuid)
 RETURNS jsonb LANGUAGE sql STABLE SET search_path TO 'public','private','pg_temp' AS $$
@@ -448,7 +449,10 @@ begin
   if private.registration_v2_enabled(p_race_id) then
     perform 1 from public.race_team_entries where race_id=p_race_id and club_id=p_club_id and status='accepted' for update;
     if not found then raise exception 'Accepted entry required'; end if;
-    v_now_game:=public.get_current_game_timestamp()::timestamp;
+    v_now_game:=public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+    if v_now_game IS NULL OR public.get_exact_rider_submission_deadline_game_at_v1(p_race_id) IS NULL then
+      raise exception 'Authoritative race clock or lock not available';
+    end if;
     v_today:=v_now_game::date;
     v_setup_opens_on:=v_today;
   else
@@ -1183,7 +1187,9 @@ begin
    */
   v_exact_deadline := public.get_exact_rider_submission_deadline_game_at_v1(p_race_id);
   if private.registration_v2_enabled(p_race_id) then
-    if v_exact_deadline is null or v_now_game < v_exact_deadline
+    v_now_game := public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+    if v_exact_deadline is null or v_now_game IS NULL or private.registration_v2_stage1_at(p_race_id) IS NULL
+      or v_now_game < v_exact_deadline or v_now_game >= private.registration_v2_stage1_at(p_race_id)
       or coalesce(current_setting('request.jwt.claim.role',true),'') <> 'service_role'
       or auth.uid() is not null
       or coalesce(p_idempotency_key,'') <> 'auto-deadline-finalise-'||v_rp.id::text
@@ -1869,7 +1875,10 @@ begin
   if private.registration_v2_enabled(p_race_id) then
     perform 1 from public.race_team_entries where race_id=p_race_id and club_id=p_club_id and status='accepted' for update;
     if not found then raise exception 'Accepted entry required'; end if;
-    v_now_game_ts:=public.get_current_game_timestamp()::timestamp;
+    v_now_game_ts:=public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+    if v_now_game_ts IS NULL OR public.get_exact_rider_submission_deadline_game_at_v1(p_race_id) IS NULL then
+      raise exception 'Authoritative race clock or lock not available';
+    end if;
   end if;
   select r.name
   into v_race_name
@@ -2102,6 +2111,620 @@ begin
     'last_saved_at', now(),
     'last_saved_game_ts', v_now_game_ts,
     'message', 'Stage Plan saved successfully.'
+  );
+end;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.quote_race_preparation_v1(p_race_id uuid, p_club_id uuid, p_rider_ids uuid[] DEFAULT '{}'::uuid[], p_staff_ids uuid[] DEFAULT '{}'::uuid[], p_asset_assignments jsonb DEFAULT '[]'::jsonb, p_supply_reservations jsonb DEFAULT '{}'::jsonb, p_default_equipment_setup_id uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'finance'
+AS $function$
+declare
+  v_today date;
+  v_v2_now timestamp;
+  v_v2_lock timestamp;
+  v_v2_start timestamp;
+  v_v2_finalizer boolean := false;
+  v_v2_window_closed boolean := false;
+
+  v_race jsonb;
+  v_rules jsonb;
+  v_entry jsonb;
+  v_policies jsonb;
+
+  v_race_start date;
+  v_race_end date;
+  v_race_days integer;
+  v_setup_opens_on date;
+  v_deadline_on date;
+
+  v_min_riders integer;
+  v_max_riders integer;
+  v_rider_count integer;
+  v_staff_count integer;
+  v_asset_count integer;
+
+  v_rider_validation jsonb := '[]'::jsonb;
+  v_staff_validation jsonb := '[]'::jsonb;
+  v_asset_validation jsonb := '[]'::jsonb;
+  v_supply_validation jsonb := '[]'::jsonb;
+
+  v_invalid_riders integer := 0;
+  v_invalid_staff integer := 0;
+  v_invalid_assets integer := 0;
+  v_invalid_supplies integer := 0;
+
+  v_errors jsonb := '[]'::jsonb;
+  v_warnings jsonb := '[]'::jsonb;
+
+  v_flight_base bigint := 120;
+  v_hotel_per_day bigint := 70;
+  v_ground_base bigint := 60;
+
+  -- Central Team Policy trip-cost model for race booking-time quote.
+  v_destination_country_code text;
+  v_destination_region_name text;
+  v_trip_estimate record;
+  v_policy_travel_total bigint := 0;
+  v_policy_accommodation_total bigint := 0;
+  v_policy_logistics_total bigint := 0;
+  v_policy_staff_accommodation_total bigint := 0;
+  v_headcount integer := 0;
+  v_staff_travel_share bigint := 0;
+
+  v_participation_cost bigint := 0;
+  v_rider_travel_cost bigint := 0;
+  v_staff_travel_cost bigint := 0;
+  v_asset_transport_cost bigint := 0;
+  v_supplies_cost bigint := 0;
+  v_operations_cost bigint := 0;
+  v_total_cost bigint := 0;
+
+  v_is_valid boolean := true;
+begin
+  if p_race_id is null then
+    raise exception 'race_id is required';
+  end if;
+
+  if p_club_id is null then
+    raise exception 'club_id is required';
+  end if;
+
+  if not public.can_read_club_v1(p_club_id) then
+    raise exception 'Not allowed to read this club';
+  end if;
+
+  select public.get_current_game_date_date()
+  into v_today;
+
+  v_today := coalesce(v_today, current_date);
+
+  select
+    to_jsonb(r),
+    to_jsonb(rer),
+    to_jsonb(rte)
+  into
+    v_race,
+    v_rules,
+    v_entry
+  from public.races r
+  join public.race_entry_rules rer
+    on rer.race_id = r.id
+  left join public.race_team_entries rte
+    on rte.race_id = r.id
+   and rte.club_id = p_club_id
+  where r.id = p_race_id;
+
+  if v_race is null then
+    raise exception 'Race not found';
+  end if;
+
+  if v_entry is null or coalesce(v_entry->>'status', '') <> 'accepted' then
+    v_errors := v_errors || jsonb_build_array(
+      'Club does not have an accepted entry for this race.'
+    );
+  end if;
+
+  v_race_start := (v_race->>'start_date')::date;
+  v_race_end := (v_race->>'end_date')::date;
+  v_race_days := greatest((v_race_end - v_race_start + 1), 1);
+
+  if private.registration_v2_enabled(p_race_id) then
+    v_v2_now := public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+    v_v2_lock := public.get_exact_rider_submission_deadline_game_at_v1(p_race_id);
+    v_v2_start := private.registration_v2_stage1_at(p_race_id);
+    v_v2_finalizer := coalesce(current_setting('request.jwt.claim.role',true),'') = 'service_role'
+      AND auth.uid() IS NULL AND v_v2_now >= v_v2_lock AND v_v2_now < v_v2_start;
+    v_v2_window_closed := v_v2_now IS NULL OR v_v2_lock IS NULL OR v_v2_start IS NULL
+      OR (v_v2_now >= v_v2_lock AND NOT coalesce(v_v2_finalizer,false));
+    v_setup_opens_on := v_today;
+  else
+    v_setup_opens_on := v_race_start - 15;
+  end if;
+
+  v_deadline_on :=
+    coalesce(
+      nullif(v_rules->>'rider_submission_deadline', '')::date,
+      v_race_start - 3
+    );
+
+  v_min_riders :=
+    coalesce(nullif(v_rules->>'min_riders_per_team', '')::integer, 0);
+
+  v_max_riders :=
+    coalesce(nullif(v_rules->>'max_riders_per_team', '')::integer, 99);
+
+  v_rider_count := coalesce(array_length(p_rider_ids, 1), 0);
+  v_staff_count := coalesce(array_length(p_staff_ids, 1), 0);
+
+  select coalesce(count(*), 0)
+  into v_asset_count
+  from jsonb_array_elements(coalesce(p_asset_assignments, '[]'::jsonb));
+
+  -- ------------------------------------------------------------
+  -- Policy snapshot
+  -- ------------------------------------------------------------
+
+  select coalesce(to_jsonb(ctp), '{}'::jsonb)
+  into v_policies
+  from public.club_team_policies ctp
+  where ctp.club_id = p_club_id;
+
+  v_policies := coalesce(v_policies, '{}'::jsonb);
+
+  -- ------------------------------------------------------------
+  -- Window validation
+  -- ------------------------------------------------------------
+
+  if v_today < v_setup_opens_on then
+    v_errors := v_errors || jsonb_build_array(
+      'Race Package is not open yet.'
+    );
+  end if;
+
+  if (private.registration_v2_enabled(p_race_id) and v_v2_window_closed)
+    or (not private.registration_v2_enabled(p_race_id) and v_today > v_deadline_on) then
+    v_errors := v_errors || jsonb_build_array(
+      'Rider submission deadline has passed.'
+    );
+  end if;
+
+  -- ------------------------------------------------------------
+  -- Rider validation
+  -- ------------------------------------------------------------
+
+  if v_rider_count < v_min_riders or v_rider_count > v_max_riders then
+    v_errors := v_errors || jsonb_build_array(
+      format(
+        'Selected rider count %s is outside allowed range %s-%s.',
+        v_rider_count,
+        v_min_riders,
+        v_max_riders
+      )
+    );
+  end if;
+
+  with selected_riders as (
+    select unnest(p_rider_ids) as rider_id
+  ),
+  rider_checks as (
+    select
+      sr.rider_id,
+      cr.club_id is not null as belongs_to_club,
+      r.id is not null as rider_exists,
+      coalesce(r.availability_status::text, 'fit') as availability_status,
+      coalesce(r.fatigue, 0) as fatigue,
+      exists (
+        select 1
+        from public.rider_health_cases rhc
+        where rhc.rider_id = sr.rider_id
+          and rhc.status in ('active', 'recovering')
+          and rhc.selection_blocked = true
+      ) as has_blocking_health_case,
+      exists (
+        select 1
+        from public.race_preparation_riders rpr
+        join public.race_preparations rp
+          on rp.id = rpr.race_preparation_id
+        join public.races other_race
+          on other_race.id = rp.race_id
+        where rpr.rider_id = sr.rider_id
+          and rp.club_id = p_club_id
+          and rp.race_id <> p_race_id
+          and rp.status in ('submitted', 'locked', 'auto_defaulted', 'sent_to_engine')
+          and other_race.start_date <= v_race_end
+          and other_race.end_date >= v_race_start
+      ) as has_overlapping_race
+    from selected_riders sr
+    left join public.club_riders cr
+      on cr.rider_id = sr.rider_id
+     and cr.club_id = public.race_prep_effective_rider_club_id_v1(p_club_id)
+    left join public.riders r
+      on r.id = sr.rider_id
+  )
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'rider_id', rider_id,
+        'belongs_to_club', belongs_to_club,
+        'rider_exists', rider_exists,
+        'availability_status', availability_status,
+        'fatigue', fatigue,
+        'has_blocking_health_case', has_blocking_health_case,
+        'has_overlapping_race', has_overlapping_race,
+        'is_valid',
+          rider_exists
+          and belongs_to_club
+          and availability_status not in ('injured', 'sick')
+          and not has_blocking_health_case
+          and not has_overlapping_race
+      )
+      order by rider_id
+    ),
+    '[]'::jsonb
+  )
+  into v_rider_validation
+  from rider_checks;
+
+  select count(*)
+  into v_invalid_riders
+  from jsonb_array_elements(v_rider_validation) x
+  where coalesce((x->>'is_valid')::boolean, false) = false;
+
+  if v_invalid_riders > 0 then
+    v_errors := v_errors || jsonb_build_array(
+      format('%s selected rider(s) are not eligible.', v_invalid_riders)
+    );
+  end if;
+
+  -- ------------------------------------------------------------
+  -- Staff validation
+  -- Allowed race staff only:
+  -- sport_director, team_doctor, physio, mechanic
+  -- ------------------------------------------------------------
+
+  with selected_staff as (
+    select unnest(p_staff_ids) as staff_id
+  ),
+  staff_checks as (
+    select
+      ss.staff_id,
+      cs.club_id is not null as belongs_to_club,
+      cs.is_active,
+      cs.role_type,
+      cs.staff_name,
+      cs.salary_weekly,
+      cs.role_type in ('sport_director', 'team_doctor', 'physio', 'mechanic') as allowed_race_role
+    from selected_staff ss
+    left join public.club_staff cs
+      on cs.id = ss.staff_id
+     and cs.club_id = p_club_id
+  )
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'staff_id', staff_id,
+        'staff_name', staff_name,
+        'role_type', role_type,
+        'belongs_to_club', belongs_to_club,
+        'is_active', is_active,
+        'allowed_race_role', allowed_race_role,
+        'salary_weekly', salary_weekly,
+        'is_valid',
+          belongs_to_club
+          and coalesce(is_active, false)
+          and allowed_race_role
+      )
+      order by role_type, staff_name
+    ),
+    '[]'::jsonb
+  )
+  into v_staff_validation
+  from staff_checks;
+
+  select count(*)
+  into v_invalid_staff
+  from jsonb_array_elements(v_staff_validation) x
+  where coalesce((x->>'is_valid')::boolean, false) = false;
+
+  if v_invalid_staff > 0 then
+    v_errors := v_errors || jsonb_build_array(
+      format('%s selected staff member(s) are not valid race staff.', v_invalid_staff)
+    );
+  end if;
+
+  if not exists (
+    select 1
+    from jsonb_array_elements(v_staff_validation) x
+    where x->>'role_type' = 'sport_director'
+      and coalesce((x->>'is_valid')::boolean, false) = true
+  ) then
+    v_warnings := v_warnings || jsonb_build_array(
+      'No Sport Director selected. Tactics execution may be weaker.'
+    );
+  end if;
+
+  if not exists (
+    select 1
+    from jsonb_array_elements(v_staff_validation) x
+    where x->>'role_type' = 'mechanic'
+      and coalesce((x->>'is_valid')::boolean, false) = true
+  ) then
+    v_warnings := v_warnings || jsonb_build_array(
+      'No Mechanic selected. Mechanical and equipment support may be weaker.'
+    );
+  end if;
+
+  -- ------------------------------------------------------------
+  -- Asset validation
+  -- Race-level assets:
+  -- team_bus, equipment_van, mobile_workshop, medical_van, team_car.
+  -- Assets are only blocked if their current assignment overlaps this race window.
+  -- ------------------------------------------------------------
+
+  with selected_assets as (
+    select
+      elem->>'asset_key' as asset_key,
+      coalesce(nullif(elem->>'asset_slot_key', ''), elem->>'asset_key') as asset_slot_key,
+      nullif(elem->>'asset_id', '')::uuid as asset_id
+    from jsonb_array_elements(coalesce(p_asset_assignments, '[]'::jsonb)) elem
+  ),
+  asset_checks as (
+    select
+      sa.asset_key,
+      sa.asset_slot_key,
+      sa.asset_id,
+      (
+        sa.asset_key in ('team_bus', 'equipment_van', 'mobile_workshop', 'medical_van', 'team_car')
+        and sa.asset_slot_key in (
+          'team_bus',
+          'equipment_van',
+          'mobile_workshop',
+          'medical_van',
+          'team_car_1',
+          'team_car_2',
+          'team_car_3'
+        )
+        and (
+          (sa.asset_key <> 'team_car' and sa.asset_slot_key = sa.asset_key)
+          or
+          (sa.asset_key = 'team_car' and sa.asset_slot_key in ('team_car_1', 'team_car_2', 'team_car_3'))
+        )
+        and public.race_prep_asset_is_available_for_window_v1(
+          sa.asset_key,
+          sa.asset_id,
+          p_club_id,
+          v_race_start,
+          v_race_end
+        )
+      ) as is_valid
+    from selected_assets sa
+  )
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'asset_key', asset_key,
+        'asset_slot_key', asset_slot_key,
+        'asset_id', asset_id,
+        'is_valid', is_valid
+      )
+      order by asset_slot_key
+    ),
+    '[]'::jsonb
+  )
+  into v_asset_validation
+  from asset_checks;
+
+  select count(*)
+  into v_invalid_assets
+  from jsonb_array_elements(v_asset_validation) x
+  where coalesce((x->>'is_valid')::boolean, false) = false;
+
+  if v_invalid_assets > 0 then
+    v_errors := v_errors || jsonb_build_array(
+      format('%s selected asset(s) are not available, not valid, or already assigned to an overlapping race.', v_invalid_assets)
+    );
+  end if;
+
+  if v_asset_count = 0 then
+    v_warnings := v_warnings || jsonb_build_array(
+      'No race-level assets selected.'
+    );
+  end if;
+
+  -- ------------------------------------------------------------
+  -- Default equipment setup validation
+  -- ------------------------------------------------------------
+
+  if p_default_equipment_setup_id is not null
+     and not exists (
+       select 1
+       from public.club_equipment_setup_presets cesp
+       where cesp.id = p_default_equipment_setup_id
+         and cesp.club_id = p_club_id
+     )
+  then
+    v_errors := v_errors || jsonb_build_array(
+      'Default equipment setup does not belong to this club.'
+    );
+  end if;
+
+  -- ------------------------------------------------------------
+
+  -- ------------------------------------------------------------
+  -- Policy-based cost model v2
+  --
+  -- Booking-time race policy costs.
+  -- No day-1 policy charging is used.
+  --
+  -- The race quote now uses the central Team Policy trip estimator:
+  --   get_team_policy_trip_cost_estimate(...)
+  --
+  -- submit_race_preparation_v1() already charges the final total
+  -- once when the Race Plan is submitted/finalized.
+  -- ------------------------------------------------------------
+
+  v_participation_cost :=
+    coalesce(nullif(v_rules->>'participation_fee_cash', '')::bigint, 0);
+
+  v_destination_country_code :=
+    nullif(
+      coalesce(
+        v_race->>'country_code',
+        v_race->>'host_country_code'
+      ),
+      ''
+    );
+
+  v_destination_region_name :=
+    nullif(
+      coalesce(
+        v_race->'metadata'->>'region',
+        v_race->>'region'
+      ),
+      ''
+    );
+
+  select *
+  into v_trip_estimate
+  from public.get_team_policy_trip_cost_estimate(
+    p_club_id,
+    coalesce(v_destination_country_code, ''),
+    coalesce(v_destination_region_name, ''),
+    v_race_days,
+    v_rider_count,
+    v_staff_count
+  );
+
+  v_policy_travel_total :=
+    coalesce(v_trip_estimate.travel_cost_total, 0)::bigint;
+
+  v_policy_accommodation_total :=
+    coalesce(v_trip_estimate.accommodation_cost_total, 0)::bigint;
+
+  v_policy_logistics_total :=
+    coalesce(v_trip_estimate.logistics_cost_total, 0)::bigint;
+
+  v_policy_staff_accommodation_total :=
+    coalesce(v_trip_estimate.staff_accommodation_cost_total, 0)::bigint;
+
+  /*
+    Existing race_preparations columns are:
+      travel_cost_cash
+      staff_travel_cost_cash
+      operations_cost_cash
+
+    The central policy estimator returns cleaner policy components:
+      travel
+      rider accommodation
+      logistics
+      staff accommodation
+
+    To stay backward-compatible with existing columns:
+      - rider_travel_cost_cash receives rider share of travel + rider accommodation
+      - staff_travel_cost_cash receives staff share of travel + staff accommodation
+      - operations_cost_cash receives logistics
+  */
+
+  v_headcount := greatest(v_rider_count + v_staff_count, 1);
+
+  v_staff_travel_share :=
+    case
+      when v_staff_count > 0 then
+        round(
+          (v_policy_travel_total::numeric * v_staff_count::numeric)
+          / v_headcount::numeric
+        )::bigint
+      else 0
+    end;
+
+  v_rider_travel_cost :=
+    greatest(v_policy_travel_total - v_staff_travel_share, 0)
+    + v_policy_accommodation_total;
+
+  v_staff_travel_cost :=
+    v_staff_travel_share
+    + v_policy_staff_accommodation_total;
+
+  v_asset_transport_cost := public.race_asset_transport_cost_for_club_v2(p_club_id, coalesce(v_destination_country_code, ''), coalesce(p_asset_assignments, '[]'::jsonb), v_race_days);
+
+  v_supplies_cost := 0;
+
+  v_operations_cost :=
+    v_policy_logistics_total;
+
+  v_total_cost :=
+    v_participation_cost
+    + v_rider_travel_cost
+    + v_staff_travel_cost
+    + v_asset_transport_cost
+    + v_supplies_cost
+    + v_operations_cost;
+
+  v_is_valid := jsonb_array_length(v_errors) = 0;
+
+  return jsonb_build_object(
+    'is_valid', v_is_valid,
+    'current_game_date', v_today,
+
+    'race_id', p_race_id,
+    'club_id', p_club_id,
+    'entry', v_entry,
+    'race', v_race,
+    'entry_rules', v_rules,
+
+    'race_window', jsonb_build_object(
+      'setup_opens_on', v_setup_opens_on,
+      'rider_submission_deadline_on', v_deadline_on,
+      'rider_submission_deadline_game_at', v_v2_lock,
+      'race_start', v_race_start,
+      'race_end', v_race_end,
+      'race_days', v_race_days,
+      'status',
+        case
+          when v_today < v_setup_opens_on then 'not_open'
+          when private.registration_v2_enabled(p_race_id) and v_v2_window_closed then 'closed'
+          when not private.registration_v2_enabled(p_race_id) and v_today > v_deadline_on then 'closed'
+          else 'open'
+        end
+    ),
+
+    'rider_rules', jsonb_build_object(
+      'min_riders', v_min_riders,
+      'max_riders', v_max_riders,
+      'selected_riders', v_rider_count
+    ),
+
+    'rider_validation', v_rider_validation,
+    'staff_validation', v_staff_validation,
+    'asset_validation', v_asset_validation,
+    'supply_validation', v_supply_validation,
+
+    'team_policies_snapshot', v_policies,
+
+    'cost_breakdown', jsonb_build_object(
+      'participation_cost_cash', v_participation_cost,
+      'rider_travel_cost_cash', v_rider_travel_cost,
+      'staff_travel_cost_cash', v_staff_travel_cost,
+      'asset_transport_cost_cash', v_asset_transport_cost,
+      'supplies_cost_cash', v_supplies_cost,
+      'operations_cost_cash', v_operations_cost,
+      'policy_travel_cost_cash', v_policy_travel_total,
+      'policy_accommodation_cost_cash', v_policy_accommodation_total,
+      'policy_logistics_cost_cash', v_policy_logistics_total,
+      'policy_staff_accommodation_cost_cash', v_policy_staff_accommodation_total,
+      'policy_trip_total_cost_cash',
+        v_policy_travel_total
+        + v_policy_accommodation_total
+        + v_policy_logistics_total
+        + v_policy_staff_accommodation_total,
+      'total_cost_cash', v_total_cost
+    ),
+
+    'errors', v_errors,
+    'warnings', v_warnings
   );
 end;
 $function$;
