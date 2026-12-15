@@ -69,3 +69,24 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f calendar-boundary-readonly.sql
       - name: Policy reference tests
         run: node --test tests/raceRegistrationPolicyV2.test.mjs
+      - name: Install finalization fixture and extract actual candidate functions
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-finalization-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-hooks-candidate.sql").read_text()
+          names = ["private.registration_v2_keep_rider_keys", "private.registration_v2_stage_shells", "public.get_exact_rider_submission_deadline_game_at_v1", "public.submit_race_preparation_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          Path("/tmp/registration-finalization-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-finalization-functions.sql
+      - name: Verify actual ledger, supply and vehicle atomicity and participant synchronization
+        working-directory: docs/race-registration-24h
+        run: psql -X -v ON_ERROR_STOP=1 -f fixture-finalization.sql
