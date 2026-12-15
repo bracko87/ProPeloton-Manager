@@ -145,6 +145,149 @@
           "to": "/dashboard/manual?section=stage-plan-deep"
         }
       ]
+    },
+    {
+      "id": "coins",
+      "category": "Coins y cuenta",
+      "title": "Coins: saldo de la cuenta, recompensas y servicios opcionales",
+      "subtitle": "Distingue la moneda de la cuenta del dinero operativo del club.",
+      "overview": "Las Coins pertenecen a la cuenta de usuario. El dinero del club paga salarios, fichajes, equipamiento e infraestructura. La página actual Premium y facturación describe el juego básico como gratuito; las Coins y Premium son servicios opcionales, no requisitos para conseguir resultados normales en las carreras.",
+      "facts": [
+        {
+          "label": "Oferta de bienvenida",
+          "value": "20 Coins y una prueba Premium de 7 días reales para nuevas cuentas registradas que cumplan los requisitos, según se indica"
+        },
+        {
+          "label": "Recompensas por invitaciones",
+          "value": "2 Coins tras 3 días reales distintos de actividad; 40 Coins por la primera conversión de pago que cumpla los requisitos"
+        },
+        {
+          "label": "Reto de votación",
+          "value": "10 Coins por ciclo completo de 7 días; 45 Coins en total y Premium limitado por 30 días consecutivos completados"
+        }
+      ],
+      "details": [
+        "Consulta el saldo de Coins en el panel y en Premium y facturación. Usa Finanzas para el saldo independiente del club. Un saldo positivo de Coins no cubre automáticamente una falta de dinero del club.",
+        "La gestión habitual del club, las carreras, el entrenamiento, los fichajes, las finanzas, el equipamiento y la infraestructura forman parte del juego gratuito. En el historial de Coins pueden aparecer antiguas referencias a cargos diarios. No deduzcas de ellas que existe una tarifa recurrente de juego; consulta las condiciones actuales de la cuenta y los servicios.",
+        "Las Coins sirven para servicios opcionales como ojeo adicional, entradas en la lista de seguimiento, acceso a repeticiones cuando corresponda pagar, ampliaciones permanentes de capacidad, aportaciones a asociaciones y programas de desarrollo con Premium de pago. Revisa el precio y los requisitos antes de confirmar; algunos servicios exigen Premium de pago además de Coins.",
+        "Paquetes de Coins muestra las compras disponibles y sus precios en dinero real. Compara el tamaño del paquete y el precio por Coin en vez de dar por hecho que necesitas uno mayor. Puedes jugar al juego básico sin comprar paquetes.",
+        "Abre el historial de transacciones de Coins para consultar compras, abonos, recompensas y gastos. Guíate por el saldo realmente abonado, no por una recompensa estimada o una pantalla de pago correcto. El historial actual muestra hasta 20 transacciones por página.",
+        "Las cuentas registradas que cumplan los requisitos pueden obtener recompensas por invitaciones, servicios compatibles para ganar Coins y el reto de votación de la comunidad. Son opcionales. Una cuenta de prueba de invitado no reúne los requisitos del proceso de recompensas por votación autenticado.",
+        "Un desbloqueo permanente con Coins no equivale al acceso temporal mediante Premium. Lee la oferta antes de gastar: una prueba o un derecho limitado de recompensa no elimina automáticamente el coste de un desbloqueo permanente ni cumple los requisitos de Premium de pago.",
+        "Las Coins son activos de la cuenta, no ingresos del club. Liquidar o reiniciar un equipo no equivale a cerrar la cuenta de usuario. Revisa por separado las acciones irreversibles de la cuenta y del equipo antes de confirmar."
+      ],
+      "tips": [
+        "Consulta el historial antes de comunicar que falta una recompensa; no vuelvas a comprar únicamente porque la confirmación del pago sigue procesándose.",
+        "Gasta Coins en funciones que realmente vayas a utilizar."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Abrir Premium y facturación",
+          "to": "/dashboard/pro-packages"
+        },
+        {
+          "label": "Abrir Invitar amigos",
+          "to": "/dashboard/invite-friends"
+        },
+        {
+          "label": "Premium y suscripciones",
+          "to": "/dashboard/manual?section=pro-packages-deep"
+        },
+        {
+          "label": "Acceso de invitado",
+          "to": "/dashboard/manual?section=public-home-beta"
+        },
+        {
+          "label": "Finanzas del club",
+          "to": "/dashboard/manual?section=finance"
+        }
+      ]
+    },
+    {
+      "id": "club-identity",
+      "category": "Identidad del club",
+      "title": "Identidad del club, logotipo y maillot",
+      "subtitle": "Nombre, colores, logotipo, maillot y bloqueos por derechos de denominación.",
+      "overview": "La identidad del club incluye el nombre, los colores, el logotipo y el maillot. Se gestiona desde Personalizar equipo, aunque los contratos de patrocinio con derechos de denominación pueden bloquear o modificar temporalmente su presentación pública.",
+      "facts": [
+        {
+          "label": "Formatos de logotipo",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Tamaño máximo del logotipo",
+          "value": "0,5 MB"
+        },
+        {
+          "label": "Formatos de maillot",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Tamaño máximo del maillot",
+          "value": "1 MB y 512 × 512 px como máximo"
+        },
+        {
+          "label": "Almacenamiento del logotipo",
+          "value": "Los logotipos subidos se convierten a PNG"
+        }
+      ],
+      "details": [
+        "Guarda los cambios en Personalizar equipo. Un acuerdo de derechos de denominación puede restringir las modificaciones del nombre del club o cambiar el nombre mostrado durante la temporada.",
+        "Elige un formato de imagen compatible y respeta el límite de tamaño. El juego convierte los logotipos subidos a PNG.",
+        "Al eliminar un logotipo se recupera uno básico generado con los colores del equipo, en vez de dejar al club sin logotipo.",
+        "Elige un maillot de local entre los diseños disponibles, o utiliza una URL de imagen o una carga de archivo si la opción seleccionada lo admite. Existe un maillot predeterminado si no tienes uno personalizado.",
+        "Un patrocinador con derechos de denominación suele pagar más, pero cambia temporalmente el nombre mostrado del equipo durante la temporada. El nombre original vuelve al inicio de la siguiente."
+      ],
+      "tips": [
+        "Utiliza logotipos claros que se distingan incluso en tamaño pequeño.",
+        "No aceptes derechos de denominación solo por dinero: comprende sus efectos sobre la identidad."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Personalizar equipo",
+          "to": "/dashboard/customize-team"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "category": "Panel",
+      "title": "Resumen: tu rutina diaria",
+      "subtitle": "Qué revisar primero al iniciar sesión.",
+      "overview": "Resumen muestra lo que ha cambiado en tu club desde la última visita. No tienes que visitar todos los menús cada día. Atiende primero los asuntos pendientes y después trabaja en tus planes a largo plazo.",
+      "details": [
+        "Lee Estado del club y Team Copilot. Team Copilot muestra recordatorios importantes, como un corredor enfermo, un contrato a punto de vencer, problemas de carrera o equipamiento, o baja moral. Abre la página correspondiente para ver todos los datos. Un mensaje sin alertas significa que no se ha detectado ningún aviso actual, no que todos los planes futuros estén completos.",
+        "Consulta el calendario próximo para ver tu siguiente compromiso y abre Preparación de carrera para resolver lo que requiera una alineación o plan de etapa. La guía de información de carreras explica la diferencia entre el calendario próximo y la próxima carrera del equipo.",
+        "Revisa las notificaciones y mensajes de la bandeja de entrada sin leer. Las notificaciones incluyen eventos del juego y avisos; la bandeja contiene conversaciones. Atiende los plazos y la disponibilidad de los corredores antes de las compras opcionales.",
+        "Revisa la última carrera del equipo antes de planificar la próxima alineación. Si los mismos corredores compiten pronto, usa Plantilla y Entrenamiento para decidir si deben descansar o si conviene cambiar la selección.",
+        "Comprueba las finanzas antes de comprometerte con un gasto nuevo. Salud financiera compara los ingresos operativos con los gastos, no solo el dinero disponible. Abre Finanzas si el saldo baja o se acerca un pago importante.",
+        "Por último, revisa las operaciones activas. Por ejemplo, si esperas la reparación de un artículo o la finalización de una actividad del club, consulta la página correspondiente en vez de iniciar el mismo trabajo otra vez."
+      ],
+      "tips": [
+        "Ejemplo: si un plan de etapa vence esta noche y un corredor está cansado, resuelve primero la alineación. Un fichaje sin plazo inmediato puede esperar."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Abrir Resumen",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Abrir Notificaciones",
+          "to": "/dashboard/notifications"
+        },
+        {
+          "label": "Abrir Preparación de carrera",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Paneles de resumen y asesoría del personal",
+          "to": "/dashboard/manual?section=overview-deep"
+        },
+        {
+          "label": "Información de carreras en Resumen",
+          "to": "/dashboard/manual?section=overview-race-world"
+        }
+      ]
     }
   ]
 }

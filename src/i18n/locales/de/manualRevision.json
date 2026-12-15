@@ -145,6 +145,149 @@
           "to": "/dashboard/manual?section=stage-plan-deep"
         }
       ]
+    },
+    {
+      "id": "coins",
+      "category": "Coins und Konto",
+      "title": "Coins – Kontoguthaben, Belohnungen und optionale Dienste",
+      "subtitle": "Trenne die Kontowährung vom Betriebskapital des Clubs.",
+      "overview": "Coins gehören zum Benutzerkonto. Das Clubguthaben dient für Gehälter, Transfers, Ausrüstung und Infrastruktur. Laut der aktuellen Seite Premium & Abrechnung ist das Grundspiel kostenlos. Coins und Premium sind freiwillige Dienste und keine Voraussetzung für reguläre Rennergebnisse.",
+      "facts": [
+        {
+          "label": "Willkommensangebot",
+          "value": "20 Coins und eine siebentägige Premium-Testphase in Echtzeit für berechtigte neu registrierte Konten, wie angezeigt"
+        },
+        {
+          "label": "Empfehlungsprämien",
+          "value": "2 Coins nach 3 unterschiedlichen realen Aktivitätstagen; 40 Coins für den ersten berechtigten kostenpflichtigen Abschluss"
+        },
+        {
+          "label": "Abstimmungs-Challenge",
+          "value": "10 Coins pro abgeschlossenem 7-Tage-Zyklus; insgesamt 45 Coins und eingeschränktes Premium für 30 aufeinanderfolgende abgeschlossene Tage"
+        }
+      ],
+      "details": [
+        "Prüfe das Coin-Guthaben im Dashboard und unter Premium & Abrechnung. Das separate Clubguthaben findest du unter Finanzen. Ein positives Coin-Guthaben behebt nicht automatisch einen Geldmangel des Clubs.",
+        "Normale Clubverwaltung, Rennen, Training, Transfers, Finanzen, Ausrüstung und Infrastruktur gehören zum kostenlosen Grundspiel. In älteren Coin-Buchungen können Bezeichnungen für tägliche Gebühren auftauchen. Leite daraus keine laufende Spielgebühr ab, sondern prüfe die aktuellen Konto- und Dienstbedingungen.",
+        "Coins lassen sich für optionale Dienste verwenden, etwa zusätzliches Scouting, Einträge auf der Merkliste, gegebenenfalls kostenpflichtige Replays, dauerhafte Kapazitätsfreischaltungen, Verbandsbeiträge und Entwicklungsprogramme mit bezahltem Premium. Prüfe Preis und Berechtigung vor der Bestätigung; manche Dienste setzen zusätzlich zu Coins bezahltes Premium voraus.",
+        "Coin-Pakete zeigt die verfügbaren Käufe und Echtgeldpreise. Vergleiche Paketgröße und Preis pro Coin, statt automatisch ein größeres Paket zu wählen. Das Grundspiel ist auch ohne Paketkauf spielbar.",
+        "Öffne den Coin-Transaktionsverlauf, um Käufe, Gutschriften, Belohnungen und Ausgaben zu prüfen. Maßgeblich ist das tatsächlich gutgeschriebene Guthaben, nicht eine geschätzte Prämie oder die Bestätigung im Checkout. Der Verlauf zeigt derzeit bis zu 20 Buchungen pro Seite.",
+        "Berechtigte registrierte Konten können Prämien durch Empfehlungen, unterstützte Coin-Verdienstdienste und die Community-Abstimmungs-Challenge erhalten. Das ist freiwillig. Ein Gast-Testkonto ist für den Abstimmungs-Belohnungsprozess mit Anmeldung nicht berechtigt.",
+        "Eine dauerhafte Freischaltung mit Coins ist etwas anderes als zeitlich begrenzter Premium-Zugang. Lies das Angebot vor dem Kauf; eine Testphase oder eingeschränkte Prämie hebt die Kosten einer dauerhaften Freischaltung nicht automatisch auf und erfüllt nicht unbedingt die Voraussetzung für bezahltes Premium.",
+        "Coins sind Guthaben des Kontos, keine Einnahmen des Clubs. Liquidation oder Neustart des Teams sind nicht mit der Schließung des Benutzerkontos gleichzusetzen. Prüfe diese endgültigen Konto- und Teamaktionen getrennt vor der Bestätigung."
+      ],
+      "tips": [
+        "Prüfe den Buchungsverlauf, bevor du eine fehlende Prämie meldest. Kaufe nicht erneut, nur weil die Zahlungsbestätigung noch verarbeitet wird.",
+        "Gib Coins für Funktionen aus, die du tatsächlich nutzen möchtest."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Premium & Abrechnung öffnen",
+          "to": "/dashboard/pro-packages"
+        },
+        {
+          "label": "Freunde einladen öffnen",
+          "to": "/dashboard/invite-friends"
+        },
+        {
+          "label": "Premium und Abonnements",
+          "to": "/dashboard/manual?section=pro-packages-deep"
+        },
+        {
+          "label": "Gastzugang",
+          "to": "/dashboard/manual?section=public-home-beta"
+        },
+        {
+          "label": "Clubfinanzen",
+          "to": "/dashboard/manual?section=finance"
+        }
+      ]
+    },
+    {
+      "id": "club-identity",
+      "category": "Clubidentität",
+      "title": "Clubgestaltung, Logo und Trikot",
+      "subtitle": "Teamname, Farben, Logo, Trikot und Einschränkungen durch Namensrechte.",
+      "overview": "Zur Clubidentität gehören Name, Farben, Logo und Trikot. Du verwaltest sie unter Team anpassen. Sponsorenverträge über Namensrechte können Teile der öffentlichen Darstellung vorübergehend sperren oder ändern.",
+      "facts": [
+        {
+          "label": "Logoformate",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Maximale Logogröße",
+          "value": "0,5 MB"
+        },
+        {
+          "label": "Trikotformate",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Maximale Trikotgröße",
+          "value": "1 MB und höchstens 512 × 512 px"
+        },
+        {
+          "label": "Logospeicherung",
+          "value": "Hochgeladene Logos werden in PNG umgewandelt"
+        }
+      ],
+      "details": [
+        "Speichere Änderungen unter Team anpassen. Ein Sponsorenvertrag über Namensrechte kann Änderungen am Clubnamen einschränken oder den angezeigten Namen während der Saison ändern.",
+        "Wähle ein unterstütztes Bildformat und halte die Dateigrößengrenze ein. Das Spiel wandelt hochgeladene Logos in PNG um.",
+        "Beim Entfernen eines Logos erscheint wieder ein generiertes Standardlogo in den Teamfarben, sodass der Club nicht ohne Logo bleibt.",
+        "Wähle ein Heimtrikot aus den verfügbaren Designs oder nutze eine Bild-URL bzw. einen Upload, wenn die gewählte Option dies unterstützt. Ohne eigenes Trikot steht ein Standardtrikot zur Verfügung.",
+        "Ein Sponsor mit Namensrechten zahlt meist mehr, ändert aber während der Saison vorübergehend den angezeigten Teamnamen. Zu Beginn der nächsten Saison kehrt der ursprüngliche Name zurück."
+      ],
+      "tips": [
+        "Nutze klare Logos, die auch in kleiner Darstellung erkennbar sind.",
+        "Akzeptiere Namensrechte nicht nur wegen des Geldes; berücksichtige die Auswirkungen auf die Clubidentität."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Team anpassen",
+          "to": "/dashboard/customize-team"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "category": "Dashboard",
+      "title": "Übersicht – Dein täglicher Ablauf",
+      "subtitle": "Was du nach dem Anmelden zuerst prüfen solltest.",
+      "overview": "In der Übersicht siehst du, was sich seit deinem letzten Besuch im Club geändert hat. Du musst nicht täglich jedes Menü öffnen. Kümmere dich zuerst um dringende Aufgaben und danach um langfristige Pläne.",
+      "details": [
+        "Lies Clubstatus & Team Copilot. Dort erscheinen wichtige Hinweise, etwa zu kranken Fahrern, auslaufenden Verträgen, Renn- oder Ausrüstungsproblemen und niedriger Moral. Öffne die betreffende Seite für alle Einzelheiten. Eine Entwarnung bedeutet, dass aktuell kein Hinweis gefunden wurde, nicht dass alle zukünftigen Rennpläne fertig sind.",
+        "Prüfe den bevorstehenden Zeitplan auf den nächsten Termin. Öffne dann die Rennvorbereitung für Aufgaben, die eine Aufstellung oder einen Etappenplan erfordern. Der Leitfaden zu Renninformationen erklärt den Unterschied zwischen bevorstehendem Zeitplan und nächstem Teamrennen.",
+        "Prüfe ungelesene Benachrichtigungen und Nachrichten im Posteingang. Benachrichtigungen enthalten Spielereignisse und Warnungen; im Posteingang liest du Unterhaltungen. Fristen und Fahrerverfügbarkeit haben Vorrang vor freiwilligen Käufen.",
+        "Prüfe das letzte Teamrennen, bevor du die nächste Aufstellung planst. Starten dieselben Fahrer bald wieder, entscheide anhand von Kader und Training, ob sie eine Pause brauchen oder die Auswahl geändert werden sollte.",
+        "Prüfe deine Finanzen vor neuen Ausgaben. Die Finanzübersicht zur wirtschaftlichen Lage zeigt Betriebseinnahmen im Verhältnis zu Ausgaben, nicht nur den Kontostand. Öffne Finanzen, wenn das Guthaben sinkt oder eine größere Zahlung bevorsteht.",
+        "Prüfe zuletzt die laufenden Vorgänge. Wartest du beispielsweise auf eine Reparatur oder den Abschluss einer Clubaktivität, öffne die betreffende Seite, statt denselben Vorgang erneut zu starten."
+      ],
+      "tips": [
+        "Beispiel: Ist heute Abend ein Etappenplan fällig und ein Fahrer müde, entscheide zuerst über die Aufstellung. Ein Transfer ohne unmittelbare Frist kann warten."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Übersicht öffnen",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Benachrichtigungen öffnen",
+          "to": "/dashboard/notifications"
+        },
+        {
+          "label": "Rennvorbereitung öffnen",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Übersichtsbereiche und Personalberatung",
+          "to": "/dashboard/manual?section=overview-deep"
+        },
+        {
+          "label": "Renninformationen in der Übersicht",
+          "to": "/dashboard/manual?section=overview-race-world"
+        }
+      ]
     }
   ]
 }

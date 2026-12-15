@@ -145,6 +145,149 @@
           "to": "/dashboard/manual?section=stage-plan-deep"
         }
       ]
+    },
+    {
+      "id": "coins",
+      "category": "Coins e account",
+      "title": "Coins — Saldo dell'account, ricompense e servizi facoltativi",
+      "subtitle": "Tieni distinta la valuta dell'account dalla liquidità del club.",
+      "overview": "I Coins appartengono all'account utente. La liquidità del club serve a pagare stipendi, trasferimenti, attrezzatura e infrastrutture. La pagina Premium e fatturazione presenta attualmente il gioco di base come gratuito; Coins e Premium sono servizi facoltativi, non requisiti per ottenere normali risultati di gara.",
+      "facts": [
+        {
+          "label": "Offerta di benvenuto",
+          "value": "20 Coins e una prova Premium di 7 giorni reali per i nuovi account registrati idonei, come indicato"
+        },
+        {
+          "label": "Ricompense per gli inviti",
+          "value": "2 Coins dopo 3 giorni reali distinti di attività; 40 Coins per la prima conversione a pagamento idonea"
+        },
+        {
+          "label": "Sfida di voto",
+          "value": "10 Coins per ogni ciclo completo di 7 giorni; 45 Coins complessivi e Premium limitato per 30 giorni consecutivi completati"
+        }
+      ],
+      "details": [
+        "Controlla il saldo dei Coins nel pannello e in Premium e fatturazione. Usa Finanze per il saldo separato del club. Un saldo positivo di Coins non copre automaticamente una carenza di liquidità del club.",
+        "La gestione ordinaria del club, le gare, l'allenamento, i trasferimenti, le finanze, l'attrezzatura e le infrastrutture fanno parte del gioco gratuito. Nello storico dei Coins possono comparire vecchie descrizioni di addebiti giornalieri. Non dedurne l'esistenza di un costo ricorrente per giocare; verifica le condizioni attuali dell'account e dei servizi.",
+        "I Coins possono essere usati per servizi facoltativi come scouting aggiuntivo, inserimenti nella lista osservati, accesso ai replay quando a pagamento, sblocchi permanenti di capacità, contributi alle associazioni e programmi di sviluppo con Premium a pagamento. Controlla prezzo e requisiti prima di confermare; alcuni servizi richiedono anche Premium a pagamento oltre ai Coins.",
+        "Pacchetti Coins mostra gli acquisti disponibili e i prezzi in denaro reale. Confronta la quantità del pacchetto e il prezzo per Coin invece di presumere che serva un pacchetto maggiore. Puoi giocare al gioco di base senza comprarne uno.",
+        "Apri lo storico delle transazioni Coins per consultare acquisti, accrediti, ricompense e spese. Considera il saldo realmente accreditato, non una ricompensa stimata o una schermata di pagamento riuscito. Lo storico attuale mostra fino a 20 transazioni per pagina.",
+        "Gli account registrati idonei possono ottenere ricompense tramite inviti, servizi compatibili per guadagnare Coins e la sfida di voto della community. Sono attività facoltative. Un account ospite di prova non è idoneo al sistema di ricompense di voto con autenticazione.",
+        "Uno sblocco permanente con Coins è diverso dall'accesso temporaneo tramite Premium. Leggi l'offerta prima di spendere: una prova o un accesso limitato ottenuto come ricompensa non annulla automaticamente il costo dello sblocco permanente né soddisfa necessariamente i requisiti del Premium a pagamento.",
+        "I Coins sono risorse dell'account, non entrate del club. La liquidazione o il riavvio di una squadra non equivale alla chiusura dell'account utente. Esamina separatamente le azioni irreversibili relative ad account e squadra prima di confermare."
+      ],
+      "tips": [
+        "Controlla lo storico prima di segnalare una ricompensa mancante; non ripetere un acquisto soltanto perché la conferma del pagamento è ancora in elaborazione.",
+        "Spendi Coins per funzioni che intendi effettivamente utilizzare."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Apri Premium e fatturazione",
+          "to": "/dashboard/pro-packages"
+        },
+        {
+          "label": "Apri Invita amici",
+          "to": "/dashboard/invite-friends"
+        },
+        {
+          "label": "Premium e abbonamenti",
+          "to": "/dashboard/manual?section=pro-packages-deep"
+        },
+        {
+          "label": "Accesso ospite",
+          "to": "/dashboard/manual?section=public-home-beta"
+        },
+        {
+          "label": "Finanze del club",
+          "to": "/dashboard/manual?section=finance"
+        }
+      ]
+    },
+    {
+      "id": "club-identity",
+      "category": "Identità del club",
+      "title": "Identità del club, logo e maglia",
+      "subtitle": "Nome, colori, logo, maglia e limitazioni legate ai diritti di denominazione.",
+      "overview": "L'identità del club comprende nome, colori, logo e maglia. Si gestisce in Personalizza squadra, ma i contratti di sponsorizzazione con diritti di denominazione possono bloccare o modificare temporaneamente alcuni elementi pubblici.",
+      "facts": [
+        {
+          "label": "Formati del logo",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Dimensione massima del logo",
+          "value": "0,5 MB"
+        },
+        {
+          "label": "Formati della maglia",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Dimensione massima della maglia",
+          "value": "1 MB e massimo 512 × 512 px"
+        },
+        {
+          "label": "Memorizzazione del logo",
+          "value": "I loghi caricati vengono convertiti in PNG"
+        }
+      ],
+      "details": [
+        "Salva le modifiche in Personalizza squadra. Un contratto per i diritti di denominazione può limitare le modifiche al nome del club o cambiare il nome visualizzato durante la stagione.",
+        "Scegli un formato immagine supportato e rispetta il limite di dimensione del file. Il gioco converte i loghi caricati in PNG.",
+        "Rimuovere un logo ripristina un logo base generato con i colori della squadra, invece di lasciare il club senza logo.",
+        "Scegli una maglia da casa tra i modelli disponibili, oppure usa un URL immagine o carica un file quando l'opzione scelta lo permette. Se non possiedi una divisa personalizzata, è disponibile una maglia predefinita.",
+        "Uno sponsor con diritti di denominazione di solito paga di più, ma modifica temporaneamente il nome visualizzato della squadra durante la stagione. Il nome originale torna all'inizio della stagione successiva."
+      ],
+      "tips": [
+        "Usa loghi chiari e riconoscibili anche in formato ridotto.",
+        "Non accettare diritti di denominazione soltanto per denaro; considera gli effetti sull'identità del club."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Personalizza squadra",
+          "to": "/dashboard/customize-team"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "category": "Pannello di controllo",
+      "title": "Panoramica — La tua routine quotidiana",
+      "subtitle": "Cosa controllare per primo quando accedi.",
+      "overview": "La Panoramica mostra cosa è cambiato nel club dall'ultima visita. Non devi aprire tutti i menu ogni giorno. Occupati prima delle attività che richiedono attenzione e poi dei programmi a lungo termine.",
+      "details": [
+        "Consulta Stato del club e Team Copilot. Team Copilot mostra i promemoria principali, come un corridore indisposto, un contratto in scadenza, un problema di gara o di attrezzatura oppure il morale basso. Apri la pagina relativa per tutti i dettagli. Un messaggio senza avvisi indica che non è stato rilevato alcun promemoria attuale, non che tutti i futuri piani gara siano completi.",
+        "Controlla il calendario imminente per individuare il prossimo impegno, quindi apri Preparazione gara per le attività che richiedono una formazione o un piano di tappa. La guida alle informazioni di gara spiega la differenza tra calendario imminente e prossima gara della squadra.",
+        "Controlla le notifiche e i messaggi non letti nella posta in arrivo. Le notifiche contengono eventi e avvisi del gioco, mentre nella posta trovi le conversazioni. Gestisci scadenze e disponibilità dei corridori prima degli acquisti facoltativi.",
+        "Esamina l'ultima gara della squadra prima di pianificare la prossima formazione. Se gli stessi corridori gareggiano di nuovo a breve, usa Rosa e Allenamento per decidere se farli riposare o cambiare la selezione.",
+        "Controlla le finanze prima di impegnarti in una nuova spesa. La salute finanziaria confronta le entrate operative con le uscite, non solo il saldo del conto. Apri Finanze se la liquidità diminuisce o si avvicina un pagamento importante.",
+        "Infine, controlla le operazioni in corso. Per esempio, se aspetti la riparazione di un articolo o la conclusione di un'attività del club, consulta la pagina relativa anziché avviare nuovamente lo stesso lavoro."
+      ],
+      "tips": [
+        "Esempio: se un piano di tappa scade stasera e un corridore è stanco, decidi prima la formazione. Un trasferimento senza scadenza immediata può aspettare."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Apri Panoramica",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Apri Notifiche",
+          "to": "/dashboard/notifications"
+        },
+        {
+          "label": "Apri Preparazione gara",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Pannelli della Panoramica e consulenza del personale",
+          "to": "/dashboard/manual?section=overview-deep"
+        },
+        {
+          "label": "Informazioni sulle gare nella Panoramica",
+          "to": "/dashboard/manual?section=overview-race-world"
+        }
+      ]
     }
   ]
 }

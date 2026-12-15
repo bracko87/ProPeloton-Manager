@@ -145,6 +145,149 @@
           "to": "/dashboard/manual?section=stage-plan-deep"
         }
       ]
+    },
+    {
+      "id": "coins",
+      "category": "Coins et compte",
+      "title": "Coins — Solde du compte, récompenses et services facultatifs",
+      "subtitle": "Distinguez la monnaie du compte de la trésorerie du club.",
+      "overview": "Les Coins appartiennent au compte utilisateur. La trésorerie du club sert à payer les salaires, les transferts, le matériel et les infrastructures. La page Premium et facturation présente actuellement le jeu de base comme gratuit ; les Coins et Premium sont des services facultatifs, et non une condition pour obtenir des résultats ordinaires en course.",
+      "facts": [
+        {
+          "label": "Offre de bienvenue",
+          "value": "20 Coins et un essai Premium de 7 jours réels pour les nouveaux comptes inscrits éligibles, selon les conditions affichées"
+        },
+        {
+          "label": "Récompenses de parrainage",
+          "value": "2 Coins après 3 jours réels distincts d'activité ; 40 Coins pour la première conversion payante éligible"
+        },
+        {
+          "label": "Défi de vote",
+          "value": "10 Coins par cycle complet de 7 jours ; 45 Coins au total et un accès Premium limité pour 30 jours consécutifs complétés"
+        }
+      ],
+      "details": [
+        "Consultez le solde de Coins dans le tableau de bord et dans Premium et facturation. La rubrique Finances affiche séparément la trésorerie du club. Un solde positif de Coins ne suffit pas à combler un manque de trésorerie du club.",
+        "La gestion courante du club, les courses, l'entraînement, les transferts, les finances, l'équipement et les infrastructures font partie du jeu gratuit. D'anciennes mentions de frais quotidiens peuvent apparaître dans l'historique des Coins. N'en déduisez pas l'existence de frais récurrents ; vérifiez les conditions actuelles du compte et des services.",
+        "Les Coins peuvent servir à des prestations facultatives : observations supplémentaires, ajouts à la liste de suivi, accès aux replays payants le cas échéant, déblocages permanents de capacité, contributions aux associations et programmes de développement réservés à Premium payant. Vérifiez le prix et les conditions avant de confirmer ; certaines prestations exigent un abonnement Premium payant en plus des Coins.",
+        "La rubrique des packs de Coins affiche les achats disponibles et leurs prix en argent réel. Comparez le nombre de Coins et le prix unitaire au lieu de supposer qu'il vous faut un gros pack. Vous pouvez jouer au jeu de base sans acheter de pack.",
+        "Ouvrez l'historique des transactions de Coins pour consulter les achats, crédits, récompenses et dépenses. Fiez-vous au solde effectivement crédité, et non à une estimation ou à une confirmation de paiement. L'historique affiche actuellement jusqu'à 20 transactions par page.",
+        "Les comptes inscrits éligibles peuvent obtenir des récompenses grâce au parrainage, aux services compatibles permettant de gagner des Coins et au défi de vote communautaire. Ces activités sont facultatives. Un compte invité de test n'est pas éligible au processus de récompense par vote avec authentification.",
+        "Un déblocage permanent avec des Coins est différent d'un accès temporaire via Premium. Lisez l'offre avant de dépenser : un essai ou un accès limité obtenu en récompense ne dispense pas automatiquement de payer un déblocage permanent et ne répond pas forcément aux conditions de Premium payant.",
+        "Les Coins sont des avoirs du compte et non des revenus du club. La liquidation ou le redémarrage d'une équipe ne correspond pas à la fermeture du compte utilisateur. Examinez séparément les actions irréversibles sur le compte et l'équipe avant de confirmer."
+      ],
+      "tips": [
+        "Consultez l'historique avant de signaler une récompense manquante ; ne renouvelez pas un achat uniquement parce que la confirmation du paiement est encore en cours.",
+        "Dépensez vos Coins pour les fonctionnalités que vous comptez réellement utiliser."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Ouvrir Premium et facturation",
+          "to": "/dashboard/pro-packages"
+        },
+        {
+          "label": "Ouvrir Inviter des amis",
+          "to": "/dashboard/invite-friends"
+        },
+        {
+          "label": "Premium et abonnements",
+          "to": "/dashboard/manual?section=pro-packages-deep"
+        },
+        {
+          "label": "Accès invité",
+          "to": "/dashboard/manual?section=public-home-beta"
+        },
+        {
+          "label": "Finances du club",
+          "to": "/dashboard/manual?section=finance"
+        }
+      ]
+    },
+    {
+      "id": "club-identity",
+      "category": "Identité du club",
+      "title": "Identité visuelle du club, logo et maillot",
+      "subtitle": "Nom, couleurs, logo, maillot et restrictions liées aux droits de dénomination.",
+      "overview": "L'identité du club comprend son nom, ses couleurs, son logo et son maillot. Elle se gère dans Personnaliser l'équipe, mais un contrat de sponsoring avec droits de dénomination peut temporairement bloquer ou modifier certains éléments publics.",
+      "facts": [
+        {
+          "label": "Formats de logo",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Taille maximale du logo",
+          "value": "0,5 Mo"
+        },
+        {
+          "label": "Formats de maillot",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Taille maximale du maillot",
+          "value": "1 Mo et 512 × 512 px au maximum"
+        },
+        {
+          "label": "Stockage du logo",
+          "value": "Les logos importés sont convertis en PNG"
+        }
+      ],
+      "details": [
+        "Enregistrez les modifications dans Personnaliser l'équipe. Un contrat de droits de dénomination peut limiter les changements du nom du club ou modifier le nom affiché pendant la saison.",
+        "Choisissez un format d'image compatible et respectez la limite de taille. Le jeu convertit les logos importés en PNG.",
+        "La suppression d'un logo rétablit un logo de base généré aux couleurs de l'équipe, plutôt que de laisser le club sans logo.",
+        "Choisissez un maillot domicile parmi les modèles disponibles ou utilisez une URL d'image ou un fichier importé si l'option le permet. Un maillot par défaut est disponible en l'absence de tenue personnalisée.",
+        "Un sponsor bénéficiant des droits de dénomination paie généralement davantage, mais modifie temporairement le nom affiché de l'équipe pendant la saison. Le nom d'origine revient au début de la saison suivante."
+      ],
+      "tips": [
+        "Utilisez un logo lisible même en petite taille.",
+        "N'acceptez pas des droits de dénomination uniquement pour l'argent ; prenez en compte leurs effets sur l'identité."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Personnaliser l'équipe",
+          "to": "/dashboard/customize-team"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "category": "Tableau de bord",
+      "title": "Vue d'ensemble — Votre routine quotidienne",
+      "subtitle": "Les points à vérifier en premier lors de votre connexion.",
+      "overview": "La Vue d'ensemble permet de voir ce qui a changé dans votre club depuis votre dernière visite. Il n'est pas nécessaire de parcourir tous les menus chaque jour. Traitez les éléments qui nécessitent votre attention, puis travaillez sur vos projets à long terme.",
+      "details": [
+        "Consultez État du club et Team Copilot. Team Copilot présente les rappels essentiels : coureur souffrant, contrat arrivant à échéance, problème de course ou de matériel, moral faible. Ouvrez la page concernée pour obtenir tous les détails. L'absence d'alerte signifie qu'aucun rappel actuel n'a été détecté, et non que tous les futurs plans de course sont terminés.",
+        "Vérifiez le calendrier à venir pour connaître votre prochain engagement, puis ouvrez Préparation de course pour traiter les éléments nécessitant une sélection ou un plan d'étape. Le guide des informations de course explique la différence entre le calendrier à venir et la prochaine course de l'équipe.",
+        "Consultez les notifications et les messages non lus. Les notifications contiennent des événements du jeu et des avertissements ; la messagerie contient les conversations. Occupez-vous des échéances et de la disponibilité des coureurs avant les achats facultatifs.",
+        "Examinez la dernière course de l'équipe avant de préparer la prochaine sélection. Si les mêmes coureurs reprennent bientôt la compétition, utilisez Effectif et Entraînement pour décider s'ils doivent se reposer ou être remplacés.",
+        "Vérifiez vos finances avant d'engager une nouvelle dépense. La santé financière compare les recettes d'exploitation aux dépenses, et pas seulement le solde du compte. Ouvrez Finances si le solde diminue ou si un paiement important approche.",
+        "Enfin, examinez les opérations en cours. Par exemple, si vous attendez la réparation d'un article ou la fin d'une activité du club, consultez la page concernée au lieu de lancer une seconde fois la même opération."
+      ],
+      "tips": [
+        "Exemple : si un plan d'étape doit être terminé ce soir et qu'un coureur est fatigué, décidez d'abord de la sélection. Un transfert sans échéance immédiate peut attendre."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Ouvrir la Vue d'ensemble",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Ouvrir les notifications",
+          "to": "/dashboard/notifications"
+        },
+        {
+          "label": "Ouvrir la préparation de course",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Panneaux de la Vue d'ensemble et conseils du personnel",
+          "to": "/dashboard/manual?section=overview-deep"
+        },
+        {
+          "label": "Informations de course dans la Vue d'ensemble",
+          "to": "/dashboard/manual?section=overview-race-world"
+        }
+      ]
     }
   ]
 }

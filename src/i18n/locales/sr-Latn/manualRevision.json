@@ -145,6 +145,149 @@
           "to": "/dashboard/manual?section=stage-plan-deep"
         }
       ]
+    },
+    {
+      "id": "coins",
+      "category": "Coins i nalog",
+      "title": "Coins — Stanje naloga, nagrade i neobavezne usluge",
+      "subtitle": "Razlikuj valutu korisničkog naloga od novca kluba.",
+      "overview": "Coins pripadaju korisničkom nalogu. Novcem kluba plaćaju se plate, transferi, oprema i infrastruktura. Na trenutnoj stranici Premium i naplata osnovna igra opisana je kao besplatna; Coins i Premium su neobavezne usluge, a ne uslov za ostvarivanje uobičajenih rezultata trka.",
+      "facts": [
+        {
+          "label": "Ponuda dobrodošlice",
+          "value": "20 Coins i probni Premium od 7 stvarnih dana za nove registrovane naloge koji ispunjavaju uslove, prema prikazanoj ponudi"
+        },
+        {
+          "label": "Nagrade za preporuke",
+          "value": "2 Coins nakon 3 različita stvarna dana aktivnosti; 40 Coins za prvi prelazak na plaćenu uslugu koji ispunjava uslove"
+        },
+        {
+          "label": "Izazov glasanja",
+          "value": "10 Coins po završenom ciklusu od 7 dana; ukupno 45 Coins i ograničeni Premium za 30 uzastopnih završenih dana"
+        }
+      ],
+      "details": [
+        "Proveri stanje Coins na kontrolnoj tabli i stranici Premium i naplata. U Finansijama se prikazuje odvojeno stanje novca kluba. Pozitivno stanje Coins samo po sebi ne pokriva nedostatak novca kluba.",
+        "Redovno upravljanje klubom, trke, trening, transferi, finansije, oprema i infrastruktura deo su besplatne osnovne igre. U starijim transakcijama Coins mogu da se pojave nazivi dnevnih naknada. Nemoj iz njih zaključiti da postoji redovna naknada za igranje; proveri trenutne uslove naloga i usluga.",
+        "Coins možeš da koristiš za neobavezne usluge poput dodatnog skautinga, unosa na listu praćenja, pristupa snimcima trka kada se naplaćuju, trajnog otključavanja kapaciteta, doprinosa savezu i razvojnih programa sa plaćenim Premiumom. Pre potvrde proveri cenu i uslove; neke usluge uz Coins zahtevaju i plaćeni Premium.",
+        "Paketi Coins prikazuju dostupne kupovine i cene u stvarnom novcu. Uporedi veličinu paketa i cenu po Coinu umesto da pretpostaviš da ti treba veći paket. Osnovnu igru možeš igrati bez kupovine paketa.",
+        "Otvori istoriju transakcija Coins radi pregleda kupovina, dodela, nagrada i potrošnje. Osloni se na stvarno knjiženo stanje, a ne procenjenu nagradu ili potvrdu uspešnog plaćanja. Istorija trenutno prikazuje do 20 transakcija po stranici.",
+        "Registrovani nalozi koji ispunjavaju uslove mogu da dobiju nagrade putem preporuka, podržanih usluga za sticanje Coins i izazova glasanja zajednice. Sve je neobavezno. Gostujući probni nalog ne ispunjava uslove za postupak dodele nagrada za glasanje prijavljenim korisnicima.",
+        "Trajno otključavanje pomoću Coins nije isto što i privremeni pristup putem Premiuma. Pročitaj ponudu pre trošenja; probni ili ograničeni nagradni pristup ne ukida automatski cenu trajnog otključavanja niti nužno ispunjava uslov plaćenog Premiuma.",
+        "Coins su imovina korisničkog naloga, a ne prihod kluba. Likvidacija ili ponovno pokretanje tima nije isto što i zatvaranje korisničkog naloga. Pre potvrde odvojeno razmotri nepovratne radnje vezane za nalog i tim."
+      ],
+      "tips": [
+        "Proveri istoriju transakcija pre prijave nagrade koja nedostaje; ne ponavljaj kupovinu samo zato što je potvrda plaćanja još u obradi.",
+        "Troši Coins na funkcije koje stvarno nameravaš da koristiš."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Otvori Premium i naplatu",
+          "to": "/dashboard/pro-packages"
+        },
+        {
+          "label": "Otvori Pozovi prijatelje",
+          "to": "/dashboard/invite-friends"
+        },
+        {
+          "label": "Premium i pretplate",
+          "to": "/dashboard/manual?section=pro-packages-deep"
+        },
+        {
+          "label": "Gostujući pristup",
+          "to": "/dashboard/manual?section=public-home-beta"
+        },
+        {
+          "label": "Finansije kluba",
+          "to": "/dashboard/manual?section=finance"
+        }
+      ]
+    },
+    {
+      "id": "club-identity",
+      "category": "Identitet kluba",
+      "title": "Identitet kluba, logo i dres",
+      "subtitle": "Naziv, boje, logo, dres i ograničenja zbog prava na naziv.",
+      "overview": "Identitet kluba obuhvata naziv, boje, logo i dres. Upravljaš njime u odeljku Prilagodi tim, ali sponzorski ugovori o pravima na naziv mogu privremeno da zaključaju ili promene delove javnog prikaza.",
+      "facts": [
+        {
+          "label": "Formati logotipa",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Najveća veličina logotipa",
+          "value": "0,5 MB"
+        },
+        {
+          "label": "Formati dresa",
+          "value": "JPG, PNG, WEBP"
+        },
+        {
+          "label": "Najveća veličina dresa",
+          "value": "1 MB i najviše 512 × 512 px"
+        },
+        {
+          "label": "Čuvanje logotipa",
+          "value": "Otpremljeni logotipi pretvaraju se u PNG"
+        }
+      ],
+      "details": [
+        "Sačuvaj promene u odeljku Prilagodi tim. Sponzorski ugovor o pravima na naziv može da ograniči izmene naziva kluba ili promeni prikazani naziv tokom sezone.",
+        "Izaberi podržani format slike i poštuj ograničenje veličine datoteke. Igra pretvara otpremljene logotipe u PNG.",
+        "Uklanjanjem logotipa vraća se generisani osnovni logo u bojama tima, umesto da klub ostane bez logotipa.",
+        "Izaberi domaći dres među dostupnim dizajnima ili koristi URL slike odnosno otpremi datoteku ako izabrana opcija to podržava. Ako nemaš sopstveni dres, dostupan je podrazumevani.",
+        "Sponzor sa pravima na naziv obično plaća više, ali privremeno menja prikazani naziv tima tokom sezone. Prvobitni naziv vraća se početkom sledeće sezone."
+      ],
+      "tips": [
+        "Koristi jasne logotipe prepoznatljive i u malim dimenzijama.",
+        "Ne prihvataj prava na naziv samo zbog novca; uzmi u obzir uticaj na identitet."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Prilagodi tim",
+          "to": "/dashboard/customize-team"
+        }
+      ]
+    },
+    {
+      "id": "overview",
+      "category": "Kontrolna tabla",
+      "title": "Pregled — Tvoja svakodnevna rutina",
+      "subtitle": "Šta prvo proveriti nakon prijave.",
+      "overview": "Pregled pokazuje šta se u klubu promenilo od poslednje posete. Ne moraš svaki dan da otvaraš sve menije. Najpre reši stavke koje zahtevaju pažnju, a zatim radi na dugoročnim planovima.",
+      "details": [
+        "Pročitaj Status kluba i Team Copilot. Team Copilot prikazuje važne podsetnike, na primer bolesnog vozača, ugovor pred istekom, problem sa trkom ili opremom ili nizak moral. Otvori odgovarajuću stranicu za sve detalje. Poruka bez upozorenja znači da trenutno nije pronađen podsetnik, a ne da su svi budući planovi trka završeni.",
+        "Proveri predstojeći raspored za sledeću obavezu, pa otvori Pripremu trke za sve što zahteva sastav ili plan etape. Vodič za informacije o trkama objašnjava razliku između predstojećeg rasporeda i sledeće trke tima.",
+        "Proveri nepročitana obaveštenja i poruke u sandučetu. Obaveštenja obuhvataju događaje u igri i upozorenja, dok sanduče sadrži razgovore. Reši rokove i raspoloživost vozača pre neobaveznih kupovina.",
+        "Pregledaj poslednju trku tima pre planiranja sledećeg sastava. Ako isti vozači uskoro ponovo nastupaju, pomoću Tima i Treninga odluči da li im je potreban odmor ili promena sastava.",
+        "Proveri finansije pre preuzimanja novog troška. Pokazatelj finansijskog zdravlja upoređuje poslovne prihode i troškove, a ne samo stanje računa. Otvori Finansije ako se stanje smanjuje ili se približava veliko plaćanje.",
+        "Na kraju proveri aktivne poslove. Na primer, ako čekaš popravku opreme ili završetak klupske aktivnosti, proveri odgovarajuću stranicu umesto da ponovo pokreneš isti posao."
+      ],
+      "tips": [
+        "Primer: ako plan etape dospeva večeras, a vozač je umoran, najpre odluči o sastavu. Transfer bez neposrednog roka može da sačeka."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Otvori Pregled",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Otvori Obaveštenja",
+          "to": "/dashboard/notifications"
+        },
+        {
+          "label": "Otvori Pripremu trke",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Delovi Pregleda i savetovanje osoblja",
+          "to": "/dashboard/manual?section=overview-deep"
+        },
+        {
+          "label": "Informacije o trkama na Pregledu",
+          "to": "/dashboard/manual?section=overview-race-world"
+        }
+      ]
     }
   ]
 }
