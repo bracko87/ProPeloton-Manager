@@ -341,6 +341,10 @@ begin
     v_registration_result:=public.submit_race_application_pre_uwt_policy_v1(p_race_id,v_club_id);
     if coalesce((v_registration_result->>'success')::boolean,false) then
       perform private.registration_v2_review_one(p_race_id);
+      -- Return the actual resulting state if the late application was declined.
+      select v_registration_result || jsonb_build_object('status',e.status,'decision_reason',e.decision_reason)
+      into v_registration_result
+      from public.race_team_entries e where e.race_id=p_race_id and e.club_id=v_club_id;
     end if;
     return v_registration_result;
   end if;
@@ -2236,9 +2240,8 @@ begin
     v_v2_lock := public.get_exact_rider_submission_deadline_game_at_v1(p_race_id);
     v_v2_start := private.registration_v2_stage1_at(p_race_id);
     v_v2_finalizer := coalesce(current_setting('request.jwt.claim.role',true),'') = 'service_role'
-      AND auth.uid() IS NULL AND v_v2_now >= v_v2_lock AND v_v2_now < v_v2_start;
-    v_v2_window_closed := v_v2_now IS NULL OR v_v2_lock IS NULL OR v_v2_start IS NULL
-      OR (v_v2_now >= v_v2_lock AND NOT coalesce(v_v2_finalizer,false));
+      AND auth.uid() IS NULL;
+    v_v2_window_closed := private.registration_v2_quote_closed(v_v2_now,v_v2_lock,v_v2_start,v_v2_finalizer);
     v_setup_opens_on := v_today;
   else
     v_setup_opens_on := v_race_start - 15;
