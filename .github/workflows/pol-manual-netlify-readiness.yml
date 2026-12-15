@@ -20,10 +20,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD:src/pages/dashboard/Manual.tsx)" = "0f6320c370024bc5fde8de66e03899200c7e2128"
+          test "$(git rev-parse HEAD:src/pages/dashboard/Manual.tsx)" = "de0488a5688dcae1e08bd666a95ea7fe65477077"
           test "$(git rev-parse HEAD:src/pages/dashboard/manualEnglishRevision.ts)" = "2a0d1c87db96f42bee2b31052ae583c6f57c898a"
           test "$(git rev-parse HEAD:src/pages/dashboard/RaceDetailPage.tsx)" = "8d6f60b565ebab81c59906eba72077812baffda9"
-          git diff --exit-code 35b9465ed187473eec6a548310dbde51e5e22805 HEAD -- src/universal-race-engine supabase src/components/layout
+          git diff --exit-code 35b9465ed187473eec6a548310dbde51e5e22805 HEAD -- src/universal-race-engine supabase src/components/layout src/components/auth src/pages/Login.tsx scripts/build.mjs netlify.toml
       - run: npm ci --no-audit --no-fund
       - name: Load TypeScript manual and validate section links
         shell: bash
@@ -40,6 +40,27 @@ jobs:
           console.log(JSON.stringify({sections:sections.length,relatedLinks:links.length,internalSectionLinks:targets.length,missing},null,2))
           assert.deepEqual(missing,[],'Invalid section links')
           JS
+      - name: Verify reading layout preserves English content and legacy localization
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import {execFileSync} from 'node:child_process'
+          const path='src/pages/dashboard/Manual.tsx'
+          const original=execFileSync('git',['show','46bd0a86d6351070328b2faab7840ae93de8bfc4:'+path],{encoding:'utf8'})
+          const changed=fs.readFileSync(path,'utf8')
+          const start=original.indexOf('                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">',original.indexOf('{isOpen ? ('))
+          const end=original.indexOf('                    {section.relatedLinks &&',start)
+          assert.ok(start>=0&&end>start)
+          assert.ok(changed.includes(original.slice(start,end)),'Legacy layout changed')
+          assert.ok(changed.startsWith(original.slice(0,start))&&changed.endsWith(original.slice(end)),'Unrelated manual code changed')
+          const reading=changed.slice(changed.indexOf('data-manual-layout="reading"'),changed.indexOf(original.slice(start,end)))
+          assert.ok(reading.includes('section.overview')&&reading.includes('section.facts.map')&&reading.includes('section.details.map')&&reading.includes('section.tips.map'))
+          assert.ok(!reading.includes("t('ui.rule'")&&!reading.includes('getLocalizedExpandedDetailExplanation'))
+          console.log('English reading layout and unchanged legacy layout verified')
+          JS
+          node --test tests/saturnAuthCaptchaCompatibility.test.mjs tests/saturnGuestCaptchaAbuseGate.test.mjs
       - name: Exact Netlify production build without deployment
         shell: bash
         run: |
