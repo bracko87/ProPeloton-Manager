@@ -107,6 +107,8 @@ jobs:
           dom.window.close()
           console.log('MANUAL_RENDER_PASS: actual English content, seven paragraphs, no RULE labels, preview marker and contrast')
           JS
+      - name: Fast Purchase stage stock integration (synthetic stock only)
+        run: node --test tests/stageStockFastPurchase.test.mjs tests/stageStockFastPurchaseUi.test.mjs
       - name: Verify isolated localhost serves new preview bundle
         shell: bash
         run: |
