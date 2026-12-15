@@ -476,7 +476,45 @@ export function formatRegistrationGameTime(value: unknown, language?: string): s
   const [,y,m,d,h,minute] = match;
   return registrationLabels(language).season + ' ' + (Number(y)-1999) + ' · ' + d + '.' + m + '.' + (h !== undefined ? ' · ' + h + ':' + minute : '');
 }
+const mixedRuleCopy: Record<RegistrationLocale, readonly [string, string]> = {
+  "en": [
+    "Race registration deadlines",
+    "Check each race in the calendar for its published application, final selection and rider-lock deadlines. Existing and early-January exceptions may retain different dates."
+  ],
+  "sr-Latn": [
+    "Rokovi za prijavu na trke",
+    "U kalendaru proveri objavljene rokove za prijavu, konačan izbor ekipa i zaključavanje sastava za svaku trku. Postojeće trke i izuzeci početkom januara mogu imati drugačije rokove."
+  ],
+  "de": [
+    "Fristen für Rennanmeldungen",
+    "Prüfe für jedes Rennen im Kalender die veröffentlichten Fristen für Anmeldung, endgültige Teamauswahl und Kaderfixierung. Bestehende Rennen und Ausnahmen Anfang Januar können andere Fristen haben."
+  ],
+  "hr": [
+    "Rokovi za prijavu na utrke",
+    "U kalendaru provjeri objavljene rokove za prijavu, konačan odabir ekipa i zaključavanje sastava za svaku utrku. Postojeće utrke i iznimke početkom siječnja mogu imati drukčije rokove."
+  ],
+  "es": [
+    "Plazos de inscripción en carreras",
+    "Consulta en el calendario los plazos publicados de inscripción, selección definitiva de equipos y bloqueo de corredores de cada carrera. Las excepciones existentes y de principios de enero pueden tener fechas distintas."
+  ],
+  "it": [
+    "Scadenze di iscrizione alle gare",
+    "Consulta nel calendario le scadenze pubblicate per iscrizione, selezione definitiva delle squadre e blocco dei corridori di ogni gara. Le gare già esistenti e le eccezioni di inizio gennaio possono avere date diverse."
+  ],
+  "fr": [
+    "Dates limites d'inscription aux courses",
+    "Consulte dans le calendrier les dates limites publiées pour l'inscription, la sélection définitive des équipes et le verrouillage des coureurs de chaque course. Les courses existantes et les exceptions de début janvier peuvent avoir des dates différentes."
+  ],
+  "ru": [
+    "Сроки регистрации на гонки",
+    "Проверь в календаре опубликованные сроки подачи заявок, окончательного отбора команд и блокировки состава для каждой гонки. Для существующих гонок и исключений начала января могут действовать другие сроки."
+  ]
+};
 export function registrationNotificationPresentation(payload: Record<string, unknown>, language?: string) {
+  if (payload.registration_event_v2 === 'mixed_rule_change') {
+    const [title, message] = mixedRuleCopy[registrationLocale(language)];
+    return { title, message, image: artworkBase + registrationEventImages.window_open };
+  }
   const event = String(payload.registration_event_v2 ?? '') as RegistrationEvent;
   if (!Object.prototype.hasOwnProperty.call(registrationCopy.en.events,event)) return null;
   const copy = registrationCopy[registrationLocale(language)].events[event];
