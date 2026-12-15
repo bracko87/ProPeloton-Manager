@@ -60,6 +60,18 @@ if errors:
     error = errors[0]
     kind = next((name for name, pattern in categories if re.search(pattern, error, re.I)), "unclassified")
     print("Safe diagnostic category:", kind)
+    if kind == "missing_role":
+        # These names were already captured in the read-only inventory and
+        # are explicitly provisioned by the credential-free preflight.
+        known_roles = {"anon","authenticated","authenticator","dashboard_user","pgbouncer","postgres","service_role","supabase_admin","supabase_auth_admin","supabase_etl_admin","supabase_functions_admin","supabase_privileged_role","supabase_read_only_user","supabase_realtime_admin","supabase_replication_admin","supabase_storage_admin","v4_historical_research_login","v4_historical_research_reader","v4_live_shadow_read_login"}
+        missing = re.search(r'role "([^"]+)" does not exist', error, re.I)
+        if missing:
+            role = missing.group(1)
+            if role in known_roles:
+                print("Missing inventoried role:", role)
+            else:
+                import hashlib
+                print("Missing role outside current inventory (SHA-256):", hashlib.sha256(role.encode()).hexdigest())
     source = re.search(r'psql:[^:]*:(\d+):', error)
     if source: print("SQL line:", int(source.group(1)))
 else:
@@ -78,6 +90,13 @@ if ! docker exec "$name" pg_restore -U supabase_admin -d registration_v2_rehears
 fi
 docker exec "$name" rm -f /tmp/registration-schema.dump
 echo 'PASS: full schema-only archive restored into isolated database.'
+# Check the critical production security boundary in the restored schema.
+# Never alter the restored ACLs to make these checks pass.
+if ! docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select not has_schema_privilege('service_role','private','USAGE') and not has_schema_privilege('authenticated','private','USAGE') and not has_schema_privilege('anon','private','USAGE') and has_schema_privilege('postgres','private','USAGE');" >"$tmp/restored-acl" 2>&1 || ! grep -qx t "$tmp/restored-acl"; then
+  echo 'Restored private-schema ACLs differ from the verified production boundary.' >&2
+  exit 1
+fi
+echo 'PASS: restored private schema preserves production security boundary.'
 # Route the existing local-only rehearsal script's psql through docker exec.
 # Its hard-coded 127.0.0.1 then refers to the isolated container, not production.
 mkdir -p "$tmp/bin"
