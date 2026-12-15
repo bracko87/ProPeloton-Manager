@@ -37,3 +37,15 @@ jobs:
         run: |
           createdb -h localhost -U postgres training_integration
           psql -h localhost -U postgres -d training_integration -v ON_ERROR_STOP=1 -f scripts/training-regression/integration.sql
+      - name: Set up Supabase CLI for migration filename
+        uses: supabase/setup-cli@v1
+        with:
+          version: 2.95.4
+      - name: Generate migration filename locally without a hosted connection
+        run: |
+          mkdir -p "$RUNNER_TEMP/trn-migration"
+          cd "$RUNNER_TEMP/trn-migration"
+          supabase init
+          supabase migration new trn_001_002_training_recovery_specialist_focus_v1
+          printf 'TRN_MIGRATION_PATH='
+          find supabase/migrations -maxdepth 1 -name '*trn_001_002_training_recovery_specialist_focus_v1.sql' -print
