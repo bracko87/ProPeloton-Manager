@@ -1,0 +1,65 @@
+name: Registration v2 disposable PostgreSQL checks (no deploy)
+
+on:
+  pull_request:
+    paths:
+      - 'docs/race-registration-24h/**'
+      - 'src/lib/raceRegistrationPolicyV2.mjs'
+      - 'tests/raceRegistrationPolicyV2.test.mjs'
+      - '.github/workflows/registration-v2-disposable.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17.6
+        env:
+          POSTGRES_USER: fixture
+          POSTGRES_PASSWORD: fixture-only-local
+          POSTGRES_DB: registration_fixture
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U fixture -d registration_fixture"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: fixture
+      PGPASSWORD: fixture-only-local
+      PGDATABASE: registration_fixture
+      PGPORT: ${{ job.services.postgres.ports[5432] }}
+      PGCONNECT_TIMEOUT: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require disposable loopback database
+        run: |
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = registration_fixture
+          psql -X -v ON_ERROR_STOP=1 -c 'select version(), current_database();'
+      - name: Install synthetic schema and actual policy candidates
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime-policy-candidate.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime-notifications-candidate.sql
+          # Only the actual final-review guard block is needed for this fixture.
+          # The global ACL migration and other runtime functions require the full schema.
+          sed -n '/^DO \$guard\$$/,/^END \$guard\$;/p' runtime-security-candidate.sql > /tmp/registration-final-review-guard.sql
+          test -s /tmp/registration-final-review-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-final-review-guard.sql
+      - name: Run integrated selection, notification and timing assertions
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-integration.sql
+          psql -X -v ON_ERROR_STOP=1 -f quote-boundary-readonly.sql
+          psql -X -v ON_ERROR_STOP=1 -f calendar-boundary-readonly.sql
+      - name: Policy reference tests
+        run: node --test tests/raceRegistrationPolicyV2.test.mjs
