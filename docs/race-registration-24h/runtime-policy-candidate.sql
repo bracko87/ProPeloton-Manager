@@ -65,7 +65,15 @@ BEGIN
     IF v_close<=v_now::date+2 THEN v_close:=v_old_close; END IF;
     IF v_close=r.start_date::date-14 AND r.start_date::date-21>v_now::date
       AND r.start_date::date-21>v_open AND r.start_date::date-21<v_close
-      AND lower(coalesce(r.metadata->>'application_preselection_completed','false')) NOT IN ('true','1','yes')
+      -- The legacy scheduler can mark an empty race reviewed months ahead.
+      -- A stale metadata flag alone must not suppress a new D-21 review.
+      AND NOT (
+        lower(coalesce(r.metadata->>'application_preselection_completed','false')) IN ('true','1','yes')
+        AND EXISTS(SELECT 1 FROM public.race_team_entries e
+          WHERE e.race_id=p_race_id AND NOT coalesce(e.is_ai_filler,false)
+            AND coalesce(e.entry_source,'user')='user'
+            AND (coalesce(e.review_round,0)>0 OR e.status IN ('provisionally_accepted','declined','accepted','confirmed')))
+      )
     THEN v_preliminary:=r.start_date::date-21; END IF;
   END IF;
   IF v_lock<=v_now OR v_close::timestamp>=v_lock OR v_open>=v_close
