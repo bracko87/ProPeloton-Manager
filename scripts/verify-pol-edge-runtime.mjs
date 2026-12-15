@@ -9,7 +9,7 @@ import { build } from 'esbuild'
 const dir=mkdtempSync(join(tmpdir(),'pol-edge-'))
 const name='pol-edge-runtime-test'
 const port=19000
-const image='supabase/edge-runtime:v1.74.0'
+const image='supabase/edge-runtime@sha256:2781daf92394db91f7e94129cc3d04ec474ad16a8fe64b3fbeef6e7d557ab120'
 const raw='https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/'
 const gitRead=(sha,file)=>execFileSync('git',['show',sha+':'+file],{encoding:'utf8',maxBuffer:24*1024*1024})
 const parse=url=>{const m=url.slice(raw.length).match(/^([a-f0-9]{40})\/(.+)$/);assert.ok(m);return {sha:m[1],file:m[2]}}
@@ -110,7 +110,7 @@ Deno.serve(async req=>{
   docker('run','-d','--name',name,'-p','127.0.0.1:'+port+':9000','-v',dir+':/services:ro',image,'start','--main-service','/services/main')
   let ready=false
   for(let i=0;i<60;i++){
-    try{if((await fetch('http://127.0.0.1:'+port+'/health')).ok){ready=true;break}}catch{}
+    try{execFileSync('curl',['--noproxy','*','--silent','--fail','--max-time','3','http://127.0.0.1:'+port+'/health'],{stdio:'pipe'});ready=true;break}catch{}
     await new Promise(resolve=>setTimeout(resolve,1000))
   }
   assert.ok(ready,'Edge Runtime not ready')
@@ -127,18 +127,20 @@ Deno.serve(async req=>{
         assert.ok(++attempt<100)
         const q=new URLSearchParams({lane,count:String(count),incident:String(incident),sharded:String(sharded),step:String(step)})
         const start=performance.now()
-        const res=await fetch('http://127.0.0.1:'+port+'/worker?'+q,{method:'POST',body:checkpoint,signal:AbortSignal.timeout(160000)})
-        const body=await res.text()
-        assert.ok(res.ok,'HTTP '+res.status+' at step '+step+': '+body.slice(0,2000))
-        console.log('EDGE_STEP',JSON.stringify({lane,count,step,wallMs:Math.round(performance.now()-start),workerMs:Number(res.headers.get('x-step-ms')),bytes:Buffer.byteLength(body)}))
+        const headerFile=join(dir,'response-headers.txt')
+        const body=execFileSync('curl',['--noproxy','*','--silent','--show-error','--max-time','40','--dump-header',headerFile,'--data-binary','@-','http://127.0.0.1:'+port+'/worker?'+q],{input:checkpoint,encoding:'utf8',maxBuffer:32*1024*1024})
+        const headers=readFileSync(headerFile,'utf8')
+        assert.match(headers,/^HTTP\/\S+ 200\b/m,'Worker HTTP failure at step '+step+': '+body.slice(0,2000))
+        const getHeader=key=>headers.match(new RegExp('^'+key+':\\s*([^\\r\\n]+)','im'))?.[1]
+        console.log('EDGE_STEP',JSON.stringify({lane,count,step,wallMs:Math.round(performance.now()-start),workerMs:Number(getHeader('x-step-ms')),bytes:Buffer.byteLength(body)}))
         if(step===10){assert.equal(JSON.parse(body).status,'completed');console.log('EDGE_PUBLICATION_PASS',body);break}
-        checkpoint=body;step=Number(res.headers.get('x-next-step'))
+        checkpoint=body;step=Number(getHeader('x-next-step'));assert.ok(Number.isInteger(step))
       }
     }catch(e){failures.push({lane,count,step,error:String(e)});console.error('EDGE_SCENARIO_FAILURE',JSON.stringify(failures.at(-1)))}
   }
   assert.deepEqual(failures,[])
 }finally{
-  try{console.log(docker('logs',name))}catch{}
+  try{execFileSync('docker',['logs',name],{stdio:'inherit'})}catch{}
   try{docker('rm','-f',name)}catch{}
   rmSync(dir,{recursive:true,force:true})
 }
