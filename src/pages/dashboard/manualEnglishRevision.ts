@@ -856,28 +856,65 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'finance',
-    category: 'Finance',
-    title: 'Finance Overview, Transactions and Taxes',
-    subtitle: 'Balance, operating cashflow, statement rows and monthly tax audits.',
-    overview:
-      'Finance shows the long-term safety of your club. Strong riders do not matter if the club cannot pay salaries, taxes, policies, equipment or mandatory obligations.',
-    facts: [
-      { label: 'Finance tabs', value: 'Overview, Sponsors, Transactions, Tax, Team Policies & Operations' },
-      { label: 'Cashflow grouping', value: 'Daily, weekly, monthly' },
-      { label: 'Recent transactions', value: 'Last 30 game days' },
-      { label: 'Archive transactions', value: 'Older rows grouped by in-game month, previous 6 game months' },
-      { label: 'Tax audit statuses', value: 'OK, adjusted, refunded' },
+    "id": "finance",
+    "category": "Finance",
+    "title": "Finance Overview, Transactions and Taxes",
+    "subtitle": "Understand your balance, actual operating costs and future obligations.",
+    "overview": "A club needs cash to pay its obligations, but a large balance alone does not mean the club is financially healthy. Finance helps you understand where the money came from, what it has been spent on and what you can afford next.",
+    "facts": [
+      {
+        "label": "Finance views",
+        "value": "Overview, Sponsors, Transactions, Tax, Team Policies & Operations"
+      },
+      {
+        "label": "Overview periods",
+        "value": "Daily, weekly, monthly and current season"
+      },
+      {
+        "label": "Statement history",
+        "value": "Recent 30 in-game days; archive up to six in-game months"
+      }
     ],
-    details: [
-      'Finance Overview separates real operating income/expenses from debt movement. Emergency loan disbursement is not operating income. Emergency loan principal repayment is not operating expense. Emergency loan interest is operating expense.',
-      'Transactions show the ledger. Use them to explain every balance movement: salaries, sponsor payments, tax, infrastructure, assets, equipment, training camps, bonuses and prize money.',
-      'Visible transaction dates should come from in-game date metadata, not real created_at timestamps.',
-      'Tax shows taxable income, expected tax, already withheld, adjustment amount and audit history. Tax rows include withholding, monthly adjustment and monthly refund.',
-      'If the club earns large sponsor or prize income, check the Tax tab for withholding and monthly audit results.',
+    "details": [
+      "Start with Overview and Finance Health. Check the cash balance, operating income, operating expenses and the period selected. A good day or week may reflect a large sponsor payment rather than sustainable recurring income.",
+      "Use the daily, weekly, monthly or season view to compare expenses and income over a relevant period. The current-season report summarizes income, expenses and debt movement; season history is useful for comparing completed periods where records are available.",
+      "Income can include sponsor payments, earned objective rewards, race prizes and transfer proceeds. Expenses include rider and staff wages, race participation and travel, supplies, maintenance, taxes, contracts, training camps and infrastructure. Not all income is recurring, and not every expense occurs every week.",
+      "Main and secondary sponsor guaranteed amounts are paid at signing. Do not count monthly equivalents as further payments. Technical equipment funds and unearned bonus pools are not immediately spendable cash.",
+      "Emergency borrowing increases your cash balance but is excluded from operating income. Principal repayments decrease your balance but are excluded from operating expenses; interest is a real expense. Read the separate debt information as well as operating cashflow.",
+      "Use Transactions to identify specific entries by game date, amount and type. Tax shows the current taxable gross income, expected tax, withheld amounts and monthly audits. Account Coins are separate from club cash.",
+      "Before committing to a purchase, estimate upcoming wages, travel, policies, taxes and any emergency debt instalments. Compare those obligations with current cash and income you can reasonably expect to receive before they fall due.",
+      "Premium financial planning tools, where available, let you model scenarios rather than actually spend money. An estimate is not a guarantee of future income or a substitute for checking current obligations."
     ],
-    tips: ['Open Finance before big spending.', 'Use Transactions when balance changes unexpectedly.', 'Do not treat emergency loan money as profit.'],
-    relatedLinks: [{ label: 'Open Finance', to: '/dashboard/finance' }],
+    "tips": [
+      "Review Finance before expensive signings or upgrades, not only after the balance falls.",
+      "Use a cash reserve rather than relying on an emergency loan."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Transactions",
+        "to": "/dashboard/finance?tab=transactions"
+      },
+      {
+        "label": "Operating cashflow and budget planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      },
+      {
+        "label": "Tax and monthly audits",
+        "to": "/dashboard/manual?section=tax-deep"
+      },
+      {
+        "label": "Emergency loans",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "Sponsor payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      }
+    ]
   },
   {
     "id": "sponsors-policies",
@@ -936,26 +973,59 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'emergency-liquidation',
-    category: 'Finance',
-    title: 'Emergency Rescues, Debt and Club Liquidation',
-    subtitle: 'What happens when a club cannot pay mandatory obligations.',
-    overview:
-      'The game has a rescue and liquidation system. Emergency rescue protects a club temporarily, but repeated failure to cover obligations can close the club.',
-    facts: [
-      { label: 'Lifetime rescues', value: '3' },
-      { label: 'Liquidation condition shown in UI', value: 'All 3 rescues used, then another mandatory obligation cannot be covered' },
-      { label: 'After liquidation', value: 'The club can no longer perform game actions' },
-      { label: 'Coins/account', value: 'User account and coins remain active' },
+    "id": "emergency-liquidation",
+    "category": "Finance",
+    "title": "Emergency Rescues, Debt and Club Liquidation",
+    "subtitle": "Automatic emergency funding is limited and expensive.",
+    "overview": "The emergency rescue system may fund a mandatory payment that your club cannot otherwise cover. It is a last-resort mechanism, not a normal borrowing strategy or a reward.",
+    "facts": [
+      {
+        "label": "Lifetime rescue limit",
+        "value": "3 per club lifecycle"
+      },
+      {
+        "label": "Standard loan principal",
+        "value": "50,000 club cash"
+      },
+      {
+        "label": "Standard repayment",
+        "value": "15,000 per in-game week for five payments"
+      },
+      {
+        "label": "Liquidation risk",
+        "value": "An uncovered mandatory obligation when rescue capacity is exhausted"
+      }
     ],
-    details: [
-      'If a club is liquidated, the dashboard is replaced by a Club Liquidated screen.',
-      'The screen explains rescue count, liquidation reason and closure time when available.',
-      'Create new club clears stored club IDs and sends the user to club creation.',
-      'Restart team is currently a placeholder/notice. The future version would reset the liquidated club in the same competition with a fresh squad, no staff and zero points.',
-      'Emergency debt appears in Overview and Finance. Principal and interest should be read separately.',
+    "details": [
+      "A mandatory payment failure can trigger an automatic rescue. The standard loan provides 50,000 cash, with 10,000 principal and 5,000 interest due per in-game week. Check the actual loan dates and terms in Overview > Emergency Debt.",
+      "Five standard payments total 75,000: 50,000 principal and 25,000 interest. A rescue can therefore make future cashflow much more difficult. If repayments overlap, add the amounts due across all active loans.",
+      "The rescue counter is limited to three; repaying a loan does not restore a used rescue in the same club lifecycle. If one mandatory payment is still too large, the system may use more than one rescue in order to cover it. Another uncovered obligation after the limit is reached can trigger liquidation.",
+      "Liquidation blocks normal club gameplay. The liquidation screen shows available status information, including rescue count and reason. The account itself and its account-level Coins are separate from the closed club.",
+      "The current liquidation screen offers Restart Team and Create New Club. Restart Team has an implemented confirmation flow, subject to eligibility and successful processing. Read what is retained and lost before confirming; it is a destructive sporting reset, not a way to restore an old roster or undo a payment.",
+      "See the detailed debt guide for repayments, the difference between cashflow and operating costs, and the consequences of restarting or creating a new club."
     ],
-    tips: ['Avoid risky spending after rescues are used.', 'Watch mandatory costs such as salaries, taxes and policies.'],
+    "tips": [
+      "Act after the first rescue; do not wait until all three are used.",
+      "Keep enough cash for the full next mandatory payment, not just the interest."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Detailed emergency loan and liquidation rules",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "Finance health",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
+    ]
   },
   {
     id: 'support-account',
@@ -3101,82 +3171,166 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "finance-health-deep",
     "category": "Finance",
-    "title": "Finance Health and Operating Cashflow",
-    "subtitle": "How to separate real club economics from emergency debt movement.",
-    "overview": "Finance Health is about whether the normal club operation can support itself. Emergency borrowing can save the club temporarily, but loan money should not be mistaken for healthy operating income.",
+    "title": "Finance Health, Cashflow and Budget Planning",
+    "subtitle": "Separate operating performance from cash movement and build a realistic reserve.",
+    "overview": "Operating net income answers whether the selected period's operating income covers operating expenses. Cash balance also includes other movements such as borrowing and repaying debt. Both numbers matter when deciding whether the club can afford a commitment.",
     "facts": [
-      { "label": "Operating income", "value": "Sponsor income, prize money and other genuine club income" },
-      { "label": "Operating expenses", "value": "Salaries, staff, policies, tax, equipment, camps, infrastructure and other real costs" },
-      { "label": "Not operating income", "value": "Emergency loan disbursement" },
-      { "label": "Not operating expense", "value": "Emergency loan principal repayment" },
-      { "label": "Operating expense", "value": "Emergency loan interest" }
+      {
+        "label": "Operating net",
+        "value": "Operating income minus operating expenses"
+      },
+      {
+        "label": "Debt disbursement and principal repayment",
+        "value": "Cash movements, not operating income/expense"
+      },
+      {
+        "label": "Loan interest",
+        "value": "Operating expense"
+      }
     ],
     "details": [
-      "A positive balance does not automatically mean the club is healthy. The balance may include borrowed emergency money.",
-      "Operating income should come from real club activity such as sponsors and racing.",
-      "Operating expense includes recurring commitments that continue even when the club is not buying transfers.",
-      "Emergency loan principal is debt movement, not profit/loss. Interest is a real cost of using the rescue system.",
-      "Overview Finance Health should be used for quick risk detection, while the full Finance page explains the detailed numbers.",
-      "The manager should compare weekly/monthly recurring cost with expected sponsor and race income before making optional purchases."
+      "Use the current balance for immediate affordability and operating cashflow for longer-term sustainability. The finance overview excludes emergency-loan disbursements from income and principal repayments from costs. Interest remains an expense.",
+      "For example, assume your club receives 20,000 in ordinary income, pays 12,000 in operating expenses including interest, receives a 50,000 rescue loan and repays 10,000 principal. Operating net is +8,000 while cash increases by 48,000 from these movements. Borrowed money is not profit; the principal still has to be repaid.",
+      "Sponsor guaranteed income is often a large one-off payment. Dividing it across the remaining weeks can help budgeting, but does not mean new cash arrives every week. Prize money and sponsor bonuses depend on actual sporting results, so do not treat them as guaranteed recurring income.",
+      "Estimate weekly recurring wages from your riders and staff and check policies, travel and other known costs. Add non-recurring commitments such as agreed transfer payments, maintenance, construction and camps when they are due. Include upcoming tax adjustments and the full cash cost of emergency repayments, including principal.",
+      "Example: if you have 60,000 cash, expect 8,000 in reliable income and need 24,000 for obligations over the next four in-game weeks, you have 44,000 projected cash before optional purchases. If your desired reserve is 25,000, the illustrative spending headroom is 19,000, not 60,000. Recheck the assumptions before spending.",
+      "When available, the Premium financial simulator projects a baseline from the balance and weekly net and lets you add scenario income and costs over a selected horizon. It compares projected cash against a target reserve. Use it to compare a transfer, policy change or investment; changing a scenario does not carry out that purchase.",
+      "If your forecast shows a shortfall, delay optional equipment or transfers, review costly policies and consider sustainable roster decisions. Do not reduce essential race supplies solely to make a chart look better; choose a race schedule the club can support.",
+      "Review financial health after large income or expenditure and before payment dates. Compare season trends with individual statement entries to identify one-off events instead of extrapolating one unusual week."
     ],
     "tips": [
-      "Never spend emergency loan cash as if it were a bonus.",
-      "Use operating cashflow to decide whether the club can afford higher salaries or policies."
+      "Budget conservatively: uncertain race income is upside, not a payment guarantee.",
+      "Reserve enough cash for debt principal as well as normal operating expenses."
     ],
     "relatedLinks": [
-      { "label": "Finance", "to": "/dashboard/finance" }
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Statement guide",
+        "to": "/dashboard/manual?section=transactions-deep"
+      },
+      {
+        "label": "Contract commitments",
+        "to": "/dashboard/manual?section=transfer-negotiation-deep"
+      },
+      {
+        "label": "Emergency repayment",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "Sponsor payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      }
     ]
   },
   {
     "id": "transactions-deep",
     "category": "Finance",
     "title": "Transactions and In-Game Statement History",
-    "subtitle": "How to explain every balance change without using real technical timestamps as game dates.",
-    "overview": "Transactions is the accounting trail. If the club balance changes unexpectedly, the manager should use this tab to identify the exact row instead of guessing which system caused it.",
+    "subtitle": "Trace a balance change to the actual financial event.",
+    "overview": "The Transactions tab is the club's statement history. Use it to identify the financial event, its signed amount and game date before deciding whether the payment is expected.",
     "facts": [
-      { "label": "Recent window", "value": "Last 30 game days" },
-      { "label": "Archive", "value": "Older rows grouped by in-game month, previous 6 game months" },
-      { "label": "Date rule", "value": "Player-facing statement date should use stored game-date metadata" }
+      {
+        "label": "Recent",
+        "value": "Last 30 in-game days"
+      },
+      {
+        "label": "Archive",
+        "value": "Older entries grouped by month, within the previous six in-game months"
+      },
+      {
+        "label": "Page size",
+        "value": "20 entries per page"
+      }
     ],
     "details": [
-      "Every important club cash movement should appear as a transaction row with type, description, amount and in-game date.",
-      "Salary, staff, tax, sponsor payments, prize money, policies, equipment, infrastructure, camps and bonuses should be traceable here.",
-      "Recent transactions keep everyday statement reading simple while older rows can be grouped into archive months.",
-      "created_at is a real technical timestamp used for database ordering/pagination. It should not replace the in-game transaction date in the UI.",
-      "Positive and negative rows should be interpreted in the context of their transaction type rather than color alone.",
-      "When investigating a finance bug, always compare the transaction row with the backend reason/source instead of editing the visible balance directly."
+      "Open Finance > Transactions and choose Recent for the latest activity. If the event is older, open Archive and select the relevant in-game month. Use pagination when the month or recent window has more than twenty entries.",
+      "Read the transaction label, amount, description and in-game date. The date represents the game's accounting event, not necessarily the real-world moment you logged in. Some legacy entries use a date fallback; check the description if the timestamp is unclear.",
+      "A positive entry can be sponsor income, prize money, a sale, a refund or an emergency loan. A negative entry can be wages, tax, supplies, race costs, a purchase or repayment. The transaction type matters more than the sign alone.",
+      "For a sponsor payment or race prize, check for a related tax-withholding entry. The gross income and the tax deduction can appear as separate statement rows. The difference is the cash retained from those entries.",
+      "For an emergency instalment, look for separate principal repayment and interest transactions. The principal reduces outstanding debt; interest is a cost. Both reduce available cash, but only interest is part of operating expenses.",
+      "Open available transaction details to see the explanation and related information. Compare the entries around the date with the relevant game page, for example equipment inventory after a purchase or contract records after signing.",
+      "If the balance still does not make sense, record the game date, transaction label, amounts, related event and the club balance. Use the in-game support or bug-report route with those details instead of guessing that a payment was duplicated."
     ],
     "tips": [
-      "Use Transactions whenever a user asks ‘where did my money go?’",
-      "Check game date and transaction type before assuming the row is wrong."
+      "Compare entries within the same game-date window.",
+      "Use the season report for broader history rather than assuming the recent statement contains all past transactions."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Transactions",
+        "to": "/dashboard/finance?tab=transactions"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Tax statement",
+        "to": "/dashboard/manual?section=tax-deep"
+      },
+      {
+        "label": "Emergency loans",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      }
     ]
   },
   {
     "id": "tax-deep",
     "category": "Finance",
     "title": "Tax, Withholding and Monthly Audits",
-    "subtitle": "How taxable income is charged, adjusted and sometimes refunded.",
-    "overview": "Tax is a real club expense connected to taxable income. The system can withhold tax during the month and then audit the final monthly amount, creating an adjustment or refund if necessary.",
+    "subtitle": "Understand gross taxable income, immediate deductions and later corrections.",
+    "overview": "The game charges tax on transactions classified as taxable income. It is not a tax on every positive cash movement or on the club's cash balance. Tax withholding and monthly reconciliation are separate steps.",
     "facts": [
-      { "label": "Tax view", "value": "Current taxable income, expected tax, withheld amount and adjustment" },
-      { "label": "Audit statuses", "value": "OK, adjusted, refunded" },
-      { "label": "Tax transaction types", "value": "Withholding, monthly adjustment, monthly refund" }
+      {
+        "label": "Displayed standard income tax rate",
+        "value": "15%"
+      },
+      {
+        "label": "Audit comparison",
+        "value": "Expected tax versus tax already withheld"
+      },
+      {
+        "label": "Audit statuses",
+        "value": "OK, Adjusted, Refunded"
+      }
     ],
     "details": [
-      "Taxable income should be calculated from the game’s defined taxable transaction types, not from every positive balance movement.",
-      "Withholding removes part of taxable income during the month so the club is not surprised by the full tax bill at month end.",
-      "The monthly audit compares expected final tax with what was already withheld.",
-      "If too little was withheld, the audit creates an additional adjustment cost.",
-      "If too much was withheld, the audit can create a refund.",
-      "A refund is not new sponsor/race income. It is a correction of previously withheld tax.",
-      "Large sponsor or prize payments can create visible tax rows soon after the income transaction."
+      "Open Finance > Tax to review the current in-game month, taxable gross income, expected tax, withholding and adjustment. The screen displays a standard 15% rate. The backend calculates expected tax using the configured rate for each taxable transaction type, rounding each transaction before summing.",
+      "Sponsor payments and race prizes can be taxable. Emergency loan cash is borrowing rather than ordinary earnings; do not assume every incoming payment is taxable. Use the Tax tab and actual statement for the applicable treatment of a particular transaction.",
+      "Withholding deducts tax on qualifying income during the month. For example, an illustrative 20,000 taxable payment at 15% produces 3,000 tax and 17,000 cash after withholding, before other expenses or adjustments. Gross income and withholding are separate entries.",
+      "The monthly audit compares total expected tax for the game month with tax already withheld. It attributes withholding to the source income's game date. If the amounts match, the audit is OK; no further correction is necessary.",
+      "If expected tax is 3,000 but only 2,500 was withheld, an additional 500 is charged as a monthly adjustment. If 3,400 was withheld instead, the audit refunds 400. A refund is a correction, not new sponsor earnings.",
+      "Review the tax statement and audit history to distinguish withholding, monthly adjustment and monthly refund. A negative adjustment represents extra tax due; a positive adjustment represents a refund in the audit calculation.",
+      "Use the game's next-audit date and current tax position to plan cash. Keep funds available for possible corrections and do not assume an expected refund is already available. Where another eligible tax benefit or rebate appears, read its actual transaction rather than subtracting an assumed amount."
     ],
     "tips": [
-      "Keep cash available for tax even after a large prize/sponsor payment.",
-      "Use the Tax tab to distinguish withholding from final monthly adjustment."
+      "Budget with net sponsor and prize income, not gross receipts alone.",
+      "Check the monthly audit status before treating a tax difference as an error."
     ],
     "relatedLinks": [
-      { "label": "Tax", "to": "/dashboard/finance?tab=tax" }
+      {
+        "label": "Open Tax",
+        "to": "/dashboard/finance?tab=tax"
+      },
+      {
+        "label": "Open Transactions",
+        "to": "/dashboard/finance?tab=transactions"
+      },
+      {
+        "label": "Operating cashflow",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      },
+      {
+        "label": "Sponsor payments",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      }
     ]
   },
   {
@@ -3327,27 +3481,64 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "liquidation-deep",
     "category": "Finance",
-    "title": "Emergency Rescue and Club Liquidation Deep Guide",
-    "subtitle": "What happens after repeated mandatory-payment failures.",
-    "overview": "Emergency rescue exists to stop one bad payment from immediately ending a club, but it is limited. A manager who repeatedly cannot cover mandatory obligations can eventually lose the club to liquidation.",
+    "title": "Emergency Loans, Repayments and Liquidation — Detailed Guide",
+    "subtitle": "Understand the repayment schedule, rescue limit and restart consequences.",
+    "overview": "Emergency loans are issued automatically when the game cannot cover an eligible mandatory obligation and a rescue remains. The loan is immediately a debt and has scheduled cash repayments.",
     "facts": [
-      { "label": "Lifetime rescue limit", "value": "3" },
-      { "label": "Critical state", "value": "All three rescues used and another mandatory obligation cannot be covered" },
-      { "label": "Liquidated club", "value": "Game actions blocked" },
-      { "label": "User account / coins", "value": "Remain active" }
+      {
+        "label": "Standard principal",
+        "value": "50,000 club cash per rescue"
+      },
+      {
+        "label": "Weekly payment",
+        "value": "10,000 principal + 5,000 interest = 15,000"
+      },
+      {
+        "label": "Standard payment schedule",
+        "value": "Five weekly instalments; 75,000 total"
+      },
+      {
+        "label": "Lifetime rescues",
+        "value": "3 in the same club lifecycle"
+      }
     ],
     "details": [
-      "A mandatory payment failure can trigger an emergency rescue when rescue capacity remains.",
-      "The rescue adds debt that must later be repaid; it should not be considered normal income.",
-      "Overview Emergency Debt Health shows rescue count, outstanding principal, repayment information and risk.",
-      "After all rescues are used, another uncovered mandatory obligation can trigger liquidation.",
-      "A liquidated club can no longer perform normal game actions. The dashboard shows the liquidation state instead.",
-      "The user account survives, including account-level coins.",
-      "Create new club starts the path toward a new club. Restart Team behavior is still a placeholder/future reset flow and should not be described as a completed production feature."
+      "Check Overview > Emergency Debt Health for rescues used, outstanding principal, next repayment and liquidation risk. The rescue loan transaction identifies the reason, amount and due dates. The first due date is determined by the game and subsequent instalments are seven in-game days apart.",
+      "A standard rescue starts with 50,000 outstanding principal. Each successful normal weekly payment reduces that principal by 10,000 and charges another 5,000 interest. After five payments the principal is zero and total paid is 75,000, including 25,000 interest. Read the actual due schedule rather than counting real-world calendar weeks.",
+      "Loan disbursement is not operating income and principal repayment is not operating expense, but both affect cash. Interest is an operating expense. The statement separates disbursement, principal and interest so you can reconcile debt and available cash.",
+      "If you have two standard active loans whose repayments fall in the same week, their combined scheduled payment can be 30,000. With three, it can be 45,000. These are illustrative overlapping full instalments; check each loan's actual remaining schedule.",
+      "Repayments themselves are mandatory obligations. If there is not enough cash for a due payment, the funding system may issue another rescue if capacity remains. A large uncovered mandatory cost can consume multiple rescues in one funding attempt.",
+      "The lifetime counter is not reset when a loan is repaid during the same club lifecycle. Once all three are used, another mandatory payment that cannot be covered can liquidate the club. The third rescue alone does not immediately close a club that can still meet its obligations.",
+      "After a rescue, inspect weekly rider and staff wages, travel, policies and other commitments. Delay optional purchases and avoid signing more contracts until you have a plan for normal operating costs plus every due repayment. Only count actual guaranteed or received income when deciding whether mandatory payments can be covered.",
+      "A liquidated club is blocked from normal gameplay and shows a Club Liquidated screen. Account-level Coins and the user account are separate. Read the reason and available actions before deciding what to do next.",
+      "Restart Team is implemented in the current screen: it opens a confirmation dialog requiring RESTART and submits the restart request. Where the server permits and completes it, the flow preserves the club identity and competition while resetting sporting and financial progression, including points, riders, staff, sponsorships, equipment and infrastructure as described by the dialog. Do not assume approval if the server reports a restriction.",
+      "Create New Club is a different route to club creation. Neither choice should be treated as a reversible way to recover the old sporting state. Check the confirmation details and successful result before assuming the club has been restarted."
     ],
     "tips": [
-      "After the first rescue, immediately reduce optional spending and inspect recurring costs.",
-      "After the second/third rescue, treat every mandatory payment as critical."
+      "Protect the cash needed for repayments even when the operating cashflow chart is positive.",
+      "If restart is unavailable or fails, use the displayed reason and contact support instead of trying repeated destructive actions."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Transactions",
+        "to": "/dashboard/finance?tab=transactions"
+      },
+      {
+        "label": "Finance health and budget planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      },
+      {
+        "label": "Transactions",
+        "to": "/dashboard/manual?section=transactions-deep"
+      }
     ]
   },
 
@@ -3429,27 +3620,33 @@ export const revisedManualSections: ManualSection[] = [
     "id": "faq-money",
     "category": "FAQ",
     "title": "FAQ: Where did my club money go?",
-    "subtitle": "How to investigate an unexpected balance decrease.",
-    "overview": "The correct answer should come from Finance Transactions. The game has many recurring and one-time costs, so guessing from the final balance is unreliable.",
-    "facts": [
-      { "label": "First page", "value": "Finance → Transactions" },
-      { "label": "Common costs", "value": "Rider salary, staff salary, tax, policies, trips, equipment, infrastructure, camps, transfers" },
-      { "label": "Debt note", "value": "Loan principal movement and loan interest must be separated" }
-    ],
+    "subtitle": "Check the statement and upcoming obligations before assuming a bug.",
+    "overview": "A balance decrease can come from several independent systems. The quickest way to identify it is to compare the finance statement with the actual game date and event.",
     "details": [
-      "Open Transactions and find the negative rows around the game date when the balance changed.",
-      "Check whether the cost is weekly, monthly, trip-based, one-time or tax-related.",
-      "Rider/staff salaries are recurring and can become large after several signings.",
-      "Team Policies and race travel can create costs even when the club has not bought a transfer.",
-      "Tax withholding can appear immediately after taxable income, so a large sponsor/prize payment may be followed by a tax row.",
-      "Emergency loan principal repayment is debt movement. Interest is a real expense."
-    ],
-    "tips": [
-      "Use transaction descriptions/types instead of guessing.",
-      "Compare Overview Finance Health with the detailed statement."
+      "Open Finance > Transactions and locate negative entries around the date of the change. Use Archive if the event is older than the recent window.",
+      "Check rider and staff wage payments, race travel, policies, equipment, infrastructure, training camps and transfers. Recurring costs can continue even if you have made no manual purchases that day.",
+      "If you received sponsorship or race income, compare its gross amount with a related tax-withholding entry. Check Tax for monthly adjustment or refund.",
+      "If you have an emergency loan, look for principal and interest separately. Both reduce cash; interest is the operating cost. Check the next repayment and remaining rescues in Overview.",
+      "A large balance from a new rescue or seasonal sponsor payment does not mean the club can afford new spending every week. Use Finance Health and reserve enough for upcoming obligations.",
+      "If you cannot explain the change after checking the relevant records, send support the in-game date, transaction amounts, labels and related event."
     ],
     "relatedLinks": [
-      { "label": "Transactions", "to": "/dashboard/finance?tab=transactions" }
+      {
+        "label": "Open Transactions",
+        "to": "/dashboard/finance?tab=transactions"
+      },
+      {
+        "label": "Open Tax",
+        "to": "/dashboard/finance?tab=tax"
+      },
+      {
+        "label": "Emergency loans",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "Finance health",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
     ]
   },
   {
