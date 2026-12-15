@@ -775,55 +775,114 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'team-ranking',
-    category: 'Rankings and Statistics',
-    title: 'Team Ranking, Tiers, Divisions and Playoffs',
-    subtitle: 'Promotion, relegation and standings structure.',
-    overview:
-      'Team Ranking shows your place in the cycling world. Teams earn international points from race results. Final standings can decide promotion, playoffs and relegation.',
-    facts: [
-      { label: 'Tiers', value: 'WorldTeam, ProTeam, Continental, Amateur' },
-      { label: 'Pro divisions', value: 'ProTeam West, ProTeam East' },
-      { label: 'Continental divisions', value: 'Europe, America, Asia, Africa, Oceania' },
-      { label: 'Amateur divisions', value: 'North America, South America, Western Europe, Central Europe, Southern & Balkan Europe, Northern & Eastern Europe, West & North Africa, Central & South Africa, West & Central Asia, South Asia, East & Southeast Asia, Oceania' },
+    "id": "team-ranking",
+    "category": "Rankings and Statistics",
+    "title": "Team Ranking — Read Your Division Standings",
+    "subtitle": "Understand international points, ranking order and season-end zones.",
+    "overview": "Team Ranking shows the sporting position of your club in its competition. The table is a current-season view, not a guarantee of the final season outcome. Use your own division to judge progress rather than comparing rank numbers from unrelated divisions.",
+    "facts": [
+      {
+        "label": "Senior tiers",
+        "value": "WorldTeam, ProTeam, Continental, Amateur"
+      },
+      {
+        "label": "Competition zones",
+        "value": "Green direct promotion; blue playoff; red relegation"
+      },
+      {
+        "label": "Ranking order",
+        "value": "Active status, international points, completed races, reputation, name"
+      }
     ],
-    details: [
-      'WorldTeam is the top standing. The UI shows bottom five relegated.',
-      'ProTeam West and ProTeam East each show winner promoted directly, 2nd–4th enter World playoff and bottom five relegated.',
-      'Continental Europe and America feed Pro West playoff. Continental Asia, Africa and Oceania feed Pro East playoff.',
-      'Continental Europe and Asia show bottom six relegated. Continental America and Africa show bottom five relegated. Continental Oceania shows bottom three relegated.',
-      'Amateur Oceania shows top three promoted directly. European Amateur divisions show winner promoted directly and 2nd–3rd enter promotion playoff. Other Amateur divisions show winner promoted directly and 2nd–4th enter promotion playoff.',
-      'Inactive managers can stay visible in standings/results. The UI can show an Inactive manager badge for inactive and season-end-removal-pending teams.',
+    "details": [
+      "Open Team Ranking and select the tier and division. Your own club is highlighted when it appears in the selected standings. Click a club to inspect its public profile and return to the competition table.",
+      "International points come from official ranking-point awards attached to eligible race results. The award ledger distinguishes one-day finishes, stage finishes, leader-day awards and final general classification awards. Read the actual points and result breakdown for an event rather than assuming every finish earns points.",
+      "International ranking points are different from sprint and mountain classification points within a race. Winning an intermediate sprint or mountain classification point is not automatically equivalent to the same number of international team points.",
+      "Active clubs rank ahead of inactive clubs. Within the active group, more international points rank first; ties are broken by more completed races, higher race reputation and alphabetical team name. The interface uses club ID as the final deterministic fallback when names also match.",
+      "Inactive or season-end-removal-pending clubs can remain in the current standings, with zero effective current-season points and tie-break values, below active clubs. This does not erase their historical race results or previously archived standings.",
+      "Green, blue and red rows identify current direct-promotion, playoff and relegation zones respectively. They are projections based on the standings until the season transition is confirmed. Open the season-end rules to see your division's specific positions.",
+      "Past Winners shows completed division champions where historical data exists. The team ranking is separate from individual rider rankings, National Championships, World Nations and youth competition standings."
     ],
-    tips: ['Use ranking as your long-term target.', 'Consistent points can be better than one lucky result.'],
-    relatedLinks: [{ label: 'Open Team Ranking', to: '/dashboard/team-ranking' }],
+    "tips": [
+      "Compare your points with the teams immediately above and below you.",
+      "Choose races your squad can score in consistently; participation alone does not guarantee points."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Team Ranking",
+        "to": "/dashboard/team-ranking"
+      },
+      {
+        "label": "Open Statistics",
+        "to": "/dashboard/statistics"
+      },
+      {
+        "label": "Competition pyramid",
+        "to": "/dashboard/manual?section=ranking-tiers-deep"
+      },
+      {
+        "label": "Promotion and relegation",
+        "to": "/dashboard/manual?section=promotion-relegation-deep"
+      },
+      {
+        "label": "Statistics",
+        "to": "/dashboard/manual?section=statistics-deep"
+      }
+    ]
   },
   {
-    id: 'statistics-team-profile',
-    category: 'Rankings and Statistics',
-    title: 'Statistics and Team Profiles',
-    subtitle: 'Compare teams, riders and public club information.',
-    overview:
-      'Statistics helps identify strong teams and riders. Team Profiles show public information about user and AI clubs.',
-    facts: [
-      { label: 'Statistics tabs', value: 'Teams and Riders' },
-      { label: 'Team sub-tabs', value: 'Current and History' },
-      { label: 'Rider sub-tabs', value: 'Rankings and Breakdown' },
-      { label: 'Rider metrics', value: 'Overall season points, sprint points, climbing points' },
+    "id": "statistics-team-profile",
+    "category": "Rankings and Statistics",
+    "title": "Statistics and Public Team Profiles",
+    "subtitle": "Compare current performance, historical results and the information available about rivals.",
+    "overview": "Statistics gives a wider view of teams and riders than a single division table. Public profiles provide identity, roster and sporting context, while private rider information remains subject to access and scouting rules.",
+    "facts": [
+      {
+        "label": "Team views",
+        "value": "Current and History"
+      },
+      {
+        "label": "Rider views",
+        "value": "Rankings and Breakdown"
+      },
+      {
+        "label": "Points",
+        "value": "International, sprint and climbing statistics"
+      }
     ],
-    details: [
-      'Team Current shows active/current team performance by tier, division and points.',
-      'Team History shows previous winners and snapshots once multiple seasons exist.',
-      'Rider Rankings show best riders by points and can include role, country, age, club, market value, salary, fatigue and availability.',
-      'Rider Breakdown helps find specialists, such as sprinters or climbers.',
-      'Team Profile shows logo, country, tier, division, sponsors, kit preview, public roster, points summary and recent races.',
-      'Team Profile can include a report button for moderation when needed.',
+    "details": [
+      "Use Statistics > Teams > Current to compare the current season's team points. Filter by relevant tier or division. Use Team Ranking for official division position, tie-break order and promotion zones; a wider statistics comparison is not the same competition table.",
+      "Open Teams > History for completed seasons and division winners where archived data is available. If there are no previous completed seasons, an empty history is not proof that the current season has no results.",
+      "Use Riders > Rankings and Breakdown to compare current-season riders and sprint or climbing scoring. Filter to suitable riders and inspect their public profiles. Points measure recorded performance, not exact skills or future potential.",
+      "Public Team Profile can show name, country, tier, division, kit, sponsors, public roster, points and recent race results. Some information is intentionally limited. Do not infer hidden salary, fatigue, skills or transfer value from a missing value; use authorized scouting and the rider profile.",
+      "A team profile is useful when studying opponents, but sponsor indicators such as a monthly equivalent are not proof of monthly cash payments. For your own financial decisions use Finance and the actual ledger.",
+      "Use the reporting control for genuine moderation concerns when available. For a wrong ranking, record the season, division, race result and points difference and report the issue rather than assuming an opponent cheated."
     ],
-    tips: ['Use Statistics before buying riders.', 'Use Team Profiles to study rivals.'],
-    relatedLinks: [
-      { label: 'Open Statistics', to: '/dashboard/statistics' },
-      { label: 'Open Team Ranking', to: '/dashboard/team-ranking' },
+    "tips": [
+      "Use statistics to find candidates and profiles to understand the context of their results."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Statistics",
+        "to": "/dashboard/statistics"
+      },
+      {
+        "label": "Open Team Ranking",
+        "to": "/dashboard/team-ranking"
+      },
+      {
+        "label": "Statistics detailed guide",
+        "to": "/dashboard/manual?section=statistics-deep"
+      },
+      {
+        "label": "Scouting",
+        "to": "/dashboard/manual?section=scouting-deep"
+      },
+      {
+        "label": "Team profile",
+        "to": "/dashboard/manual?section=team-profile-deep"
+      }
+    ]
   },
   {
     "id": "transfers-scouting",
@@ -2976,88 +3035,198 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "ranking-tiers-deep",
     "category": "Rankings and Statistics",
-    "title": "Competition Pyramid, Tiers and Divisions",
-    "subtitle": "How the world structure is organized from WorldTeam to Amateur.",
-    "overview": "The competition pyramid gives every club a long-term place in the world. Teams earn international points through race results and use standings to fight for promotion, avoid relegation or qualify for playoffs.",
+    "title": "Competition Pyramid — Tiers and Geographic Divisions",
+    "subtitle": "Understand the senior pathway and the separate development competitions.",
+    "overview": "The senior competition pyramid has four tiers, with increasingly regional divisions toward the bottom. Promotion and relegation connect these tiers; choosing an unrelated division on Team Ranking does not change your club's competition.",
     "facts": [
-      { "label": "Tier 1", "value": "WorldTeam" },
-      { "label": "Tier 2", "value": "ProTeam West and ProTeam East" },
-      { "label": "Tier 3", "value": "Continental Europe, America, Asia, Africa, Oceania" },
-      { "label": "Tier 4", "value": "Regional Amateur divisions" }
+      {
+        "label": "Tier 1",
+        "value": "WorldTeam — 1 division"
+      },
+      {
+        "label": "Tier 2",
+        "value": "ProTeam West and East — 2 divisions"
+      },
+      {
+        "label": "Tier 3",
+        "value": "Continental Europe, America, Asia, Africa, Oceania — 5 divisions"
+      },
+      {
+        "label": "Tier 4",
+        "value": "Amateur — 12 regional divisions"
+      }
     ],
     "details": [
-      "WorldTeam is the top division. Clubs there face the strongest competition and the most demanding long-term ranking pressure.",
-      "ProTeam is split into West and East. Clubs fight for direct promotion, playoff places and survival.",
-      "Continental is divided by continent. Europe and America feed the Pro West pathway while Asia, Africa and Oceania feed the Pro East pathway.",
-      "Amateur is divided into more detailed regional competitions so developing clubs can play against geographically appropriate rivals.",
-      "International points earned from race results build the official standings. A team should therefore care about consistent scoring across the whole season, not only occasional wins.",
-      "Inactive managers can remain visible for historical integrity and season-end processing even when they are no longer actively controlling the club."
+      "WorldTeam is the highest senior tier. The configured structure targets 25 clubs. ProTeam West and East and the five Continental divisions have configured capacities of 20–25 clubs; actual occupancy can differ during a season or structural balancing.",
+      "Continental Europe and America feed the ProTeam West pathway. Continental Asia, Africa and Oceania feed ProTeam East. Geography determines the applicable pathway, not the manager's choice of ranking filter.",
+      "The four European Amateur divisions are Western Europe, Central Europe, Southern & Balkan Europe and Northern & Eastern Europe. They feed Continental Europe.",
+      "North America and South America feed Continental America. West & North Africa and Central & South Africa feed Continental Africa.",
+      "West & Central Asia, South Asia and East & Southeast Asia feed Continental Asia. Amateur Oceania feeds Continental Oceania. Amateur regions have no fixed upper capacity in the frontend competition constants.",
+      "The club's country determines its geographic division mapping when applicable. Read the actual competition on the club profile after a transition; the backend also performs structural balancing and inactive-club processing.",
+      "A Developing Team competes separately from its parent club, subject to its own sporting eligibility and a Continental maximum tier in the transition rules. Its points and promotion are not senior club points or a means of moving the parent team up.",
+      "The U16 Youth Academy has its own World, Continental West/East and Regional competition structure. National Association teams also compete separately and technical national-team identities are excluded from normal club promotion and senior rankings."
     ],
     "tips": [
-      "Set a season objective based on the exact promotion/relegation zone of your division.",
-      "Use Team Ranking regularly instead of waiting for the final week."
+      "Set your objective according to the promotion and relegation rules of your own division.",
+      "Do not confuse a rider's movement from U23 to First Squad with the promotion of an entire club."
     ],
     "relatedLinks": [
-      { "label": "Team Ranking", "to": "/dashboard/team-ranking" }
+      {
+        "label": "Open Team Ranking",
+        "to": "/dashboard/team-ranking"
+      },
+      {
+        "label": "Promotion and relegation",
+        "to": "/dashboard/manual?section=promotion-relegation-deep"
+      },
+      {
+        "label": "Developing Team",
+        "to": "/dashboard/manual?section=developing-team-deep"
+      },
+      {
+        "label": "Youth racing",
+        "to": "/dashboard/manual?section=youth-racing-development"
+      },
+      {
+        "label": "National competitions",
+        "to": "/dashboard/manual?section=national-association-world-nations"
+      }
     ]
   },
   {
     "id": "promotion-relegation-deep",
     "category": "Rankings and Statistics",
-    "title": "Promotion, Relegation and Playoff Rules",
-    "subtitle": "What different finishing positions mean at season end.",
-    "overview": "Promotion and relegation rules depend on tier and division. Some places promote directly, some enter playoffs and some relegate automatically. The manager should read the standing colors/notes as part of the season objective.",
+    "title": "Promotion, Playoffs, Relegation and Season Transition",
+    "subtitle": "Know the target finishing position and what actually happens at rollover.",
+    "overview": "Direct promotion and playoff qualification are different outcomes. A position in a coloured zone during the season is not final until the game closes the standings and applies the official competition transition.",
     "facts": [
-      { "label": "WorldTeam", "value": "Bottom 5 relegated" },
-      { "label": "Pro West / East", "value": "Winner direct up; 2nd–4th World playoff; bottom 5 down" },
-      { "label": "Continental Europe / Asia", "value": "Bottom 6 relegated" },
-      { "label": "Continental America / Africa", "value": "Bottom 5 relegated" },
-      { "label": "Continental Oceania", "value": "Bottom 3 relegated" },
-      { "label": "European Amateur", "value": "Winner direct up; 2nd–3rd playoff" },
-      { "label": "Other Amateur", "value": "Winner direct up; 2nd–4th playoff" },
-      { "label": "Amateur Oceania", "value": "Top 3 promoted directly" }
+      {
+        "label": "WorldTeam",
+        "value": "Bottom 5 relegated"
+      },
+      {
+        "label": "ProTeam West and East",
+        "value": "Each winner direct; 2nd–4th playoff; bottom 5 down"
+      },
+      {
+        "label": "Continental divisions",
+        "value": "Each winner direct; 2nd–4th playoff; relegation varies by division"
+      },
+      {
+        "label": "Amateur Europe",
+        "value": "Each winner direct; 2nd–3rd playoff"
+      },
+      {
+        "label": "Amateur America, Africa and Asia",
+        "value": "Each winner direct; 2nd–4th playoff"
+      },
+      {
+        "label": "Amateur Oceania",
+        "value": "Top 3 directly promoted"
+      }
     ],
     "details": [
-      "WorldTeam clubs in the bottom five are shown in the relegation zone.",
-      "Each ProTeam division sends the winner directly to WorldTeam and sends 2nd–4th to the World playoff.",
-      "Continental Europe and America connect to the Pro West promotion route; Continental Asia, Africa and Oceania connect to Pro East.",
-      "Relegation depth is different by Continental division because division sizes and lower-tier structures are different.",
-      "Amateur European divisions use winner-direct plus 2nd–3rd playoff rules.",
-      "Most non-European Amateur divisions use winner-direct plus 2nd–4th playoff rules, while Amateur Oceania promotes its top three directly.",
-      "The standing page is the source of truth for the current season because future competition-rule changes should be shown there."
+      "WorldTeam has five relegation places. ProTeam West and East each send the winner directly upward, with positions two to four entering the World promotion playoff pool. The configured pool provides three further promotion places, making five in total across the two ProTeam divisions.",
+      "Each Continental division winner has a direct promotion place. Positions two to four enter the relevant Pro playoff pool. Continental Europe and America feed Pro West, with three additional playoff places in the configured structure. Continental Asia, Africa and Oceania feed Pro East, with two additional playoff places.",
+      "Continental Europe and Asia show six relegation places each; America and Africa five each; Oceania three. Relegated clubs move toward the geographically appropriate Amateur competition, subject to the official transition and structural balance.",
+      "For Amateur Europe, the four division champions move directly upward and ranks two and three from each division form the playoff pool for two further places. For America and Africa, two champions move directly and ranks two through four form a pool for three further places in each region. Asia has three direct champions and three further playoff places. Amateur Oceania has three direct places and no promotion playoff.",
+      "The frontend preview builds playoff comparison tables from eligible teams' points; the official backend transition determines actual promotions. Do not assume a playoff requires manually entering a special race or that every blue row is promoted. Consult the final movement outcome and current season rules.",
+      "Final standings consider active status, international points and the tie-break order. For example, an active club with zero points still ranks above an inactive club; two active teams tied on points are compared by completed races before reputation. Check the actual rank rather than calculating promotion from points alone.",
+      "At season rollover the backend archives the source standings, processes sporting movements, inactive clubs and structural balancing, then resets current-season club points. Historical achievements and race results are distinct from the fresh season standings. A projected division movement can change through eligibility or balancing checks.",
+      "Season transition also processes contracts, retirements, sponsors, race calendar, development teams, youth and national competitions, and financial/reward rules. Review the new squad, contract expiries, sponsors, balance, calendar and confirmed competition before planning races in the new season.",
+      "Promotion is not the same as restarting your team. Do not assume that normal promotion automatically grants new starter cash, higher rider skills or a replacement squad. The special guest-conversion placement process is separate from sporting promotion.",
+      "If you are near the promotion or relegation boundary, target suitable scoring opportunities while maintaining fitness and a sustainable budget. A race application or an unfinished race is not a confirmed points award. Wait for finalized results and the official standings."
     ],
     "tips": [
-      "Know whether your target is direct promotion or simply reaching the playoff zone.",
-      "Near season end, protect points against direct rivals."
+      "A blue playoff position is an opportunity, not a confirmed promotion.",
+      "Use official end-of-season movement results rather than the earlier preview as confirmation."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Team Ranking",
+        "to": "/dashboard/team-ranking"
+      },
+      {
+        "label": "Competition divisions",
+        "to": "/dashboard/manual?section=ranking-tiers-deep"
+      },
+      {
+        "label": "Finance planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      },
+      {
+        "label": "Contracts",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      },
+      {
+        "label": "Sponsors",
+        "to": "/dashboard/manual?section=sponsors-deep"
+      },
+      {
+        "label": "Season calendar",
+        "to": "/dashboard/manual?section=season-calendar-deep"
+      }
     ]
   },
   {
     "id": "statistics-deep",
     "category": "Rankings and Statistics",
-    "title": "Statistics Deep Guide",
-    "subtitle": "Teams, riders, current rankings, history and specialist breakdowns.",
-    "overview": "Statistics is the analysis page for the wider game world. It helps users understand who is strong now, who was strong before and which riders dominate specific point classifications.",
+    "title": "Statistics — Points, Specialist Classifications and History",
+    "subtitle": "Interpret team and rider performance without confusing different points systems.",
+    "overview": "The statistics page brings together official team and rider scoring and previous season history. The data helps you identify trends and specialists; it is not a substitute for checking current rider skills, condition and eligibility.",
     "facts": [
-      { "label": "Team tabs", "value": "Current and History" },
-      { "label": "Rider tabs", "value": "Rankings and Breakdown" },
-      { "label": "Rider point types", "value": "Overall season points, sprint points, climbing points" },
-      { "label": "Useful context", "value": "Country, role, age, club, market value, salary, fatigue, availability" }
+      {
+        "label": "Team international points",
+        "value": "Eligible ranking-point awards credited to the team"
+      },
+      {
+        "label": "Rider international points",
+        "value": "Individual ranking-point awards"
+      },
+      {
+        "label": "Sprint and climbing",
+        "value": "Separate classification statistics"
+      },
+      {
+        "label": "Owned-rider monthly history",
+        "value": "Premium, last 12 in-game months"
+      }
     ],
     "details": [
-      "Team Current lets the user compare active clubs by tier/division and points.",
-      "Team History becomes more useful after several completed seasons because it can show previous champions and snapshots.",
-      "Rider Rankings identify the highest-scoring riders in the current season.",
-      "Rider Breakdown helps identify specialists. A rider can rank highly in sprint or climbing points without leading the overall points table.",
-      "Statistics should be used together with rider profiles and team profiles. A ranking number tells the user who scored points; the profile explains why.",
-      "Historical information should remain unchanged by future engine upgrades because official past results are part of game history."
+      "Teams > Current compares team international points for the current season. Teams > History uses archived results and snapshots from completed seasons. Keep the season filter consistent when comparing clubs or championships.",
+      "Team awards and rider awards are separate ledger amounts; do not simply add the rider table and assume that is the official team score. The team ranking ledger records awards by race and award source, such as one-day results, stage finishes, leader days and final GC.",
+      "Rider Rankings lists recorded individual season points. Rider Breakdown helps identify riders who have scored sprint or climbing points. A sprint specialist can have a high sprint total without leading international points, and the same applies to a climber.",
+      "Interpret classifications in context: finishing and intermediate sprint points and mountain points are separate from international ranking awards. A strong result in one category does not automatically award identical points in another. Check the actual race classification and official result.",
+      "Use rider age, role, race programme, health and accessible profile information to understand performance. A rider with many starts may have more points than one with fewer opportunities; high scoring does not by itself prove a better rider for your next race.",
+      "For eligible owned riders, the Premium monthly points chart uses the last twelve in-game months, including the current month. The updated history calculation reads completed race ranking awards and sprint/climbing point ledgers, including months with zero awards. This rolling history is not the same as the current-season standings.",
+      "For a transfer candidate, use Statistics to shortlist riders and scouting to resolve unknown attributes or potential. Do not treat visible points as a precise Overall rating, or a missing private statistic as zero.",
+      "Historical standings and past winners represent completed seasons, while current standings can still change. If an awarded result appears missing, check the event's completion state, season and classification before reporting a discrepancy."
     ],
     "tips": [
-      "Use statistics before transfer windows to identify realistic targets.",
-      "Compare specialist points with the races you want to target."
+      "Compare riders in similar race types and time periods.",
+      "Use the current-season standings for promotion decisions, not a rolling twelve-month rider chart."
     ],
     "relatedLinks": [
-      { "label": "Statistics", "to": "/dashboard/statistics" },
-      { "label": "Team Ranking", "to": "/dashboard/team-ranking" }
+      {
+        "label": "Open Statistics",
+        "to": "/dashboard/statistics"
+      },
+      {
+        "label": "Open Team Ranking",
+        "to": "/dashboard/team-ranking"
+      },
+      {
+        "label": "Rider development monitoring",
+        "to": "/dashboard/manual?section=rider-development-monitoring"
+      },
+      {
+        "label": "Scouting reports",
+        "to": "/dashboard/manual?section=scouting-deep"
+      },
+      {
+        "label": "Promotion and relegation",
+        "to": "/dashboard/manual?section=promotion-relegation-deep"
+      }
     ]
   },
   {
