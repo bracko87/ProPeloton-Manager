@@ -128,6 +128,7 @@ begin
   ) values (
     p_race_id,v_club_id,'under_review',v_score,
     case
+      when private.registration_v2_enabled(p_race_id) then 'Application received. Final selection follows the published registration timeline.'
       when lower(coalesce(v_race.metadata->>'application_preselection_completed','false')) in ('true','1','yes')
         then 'Application received after the 30-day preliminary review. This team is in the late waitlist pool and cannot displace protected provisional teams.'
       else 'Application received. Final decision will be made by the race application review process.'
@@ -142,7 +143,7 @@ begin
     'race_team_entry_id',v_entry_id,
     'status','under_review',
     'race_commitment_score',v_score,
-    'preselection_already_completed',lower(coalesce(v_race.metadata->>'application_preselection_completed','false')) in ('true','1','yes'),
+    'preselection_already_completed',case when private.registration_v2_enabled(p_race_id) then coalesce((public.get_current_game_timestamp() AT TIME ZONE 'UTC') >= (v_rule.metadata#>>'{registration_v2,preliminary_game_at}')::timestamp,false) else lower(coalesce(v_race.metadata->>'application_preselection_completed','false')) in ('true','1','yes') end,
     'message','Race application submitted.'
   );
 end;
@@ -1958,4 +1959,143 @@ begin
   );
 end;
 $function$;
+-- BEGIN registration_v2_schedule_safety
+DO $schedule_baseline$
+BEGIN
+ IF md5(pg_get_functiondef('public.season_calendar_sanitize_metadata_v1(jsonb,integer,integer,text)'::regprocedure)) IS DISTINCT FROM '7776c52201de4c8af5383bfaf5c57f30'
+ OR md5(pg_get_functiondef('public.process_race_application_window_notifications_v1()'::regprocedure)) IS DISTINCT FROM '5b3be8cdb82eaa5c7b1e98823366f16e'
+ THEN RAISE EXCEPTION 'Registration v2 season or notification baseline changed'; END IF;
+END $schedule_baseline$;
+CREATE OR REPLACE FUNCTION public.season_calendar_sanitize_metadata_v1(p_metadata jsonb, p_source_season integer, p_target_season integer, p_kind text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+AS $function$
+declare
+  v jsonb:=public.season_calendar_shift_json_v1(coalesce(p_metadata,'{}'::jsonb),p_source_season,p_target_season);
+begin
+  if p_kind='race' then
+    v:=v-array[
+      'weather_all_stages_cancelled','weather_all_stages_have_completed_runs','weather_cancellation_status','weather_cancelled_stage_count',
+      'weather_completed_run_count','weather_result_stage_count','weather_state_finalized_at','weather_total_stage_count',
+      'captains_pending_rider_deadline','team_list_announcement_finalized','team_list_announcement_finalized_at','team_list_announcement_processed',
+      'team_list_announcement_processed_at','team_list_announcement_team_count','race_startlist_captain_model_version','race_startlist_captains_finalized',
+      'race_startlist_captains_finalized_at','race_startlist_expected_team_count','race_startlist_rider_count','ai_startlist_remaining_unfillable_team_count',
+      'ai_startlist_replaced_team_count','ai_startlist_replacement_checked_at','historical_results_generated','forward_only_terminal_closure',
+      'forward_only_terminal_closed_at','forward_only_terminal_closure_reason','forward_only_terminal_closed_on_game_date','archived_reason','merged_into_race_id',
+      'removed_from_calendar','removed_from_calendar_at','removed_from_calendar_reason','duplicate_cleanup_completed'
+    ];
+    v:=v-'season_number';
+  elsif p_kind='entry_rule' then
+    v:=v-'registration_v2';
+  elsif p_kind='stage' then
+    v:=v-array['weather_cancelled','weather_cancellation_reason','weather_cancelled_at','simulation_run_id','authoritative_run_id','result_published_at'];
+  end if;
+  return v||jsonb_build_object('calendar_source_season',p_source_season,'calendar_target_season',p_target_season,'calendar_generated_v1',true);
+end;
+$function$;
+CREATE OR REPLACE FUNCTION public.process_race_application_window_notifications_v1()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_current record; v_daily jsonb; u record; v_rule_count int:=0; v_mixed boolean:=false;
+begin
+  select * into v_current from public.get_current_game_date_parts() limit 1;
+  if not found then return jsonb_build_object('success',false,'error','current_game_date_not_found'); end if;
+  v_daily:=public.process_race_application_daily_update_v1();
+  if v_current.month_number=1 and v_current.day_number=15 then
+    select exists(select 1 from public.race_entry_rules e join public.races r on r.id=e.race_id
+      where e.metadata#>>'{registration_v2,version}'='2' and r.status='scheduled'
+        and extract(year from r.start_date)::integer=1999+v_current.season_number) into v_mixed;
+    for u in select distinct owner_user_id user_id from public.clubs where owner_user_id is not null and coalesce(club_type,'main')='main' and deleted_at is null loop
+      perform public.create_user_game_notification_v1(u.user_id,'RACE_APPLICATION_RULE_CHANGE','Race application deadlines are changing',
+        case when v_mixed then 'Check each race in the calendar for its published application, final selection and rider-lock deadlines. Existing and early-January exceptions may retain different dates.'
+        else 'Late-January races now close 3 days before the start. From February onward, applications close 7 days before each race. Review the calendar and apply early.' end,
+        '/dashboard/calendar',jsonb_build_object('season_number',v_current.season_number,'rule',case when v_mixed then 'registration_v2_mixed_calendar' else 'january_16_31_close_d3_february_onward_close_d7' end,'preference_group','raceApplicationResults')||case when v_mixed then jsonb_build_object('registration_event_v2','mixed_rule_change') else '{}'::jsonb end,
+        format('race_application_rule_change:s%s:jan15:%s',v_current.season_number,u.user_id),null);
+      v_rule_count:=v_rule_count+1;
+    end loop;
+  end if;
+  return jsonb_build_object('success',true,'daily_update',v_daily,'rule_change_users',v_rule_count);
+end;
+$function$;
+-- Reconcile after all existing calendar propagation triggers, before COMMIT.
+CREATE OR REPLACE FUNCTION private.registration_v2_refresh_schedule(p_race_id uuid)
+RETURNS void LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
+DECLARE rr public.race_entry_rules%rowtype; r public.races%rowtype; v jsonb;
+  n timestamp; s timestamp; old_s timestamp; old_l timestamp; l timestamp;
+  o timestamp; c timestamp; pre timestamp; early boolean; new_early boolean; frozen boolean; unopened boolean;
+BEGIN
+  SELECT * INTO rr FROM public.race_entry_rules WHERE race_id=p_race_id FOR UPDATE;
+  IF NOT FOUND OR rr.metadata#>>'{registration_v2,version}' IS DISTINCT FROM '2' THEN RETURN; END IF;
+  SELECT * INTO r FROM public.races WHERE id=p_race_id;
+  IF NOT FOUND OR r.status<>'scheduled' THEN RETURN; END IF;
+  v:=rr.metadata->'registration_v2';
+  old_s:=(v->>'stage1_start_game_at')::timestamp;
+  s:=private.registration_v2_stage1_at(p_race_id);
+  IF s IS NOT DISTINCT FROM old_s THEN RETURN; END IF;
+  n:=public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+  old_l:=(v->>'rider_lock_game_at')::timestamp;
+  o:=(v->>'application_open_game_at')::timestamp;
+  c:=(v->>'application_close_game_at')::timestamp;
+  pre:=(v->>'preliminary_game_at')::timestamp;
+  IF n IS NULL OR s IS NULL OR old_s IS NULL OR old_l IS NULL OR o IS NULL OR c IS NULL
+    OR s<=n OR s::date<>r.start_date::date THEN
+    RAISE EXCEPTION 'Registration v2 reschedule requires a consistent future Stage 1'; END IF;
+  early:=coalesce((v->>'early_january')::boolean,false);
+  new_early:=extract(month FROM r.start_date)=1 AND extract(day FROM r.start_date)<=15;
+  unopened:=n<o AND rr.applications_status IN ('not_open','scheduled')
+    AND NOT EXISTS(SELECT 1 FROM public.race_team_entries WHERE race_id=p_race_id)
+    AND NOT EXISTS(SELECT 1 FROM public.race_preparations WHERE race_id=p_race_id);
+  IF extract(year FROM old_s)<>extract(year FROM s) OR (early<>new_early AND NOT unopened)
+  THEN RAISE EXCEPTION 'Registration v2 reschedule crosses an established policy boundary'; END IF;
+  frozen:=n>=old_l OR EXISTS(SELECT 1 FROM public.race_preparations WHERE race_id=p_race_id
+    AND status IN ('submitted','locked','sent_to_engine','auto_defaulted'));
+  l:=s-CASE WHEN new_early THEN interval '3 hours' ELSE interval '24 hours' END;
+  IF frozen THEN
+    IF s<old_s THEN RAISE EXCEPTION 'Registration v2 cannot advance an already locked race'; END IF;
+    l:=least(old_l,l);
+  ELSIF l<=n THEN RAISE EXCEPTION 'Registration v2 reschedule would retroactively lock preparations'; END IF;
+  -- Before an untouched window opens, a changed date can follow the new policy.
+  -- Once open, retain the published application dates and all decisions.
+  IF unopened AND old_s::date<>s::date THEN
+    o:=greatest(date_trunc('year',r.start_date)::date,r.start_date::date-30);
+    c:=greatest(date_trunc('year',r.start_date)::date,r.start_date::date-14);
+    pre:=NULL;
+    IF new_early THEN o:=date_trunc('year',r.start_date)::date; c:=r.start_date::date-1;
+    ELSIF r.start_date::date-21>n::date AND r.start_date::date-21>o::date AND r.start_date::date-21<c::date THEN pre:=r.start_date::date-21; END IF;
+    IF c<=n+interval '2 days' THEN RAISE EXCEPTION 'Registration v2 reschedule leaves insufficient application notice'; END IF;
+  END IF;
+  IF o>=c OR c>=l OR l>=s THEN RAISE EXCEPTION 'Registration v2 reschedule conflicts with published deadlines'; END IF;
+  UPDATE public.race_entry_rules SET metadata=coalesce(metadata,'{}'::jsonb)||jsonb_build_object('registration_v2',
+    v||jsonb_build_object('early_january',new_early,'application_open_game_at',o,'application_close_game_at',c,
+      'preliminary_game_at',pre,'final_team_list_game_at',c,'rider_lock_game_at',l,'stage1_start_game_at',s,
+      'grandfathered_final',NOT new_early AND c::date<>r.start_date::date-14,
+      'reschedule_preserved_lock',frozen,'rescheduled_from_game_at',old_s))
+    WHERE race_id=p_race_id;
+END $$;
+CREATE OR REPLACE FUNCTION private.registration_v2_schedule_trigger()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public','private','pg_temp' AS $$
+BEGIN
+ IF TG_TABLE_NAME='races' THEN PERFORM private.registration_v2_refresh_schedule(NEW.id);
+ ELSIF TG_OP='DELETE' THEN PERFORM private.registration_v2_refresh_schedule(OLD.race_id);
+ ELSIF TG_OP='INSERT' THEN PERFORM private.registration_v2_refresh_schedule(NEW.race_id);
+ ELSE
+   PERFORM private.registration_v2_refresh_schedule(NEW.race_id);
+   IF OLD.race_id IS DISTINCT FROM NEW.race_id THEN PERFORM private.registration_v2_refresh_schedule(OLD.race_id); END IF;
+ END IF;
+ RETURN NULL;
+END $$;
+CREATE CONSTRAINT TRIGGER zzzz_registration_v2_race_schedule
+AFTER UPDATE OF start_date,planned_start_hour_number,planned_start_minute ON public.races
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION private.registration_v2_schedule_trigger();
+CREATE CONSTRAINT TRIGGER zzzz_registration_v2_stage_schedule
+AFTER INSERT OR DELETE OR UPDATE OF race_id,stage_number,stage_date,planned_start_hour_number,planned_start_minute ON public.race_stages
+DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION private.registration_v2_schedule_trigger();
+REVOKE ALL ON FUNCTION private.registration_v2_refresh_schedule(uuid),private.registration_v2_schedule_trigger() FROM PUBLIC,anon,authenticated,service_role;
+-- END registration_v2_schedule_safety
+
 COMMIT;
