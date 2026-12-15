@@ -806,7 +806,13 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
                     officialTimeSeconds:_officialTimeSeconds,
                     ...compactState
                   }=state;
-                  return compactState;
+                  // The no-incident path returns the base replay unchanged.
+                  // Preserve explicit nulls before finish and official fields at
+                  // finish for newly corrected runs. Historical pins retain
+                  // their exact checkpoint representation.
+                  return usePhysicalPointCrossings
+                    ? {...compactState,finishRank:_finishRank,officialTimeSeconds:_officialTimeSeconds}
+                    : compactState;
                 })
               : [],
           }))
