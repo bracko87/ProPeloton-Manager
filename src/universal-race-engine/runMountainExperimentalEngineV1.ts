@@ -1,3 +1,6 @@
+// POL-010 prospective point-crossing candidate; original source 92de26698126e646f6ecc4ae74455bfc831e66c2/runMountainExperimentalEngineV1.ts.
+// Historic worker pins remain unchanged until separate release acceptance.
+import { buildPointCrossingPositionsV1 } from './pointCrossingOrderV1.ts'
 import { calculateUniversalRoadStageWinnerTimeSecondsV1 } from './roadStageWinningTimeV1.ts'
 import { mountainOpeningBreakawayPhysicallyActiveV1 } from './mountainOpeningBreakawayV1.ts'
 import { calculateSummitFinishSelectivityV1 } from './summitFinishSelectivityV1.ts'
@@ -1496,6 +1499,8 @@ export interface UniversalIntermediatePointCandidate {
   readonly pointId: string
   readonly pointType: UniversalIntermediatePointType
   readonly racePosition: UniversalIntermediateRacePosition
+  /** Physical road order at this exact point; smaller groups cross first. */
+  readonly crossingGroupOrder?: number
   readonly resolvedCommand: RoadCommandInput
   readonly commandSource: UniversalRoadCommandSource
   readonly stageRole: RiderStageRole
@@ -19920,6 +19925,7 @@ export function buildUniversalIntermediatePointPlan(
   input: UniversalRaceEngineInput,
   roadCommandResolution: UniversalRoadCommandResolutionSummary,
   roadRaceResolution: UniversalRoadRaceResolutionSummary,
+  physicalGroupsAtKm?: (km: number) => readonly UniversalPhase5GroupSnapshot[],
 ): UniversalIntermediatePointPlanSummary {
   const configuredPoints = input.points
     .filter(
@@ -19977,12 +19983,25 @@ export function buildUniversalIntermediatePointPlan(
       point.kmFromStart,
       input.stage.distanceKm,
     )
+    // A finish-line KOM is reconciled with official finish order separately.
+    const sharesFinishLine = point.pointType === 'KOM' &&
+      Math.abs(point.kmFromStart - input.stage.distanceKm) <= 0.25
+    const physicalKm = point.kmFromStart >= input.stage.distanceKm - 0.000001
+      ? Math.max(0, input.stage.distanceKm - 0.01)
+      : point.kmFromStart
+    const crossingPositions = physicalGroupsAtKm && !sharesFinishLine
+      ? buildPointCrossingPositionsV1(physicalGroupsAtKm(physicalKm))
+      : undefined
     const candidates = roadCommandResolution.riders
       .map((riderRow): UniversalIntermediatePointCandidate => {
         const phase = riderRow.phases.find(
           (row) => row.phaseNumber === phaseNumber,
         )!
-        const racePosition = getIntermediatePointRacePosition(
+        const crossing = crossingPositions?.get(riderRow.riderId)
+        if (crossingPositions && riderRow.eligibleToStart && !crossing) {
+          throw new Error(`Missing active rider at physical point ${point.pointId}: ${riderRow.riderId}`)
+        }
+        const racePosition = crossing?.racePosition ?? getIntermediatePointRacePosition(
           phaseNumber,
           point.kmFromStart,
           riderRow.riderId,
@@ -20006,6 +20025,7 @@ export function buildUniversalIntermediatePointPlan(
           pointId: point.pointId,
           pointType: point.pointType,
           racePosition,
+          ...(crossing ? { crossingGroupOrder: crossing.crossingGroupOrder } : {}),
           resolvedCommand: phase.resolvedCommand,
           commandSource: phase.resolvedSource,
           stageRole: riderRow.stageRole,
@@ -20292,6 +20312,8 @@ export function buildUniversalIntermediatePointBattles(
         pointPlan.pointType === 'KOM' &&
         Math.abs(pointPlan.kmFromStart - input.stage.distanceKm) <= 0.25
 
+      const crossingOrderByRiderId = new Map(pointPlan.candidates.map(candidate =>
+        [candidate.riderId, candidate.crossingGroupOrder] as const))
       const scoredContestants = pointPlan.candidates
         .filter((candidate) => candidate.canCrossPoint)
         .map((candidate) => {
@@ -20400,9 +20422,14 @@ export function buildUniversalIntermediatePointBattles(
             }
           }
 
+          const leftCrossingOrder = crossingOrderByRiderId.get(left.riderId)
+          const rightCrossingOrder = crossingOrderByRiderId.get(right.riderId)
+          const physicalOrder = leftCrossingOrder !== undefined && rightCrossingOrder !== undefined
+            ? leftCrossingOrder - rightCrossingOrder
+            : getIntermediatePointRacePositionOrder(left.racePosition) -
+              getIntermediatePointRacePositionOrder(right.racePosition)
           return (
-            getIntermediatePointRacePositionOrder(left.racePosition) -
-              getIntermediatePointRacePositionOrder(right.racePosition) ||
+            physicalOrder ||
             right.score - left.score ||
             right.liveEnergyBeforeBattle - left.liveEnergyBeforeBattle ||
             right.readinessScore - left.readinessScore ||
@@ -26246,6 +26273,10 @@ export function buildUniversalReplayTimeline(
   intermediatePointFinalization: UniversalIntermediatePointFinalizationSummary,
   groupAndTimeResolution: UniversalPhase5GroupingSummary,
   finishResolution: UniversalFinishResolution,
+  resolvePhysicalPointAwards?: (groupsAtKm: (km: number) => readonly UniversalPhase5GroupSnapshot[]) => {
+    battles: UniversalIntermediatePointBattleSummary
+    finalization: UniversalIntermediatePointFinalizationSummary
+  },
 ): UniversalReplayTimeline {
   if (input.stage.stageFormat !== 'road_race') {
     return buildUniversalTimeTrialReplayTimeline(
@@ -26320,17 +26351,6 @@ export function buildUniversalReplayTimeline(
     riderIds.length === 1
       ? replayRiderTeamLabel(riderIds[0])
       : `${riderIds.length} ${pluralLabel}`
-
-  const commentaryByPointId = new Map(
-    intermediatePointFinalization.commentaryEntries.map(
-      (entry) => [entry.pointId, entry] as const,
-    ),
-  )
-  const battleByPointId = new Map(
-    intermediatePointBattles.battles.map(
-      (battle) => [battle.pointId, battle] as const,
-    ),
-  )
 
   const rawPhaseGroupsFor = (
     phaseNumber: RoadRacePhaseNumber,
@@ -29346,6 +29366,24 @@ export function buildUniversalReplayTimeline(
       ).sort(),
     })
   }
+
+  // Use the very same physical group builder as point-event playback.
+  // Rebuild all point awards and costs BEFORE the timeline records them.
+  if (resolvePhysicalPointAwards) {
+    const physicalAwards = resolvePhysicalPointAwards(groupsAtKm)
+    intermediatePointBattles = physicalAwards.battles
+    intermediatePointFinalization = physicalAwards.finalization
+  }
+  const commentaryByPointId = new Map(
+    intermediatePointFinalization.commentaryEntries.map(
+      (entry) => [entry.pointId, entry] as const,
+    ),
+  )
+  const battleByPointId = new Map(
+    intermediatePointBattles.battles.map(
+      (battle) => [battle.pointId, battle] as const,
+    ),
+  )
 
   intermediatePointFinalization.replayEvents.forEach((event) => {
     const battle = battleByPointId.get(event.pointId)
@@ -38256,19 +38294,19 @@ export function runRaceEngine(
     roadCommandResolution,
     phase3RoadRaceResolution,
   )
-  const intermediatePointPlan = buildUniversalIntermediatePointPlan(
+  let intermediatePointPlan = buildUniversalIntermediatePointPlan(
     calculationInput,
     roadCommandResolution,
     roadRaceResolution,
   )
-  const provisionalIntermediatePointBattles =
+  let provisionalIntermediatePointBattles =
     buildUniversalIntermediatePointBattles(
       calculationInput,
       riderReadiness,
       roadRaceResolution,
       intermediatePointPlan,
     )
-  const provisionalIntermediatePointFinalization =
+  let provisionalIntermediatePointFinalization =
     buildUniversalIntermediatePointFinalization(
       calculationInput,
       riderReadiness,
@@ -38301,6 +38339,19 @@ export function runRaceEngine(
     provisionalIntermediatePointFinalization,
     groupAndTimeResolution,
     baseFinishResolution,
+    (groupsAtKm) => {
+      intermediatePointPlan = buildUniversalIntermediatePointPlan(
+        calculationInput, roadCommandResolution, roadRaceResolution, groupsAtKm,
+      )
+      provisionalIntermediatePointBattles = buildUniversalIntermediatePointBattles(
+        calculationInput, riderReadiness, roadRaceResolution, intermediatePointPlan,
+      )
+      provisionalIntermediatePointFinalization = buildUniversalIntermediatePointFinalization(
+        calculationInput, riderReadiness, roadCommandResolution,
+        intermediatePointPlan, provisionalIntermediatePointBattles,
+      )
+      return { battles: provisionalIntermediatePointBattles, finalization: provisionalIntermediatePointFinalization }
+    },
   )
   const phase10Resolution = resolveUniversalPhase10Incidents({
     input: calculationInput,

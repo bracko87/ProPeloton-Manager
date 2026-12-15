@@ -23,6 +23,7 @@ import {
   useSearchParams,
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import { resolveReplayEntitlement, canOfferReplayPurchase } from '../../lib/raceReplayEntitlement'
 import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
@@ -11196,21 +11197,12 @@ export function StageProfileChart({
 }
 
 
-function userTeamParticipatedInRace(
-  participantTeams: RaceParticipantTeam[],
-  viewerTeamIds?: ViewerTeamIdSource
-): boolean {
-  const viewerIds = normalizeViewerTeamIds(viewerTeamIds)
-  if (viewerIds.size === 0) return false
-
-  return participantTeams.some((team) => isViewerTeamRow(team, viewerIds))
-}
-
 type StageReplayAvailability = {
   status: 'loading' | 'not_available' | 'not_open' | 'available' | 'error'
   calculated: boolean
   reason: string | null
   replayOpensGameAt: string | null
+  accessRequired?: boolean
 }
 
 type RaceReplayCoinAccess = {
@@ -11230,10 +11222,11 @@ function normalizeRaceReplayCoinAccess(data: unknown): RaceReplayCoinAccess | nu
   }
 
   const row = value as Record<string, unknown>
+  if (!row.race_id || ![true, false, 'true', 'false', 1, 0].includes(row.has_replay_access as any)) return null
 
   return {
     race_id: String(row.race_id ?? ''),
-    coin_cost: Number(row.coin_cost ?? 2),
+    coin_cost: Number(row.coin_cost ?? 0),
     coin_balance: Number(row.coin_balance ?? 0),
     has_coin_unlock:
       row.has_coin_unlock === true ||
@@ -11283,6 +11276,7 @@ function normalizeStageReplayAvailability(
   return {
     status,
     calculated: row.calculated === true || row.calculated === 'true',
+    accessRequired: typeof row.access_required === 'boolean' ? row.access_required : undefined,
     reason: typeof row.reason === 'string' ? row.reason : null,
     replayOpensGameAt:
       typeof row.replay_opens_game_at === 'string'
@@ -11294,29 +11288,13 @@ function normalizeStageReplayAvailability(
 function StageReplayAccessCard({
   race,
   stage,
-  currentClubId,
-  viewerClubFamilyIds,
-  participantTeams,
-  currentGameDate,
-  canViewRaceReplay,
-  replayAccessLoading = false,
   onOpenReplay,
 }: {
   race: Race | null
   stage: RaceStage | null
-  currentClubId?: string | null
-  viewerClubFamilyIds?: string[]
-  participantTeams: RaceParticipantTeam[]
-  currentGameDate?: string | null
-  canViewRaceReplay?: boolean | null
-  replayAccessLoading?: boolean
   onOpenReplay: (stage: RaceStage) => void
 }) {
   const { t } = useTranslation('raceDetail')
-  // Kept in the public component contract because the page already passes it;
-  // replay timing itself is authoritative backend state, never a browser date guess.
-  void currentGameDate
-
   const [replayAvailability, setReplayAvailability] =
     useState<StageReplayAvailability>({
       status: 'loading',
@@ -11330,21 +11308,12 @@ function StageReplayAccessCard({
   const [coinPurchaseError, setCoinPurchaseError] = useState<string | null>(null)
   const [coinPurchaseMessage, setCoinPurchaseMessage] = useState<string | null>(null)
 
-  const viewerTeamIds = getViewerTeamIds(currentClubId, viewerClubFamilyIds)
-  const localParticipationAccess = userTeamParticipatedInRace(
-    participantTeams,
-    viewerTeamIds
-  )
-  const userParticipated = canViewRaceReplay === true || localParticipationAccess
-  const hasCoinReplayUnlock = coinAccess?.has_coin_unlock === true
-  const hasPremiumReplayAccess = coinAccess?.has_premium_access === true
-  const hasReplayAccess =
-    userParticipated ||
-    hasCoinReplayUnlock ||
-    hasPremiumReplayAccess ||
-    coinAccess?.has_replay_access === true
   const replayAvailable = replayAvailability.status === 'available'
   const stageWeatherCanceled = isStageWeatherCanceled(stage)
+  const entitlement = resolveReplayEntitlement(race?.id, replayAvailable ? replayAvailability.accessRequired : undefined, coinAccess)
+  const hasReplayAccess = entitlement === 'allowed'
+  const hasPremiumReplayAccess = hasReplayAccess && coinAccess?.has_premium_access === true
+  const canPurchaseReplay = canOfferReplayPurchase(race?.id, replayAvailable, entitlement, coinAccess)
 
   useEffect(() => {
     if (!stage?.id || stageWeatherCanceled) {
@@ -11397,6 +11366,8 @@ function StageReplayAccessCard({
       }
       } catch {
         nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
+        if (!cancelled) setReplayAvailability(current => current.status === 'loading'
+          ? { ...current, status: 'error' } : current)
       } finally {
         inFlight = false
       }
@@ -11415,7 +11386,7 @@ function StageReplayAccessCard({
   }, [stage?.id, stageWeatherCanceled])
 
   useEffect(() => {
-    if (!race?.id || userParticipated) {
+    if (!race?.id) {
       setCoinAccess(null)
       setCoinAccessLoading(false)
       setCoinPurchaseError(null)
@@ -11429,23 +11400,18 @@ function StageReplayAccessCard({
       setCoinAccessLoading(true)
       setCoinPurchaseError(null)
 
-      const { data, error } = await supabase.rpc(
-        'get_race_replay_coin_access_v1',
-        {
-          p_race_id: race.id,
-        }
-      )
-
-      if (cancelled) return
-
-      if (error) {
-        console.warn('Could not load coin replay access:', error.message)
-        setCoinAccess(null)
-      } else {
-        setCoinAccess(normalizeRaceReplayCoinAccess(data))
+      try {
+        const { data, error } = await supabase.rpc(
+          'get_race_replay_coin_access_v1', { p_race_id: race.id }
+        )
+        if (error) throw error
+        if (!cancelled) setCoinAccess(normalizeRaceReplayCoinAccess(data))
+      } catch (error) {
+        console.warn('Could not load coin replay access:', error)
+        if (!cancelled) setCoinAccess(null)
+      } finally {
+        if (!cancelled) setCoinAccessLoading(false)
       }
-
-      setCoinAccessLoading(false)
     }
 
     void loadCoinAccess()
@@ -11453,10 +11419,10 @@ function StageReplayAccessCard({
     return () => {
       cancelled = true
     }
-  }, [race?.id, userParticipated])
+  }, [race?.id])
 
   async function purchaseReplayAccess(): Promise<void> {
-    if (!race?.id || !replayAvailable || coinPurchaseLoading) return
+    if (!race?.id || !canPurchaseReplay || coinPurchaseLoading) return
 
     setCoinPurchaseLoading(true)
     setCoinPurchaseError(null)
@@ -11473,9 +11439,14 @@ function StageReplayAccessCard({
       if (error) throw error
 
       const nextAccess = normalizeRaceReplayCoinAccess(data)
+      if (nextAccess?.race_id !== race.id || !nextAccess.has_replay_access) throw new Error(t('replay.unlockFailed'))
       setCoinAccess(nextAccess)
+      // The purchase RPC returned a fresh server grant; replace the older denied decision.
+      setReplayAvailability(current => ({ ...current, accessRequired: false }))
       setCoinPurchaseMessage(
-        t('replay.unlocked', { coins: nextAccess?.coin_cost ?? 2 })
+        nextAccess.coin_cost > 0
+          ? t('replay.unlocked', { coins: nextAccess.coin_cost })
+          : t('replay.availableForRace', { race: race.name })
       )
 
       window.dispatchEvent(new CustomEvent('coin-balance-changed'))
@@ -11495,8 +11466,7 @@ function StageReplayAccessCard({
   )
   const checkingReplayAccess =
     replayAvailability.status === 'loading' ||
-    replayAccessLoading ||
-    coinAccessLoading
+    (entitlement === 'unknown' && coinAccessLoading)
 
   const replayStatusText = stageWeatherCanceled
     ? t('replay.stageCanceledDescription')
@@ -11508,15 +11478,17 @@ function StageReplayAccessCard({
           : t('replay.notAvailable')
         : replayAvailability.status === 'error'
           ? t('replay.temporaryUnavailable')
-          : userParticipated
-            ? t('replay.availableForRace', { race: race?.name ?? '—' })
-            : hasPremiumReplayAccess
-              ? t('replay.premiumIncluded', {
-                  defaultValue: 'Premium includes access to this world-race replay.',
-                })
-              : hasCoinReplayUnlock
-                ? t('replay.availableForRace', { race: race?.name ?? '—' })
-                : t('replay.unlockDescription', { coins: coinAccess?.coin_cost ?? 2 })
+          : hasPremiumReplayAccess
+            ? t('replay.premiumIncluded', {
+                defaultValue: 'Premium includes access to this world-race replay.',
+              })
+            : hasReplayAccess
+              ? t('replay.availableForRace', { race: race?.name ?? '—' })
+              : checkingReplayAccess
+                ? t('replay.checking')
+                : canPurchaseReplay
+                  ? t('replay.unlockDescription', { coins: coinAccess?.coin_cost ?? 2 })
+                  : t('replay.temporaryUnavailable')
 
   const replayOpensGameAtLabel = formatReplayGameDateTimeLabel(
     replayAvailability.replayOpensGameAt
@@ -11553,10 +11525,7 @@ function StageReplayAccessCard({
         </div>
       ) : null}
 
-      {!stageWeatherCanceled &&
-      replayAvailable &&
-      !userParticipated &&
-      !hasReplayAccess ? (
+      {!stageWeatherCanceled && canPurchaseReplay ? (
         <div className="mt-5 space-y-3">
           <button
             type="button"
@@ -11614,9 +11583,9 @@ function StageReplayAccessCard({
               ? t('replay.unavailable')
               : canWatch
                 ? t('replay.watch')
-                : !hasReplayAccess
+                : canPurchaseReplay
                   ? t('replay.unlockFor', { coins: coinAccess?.coin_cost ?? 2 })
-                  : t('replay.watch')}
+                  : t('replay.unavailable')}
       </button>
     </div>
   )
@@ -12700,6 +12669,7 @@ type UniversalReplayInputSource =
   | 'participant_snapshot_fallback'
 
 type UniversalAuthoritativeReplayPayload = {
+  access_required?: boolean
   status?: string | null
   reason?: string | null
   stage_id?: string | null
@@ -15230,7 +15200,9 @@ function UniversalRaceReplayPage({
       } else {
         setInputSource('production_authoritative_pending')
         const status = String(nextAuthoritativePayload?.status ?? 'not_available')
-        if (status === 'not_open') {
+        if (nextAuthoritativePayload?.access_required === true) {
+          setLoadError(t('replay.unlockDescription', { coins: 2 }))
+        } else if (status === 'not_open') {
           setLoadError(null)
         } else if (status === 'not_available') {
           setLoadError(
@@ -18573,12 +18545,9 @@ function RaceStageProfilePanel({
 
       <div className="space-y-6">
         <StageReplayAccessCard
+          key={`${race?.id ?? ''}:${selectedStage?.id ?? ''}`}
           race={race}
           stage={selectedStage}
-          currentClubId={currentClubId}
-          viewerClubFamilyIds={viewerClubFamilyIds}
-          participantTeams={participantTeams}
-          currentGameDate={currentGameDate}
           onOpenReplay={onOpenReplay}
         />
 
