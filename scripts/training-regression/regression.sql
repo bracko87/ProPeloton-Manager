@@ -73,7 +73,53 @@ begin
   end if;
 end $$;
 \echo Baseline reproduced: 36 recovery-intensity cases and 36 generic specialist allocations.
+-- Execute the actual live fatigue legacy-load decision, before and after the patch.
+create function public.trn_test_install_fatigue() returns void language plpgsql as $
+declare src text; start_at int; end_at int; segment text;
+begin
+  src := replace(pg_get_functiondef('public.process_daily_fatigue()'::regprocedure),chr(13),'');
+  start_at := strpos(src,'    v_explicit_load := coalesce(r.fatigue_load, 0);');
+  end_at := strpos(substring(src from start_at),'    -- Universal/authoritative race finalization');
+  if start_at<=0 or end_at<=0 then raise exception 'fatigue segment missing'; end if;
+  segment := substring(src from start_at for end_at-1);
+  segment := replace(replace(replace(replace(segment,'r.fatigue_load','p_load'),'r.participated','p_participated'),'r.activity_source','p_source'),'r.activity_type','p_type');
+  execute format($definition$
+    create or replace function public.trn_test_fatigue(p_source text,p_type text,p_participated boolean,p_load integer)
+    returns integer language plpgsql as $body$
+    declare v_explicit_load integer; v_implicit_legacy_load integer; v_total_load integer;
+    begin
+      %s
+      return v_total_load;
+    end;
+    $body$;
+  $definition$,segment);
+end $;
+select public.trn_test_install_fatigue();
+create table public.trn_fatigue_before as
+select src,kind,participated,load,public.trn_test_fatigue(src,kind,participated,load) actual
+from unnest(array['regular_training','race','training_camp',null]::text[]) src
+cross join unnest(array['recovery','training','race','training_camp',null]::text[]) kind
+cross join unnest(array[true,false,null]::boolean[]) participated
+cross join unnest(array[0,6,14,null]::integer[]) load;
+do $ begin
+  if public.trn_test_fatigue('regular_training','recovery',true,0) <> 12 then raise exception 'downstream recovery baseline not reproduced'; end if;
+end $;
 \ir ../../supabase/patches/trn-001-002.sql
+select public.trn_test_install_fatigue();
+do $
+declare r record; actual int;
+begin
+  for r in select * from public.trn_fatigue_before loop
+    actual:=public.trn_test_fatigue(r.src,r.kind,r.participated,r.load);
+    if r.src='regular_training' and r.kind='recovery' and r.participated and coalesce(r.load,0)=0 then
+      if actual<>0 then raise exception 'recovery legacy charge still present'; end if;
+    elsif actual is distinct from r.actual then
+      raise exception 'unrelated fatigue behavior changed: %',r;
+    end if;
+  end loop;
+end $;
+\echo PASS: 240 downstream fatigue-load cases, explicit recovery exempt and legacy race/camp behavior unchanged.
+
 select public.trn_test_install_decisions();
 
 do $$
