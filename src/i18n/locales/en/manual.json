@@ -173,32 +173,33 @@
     "game-time": {
       "category": "Getting Started",
       "title": "Game Time and Deadlines",
-      "subtitle": "How in-game time works compared with real life.",
-      "overview": "Game time controls race deadlines, training camps, market expiry, finance periods, tax periods and season flow. The footer shows the authoritative live game time from the backend.",
-      "details": [
-        "One in-game day equals 12 real-life hours. This means two in-game days equal one real-life day.",
-        "If a rider submission deadline is two in-game days away, you have around one real-life day. If it is one in-game day away, you have around 12 real-life hours.",
-        "Game dates are used for race applications, rider submission deadlines, stage plan locks, training camps, transfer expiry, finance transactions and tax periods.",
-        "Real technical timestamps are not the same thing as game time. Some backend rows have created_at for sorting or pagination, but the player-facing date should use stored game-date metadata when available.",
-        "Always prepare before the last moment. Missing deadlines can block race plans or leave stage plans incomplete."
-      ],
+      "subtitle": "Work out how much real time you have before the next deadline.",
+      "overview": "All teams share the same in-game calendar. The clock in the footer shows the current season, date and time. The game continues when you sign out, so a deadline can pass while you are away.",
       "facts": [
         {
-          "label": "Time scale",
+          "label": "Normal game speed",
           "value": "1 in-game day = 12 real-life hours"
         },
         {
-          "label": "Conversion",
-          "value": "2 in-game days = 1 real-life day"
-        },
-        {
-          "label": "Displayed in",
-          "value": "Dashboard footer and many game-date labels"
+          "label": "1 in-game week",
+          "value": "3½ real-life days"
         }
       ],
+      "details": [
+        "At the normal speed, two days pass in the game during one real day. The season number tells you which season the competition is in; January in the game does not have to be January in real life.",
+        "Read the date and time on the actual deadline, not just the date of the race. For example, if it is 10 May at 08:00 in the game and your Race Plan closes on 11 May at 08:00, you normally have 12 real hours left. A deadline at 12:00 on the same game day would leave about two real hours.",
+        "Calendar shows race dates and application information. Race Preparation tells you when the Race Plan and Stage Plans must be completed. These are separate steps. An accepted race can still have an unfinished preparation plan.",
+        "Other systems use game time as well. A contract expiry, a training camp, a transfer offer or a scheduled payment may become due even if you have not logged in. Use the date shown for that action instead of counting days since your last visit.",
+        "The game clock can be paused or its speed changed by the game administration. The examples above assume normal speed without interruptions. If the clock is unavailable or appears not to be updating, refresh and check the current status before relying on an estimated deadline."
+      ],
       "tips": [
-        "Check the footer game time before important actions.",
-        "Use Calendar and Race Preparation together."
+        "If you know you will be away overnight, finish plans that are due before your next visit. You can review or adjust them later if the editing window is still open."
+      ],
+      "relatedLinks": [
+        "Open Calendar",
+        "Open Race Preparation",
+        "Race Plan guide",
+        "Stage Plan guide"
       ]
     },
     "coins": {
@@ -284,37 +285,26 @@
     },
     "overview": {
       "category": "Dashboard",
-      "title": "Overview Page",
-      "subtitle": "Your daily control room.",
-      "overview": "Overview combines the most important information from the whole club into one dashboard: alerts, KPIs, operations, squad pulse, schedule, race world, finance, emergency debt, news, quick actions and main sponsor.",
+      "title": "Overview — Your Daily Routine",
+      "subtitle": "What to check first when you log in.",
+      "overview": "Overview is the place to see what has changed at your club since your last visit. You do not need to visit every menu every day. Start with the items that need your attention, then work on your longer-term plans.",
       "details": [
-        "Alerts show what needs attention. If an alert has a link, it usually opens the page where the problem can be fixed.",
-        "KPIs give quick numbers, while Operations show active systems such as finance, training, infrastructure, medical, sponsor or inbox events.",
-        "Squad Pulse helps you understand whether the team is ready. High fatigue, injuries, sickness or many expiring contracts should be handled quickly.",
-        "Race world panels show upcoming schedule, today’s races and news. They help you follow the game world even when your team is not racing.",
-        "Finance panels help you avoid dangerous spending. Emergency Debt Health is especially important if rescues were used or liquidation risk exists.",
-        "The Main Sponsor panel can show sponsor identity and link into the sponsor dashboard."
-      ],
-      "facts": [
-        {
-          "label": "Main purpose",
-          "value": "Daily checklist and quick navigation"
-        },
-        {
-          "label": "Important finance data",
-          "value": "Balance, operating income/expense, sponsor income, policy cost, trip forecast and debt health"
-        },
-        {
-          "label": "Squad Pulse",
-          "value": "Fitness, morale, readiness, form, available riders, injured/sick/not fully fit riders and expiring contracts"
-        }
+        "Read Club Status & Team Copilot. The Team Copilot shows core reminders, such as a rider who is unwell, an expiring contract, a race or equipment issue, or low morale. Open the related page to see the full information. An all-clear message means no current reminder was found, not that every future race plan is complete.",
+        "Check your next commitment. Upcoming Schedule includes accepted races, deadlines and other club milestones. Next Team Race shows the next submitted race plan that has not started yet. If it is empty, check Race Preparation for accepted races that still need a plan.",
+        "Check unread Notifications and Inbox messages. Notifications include game events and warnings, while Inbox is where you read conversations. Deal with deadlines and rider availability before optional purchases.",
+        "Look at your team's recent results. Last Team Race shows the latest completed full race involving your First Team or Developing Team. If the same riders are racing again soon, use Squad and Training to decide whether to rest them or change the selection.",
+        "Check your finances before committing to a new expense. Finance Health shows how your operating income compares with expenses, not just how much money is in the account. Open Finance if the balance is falling or a large payment is approaching.",
+        "Finally, review any ongoing work under Active Operations. For example, if you are waiting for an item to be repaired or a club activity to finish, check the relevant page rather than starting the same work again."
       ],
       "tips": [
-        "Open Overview first every login.",
-        "If Overview shows financial risk, check Finance before spending."
+        "Example: if a Stage Plan is due tonight and a rider is tired, finish the lineup decision first. A transfer that has no immediate deadline can wait."
       ],
       "relatedLinks": [
-        "Open Overview"
+        "Open Overview",
+        "Open Notifications",
+        "Open Race Preparation",
+        "Overview panels and Staff Advisory",
+        "Race information on Overview"
       ]
     },
     "notifications-inbox": {
@@ -1044,52 +1034,40 @@
     },
     "public-home-beta": {
       "category": "Getting Started",
-      "title": "Public Home and Beta Notice",
-      "subtitle": "What players see before login and why the beta notice matters.",
-      "overview": "The public home page is the entry point before the dashboard. It can route authenticated users to create-club or dashboard and shows live public game information.",
+      "title": "Public Home and Entering the Game",
+      "subtitle": "How to reach your team after opening the game website.",
+      "overview": "The public home page is the starting point for new and returning players. It provides game information and a public view of the cycling world before you open your own club.",
       "details": [
-        "If the user is signed in and has no club, the app routes to club creation.",
-        "If the user is signed in and already has a club, the app routes to the dashboard overview.",
-        "The beta notice tells testers that the game is online for testing but not final.",
-        "Homepage race-day widgets can show yesterday, today and tomorrow races."
+        "Register or sign in to access your account. If you have not created a club yet, complete club creation first. Returning managers with an existing club can continue to Overview.",
+        "The public game clock and race information use the game's shared calendar. Yesterday, today and tomorrow refer to the displayed game dates, not necessarily the date on your device.",
+        "Use your signed-in dashboard for your club's own riders, finances, race entries and plans. The public homepage does not show all the information you need to manage your team.",
+        "Game features and balancing may change as updates are released. Read the current requirements and quotes in the game when making a decision."
       ],
-      "facts": [
-        {
-          "label": "Live snapshot",
-          "value": "Game time, active managers, total teams, races and stages"
-        },
-        {
-          "label": "Beta warning",
-          "value": "Game systems, UI, balancing and data may still change"
-        }
-      ],
-      "tips": [
-        "Keep player expectations clear during beta."
+      "relatedLinks": [
+        "Open Overview",
+        "Your First Days as a Manager"
       ]
     },
     "sidebar-footer-layout": {
       "category": "Getting Started",
-      "title": "Sidebar, Footer and Dashboard Lock",
-      "subtitle": "How the main layout helps users move around the game.",
-      "overview": "The left sidebar is the main in-game navigation, while the footer shows authoritative live game time. Some dashboard states can lock interaction.",
+      "title": "Finding Your Way Around the Game",
+      "subtitle": "Which menu to use for each management decision.",
+      "overview": "The sidebar is the main route to your club's management pages. On smaller screens, open the navigation menu when the sidebar is hidden. You can use Overview to get to the most urgent tasks without searching through every section.",
       "details": [
-        "The sidebar descriptions tell users what each page does.",
-        "The footer game time should be treated as the source of truth for deadlines.",
-        "Dashboard Locked means the player cannot make changes at that time.",
-        "Sign Out and Bug Report live in the lower sidebar area."
-      ],
-      "facts": [
-        {
-          "label": "Sidebar pages",
-          "value": "Overview, Squad, Calendar, Race Preparation, Team Ranking, Training, Equipment, Infrastructure, Finance, Transfers, Statistics"
-        },
-        {
-          "label": "Footer",
-          "value": "Shows Season, weekday, date and time"
-        }
+        "Squad is for your existing riders. Open Training to manage their workload and development. For staff appointments and contracts, use Staff; for new riders and recruitment, use Transfers and Scouting.",
+        "Calendar is where you look for races and their dates. Race Preparation is where you choose your lineup and prepare the team after acceptance. If your application is still pending, you should check its status rather than trying to create a Stage Plan.",
+        "Equipment is for gear, setups, Inventory, Market and Race Supplies. Infrastructure is for facilities and assets. Finance is where you check the cash needed for those decisions, along with sponsors, transactions, taxes and team policies.",
+        "Team Ranking, National Ranking and Statistics show different kinds of results and competition information. National Association is the area for national-team management. Youth Academy and Premium Center have their own access requirements; a locked feature is not necessarily a game error.",
+        "The footer contains the game clock. Use Game Time and Deadlines to work out how much time you have left. If an action is temporarily unavailable, read its warning or requirement first; the reason may be a deadline, an access restriction or another condition.",
+        "Report bug is available in the sidebar. If something is not working, include the page, the action you attempted, the expected result and what actually happened. A screenshot and the race or rider name are especially helpful when the issue is difficult to reproduce."
       ],
       "tips": [
-        "When a user is confused about deadlines, first tell them to check footer game time."
+        "If you are looking for account settings or help rather than a team-management page, use the profile menu at the top."
+      ],
+      "relatedLinks": [
+        "Game Time and Deadlines",
+        "Header and profile menu",
+        "Open Help"
       ]
     },
     "profile-settings": {
@@ -1377,59 +1355,52 @@
     },
     "overview-deep": {
       "category": "Dashboard",
-      "title": "Overview Deep Guide",
-      "subtitle": "All major blocks on the manager dashboard.",
-      "overview": "Overview is the daily control room combining alerts, KPIs, squad pulse, finance, debt, race world, operations, news and sponsor data.",
+      "title": "Understanding the Overview Panels",
+      "subtitle": "Read squad, financial and staff information without misinterpreting the numbers.",
+      "overview": "The dashboard contains both quick figures and more detailed reports. Here is what each of the main panels tells you, and when it is worth opening another page.",
       "details": [
-        "Alerts show what needs attention first.",
-        "KPIs summarize club state in compact cards.",
-        "Operations cards show active systems like training, infrastructure, medical, sponsor, inbox, finance or system events.",
-        "Squad Pulse summarizes fitness, morale, readiness, availability and contract risk.",
-        "Finance Health shows balance, operating income/expense, sponsor income, policy cost and trip forecast.",
-        "Emergency Debt Health shows rescue count, outstanding principal, next repayment and liquidation risk.",
-        "Race world panels show today’s races, upcoming races and news."
-      ],
-      "facts": [
-        {
-          "label": "Core blocks",
-          "value": "Alerts, KPIs, operations, squad pulse, schedule, news, finance, emergency debt"
-        },
-        {
-          "label": "Main use",
-          "value": "Daily checklist"
-        }
+        "Squad Pulse is the detailed Premium squad summary. Fitness, Form, Morale and Readiness describe different aspects of the team's current state; they are not the same as a rider's long-term ability. The panel also counts Available Riders, Injured, Sick, Not Fully Fit and Expiring Contracts. A good team average can hide a rider who is unfit for the next race. Open Squad to check individual riders. Essential warnings remain available without this Premium summary.",
+        "Finance Health: Balance is cash currently held by the club. Weekly Net compares operating income with operating expenses for the week. A negative net means expenses were higher than income in that period, even if your balance is still positive. In Income & Expenses you can switch between Week, Month and Season to see whether the problem is temporary or recurring.",
+        "Sponsor Income, Recurring Policy Cost, Next Trip Forecast and Latest Major Transaction help explain the numbers. A forecast is an estimate, not money already paid. Open Finance for the complete transactions and repayment obligations; borrowed funds do not mean the club is earning a profit.",
+        "Active Operations lists current jobs or running club processes. Follow the relevant row to find out what is happening. An empty list means no operation is shown there at the moment; it does not mean you have no contracts or race deadlines.",
+        "Main Sponsor shows your current primary partnership. Use Finance to read the actual payment terms and objectives before deciding which races to target or whether to accept a different offer.",
+        "Club Honours highlights up to five of your club's best historical results. Season Snapshot focuses on the current season. Free accounts can see core wins, podiums and Top 10 totals there; Premium provides more detailed season analytics. The full Statistics page is the place to investigate individual results.",
+        "Staff Briefing Centre is separate from ordinary staff employment and Team Copilot. You can assign an eligible existing employee as a paid advisor. The current offer is 5 Coins for one in-game month per role; check the quote before confirming. This buys reports and interpretation, not better rider attributes, hidden information or extra race-engine bonuses. The employee still performs their normal job without advisory access.",
+        "Choose an advisor according to what you need help with. Head Coach reviews training load and development; Sports Director reviews race scheduling and preparation; Team Doctor reviews health and recovery; Chief Mechanic reviews equipment and supplies; Scout reviews known scouting information and recruitment needs. Most role reports are weekly, while the medical review may occur at most once per real-life day.",
+        "Advisory does not renew automatically. If an assigned role becomes vacant, unused paid time is preserved and resumes with an eligible replacement. Extending the entitlement is optional. You do not need to buy advisory again just because you hired a replacement."
       ],
       "tips": [
-        "If Overview shows financial danger, open Finance before doing anything else."
+        "If your squad readiness looks good but your chosen leader is not fully fit, check that rider's profile before selecting the lineup.",
+        "If your Balance is positive but Weekly Net stays negative, investigate wages and other recurring expenses before increasing the squad."
       ],
       "relatedLinks": [
-        "Overview"
+        "Open Squad",
+        "Open Finance",
+        "Open Staff",
+        "Open Statistics",
+        "Open Premium Center"
       ]
     },
     "overview-race-world": {
       "category": "Dashboard",
-      "title": "Overview Race World",
-      "subtitle": "Today’s races, upcoming schedule and world news.",
-      "overview": "The Overview page includes world-facing data so users can follow the cycling world even when their own team is not racing.",
+      "title": "Race Information and News on Overview",
+      "subtitle": "Find your own races and follow the rest of the cycling world.",
+      "overview": "The race panels answer different questions. One shows what your club has prepared, another shows what is coming up, and the world news lets you follow other teams.",
       "details": [
-        "Today’s races help users see what is happening now.",
-        "Upcoming schedule helps plan near-future attention.",
-        "World news makes the game world feel active.",
-        "Related links can open races or other game pages.",
-        "Use expanded text/detail fields when users need more context."
-      ],
-      "facts": [
-        {
-          "label": "Day race data",
-          "value": "Title, subtitle, time label, country and link"
-        },
-        {
-          "label": "News data",
-          "value": "Title, subtitle, time, details and related links"
-        }
+        "Next Team Race displays the next submitted race that has not started, for either the First Team or Developing Team. Open it for race information. If a race has been accepted but does not appear here, the Race Plan may not yet be submitted. Check Race Preparation instead of applying for the same race again.",
+        "Last Team Race refers to the latest finished full race involving your club. A stage of an ongoing tour is not necessarily the latest completed full race. Open the race to review the available results and classifications.",
+        "Upcoming Schedule lists the next five accepted races, deadlines and club milestones within the overview window. It can include camps and infrastructure events. For a longer planning horizon, use Calendar.",
+        "This Day Races lists events taking place on the current game date, including races your own team has not entered. Use the listed time and race link to follow a competition.",
+        "Club Status & Team Copilot also includes recent race results where available. In a stage race, a stage winner and the general classification leader can be different riders. Check the full race results if you want to understand the difference.",
+        "News Board contains in-game events, team news and world-peloton news. Select a row to read more or follow its related link. Cycling World News is a separate panel for real professional cycling headlines; those stories do not change your club's game results or schedule."
       ],
       "tips": [
-        "Use Overview for awareness, then open detailed pages for decisions."
+        "If you cannot find a race in Next Team Race, compare its application and preparation status on Calendar and Race Preparation before reporting a missing race."
+      ],
+      "relatedLinks": [
+        "Open Calendar",
+        "Open Race Preparation",
+        "Open Statistics"
       ]
     },
     "notification-center-deep": {
@@ -1523,24 +1494,22 @@
     },
     "top-menu": {
       "category": "Dashboard",
-      "title": "Top Menu",
-      "subtitle": "Account, coins, notifications and utility pages.",
-      "overview": "The top-right menu contains account and support pages that are not all visible in the left sidebar.",
+      "title": "Header and Profile Menu",
+      "subtitle": "Find account settings, messages, Coins and help.",
+      "overview": "The header shows your club and manager identity, account status, Coin balance and notifications. Use the profile menu to reach account tools that are separate from everyday club management.",
       "details": [
-        "Users can reach profile settings and password tools from the menu.",
-        "Coin Packages and Invite Friends are account/coin tools.",
-        "Preferences controls notification settings and developing-team purchase.",
-        "Help and Manual should link to this page.",
-        "Logout ends the current session."
+        "Open Notifications from the header to read game warnings and events. Open Inbox for conversations. An unread counter is a reminder to check the messages; it is not a count of tasks you must complete.",
+        "My Profile is for your personal game account settings. Customize Team is for your club name, colours, logo and jersey. Changing your account username does not rename your team.",
+        "Preferences contains your available game and notification settings. Review those settings if you want to change which notices you receive.",
+        "The account badge and Coin balance are separate from the club's cash shown in Finance. Pro Packages shows available account offers and their current prices. Invite Friends is the referral area. Some account options are unavailable while using a temporary guest account.",
+        "Help gives access to the full Manual and the existing tutorials. Use Forum or Contact Us for questions and support. Sign Out ends the session but does not stop the game's calendar or your club's ongoing commitments."
       ],
-      "facts": [
-        {
-          "label": "Typical items",
-          "value": "Inbox, profile, customize team, preferences, help, contact, coin packages, invite friends, logout"
-        }
-      ],
-      "tips": [
-        "Make Help/Manual easy to find from the menu."
+      "relatedLinks": [
+        "Open Notifications",
+        "Open Inbox",
+        "Open Preferences",
+        "Open Help",
+        "Open Pro Packages"
       ]
     },
     "first-squad-deep": {
