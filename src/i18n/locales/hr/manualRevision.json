@@ -2468,27 +2468,27 @@
     {
       "id": "training-focus-intensity",
       "category": "Trening",
-      "title": "Trening fokus, intenzivnost i dan odmora",
-      "subtitle": "Odaberite na čemu ćete raditi i koliko zahtjevna sesija treba biti.",
-      "overview": "Focus opisuje svrhu sesije. Intenzivnost opisuje koliko je zahtjevan. Odaberite fokus prema razvojnim potrebama vozača, i intenzitet prema njihovom trenutnom stanju i sljedeću utrku.",
+      "title": "Ciljevi treninga, intenzitet i dani odmora",
+      "subtitle": "Odaberi što razvijati i koliko zahtjevan treba biti trening.",
+      "overview": "Cilj treninga određuje svrhu treninga, a intenzitet njegovu zahtjevnost. Odaberi cilj prema razvojnim potrebama vozača, a intenzitet prema njegovu trenutačnom stanju i sljedećoj utrci.",
       "details": [
         "General raspoređuje razvoj na svih devet atributa vozača. Koristan je početni izbor za vozače kojima je potreban širok razvoj ili za momčad čije buduće uloge još nisu jasne. Napredak ne usmjerava na samo jednu specijalističku vještinu.",
-        "Sprint prioriteti Sprint, s povezanim radom u Flat, Endurance i drugim vještinama. Koristite ga za vozače koje namjeravate razviti za sprint završetke; uravnotežite ga s širim radom ako također trebaju nositi zahtjevne rute.",
-        "Penjanje prioriteti Penjanje, uz potporu razvoja u Endurance, oporavak i otpor. Odgovara vozači ciljaju na brda i planine. Penjač još uvijek treba doći svježe za važne uspone.",
-        "Ravnomjerni koncentrati na ravno ceste sposobnosti i podupire vještine kao što su Sprint i Endurance. Razmislite o tome za ravnog utrke stručnjaka, pomoćnika i vozača očekuje raditi na frontu.",
-        "Vrijeme Suđenje prioritetima Vreme Suđenje, podržane od strane Endurance i otpora. To je korisno pri razvoju vozača za napore protiv sata. To ne zamjenjuje pripremanje za penjanje za brdski vremenski ispitivanje.",
-        "Izdržljivost je namijenjena za vozače koji se pripremaju za duge faze i trajne napore. Provjerite zabilježeni razvoj kako bi vidjeli je li seansa koncentrira dobitak u Enduranci; specijalna dodjela dobitka može ovisiti o inačici treninga u upotrebi.",
-        "Otpor je namijenjen vozačima koji trebaju održavati zahtjevne napore. Provjerite zabilježeni razvoj umjesto pretpostavke svake sesije povećava otpor više nego druge vještine.",
-        "Race IQ cilja taktičku svijest. Razmotrite to za vozače koji moraju odgovoriti na promjene u rasnim situacijama, i provjeriti njihov zabilježeni napredak vještina tijekom vremena.",
-        "Team work ciljevi koordinirano jahanje. To je koristan fokus za pomoćnike koji rade na zajedničkom tim cilju; provjerite stvarni zabilježeni razvoj za distribuciju dobitka.",
-        "Oporavak fokus je za smanjenje opterećenja i omogućavanje oporavka umora, a ne za zaradu dobitka vještina. Dan isključen je pun izbor odmora: to ne proizvodi razvoj vještina ili obuka osoblja jačanje i daje vozaču priliku da se oporavi.",
-        "Svjetlo je manje zahtjevan za izradu vještina. To može odgovarati vozačima vraćajući se na normalnu obuku ili priprema za približavajuće utrke, pod uvjetom da su dovoljno zdravi za trening. Normalno je razuman početni intenzitet za obični razvoj kada je vozač ima dovoljno vremena za oporavak. Teško može proizvesti više razvoja, ali stvara više radnog vremena i veći rizik; ga rezervirati za odgovarajuće vozače s prostorom za oporavak.",
-        "Intenzitet oporavka je namijenjen da se sjednica restauratorna, a ne vježba izgradnje vještina, čak i kada je odabran drugi fokus kao što je Sprint. Dok ispravljeno trening ponašanje je potvrđeno u uživo igre, odaberite Day Off ili Oporavak fokus kada je odmor ključna i provjerite snimljenu aktivnost nakon obrade.",
-        "Planirajte sljedećih nekoliko dana igre, ne samo danas. Zdravi vozač bez neposrednih utrka može imati mjesta za zahtjevnu sesiju. Vrlo umorni vozač s približavajućem utrkom obično bi se trebao oporaviti. Usporedite njihov stvarni stanje ponovno nakon dnevnog obrade.",
-        "Primjerice: Sprinter bez utrka za nekoliko dana može koristiti Sprint trening dok penjač koji je upravo završio turneju uzima Dan off. Možete koristiti različite planove na isti dan umjesto da prisili cijeli odred da trenira jednako."
+        "Sprint daje prednost sprintu uz povezan razvoj vožnje po ravnici, izdržljivosti i drugih vještina. Koristi ga za vozače koje razvijaš za sprinterske završnice. Kombiniraj ga sa širim treningom ako trebaju svladavati i zahtjevne staze.",
+        "Climbing daje prednost vožnji na usponima uz potporni razvoj izdržljivosti, oporavka i otpornosti. Odgovara vozačima za brdovite i planinske utrke. I penjač mora stići odmoran na važne uspone.",
+        "Flat se usmjerava na vožnju po ravnici i podupire vještine poput sprinta i izdržljivosti. Razmotri ga za ravničarske specijaliste, pomoćnike i vozače koji trebaju raditi na čelu skupine.",
+        "Time Trial daje prednost kronometru uz potporu izdržljivosti i otpornosti. Koristan je za razvoj vozača za vožnju protiv sata, ali ne zamjenjuje pripremu za uspone na brdovitom kronometru.",
+        "Endurance je namijenjen vozačima koji se pripremaju za duge etape i dugotrajne napore. Provjeri zabilježeni razvoj kako bi utvrdio usmjerava li trening napredak na izdržljivost; raspodjela specijalističkog napretka može ovisiti o verziji sustava treninga.",
+        "Resistance je namijenjen vozačima koji moraju podnijeti zahtjevne napore. Provjeri zabilježeni razvoj umjesto da pretpostaviš da svaki trening povećava otpornost više od ostalih vještina.",
+        "Race IQ razvija taktičko razumijevanje. Razmotri ga za vozače koji moraju reagirati na promjene u utrci i tijekom vremena provjeravaj njihov zabilježeni napredak.",
+        "Teamwork razvija usklađenu vožnju. Koristan je cilj za pomoćnike koji rade na zajedničkom cilju momčadi; provjeri stvarni zabilježeni razvoj kako bi vidio raspodjelu napretka.",
+        "Cilj Recovery služi smanjenju opterećenja i oporavku od umora, a ne razvoju vještina. Day Off je potpuni odmor: ne donosi razvoj vještina ni bonuse trenerskog osoblja i omogućuje vozaču oporavak.",
+        "Light je manje zahtjevan trening za razvoj vještina. Može odgovarati vozačima koji se vraćaju u redovan trening ili pripremaju za skoru utrku, ako su dovoljno zdravi. Normal je razuman početni intenzitet za redovan razvoj uz dovoljno vremena za oporavak. Hard može donijeti veći razvoj, ali povećava opterećenje i rizik; koristi ga za prikladne vozače s dovoljno vremena za oporavak.",
+        "Intenzitet Recovery trebao bi trening pretvoriti u oporavak, a ne razvoj vještina, čak i uz drugi cilj poput Sprinta. Dok se ispravno ponašanje ne potvrdi u produkcijskoj igri, odaberi Day Off ili cilj Recovery kada je odmor presudan te provjeri zabilježenu aktivnost nakon obrade.",
+        "Planiraj sljedećih nekoliko dana u igri, ne samo danas. Zdrav vozač bez skorih utrka može podnijeti zahtjevan trening. Vrlo umoran vozač (Very Tired) kojem se približava utrka obično se najprije treba oporaviti. Ponovno provjeri stvarno stanje nakon dnevne obrade.",
+        "Primjer: sprinter koji nekoliko dana nema utrke može trenirati Sprint, dok penjač nakon završene etapne utrke uzima dan odmora (Day Off). Istog dana možeš primijeniti različite planove umjesto da cijela momčad trenira jednako."
       ],
       "tips": [
-        "Trening dobitak akumulirati tijekom vremena. Nemojte povećati intenzitet isključivo zato što vidljivi atributi nisu promijenili nakon sesije."
+        "Napredak treninga nakuplja se tijekom vremena. Nemoj povećavati intenzitet samo zato što se vidljivi atributi nisu promijenili nakon jednog treninga."
       ],
       "relatedLinks": [
         {
