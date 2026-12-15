@@ -31,3 +31,9 @@ jobs:
         env:
           PGPASSWORD: local_test_only
         run: psql -h localhost -U postgres -d training_test -v ON_ERROR_STOP=1 -f scripts/training-regression/regression.sql
+      - name: Run full daily and weekly processor fixture integration
+        env:
+          PGPASSWORD: local_test_only
+        run: |
+          createdb -h localhost -U postgres training_integration
+          psql -h localhost -U postgres -d training_integration -v ON_ERROR_STOP=1 -f scripts/training-regression/integration.sql
