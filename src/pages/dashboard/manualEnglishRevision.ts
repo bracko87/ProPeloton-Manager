@@ -796,32 +796,64 @@ export const revisedManualSections: ManualSection[] = [
     ],
   },
   {
-    id: 'transfers-scouting',
-    category: 'Transfers',
-    title: 'Transfers, Free Agents, Negotiations and Scouting',
-    subtitle: 'How to sign riders and understand the market.',
-    overview:
-      'Transfers is where you improve the roster through transfer-listed riders, free agents, scouting reports and staff hiring.',
-    facts: [
-      { label: 'Transfer tabs', value: 'Riders and Staff' },
-      { label: 'Rider sub-tabs', value: 'Transfer List and Free Agents' },
-      { label: 'Negotiation statuses', value: 'Draft, open, pending, accepted, rejected, expired, declined, completed, countered' },
-      { label: 'Contract years in transfer negotiation UI', value: '1–5 years' },
-      { label: 'Scouting filters', value: 'All, New, Reviewed' },
+    "id": "transfers-scouting",
+    "category": "Transfers",
+    "title": "Transfers, Free Agents, Negotiations and Scouting",
+    "subtitle": "Find the right rider, understand the costs and complete the signing.",
+    "overview": "Recruitment starts with a gap in your squad, not a rider's Overall rating. Use the market to identify suitable candidates, scouting to understand their abilities and negotiations to agree terms that the club can afford.",
+    "facts": [
+      {
+        "label": "Transfer-listed rider",
+        "value": "Club-to-club agreement, then rider contract"
+      },
+      {
+        "label": "Free agent",
+        "value": "Direct rider contract negotiation"
+      },
+      {
+        "label": "Contract duration",
+        "value": "1–5 in-game seasons in transfer negotiations"
+      }
     ],
-    details: [
-      'Transfer-listed riders belong to another team. You first make a transfer offer to the selling club. If accepted, you negotiate the rider contract.',
-      'Free agents do not have a selling club. You negotiate directly with the rider.',
-      'Negotiation previews can show acceptance percent, acceptance band, predicted outcome, salary score, duration score, bonus score, fee score, tier score and hard-block reasons.',
-      'Repeated poor offers can use attempts and may lead to rejection, countering, expiry or closure.',
-      'Scouting reduces uncertainty. External rider profiles can hide exact data until a scout report exists.',
-      'Scout reports show rider, scout, completion date, overall, potential, strengths, notes and New/Reviewed status.',
+    "details": [
+      "Before browsing the market, check your race calendar, squad roles, current contracts and available roster places. Decide whether you need an immediate specialist, a reliable helper or a young rider to develop. A high Overall does not necessarily solve the sporting problem.",
+      "Open Transfers > Riders and choose Transfer List or Free Agents. Filter the market for relevant candidates. Compare age, current ability, specialist skills, contract expectations and potential where information is available. The Staff market is a separate recruitment route.",
+      "Use the external rider profile to request scouting when you need more information. Choose an available scout and check estimated completion time, report quality and any Coin cost before starting. A report may give ranges rather than precise values.",
+      "Keep a shortlist of realistic alternatives where the feature is available. Some shortlist, saved-search and financial intelligence features have separate access limits or unlocks; follow the access information shown in the game.",
+      "For a transfer-listed rider, agree the fee with the selling club before negotiating the rider's contract. A free agent has no selling-club fee, but both routes can involve signing bonuses, agent fees and weekly salary.",
+      "Compare the complete cost before submitting: transfer fee (if any), signing bonus, agent fee and wages for the intended contract length. Keep enough cash for existing contracts, race costs and supplies.",
+      "Review negotiation feedback and the remaining attempts or expiry. Acceptance of an offer is not necessarily the final signing; complete the confirmation shown by the game and check the resulting contract and squad."
     ],
-    tips: ['Scout expensive riders before bidding.', 'Check salary and duration, not only transfer price.', 'Do not buy riders who do not fit your race calendar.'],
-    relatedLinks: [
-      { label: 'Open Transfers', to: '/dashboard/transfers' },
-      { label: 'Open Scouting', to: '/dashboard/scouting' },
+    "tips": [
+      "Scout realistic expensive targets first; do not pay for reports on riders your club cannot afford or attract.",
+      "Avoid relying on a single target. An alternative who fits your race programme may be cheaper and easier to sign."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Transfers",
+        "to": "/dashboard/transfers"
+      },
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Transfer-listed riders",
+        "to": "/dashboard/manual?section=transfer-list-deep"
+      },
+      {
+        "label": "Free agents",
+        "to": "/dashboard/manual?section=free-agents-deep"
+      },
+      {
+        "label": "Negotiation guide",
+        "to": "/dashboard/manual?section=transfer-negotiation-deep"
+      },
+      {
+        "label": "Scouting reports",
+        "to": "/dashboard/manual?section=scouting-deep"
+      }
+    ]
   },
   {
     id: 'finance',
@@ -1700,28 +1732,48 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "contracts-renewals-release",
     "category": "Riders",
-    "title": "Rider Contracts, Renewal and Release",
-    "subtitle": "How owned rider contracts are managed.",
-    "overview": "Owned rider profiles include contract data and may allow renewal, release or transfer-related actions.",
+    "title": "Rider Contracts, Renewal, Transfer Listing and Release",
+    "subtitle": "Retain useful riders while controlling future wage commitments.",
+    "overview": "An owned rider's profile provides the existing contract and available actions. Renewal, transfer listing and release are different decisions; choose the one that matches your plan.",
     "facts": [
       {
-        "label": "Contract fields",
-        "value": "Salary, start season, end season, status"
+        "label": "Review",
+        "value": "Weekly salary, contract expiry, remaining time and renewal terms"
       },
       {
-        "label": "Decision factors",
-        "value": "Salary, duration, club/tier interest and rider willingness"
+        "label": "Before release",
+        "value": "Open the release preview and check consequences"
       }
     ],
     "details": [
-      "Renewals should be considered before the contract gets too close to expiry.",
-      "Long contracts reduce immediate expiry risk but create salary commitments.",
-      "Releasing a rider can have financial or squad consequences.",
-      "Transfer-listed riders follow the transfer negotiation flow instead of simple release.",
-      "Keep First Squad capacity in mind before signing new riders."
+      "Open the owned Rider Profile and review the existing weekly salary, contract expiry and remaining time. Identify riders you want to keep before the contract expires; use the displayed eligibility and renewal availability.",
+      "Use New Contract where available to open renewal negotiations. Review the proposed salary, contract duration, start date and any feedback. The renewal flow is separate from buying a rider from another club, so do not assume all transfer-contract reference amounts apply.",
+      "Consider whether the rider will still fit your race programme throughout the new term. A longer contract may provide continuity but creates a longer salary commitment; a shorter contract can preserve flexibility. Compare the projected expense with existing wages and expected income.",
+      "If you prefer to sell a rider, use the transfer-list action and review offers. The rider is not automatically sold when listed. Cancel an active listing when permitted if you decide to keep the rider.",
+      "Release is different from selling or waiting for expiry. Open the release preview and check the financial and roster consequences before confirming. Do not assume that ending a contract early is free or produces transfer income.",
+      "After renewal, release or sale, confirm the resulting status on the owned profile, Squad and Finance pages. Check that the intended roster remains viable for upcoming races."
     ],
     "tips": [
-      "Check Financial View and rider profile together before renewal."
+      "Review upcoming expiries in advance rather than renewing all riders automatically.",
+      "Use the actual release and renewal information displayed by the game; do not estimate cancellation costs from the salary alone."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Selling a rider",
+        "to": "/dashboard/manual?section=transfer-list-deep"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      }
     ]
   },
   {
@@ -2765,106 +2817,214 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "transfer-list-deep",
     "category": "Transfers and Scouting",
-    "title": "Transfer List Deep Guide",
-    "subtitle": "Buying a rider who is currently under contract with another club.",
-    "overview": "A transfer-listed rider has a current club. The buying manager first negotiates a transfer fee with that club. Only after the selling club accepts can the contract negotiation with the rider be completed.",
+    "title": "Transfer List — Buying and Selling Riders",
+    "subtitle": "The selling club and the rider must both agree.",
+    "overview": "Transfer-listed riders are attached to a club. Agreeing the purchase price and agreeing the rider's employment contract are separate negotiations. Do not treat a successful club offer as a completed signing.",
     "facts": [
-      { "label": "Step 1", "value": "Find transfer-listed rider" },
-      { "label": "Step 2", "value": "Make offer to selling club" },
-      { "label": "Step 3", "value": "If accepted, negotiate rider contract" },
-      { "label": "Important costs", "value": "Transfer fee plus new salary / contract terms" }
+      {
+        "label": "First agreement",
+        "value": "Transfer fee with selling club"
+      },
+      {
+        "label": "Second agreement",
+        "value": "Rider salary, duration and other contract terms"
+      },
+      {
+        "label": "Cost",
+        "value": "Transfer fee plus applicable upfront costs and wages"
+      }
     ],
     "details": [
-      "Transfer-list browsing should be filtered by the type of rider the squad actually needs.",
-      "The selling club evaluates the transfer fee and may accept, reject, counter or let the negotiation expire depending on the market logic.",
-      "An accepted club offer does not mean the rider automatically joins. The player must still agree contract terms with the rider.",
-      "Transfer spending should include both immediate fee and future salary commitment in the finance plan.",
-      "The manager should check roster capacity before finalizing a new signing.",
-      "A rider can be attractive on overall but still be a poor tactical fit for the club."
+      "Use Transfer List to find a suitable rider. Read the listing, asking price and expiry information before bidding. A market value is a comparison aid, not a promise that another club will accept that amount.",
+      "Open the rider profile and scout if important abilities are unknown. Check the rider's existing salary and relevant race skills where visible. A climber with strong endurance may be worth more to your mountain programme than a rider with a higher Overall but unsuitable attributes.",
+      "Submit a fee offer to the selling club. The club may accept, reject or counter; use the actual response and listing or negotiation expiry. If the club agrees, proceed to the rider-contract stage and review the separate package requirements.",
+      "A rider can reject your contract even when the seller accepts the fee. Check preferred duration, minimum/expected salary when shown, signing bonus, agent fee and competitive tier. Do not assume a large transfer fee improves the rider's personal contract offer.",
+      "For your financial plan, add the agreed transfer fee to the rider's upfront contract costs and estimated wages. Check available cash and the available roster place before final confirmation. Use the final transaction and roster status to establish that the signing is complete.",
+      "If you want to sell your own rider, open their owned profile and use the transfer-list action. Review the asking price, active listing and incoming offers. Listing is not an immediate sale and you should not count expected proceeds as cash already received.",
+      "If your sporting plans change, review the active listing and use Cancel Listing when permitted. Do not confuse withdrawing a listing with releasing a rider from their contract. Read the available actions and any restriction on the profile."
     ],
     "tips": [
-      "Scout expensive targets before bidding.",
-      "Leave enough money for salary and normal operating costs after the transfer fee."
+      "Check both the selling club and rider negotiations before committing additional money elsewhere.",
+      "A replacement may be more expensive than retaining an existing useful rider."
     ],
     "relatedLinks": [
-      { "label": "Transfers", "to": "/dashboard/transfers" }
+      {
+        "label": "Open Transfers",
+        "to": "/dashboard/transfers"
+      },
+      {
+        "label": "Rider contract negotiations",
+        "to": "/dashboard/manual?section=transfer-negotiation-deep"
+      },
+      {
+        "label": "Scouting",
+        "to": "/dashboard/manual?section=scouting-deep"
+      },
+      {
+        "label": "Renewal and release",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      }
     ]
   },
   {
     "id": "free-agents-deep",
     "category": "Transfers and Scouting",
-    "title": "Free Agents Deep Guide",
-    "subtitle": "Signing riders without paying a selling club transfer fee.",
-    "overview": "Free agents are riders without a current selling club. The manager negotiates directly with the rider, but the rider still evaluates salary, contract length, bonuses and sporting situation.",
+    "title": "Free Agents — Signing Without a Transfer Fee",
+    "subtitle": "Avoid a club-to-club fee, but budget for a complete contract.",
+    "overview": "A free agent can be signed without a normal transfer payment to a selling club. The rider still needs an acceptable employment package and your club must be able to complete the signing.",
     "facts": [
-      { "label": "Selling club", "value": "None" },
-      { "label": "Transfer fee", "value": "No normal club-to-club transfer fee" },
-      { "label": "Still required", "value": "Acceptable rider contract and free roster capacity" }
+      {
+        "label": "Contract length",
+        "value": "1–5 in-game seasons"
+      },
+      {
+        "label": "Market-based reference bonus",
+        "value": "10% of market value"
+      },
+      {
+        "label": "Market-based reference agent fee",
+        "value": "15% of market value"
+      }
     ],
     "details": [
-      "Free agent does not mean free total cost. Salary, signing/contract conditions and future wages still matter.",
-      "The rider can reject a club that offers poor salary, bad duration or an unattractive sporting situation.",
-      "Free agents can be useful when the squad needs depth without a large transfer fee.",
-      "Older or lower-potential free agents can solve short-term problems but should not block important development slots without a reason.",
-      "Young free agents can be valuable but still need scouting/analysis when information is uncertain."
+      "Open Free Agents, compare riders who suit your needs and check their listing expiry. Scout a promising candidate if important attributes or potential are unknown. A free agent is not necessarily less capable than a transfer-listed rider.",
+      "The package includes weekly salary, contract duration, signing bonus and agent fee. The current free-agent evaluation uses market-value references of 10% for signing bonus and 15% for agent fee. These are negotiable targets, not mandatory minimum fees; reducing them can make the offer less attractive.",
+      "Salary must meet the rider's minimum for signing, and the length should suit the rider's preference. A bigger bonus cannot fix every salary, duration or sporting-tier issue. Review the predicted outcome before submitting.",
+      "A submitted free-agent offer can return a counter or a message that the package is acceptable and signing can proceed. In the latter case, finish the signing confirmation; an acceptable package alone does not add the rider to your squad.",
+      "The current free-agent submission code can impose a 12 real-hour lock after a counter. Check the displayed lock, remaining attempts and in-game expiry before planning another offer. Do not repeatedly submit poor offers.",
+      "Example: a rider valued at 20,000 club cash has reference signing and agent amounts of 2,000 and 3,000. If the agreed salary is 300 per in-game week, the full 52-week wage estimate is 15,600 and the illustrative first-season commitment is 20,600 with those upfront amounts. The actual contract may start during a season; check its real dates and agreed amounts.",
+      "A free agent can solve a short-term squad shortage or give a young prospect a development opportunity. Choose the length accordingly, and leave room for future renewals and wage expenses."
     ],
     "tips": [
-      "Use free agents for depth when transfer-fee cash is limited.",
-      "Do not ignore long-term salary just because there is no transfer fee."
+      "Compare free-agent packages with transfer-listed alternatives using the same cost horizon.",
+      "Do not assume the reference amounts must be paid or that zero upfront fees will always be accepted."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Transfers",
+        "to": "/dashboard/transfers"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Offer evaluation",
+        "to": "/dashboard/manual?section=transfer-negotiation-deep"
+      },
+      {
+        "label": "Development and potential",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      }
     ]
   },
   {
     "id": "transfer-negotiation-deep",
     "category": "Transfers and Scouting",
-    "title": "Transfer and Contract Negotiation",
-    "subtitle": "Acceptance bands, attempts, counters and hard-block reasons.",
-    "overview": "Negotiations are probability/interest-based decisions with visible analysis. The manager should improve the complete offer rather than repeatedly changing only one number without understanding why the other side is unhappy.",
+    "title": "Transfer and Contract Negotiation — Build a Balanced Offer",
+    "subtitle": "Understand salary, duration, signing costs, sporting fit and final confirmation.",
+    "overview": "The negotiation preview evaluates the complete offer. The current contract logic rewards independent salary, duration, signing-bonus and agent-fee contributions, with diminishing returns on large financial offers. Sporting fit matters too.",
     "facts": [
-      { "label": "Statuses", "value": "Draft, open, pending, accepted, rejected, expired, declined, completed, countered" },
-      { "label": "Contract duration UI", "value": "1–5 years" },
-      { "label": "Preview values", "value": "Acceptance %, band, predicted outcome and component scores" },
-      { "label": "Possible component scores", "value": "Salary, duration, bonus, fee, tier / sporting situation" }
+      {
+        "label": "Weekly wage",
+        "value": "Recurring club cash expense"
+      },
+      {
+        "label": "Signing bonus and agent fee",
+        "value": "Separate negotiable upfront components"
+      },
+      {
+        "label": "Acceptance preview",
+        "value": "Very Low, Low, Moderate, High, Very High; predicted accept/counter/decline"
+      }
     ],
     "details": [
-      "Acceptance percentage is a guide to how attractive the current offer is; it is not a guaranteed final result.",
-      "Acceptance bands/predicted outcome help the manager understand whether an offer is strong, borderline or unrealistic.",
-      "Salary score measures how the wage compares with rider expectations.",
-      "Duration score measures whether the contract length matches rider expectations and career situation.",
-      "Bonus and fee scores can improve attractiveness when those components apply.",
-      "Tier/sporting score represents how attractive the buying club is from a sporting perspective.",
-      "Hard-block reasons mean the deal cannot proceed under the current situation even if one number is high.",
-      "Repeated weak offers can consume attempts and lead to rejection, expiry or a counteroffer."
+      "Start with the expected and minimum salary where the interface provides them. The expected amount is a reference for attractiveness; the minimum is an important eligibility threshold. A high signing bonus cannot simply substitute for a salary below the minimum.",
+      "Choose a duration between one and five in-game seasons. A contract matching the rider's preferred duration scores better; a very short or very long offer can trigger a counter even if the salary is generous. Read the proposed start and end dates.",
+      "Signing bonus and agent fee are separate from the selling club's transfer fee. In transfer-contract evaluation they are optional, with no universal minimum; the preview uses reference anchors based on 3% and 4% of market value respectively (each at least 500). For free agents the reference percentages differ: 10% and 15%. Reference amounts are not fixed prices.",
+      "The December contract-package revision gives bonus and fee their own contributions. Both provide diminishing additional benefit as they increase, so doubling an already high bonus need not double its value to the rider. A small increase in weekly salary does not automatically compensate for a weak upfront package.",
+      "Club tier, rider ability, age and potential influence sporting fit. A strong young rider may be difficult to attract to a much lower tier even with good money. Some exceptional offers can overcome certain sporting barriers, but a hard-block warning or predicted decline is a reason to consider a more realistic target rather than overspend.",
+      "Read the acceptance percentage, band, predicted outcome and reasons together. The percentage is a score-derived indicator, not a verified random probability or a guarantee. A predicted accept can still require a valid final signing, sufficient funds, roster capacity and an unexpired offer.",
+      "Preview a change before submitting an actual offer. If salary is below minimum, fix that before increasing unrelated fees; if duration is the objection, change the length. A submitted offer can use an attempt, trigger a counter or close the negotiation. Check lock and expiry information instead of assuming unlimited retries.",
+      "Estimate total cost as transfer fee + signing bonus + agent fee + weekly wages over the planned period. The financial intelligence preview uses 52 weeks per full season and multiplies by contract seasons for its wage estimate. It is not necessarily the exact remaining wage bill of a contract beginning mid-season.",
+      "Example: a transfer fee of 30,000, signing bonus of 2,000, agent fee of 1,000 and weekly wage of 400 produces 33,000 upfront, 20,800 estimated full-season wages and 53,800 estimated first-season commitment. Two full seasons at that wage would give 41,600 in wages and 74,600 including the upfront costs. All numbers are illustrative club cash amounts.",
+      "Do not finalize a deal until you can support the complete cost alongside existing expenses. After the final action, check the contract status, squad and finance transactions. An accepted selling-club fee or attractive preview is not proof of completion."
     ],
     "tips": [
-      "Use the preview before submitting.",
-      "Fix the weakest relevant component instead of blindly increasing every cost."
+      "Set your own spending ceiling before negotiating and keep a second candidate available.",
+      "Use the displayed reasons, not a single headline acceptance percentage, to decide what to change."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Transfers",
+        "to": "/dashboard/transfers"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Free agent reference amounts",
+        "to": "/dashboard/manual?section=free-agents-deep"
+      },
+      {
+        "label": "Contract renewal and release",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      }
     ]
   },
   {
     "id": "scouting-deep",
     "category": "Transfers and Scouting",
-    "title": "Scouting Reports and Information Uncertainty",
-    "subtitle": "Why external rider data may be hidden and how reports improve precision.",
-    "overview": "Scouting prevents the transfer market from becoming a perfect-information spreadsheet. Managers should invest in knowledge before making expensive or long-term transfer decisions.",
+    "title": "Scouting — Reveal Rider Strengths and Reduce Uncertainty",
+    "subtitle": "Choose a scout, check the cost and understand what a report can actually reveal.",
+    "overview": "External rider profiles deliberately limit sensitive performance information. A scouting report reveals information according to its quality and contents; it is not automatically an exact or permanent measurement of every skill.",
     "facts": [
-      { "label": "Report filters", "value": "All, New, Reviewed" },
-      { "label": "Report content", "value": "Rider, scout, completion date, overall, potential, strengths, notes" },
-      { "label": "External profile", "value": "Exact values can remain hidden until scouting exists" }
+      {
+        "label": "Start scouting",
+        "value": "External rider profile → Choose Scout"
+      },
+      {
+        "label": "Before confirming",
+        "value": "Report quality, estimated in-game hours, available free reports and next Coin cost"
+      },
+      {
+        "label": "Report list filters",
+        "value": "All, New, Reviewed"
+      }
     ],
     "details": [
-      "An unscouted rider can show approximate or limited information depending on page rules.",
-      "A completed report improves precision and can reveal overall, potential, specialist strengths and scout notes.",
-      "A report is linked to the scout who completed it, so staff quality/capacity matters to the wider scouting system.",
-      "New/Reviewed status helps users manage many reports without forgetting unread information.",
-      "Scouting should be focused on realistic transfer targets instead of spending resources on every rider in the database.",
-      "Reports should inform decisions but do not guarantee that the rider will accept the club or that the selling club will accept a bid."
+      "Find a realistic candidate in Transfers and open their external profile. Check the public information first, such as age, specialty and visible contract or market details. Unscouted Overall, potential or attributes may be hidden or shown in limited form depending on the page.",
+      "Choose Scout on the external profile. The scout picker shows eligible staff, report quality, estimated duration in in-game hours, free-report availability and the next report's Coin cost. Check all of these before confirming; do not assume every scouting task is free or instant.",
+      "Select a scout who can start. Staff availability and activities such as an active course can prevent a new assignment. If the game reports a restriction, check the staff member and existing task rather than repeatedly starting another request.",
+      "After starting, check the active task and expected completion. A started task is not yet a completed report. If a cost applies, it uses account Coins as displayed, rather than the club cash used for rider wages.",
+      "Open Scouting to review completed reports. The list identifies the rider, scout, completion date and New/Reviewed status; open the profile for the report's detailed information. The report can contain Overall, potential, strengths, attribute information and notes.",
+      "A report may contain exact values for some metrics and labels or ranges for others. Read the displayed precision instead of treating a range midpoint as an exact attribute. A stronger report can reduce uncertainty, but do not assume that merely having a report reveals every value precisely.",
+      "Potential describes development prospects, not today's race ability or a guaranteed future Overall. Compare it with age, current specialist skills, training opportunities and the role you need. Different screens may summarize potential using descriptive labels; rely on the actual available evidence rather than assuming a label is a fixed future rating.",
+      "Use scouting selectively. For example, when two affordable candidates have similar visible profiles, scout the one whose uncertain climbing or endurance would most influence your decision. If the report does not resolve that uncertainty, consider another report where available and worth its cost.",
+      "A scouting report does not guarantee transfer acceptance, contract eligibility, a future race result or development. Check the market and negotiation separately."
     ],
     "tips": [
-      "Scout high-cost or high-potential targets first.",
-      "Review old reports before repeating unnecessary scouting."
+      "Review New reports regularly and open the rider profile before committing to a large offer.",
+      "Check current report quality and cost in the picker; do not rely on a fixed universal price or duration."
     ],
     "relatedLinks": [
-      { "label": "Scouting", "to": "/dashboard/scouting" }
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Open Transfers",
+        "to": "/dashboard/transfers"
+      },
+      {
+        "label": "Rider development and potential",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Negotiation",
+        "to": "/dashboard/manual?section=transfer-negotiation-deep"
+      }
     ]
   },
   {
