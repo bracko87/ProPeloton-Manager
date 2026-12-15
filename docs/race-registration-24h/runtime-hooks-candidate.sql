@@ -1150,6 +1150,14 @@ begin
     raise exception 'Race Preparation cannot be submitted because status is %', v_rp.status;
   end if;
 
+  if private.registration_v2_enabled(p_race_id) then
+    if coalesce(v_rp.startlist_status,'') <> 'draft' or not exists (
+      select 1 from public.race_team_entries e join public.races r on r.id=e.race_id
+      where e.race_id=p_race_id and e.club_id=p_club_id and e.status='accepted'
+        and e.missed_startlist_at is null and r.status='scheduled'
+    ) then raise exception 'Race Plan no longer has an accepted scheduled race entry'; end if;
+  end if;
+
   if v_rp.finance_transaction_id is not null then
     raise exception 'Race Preparation already has a finance transaction and cannot be submitted again';
   end if;
@@ -1305,6 +1313,8 @@ begin
           or (
             status = 'assigned'
             and coalesce(current_assignment_type, '') = 'race_preparation'
+            -- Do not overwrite another preparation's reserved vehicle.
+            and (not private.registration_v2_enabled(p_race_id) or current_assignment_id=v_rp.id)
           )
         );
 
@@ -1332,6 +1342,8 @@ begin
           or (
             status = 'assigned'
             and coalesce(current_assignment_type, '') = 'race_preparation'
+            -- Do not overwrite another preparation's reserved vehicle.
+            and (not private.registration_v2_enabled(p_race_id) or current_assignment_id=v_rp.id)
           )
         );
 
@@ -1359,6 +1371,8 @@ begin
           or (
             status = 'assigned'
             and coalesce(current_assignment_type, '') = 'race_preparation'
+            -- Do not overwrite another preparation's reserved vehicle.
+            and (not private.registration_v2_enabled(p_race_id) or current_assignment_id=v_rp.id)
           )
         );
 
@@ -1386,6 +1400,8 @@ begin
           or (
             status = 'assigned'
             and coalesce(current_assignment_type, '') = 'race_preparation'
+            -- Do not overwrite another preparation's reserved vehicle.
+            and (not private.registration_v2_enabled(p_race_id) or current_assignment_id=v_rp.id)
           )
         );
 
@@ -1413,6 +1429,8 @@ begin
           or (
             status = 'assigned'
             and coalesce(current_assignment_type, '') = 'race_preparation'
+            -- Do not overwrite another preparation's reserved vehicle.
+            and (not private.registration_v2_enabled(p_race_id) or current_assignment_id=v_rp.id)
           )
         );
 
@@ -1501,6 +1519,9 @@ begin
       )
     )
     into v_finance_transaction_id;
+    if private.registration_v2_enabled(p_race_id) and v_finance_transaction_id is null then
+      raise exception 'Race Plan expense did not return a finance transaction';
+    end if;
   else
     v_finance_transaction_id := null;
   end if;
