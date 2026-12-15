@@ -1929,6 +1929,13 @@ export default function CalendarPage(): JSX.Element {
       return
     }
 
+    if (import.meta.env.DEV && currentGameDate && (currentGameDate.match(/^\d{4}-\d{2}-\d{2}/)?.[0])) {
+      await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
+      setTutorialMode('closed')
+      navigate('/dashboard/calendar?tutorialPractice=1&practiceDay=' + encodeURIComponent(currentGameDate.slice(0,10)))
+      return
+    }
+
     const raceId = getFirstAvailableRaceId()
 
     if (!raceId) {
@@ -1981,7 +1988,9 @@ export default function CalendarPage(): JSX.Element {
       case 'calendar-races':
         return { title: t('tutorial.racesTitle'), body: t('tutorial.racesBody') }
       case 'calendar-open-race':
-        return { title: t('tutorial.openRaceTitle'), body: t('tutorial.openRaceBody') }
+        return import.meta.env.DEV
+          ? { title: 'Practice race — learn the entire race process', body: 'We will now open a fictional practice race. Apply, receive immediate practice acceptance, select riders, submit the Race Plan, configure stages and learn the exact lock. Nothing will affect your real club. The new registration policy is still a development candidate.' }
+          : { title: t('tutorial.openRaceTitle'), body: t('tutorial.openRaceBody') }
       default:
         return { title: t('tutorial.seasonTitle'), body: t('tutorial.seasonBody') }
     }
@@ -2738,7 +2747,7 @@ export default function CalendarPage(): JSX.Element {
           stepLabel={`${tutorialStepIndex + 1}/${calendarTutorialSteps.length}`}
           primaryAction={
             tutorialStepIndex === calendarTutorialSteps.length - 1
-              ? t('tutorial.openRace')
+              ? (import.meta.env.DEV ? 'Start practice race' : t('tutorial.openRace'))
               : t('tutorial.next')
           }
           secondaryAction={

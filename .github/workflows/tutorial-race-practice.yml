@@ -1,0 +1,32 @@
+name: TUT-003 isolated practice preview (no deploy)
+on:
+  push:
+    branches: [docs/manual-continuation-20261215]
+    paths:
+      - src/lib/tutorialRacePractice.mjs
+      - src/components/tutorial/TutorialRacePractice.tsx
+      - src/App.tsx
+      - src/pages/dashboard/CalendarPage.tsx
+      - src/pages/dashboard/Squad.tsx
+      - src/pages/dashboard/Infrastructure.tsx
+      - tests/tutorialRacePractice.test.mjs
+      - .github/workflows/tutorial-race-practice.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/tutorialRacePractice.test.mjs
+      - name: Confirm manual candidate and protected runtime paths unchanged
+        run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/Manual.tsx src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build

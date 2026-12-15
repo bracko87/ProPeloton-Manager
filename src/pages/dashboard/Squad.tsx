@@ -941,8 +941,8 @@ export default function SquadPage() {
 
     await saveTutorialProgress('squad', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
-    navigate('/dashboard/training')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', import.meta.env.DEV ? 'calendar' : 'training')
+    navigate(import.meta.env.DEV ? '/dashboard/calendar' : '/dashboard/training')
   }
 
   async function handleFinishSquadTutorialForNow() {

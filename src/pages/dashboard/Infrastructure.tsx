@@ -2257,8 +2257,8 @@ export default function InfrastructurePage({ clubId }: { clubId?: string }) {
 
     await saveTutorialProgress('facilities', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'calendar')
-    navigate('/dashboard/calendar')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', import.meta.env.DEV ? 'team-ranking' : 'calendar')
+    navigate(import.meta.env.DEV ? '/dashboard/team-ranking' : '/dashboard/calendar')
   }
 
   async function handleFinishFacilitiesTutorialForNow() {
