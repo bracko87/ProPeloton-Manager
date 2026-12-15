@@ -42,34 +42,100 @@ type ManualSection = {
 
 const manualSections: ManualSection[] = [
   {
-    id: 'quick-start',
-    category: 'Getting Started',
-    title: 'Quick Start for New Managers',
-    subtitle: 'The best first steps after creating your club.',
-    overview:
-      'ProPeloton Manager is a full cycling club management game. You are not only choosing riders for races. You are managing money, staff, equipment, infrastructure, sponsors, training, race applications, race preparation and long-term rankings.',
-    facts: [
-      { label: 'Start here', value: 'Overview, Squad, Training, Calendar, Race Preparation, Finance' },
-      { label: 'Main early danger', value: 'Spending too much before understanding salaries and recurring costs' },
+    "id": "quick-start",
+    "category": "Getting Started",
+    "title": "Your First Days as a Manager",
+    "subtitle": "What to check before you enter your first race.",
+    "overview": "You don't need to change everything as soon as you create a team. Your first job is to learn who you have, what you own and which races you can realistically enter.",
+    "facts": [
+      {
+        "label": "Your daily starting point",
+        "value": "Overview"
+      },
+      {
+        "label": "Before spending",
+        "value": "Finance and Equipment"
+      }
     ],
-    details: [
-      'Start on Overview. This page shows alerts, club condition, finances, sponsors, upcoming races, news, today’s races and quick actions. If something important needs attention, Overview should usually point you toward it.',
-      'Open Squad and learn your riders before buying anyone. Check role, age, country, overall, potential, fatigue, morale, salary, contract and skills. A rider with high overall is not automatically the best rider for every race.',
-      'Open Training and set reasonable training. Hard training can help development but can also create fatigue. A tired team will often perform worse even when the riders look strong on paper.',
-      'Open Calendar to understand the season. Apply for races that fit your team, but do not overload your riders. A small team can lose performance quickly if the same riders race too often.',
-      'Open Race Preparation when your team is accepted for a race. Accepted entry is not enough. You still need a Race Plan and then Stage Plans before the race.',
-      'Open Finance before transfers, equipment, infrastructure or training camps. Cash is needed for salaries, staff, tax, equipment, race support, training camps, policies and transfers.',
+    "details": [
+      "Start on Overview. Look for urgent alerts, upcoming races and deadlines. If there are no urgent tasks, you can plan ahead instead of trying to do everything on your first visit.",
+      "Open Squad and look at the riders you already have. In the Skills view, find riders suited to flat roads, climbing, sprint finishes and time trials. In the Financial and Form & Development views, check wages, contracts, fatigue and availability. Choose riders for the route, not simply by Overall.",
+      "Open Training. Check the current plan before changing it. Riders who are racing soon may need lighter work or recovery; riders with time between races can work on their skills. The Head Coach can also manage a rolling training plan where delegation is available.",
+      "Open Equipment and check Inventory and Race Supplies. Find out which items and consumables you already own before visiting Market. You do not need to replace a usable setup simply because a better one is for sale.",
+      "Use Calendar to find a suitable race. Read the race profile, entry requirements and application deadline. After your team is accepted, open Race Preparation: select the riders and support resources in the Race Plan, then prepare the Stage Plans. Check the readiness status before the plans lock.",
+      "Open Finance and compare your available cash with the expenses you expect before your next income. A team needs money for wages, race travel and supplies even when it makes no new purchases. The purchasing guide below explains which investments can wait."
     ],
-    tips: [
-      'Use Overview as your daily checklist.',
-      'Prepare races early. Do not wait until the final game day.',
-      'Do not spend all starting money on transfers before checking wages and recurring costs.',
+    "tips": [
+      "For your first race, choose a route that suits several of your existing riders. You will learn more from that race than from buying a stronger rider without knowing what your team needs.",
+      "After a race, check the results and your riders' fatigue before entering them again. Change your next plan if necessary.",
+      "Use the clock in the footer to check deadlines. The dates on Calendar and Race Preparation are in-game dates."
     ],
-    relatedLinks: [
-      { label: 'Open Overview', to: '/dashboard/overview' },
-      { label: 'Open Squad', to: '/dashboard/squad' },
-      { label: 'Open Finance', to: '/dashboard/finance' },
+    "relatedLinks": [
+      {
+        "label": "Open Overview",
+        "to": "/dashboard/overview"
+      },
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      }
+    ]
+  },
+  {
+    "id": "first-purchases",
+    "category": "Getting Started",
+    "title": "What Should I Buy First?",
+    "subtitle": "How to spend your starting budget without leaving the team short of money.",
+    "overview": "You may already have the equipment, riders and supplies you need to start racing. Buy something because it solves a real problem, not because it is available or has a higher rating.",
+    "details": [
+      "Keep a cash reserve. On Finance, check the balance, expected income and upcoming expenses. Leave enough for rider and staff wages, race costs, replacement equipment and unexpected expenses. Do not count an unsigned sponsor deal or an expected prize as money you already have. If a purchase leaves you unable to cover your normal costs, postpone it.",
+      "Race Supplies: check your stock before buying. Bidons (water bottles), Energy Gels and Nutrition Packs are consumed when used. A stage race needs supplies for several days, not just the first stage. Race Jersey Complete and Rain Jackets have limited uses rather than being consumed after a single stage. Buy for the number of riders and stages you expect to enter; use the Stage Plan requirements to decide how much you need.",
+      "Equipment: open Inventory and look at the condition and suitability of your gear. A reliable existing setup can be enough for the races you have chosen. Replace missing or worn gear if it is needed, and compare the repair quote with the replacement price. Visit Market when you have identified a useful upgrade. Paying extra for a small improvement in a category you rarely use may not be worth it yet.",
+      "Staff: start by looking at the jobs already covered. A Head Coach is useful for ongoing rider development; medical staff help with recovery and health, and a Mechanic supports equipment maintenance. A Sports Director supports race preparation. Consider which part of your team needs help most, then check salary and facility requirements before hiring. You do not have to fill every available position immediately.",
+      "Scouting and transfers: look for a particular gap in your squad, such as a rider suited to mountains or time trials. Use Scouting to reduce uncertainty about an external rider before committing to an important deal. Compare a transfer fee, wages and contract length together. A free agent can still be expensive to employ. Avoid buying one expensive rider if the rest of the team cannot support that investment.",
+      "Training: begin with Regular Training. Check whether the riders have a suitable plan and enough recovery time. Training Camps are a separate expense, so consider the timing, purpose, cost and riders' existing race commitments before booking. A camp is not automatically a better investment than a reliable everyday training plan.",
+      "Infrastructure: facilities and assets are long-term investments. Upgrade when you need more staff capacity, better support or a particular asset for your race programme. Check the cost, construction time and any ongoing costs before confirming. Avoid building everything at once simply because higher levels are available.",
+      "Other purchases: consider optional branding, premium services and other extras separately from essential team costs. Account Coins and club cash are different balances. Check which currency a purchase uses and what you receive before confirming it.",
+      "For example, if you have a hilly stage race coming up and already own suitable equipment, it may be better to rest tired riders, replenish Race Supplies and keep the remaining money for wages than to buy an expensive flat-race upgrade. A different team with worn equipment may need to spend on replacements first."
     ],
+    "tips": [
+      "Use actual prices and available stock on the current game pages rather than a fixed shopping list. Different teams can make different sensible choices.",
+      "Before a large purchase, ask yourself whether the team will benefit in the next few races, whether a cheaper option is sufficient, and whether you can still pay your bills."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Open Inventory",
+        "to": "/dashboard/equipment?tab=inventory"
+      },
+      {
+        "label": "Open Race Supplies",
+        "to": "/dashboard/equipment?tab=race-supplies"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Open Training",
+        "to": "/dashboard/training"
+      },
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
   },
   {
     id: 'game-time',
