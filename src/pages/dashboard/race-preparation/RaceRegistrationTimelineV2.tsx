@@ -2,14 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatRegistrationGameTime, registrationLabels } from '../../../lib/raceRegistrationPresentationV2'
 
-/** Only render server-persisted v2 timeline. Do not infer deadlines from browser time. */
-export function readRegistrationTimelineV2(metadata: unknown): Record<string, unknown> | null {
-  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return null
-  const value = (metadata as Record<string, unknown>).registration_v2
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return null
-  const record = value as Record<string, unknown>
-  return record.version === 2 ? record : null
-}
+export { readRegistrationTimelineV2 } from '../../../lib/raceRegistrationPresentationV2'
 
 export default function RaceRegistrationTimelineV2({ timeline }: { timeline: Record<string, unknown> }) {
   const { i18n } = useTranslation()
