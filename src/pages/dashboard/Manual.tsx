@@ -2281,26 +2281,19 @@ const manualSections: ManualSection[] = [
   {
     "id": "stage-terrain-points",
     "category": "Calendar and Races",
-    "title": "Stage Terrain, Finish Types, Sprints and KOM",
-    "subtitle": "How to read the profile information that drives race preparation.",
-    "overview": "Stage profiles communicate what the route demands. Terrain mix, finish type, elevation, intermediate sprints and mountain points should influence rider selection and Stage Plans.",
-    "facts": [
-      { "label": "Typical terrain", "value": "Flat, hilly, mountain, cobble, time trial / mixed profiles" },
-      { "label": "Finish information", "value": "Finish type and possible summit finish" },
-      { "label": "Points locations", "value": "Intermediate sprint and KOM definitions" }
-    ],
+    "title": "Terrain, Team Tactics and Points Objectives",
+    "subtitle": "Match your overall team strategy to the profile and classification you want to target.",
+    "overview": "Team tactics set the general approach. Individual phase commands refine it, but a plan still depends on rider ability, energy and race circumstances.",
     "details": [
-      "Flat-heavy stages usually favor sprinters, rouleurs and strong lead-out support.",
-      "Mountain stages favor climbing, endurance, resistance and recovery, especially in stage races.",
-      "Hilly/puncheur stages reward acceleration and climbing strength without being full mountain stages.",
-      "Time-trial stages depend strongly on TT skill and suitable equipment.",
-      "Cobbled sectors increase the importance of surface-specific equipment and suitable rider characteristics.",
-      "Intermediate sprints affect points and can be tactical objectives even when the rider cannot win the stage.",
-      "KOM points matter for mountain classifications and can justify breakaway tactics."
-    ],
-    "tips": [
-      "Read the route before assigning roles.",
-      "Do not use the same Stage Plan on every profile."
+      "Balanced: a sensible default when the outcome is uncertain or the squad lacks a clear specialist. It avoids committing the entire team to expensive early work.",
+      "Aggressive: encourages a higher rhythm and more active racing. Use when you need to create opportunities or disrupt a stronger team; avoid as a default for tired squads or long stage races because extra effort costs stamina.",
+      "Sprint Control: use on a plausible bunch-sprint stage with a capable sprinter and helpers. Control threatening moves and preserve the sprinter. Avoid spending the whole team chasing when a teammate is already in a useful breakaway.",
+      "Breakaway Support: use when a stage win from a move is more realistic than a bunch finish or when you want a suitable rider ahead. Avoid sacrificing a realistic GC or sprint objective without a reason.",
+      "GC Protection: use when defending or supporting a general-classification contender. Keep the leader sheltered and use helpers for work; this may sacrifice individual opportunities.",
+      "Climber Support: use on mountain or demanding uphill stages when you have a strong climber or GC contender. Avoid setting a hard mountain objective for riders who lack climbing ability or freshness.",
+      "Flat stages favor sprint and pace specialists; hilly stages can reward acceleration and climbing; mountain stages reward climbing and endurance. Cobbles and time trials require suitable rider skills and equipment.",
+      "Check where intermediate sprints and KOM gates occur. A rider ahead of the peloton may reach a gate first; a point contest in the peloton does not automatically award the highest available points.",
+      "Fight for Sprint Points and Fight for KOM Points appear in the interface, but the reviewed command mapping sends these choices as Follow Stage Role to the current engine. Do not rely on these options alone to force a point contest; use suitable roles, terrain and race objectives. The exact live point-award behavior requires further verification."
     ]
   },
   {
@@ -2451,26 +2444,19 @@ const manualSections: ManualSection[] = [
   {
     "id": "stage-roles-deep",
     "category": "Race Preparation",
-    "title": "Stage Roles and Rider Responsibilities",
-    "subtitle": "Leader, sprinter, climber, breakaway and support concepts inside a Stage Plan.",
-    "overview": "Stage roles tell the engine what responsibility each selected rider has. Roles should reflect rider skill and the stage objective.",
-    "facts": [
-      { "label": "Leader concept", "value": "Protected rider for GC/stage objective" },
-      { "label": "Sprinter concept", "value": "Main fast finisher on suitable stages" },
-      { "label": "Support concept", "value": "Domestiques / helpers protect, chase, pace or assist" },
-      { "label": "Breakaway concept", "value": "Rider given freedom to join/target early moves" }
-    ],
+    "title": "Stage Roles — Giving Every Rider a Job",
+    "subtitle": "Choose a leader, specialists and helpers for the actual stage objective.",
+    "overview": "A role describes the rider's responsibility; phase commands tell the rider how to carry it out. Choose roles and instructions together.",
     "details": [
-      "A GC leader should usually receive protection on mountain/hilly days and should not be given unnecessary work early in the stage.",
-      "A sprinter needs lead-out/support and enough freshness for the final kilometers.",
-      "Climbing specialists can support a GC leader or target mountain stages/classifications.",
-      "Breakaway riders should be selected for the terrain and the team objective. A poor climber should not be the default KOM hunter on a hard mountain day.",
-      "Domestiques are valuable even when their personal finish position is poor because their job is to support another rider.",
-      "Roles should also consider fatigue, morale, health and race sharpness, not only raw skill."
-    ],
-    "tips": [
-      "Give every rider a job that makes sense.",
-      "Do not assign several conflicting leaders without a clear team plan."
+      "Team Leader (GC): protect a rider capable of finishing high in the general classification. Use helpers to keep the leader sheltered; avoid making the leader chase every early attack.",
+      "Sprinter: choose a fast finisher for suitable flat finishes. Preserve energy early and provide a sprint train and lead-out when the route and team allow it.",
+      "Climber: choose a strong uphill rider for mountain finishes or mountain-classification objectives. A climber may need support before the decisive climb; do not spend all their energy on early work.",
+      "Helper / Domestique: protect teammates, control pace or chase when needed. A low personal finishing position may be an acceptable result if the helper has supported the leader.",
+      "Breakaway Rider: choose a rider with endurance and terrain suitability to try to enter a move. Pair the role with suitable phase instructions; the role is not a guaranteed attack or successful escape.",
+      "Breakaway Chaser: use a strong, available worker to help close a threatening gap. Avoid assigning the protected leader to repeated pursuit work if teammates can do it.",
+      "Free Role: gives a rider no fixed team duty. Useful when you lack a clear specialist objective; less suitable when you need every available helper to support one leader.",
+      "Time-trial roles are used on appropriate stages. Prioritize time-trial ability and a sustainable pacing plan instead of road-race breakaway or sprint instructions.",
+      "Review fatigue, health, morale and sharpness before assigning roles. A fresh specialist can be a better choice than a tired rider with a higher Overall."
     ]
   },
   {
@@ -2499,23 +2485,24 @@ const manualSections: ManualSection[] = [
   {
     "id": "sport-director-deep",
     "category": "Race Preparation",
-    "title": "Sport Director Suggestions",
-    "subtitle": "How advisor recommendations help without replacing the manager.",
-    "overview": "The Sport Director can provide suggestions for stage preparation. Advice is useful for learning and speed, but the player remains responsible for the final decision.",
-    "facts": [
-      { "label": "Possible advice", "value": "Equipment, team tactics, individual tactics, supplies / preparation" },
-      { "label": "Purpose", "value": "Guidance and convenience" },
-      { "label": "Guarantee", "value": "Does not guarantee a perfect result" }
-    ],
+    "title": "Individual Phase Commands and Tactical Advice",
+    "subtitle": "Understand when to spend energy and when to save it.",
+    "overview": "Road stages have four planning phases. The available commands differ in the final phase. Set instructions before the Stage Plan locks; this guide does not promise live mid-race control.",
     "details": [
-      "Advisor suggestions should use the current stage profile, weather, selected riders and available resources.",
-      "The manager should compare suggestions with team objectives. A Sport Director may suggest a safe generic plan when the user wants an aggressive breakaway target.",
-      "Suggestions are most valuable for new players who do not yet understand all stage-plan controls.",
-      "Premium analysis and convenience features do not secretly alter race-engine strength. The Developing Team is a separate coin-funded service available to all managers; Premium still gates its explicitly Premium analysis and automation surfaces.",
-      "Always save the final plan after reviewing advice."
-    ],
-    "tips": [
-      "Use advice to learn, then adjust it to your own race objective."
+      "Follow Stage Role: the default. Use when the assigned role and team plan already express what you want; it avoids unnecessary overrides.",
+      "Protect Leader: assign helpers to support the protected rider through positioning and exposure. It costs the helper effort; do not ask every rider to protect if another job is essential.",
+      "Stay Near Front: useful before decisive climbs, technical sections or a finish where positioning matters. It can cost more energy than sitting sheltered.",
+      "Conserve Energy: useful for a sprinter or GC leader early in a stage, or a tired rider who needs to finish. Avoid using it for a helper who must actively close a dangerous gap.",
+      "Control Tempo: use workers to maintain a purposeful peloton pace and discourage moves. It consumes energy and is not the same as an all-out chase.",
+      "Chase Breakaway: use when an escape threatens your team's objective. Assign suitable workers rather than your protected finisher; chasing a harmless move can waste energy.",
+      "Attack: attempt to create a gap during an eligible phase. Choose terrain and a rider suited to the move; repeated attacks can leave the rider without energy for the finish.",
+      "Join Breakaway: attempt to follow or bridge to a move. Use a suitable endurance rider when the team benefits from being represented ahead; success is not guaranteed.",
+      "Avoid Risks: favors safety over aggressive moves and point contests. Useful for tired riders or when protecting a valuable finish; it does not eliminate incident risk.",
+      "In the final phase, Sprint Train Rider helps maintain pace and position, Lead-out Rider supports the final launch, and Final Sprint targets the finish when a sprint is available. Preserve the sprinter earlier; the reviewed mapping sends both train and lead-out instructions to the lead-out command.",
+      "Fight for Sprint Points and Fight for KOM Points are visible phase choices, but their current command mapping uses a neutral fallback. Do not interpret the labels as guaranteed direct control over point awards.",
+      "For time trials, choose Balanced Pace for a safe even effort, Fast Start for suitable short efforts, Negative Split for controlled early pacing and a stronger finish, or All-out Time Trial when the risk of exhaustion is acceptable.",
+      "Individual time-trial pacing options include Follow Team Plan, Controlled, Steady, Hard and Maximum Effort. Higher effort trades energy and fatigue for speed; avoid maximum effort throughout a long time trial with a weak or tired rider.",
+      "Use Sport Director suggestions as a starting point. Review every role, phase and resource against your goal, then save the selected stage. Advice is not a guarantee of success."
     ]
   },
 
