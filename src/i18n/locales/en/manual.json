@@ -1643,7 +1643,7 @@
         "Example: your best climber is Very Tired after a stage race and has an important mountain event soon. A rest day or recovery plan may offer more immediate value than another hard climbing session. If the rider has a medical restriction, follow that restriction first."
       ],
       "tips": [
-        "Use Day Off or Recovery focus for planned rest. If a rider's medical status or fatigue is still poor, reassess after processing instead of assuming a fixed number of rest days is sufficient."
+        "Use Day Off, Recovery focus or Recovery intensity for planned rest. If a rider's medical status or fatigue is still poor, reassess after processing instead of assuming a fixed number of rest days is sufficient."
       ],
       "relatedLinks": [
         "Open Squad",
@@ -1872,10 +1872,13 @@
         "Climbing prioritizes Climbing, with supporting development in Endurance, Recovery and Resistance. It suits riders targeting hills and mountains. A climber still needs to arrive fresh for important climbs.",
         "Flat concentrates on flat-road ability and supports skills such as Sprint and Endurance. Consider it for flat-race specialists, helpers and riders expected to work on the front.",
         "Time Trial prioritizes Time Trial, supported by Endurance and Resistance. It is useful when developing a rider for efforts against the clock. It does not replace climbing preparation for a hilly time trial.",
-        "Endurance, Resistance, Race IQ and Teamwork are also selectable focuses. They describe intended areas of work. Do not expect a guaranteed increase in the named skill from selecting one of these alone; review the recorded attribute changes. The currently reviewed weekly development logic uses a general skill distribution for these additional focus codes rather than a separate specialist distribution.",
-        "Recovery focus is for reducing workload and allowing fatigue recovery, not for earning skill gains. Day Off is a full rest choice: it produces no skill development or training staff boost and gives the rider a chance to recover. Choose Day Off or the Recovery focus when your aim is rest; do not rely on the Recovery intensity label alone with a different focus.",
+        "Endurance prioritizes Endurance, with supporting development in Resistance, Flat, Time Trial and other skills. It suits riders preparing for long stages and sustained efforts.",
+        "Resistance prioritizes Resistance, with related development in Endurance and other physical skills. Use it for riders who need to cope with demanding efforts over time.",
+        "Race IQ prioritizes tactical awareness and also supports Teamwork and other skills. It can suit riders expected to make decisions in changing race situations.",
+        "Teamwork prioritizes coordinated riding, with supporting development in Race IQ, Endurance and Flat. It is useful for helpers and riders working toward a common team objective.",
+        "Recovery focus is for reducing workload and allowing fatigue recovery, not for earning skill gains. Day Off is a full rest choice: it produces no skill development or training staff boost and gives the rider a chance to recover.",
         "Light is a less demanding skill-building session. It can suit riders returning to normal training or preparing for an approaching race, provided they are healthy enough to train. Normal is a reasonable starting intensity for ordinary development when the rider has enough time to recover. Hard can produce more development but creates more workload and greater risk; reserve it for suitable riders with room for recovery.",
-        "Intensity Recovery is a selectable setting in Regular Training. For a recovery day use Recovery focus with Light or Normal, or Day Off. A hard workout is not a substitute for rest, even for a rider with excellent Recovery.",
+        "Recovery intensity takes priority over the selected training focus. For example, Sprint with Recovery intensity is a recovery session, not a sprint workout. It adds no training fatigue and earns no skill development. Day Off remains the dedicated full-rest choice.",
         "Plan the next several game days, not only today. A healthy rider with no immediate races may have room for a demanding session. A Very Tired rider with a race approaching should usually recover first. Compare their actual condition again after daily processing.",
         "Example: a sprinter with no races for several days might use Sprint training while a climber who has just finished a tour takes Day Off. You can use different plans on the same day instead of forcing the entire squad to train equally."
       ],
