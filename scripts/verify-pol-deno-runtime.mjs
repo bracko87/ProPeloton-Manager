@@ -47,9 +47,9 @@ try{
   await build({stdin:{contents:entry.slice(0,end)+'\nexport {executeStep};',loader:'ts',resolveDir:process.cwd()},outfile:join(dir,'worker.mjs'),bundle:true,platform:'neutral',format:'esm',plugins:[pinnedPlugin],logLevel:'error'})
   await build({entryPoints:['src/universal-race-engine/pointCrossingLaneFixture.ts'],outfile:join(dir,'fixture.mjs'),bundle:true,platform:'neutral',format:'esm',plugins:[pinnedPlugin],logLevel:'error'})
   let steps=extract('async function steps(', '\ntry{\n  const f=await fixture()')
-  const replace=(a,b)=>{assert.equal(steps.split(a).length,2,'Unexpected harness structure');steps=steps.replace(a,b)}
+  const replace=(a,b)=>{assert.equal(steps.split(a).length,2,'Unexpected harness structure: '+a);steps=steps.replace(a,b)}
   replace('serialized=\'{}\',expectedPin)', 'serialized=\'{}\',expectedPin,sharded=false)')
-  replace("      case 'universal_race_stage_prepare_checkpoint_shards_v1': data={status:'prepared'}; break;",`      case 'universal_race_stage_prepare_checkpoint_shards_v1': data={status:'prepared'}; break;
+  replace("      case 'universal_race_stage_prepare_checkpoint_shards_v1': data={status:'prepared'}; break",`      case 'universal_race_stage_prepare_checkpoint_shards_v1': data={status:'prepared'}; break;
       case 'universal_race_stage_read_checkpoint_shards_v1': {
         const c=canonical(JSON.parse(saved)), frames=c.replayTimeline.checkpoints
         if(a.p_start===-1){
@@ -83,6 +83,7 @@ assert.ok(output.submitted)
 console.log('DENO_PUBLICATION_PASS',JSON.stringify({lane,count,incident,sharded}))
 `
   writeFileSync(join(dir,'runner.mjs'),runner)
+  const failed=[]
   for(const [lane,count,incidents,shards] of [
     ['baseline_universal',72,false,false],
     ['baseline_universal',72,true,false],
@@ -90,6 +91,7 @@ console.log('DENO_PUBLICATION_PASS',JSON.stringify({lane,count,incident,sharded}
     ['experimental_mountain_v1',12,true,true],
     ['experimental_breakaway_v1',12,true,true]
   ]){
-    execFileSync('deno',['run','--no-config','--no-prompt','--cached-only',join(dir,'runner.mjs'),lane,String(count),String(incidents),String(shards)],{stdio:'inherit'})
+    try{execFileSync('deno',['run','--no-config','--no-prompt','--cached-only',join(dir,'runner.mjs'),lane,String(count),String(incidents),String(shards)],{stdio:'inherit'})}catch(error){failed.push({lane,count,incidents,shards,status:error.status})}
   }
+  assert.deepEqual(failed,[],'Deno scenario failures')
 }finally{rmSync(dir,{recursive:true,force:true})}
