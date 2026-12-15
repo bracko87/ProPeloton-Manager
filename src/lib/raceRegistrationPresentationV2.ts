@@ -471,7 +471,7 @@ export function registrationLocale(language: string | undefined): RegistrationLo
 }
 export function registrationLabels(language?: string) { return registrationCopy[registrationLocale(language)].labels; }
 export function formatRegistrationGameTime(value: unknown, language?: string): string {
-  const match = /^(\\d{4})-(\\d{2})-(\\d{2})(?:[T ](\\d{2}):(\\d{2})(?::(\\d{2}))?)?/.exec(String(value ?? ''));
+  const match = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(String(value ?? ''));
   if (!match) return '—';
   const [,y,m,d,h,minute] = match;
   return registrationLabels(language).season + ' ' + (Number(y)-1999) + ' · ' + d + '.' + m + '.' + (h !== undefined ? ' · ' + h + ':' + minute : '');
@@ -481,7 +481,7 @@ export function registrationNotificationPresentation(payload: Record<string, unk
   if (!Object.prototype.hasOwnProperty.call(registrationCopy.en.events,event)) return null;
   const copy = registrationCopy[registrationLocale(language)].events[event];
   const values: Record<string,string> = { race: String(payload.race_name ?? '—'), final:formatRegistrationGameTime(payload.final_team_list_game_at,language),lock:formatRegistrationGameTime(payload.rider_lock_game_at,language),start:formatRegistrationGameTime(payload.stage1_start_game_at,language) };
-  const message = copy.message.replace(/\\{(race|final|lock|start)\\}/g, (_, key:string)=>values[key]);
+  const message = copy.message.replace(/\{(race|final|lock|start)\}/g, (_, key:string)=>values[key]);
   return {title:copy.title + ': ' + values.race, message, image:artworkBase + registrationEventImages[event]};
 }
 
