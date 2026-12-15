@@ -11197,16 +11197,6 @@ export function StageProfileChart({
 }
 
 
-function userTeamParticipatedInRace(
-  participantTeams: RaceParticipantTeam[],
-  viewerTeamIds?: ViewerTeamIdSource
-): boolean {
-  const viewerIds = normalizeViewerTeamIds(viewerTeamIds)
-  if (viewerIds.size === 0) return false
-
-  return participantTeams.some((team) => isViewerTeamRow(team, viewerIds))
-}
-
 type StageReplayAvailability = {
   status: 'loading' | 'not_available' | 'not_open' | 'available' | 'error'
   calculated: boolean
@@ -11232,10 +11222,11 @@ function normalizeRaceReplayCoinAccess(data: unknown): RaceReplayCoinAccess | nu
   }
 
   const row = value as Record<string, unknown>
+  if (!row.race_id || ![true, false, 'true', 'false', 1, 0].includes(row.has_replay_access as any)) return null
 
   return {
     race_id: String(row.race_id ?? ''),
-    coin_cost: Number(row.coin_cost ?? 2),
+    coin_cost: Number(row.coin_cost ?? 0),
     coin_balance: Number(row.coin_balance ?? 0),
     has_coin_unlock:
       row.has_coin_unlock === true ||
@@ -11375,6 +11366,8 @@ function StageReplayAccessCard({
       }
       } catch {
         nextAttemptAt = Date.now() + Math.min(30000, 5000 * 2 ** Math.min(failures++, 3))
+        if (!cancelled) setReplayAvailability(current => current.status === 'loading'
+          ? { ...current, status: 'error' } : current)
       } finally {
         inFlight = false
       }
@@ -11407,23 +11400,18 @@ function StageReplayAccessCard({
       setCoinAccessLoading(true)
       setCoinPurchaseError(null)
 
-      const { data, error } = await supabase.rpc(
-        'get_race_replay_coin_access_v1',
-        {
-          p_race_id: race.id,
-        }
-      )
-
-      if (cancelled) return
-
-      if (error) {
-        console.warn('Could not load coin replay access:', error.message)
-        setCoinAccess(null)
-      } else {
-        setCoinAccess(normalizeRaceReplayCoinAccess(data))
+      try {
+        const { data, error } = await supabase.rpc(
+          'get_race_replay_coin_access_v1', { p_race_id: race.id }
+        )
+        if (error) throw error
+        if (!cancelled) setCoinAccess(normalizeRaceReplayCoinAccess(data))
+      } catch (error) {
+        console.warn('Could not load coin replay access:', error)
+        if (!cancelled) setCoinAccess(null)
+      } finally {
+        if (!cancelled) setCoinAccessLoading(false)
       }
-
-      setCoinAccessLoading(false)
     }
 
     void loadCoinAccess()
