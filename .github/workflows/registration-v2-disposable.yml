@@ -30,7 +30,7 @@ jobs:
           POSTGRES_PASSWORD: fixture-only-local
           POSTGRES_DB: registration_fixture
         ports:
-          - 5432/tcp
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U fixture -d registration_fixture"
           --health-interval 5s
@@ -41,7 +41,7 @@ jobs:
       PGUSER: fixture
       PGPASSWORD: fixture-only-local
       PGDATABASE: registration_fixture
-      PGPORT: ${{ job.services.postgres.ports[5432] }}
+      PGPORT: 5432
       PGCONNECT_TIMEOUT: 5
     steps:
       - uses: actions/checkout@v4
