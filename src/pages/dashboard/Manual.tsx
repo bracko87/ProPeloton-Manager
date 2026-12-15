@@ -303,48 +303,84 @@ const manualSections: ManualSection[] = [
     ],
   },
   {
-    id: 'squad-riders',
-    category: 'Riders',
-    title: 'Squad, First Team and Rider List Views',
-    subtitle: 'How to understand your roster.',
-    overview:
-      'Squad is where you manage and inspect your First Team riders. It includes different views for general roster data, finances, skills and form/development.',
-    facts: [
-      { label: 'First Squad max in UI', value: '18 riders' },
-      { label: 'List views', value: 'General, Financial, Skills, Form & Development' },
-      { label: 'Common rider data', value: 'Country, role, age, overall, fatigue, status, market value, salary, contract, skills, morale and potential' },
+    "id": "squad-riders",
+    "category": "Riders",
+    "title": "Squad — Getting to Know Your Riders",
+    "subtitle": "Use the roster views to understand your team before making changes.",
+    "overview": "Squad is where you manage the riders who belong to your club. Start with First Squad, which is your senior racing roster. You do not need to recruit new riders until you know the strengths and weaknesses of the ones you already have.",
+    "facts": [
+      {
+        "label": "First Squad capacity",
+        "value": "18 riders"
+      },
+      {
+        "label": "Free roster views",
+        "value": "General View, Form & Development"
+      },
+      {
+        "label": "Premium roster views",
+        "value": "Financial View, Skills View"
+      }
     ],
-    details: [
-      'General View gives the fastest overview of your roster. Use it for everyday checks.',
-      'Financial View shows salary, market value and contract information. Use it before renewing, releasing or selling riders.',
-      'Skills View shows specialist attributes. Use it before race selection because a climber, sprinter and time-trial rider need different skills.',
-      'Form & Development shows readiness data such as fatigue, morale, potential and availability.',
-      'The squad dashboard can also show wins, podiums, top 10s, best GC, last race rows, next race selection and race-type snapshots.',
+    "details": [
+      "General View shows each rider's name, country, Role, Activity, Age, Overall and Status. It is a useful starting point when you want to find someone for an upcoming race. Select a rider's name to open the full profile.",
+      "Activity tells you what the rider is currently doing. Race and Training camp indicate an ongoing commitment; Free means no current race or camp is shown. It does not automatically mean the rider is healthy or eligible for another event. Check Status and any selection restrictions too.",
+      "Form & Development brings Potential, Morale, Fatigue and Health together. Use it before selecting riders or changing training. If several riders are tired, you may need to rotate the squad rather than entering the same group in another race.",
+      "Financial View shows Value, Wage and Contract Expires for the whole roster. This Premium view is useful when comparing the cost of keeping several riders. Individual contract information is still available in the owned Rider Profile. Market Value is an estimate, not the amount you are guaranteed to receive in a sale.",
+      "Skills View is a Premium roster comparison with six attributes: SP (Sprint), CL (Climbing), TT (Time Trial), FL (Flat), EN (Endurance) and RC (Recovery). Open a rider's profile for all nine attributes, including Resistance, Race IQ and Teamwork. You can inspect your own riders individually without buying access to this roster view.",
+      "The other squad panels can show health concerns, results, recent races and the next race selection. Some consolidated reports require Premium. If a team-wide panel is locked, use the individual rider profiles and the normal warnings to make your decisions."
     ],
-    tips: ['Do not judge riders only by overall.', 'Check contracts before the end of the season.', 'Open rider profiles for deeper decisions.'],
-    relatedLinks: [{ label: 'Open Squad', to: '/dashboard/squad' }],
+    "tips": [
+      "Before making your first transfer, identify two or three riders who suit your upcoming races and any real gaps in the roster. A full roster is not necessarily a balanced roster."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Rider Profile",
+        "to": "/dashboard/manual?section=rider-profile-deep"
+      }
+    ]
   },
   {
-    id: 'rider-profile-skills',
-    category: 'Riders',
-    title: 'Rider Profile, Skills, Fitness and Race Sharpness',
-    subtitle: 'Why rider quality is more than overall.',
-    overview:
-      'Rider profiles show identity, attributes, contract, training, comparison and history. A rider’s real race value depends on skill mix, fitness, morale, fatigue, health and race sharpness.',
-    facts: [
-      { label: 'Own rider tabs', value: 'Overview, Contract, Training, Compare, History' },
-      { label: 'Core attributes', value: 'Overall, potential, sprint, climbing, time trial, endurance, flat, recovery, resistance, race IQ, teamwork' },
-      { label: 'Availability statuses', value: 'Fit, not fully fit, injured, sick' },
+    "id": "rider-profile-skills",
+    "category": "Riders",
+    "title": "Overall, Condition and Race Selection",
+    "subtitle": "Why a rider's current condition can matter as much as their skill ratings.",
+    "overview": "Overall (OVR) gives a quick summary of a rider's ability. It helps when browsing a roster, but it does not tell you how well the rider will handle a particular race today.",
+    "details": [
+      "Distinguish ability from condition. The nine attributes describe what a rider is capable of. Fatigue, Morale, availability and Race Sharpness describe the rider's present situation. A rider can have excellent attributes but arrive at a race in poor condition.",
+      "Fatigue measures accumulated tiredness. The visible labels are Fresh, Normal, Tired, Very Tired and Exhausted. A higher fatigue score means more tiredness, not greater fitness. A rider who is Fit can still be exhausted. High fatigue alone is a selection warning rather than an automatic medical ban.",
+      "Availability describes health and eligibility. Fit means no current health restriction of that type. Not fully fit means the rider has not completely recovered and may still be selectable. Injured or Sick riders can be unavailable. Check the actual Selection information in the profile and Race Preparation before confirming your lineup.",
+      "Morale describes the rider's current morale, shown from Bad through Low, Okay, Good and Great. If morale is poor, review the rider's recent situation and avoid assuming that another difficult race or more training will fix it.",
+      "Race Sharpness is the rider's racing rhythm, not the same as fatigue or skill. A fresh rider who has not raced for a while may lack sharpness. A rider with good sharpness may nevertheless need rest. The detailed Race Sharpness guide explains this balance.",
+      "Potential describes development prospects, not today's race ability. A promising young rider is worth considering for the future, but the Potential label is not a guarantee of how strong they will become. See Rider Development and Training for progression decisions.",
+      "Example: two climbers have similar Climbing and Endurance. One is Fresh and Fit, while the other is Very Tired after several races. If both are eligible, the fresher rider may be the better choice for a new mountain stage. The more tired rider is not necessarily a worse long-term investment."
     ],
-    details: [
-      'Overall is a broad summary. It is useful, but exact attributes decide race role. Sprint matters in bunch finishes. Climbing matters on mountains. Time Trial matters in TT stages. Recovery is important in stage races.',
-      'Fatigue represents tiredness and accumulated stress. High fatigue can make strong riders underperform or become risky to select.',
-      'Morale affects confidence and can influence performance. Low morale should not be ignored.',
-      'Race sharpness measures racing rhythm. Too little racing can reduce sharpness, but too much racing creates overload risk.',
-      'Rider comparison shows two riders side by side with attributes such as sprint, climbing, time trial, endurance, flat, recovery, resistance, race IQ and teamwork.',
-      'External rider profiles can hide exact information unless scouted. Scouting reports improve precision.',
-    ],
-    tips: ['For sprints, check sprint, flat, endurance and teamwork.', 'For mountains, check climbing, endurance, resistance and recovery.', 'Use compare before transfer decisions.'],
+    "relatedLinks": [
+      {
+        "label": "Fitness, fatigue and health",
+        "to": "/dashboard/manual?section=fitness-health-deep"
+      },
+      {
+        "label": "Race Sharpness",
+        "to": "/dashboard/manual?section=race-sharpness-deep"
+      },
+      {
+        "label": "The nine attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
   },
   {
     id: 'developing-team',
@@ -1316,93 +1352,115 @@ const manualSections: ManualSection[] = [
   {
     "id": "first-squad-deep",
     "category": "Riders",
-    "title": "First Squad",
-    "subtitle": "Main rider roster and list views.",
-    "overview": "First Squad is where users inspect their main roster, financial information, skills and form.",
-    "facts": [
-      {
-        "label": "First Squad max",
-        "value": "18 riders"
-      },
-      {
-        "label": "Views",
-        "value": "General, Financial, Skills, Form & Development"
-      }
-    ],
+    "title": "Building a Balanced First Squad",
+    "subtitle": "Choose a roster that can handle different races and overlapping commitments.",
+    "overview": "A good squad is more than a collection of riders with high Overall ratings. You need riders who can pursue results, others who can support them, and enough depth to cover the calendar when someone needs rest.",
     "details": [
-      "General shows identity, role, age, overall and status.",
-      "Financial shows salary, market value and contract data.",
-      "Skills shows specialist attributes.",
-      "Form & Development shows fatigue, morale, availability, potential and related development information.",
-      "The dashboard summary can show wins, podiums, top 10s, last race and next race selection."
+      "Look at your preferred races first. A team focusing on flat one-day races needs different strengths from a team aiming for mountain stage races. It is reasonable to specialize early rather than pay for a roster that can win every type of event.",
+      "Keep support riders as well as leaders. A rider with good Flat, Endurance and Teamwork may be useful for controlling pace or protecting a sprinter even if they rarely win. In a mountain race, support riders should be able to stay with the leader long enough to help.",
+      "Role in the roster describes the rider's current assigned type. It is not a permanent guarantee of their best use in every race. Stage Plans allow you to assign duties for the specific stage; read the race-tactics and role guides before setting them.",
+      "Do not fill every one of the 18 roster places simply because they are available. Each additional rider creates a wage commitment. However, a squad with too few suitable riders may struggle when races overlap or several riders are injured, sick or tired.",
+      "Before signing or promoting a rider, check capacity, the rider's existing commitments and the financial cost. Keep an eye on contract expiry so you do not lose an important specialist without a replacement plan.",
+      "Example: a team with two strong sprinters but no useful flat-road support may benefit more from an affordable helper than from signing a third expensive sprinter. A team that rarely enters sprint races might instead invest in a climber."
     ],
     "tips": [
-      "Open rider profile before important decisions."
+      "Set your race programme to suit the riders and budget you have. You can build toward a different type of team over several seasons."
     ],
     "relatedLinks": [
       {
-        "label": "Squad",
+        "label": "Open Squad",
         "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Rider contracts",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
       }
     ]
   },
   {
     "id": "rider-skills-deep",
     "category": "Riders",
-    "title": "Rider Skills and Specialist Meaning",
-    "subtitle": "How attributes should be interpreted.",
-    "overview": "Overall is a summary. Specialist skills decide what a rider can do in specific races and situations.",
-    "facts": [
-      {
-        "label": "Attributes",
-        "value": "Sprint, climbing, time trial, endurance, flat, recovery, resistance, race IQ, teamwork"
-      },
-      {
-        "label": "Other important values",
-        "value": "Potential, morale, fatigue, race sharpness"
-      }
-    ],
+    "title": "The Nine Rider Attributes Explained",
+    "subtitle": "Understand what each skill contributes and which riders suit a race.",
+    "overview": "Attributes describe a rider's underlying abilities. Higher values generally indicate greater ability in that area, but a skill is only useful if the race situation calls for it. No single attribute guarantees a result.",
     "details": [
-      "Sprint matters most in fast finishes and sprint roles.",
-      "Climbing matters on mountain and uphill profiles.",
-      "Time Trial matters in ITT/TTT situations.",
-      "Endurance helps on long days and long races.",
-      "Flat helps on flat roads, positioning and steady speed.",
-      "Recovery is especially important during stage races.",
-      "Resistance supports hard sustained effort.",
-      "Race IQ represents tactical decision quality.",
-      "Teamwork helps riders support team plans."
+      "Sprint (SP): the ability to produce a fast finishing effort. Useful for bunch finishes and intermediate sprint contests. A strong sprinter still needs enough energy and must reach the finish in a competitive group.",
+      "Climbing (CL): the ability to ride uphill. Look for this in riders targeting steep hills, mountain finishes or mountain points. Long climbs also make Endurance and Resistance important.",
+      "Time Trial (TT): the ability to sustain a fast individual effort against the clock. It matters in time trials, where riders cannot rely on ordinary bunch tactics in the same way as a road race. Consider the route: a hilly time trial also calls for Climbing.",
+      "Flat (FL): the ability to ride effectively on flat roads. It is useful for maintaining speed, chasing, supporting a sprinter and riding in flat breakaways. Flat ability is not the same as the short burst of speed represented by Sprint.",
+      "Endurance (EN): the ability to cope with long efforts and race distances. A rider with good Endurance may be better suited to long one-day races and demanding stages than a rider who is strong only in short efforts.",
+      "Recovery (RC): the ability to recover from accumulated workload. It is particularly useful in multi-stage races, where riders must perform again the following day. It does not mean you can ignore rest or medical problems.",
+      "Resistance: the ability to cope with demanding efforts and fatigue during racing. It is useful when the race is hard for a sustained period, or when repeated changes of pace place riders under pressure. Think of Endurance as coping with the length of the effort and Resistance as coping with its intensity; the two work together.",
+      "Race IQ: tactical awareness and decision-making ability during racing. It is useful in changing race situations. A high Race IQ does not replace sensible instructions from the manager or the physical ability to carry them out.",
+      "Teamwork: ability to contribute to coordinated team work and support other riders. Consider it when choosing helpers, riders to protect a leader or riders working toward a common objective. A support rider should also have the physical skills to keep up with the group.",
+      "Example: imagine a rider with Sprint 86, Climbing 42 and Overall 73, and another with Sprint 65, Climbing 75 and Overall 78. On a suitable flat sprint stage, the first rider may be a better finishing option despite the lower Overall. On a mountain stage, the second rider may be more useful. These are illustrative values, not victory thresholds."
     ],
     "tips": [
-      "Build a balanced squad instead of buying only high-overall riders."
+      "Look at the route, stage distance, finish, current rider condition and intended race duty together. Do not rank all riders using a single number."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Rider condition and Overall",
+        "to": "/dashboard/manual?section=rider-profile-skills"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
+      },
+      {
+        "label": "Stage terrain and points",
+        "to": "/dashboard/manual?section=stage-terrain-points"
+      }
     ]
   },
   {
     "id": "rider-profile-deep",
     "category": "Riders",
-    "title": "Rider Profile Deep Guide",
-    "subtitle": "Own rider, external rider, compare and history views.",
-    "overview": "The rider profile changes depending on whether the rider belongs to your club or is external.",
-    "facts": [
-      {
-        "label": "Own tabs",
-        "value": "Overview, Contract, Training, Compare, History"
-      },
-      {
-        "label": "External behavior",
-        "value": "Can hide exact attributes until scouting exists"
-      }
-    ],
+    "title": "Using the Rider Profile and Compare",
+    "subtitle": "Find individual skills, health, contracts, training and career information.",
+    "overview": "Select a rider from Squad to open their profile. Your own riders have management controls that are not available when you inspect a rider from another club.",
     "details": [
-      "Overview shows identity, fitness, readiness, key skills and club information.",
-      "Contract shows contract status and negotiation/release actions for owned riders.",
-      "Training shows current training information for owned riders.",
-      "Compare opens a side-by-side rider comparison route.",
-      "History can show season/race history and career information.",
-      "External profiles can show Scout report actions and market status."
+      "Overview contains the rider's basic information, Form & Status, season information and Skill Attributes. Choose Basic view for the numbers or Modern view for a graphical presentation of the same attributes. Look for visible changes beside a skill when reviewing development.",
+      "Availability & Medical explains the rider's current health situation and whether they can be selected. If a medical case exists, check the stage of recovery and expected recovery information rather than relying only on the short label in Squad.",
+      "Contract contains the rider's agreement and available renewal, transfer or release actions. Read the wage and contract end before opening negotiations. Training lets you inspect and manage the rider's current training information.",
+      "Performance is the Premium analysis tab. It provides more detailed performance and development information, including skill progression when available. It is a way to investigate trends, not a requirement for using the ordinary rider profile or managing training.",
+      "Compare lets you put riders side by side. Green marks the higher attribute value and red the lower one. For a mountain race, focus on the climbing-related values; for a sprint finish, compare sprint-related strengths. Then return to their condition and eligibility before choosing.",
+      "History shows career information such as clubs, seasons and points, with career honours where available. When reviewing a rider's results, remember that a helper may have contributed to a teammate's win rather than finishing near the front.",
+      "The physique and power display, when available, shows height, weight, estimated FTP, watts per kilogram and short-effort power. FTP is a sustained power estimate; watts per kilogram expresses power relative to body weight. These figures are derived from existing visible attributes and physique data. They are illustrative, not measured race telemetry or extra inputs that improve a rider's race performance.",
+      "An external rider's profile may hide attributes or show estimated ranges after scouting. Missing values are unknown, not zero. Where Compare is available for a scouted rider, it must respect that uncertainty; do not treat an estimated range as a confirmed exact skill."
     ],
     "tips": [
-      "Do not rely on exact external attributes until scouting confirms them."
+      "Compare is particularly useful when two riders have similar Overall but different strengths. Use the actual race route to decide which difference matters."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Scouting",
+        "to": "/dashboard/scouting"
+      },
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Rider contracts",
+        "to": "/dashboard/manual?section=contracts-renewals-release"
+      }
     ]
   },
   {
@@ -2729,26 +2787,33 @@ const manualSections: ManualSection[] = [
   {
     "id": "faq-rider-underperformed",
     "category": "FAQ",
-    "title": "FAQ: Why did my high-overall rider underperform?",
-    "subtitle": "Overall is only one part of race performance.",
-    "overview": "A rider can have a high overall rating but still perform badly when the race profile, specialist skills, fatigue, morale, health, sharpness, equipment or tactics are wrong.",
-    "facts": [
-      { "label": "Check rider", "value": "Specialist skills, fatigue, morale, availability, sharpness" },
-      { "label": "Check stage", "value": "Terrain, distance, finish, weather" },
-      { "label": "Check plan", "value": "Role, team tactic, individual tactic, equipment and supplies" }
-    ],
+    "title": "Why Did My Strong Rider Underperform?",
+    "subtitle": "Work out whether the result came from selection, preparation or the race itself.",
+    "overview": "A high Overall is not a promise of victory. Start by asking what the rider was expected to do and whether the race suited that job.",
     "details": [
-      "Overall is an average/summary and does not guarantee elite performance on every terrain.",
-      "A sprinter can be high overall but still lose heavily on a mountain finish.",
-      "A climber can be strong overall but lack the flat/sprint qualities for a bunch finish.",
-      "High fatigue or poor health can reduce effective performance.",
-      "Low morale or poor race sharpness can make a normally strong rider less effective.",
-      "A wrong role can make the rider spend energy supporting someone else instead of racing for personal result.",
-      "Equipment, supplies and team support can also change the final outcome."
+      "Check the route against the rider's attributes. A strong sprinter may lose contact on a mountain stage before a finish is even possible. A climber may reach a flat finish with the front group but lack the final speed of specialist sprinters.",
+      "Check the condition at the start of the race, if known. Fatigue, morale, health and sharpness can help explain why a rider did not perform as expected. Do not use the post-race fatigue score as if it were the starting value.",
+      "Read the assigned Stage Plan. A Helper / Domestique may have spent effort protecting a teammate, while a Breakaway Chaser may have worked to reduce a gap. Judge these riders against their duties rather than expecting everyone to finish at the front.",
+      "Check the equipment, supplies and support used for the stage. Review the available results or replay for groups, gaps, incidents and the timing of attacks. A final ranking alone does not explain where a rider lost time.",
+      "Look for a pattern over several comparable races before making a transfer or major training change. A single disappointing result may reflect the specific course, opposition or race events rather than a weakness in the squad."
     ],
-    "tips": [
-      "Judge the result against the rider’s job, not only finish position.",
-      "Use Replay/results to identify where time/position was lost."
+    "relatedLinks": [
+      {
+        "label": "Rider attributes",
+        "to": "/dashboard/manual?section=rider-skills-deep"
+      },
+      {
+        "label": "Condition and selection",
+        "to": "/dashboard/manual?section=rider-profile-skills"
+      },
+      {
+        "label": "Stage roles",
+        "to": "/dashboard/manual?section=stage-roles-deep"
+      },
+      {
+        "label": "Race results and replay",
+        "to": "/dashboard/manual?section=replay-results-deep"
+      }
     ]
   },
   {
