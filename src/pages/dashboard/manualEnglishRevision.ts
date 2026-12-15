@@ -568,52 +568,102 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'equipment',
-    category: 'Equipment',
-    title: 'Equipment, Setups, Inventory and Market',
-    subtitle: 'Durable race gear and performance bonuses.',
-    overview:
-      'Equipment controls race setups, owned gear, market purchases, maintenance and technical sponsor support. Good equipment can improve terrain performance and reduce fatigue.',
-    facts: [
-      { label: 'Equipment tabs', value: 'Overview, Inventory, Market, Race Supplies' },
-      { label: 'Durable categories', value: 'Frame, wheelset, tires, groupset, helmet, shoes' },
-      { label: 'Bonus types', value: 'Flat, hilly, mountain, cobble, time trial, sprint, fatigue reduction' },
-      { label: 'Quality labels', value: 'Basic, Good, Super' },
+    "id": "equipment",
+    "category": "Equipment",
+    "title": "Equipment, Setups, Inventory and Market",
+    "subtitle": "Find what your club already owns before buying new gear.",
+    "overview": "Equipment is a shared club resource. Use Overview to build a suitable setup, Inventory to manage the individual items you own, Market to buy gear and Race Supplies to replenish stock.",
+    "facts": [
+      {
+        "label": "Six equipment categories",
+        "value": "Frame, wheelset, tires, groupset, helmet, shoes"
+      },
+      {
+        "label": "Main tabs",
+        "value": "Overview, Inventory, Market, Race Supplies"
+      },
+      {
+        "label": "Quality labels",
+        "value": "Basic, Good, Super"
+      }
     ],
-    details: [
-      'Overview shows readiness, category summaries, default setup, setup presets, race supplies and technical sponsor support.',
-      'Default Race Setup is used when no specific setup is chosen. Setup presets allow specialized setups for sprint, mountain, time trial or cobbled races.',
-      'Inventory shows active owned equipment. Sold and discarded items are hidden from active inventory.',
-      'Equipment statuses include ready, assigned, in maintenance and worn. Ready and worn items can usually be repaired/sold/discarded, while assigned items are restricted.',
-      'Repair is generally available when condition is 90% or lower and the item can run actions.',
-      'Market shows items with category, quality, terrain role, bonuses, sponsor discounts and buy action. Technical sponsor discounts can reduce purchase cost.',
+    "details": [
+      "Start with Overview. Check your default setup, saved presets, category readiness and available quantities. A setup describes the equipment models to use; owning one example of a model does not equip every rider.",
+      "Open Inventory before Market. Check the condition and availability of your existing gear. Equipment with usable condition that fits your next race can be a better investment than a new, expensive model.",
+      "Market lets you filter and compare items by category, terrain role, quality, bonuses and price. Select the model and quantity you need, check the final purchase quote and available club cash, then confirm. Purchase only enough to solve the identified shortage or performance need.",
+      "When planning a climbing race, compare mountain and fatigue-reduction bonuses. For a flat sprint stage, check flat and sprint bonuses. For a time trial, compare time-trial bonuses rather than assuming the most expensive road frame is the best choice.",
+      "The First Squad and Developing Team share the main club's physical inventory and race supplies, even though their sporting presets can differ. Check the other team's commitments when both squads race. Creating a Developing Team does not create a second independent stockroom.",
+      "Check the Stage Plan's equipment assignments and capacity warnings. Buying equipment alone does not choose it for your riders; select a suitable preset before the deadline."
     ],
-    tips: ['Create setups for different race types.', 'Repair important equipment before key races.', 'Check sponsor discounts before buying.'],
-    relatedLinks: [{ label: 'Open Equipment', to: '/dashboard/equipment' }],
+    "tips": [
+      "Buy equipment for the races you actually enter, not for every possible terrain at once.",
+      "Keep club cash for supplies, race costs and wages."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Equipment",
+        "to": "/dashboard/equipment"
+      },
+      {
+        "label": "Equipment categories",
+        "to": "/dashboard/manual?section=equipment-category-deep"
+      },
+      {
+        "label": "Setup capacity and bonuses",
+        "to": "/dashboard/manual?section=equipment-caps-deep"
+      },
+      {
+        "label": "Inventory and repair",
+        "to": "/dashboard/manual?section=equipment-inventory-deep"
+      }
+    ]
   },
   {
-    id: 'race-supplies',
-    category: 'Equipment',
-    title: 'Race Supplies',
-    subtitle: 'Consumables and durable stage-plan supplies.',
-    overview:
-      'Race Supplies are used by Race Preparation and Stage Plans. Some supplies are consumed every stage, while jerseys and rain jackets are durable reusable items with stage-use limits.',
-    facts: [
-      { label: 'Consumables', value: 'Bidons / Water Bottles, Energy Gels, Nutrition Packs' },
-      { label: 'Durable supplies', value: 'Race Jersey Complete, Rain Jackets' },
-      { label: 'Race Jersey Complete', value: 'Recommended; 10 stage uses per unit' },
-      { label: 'Rain Jackets', value: 'Optional weather item; 25 stage uses per unit' },
+    "id": "race-supplies",
+    "category": "Equipment",
+    "title": "Race Supplies",
+    "subtitle": "Keep riders supplied without overbuying.",
+    "overview": "Consumables are used up when allocated and used in a race. Jerseys and rain jackets are reusable until their remaining stage uses are exhausted. Check the needs of each stage rather than assuming the whole tour requires the same quantities.",
+    "facts": [
+      {
+        "label": "Consumables",
+        "value": "Bidons / Water Bottles, Energy Gels, Nutrition Packs"
+      },
+      {
+        "label": "Reusable equipment",
+        "value": "Race Jersey Complete (10 stage uses), Rain Jackets (25 stage uses)"
+      },
+      {
+        "label": "Fast Purchase",
+        "value": "Replenishes missing stock for the current editable Stage Plan"
+      }
     ],
-    details: [
-      'Bidons use 1–4 per rider in stage setup. They are one-use consumables and support hydration and fatigue control. Below minimum can increase fatigue risk.',
-      'Energy Gels use 0–4 per rider. They support stamina and final effort efficiency. There is no extra benefit after four gels per rider.',
-      'Nutrition Packs use 0–2 per rider. They support stamina stability and post-stage recovery. Long stages without nutrition can increase fatigue pressure.',
-      'Race Jersey Complete is strongly recommended in Stage Plans. A shortage never blocks participation: riders without a usable kit race in normal team clothing and the team receives a proportional performance penalty (up to -30% positive preparation bonuses, +8% energy use and +15% post-stage fatigue at a full shortage).',
-      'Rain Jackets are optional but valuable in wet/cold weather. Worn-out durable supplies are no longer usable.',
-      'Stage races consume supplies quickly because quantities are used per rider per stage.',
+    "details": [
+      "Open Equipment > Race Supplies to check available stock and purchase quantities. For reusable items, check both usable units and remaining stage uses; ten jackets with one use left each are not equivalent to ten new jackets.",
+      "Bidons support hydration, gels support stamina and final efforts, and nutrition packs are particularly useful on longer stages. Adjust quantities to the route and review Stage Supply Effects before saving your plan.",
+      "Race Jersey Complete is strongly recommended. A shortage does not exclude riders from the race; they ride in normal team clothing and the team receives a proportional preparation penalty. Rain jackets are optional and are most useful in relevant wet or cold conditions.",
+      "When Stage stock check reports a shortage, use Fast Purchase directly on the Stage Planning page. It buys only the missing quantities, using the existing club purchase system and club cash, then refreshes available stock and the effects preview without changing or saving your plan.",
+      "For example, if the current plan requires 48 bidons and only 12 are available for the stage, Fast Purchase buys 36 if the shortage is unchanged. If another purchase has already replenished some of the shortage, the feature reduces the order rather than buying duplicates.",
+      "After buying, check the refreshed availability, then save the Stage Plan separately when you are satisfied with its riders, tactics, equipment and supplies. A successful purchase is not a submitted Stage Plan."
     ],
-    tips: ['Buy supplies before deadlines.', 'Check stock before stage races.', 'Use rain jackets for bad-weather stages.'],
-    relatedLinks: [{ label: 'Race Supplies', to: '/dashboard/equipment?tab=race-supplies' }],
+    "tips": [
+      "Plan supplies across all upcoming stages and both squads.",
+      "Use Fast Purchase for a specific shortage; use Race Supplies when you deliberately want to build a reserve."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Race Supplies",
+        "to": "/dashboard/equipment?tab=race-supplies"
+      },
+      {
+        "label": "Race supplies and Fast Purchase guide",
+        "to": "/dashboard/manual?section=race-supplies-deep"
+      },
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
   },
   {
     id: 'infrastructure',
@@ -1952,132 +2002,239 @@ export const revisedManualSections: ManualSection[] = [
     "id": "equipment-category-deep",
     "category": "Equipment",
     "title": "Equipment Categories and Terrain Bonuses",
-    "subtitle": "What each durable equipment category contributes to race performance.",
-    "overview": "Equipment is split into durable categories. Each item can carry quality, terrain bonuses, fatigue-reduction value, condition and status. The best item is not always the one with the highest price; it is the one that fits the race profile and the setup you actually plan to use.",
+    "subtitle": "Choose complete, useful equipment rather than the highest price.",
+    "overview": "A model's terrain role is its catalog classification. Its actual bonuses are separate values. Compare both when deciding what to buy or assign.",
     "facts": [
-      { "label": "Durable categories", "value": "Frame, wheelset, tires, groupset, helmet, shoes" },
-      { "label": "Terrain bonuses", "value": "Flat, hilly, mountain, cobble, time trial, sprint" },
-      { "label": "Extra effect", "value": "Fatigue reduction" },
-      { "label": "Quality labels", "value": "Basic, Good, Super" }
+      {
+        "label": "Equipment categories",
+        "value": "Frame, wheelset, tires, groupset, helmet, shoes"
+      },
+      {
+        "label": "Catalog roles",
+        "value": "All-round, endurance/cobble, climbing, aero/flat, time trial, general"
+      },
+      {
+        "label": "Bonus types",
+        "value": "Flat, hilly, mountain, cobble, time trial, sprint and fatigue reduction"
+      }
     ],
     "details": [
-      "Frames are the foundation of a setup and can support different terrain strengths depending on the item.",
-      "Wheelsets can strongly affect flat, climbing or time-trial performance, so they should be matched to the course rather than used blindly in every event.",
-      "Tires matter especially when surface and terrain change. Cobbles and bad weather can make tire choice more important than on a normal flat stage.",
-      "Groupsets support drivetrain efficiency and can contribute to terrain-specific bonuses depending on the market item.",
-      "Helmets and shoes are smaller parts of the setup but still contribute bonuses and can matter when the whole setup is optimized.",
-      "Fatigue-reduction bonuses are useful when the rider needs to preserve energy across long stages or multi-day races.",
-      "A specialized setup can be stronger than a generic setup even if one individual item has a lower headline rating."
+      "A frame and wheelset can form the basis of a terrain-focused setup. For example, start by comparing climbing models for mountain races and aero/flat or time-trial models for faster courses. Use the actual bonus numbers rather than relying on the category label alone.",
+      "Tires can have terrain-related advantages, including cobble bonuses. Compare their available stock and the route before choosing. A groupset, helmet and shoes can also contribute useful bonuses; do not assume one of these categories is always the most important.",
+      "A complete setup uses one selected equipment model from each of the six categories. Choose models from their proper category in the setup editor. The game presents catalog options; do not assume real-world brand or mechanical compatibility rules that are not shown by the game.",
+      "A mixed or hilly race may reward a balanced setup more than a narrow specialist setup. Look at the decisive parts of the route, the rider's job and the combined preview. A rider protecting a leader does not necessarily need the same specialized gear as the team's sprinter.",
+      "Fatigue-reduction bonuses are worth considering when riders face several demanding stages, but they do not replace recovery or appropriate tactics. No equipment can turn an unsuitable rider into a guaranteed winner.",
+      "Compare quality, price, condition and capacity together. An affordable, available Good or Basic item that completes the setup for several riders may be more useful than one Super item that only equips a single rider."
     ],
     "tips": [
-      "Create at least one sprint/flat setup, one mountain setup and one time-trial setup when your inventory allows it.",
-      "Check the stage profile before choosing equipment."
+      "Use actual catalog bonuses and the setup preview to compare alternatives.",
+      "Avoid buying an entire specialist setup before checking how often it will be used."
     ],
     "relatedLinks": [
-      { "label": "Equipment", "to": "/dashboard/equipment" }
+      {
+        "label": "Open Equipment Market",
+        "to": "/dashboard/equipment?tab=market"
+      },
+      {
+        "label": "Setup capacity and bonuses",
+        "to": "/dashboard/manual?section=equipment-caps-deep"
+      },
+      {
+        "label": "What should I buy first?",
+        "to": "/dashboard/manual?section=first-purchases"
+      }
     ]
   },
   {
     "id": "equipment-caps-deep",
     "category": "Equipment",
-    "title": "Equipment Bonus Caps and Setup Logic",
-    "subtitle": "Why stacking every bonus does not create unlimited performance gains.",
-    "overview": "Equipment bonuses are useful but should stay inside the game’s designed limits. A setup is a package of equipment for a race type, and the manager should think about the combined effect instead of chasing one number without context.",
+    "title": "Equipment Presets, Capacity and Bonus Limits",
+    "subtitle": "A saved setup is not an unlimited inventory of equipment.",
+    "overview": "A preset combines equipment models to make race planning easier. Its usable capacity is limited by the least available of its six selected categories. The combined bonus preview is a better guide than adding individual advertised bonuses yourself.",
     "facts": [
-      { "label": "Setup use", "value": "Default Race Setup plus saved specialized setup presets" },
-      { "label": "Common presets", "value": "Sprint, mountain, time trial, cobbled / specialist race setups" },
-      { "label": "Important limitation", "value": "Equipment bonuses are capped / bounded by the game system" }
+      {
+        "label": "Capacity",
+        "value": "Minimum available quantity among the six selected models"
+      },
+      {
+        "label": "Setup options",
+        "value": "Default Race Setup and saved specialist presets"
+      },
+      {
+        "label": "Bonus calculation",
+        "value": "Use the combined in-game preview"
+      }
     ],
     "details": [
-      "The Default Race Setup is used when no race-specific setup is selected.",
-      "Saved setup presets help managers avoid rebuilding the same combination before every race.",
-      "Terrain bonuses should be read as support for rider performance, not as a replacement for rider skill.",
-      "If several items provide the same type of bonus, the game can limit the total useful effect. Managers should therefore build balanced setups rather than assuming every extra point stacks forever.",
-      "A rider still needs the correct specialist attributes. Mountain equipment does not turn a weak climber into an elite climber.",
-      "Setup quality should also consider condition. A strong but worn item may be a worse practical choice than a slightly weaker item in good condition."
+      "Open Equipment > Overview and check Default Race Setup and the preset editor. Choose a model for each category, give a specialist setup an identifiable name, review its bonus preview and save it. Additional preset slots are subject to the access or unlock shown in the interface.",
+      "For example, if a complete setup has six available frames, six wheelsets, four sets of tires, six groupsets, six helmets and six pairs of shoes, its displayed capacity is four. Buying two more frames will not solve that shortage; the tires are the limiting category.",
+      "A preset does not duplicate physical items. Assigning several riders to the same preset requires sufficient available quantities, and different presets may use the same models. Check warnings on Stage Plans rather than relying on the saved preset name or total owned inventory.",
+      "Use the default setup when appropriate, and select specialist presets for relevant stages or riders. Check whether items are currently available rather than merely owned. A maintenance job or other race commitment may reduce the usable quantity.",
+      "Equipment bonuses are bounded by the game's calculation. Review the combined preview, especially before paying for another item with a similar bonus. Do not treat percentages or preview values as guaranteed improvements to race position or finishing time.",
+      "Compare a well-balanced setup with a specialized alternative using the same upcoming stage and rider role. Change the equipment where it addresses a real need; keep cash for the rest of the race programme."
     ],
     "tips": [
-      "Think in complete setups, not isolated items.",
-      "Keep backup equipment for important race blocks."
+      "Check the limiting category before purchasing more gear.",
+      "Review capacity for both squads when race commitments overlap."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Equipment",
+        "to": "/dashboard/equipment"
+      },
+      {
+        "label": "Equipment inventory",
+        "to": "/dashboard/manual?section=equipment-inventory-deep"
+      },
+      {
+        "label": "Stage planning",
+        "to": "/dashboard/manual?section=stage-plan-deep"
+      }
     ]
   },
   {
     "id": "equipment-inventory-deep",
     "category": "Equipment",
     "title": "Equipment Inventory, Condition and Actions",
-    "subtitle": "Ready, assigned, maintenance and worn states plus repair/sell/discard rules.",
-    "overview": "Inventory shows equipment that the club still owns and can potentially use. Status and condition decide which actions are available.",
+    "subtitle": "Repair, sell or replace equipment at the right time.",
+    "overview": "Inventory records physical equipment, including its current condition and status. An owned item may be unavailable because it is assigned, under maintenance or otherwise restricted.",
     "facts": [
-      { "label": "Common statuses", "value": "Ready, Assigned, In Maintenance, Worn" },
-      { "label": "Active inventory", "value": "Sold and discarded items are hidden from normal active inventory" },
-      { "label": "Typical repair threshold", "value": "Condition 90% or lower when the item is otherwise eligible" }
+      {
+        "label": "Action-eligible statuses",
+        "value": "Ready or Worn, subject to the action's rules"
+      },
+      {
+        "label": "Repair threshold",
+        "value": "Condition at or below 90% when otherwise eligible"
+      },
+      {
+        "label": "Unavailable for sale/discard",
+        "value": "Assigned or In Maintenance"
+      }
     ],
     "details": [
-      "Ready items can normally be assigned to setups and can also become eligible for repair, sale or discard depending on condition and other rules.",
-      "Assigned items are currently in use or reserved by another game system. They should be freed before actions that would make them unavailable.",
-      "In Maintenance means the item is already being repaired and cannot be used normally until maintenance finishes.",
-      "Worn means condition has dropped enough that the item needs attention. Worn items can reduce reliability and should not be ignored before important races.",
-      "Repair quotes should show the cost before confirmation. The manager should compare repair cost with item value and replacement cost.",
-      "Selling converts an owned item into cash when sale is allowed. The item then leaves active inventory.",
-      "Discarding removes an item without a normal sale. This should be used only for gear the club no longer needs or cannot justify keeping.",
-      "Equipment that is actually used by your riders in a stage loses condition after that stage. Wear is linked to race use and distance, so repeated racing gradually creates maintenance and replacement decisions."
+      "Open Inventory and filter by equipment category or condition to identify the items that need attention. Ready equipment is normally usable. Assigned equipment is committed elsewhere, In Maintenance equipment is undergoing repair, and Worn equipment needs a condition check.",
+      "Used equipment loses condition through racing. Check the gear selected for your next events rather than repairing everything immediately. A low-condition item needed tomorrow is more urgent than an unused spare.",
+      "Repair is offered for eligible Ready or Worn items at 90% condition or lower. Open the maintenance quote and check cost and timing. If a repair would leave you short of a necessary component, arrange a substitute before committing.",
+      "Compare the repair quote with the price of an appropriate replacement. Repairing a useful specialist item may be sensible; repeatedly repairing a model you no longer use may not be.",
+      "Use Sell for eligible unwanted items. The sale quote reflects purchase cost, catalog resale percentage and condition, with a minimum based on purchase cost where a sale is allowed. Check the actual quote; the original purchase price is not the expected resale amount.",
+      "Discard permanently removes equipment without sale proceeds. Check that the item is no longer needed and is not assigned or in maintenance. Selling or discarding removes the item from the active inventory.",
+      "The First Squad and Developing Team share equipment. Review both teams' needs before selling or repairing a model, and leave usable replacements for important races."
     ],
     "tips": [
-      "Repair important items before critical races.",
-      "Do not sell assigned gear without first changing the setup that uses it."
+      "Do not start maintenance on all copies of an essential component at once.",
+      "Use the actual sale and repair quotes; do not estimate proceeds from the original price alone."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Inventory",
+        "to": "/dashboard/equipment?tab=inventory"
+      },
+      {
+        "label": "Setup capacity",
+        "to": "/dashboard/manual?section=equipment-caps-deep"
+      }
     ]
   },
   {
     "id": "race-supplies-deep",
     "category": "Equipment",
-    "title": "Race Supplies Deep Guide",
-    "subtitle": "How consumables and durable stage supplies are counted and used.",
-    "overview": "Race Supplies connect Equipment with Race Preparation. The manager buys stock in advance, then Stage Plans consume or allocate the required amount per rider and per stage.",
+    "title": "Race Supplies, Stock Planning and Fast Purchase",
+    "subtitle": "Calculate shortages, replenish only what you need and preserve your Stage Plan.",
+    "overview": "The stock check compares the current Stage Plan's requirements with stock available for that stage, including existing reservations. Buying stock and saving a plan are separate actions.",
     "facts": [
-      { "label": "Bidons / Water Bottles", "value": "1–4 per rider; one-use consumable" },
-      { "label": "Energy Gels", "value": "0–4 per rider; one-use consumable" },
-      { "label": "Nutrition Packs", "value": "0–2 per rider; one-use consumable" },
-      { "label": "Race Jersey Complete", "value": "Recommended durable item; 10 stage uses per unit" },
-      { "label": "Rain Jackets", "value": "Optional weather item; 25 stage uses per unit" }
+      {
+        "label": "Bidons / Water Bottles",
+        "value": "1–4 per rider in a normal road stage plan; one-use consumable"
+      },
+      {
+        "label": "Energy Gels",
+        "value": "0–4 per rider; one-use consumable"
+      },
+      {
+        "label": "Nutrition Packs",
+        "value": "0–2 per rider; one-use consumable"
+      },
+      {
+        "label": "Race Jersey Complete",
+        "value": "10 stage uses per unit; recommended"
+      },
+      {
+        "label": "Rain Jackets",
+        "value": "25 stage uses per unit; optional weather item"
+      }
     ],
     "details": [
-      "Bidons support hydration and fatigue control. A stage plan below the required hydration minimum can increase fatigue pressure.",
-      "Energy Gels support stamina and final-effort efficiency. More than the useful cap does not create extra benefit.",
-      "Nutrition Packs support stamina stability and recovery, especially on long stages and stage races.",
-      "Race Jersey Complete is strongly recommended. A shortage does not block a stage or remove the team from the race; riders without a kit compete in normal team clothing and the team receives the proportional jersey-shortage performance penalty.",
-      "Rain Jackets are not mandatory on every stage but become valuable in cold/wet weather. The game should treat worn-out durable supply units as unusable.",
-      "Stage races multiply consumption because supplies are calculated per rider per stage. A stock that looks large for a one-day race may be too small for a seven-stage race."
+      "Start with the selected riders and route. Bidons support hydration and fatigue control, gels help stamina and late effort, and nutrition packs support energy stability and recovery. Use the Stage Supply Effects preview to evaluate quantities rather than automatically allocating the maximum to every rider.",
+      "Calculate consumables across stages. For example, six riders using three bidons, two gels and one nutrition pack each need 18 bidons, 12 gels and six packs per stage. Across three identical stages that is 54 bidons, 36 gels and 18 packs, assuming the same riders and allocations. Check actual stage-specific availability before each race.",
+      "Jerseys and jackets are reusable. Six riders using one jersey on three stages use 18 rider-stage uses, not necessarily 18 new jerseys. You still need enough usable units for the riders competing simultaneously. Check remaining uses and weather requirements; depleted durable supplies cannot provide protection.",
+      "A jersey shortage never blocks participation. At a full shortage the proportional penalty can reach a 30% reduction of positive preparation bonuses, 8% additional energy use and 15% additional post-stage fatigue. Rain jackets are optional; assess their usefulness for relevant weather.",
+      "When editing an eligible Stage Plan, scroll to Stage stock check. Fast Purchase displays the shortage and buys only the missing amounts across the five supply types. It uses standard club purchase permissions, prices and applicable sponsor discounts, not account Coins.",
+      "If a plan requires 48 bidons and 12 are available, the button can buy 36. It checks live availability again before ordering so a recent purchase can reduce the actual order. If nothing is missing, there is nothing to buy. The feature is unavailable for time-trial stages where supplies are disabled, locked or read-only plans, or when live stock cannot be refreshed.",
+      "The purchase refreshes stock availability and Stage Supply Effects while preserving the unsaved draft, selected riders, assignments and tactics. It does not navigate away, submit or save the plan. Save the Stage Plan separately before its deadline.",
+      "If you lack cash or a purchase fails partway through multiple items, previously completed orders remain valid. Review the refreshed shortages and any purchase message before trying again; do not assume the whole purchase was reversed. Avoid repeating a purchase while its result is uncertain.",
+      "Use Equipment > Race Supplies to buy a planned reserve for several future stages. Where Premium auto-restock controls are available, review the threshold and order quantity before saving; the displayed manual restock action uses those rules. Do not confuse those rules with Fast Purchase for one stage, or assume they guarantee future stock.",
+      "Both squads draw from the main club's stock. Check the reservation-aware Stage stock check for the specific race and stage; the general inventory quantity can be higher than the amount available for that particular plan."
     ],
     "tips": [
-      "Calculate stock before rider-submission and stage-plan deadlines.",
-      "Do not assume yesterday’s stock is still enough after several stages."
+      "Check stock again after each stage and before plan deadlines.",
+      "Use the example calculations as planning aids, not mandatory allocations."
     ],
     "relatedLinks": [
-      { "label": "Race Supplies", "to": "/dashboard/equipment?tab=race-supplies" },
-      { "label": "Race Preparation", "to": "/dashboard/race-preparation" }
+      {
+        "label": "Open Race Supplies",
+        "to": "/dashboard/equipment?tab=race-supplies"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Stage Plan guide",
+        "to": "/dashboard/manual?section=stage-plan-deep"
+      },
+      {
+        "label": "Beginner purchasing priorities",
+        "to": "/dashboard/manual?section=first-purchases"
+      }
     ]
   },
   {
     "id": "technical-sponsor-deep",
     "category": "Equipment",
     "title": "Technical Sponsor Equipment Support",
-    "subtitle": "Cash support, equipment budget and market discounts from a technical sponsor.",
-    "overview": "Technical sponsors are different from normal main/secondary sponsors because they can directly support the equipment system.",
+    "subtitle": "Compare the actual discounted purchase price against your needs.",
+    "overview": "A technical sponsor may provide cash support, equipment support budget and discounts for eligible categories. The useful value depends on what your club needs to buy.",
     "facts": [
-      { "label": "Possible support", "value": "Cash support, equipment support budget, category discounts" },
-      { "label": "Applies to", "value": "Selected equipment categories / eligible market purchases" },
-      { "label": "Practical effect", "value": "Lower purchase cost and easier equipment development" }
+      {
+        "label": "Possible support",
+        "value": "Cash support, equipment support budget, eligible category discounts"
+      },
+      {
+        "label": "Purchase decision",
+        "value": "Review the final quote and applicable discount"
+      }
     ],
     "details": [
-      "A technical sponsor can provide direct cash support and a separate equipment-support budget.",
-      "Category discounts can reduce the effective purchase cost of eligible market items.",
-      "The manager should check sponsor support before buying expensive equipment because the same item may cost less while the technical deal is active.",
-      "Technical sponsor value should be compared with the club’s actual equipment needs. A large discount is less useful if the discounted category is already strong.",
-      "Sponsor support can improve long-term equipment planning but does not remove condition, maintenance or inventory limits."
+      "Check the current technical sponsor support on Equipment Overview. Review the supported categories and the active deal rather than assuming that all market items receive the same discount.",
+      "Before buying, compare the market's effective unit price and the quantity-specific purchase quote. The final amount is more important than a large advertised discount on an expensive model.",
+      "If a discounted model fits your next races and resolves a genuine inventory shortage, the sponsor support may be useful. If you already own enough of that model or do not enter those races, keep the cash for other needs.",
+      "Fast Purchase uses the existing supply purchase system and applicable discounts, not a separate pricing rule. Confirm the resulting purchase message and refreshed stock.",
+      "Sponsor support does not remove condition loss, equipment capacity restrictions or supply consumption. Keep a maintenance reserve even when purchases are discounted."
     ],
     "tips": [
-      "Buy important eligible equipment while useful sponsor discounts are active.",
-      "Do not evaluate technical sponsors only by guaranteed cash."
+      "Do not buy an item solely because its discount is large.",
+      "Compare the expected value of a technical sponsorship with your actual equipment programme."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Equipment",
+        "to": "/dashboard/equipment"
+      },
+      {
+        "label": "What should I buy first?",
+        "to": "/dashboard/manual?section=first-purchases"
+      }
     ]
   },
   {
@@ -2980,28 +3137,31 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "faq-equipment",
     "category": "FAQ",
-    "title": "FAQ: Why can’t I use or repair an equipment item?",
-    "subtitle": "Status, condition and assignment restrictions.",
-    "overview": "Equipment actions depend on item status, condition and whether another system currently uses the item. An item can exist in inventory but still be temporarily unavailable for a specific action.",
-    "facts": [
-      { "label": "Possible blockers", "value": "Assigned, in maintenance, wrong condition, worn/locked state" },
-      { "label": "Repair", "value": "Usually available at condition 90% or lower when otherwise eligible" },
-      { "label": "Race use", "value": "Item must be available and selected through the relevant setup" }
-    ],
+    "title": "FAQ: Why can’t I use, repair or sell an equipment item?",
+    "subtitle": "Check status, condition and available quantity.",
+    "overview": "Owning a model does not mean every copy is available for a particular race or maintenance action.",
     "details": [
-      "Assigned equipment is already used/reserved by a setup or event and cannot always be modified immediately.",
-      "In-maintenance equipment must finish repair before normal use.",
-      "Repair is not needed when condition is too high and can be blocked when the item is otherwise unavailable.",
-      "Worn items require attention and can become a risk for important events.",
-      "If an item cannot be sold/discarded, check whether it is assigned or locked by another action.",
-      "Change the setup/assignment first when the item is needed for another purpose."
+      "If a preset cannot equip enough riders, check which of its six categories has the fewest available copies. A model may already be committed to another plan, including a Developing Team race.",
+      "If Repair is unavailable, check the item status and condition. Repair is offered to eligible Ready or Worn items at 90% condition or lower, not to assigned items or items already under maintenance.",
+      "If Sell or Discard is unavailable, check for assignment, maintenance or another action restriction. Review the sale quote before deciding to discard an unwanted item.",
+      "If the Stage stock check shows missing supplies, use Fast Purchase for the current editable road-stage plan or open Race Supplies to buy a reserve. Purchases do not automatically save the plan."
     ],
     "tips": [
-      "Keep backup equipment so one repair does not block the whole race setup.",
-      "Check condition before Race Plan submission."
+      "Leave spare usable equipment before starting important maintenance."
     ],
     "relatedLinks": [
-      { "label": "Equipment", "to": "/dashboard/equipment" }
+      {
+        "label": "Open Inventory",
+        "to": "/dashboard/equipment?tab=inventory"
+      },
+      {
+        "label": "Setup capacity",
+        "to": "/dashboard/manual?section=equipment-caps-deep"
+      },
+      {
+        "label": "Fast Purchase and supplies",
+        "to": "/dashboard/manual?section=race-supplies-deep"
+      }
     ]
   },
   {
