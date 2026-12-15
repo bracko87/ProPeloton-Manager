@@ -1665,7 +1665,7 @@ function getAcceptedRacePreparationState(
       label: "Race Plan Open",
       className: statusClass("race_plan_open"),
       racePlanEnabled: true,
-      stagePlansEnabled: false,
+      stagePlansEnabled: Boolean(timeline && racePreparationId),
     };
   }
 
@@ -1674,7 +1674,7 @@ function getAcceptedRacePreparationState(
       label: "Race Plan Open",
       className: statusClass("race_plan_open"),
       racePlanEnabled: true,
-      stagePlansEnabled: false,
+      stagePlansEnabled: Boolean(timeline && racePreparationId),
     };
   }
 
@@ -7442,7 +7442,7 @@ function StagePlansTab({
   const registrationStageLocked = stageRegistrationCutoff === null || stageRegistrationNow === null || stageRegistrationNow >= stageRegistrationCutoff;
   const stageRegistrationLabels = registrationLabels(appI18n.resolvedLanguage ?? appI18n.language);
   const stageRegistrationLockLabel = formatRegistrationGameTime(stageRegistration?.rider_lock_game_at, appI18n.resolvedLanguage ?? appI18n.language);
-  const lockInfo = stageRegistration ? {...existingLockInfo, isLocked: registrationStageLocked || existingLockInfo.isLocked, lockLabel: stageRegistrationLabels.lock, lockAtLabel: stageRegistrationLockLabel, statusLabel: registrationStageLocked ? stageRegistrationLabels.locked : stageRegistrationLabels.editableUntil, statusTone: registrationStageLocked || existingLockInfo.isLocked ? 'locked' as const : 'open' as const, statusHint: stageRegistrationLabels.editableUntil + ': ' + stageRegistrationLockLabel, lockMessage: registrationStageLabels.locked + ': ' + stageRegistrationLockLabel} : existingLockInfo;
+  const lockInfo = stageRegistration ? {...existingLockInfo, isLocked: registrationStageLocked, lockLabel: stageRegistrationLabels.lock, lockAtLabel: stageRegistrationLockLabel, statusLabel: registrationStageLocked ? stageRegistrationLabels.locked : stageRegistrationLabels.editableUntil, statusTone: registrationStageLocked ? 'locked' as const : 'open' as const, statusHint: stageRegistrationLabels.editableUntil + ': ' + stageRegistrationLockLabel, lockMessage: registrationStageLabels.locked + ': ' + stageRegistrationLockLabel} : existingLockInfo;
 
   const stageSaveDisabled =
     !packageSubmitted ||
