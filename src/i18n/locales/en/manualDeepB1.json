@@ -260,42 +260,42 @@
       ]
     },
     "racePlanDeep": {
-      "title": "Race Plan Details",
-      "subtitle": "Riders, staff, assets, equipment and supplies.",
-      "overview": "Race Plan is the race-level plan submitted before Stage Plans.",
-      "facts": [
-        "Main pieces",
-        "Riders, staff, assets, equipment setup, supplies and quote"
-      ],
+      "title": "Race Plan — Riders, Staff, Vehicles and Costs",
+      "subtitle": "Build a balanced startlist and choose support that fits the event.",
+      "overview": "Choose resources according to the race profile, squad availability and budget. A more expensive package does not automatically produce a better result.",
       "details": [
-        "Riders must match race min/max rules.",
-        "Blocked riders cannot be selected for overlapping events.",
-        "Staff and assets can also be blocked by assignments.",
-        "Equipment setup should match race terrain.",
-        "Supplies should be sufficient for all stages.",
-        "Quote preview should be checked before submit."
+        "Choose the participating squad first. Changing between the first squad and Developing Team resets selected riders and the tactical planner; support resources remain shared by the club.",
+        "Select at least the minimum and no more than the maximum number of riders shown for the race. Check fatigue, medical availability, terrain skills and existing commitments. A high Overall alone is not enough.",
+        "For a flat race, consider a sprinter and useful lead-out or support riders. For a mountain stage race, prioritize climbing, endurance and teammates who can support a protected leader. Do not select an unfit rider simply because their skills are high.",
+        "Select available race staff. A Sport Director can assist with tactical suggestions and contribute race support; doctors, physios and nutritionists address health and recovery, while mechanics support technical reliability. Check the actual bonus preview.",
+        "Choose assets from the available team bus, equipment van, mobile workshop, medical van and team-car slots. Check condition and overlapping assignments; the same vehicle cannot fill multiple slots.",
+        "Select an equipment setup that fits the event, and review inventory capacity. A setup may be limited by its least available component, so not every rider can necessarily use it.",
+        "Check water bottles, energy gels, nutrition packs, race jersey kits and rain jackets against stock and expected stage needs. Reserve supplies for the event and configure their use in Stage Plans.",
+        "Refresh Quote after changing the package. Review validation errors, warnings, costs and bonus breakdowns. Budget for normal race expenses rather than relying on possible prize money.",
+        "Save the draft if you are still deciding. When ready, submit and verify confirmation; resources may become unavailable for overlapping events after submission.",
+        "For eligible U23 entries, choose between manual Sport Director planning and automatic U23 Head Coach planning. Select the required coach before confirming automation."
       ],
-      "tips": [
-        "Never submit a plan without reading cost and blocked resources."
+      "links": [
+        "Race Preparation"
       ]
     },
     "stagePlanDeep": {
-      "title": "Stage Plan Details",
-      "subtitle": "Per-stage roles and tactics.",
-      "overview": "Stage Plans tell the race engine what each rider should do on each stage.",
-      "facts": [
-        "Components",
-        "Roles, team tactics, individual tactics, equipment, supplies"
-      ],
+      "title": "Stage Plans — Preparing Each Stage",
+      "subtitle": "Set roles, tactics, equipment and supplies before the stage locks.",
+      "overview": "A submitted Race Plan establishes the startlist. A Stage Plan tells those riders how to approach a particular stage.",
       "details": [
-        "A flat sprint stage needs different roles than a mountain stage.",
-        "TT and TTT stages need pacing and specialist equipment.",
-        "Supplies are assigned per stage and can be consumed or use durable capacity.",
-        "Readiness checks indicate whether a stage plan is usable.",
-        "Saved but empty plans are not the same as complete plans."
+        "Select a stage and inspect its route, distance, terrain, finish, sprint and mountain points, and weather where available.",
+        "Choose an objective suited to the riders and stage: for example, protect a GC contender, support a sprinter, or give a suitable rider freedom to pursue a breakaway. Assign compatible roles and individual instructions.",
+        "Choose stage equipment with the terrain, weather and available setup capacity in mind. Check that the selected team-car and supplies choices are feasible.",
+        "Consumables are configured for the stage and deducted when the stage is processed. Race jersey kits are recommended but their shortage alone does not block participation; rain jackets are a team-wide choice.",
+        "Save each stage separately. A change to one stage does not save another. Check the last-saved timestamp and readiness warnings; saved does not necessarily mean complete.",
+        "Stage Plans normally lock three in-game hours before stage start. Check the actual lock displayed for your event and finish changes earlier.",
+        "A Sport Director suggestion is a starting point, not a guaranteed optimal plan. Review the proposed tactics and resources before saving.",
+        "When U23 Head Coach automation is enabled, the coach generates eligible plans stage by stage and they are view-only. Switch back to manual Sport Director planning if you need to edit them, subject to the lock.",
+        "Prepare future stages early but adjust the next available plan after a previous result, especially when riders are fatigued or the GC situation changes."
       ],
-      "tips": [
-        "Check every stage in a stage race."
+      "links": [
+        "Race Preparation"
       ]
     },
     "stageRolesDeep": {

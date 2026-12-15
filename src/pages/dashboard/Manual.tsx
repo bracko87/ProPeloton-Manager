@@ -708,30 +708,27 @@ const manualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'race-preparation',
-    category: 'Calendar and Races',
-    title: 'Race Preparation and Stage Plans',
-    subtitle: 'Accepted races, Race Plan, Stage Plans and readiness.',
-    overview:
-      'Race Preparation turns an accepted race into a real plan. It is one of the most important pages in the game because the race engine depends on rider selection, staff, assets, equipment, supplies and stage tactics.',
-    facts: [
-      { label: 'Tabs', value: 'Accepted Races, Race Plan, Stage Plans' },
-      { label: 'Race staff', value: 'Sport Director, Team Doctor, Physio, Mechanic' },
-      { label: 'Race assets', value: 'Team Bus, Equipment Van, Mobile Workshop, Medical Van, Team Car 1–3' },
-      { label: 'Stage readiness tones', value: 'Green, yellow, orange, red, gray' },
-    ],
-    details: [
-      'Accepted Races shows races where your team was accepted and what preparation status each race has.',
-      'Race Plan selects riders, staff, assets, equipment setup and race supplies. Rider limits must match race rules.',
-      'Blocked riders or assets may already be assigned to overlapping events. This prevents impossible schedules.',
-      'Quote preview shows costs and support bonuses from staff, assets, equipment and policies.',
-      'After Race Plan is submitted, Stage Plans open. Stage Plans set rider roles, team tactics, individual tactics, equipment and supplies for each stage.',
-      'Stage plan readiness tracks saved plans, usable plans, missing plans, empty plans, missing supplies, tactical completeness and recommended action.',
-      'Sport Director suggestions can help with equipment, team tactics, individual tactics and supplies, but they are guidance, not guaranteed perfect plans.',
+    "id": "race-preparation",
+    "category": "Calendar and Races",
+    "title": "Race Preparation — From Accepted Entry to Race Ready",
+    "subtitle": "Prepare the whole race first, then its individual stages.",
+    "overview": "Acceptance reserves your team's place. Race Preparation determines who actually travels and how the team will race.",
+    "details": [
+      "Open Accepted Races and select the event. Check when Race Plan opens, the rider deadline and the current submission status.",
+      "The Race Plan covers the entire event: participating squad, riders, staff, vehicles, equipment setup, supply reservations and costs. Stage Plans cover individual stages and open after submission.",
+      "Saving a Race Plan creates a draft. It does not charge the race costs or lock the selected resources. Refresh Quote to validate your latest selections before submitting.",
+      "Submitting confirms the race package, charges applicable costs and locks the selected riders, staff and assets. Check the confirmation and resulting status rather than assuming a saved draft is submitted.",
       "At the rider deadline, the game fills missing lineups for accepted regular club races with the minimum number of eligible riders, retaining valid saved selections. Normal race costs apply, but no missed-selection fine or commitment deduction. If too few riders qualify, the team is withdrawn without that penalty.",
+      "Automatic deadline processing is a safety net, not a substitute for preparation. Missing optional support, equipment choices and tactical plans can leave the team poorly prepared.",
+      "After submission, open Stage Plans and check saved and usable stages, missing supplies and tactical warnings. Revisit upcoming stages after each result while editing remains available.",
+      "National and youth events may use separate preparation flows. Follow the specific event's rules and deadlines."
     ],
-    tips: ['Prepare before deadlines.', 'Use different plans for different stage types.', 'Do not ignore supplies and weather.'],
-    relatedLinks: [{ label: 'Open Race Preparation', to: '/dashboard/race-preparation' }],
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
+    ]
   },
   {
     id: 'team-ranking',
@@ -2405,56 +2402,50 @@ const manualSections: ManualSection[] = [
   {
     "id": "race-plan-deep",
     "category": "Race Preparation",
-    "title": "Race Plan Deep Guide",
-    "subtitle": "Rider selection, staff, logistics, equipment, supplies and total support quote.",
-    "overview": "Race Plan is the event-level plan created after a team is accepted. It defines who goes to the race and what support resources travel with them.",
-    "facts": [
-      { "label": "Rider selection", "value": "Must satisfy race rider limits" },
-      { "label": "Race staff", "value": "Sport Director, Team Doctor, Physio, Mechanic" },
-      { "label": "Assets", "value": "Bus, vans, mobile workshop, medical van, team cars" },
-      { "label": "Other", "value": "Equipment setup and race supplies" }
-    ],
+    "title": "Race Plan — Riders, Staff, Vehicles and Costs",
+    "subtitle": "Build a balanced startlist and choose support that fits the event.",
+    "overview": "Choose resources according to the race profile, squad availability and budget. A more expensive package does not automatically produce a better result.",
     "details": [
-      "The Race Plan should be created soon after acceptance because overlapping events can block riders or assets later.",
-      "Riders already committed to overlapping races/camps can be blocked from selection.",
-      "Staff assignments can be blocked by conflicts. Passive race bonuses only apply where a real staff-effect formula exists: Team Doctor medical effects and Mechanic technical effects are connected automatically; Sport Director, Head Coach and Scout Analyst do not receive an invented flat passive race-performance bonus.",
-      "Assets create travel/logistics support and may affect costs or readiness.",
-      "Equipment setup determines which durable gear the team plans to use.",
-      "Race supplies must be sufficient for the whole event, especially multi-stage races.",
-      "The quote preview can combine travel costs, staff effects, asset support, equipment and policy effects.",
-      "Submitting a Race Plan does not finish preparation; Stage Plans must still be completed."
-    ],
-    "tips": [
-      "Do the Race Plan before the deadline becomes urgent.",
-      "Resolve rider/asset conflicts before trying to submit."
+      "Choose the participating squad first. Changing between the first squad and Developing Team resets selected riders and the tactical planner; support resources remain shared by the club.",
+      "Select at least the minimum and no more than the maximum number of riders shown for the race. Check fatigue, medical availability, terrain skills and existing commitments. A high Overall alone is not enough.",
+      "For a flat race, consider a sprinter and useful lead-out or support riders. For a mountain stage race, prioritize climbing, endurance and teammates who can support a protected leader. Do not select an unfit rider simply because their skills are high.",
+      "Select available race staff. A Sport Director can assist with tactical suggestions and contribute race support; doctors, physios and nutritionists address health and recovery, while mechanics support technical reliability. Check the actual bonus preview.",
+      "Choose assets from the available team bus, equipment van, mobile workshop, medical van and team-car slots. Check condition and overlapping assignments; the same vehicle cannot fill multiple slots.",
+      "Select an equipment setup that fits the event, and review inventory capacity. A setup may be limited by its least available component, so not every rider can necessarily use it.",
+      "Check water bottles, energy gels, nutrition packs, race jersey kits and rain jackets against stock and expected stage needs. Reserve supplies for the event and configure their use in Stage Plans.",
+      "Refresh Quote after changing the package. Review validation errors, warnings, costs and bonus breakdowns. Budget for normal race expenses rather than relying on possible prize money.",
+      "Save the draft if you are still deciding. When ready, submit and verify confirmation; resources may become unavailable for overlapping events after submission.",
+      "For eligible U23 entries, choose between manual Sport Director planning and automatic U23 Head Coach planning. Select the required coach before confirming automation."
     ],
     "relatedLinks": [
-      { "label": "Race Preparation", "to": "/dashboard/race-preparation" }
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
     ]
   },
   {
     "id": "stage-plan-deep",
     "category": "Race Preparation",
-    "title": "Stage Plans Deep Guide",
-    "subtitle": "Per-stage roles, team tactics, individual tactics, equipment and supplies.",
-    "overview": "Stage Plans are the tactical layer of Race Preparation. The manager can prepare a different plan for each stage based on terrain, riders, weather and objectives.",
-    "facts": [
-      { "label": "Per-stage data", "value": "Roles, team tactics, individual tactics, equipment, supplies" },
-      { "label": "Readiness", "value": "Saved, usable, incomplete, missing supplies / tactical gaps" },
-      { "label": "Advice", "value": "Sport Director suggestions can guide but do not guarantee the best result" }
-    ],
+    "title": "Stage Plans — Preparing Each Stage",
+    "subtitle": "Set roles, tactics, equipment and supplies before the stage locks.",
+    "overview": "A submitted Race Plan establishes the startlist. A Stage Plan tells those riders how to approach a particular stage.",
     "details": [
-      "Each stage should have a plan that matches its profile. A sprint stage and a mountain stage should not use identical role assignments.",
-      "Team tactics define the overall intention: control, protect, chase, support a sprint, target a breakaway, defend GC or another race objective.",
-      "Individual tactics tell riders how to behave inside that team plan.",
-      "Equipment should match terrain and weather.",
-      "Supplies are entered per rider/stage and must remain within stock.",
-      "Saved does not always mean usable. A saved plan can still be incomplete if important data or supplies are missing.",
-      "The readiness panel should be treated as the final checklist before the plan locks."
+      "Select a stage and inspect its route, distance, terrain, finish, sprint and mountain points, and weather where available.",
+      "Choose an objective suited to the riders and stage: for example, protect a GC contender, support a sprinter, or give a suitable rider freedom to pursue a breakaway. Assign compatible roles and individual instructions.",
+      "Choose stage equipment with the terrain, weather and available setup capacity in mind. Check that the selected team-car and supplies choices are feasible.",
+      "Consumables are configured for the stage and deducted when the stage is processed. Race jersey kits are recommended but their shortage alone does not block participation; rain jackets are a team-wide choice.",
+      "Save each stage separately. A change to one stage does not save another. Check the last-saved timestamp and readiness warnings; saved does not necessarily mean complete.",
+      "Stage Plans normally lock three in-game hours before stage start. Check the actual lock displayed for your event and finish changes earlier.",
+      "A Sport Director suggestion is a starting point, not a guaranteed optimal plan. Review the proposed tactics and resources before saving.",
+      "When U23 Head Coach automation is enabled, the coach generates eligible plans stage by stage and they are view-only. Switch back to manual Sport Director planning if you need to edit them, subject to the lock.",
+      "Prepare future stages early but adjust the next available plan after a previous result, especially when riders are fatigued or the GC situation changes."
     ],
-    "tips": [
-      "Prepare all stages early, then refine the next stage after the previous result if editing is still open.",
-      "Use readiness warnings instead of assuming a saved plan is complete."
+    "relatedLinks": [
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
     ]
   },
   {
@@ -2956,28 +2947,21 @@ const manualSections: ManualSection[] = [
   {
     "id": "faq-accepted-not-ready",
     "category": "FAQ",
-    "title": "FAQ: My team was accepted. Why is the race still not ready?",
-    "subtitle": "Accepted entry is not the same as completed preparation.",
-    "overview": "Acceptance only reserves a team place in the event. The manager still needs to submit the correct rider selection and complete Race Plan / Stage Plans before the relevant deadlines.",
-    "facts": [
-      { "label": "Accepted", "value": "Team has an event slot" },
-      { "label": "Still needed", "value": "Riders, staff/assets, equipment/supplies and Stage Plans" },
-      { "label": "Final check", "value": "Stage readiness must be usable/complete before lock" }
-    ],
+    "title": "FAQ: My team was accepted. Why is the race not ready?",
+    "subtitle": "Find the missing preparation step.",
+    "overview": "Acceptance, draft saving, submission and stage readiness are separate statuses.",
     "details": [
-      "Open Race Preparation after acceptance.",
-      "Complete the Race Plan with the required number of riders and eligible support resources.",
-      "Resolve any rider/staff/asset conflict caused by overlapping events.",
-      "Make sure enough race supplies exist for the event.",
-      "Open Stage Plans and complete the tactical plan for every required stage.",
-      "A saved Stage Plan can still be incomplete. Read the readiness warning before assuming the team is ready."
-    ],
-    "tips": [
-      "Do not wait until the rider-submission/stage-plan deadline.",
-      "Aim for all stages to be green/usable before the lock."
+      "Check whether Race Plan is open and whether your saved package has actually been submitted.",
+      "Refresh the quote and resolve blocking rider-count, medical availability, overlapping resource or other validation errors. Review warnings before confirming.",
+      "Once submitted, open Stage Plans. Save each applicable stage and check readiness, available supplies and the stage lock time.",
+      "For automatic U23 plans, check whether the coach is selected and the first eligible plan was generated. A submitted race package is not proof that automation succeeded.",
+      "If a deadline has passed, inspect the resulting status and notifications rather than repeatedly attempting a locked edit. Automatic finalization has its own eligibility rules."
     ],
     "relatedLinks": [
-      { "label": "Race Preparation", "to": "/dashboard/race-preparation" }
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      }
     ]
   },
   {

@@ -16,18 +16,18 @@
       ]
     },
     "acceptedNotReady": {
-      "title": "FAQ: Why am I accepted but not ready?",
-      "subtitle": "Accepted entry is not a complete race plan.",
-      "overview": "Accepted means your team has a place; ready means riders, staff, assets, equipment, supplies and stage plans are usable.",
+      "title": "FAQ: My team was accepted. Why is the race not ready?",
+      "subtitle": "Find the missing preparation step.",
+      "overview": "Acceptance, draft saving, submission and stage readiness are separate statuses.",
       "details": [
-        "Race Plan still needs to be submitted.",
-        "Stage Plans may still be missing.",
-        "Supplies may be missing.",
-        "Readiness may show problems.",
-        "Deadlines may lock changes if missed."
+        "Check whether Race Plan is open and whether your saved package has actually been submitted.",
+        "Refresh the quote and resolve blocking rider-count, medical availability, overlapping resource or other validation errors. Review warnings before confirming.",
+        "Once submitted, open Stage Plans. Save each applicable stage and check readiness, available supplies and the stage lock time.",
+        "For automatic U23 plans, check whether the coach is selected and the first eligible plan was generated. A submitted race package is not proof that automation succeeded.",
+        "If a deadline has passed, inspect the resulting status and notifications rather than repeatedly attempting a locked edit. Automatic finalization has its own eligibility rules."
       ],
-      "tips": [
-        "Open Race Preparation after every accepted race."
+      "links": [
+        "Race Preparation"
       ]
     },
     "riderUnderperformed": {
