@@ -268,30 +268,67 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'notifications-inbox',
-    category: 'Dashboard',
-    title: 'Notifications and Inbox',
-    subtitle: 'System alerts, unread/read pages and conversations.',
-    overview:
-      'Notifications are game/admin alerts. Inbox is for direct or admin conversations. Together they help users avoid missed deadlines and communicate with other managers or admins.',
-    facts: [
-      { label: 'Notification tabs', value: 'Unread and Read' },
-      { label: 'Notification tools', value: 'Search, category filter, pagination, action links' },
-      { label: 'Inbox thread types', value: 'Direct and admin direct' },
+    "id": "notifications-inbox",
+    "category": "Dashboard",
+    "title": "Notifications and Inbox — What Needs Your Attention?",
+    "subtitle": "Distinguish game alerts, management decisions and conversations.",
+    "overview": "Notifications explain events and changes in the game. Inbox contains conversations with other managers or administrators, including bug-resolution feedback. Read both regularly, particularly before race and contract deadlines.",
+    "facts": [
+      {
+        "label": "Notifications",
+        "value": "Unread and Read; search, category filters and action links"
+      },
+      {
+        "label": "Inbox",
+        "value": "Direct and administrator conversations; unread counts and reply permissions"
+      },
+      {
+        "label": "Bug feedback",
+        "value": "Issue fixed or Issue still exists, when a resolution message requests feedback"
+      }
     ],
-    details: [
-      'Notifications can be searched by title, message, type, source, preference group or creation time.',
-      'Categories are resolved from preference group, source or type code. This helps separate finance, race, sponsor, transfer and system messages.',
-      'Notification preferences can control which notification types the user receives.',
-      'Inbox lists conversations, unread counts, last message preview and whether the conversation can be replied to.',
-      'Opening a conversation loads messages and marks it as read. Sending a message uses inbox RPCs.',
+    "details": [
+      "Start with unread Notifications. Open a relevant item to read the full details and follow its action link when there is a decision or task to complete. Opening or marking an alert read does not itself submit a race plan, accept a contract or pay a debt.",
+      "Prioritize approaching deadlines, incomplete preparation, health and financial warnings, national duty and contract decisions. Use the in-game date and clock for game deadlines; real-world subscriptions and account-expiry notices use their own dates.",
+      "Use search or category filters to locate an older alert. Read notifications can still contain useful links or details. Preferences can change which optional groups are displayed, but hiding a reminder does not remove the underlying obligation.",
+      "Open Inbox to check conversations and administrator messages. Opening a conversation marks it read; where replies are enabled, write your response in the existing thread.",
+      "If an administrator sends a bug-resolution message, test the affected feature before using Issue fixed or Issue still exists. The latter requires a description and reopens the existing report. Ordinary reading of the message is not a confirmation that the bug has been fixed.",
+      "Use the page-specific Bug Report action for reproducible technical issues, Contact Us for general private support, and the community channel for public discussions. Keep login credentials and payment details private."
     ],
-    tips: ['Check unread notifications before race deadlines.', 'Use Inbox for conversations, Notifications for system/game alerts.'],
-    relatedLinks: [
-      { label: 'Notifications', to: '/dashboard/notifications' },
-      { label: 'Inbox', to: '/dashboard/inbox' },
-      { label: 'Preferences', to: '/dashboard/preferences' },
+    "tips": [
+      "Check both Notifications and Inbox when returning to the game.",
+      "Follow the action link and verify the resulting status on the actual management page."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Notifications",
+        "to": "/dashboard/notifications"
+      },
+      {
+        "label": "Open Inbox",
+        "to": "/dashboard/inbox"
+      },
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Notification Center",
+        "to": "/dashboard/manual?section=notification-center-deep"
+      },
+      {
+        "label": "Important alerts",
+        "to": "/dashboard/manual?section=notification-examples"
+      },
+      {
+        "label": "Inbox feedback",
+        "to": "/dashboard/manual?section=inbox-deep"
+      },
+      {
+        "label": "Support and bug reports",
+        "to": "/dashboard/manual?section=contact-forum-support"
+      }
+    ]
   },
   {
     "id": "squad-riders",
@@ -1148,34 +1185,68 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'support-account',
-    category: 'Support and Account',
-    title: 'Profile, Preferences, Contact, Forum and Bug Reports',
-    subtitle: 'Account settings, notification settings and support channels.',
-    overview:
-      'Account and support pages help users manage profile data, notification preferences, developing-team purchase, invite links, Discord support and bug reports.',
-    facts: [
-      { label: 'Profile username rule', value: '3–24 characters, spaces become underscores, only letters/numbers/underscore' },
-      { label: 'Birthday rule', value: 'Saved once during registration and read-only later' },
-      { label: 'Shutdown confirmation', value: 'Type DELETE exactly' },
-      { label: 'Contact Us', value: 'Current form is UI-only and shows a thank-you message' },
-      { label: 'Forum', value: 'Community discussions move to Discord' },
+    "id": "support-account",
+    "category": "Support and Account",
+    "title": "Help, Support and Account Assistance",
+    "subtitle": "Choose the right support channel for your question or problem.",
+    "overview": "Use the manual to understand game mechanics, Help for available guidance, the bug-report action for technical issues and Contact Us for private support. Community discussion and account settings have their own pages.",
+    "facts": [
+      {
+        "label": "Technical issue",
+        "value": "Page-specific Bug Report action"
+      },
+      {
+        "label": "Private support",
+        "value": "Contact Us form or official support email"
+      },
+      {
+        "label": "Community discussion",
+        "value": "Forum page links to Discord"
+      },
+      {
+        "label": "Resolution follow-up",
+        "value": "Inbox feedback on the original bug report"
+      }
     ],
-    details: [
-      'My Profile edits user profile data such as username, email, first name, last name, city and country. It is separate from club branding.',
-      'Preferences stores notification settings and includes Developing Team purchase/status and Danger Zone actions.',
-      'Shutdown Team requires a valid session token and exact DELETE confirmation.',
-      'Contact Us currently shows a form and thank-you message, but backend submission still needs to be connected for production.',
-      'Forum is a Discord notice page. Community discussions, questions and manual help should go to Discord.',
-      'Bug report buttons should include current page/path context. Good reports include page name, team, rider, race, screenshots and reproduction steps.',
+    "details": [
+      "Start with Help and the relevant manual chapter when you are unsure how a mechanic works. The FAQ addresses common race-entry, preparation, finance, equipment and staffing problems.",
+      "For an unexpected technical behavior, use the Bug Report action from the affected page. Describe what happened, what should have happened and the steps needed to reproduce it. Add a useful screenshot when available.",
+      "For private account, billing or general support, use Contact Us. The form is connected to the server-side contact service; check the submission status rather than assuming a message was sent just because the form was opened.",
+      "For a genuine moderation concern involving a player or club, use the Report Player or Team action where available. A surprising race result alone is not proof of misconduct.",
+      "Open Forum for the official Discord community link. Use public channels for game questions and community discussion, not private account or billing details.",
+      "Check Inbox for administrator messages and bug-resolution feedback. Test a reported fix before confirming it, or reopen the existing report with details if the problem persists.",
+      "Use My Profile for login details and password recovery and Preferences for notification and development settings. A restart or shutdown is a separate destructive action and should not be used to resolve ordinary support problems."
     ],
-    tips: ['Use Contact Us for support details.', 'Use Discord for community help.', 'Never post sensitive account/payment data publicly.'],
-    relatedLinks: [
-      { label: 'My Profile', to: '/dashboard/my-profile' },
-      { label: 'Preferences', to: '/dashboard/preferences' },
-      { label: 'Contact Us', to: '/dashboard/contact-us' },
-      { label: 'Forum', to: '/dashboard/forum' },
-    ],
+    "relatedLinks": [
+      {
+        "label": "Open Contact Us",
+        "to": "/dashboard/contact-us"
+      },
+      {
+        "label": "Open Forum",
+        "to": "/dashboard/forum"
+      },
+      {
+        "label": "Open Inbox",
+        "to": "/dashboard/inbox"
+      },
+      {
+        "label": "Open Help",
+        "to": "/dashboard/help"
+      },
+      {
+        "label": "Support and bug reporting",
+        "to": "/dashboard/manual?section=contact-forum-support"
+      },
+      {
+        "label": "My Profile",
+        "to": "/dashboard/manual?section=profile-settings"
+      },
+      {
+        "label": "Preferences",
+        "to": "/dashboard/manual?section=preferences-notifications"
+      }
+    ]
   },
 
   {
@@ -1496,40 +1567,70 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "contact-forum-support",
     "category": "Support and Account",
-    "title": "Contact Us, Forum and Discord",
-    "subtitle": "Where players ask questions or report problems.",
-    "overview": "Contact Us, Forum and Discord are support/community entry points. Current Contact Us is UI-only; Forum points users to Discord.",
+    "title": "Contact Us, Bug Reports and Community Support",
+    "subtitle": "Send an actionable report and follow its resolution through the game.",
+    "overview": "Choose the support method that fits the issue. The contact form submits to a server-side service; the page-specific bug-report form records technical reports for administration. Forum links to the Discord community.",
     "facts": [
       {
-        "label": "Contact Us",
-        "value": "UI-only form in current code"
+        "label": "Contact form",
+        "value": "Name, email and message; server-side submission"
       },
       {
-        "label": "Forum",
-        "value": "Discord notice page"
+        "label": "Support email",
+        "value": "contact@propelotonmanager.com"
       },
       {
-        "label": "Discord use",
-        "value": "Community, help, manuals and questions"
+        "label": "Bug screenshot",
+        "value": "Optional image, maximum 5 MB"
+      },
+      {
+        "label": "Bug lifecycle",
+        "value": "Open → Resolved → Closed or reopened through reporter feedback"
       }
     ],
     "details": [
-      "Contact Us has name, email and message fields and shows a thank-you message after submit.",
-      "Forum explains there will not be an in-game forum on that page.",
-      "Discord is the community place for questions and manual help.",
-      "Bug reports should include page, expected behavior, actual behavior and screenshots."
+      "For private general support, open Contact Us and enter your name, a valid email address and a clear message. The current form requires at least ten characters in the message. Include the relevant account or team context without exposing passwords, payment-card information or authentication links.",
+      "Submit once and read the returned success or error status. The server-side service is designed to store a private administrative copy and deliver an email through the configured mail service. A successful submission is not a guarantee of an immediate reply. If it reports an error, follow the message or use the official support email.",
+      "For a technical problem, open the Bug Report action on the affected game page. Choose the appropriate issue type and severity, explain the problem and fill in expected result, actual result and reproduction steps. The form records page context and browser/viewport information automatically.",
+      "Add the relevant in-game date, affected club, rider, race or stage and the precise action you performed. If appropriate, attach an image up to 5 MB. Screenshots are stored for restricted administrative review; crop or redact unrelated personal information before uploading.",
+      "A useful example: on Race Preparation, Stage 2 of the named race, the stock check showed 36 missing bidons. I pressed Fast Purchase, the balance changed, but the stock check still showed 36 missing after refresh. Expected: stock updates without resetting the saved draft. Include the game date and before/after details.",
+      "Check the successful report confirmation. If the issue has already been reported, avoid creating multiple copies just to request an update. When an administrator sends a resolution in Inbox, test it and choose Issue fixed or Issue still exists. The second action records your explanation and reopens the original report.",
+      "For moderation issues, use Report Player or Team when available, select the appropriate reason and provide factual evidence. Use the technical report form for a game bug instead. Do not publicly accuse another manager based on an unexplained result.",
+      "Forum provides the official Discord invitation for public questions and community discussion. Use the game's private support channels for account access, payment concerns and sensitive reports.",
+      "Help contains the manual, FAQs and existing tutorial entry points. Use the relevant chapter first for questions about rules. If the rules and observed behavior conflict, provide a precise report rather than relying on assumptions."
     ],
     "tips": [
-      "Do not promise Contact Us backend delivery until it is wired."
+      "A reproducible report is more useful than a long complaint without dates or steps.",
+      "Confirm a fix only after retesting the original behavior."
     ],
     "relatedLinks": [
       {
-        "label": "Contact Us",
+        "label": "Open Contact Us",
         "to": "/dashboard/contact-us"
       },
       {
-        "label": "Forum",
+        "label": "Open Forum",
         "to": "/dashboard/forum"
+      },
+      {
+        "label": "Open Inbox",
+        "to": "/dashboard/inbox"
+      },
+      {
+        "label": "Inbox resolution feedback",
+        "to": "/dashboard/manual?section=inbox-deep"
+      },
+      {
+        "label": "Notification Center",
+        "to": "/dashboard/manual?section=notification-center-deep"
+      },
+      {
+        "label": "Race application FAQ",
+        "to": "/dashboard/manual?section=faq-application-blocked"
+      },
+      {
+        "label": "Finance FAQ",
+        "to": "/dashboard/manual?section=faq-money"
       }
     ]
   },
@@ -1753,98 +1854,163 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "notification-center-deep",
     "category": "Dashboard",
-    "title": "Notification Center",
-    "subtitle": "Unread/read notification management with search and categories.",
-    "overview": "The full notification center helps users handle game/admin notifications without losing important deadlines.",
+    "title": "Notification Center — Search, Read and Follow Actions",
+    "subtitle": "Find relevant alerts and understand what marking a notification read actually does.",
+    "overview": "The Notification Center separates unread alerts from previously opened or marked-read alerts. Use it to find the relevant game event and navigate to the correct task, not as a substitute for checking the task itself.",
     "facts": [
       {
-        "label": "Tabs",
+        "label": "Views",
         "value": "Unread and Read"
       },
       {
-        "label": "Tools",
-        "value": "Search, category filter, pagination, action buttons"
+        "label": "Pagination",
+        "value": "10 items per page; current interface fetches up to 500 per view"
       },
       {
-        "label": "Local fetch size",
-        "value": "Up to 500 per tab in current page"
+        "label": "Filters",
+        "value": "Search and category; advisor-specific views where available"
       }
     ],
     "details": [
-      "Notifications can be searched by title, message, type, source, preference group and created time.",
-      "Category is derived from preference group, source or type code.",
-      "Templates can add image, intro text, details, extra text and actions.",
-      "Actions can link directly to race preparation, finance, infrastructure, transfers, rider profiles or races.",
-      "Preferences can prevent some notification types from showing."
+      "Open Notifications and choose Unread or Read. The list is paginated, so check other pages if the relevant item is not immediately visible. Search and filters operate on the loaded items; absence from the current view is not proof that no event occurred.",
+      "Search by a meaningful phrase such as the race, rider, contract or warning. The current search also considers notification text, type, source, preference group and creation time. Clear the query and category if you cannot find an expected alert.",
+      "Open the item to see its complete message, details and available action links. The interface marks opened alerts read when the appropriate action succeeds. Reading an alert is separate from changing the sporting or financial state it describes.",
+      "Follow available links to Race Preparation, race details, Finance, Infrastructure, Transfers or rider profiles. Verify that the destination matches the event, stage or rider you intended. If an old alert points to a completed event, the original task may already be locked or finished.",
+      "Mark All as Read clears unread status for the applicable view. It does not complete the underlying tasks. Review urgent alerts first, especially when returning after several game days away.",
+      "Preferences and separate advisor notification settings can control displayed groups. The current implementation stores these settings locally in the browser; do not assume the same choices automatically appear on another device. Continue checking critical deadlines directly.",
+      "If you suspect a missing notification, check the actual event state and whether a filter or preference hides it. For a reproducible discrepancy, report the alert type, related event, game date and what you expected to receive."
     ],
     "tips": [
-      "Read notifications before race deadlines."
+      "Use a narrow search instead of marking every unread notification read at once.",
+      "A read alert is not proof that its required action has been completed."
     ],
     "relatedLinks": [
       {
-        "label": "Notifications",
+        "label": "Open Notifications",
         "to": "/dashboard/notifications"
+      },
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Important notification examples",
+        "to": "/dashboard/manual?section=notification-examples"
+      },
+      {
+        "label": "Inbox",
+        "to": "/dashboard/manual?section=inbox-deep"
+      },
+      {
+        "label": "Game time",
+        "to": "/dashboard/manual?section=game-time"
       }
     ]
   },
   {
     "id": "notification-examples",
     "category": "Dashboard",
-    "title": "Important Notification Examples",
-    "subtitle": "Events users should not ignore.",
-    "overview": "Notifications can represent important state changes across race preparation, finance, infrastructure, transfers, developing team and sponsors.",
+    "title": "Important Notifications — How to Respond",
+    "subtitle": "Recognize urgent warnings and identify the correct management action.",
+    "overview": "Notifications can describe a deadline, warning, completed job, financial transaction or request for your decision. The correct response depends on the underlying event rather than the notification title alone.",
     "facts": [
       {
-        "label": "Examples",
-        "value": "Race plan reminders, stage plan reminders, developing window, emergency loan, facility complete, rider release, sponsor objective"
+        "label": "High priority",
+        "value": "Race deadlines, national duty, financial shortfalls, unavailable riders"
+      },
+      {
+        "label": "Review soon",
+        "value": "Contract decisions, sponsor objectives, movement windows, scout reports and completed jobs"
       }
     ],
     "details": [
-      "Race preparation notifications warn when plans or stage plans need action.",
-      "Developing-team window notifications tell users when movement is possible.",
-      "Infrastructure completion notifications tell users that a facility/asset is ready.",
-      "Emergency loan notifications mean the club could not cover a mandatory cost.",
-      "Rider release notifications link to rider profile or free-agent market.",
-      "Sponsor objective notifications can link to calendar or target race."
+      "Race application or Race Plan reminders: open the linked race, check the current registration or preparation status and submit the required action before the displayed deadline. An application, accepted entry and submitted plan are separate states.",
+      "Stage Plan reminders: open the exact stage, check the saved lineup, roles, stock and readiness. Save the permitted edits before its lock. Fast Purchase can replenish missing supplies without saving the draft for you.",
+      "Health or fatigue alerts: inspect the rider's current condition and availability, review workload and decide whether to rest or replace the rider. Do not ignore a genuine eligibility restriction just because a rider has strong attributes.",
+      "National invitations and duty: check the response deadline, competition and potential club-race conflicts. Accept or decline through the specified action; the decision can affect participation, availability and morale.",
+      "Emergency debt or tax alerts: open Finance and the emergency debt summary. Identify the actual transaction, repayment date and mandatory obligations. A rescue credit is not profit or additional discretionary budget.",
+      "Contract, transfer and scouting alerts: check the current offer, expiry, report and relevant costs. Do not confuse an offer or completed scout report with a signed rider contract.",
+      "Developing Team and Youth Academy notices: check the access or renewal status, Coin requirements and any movement or graduation deadlines. Do not assume a reminder itself extends access or reserves a senior roster place.",
+      "Infrastructure and equipment completion notices: verify that the facility level, delivery or repair is actually complete and the item is available before assigning it to an event.",
+      "Sponsor objective notifications: check the required result, relevant event, achieved status and actual payout. Use the linked calendar or race when planning an objective; only received money is available to spend.",
+      "An administrator's bug-resolution message belongs in Inbox. Test the reported issue and provide the requested feedback there rather than treating a system alert as a confirmation of the fix."
     ],
     "tips": [
-      "Treat finance/deadline notifications as high priority."
+      "Read the date, event and requested action before clicking through.",
+      "When an alert and the linked page disagree, capture both for support."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Notifications",
+        "to": "/dashboard/notifications"
+      },
+      {
+        "label": "Race preparation",
+        "to": "/dashboard/manual?section=race-preparation"
+      },
+      {
+        "label": "Emergency loans",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      },
+      {
+        "label": "National competitions",
+        "to": "/dashboard/manual?section=national-ranking-championships"
+      },
+      {
+        "label": "Sponsor objectives",
+        "to": "/dashboard/manual?section=sponsor-objectives-deep"
+      },
+      {
+        "label": "Support",
+        "to": "/dashboard/manual?section=contact-forum-support"
+      }
     ]
   },
   {
     "id": "inbox-deep",
     "category": "Dashboard",
-    "title": "Inbox",
-    "subtitle": "Direct and admin conversations.",
-    "overview": "Inbox is for conversations, unlike notifications which are system/game alerts.",
+    "title": "Inbox — Messages and Bug-Resolution Feedback",
+    "subtitle": "Read conversations, reply where permitted and confirm whether a reported issue is fixed.",
+    "overview": "Inbox is the private conversation area. Direct messages and administrator conversations have their own reply permissions. A bug-resolution message can include a dedicated feedback action connected to the original report.",
     "facts": [
       {
         "label": "Conversation types",
-        "value": "Direct and admin direct"
+        "value": "Direct and administrator direct"
       },
       {
-        "label": "Read logic",
+        "label": "Read status",
         "value": "Opening a thread marks it read"
       },
       {
-        "label": "Compose target",
-        "value": "Can be initialized from sessionStorage"
+        "label": "Resolution feedback",
+        "value": "Issue fixed closes the report; Issue still exists reopens it"
       }
     ],
     "details": [
-      "The thread list shows display name, subject, preview, last message time and unread count.",
-      "Search filters threads by name, subject and preview.",
-      "Messages are loaded by conversation id and then marked read.",
-      "If the user opens compose to an existing direct contact, the existing conversation is reused.",
-      "Some conversations cannot be replied to depending on can_reply."
+      "Open Inbox and choose a conversation. The thread list shows the display name, subject, latest message preview, last activity and unread count. Search by a relevant name, subject or preview text.",
+      "Read the conversation and check whether replies are enabled. Use the existing thread when replying. Opening a direct-message action for a contact with an existing thread can reuse that conversation.",
+      "An administrator may send an in-game message with the subject Bug report resolved, followed by the affected page. This is a proposed resolution awaiting your feedback, not necessarily a final confirmation from you. Previously archived administrator conversations can be reopened for delivery.",
+      "Test the original issue again in the relevant page. If the problem no longer occurs, choose Issue fixed. The feedback action records your confirmation and changes the report to Closed.",
+      "If the problem still occurs, choose Issue still exists, describe what remains wrong and use Send reply and reopen report. The description must contain 1–4000 characters. Include the current game date and reproduction steps where helpful. This reopens the original report for investigation rather than requiring a duplicate report.",
+      "The feedback is recorded against that resolution message. Once submitted, the same feedback action cannot be changed through repeated clicks. A reopened report can receive another resolution message after further work, with a new opportunity to confirm the result.",
+      "If the feedback controls fail to load or submission returns an error, refresh and check whether the response was actually recorded. If necessary, contact support with the original report context. Do not claim a fix you have not tested."
     ],
     "tips": [
-      "Use Inbox for conversations, Notifications for game events."
+      "Use the dedicated feedback buttons when they are present, rather than only sending an ordinary reply.",
+      "Keep the discussion factual and avoid sharing personal or payment credentials."
     ],
     "relatedLinks": [
       {
-        "label": "Inbox",
+        "label": "Open Inbox",
         "to": "/dashboard/inbox"
+      },
+      {
+        "label": "Reporting an issue",
+        "to": "/dashboard/manual?section=contact-forum-support"
+      },
+      {
+        "label": "Notifications",
+        "to": "/dashboard/manual?section=notification-center-deep"
       }
     ]
   },
@@ -4045,6 +4211,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Calendar",
         "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
@@ -4065,6 +4235,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Race Preparation",
         "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
@@ -4099,6 +4273,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Race results and replay",
         "to": "/dashboard/manual?section=replay-results-deep"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
@@ -4132,6 +4310,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Finance health",
         "to": "/dashboard/manual?section=finance-health-deep"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
@@ -4162,6 +4344,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Fast Purchase and supplies",
         "to": "/dashboard/manual?section=race-supplies-deep"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
@@ -4185,6 +4371,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Infrastructure",
         "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Report a reproducible problem",
+        "to": "/dashboard/manual?section=contact-forum-support"
       }
     ]
   },
