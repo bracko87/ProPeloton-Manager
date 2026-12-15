@@ -1,0 +1,68 @@
+name: POL manual Netlify handoff (build and read-only checks)
+on:
+  push:
+    branches: ['docs/pol-release-handoff-20261215']
+    paths: ['.github/workflows/pol-manual-netlify-handoff.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 18ce667ed2ff282af92c9e24dcf4ae63043aed4a
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Execute exact Netlify production build command without deploying
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, subprocess, tomllib
+          with open('netlify.toml','rb') as f:
+              config=tomllib.load(f)
+          env=dict(os.environ)
+          env.update(config['context']['production']['environment'])
+          subprocess.run(config['build']['command'],shell=True,executable='/bin/bash',env=env,check=True)
+          assert os.path.isfile('dist/index.html')
+          print('NETLIFY_BUILD_READY: exact candidate, production flags, static page checks passed')
+          PY
+      - name: Archive static build for inspection only
+        uses: actions/upload-artifact@v4
+        with:
+          name: pol-18ce667-netlify-static-inspection
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
+  read-only-netlify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+    steps:
+      - name: Inspect current linked production site and publishing lock without mutation
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${NETLIFY_AUTH_TOKEN:-}" ]; then
+            echo "NETLIFY_READ_ONLY_BLOCKED: credential missing"
+            exit 1
+          fi
+          TARGET="${NETLIFY_SITE_ID:-propelotonmanager.com}"
+          curl --fail --silent --show-error --max-time 25 -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$TARGET" -o "$RUNNER_TEMP/netlify-site.json"
+          python3 - <<'PY'
+          import json,os,urllib.parse
+          with open(os.environ['RUNNER_TEMP']+'/netlify-site.json') as f:
+              s=json.load(f)
+          assert s.get('custom_domain') in ('propelotonmanager.com','www.propelotonmanager.com'), 'Site identity mismatch'
+          b=s.get('build_settings') or {}
+          repo=str(b.get('repo_url','')).lower().replace('git@github.com:','github.com/').removesuffix('.git')
+          assert 'github.com/bracko87/propeloton-manager' in repo and b.get('repo_branch')=='main','Repository mismatch'
+          d=s.get('published_deploy') or {}
+          print('NETLIFY_READ_ONLY_STATE',json.dumps({'site_name':s.get('name'),'published_id':d.get('id'),'published_commit':d.get('commit_ref'),'published_locked':d.get('locked'),'site_locked':s.get('locked'),'stop_builds':b.get('stop_builds'),'branch':b.get('repo_branch')}))
+          PY
