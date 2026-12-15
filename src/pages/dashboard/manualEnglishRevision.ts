@@ -215,13 +215,13 @@ export const revisedManualSections: ManualSection[] = [
       { label: 'Logo max size', value: '0.5 MB' },
       { label: 'Jersey formats', value: 'JPG, PNG, WEBP' },
       { label: 'Jersey max size', value: '1 MB and 512 × 512 px or smaller' },
-      { label: 'Logo storage', value: 'Uploaded logos are converted to PNG and stored in club-logos' },
+      { label: 'Logo storage', value: 'Uploaded logos are converted to PNG' },
     ],
     details: [
-      'Customize Team persists branding through backend functions, not only local UI state. This is important because sponsor naming-rights can lock the name or affect the display name.',
-      'Logo uploads are validated for type and file size, converted to PNG in-browser and stored in the club-logos bucket.',
+      'Save your changes in Customize Team. A sponsor naming-rights agreement can restrict edits to the club name or change the name displayed during the season.',
+      'Choose a supported image format and keep the file within the size limit. The game converts uploaded logos to PNG.',
       'Removing a logo restores a generated base logo instead of leaving the club without a logo. The base logo uses the team colors.',
-      'The jersey system stores a home kit in team_kits. It can use generic pool jerseys, generic fallback, image URLs or uploaded images depending on the selected mode.',
+      'Choose a home jersey from the available designs, or use an image URL or upload when the selected option supports it. A default jersey is available if you have no custom kit.',
       'A naming-rights sponsor usually pays more, but temporarily changes the displayed team name during the season. The original name returns at the beginning of the next season.',
     ],
     tips: ['Use clear logos that still work at small sizes.', 'Do not accept naming rights only for money; understand the identity effect.'],
@@ -1469,7 +1469,7 @@ export const revisedManualSections: ManualSection[] = [
       "Daily completion is based on the UTC calendar day, not the in-game calendar. The current challenge uses six required provider completions; duplicate completions for the same day do not create extra daily progress. Follow the displayed provider availability, countdown and confirmation status.",
       "A seven-day cycle credits 3 Coins on day 2, 3 on day 4 and 4 on day 7, for 10 Coins total. Completed rewards already credited remain in the wallet; missing a day interrupts the streak and can remove unearned pending progress. The weekly cycle restarts after completion.",
       "The thirty-consecutive-day challenge awards 45 Coins in total across its milestones and completion, not an additional 45 on top of the weekly milestone credits, and a 10-day limited Premium voucher. The server may queue redemption while paid access is active. Limited Premium does not automatically satisfy paid-Premium development requirements.",
-      "OnlineSportManagers is an optional rating, separate from the rewarded daily challenge. Its confirmation has a five-real-day interval under the repository rule and earns no challenge Coins or Premium. Other community links without verification are also not guaranteed reward sources.",
+      "OnlineSportManagers is an optional rating, separate from the rewarded daily challenge. Its confirmation has a five-real-day interval and earns no challenge Coins or Premium. Other community links without verification are also not guaranteed reward sources.",
       "After a successful milestone, check the reward confirmation and the Coin ledger. If confirmation is pending, reopen or refresh the panel; the server restores eligible pending intents. Do not repeatedly claim or pretend to have voted. If a site is unavailable, follow the displayed status and contact support if required."
     ],
     "tips": [
@@ -2192,7 +2192,7 @@ export const revisedManualSections: ManualSection[] = [
       "Example: your best climber is Very Tired after a stage race and has an important mountain event soon. A rest day or recovery plan may offer more immediate value than another hard climbing session. If the rider has a medical restriction, follow that restriction first."
     ],
     "tips": [
-      "Use Day Off, Recovery focus or Recovery intensity for planned rest. If a rider's medical status or fatigue is still poor, reassess after processing instead of assuming a fixed number of rest days is sufficient."
+      "Choose Day Off or Recovery focus when a rider needs rest. If you select Recovery intensity with another focus, check the actual processed activity; do not assume the selected intensity alone guarantees rest. Reassess the rider's health and fatigue before returning to demanding training."
     ],
     "relatedLinks": [
       {
@@ -2456,13 +2456,13 @@ export const revisedManualSections: ManualSection[] = [
       "Climbing prioritizes Climbing, with supporting development in Endurance, Recovery and Resistance. It suits riders targeting hills and mountains. A climber still needs to arrive fresh for important climbs.",
       "Flat concentrates on flat-road ability and supports skills such as Sprint and Endurance. Consider it for flat-race specialists, helpers and riders expected to work on the front.",
       "Time Trial prioritizes Time Trial, supported by Endurance and Resistance. It is useful when developing a rider for efforts against the clock. It does not replace climbing preparation for a hilly time trial.",
-      "Endurance prioritizes Endurance, with supporting development in Resistance, Flat, Time Trial and other skills. It suits riders preparing for long stages and sustained efforts.",
-      "Resistance prioritizes Resistance, with related development in Endurance and other physical skills. Use it for riders who need to cope with demanding efforts over time.",
-      "Race IQ prioritizes tactical awareness and also supports Teamwork and other skills. It can suit riders expected to make decisions in changing race situations.",
-      "Teamwork prioritizes coordinated riding, with supporting development in Race IQ, Endurance and Flat. It is useful for helpers and riders working toward a common team objective.",
+      "Endurance is intended for riders preparing for long stages and sustained efforts. Check recorded development to see whether the session is concentrating gains in Endurance; specialist gain allocation may depend on the training version in use.",
+      "Resistance is intended for riders who need to sustain demanding efforts. Check recorded development rather than assuming every session increases Resistance more than other skills.",
+      "Race IQ targets tactical awareness. Consider it for riders who must respond to changing race situations, and check their recorded skill progress over time.",
+      "Teamwork targets coordinated riding. It is a useful focus for helpers working toward a shared team objective; check actual recorded development for the distribution of gains.",
       "Recovery focus is for reducing workload and allowing fatigue recovery, not for earning skill gains. Day Off is a full rest choice: it produces no skill development or training staff boost and gives the rider a chance to recover.",
       "Light is a less demanding skill-building session. It can suit riders returning to normal training or preparing for an approaching race, provided they are healthy enough to train. Normal is a reasonable starting intensity for ordinary development when the rider has enough time to recover. Hard can produce more development but creates more workload and greater risk; reserve it for suitable riders with room for recovery.",
-      "Recovery intensity takes priority over the selected training focus. For example, Sprint with Recovery intensity is a recovery session, not a sprint workout. It adds no training fatigue and earns no skill development. Day Off remains the dedicated full-rest choice.",
+      "Recovery intensity is intended to make a session restorative rather than a skill-building workout, even when another focus such as Sprint is selected. Until the corrected training behavior is confirmed in the live game, choose Day Off or Recovery focus when rest is essential and check the recorded activity after processing.",
       "Plan the next several game days, not only today. A healthy rider with no immediate races may have room for a demanding session. A Very Tired rider with a race approaching should usually recover first. Compare their actual condition again after daily processing.",
       "Example: a sprinter with no races for several days might use Sprint training while a climber who has just finished a tour takes Day Off. You can use different plans on the same day instead of forcing the entire squad to train equally."
     ],
@@ -2906,7 +2906,7 @@ export const revisedManualSections: ManualSection[] = [
     "facts": [
       {
         "label": "Facility construction",
-        "value": "Up to 2 active facility upgrade jobs under the repository capacity guard"
+        "value": "Up to 2 active facility upgrade jobs"
       },
       {
         "label": "Timing",
@@ -2919,7 +2919,7 @@ export const revisedManualSections: ManualSection[] = [
     ],
     "details": [
       "Open a facility's details and compare the current level with the next level. Check the prerequisite, price, duration, benefit and monthly maintenance. A facility cannot be upgraded beyond its configured maximum or have a second pending upgrade for the same building.",
-      "Check the construction slots indicator. The repository capacity guard limits simultaneous pending facility upgrades to two; follow the current available-slot display. Vehicle delivery slots are a separate garage capacity system.",
+      "Check the construction slots indicator: up to two facility upgrade jobs can be pending at once. Vehicle deliveries use separate garage capacity.",
       "Start Build or Upgrade only when the club can afford it. The construction cost is charged through Finance when the job starts. The completion date is measured in game time; use the in-game clock rather than real-world days.",
       "While a job is pending, check its target level and completion date in the job list. Do not plan on the next level's staff unlocks or bonuses before the building is completed. Check the new level and applicable staff capacity afterwards.",
       "Facility upkeep continues beyond the original build cost. The specialist facility maintenance process charges completed buildings at the start of the in-game month. For example, a completed Sprint Performance Circuit adds 4,000 monthly upkeep under the configured values. Allow for all built facilities in your reserve.",
@@ -3106,7 +3106,7 @@ export const revisedManualSections: ManualSection[] = [
       "Climber Support: use on mountain or demanding uphill stages when you have a strong climber or GC contender. Avoid setting a hard mountain objective for riders who lack climbing ability or freshness.",
       "Flat stages favor sprint and pace specialists; hilly stages can reward acceleration and climbing; mountain stages reward climbing and endurance. Cobbles and time trials require suitable rider skills and equipment.",
       "Check where intermediate sprints and KOM gates occur. A rider ahead of the peloton may reach a gate first; a point contest in the peloton does not automatically award the highest available points.",
-      "Fight for Sprint Points and Fight for KOM Points appear in the interface, but the reviewed command mapping sends these choices as Follow Stage Role to the current engine. Do not rely on these options alone to force a point contest; use suitable roles, terrain and race objectives. The exact live point-award behavior requires further verification."
+      "Fight for Sprint Points and Fight for KOM Points are available planning instructions. Their current mapping follows the rider's stage role rather than forcing a separate points sprint. Give the rider a suitable role and position for the intermediate gate. Do not assume the instruction guarantees an attack or an award of points."
     ]
   },
   {
@@ -3120,10 +3120,10 @@ export const revisedManualSections: ManualSection[] = [
       "Read elapsed times and gaps relative to the relevant leader. Riders may share an official group time; finishing position and time gap are not identical measures. Use the published result rather than estimating time from replay animation.",
       "General Classification (GC) ranks eligible riders by cumulative official time, including applicable adjustments such as time bonuses when the race uses them. A stage winner is not necessarily the GC leader.",
       "Points classification accumulates the applicable sprint and finish points under the event's scoring rules. A rider can collect useful points without winning a stage.",
-      "Mountain classification accumulates KOM points at designated climbs under the race's rules. Check actual point results and crossing order; riders already ahead can take points before the peloton arrives. The reviewed point-command limitations are explained in the tactics chapter.",
+      "Mountain classification accumulates KOM points at designated climbs under the race's rules. Check actual point results and crossing order; riders already ahead can take points before the peloton arrives. See Terrain, Team Tactics and Points Objectives for the limitations of points instructions.",
       "Young classification compares eligible young riders according to the event's rules. Team classification compares eligible teams using the event's team scoring rules. Do not assume every race offers all five classifications.",
       "Distinguish finished riders from DNS, DNF and other recorded non-finishing statuses. Check the full standings and any recorded reason before judging a missing rider's result.",
-      "Replay availability depends on stage state and access. The reviewed interface allows participating teams to view their own race replay independently of Premium; Premium or a coin unlock may provide access to other world races. Wait for the replay to become available and check the displayed access offer before paying.",
+      "Replay availability depends on stage state and access. Your own team's race replay is intended to be available whether you are a Free or Premium manager. Premium or a Coin unlock can provide access to other world races. If an available replay of your own team's race asks you to pay, report the race and stage before purchasing an unlock.",
       "Use the replay timeline, group positions, time gaps and commentary to see where an attack, chase, climb, mechanical incident or other event changed the race. Replay checkpoints summarize the official calculation, not every moment of a rider's movement.",
       "If a replay is unavailable or appears inconsistent with the official result, note the race, stage and displayed message. A weather-cancelled stage may have no replay or result. Do not purchase access again just to troubleshoot a missing replay.",
       "After a multi-day stage, review the cumulative standings and squad condition before editing the next unlocked Stage Plan. Protect a valuable GC position, adjust point objectives or give tired helpers a less demanding job as appropriate."
@@ -3193,7 +3193,7 @@ export const revisedManualSections: ManualSection[] = [
       },
       {
         "label": "No passive race-speed bonus",
-        "value": "Sport Director, Head Coach and Scout Analyst do not receive an invented flat performance bonus"
+        "value": "Sport Director, Head Coach and Scout Analyst have no separate flat race-speed bonus"
       }
     ],
     "details": [
@@ -3349,7 +3349,7 @@ export const revisedManualSections: ManualSection[] = [
       "Attack: attempt to create a gap during an eligible phase. Choose terrain and a rider suited to the move; repeated attacks can leave the rider without energy for the finish.",
       "Join Breakaway: attempt to follow or bridge to a move. Use a suitable endurance rider when the team benefits from being represented ahead; success is not guaranteed.",
       "Avoid Risks: favors safety over aggressive moves and point contests. Useful for tired riders or when protecting a valuable finish; it does not eliminate incident risk.",
-      "In the final phase, Sprint Train Rider helps maintain pace and position, Lead-out Rider supports the final launch, and Final Sprint targets the finish when a sprint is available. Preserve the sprinter earlier; the reviewed mapping sends both train and lead-out instructions to the lead-out command.",
+      "In the final phase, Sprint Train Rider helps maintain pace and position, Lead-out Rider supports the final launch, and Final Sprint targets the finish when a sprint is available. Preserve the sprinter earlier; both train and lead-out instructions currently use the same lead-out action.",
       "Fight for Sprint Points and Fight for KOM Points are visible phase choices, but their current command mapping uses a neutral fallback. Do not interpret the labels as guaranteed direct control over point awards.",
       "For time trials, choose Balanced Pace for a safe even effort, Fast Start for suitable short efforts, Negative Split for controlled early pacing and a stronger finish, or All-out Time Trial when the risk of exhaustion is acceptable.",
       "Individual time-trial pacing options include Follow Team Plan, Controlled, Steady, Hard and Maximum Effort. Higher effort trades energy and fatigue for speed; avoid maximum effort throughout a long time trial with a weak or tired rider.",
@@ -3386,8 +3386,8 @@ export const revisedManualSections: ManualSection[] = [
       "Continental Europe and America feed the ProTeam West pathway. Continental Asia, Africa and Oceania feed ProTeam East. Geography determines the applicable pathway, not the manager's choice of ranking filter.",
       "The four European Amateur divisions are Western Europe, Central Europe, Southern & Balkan Europe and Northern & Eastern Europe. They feed Continental Europe.",
       "North America and South America feed Continental America. West & North Africa and Central & South Africa feed Continental Africa.",
-      "West & Central Asia, South Asia and East & Southeast Asia feed Continental Asia. Amateur Oceania feeds Continental Oceania. Amateur regions have no fixed upper capacity in the frontend competition constants.",
-      "The club's country determines its geographic division mapping when applicable. Read the actual competition on the club profile after a transition; the backend also performs structural balancing and inactive-club processing.",
+      "West & Central Asia, South Asia and East & Southeast Asia feed Continental Asia. Amateur Oceania feeds Continental Oceania. Amateur regions have no fixed upper capacity in the published competition structure.",
+      "The club's country determines its geographic division mapping when applicable. Read the actual competition on the club profile after a transition; season transitions also account for division balancing and inactive clubs.",
       "A Developing Team competes separately from its parent club, subject to its own sporting eligibility and a Continental maximum tier in the transition rules. Its points and promotion are not senior club points or a means of moving the parent team up.",
       "The U16 Youth Academy has its own World, Continental West/East and Regional competition structure. National Association teams also compete separately and technical national-team identities are excluded from normal club promotion and senior rankings."
     ],
@@ -3455,9 +3455,9 @@ export const revisedManualSections: ManualSection[] = [
       "Each Continental division winner has a direct promotion place. Positions two to four enter the relevant Pro playoff pool. Continental Europe and America feed Pro West, with three additional playoff places in the configured structure. Continental Asia, Africa and Oceania feed Pro East, with two additional playoff places.",
       "Continental Europe and Asia show six relegation places each; America and Africa five each; Oceania three. Relegated clubs move toward the geographically appropriate Amateur competition, subject to the official transition and structural balance.",
       "For Amateur Europe, the four division champions move directly upward and ranks two and three from each division form the playoff pool for two further places. For America and Africa, two champions move directly and ranks two through four form a pool for three further places in each region. Asia has three direct champions and three further playoff places. Amateur Oceania has three direct places and no promotion playoff.",
-      "The frontend preview builds playoff comparison tables from eligible teams' points; the official backend transition determines actual promotions. Do not assume a playoff requires manually entering a special race or that every blue row is promoted. Consult the final movement outcome and current season rules.",
+      "The playoff comparison table uses eligible teams' points to show possible promotions. The official season transition determines the final movement. Do not assume a playoff requires manually entering a special race or that every blue row is promoted. Consult the final movement outcome and current season rules.",
       "Final standings consider active status, international points and the tie-break order. For example, an active club with zero points still ranks above an inactive club; two active teams tied on points are compared by completed races before reputation. Check the actual rank rather than calculating promotion from points alone.",
-      "At season rollover the backend archives the source standings, processes sporting movements, inactive clubs and structural balancing, then resets current-season club points. Historical achievements and race results are distinct from the fresh season standings. A projected division movement can change through eligibility or balancing checks.",
+      "At season rollover the game archives the previous standings, processes promotion and relegation, inactive clubs and division balancing, then resets current-season club points. Historical achievements and race results are distinct from the fresh season standings. A projected division movement can change through eligibility or balancing checks.",
       "Season transition also processes contracts, retirements, sponsors, race calendar, development teams, youth and national competitions, and financial/reward rules. Review the new squad, contract expiries, sponsors, balance, calendar and confirmed competition before planning races in the new season.",
       "Promotion is not the same as restarting your team. Do not assume that normal promotion automatically grants new starter cash, higher rider skills or a replacement squad. The special guest-conversion placement process is separate from sporting promotion.",
       "If you are near the promotion or relegation boundary, target suitable scoring opportunities while maintaining fitness and a sustainable budget. A race application or an unfinished race is not a confirmed points award. Wait for finalized results and the official standings."
@@ -3926,7 +3926,7 @@ export const revisedManualSections: ManualSection[] = [
       }
     ],
     "details": [
-      "Open Finance > Tax to review the current in-game month, taxable gross income, expected tax, withholding and adjustment. The screen displays a standard 15% rate. The backend calculates expected tax using the configured rate for each taxable transaction type, rounding each transaction before summing.",
+      "Open Finance > Tax to review the current in-game month, taxable gross income, expected tax, withholding and adjustment. The screen displays a standard 15% rate. Expected tax is calculated at the applicable rate for each taxable transaction, rounded individually before the amounts are added together.",
       "Sponsor payments and race prizes can be taxable. Emergency loan cash is borrowing rather than ordinary earnings; do not assume every incoming payment is taxable. Use the Tax tab and actual statement for the applicable treatment of a particular transaction.",
       "Withholding deducts tax on qualifying income during the month. For example, an illustrative 20,000 taxable payment at 15% produces 3,000 tax and 17,000 cash after withholding, before other expenses or adjustments. Gross income and withholding are separate entries.",
       "The monthly audit compares total expected tax for the game month with tax already withheld. It attributes withholding to the source income's game date. If the amounts match, the audit is OK; no further correction is necessary.",
@@ -4202,7 +4202,7 @@ export const revisedManualSections: ManualSection[] = [
     "overview": "A missing or disabled application action does not necessarily mean a technical problem.",
     "details": [
       "Check the in-game date and the race's application status. A race can be scheduled in the future but already closed for applications.",
-      "Check your club's eligibility and the race category. National championships, World Road Championship events and national-association selections use separate pipelines and may be watch-only for your club.",
+      "Check your club's eligibility and the race category. National championships, World Road Championship events and national-association selections have separate entry rules and may be watch-only for your club.",
       "Check whether the club has already applied or been accepted. Do not submit a second application while an existing entry is active.",
       "An active, completed, archived or cancelled race is not open to ordinary new entries. If a previous application was withdrawn, reapplying still depends on the available action and server eligibility.",
       "If the application preview or confirmation returns a restriction, read the message and resolve that condition. If the displayed dates and status appear inconsistent, report the race and game date rather than repeatedly submitting."
@@ -4414,7 +4414,7 @@ export const revisedManualSections: ManualSection[] = [
       "The organizer provides standardized race support; normal club entry, travel and operational costs do not apply. This is not a way to earn ordinary club sponsor-objective credit: national and individual-only events are excluded from club sponsorship targets. Standardized support does not reset real rider fitness or guarantee a result.",
       "Check the qualification result, final start list and official final result as the edition progresses. Winning the final earns the National Champion title. The National Champion and the season's National Ranking leader are separate achievements, and the historical winner can be reviewed in the championship history.",
       "The World Road Championship Grand Finale is another individual competition that can invite eligible National Champions. Follow its expected field and invitation rather than assuming every national winner has a confirmed start. The invitation has its own acceptance decision and duty window; refusal can carry a different morale penalty. Health and availability checks still apply.",
-      "The World Road Championship uses organizer-covered race operations and awards the individual world title. It does not replace the national ranking or the team-based World Nations competition. Where National Duty displays a Stage Plan deadline, respect the actual lock time; the national Stage Plan rule in the repository is three in-game hours before stage start.",
+      "The World Road Championship uses organizer-covered race operations and awards the individual world title. It does not replace the national ranking or the team-based World Nations competition. Where National Duty displays a Stage Plan deadline, respect the actual lock time; the national Stage Plan normally locks three in-game hours before stage start.",
       "Practical routine: check notifications, answer invitations, protect the rider's calendar, prepare the allowed controls, then review official results and any next-stage invitation. If a race or duty appears inconsistent, record the country, rider, edition and game date for support; do not make a duplicate registration."
     ],
     "tips": [
@@ -4470,7 +4470,7 @@ export const revisedManualSections: ManualSection[] = [
       },
       {
         "label": "Call-up window",
-        "value": "Invitations open 14 in-game days before the target event under the repository rule"
+        "value": "Invitations open 14 in-game days before the target event"
       },
       {
         "label": "World Nations format",
@@ -4486,10 +4486,10 @@ export const revisedManualSections: ManualSection[] = [
       "The active National Coach has coach-only squad, lineup and strategy permissions. Election timing and the coach term are displayed; a vacancy or resignation can trigger a replacement election. Becoming coach does not automatically reserve a squad place for one of the coach's own riders. Members can follow progress without having sporting edit permissions.",
       "Association branding can include a national logo and jersey with the flag as the fallback identity. The national-team kit applies to Association competition, not automatically to individual National Championships. Review the current branding controls and permissions.",
       "World Nations entry and group formation are handled by the system for eligible Associations. No ordinary club race application is needed. The field is determined at the relevant season lock. Associations activating later may have to wait for the next eligible cycle. Season 1 has a special launch/field-lock schedule; use the current edition rather than applying those historical dates to all seasons.",
-      "The tournament may use qualification groups and a World Final according to the eligible field. The repository group structure targets up to 16 finalists; the actual round, group size and advancement count are displayed on World Nations. A new qualifying round or final can open a fresh squad-selection cycle.",
+      "The tournament may use qualification groups and a World Final according to the eligible field. The group structure targets up to 16 finalists; World Nations displays the actual round, group size and number advancing. A new qualifying round or final can open a fresh squad-selection cycle.",
       "A group host supplies three suitable routes from its country: Team Time Trial, Flat Road Race and Hilly/Mountain Road Race. Host assignment is a presentation and logistical role, not an automatic performance bonus. Check the event and host details before planning; scheduling aims to avoid conflicting national duties.",
       "As National Coach, open Squad and choose ten eligible riders for the next competition cycle. Compare nationality, role, ranking, age, health, fatigue, core skills and race schedule. Selection scores and discipline-specific sub-scores are planning comparisons, not hidden engine bonuses. Build for all three disciplines, not only the road finish.",
-      "A saved provisional squad is a draft and does not send call-ups. Invitations open 14 in-game days before the target event under the current repository invitation-window rule. When the window opens, lock the ten riders to send invitations to their responsible clubs. Check the displayed response and final-confirmation dates.",
+      "A saved provisional squad is a draft and does not send call-ups. Invitations open 14 in-game days before the target event. When the window opens, lock the ten riders to send invitations to their responsible clubs. Check the displayed response and final-confirmation dates.",
       "Club managers respond to national call-ups by the stated deadline. No response becomes automatic acceptance under the squad rules. Explicit declines open only those places for replacement; accepted and pending riders remain fixed. Replace declined places, send new invitations as permitted, then confirm the final ten after all ten places are accepted or auto-accepted.",
       "Select exactly seven of the confirmed ten for each race day. A confirmed ten-rider squad is not yet a race start list. Read the permitted lineup-change limit when rotating riders between days. The national lineup rule locks selection three in-game days before the event; use the actual deadline on the page and submit before it closes.",
       "Check the event lineup and actual start list after submission. Health and rider-availability validation still apply before participant synchronization; a confirmed lineup may wait for the required riders to become available. Do not assume a missing start-list rider is solved by creating another selection. Review the status, duty and availability.",
@@ -4748,7 +4748,7 @@ export const revisedManualSections: ManualSection[] = [
     ],
     "details": [
       "Open the graduation decisions when a rider becomes eligible at age 16. Review their profile and assessment, the current status of your Developing Team and its free roster places before making a decision.",
-      "Move to Developing Team creates the professional rider and places them in your active U23 team if there is space. The backend requires an active Developing Team for the current season and a free place within its ten-rider capacity. Graduation also creates a professional contract and salary commitment.",
+      "Move to Developing Team creates the professional rider and places them in your active U23 team if there is space. You need an active Developing Team for the current season and a free place within its ten-rider capacity. Graduation also creates a professional contract and salary commitment.",
       "Choose 30-day Youth Graduate pathway if you need more time to arrange the next step. This temporary route provides thirty in-game days to complete the Developing Team move. It is not a permanent extension to the youth roster or a guarantee of later placement.",
       "If the pathway expires without a completed move, the rider becomes a professional Free Agent. Release to Free Agents is also an explicit option when you decide not to retain the rider. Do not expect automatic transfer into the First Squad.",
       "Paid Premium expiration normally makes academy management read-only. For an already renewed season, graduation decisions can still be made during the normal January, April, July and October movement windows, on days 1–14. Check your access and the graduation deadline rather than assuming the grace period lasts indefinitely.",
