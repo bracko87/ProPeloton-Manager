@@ -5,7 +5,6 @@
 // PGPASSWORD; do not put production credentials in this environment.
 import { readFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
-import { fileURLToPath } from 'node:url'
 
 const files = [
   'runtime-policy-candidate.sql',
@@ -44,6 +43,19 @@ BEGIN
  IF (SELECT count(*) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
        WHERE n.nspname IN ('public','private','finance') AND c.relkind IN ('r','p','v','m')) < 500 THEN
    RAISE EXCEPTION 'Incomplete baseline schema; refusing partial rehearsal';
+ END IF;
+ -- The rehearsal must be schema-only, not a clone containing customer rows.
+ IF inet_server_addr() IS DISTINCT FROM inet '127.0.0.1' AND inet_server_addr() IS DISTINCT FROM inet '::1' THEN
+   RAISE EXCEPTION 'Rehearsal server must be local';
+ END IF;
+ IF EXISTS(SELECT 1 FROM public.clubs LIMIT 1) OR EXISTS(SELECT 1 FROM public.races LIMIT 1) THEN
+   RAISE EXCEPTION 'Rehearsal baseline must not contain club or race records; restore schema only';
+ END IF;
+ IF to_regclass('auth.users') IS NULL THEN
+   RAISE EXCEPTION 'Full Supabase auth schema must be present';
+ END IF;
+ IF EXISTS(SELECT 1 FROM auth.users LIMIT 1) THEN
+   RAISE EXCEPTION 'Rehearsal baseline must not contain user accounts';
  END IF;
  IF to_regclass('private.registration_v2_rollout') IS NOT NULL THEN
    RAISE EXCEPTION 'Use a freshly restored disposable database';
