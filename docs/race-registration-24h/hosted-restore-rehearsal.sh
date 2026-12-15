@@ -37,6 +37,9 @@ lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
 # Only output fixed diagnostic categories and numeric TOC/line IDs.
 # Raw messages, object names, SQL statements and hints can contain secrets.
 categories = [
+    ("foreign_key_violation", r'23503:|violates foreign key constraint'),
+    ("not_null_violation", r'23502:|violates not-null constraint'),
+    ("check_violation", r'23514:|violates check constraint'),
     ("missing_role", r'role .* does not exist'),
     ("role_membership", r'must be member of role|must be able to SET ROLE|permission denied to set role'),
     ("missing_extension", r'extension .* is not available|extension .* has no installation script|could not access file'),
@@ -60,6 +63,8 @@ if errors:
     error = errors[0]
     kind = next((name for name, pattern in categories if re.search(pattern, error, re.I)), "unclassified")
     print("Safe diagnostic category:", kind)
+    sqlstate = re.search(r"\b(?:ERROR|FATAL):\s+([0-9A-Z]{5}):", error)
+    if sqlstate: print("SQLSTATE:", sqlstate.group(1))
     if kind == "missing_role":
         # These names were already captured in the read-only inventory and
         # are explicitly provisioned by the credential-free preflight.

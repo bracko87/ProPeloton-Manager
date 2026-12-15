@@ -61,6 +61,7 @@ BEGIN
  END IF;
 END $local_only$;
 `
+const referenceSeed = readFileSync(new URL('rehearsal-reference-data.sql', import.meta.url), 'utf8')
 const statements = files.map(file => {
   const sql = readFileSync(new URL(file, import.meta.url), 'utf8')
   const lines = sql.replace(/\r\n/g, '\n').split('\n')
@@ -85,8 +86,8 @@ END $off$;
 // Default is rollback, including all DDL. This is installation rehearsal only.
 // The explicit KEEP flag is for the disposable database, never production.
 const ending = process.env.REGISTRATION_V2_KEEP_LOCAL_INSTALL === 'YES' ? 'COMMIT;' : 'ROLLBACK;'
-const sql = ['BEGIN;', preflight, ...statements, postflight, ending].join('\n')
-const result = spawnSync('psql', ['-X','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',port,'-d','registration_v2_rehearsal'], {
+const sql = ['\\set VERBOSITY verbose', 'BEGIN;', preflight, '\\echo Seeding rehearsal-only reference catalog', referenceSeed, ...statements, postflight, ending].join('\n')
+const result = spawnSync('psql', ['-X','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p',port,'-d','registration_v2_rehearsal','-f','-'], {
   input: sql, encoding: 'utf8', env, maxBuffer: 32*1024*1024,
 })
 if (result.stdout) process.stdout.write(result.stdout)
