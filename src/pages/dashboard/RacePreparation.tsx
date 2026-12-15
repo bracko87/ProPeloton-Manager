@@ -29,7 +29,7 @@ import {
 } from "../../lib/tutorialProgress";
 import { supabase } from "../../lib/supabase";
 import { getRaceSupplies, purchaseRaceSupplies } from "./equipment/equipmentApi";
-import { makeIdempotencyKey, formatMoney } from "./equipment/equipmentFormatters";
+import { makeIdempotencyKey } from "./equipment/equipmentFormatters";
 import {
   STAGE_STOCK_KEYS,
   getStageStockShortages,
