@@ -1,7 +1,7 @@
 // Run actual calculation code in a self-hosted Supabase Edge Runtime.
 // Synthetic input only, no secrets, no production URLs, mock RPC storage.
 import assert from 'node:assert/strict'
-import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { readFileSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, chmodSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join,posix } from 'node:path'
 import { execFileSync } from 'node:child_process'
@@ -22,7 +22,7 @@ const pins={name:'exact-pins-mock-io',setup(b){
 }}
 const docker=(...args)=>execFileSync('docker',args,{encoding:'utf8',maxBuffer:24*1024*1024})
 const workerDir=join(dir,'worker'),mainDir=join(dir,'main')
-mkdirSync(workerDir);mkdirSync(mainDir)
+chmodSync(dir,0o755);mkdirSync(workerDir);mkdirSync(mainDir)
 const harness=readFileSync('scripts/verify-pol-safe-resume-runtime.mjs','utf8')
 const extract=(a,b)=>{const i=harness.indexOf(a),j=harness.indexOf(b,i);assert.ok(i>=0&&j>i);return harness.slice(i,j)}
 try{
@@ -58,7 +58,7 @@ Deno.serve(async req=>{
     const input={...makeInput(f,lane,count),incidentModel:{enabled:p.get('incident')==='true'}}
     const pin=lane==='baseline_universal'?'10aa4634882d0c8619a65c03595b960bde1c3996':'8decec6c4b7d1faf8045933a8086d2d27f8f38f3'
     globalThis.__polTestInput=async()=>({input,scenario:false})
-    let saved=await req.text(),nextStep=step,chunks=[],submitted=null,completed=0
+    let saved=await req.text(),nextStep=step,chunks=[],submitted=null,completed=0,shardData=null
     const fake={rpc:async(name,a)=>{
       let data
       switch(name){
@@ -68,8 +68,8 @@ Deno.serve(async req=>{
         case 'universal_race_stage_finalize_checkpoint_chunks_v1':check(a.p_chunk_count===chunks.length,'chunk count');saved=chunks.join('');chunks=[];nextStep=a.p_next_step;data={status:'saved'};break
         case 'universal_race_stage_prepare_checkpoint_shards_v1':data={status:'prepared'};break
         case 'universal_race_stage_read_checkpoint_shards_v1':{
-          const c=canonical(JSON.parse(saved)),frames=c.replayTimeline.checkpoints
-          if(a.p_start===-1){delete c.replayTimeline.checkpoints;data={status:'ready',checkpoint:c,frames:frames.length}}
+          const c=shardData??(shardData=canonical(JSON.parse(saved))),frames=c.replayTimeline.checkpoints
+          if(a.p_start===-1){const {checkpoints,...timeline}=c.replayTimeline;data={status:'ready',checkpoint:{...c,replayTimeline:timeline},frames:frames.length}}
           else data={status:'page',frames:frames.slice(a.p_start,a.p_start+a.p_limit)}
           break
         }
