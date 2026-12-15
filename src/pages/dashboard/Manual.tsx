@@ -3295,152 +3295,246 @@ const manualSections: ManualSection[] = [
     ],
   },
   {
-    id: 'youth-academy',
-    category: 'Riders',
-    title: 'Youth Academy: Complete U16 Guide',
-    subtitle: 'Activation, staff, scouting, recruitment, budget, equipment, racing, development and graduation.',
-    overview:
-      'Youth Academy is a Premium-only U16 development programme with a fixed capacity of 16 riders. A new Academy unlocks after 30 real-life days OR 60 in-game days from club creation, costs 50 coins to activate and 50 coins per later season to renew. Academy operations are funded with normal club money through its separate Academy budget.',
-    facts: [
-      { label: 'Capacity', value: 'Maximum 16 Youth Riders' },
-      { label: 'Unlock', value: 'Premium + 30 real-life days OR 60 in-game days' },
-      { label: 'Activation / renewal', value: '50 coins activation; 50 coins per season' },
-      { label: 'Starting package', value: '6 local Youth Riders, Youth Academy Director and U16 Head Coach' },
-      { label: 'Optional staff', value: 'Maximum 1 Youth Scout through the Staff Market' },
-      { label: 'Scouting searches', value: '1 free search + up to 3 Coin searches per in-game week' },
-      { label: 'Scouting programme cash cost', value: 'Local $5,000 · Regional $20,000 · Continental $50,000 · Worldwide $120,000 per season' },
-      { label: 'Competition structure', value: 'World Class, Continental West/East and Regional Class' },
-      { label: 'Academy budget', value: 'Separate club-cash fund with race income and two-way senior-team transfers' },
-      { label: 'Graduation', value: 'A pathway decision is required at age 16' },
+    "id": "youth-academy",
+    "category": "Riders",
+    "title": "Youth Academy (U16) — Getting Started",
+    "subtitle": "Open a youth programme, fund it responsibly and build a pathway to senior racing.",
+    "overview": "The Youth Academy is a separate programme for discovering and developing young riders before they join professional cycling. It is an optional paid Premium service. Unlike the Developing Team, it has its own youth riders, competition system, staff responsibilities and operating budget.",
+    "facts": [
+      {
+        "label": "Unlock",
+        "value": "90 in-game days after main club creation; paid Premium"
+      },
+      {
+        "label": "Activation and renewal",
+        "value": "50 coins each"
+      },
+      {
+        "label": "Capacity",
+        "value": "16 youth riders"
+      },
+      {
+        "label": "Starting package",
+        "value": "Six local riders, Youth Academy Director and U16 Head Coach"
+      },
+      {
+        "label": "Infrastructure prerequisite",
+        "value": "None"
+      }
     ],
-    details: [
-      'Activation is available only to Premium managers. The 30-real-day OR 60-game-day rule is the same maturity gate used for the Developing Team; whichever threshold is reached first unlocks the Academy. The 50-coin activation fee is separate from the Academy cash allocation selected during activation.',
-      'Youth Academy access costs 50 coins to activate and 50 coins for each later in-game season. Premium must also be active. If Premium or the current-season renewal is missing, the Academy is preserved but management is read-only until both requirements are restored.',
-      'If Premium expires or the current season has not been renewed, the Academy and its data are preserved. Management becomes read-only until Premium is active and the season renewal is paid; riders, staff, history, budget and Academy records are not deleted.',
-      'The Academy starts with six local riders and has a hard cap of 16. Infrastructure can improve U16 development, recovery or operating efficiency, but it does not raise the 16-rider capacity.',
-      'Youth Rider profiles show riding attributes, readiness, fatigue, development focus, support agreement and race history. Exact hidden potential is intentionally not exposed; use Talent Assessment bands and scouting confidence instead.',
-      'The included starter staff are the Youth Academy Director and U16 Head Coach. A maximum of one Youth Scout can be hired from the normal Staff Market. Youth roles use the same quality ladder as senior staff and can take dedicated staff courses paid from the Academy budget.',
-      'Youth staff have role-specific effects. Director quality supports Academy management and eligible equipment purchasing. U16 Head Coach quality affects training, workload, development and race selection. Youth Scout quality affects which prospects are found, assessment confidence and how many reports a search can produce.',
-      'The Youth Scout has one free prospect search per in-game week. After that, up to three additional searches can be bought in the same game week: Local 2 coins, Regional 5, Continental 8 and Worldwide 12. Stronger scouts can return more reports and identify stronger prospects more effectively; they do not create artificial talent.',
-      'Scouting reach also has a normal club-cash programme cost per season: Local $5,000, Regional $20,000, Continental $50,000 and Worldwide $120,000. Coin charges apply only to extra searches after the weekly free search.',
-      'Recruitment can target unattached prospects or riders already in another Academy. Offers may include weekly stipend, accommodation support and compensation. Recruitment and negotiation responsibility can remain with the manager or be delegated where the Academy settings allow it.',
-      'Responsibilities are configured by decision area. Recruitment and negotiations can be delegated to the Academy Director. Training, race participation and race lineups can be delegated to the U16 Head Coach. Equipment remains visible and controllable through the Academy workflow.',
-      'The Academy has its own seasonal budget and ledger. The initial allocation is paid from senior-club cash and remains recorded as history. Senior-to-Youth transfers reduce senior cash and increase Academy funds. Youth-to-senior transfers are limited to unspent and uncommitted Academy money.',
-      'Academy equipment is separate from normal senior-team inventory where the Youth system provides its own items, assets, race supplies and race setups. Equipment and Academy assets use the Academy budget, and their condition or availability can affect what is usable.',
-      'Youth competition is results-based and organised into World Class, Continental West/East and Regional classes. The Calendar can show all monthly races or only Academy opportunities. Invitations, wildcards and monthly participation plans control access and planned race volume.',
-      'Season hierarchy is explicit: World Class contains 16 Academies and the bottom four are relegated. Continental West and Continental East contain 20 teams each; each champion promotes directly. Places 2nd, 3rd and 4th from both Continental divisions form a six-team playoff table, and the best two also promote to World Class. The winner of each of the six Regional divisions promotes to its mapped Continental group.',
-      'Different Youth squads can race on overlapping dates, but the same rider cannot be selected for overlapping events. Always check readiness, fatigue and lineup status before confirming Youth race participation.',
-      'Race income goes directly to the Youth Academy fund rather than senior-team cash. Racing should therefore be treated as both development and a limited Academy-finance source, not as a replacement for adequate season funding.',
-      'The Overview page includes recent development form, rider readiness/fatigue, staff coverage, infrastructure effects, previous and next races and the latest result. Use it as the Academy dashboard, then open the specialist tabs for the final decision.',
-      'At age 16, a rider requires a graduation decision. Depending on eligibility and available space, the rider can follow the supported pathway, move to the Developing Team, or be released. Review the rider before the deadline instead of leaving graduation decisions unresolved.',
+    "details": [
+      "Open Youth Academy from the game menu when your main club has completed 90 in-game days. A paid Premium subscription is required; the free Premium trial is only a preview. The activation fee is 50 coins, separate from the cash budget you choose for the academy.",
+      "The academy begins with six local riders and two included staff members, the Youth Academy Director and U16 Head Coach. It can hold up to sixteen youth riders. Infrastructure can improve development, recovery and operating efficiency but does not increase this roster limit.",
+      "The Overview tab shows current funds, roster places, rider readiness and fatigue, recent development, staff coverage, scouting reach and race information. Use it to decide which areas need attention before opening the specialist tabs.",
+      "Decide what you want from the programme. A useful academy helps young riders develop and eventually gives your Developing Team a supply of prospects. Winning youth races can be valuable, but results alone do not tell you which riders will become useful professionals.",
+      "Budget for rider support, staff, equipment, racing and scouting. The initial cash allocation comes from your senior club, so an academy can be a poor investment if the senior team is struggling to meet its existing obligations.",
+      "Renewal costs 50 coins per in-game season and requires paid Premium. Review the auto-renew setting, coin balance and subscription before rollover. If paid Premium lapses during a renewed season, normal management becomes read-only; limited graduation decisions remain possible during the regular movement windows.",
+      "If you do not renew at season rollover, the academy closes and remaining academy and graduating riders are released. Youth staff contracts are also affected by closure. Historical records are retained, but reactivation does not promise to return the same roster. Review pending graduations before allowing access to end."
     ],
-    tips: [
-      'Treat the 50-coin activation as the entry fee only; keep enough club cash for the Academy budget and ongoing operations.',
-      'Use the free weekly scouting search first. Spend coins on extra searches only when more prospect coverage is genuinely useful.',
-      'Do not hire multiple Youth Scouts expecting extra slots: the Academy allows one Youth Scout.',
-      'Rotate race selections so development opportunities are not concentrated only on the strongest riders.',
-      'Approve monthly race plans before invitations and entry deadlines become urgent.',
-      'Keep enough Academy funds for rider support, staff, scouting, courses, equipment, assets, supplies and race travel.',
-      'Check readiness and fatigue before races and review recent development trends on the Overview page.',
-      'If Premium lapses, reactivate Premium to regain management access; do not expect the Academy to be deleted or to require another 50-coin activation.',
+    "tips": [
+      "Do not activate solely because you have reached the unlock date. Make sure your senior club can fund the academy and that you have a plan for its future graduates."
     ],
-    relatedLinks: [
-      { label: 'Open Youth Academy', to: '/dashboard/youth-academy' },
-      { label: 'Open Youth Riders', to: '/dashboard/youth-academy?tab=riders' },
-      { label: 'Open Youth Scouting', to: '/dashboard/youth-academy?tab=scouting' },
-      { label: 'Open Youth Calendar', to: '/dashboard/youth-academy?tab=calendar' },
-      { label: 'Open Staff', to: '/dashboard/staff' },
-      { label: 'Open Infrastructure', to: '/dashboard/infrastructure' },
-      { label: 'Open Pro Packages', to: '/dashboard/pro' },
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy",
+        "to": "/dashboard/youth-academy"
+      },
+      {
+        "label": "Youth scouting and recruitment",
+        "to": "/dashboard/manual?section=youth-scouting-recruitment"
+      },
+      {
+        "label": "Youth staff and finances",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Youth racing and development",
+        "to": "/dashboard/manual?section=youth-racing-development"
+      },
+      {
+        "label": "Age-16 graduation",
+        "to": "/dashboard/manual?section=youth-graduation"
+      }
+    ]
+  },
+  {
+    "id": "youth-scouting-recruitment",
+    "category": "Riders",
+    "title": "Youth Scouting and Recruitment",
+    "subtitle": "Find prospects, interpret assessments and make affordable recruitment offers.",
+    "overview": "A Youth Scout helps discover riders who may be worth developing. Scouting reach determines where the scout searches; staff quality and the available candidate pool influence the reports. Exact hidden Potential is not shown.",
+    "facts": [
+      {
+        "label": "Youth Scout",
+        "value": "Optional; maximum one"
+      },
+      {
+        "label": "Weekly searches",
+        "value": "One free, up to three additional coin searches"
+      },
+      {
+        "label": "Additional search prices",
+        "value": "Local 2, Regional 5, Continental 8, Worldwide 12 coins"
+      }
     ],
-  }]
-
-const manualCategories = Array.from(new Set(manualSections.map(section => section.category)))
-
-
-function manualCategoryKey(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-}
-
-function localizeManualSection(section: ManualSection, t: any): ManualSection {
-  const base = `sections.${section.id}`
-  return {
-    ...section,
-    category: t(`${base}.category`, { defaultValue: section.category }),
-    title: t(`${base}.title`, { defaultValue: section.title }),
-    subtitle: t(`${base}.subtitle`, { defaultValue: section.subtitle }),
-    overview: t(`${base}.overview`, { defaultValue: section.overview }),
-    facts: section.facts?.map((fact, index) => ({
-      label: t(`${base}.facts.${index}.label`, { defaultValue: fact.label }),
-      value: t(`${base}.facts.${index}.value`, { defaultValue: fact.value }),
-    })),
-    details: section.details.map((detail, index) =>
-      t(`${base}.details.${index}`, { defaultValue: detail }),
-    ),
-    tips: section.tips?.map((tip, index) =>
-      t(`${base}.tips.${index}`, { defaultValue: tip }),
-    ),
-    relatedLinks: section.relatedLinks?.map((link, index) => ({
-      ...link,
-      label: t(`${base}.relatedLinks.${index}`, { defaultValue: link.label }),
-    })),
-  }
-}
-
-const manualSectionById = new Map(manualSections.map(section => [section.id, section]))
-
-function normalizeText(value: string): string {
-  return value.trim().toLowerCase()
-}
-
-function sectionMatchesQuery(section: ManualSection, query: string): boolean {
-  const q = normalizeText(query)
-  if (!q) return true
-
-  const searchable = [
-    section.category,
-    section.title,
-    section.subtitle,
-    section.overview,
-    ...(section.facts ?? []).flatMap(fact => [fact.label, fact.value]),
-    ...section.details,
-    ...(section.tips ?? []),
-    ...(section.relatedLinks ?? []).map(link => link.label),
-  ]
-    .join(' ')
-    .toLowerCase()
-
-  return searchable.includes(q)
-}
-
-export default function ManualPage(): JSX.Element {
-  const { t, i18n } = useTranslation('manual')
-  const location = useLocation()
-  const [query, setQuery] = useState('')
-  const [category, setCategory] = useState('all')
-  const [openSectionIds, setOpenSectionIds] = useState<Set<string>>(() => new Set())
-
-  useEffect(() => {
-    const requestedSection = new URLSearchParams(location.search).get('section')?.trim()
-    if (!requestedSection || !manualSectionById.has(requestedSection)) return
-
-    setCategory('all')
-    setQuery('')
-    setOpenSectionIds(current => {
-      const next = new Set(current)
-      next.add(requestedSection)
-      return next
-    })
-
-    window.requestAnimationFrame(() => {
-      document.getElementById(`manual-section-${requestedSection}`)?.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      })
-    })
+    "details": [
+      "Hire a Youth Scout through Staff before running active prospect searches. Review expertise, experience and efficiency. Better scouts can produce more useful reports and more reports per search, but cannot guarantee an Exceptional prospect.",
+      "Open Scouting and review the programme and its geographic reach. Local searches focus on your own country; wider programmes extend the search area. The programme's seasonal cash commitment is separate from coins spent on extra searches. Check the programme choices and quoted cost actually available in your academy before committing money.",
+      "Run free weekly search first. You can buy up to three extra searches in the same in-game week. Each additional search costs 2 coins for Local, 5 for Regional, 8 for Continental or 12 for Worldwide. There is a maximum of four searches in total per week.",
+      "Open scouting reports and unfinished recruitment work are visible for the current game week. Monday resets the weekly allowance and expires old open reports. Complete important negotiations before the reset; do not assume an old report remains available for sixty days just because a date is stored in the system.",
+      "Talent assessment bands are Limited, Promising, Very Promising and Exceptional. They are estimates, not precise skill ceilings. Read assessment confidence, observed strengths, age, profile and relocation difficulty together. A promising rider who suits your plans may be more useful than a highly rated prospect whose costs are excessive.",
+      "The ordinary weekly search currently discovers unattached prospects. Do not expect it to find riders from other academies automatically. Where a separate direct scouting or approach action is available, an attached rider may require the existing academy's agreement and the rider or family's acceptance.",
+      "An offer can include weekly stipend, accommodation support and, for attached riders, one-time development compensation. Compare recurring support with the funds available throughout the season, not only the initial cost. An unattached rider does not require academy compensation.",
+      "Check the offer status. An academy rejection and a rider or family rejection are different: one concerns the academy agreement and the other the rider's decision. Improve an offer only if the expected benefit justifies the cost. A signed prospect joins the roster immediately, subject to available capacity.",
+      "Recruitment and negotiations can remain with you or be delegated to the Youth Academy Director. If both are delegated, set minimum assessment, maximum stipend, maximum compensation and free-slot safeguards before allowing automatic offers."
+    ],
+    "tips": [
+      "Use the free search before buying extra searches. Keep room for promising prospects rather than filling all sixteen places immediately.",
+      "A larger geographic search budget is not a guarantee of higher Potential."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy Scouting",
+        "to": "/dashboard/youth-academy?tab=scouting"
+      },
+      {
+        "label": "Youth staff and finances",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Youth Academy activation",
+        "to": "/dashboard/manual?section=youth-academy"
+      }
+    ]
+  },
+  {
+    "id": "youth-budget-responsibilities",
+    "category": "Riders",
+    "title": "Youth Academy Staff, Budget and Responsibilities",
+    "subtitle": "Manage everyday operations without losing control of costs.",
+    "overview": "The academy has a separate cash fund and its own staff duties. You can delegate routine decisions, but you remain responsible for setting sensible limits and monitoring spending.",
+    "details": [
+      "The Budget tab separates the original season allocation from current funds, spent money, commitments and available money. The original allocation is historical; current funds can change because of race income and transfers. Available money is what remains after spending and commitments.",
+      "Use Adjust Academy budget to deliberately transfer cash between the senior team and Youth Academy. A senior-to-youth transfer reduces senior cash; a youth-to-senior transfer is restricted to money that is not already spent or committed. Race prize income stays in the academy automatically.",
+      "Allow for weekly rider support and staff payroll before buying equipment or expanding scouting. Also reserve funds for accommodation, courses, race supplies, travel and event costs. The 50-coin access payment does not cover these expenses.",
+      "The Youth Academy Director handles management and recruitment-related decisions where delegated, and can support equipment purchasing. The U16 Head Coach influences training, development, readiness and racing decisions. The optional Youth Scout supports prospect discovery and assessment. Staff quality matters, but no employee guarantees a result.",
+      "Open Responsibilities to choose who handles recruitment, negotiations, training, race participation, race squad selection, camps and equipment. Save or confirm assignments as required. Automatic recruitment needs suitable limits and the relevant delegation settings; it is not permission to spend without restrictions.",
+      "Staff courses can temporarily remove a person's normal support. Check the staff availability and temporary responsibility handover. The manager can take over, or an available staff member may cover an eligible duty at reduced effectiveness. The original assignment can resume when the staff member returns.",
+      "Equipment & Assets contains separate youth inventory, market, transport assets and race supplies. The youth catalogue uses eligible lower-tier equipment. Buy what the academy actually needs, not a second copy of everything owned by the senior team.",
+      "If equipment purchasing is delegated, the Director can fill missing eligible categories within available funds. Configure race setups for the relevant terrain, check condition and supplies, and consider transport availability before race entry. Assets and consumables are funded from academy cash.",
+      "Facilities can improve relevant development, recovery and cost efficiency. They do not unlock additional youth roster places. Review Infrastructure before investing, and avoid spending on buildings simply because the academy is new."
+    ],
+    "tips": [
+      "Look at available funds after commitments before approving a purchase or expanding the scouting programme."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy Budget",
+        "to": "/dashboard/youth-academy?tab=budget"
+      },
+      {
+        "label": "Open Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Youth scouting and recruitment",
+        "to": "/dashboard/manual?section=youth-scouting-recruitment"
+      }
+    ]
+  },
+  {
+    "id": "youth-racing-development",
+    "category": "Riders",
+    "title": "Youth Racing and Rider Development",
+    "subtitle": "Build a balanced race calendar and understand youth competition.",
+    "overview": "Youth races provide competitive experience and development opportunities. They are separate from professional races and use results-only simulation rather than live commands or a race replay.",
+    "details": [
+      "Use Youth Riders to review attributes, profile, Talent assessment, Development focus, Readiness, fatigue and support agreement. Readiness is current preparedness, while attributes and assessment describe different aspects of longer-term ability. Review the recent development form on Overview rather than relying on a single result.",
+      "Choose development priorities that match each rider's role and allow recovery. The U16 Head Coach can manage the training philosophy when that responsibility is delegated. Repeated racing without adequate rest is not a substitute for useful development.",
+      "Open Calendar and select the in-game month. All races shows the broader schedule; My Academy opportunities narrows it to relevant events. Check invitations, applications, eligibility, response deadlines and estimated costs rather than assuming every listed event is open to your academy.",
+      "Approve or update the monthly race plan. The plan limits participation and spending by class and gives the coach a framework for entry decisions when race participation is delegated. Check the calendar again if the budget or roster changes.",
+      "Select eligible riders and a Conservative, Balanced or Aggressive race strategy where you manage lineups yourself. A coach can select the lineup and strategy when that responsibility is delegated. Youth racing normally covers ages 12–15 under the current U16 age rule; the event eligibility checks also consider readiness, fatigue and rolling start limits.",
+      "Different academy squads can enter overlapping events, but the same rider cannot be selected for overlapping races. Rotate riders so that useful racing opportunities are not limited to the strongest group. Do not enter a rider just because a lineup place is empty.",
+      "World Class, Continental West and East, and Regional divisions form the academy competition hierarchy. Academy standings use team race results, while rider rankings are separate. Check Rankings for current standings and competition class. The season-transition logic ranks places two through four in each Continental group in the promotion playoff comparison, with the top two advancing alongside the two group champions; World Class's bottom four are relegated.",
+      "Regional winners can advance to their mapped Continental group. Check your division and current standings before planning promotion goals. Regional division counts and exact competition allocations should be read from the current competition system rather than assumed from an older season.",
+      "Race prize money earned by the academy stays in its own budget. Review results and subsequent condition, and judge whether an event provided worthwhile experience relative to its costs and workload. Do not rely on winnings to fund essential weekly obligations."
+    ],
+    "tips": [
+      "Choose suitable events for younger riders, rotate lineups and check fatigue after each race."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Calendar",
+        "to": "/dashboard/youth-academy?tab=calendar"
+      },
+      {
+        "label": "Open Youth Rankings",
+        "to": "/dashboard/youth-academy?tab=rankings"
+      },
+      {
+        "label": "Youth Academy staff and budget",
+        "to": "/dashboard/manual?section=youth-budget-responsibilities"
+      },
+      {
+        "label": "Age-16 graduation",
+        "to": "/dashboard/manual?section=youth-graduation"
+      }
+    ]
+  },
+  {
+    "id": "youth-graduation",
+    "category": "Riders",
+    "title": "Age-16 Graduation and the Developing Team",
+    "subtitle": "Choose a pathway before a young rider leaves the academy.",
+    "overview": "A youth rider approaching age 16 needs a plan for the next stage of their career. Graduation is not a direct automatic promotion to the First Squad. Make room in your Developing Team or decide whether the rider should leave.",
+    "facts": [
+      {
+        "label": "Graduation age",
+        "value": "16"
+      },
+      {
+        "label": "Temporary pathway",
+        "value": "30 in-game days"
+      },
+      {
+        "label": "Developing Team route",
+        "value": "Active seasonal U23 access and free roster place"
+      }
+    ],
+    "details": [
+      "Open the graduation decisions when a rider becomes eligible at age 16. Review their profile and assessment, the current status of your Developing Team and its free roster places before making a decision.",
+      "Move to Developing Team creates the professional rider and places them in your active U23 team if there is space. The backend requires an active Developing Team for the current season and a free place within its ten-rider capacity. Graduation also creates a professional contract and salary commitment.",
+      "Choose 30-day Youth Graduate pathway if you need more time to arrange the next step. This temporary route provides thirty in-game days to complete the Developing Team move. It is not a permanent extension to the youth roster or a guarantee of later placement.",
+      "If the pathway expires without a completed move, the rider becomes a professional Free Agent. Release to Free Agents is also an explicit option when you decide not to retain the rider. Do not expect automatic transfer into the First Squad.",
+      "Paid Premium expiration normally makes academy management read-only. For an already renewed season, graduation decisions can still be made during the normal January, April, July and October movement windows, on days 1–14. Check your access and the graduation deadline rather than assuming the grace period lasts indefinitely.",
+      "Example: a promising rider reaches age 16 while your Developing Team is full. Review the U23 roster before the graduation deadline. You can use the temporary pathway if appropriate, but must actually create a free place and complete the move before it expires. Otherwise the rider becomes a Free Agent.",
+      "Plan for graduation before spending on more recruitment. The U23 team unlocks earlier than the academy, but still needs paid Premium and seasonal renewal. Keeping a suitable pathway open for graduates is part of managing the academy's long-term costs and purpose."
+    ],
+    "tips": [
+      "Review upcoming birthdays and U23 capacity regularly. Do not wait until a graduation deadline to discover that the Developing Team is full."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Youth Academy",
+        "to": "/dashboard/youth-academy"
+      },
+      {
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Developing Team activation and renewal",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Developing Team roster and movement",
+        "to": "/dashboard/manual?section=developing-team-deep"
+      }
+    ]
   }, [location.search])
 
   const filteredSections = useMemo(() => {
