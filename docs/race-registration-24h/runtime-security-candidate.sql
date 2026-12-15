@@ -73,6 +73,8 @@ REVOKE EXECUTE ON FUNCTION public.create_race_application_decision_notification_
 GRANT EXECUTE ON FUNCTION public.create_race_application_decision_notification_v1(uuid) TO service_role;
 REVOKE EXECUTE ON FUNCTION public.create_user_game_notification_v1(uuid,text,text,text,text,jsonb,text,timestamp with time zone) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.create_user_game_notification_v1(uuid,text,text,text,text,jsonb,text,timestamp with time zone) TO service_role;
+REVOKE EXECUTE ON FUNCTION public.finalize_race_team_list_announcement_v1(uuid) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.finalize_race_team_list_announcement_v1(uuid) TO service_role;
 -- Fail if inherited grants accidentally leave browser access.
 DO $acl$
 DECLARE sig text; f regprocedure;
@@ -97,7 +99,8 @@ BEGIN
 'public.process_race_application_window_notifications_v1()',
 'public.sync_race_application_statuses_v1()',
 'public.create_race_application_decision_notification_v1(uuid)',
-'public.create_user_game_notification_v1(uuid,text,text,text,text,jsonb,text,timestamp with time zone)']
+'public.create_user_game_notification_v1(uuid,text,text,text,text,jsonb,text,timestamp with time zone)',
+'public.finalize_race_team_list_announcement_v1(uuid)']
   LOOP
     f:=sig::regprocedure;
     IF has_function_privilege('anon',f,'EXECUTE') OR has_function_privilege('authenticated',f,'EXECUTE')
