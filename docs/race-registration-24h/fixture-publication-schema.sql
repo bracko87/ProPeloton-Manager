@@ -2,6 +2,7 @@
 -- Core row-writing SQL unchanged. Synthetic supporting tables and explicitly
 -- stubbed downstream effects isolate the persistence boundary, not the full game.
 ALTER TABLE public.race_stages ADD COLUMN weather_cancelled boolean DEFAULT false;
+ALTER TABLE public.race_entry_rules ADD COLUMN updated_at timestamptz DEFAULT now();
 CREATE TABLE public.race_stage_simulation_runs(id uuid PRIMARY KEY,race_id uuid NOT NULL,stage_id uuid NOT NULL,engine_version text,simulation_mode text,status text,result_summary_json jsonb DEFAULT '{}',input_snapshot_json jsonb,failed_at timestamptz,error_message text,updated_at timestamptz,completed_at timestamptz);
 CREATE TABLE public.race_stage_automation_state(stage_id uuid PRIMARY KEY,simulation_run_id uuid,last_status text,last_error text,last_checked_at timestamptz,last_published_at timestamptz,details jsonb DEFAULT '{}',updated_at timestamptz);
 CREATE TABLE public.race_stage_safe_calculation_v1(stage_id uuid,simulation_run_id uuid,status text,step int,lease_token uuid,lease_expires_at timestamptz);
