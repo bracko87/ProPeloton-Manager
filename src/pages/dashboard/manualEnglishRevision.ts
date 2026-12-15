@@ -640,8 +640,8 @@ export const revisedManualSections: ManualSection[] = [
     ],
     "details": [
       "Open Equipment > Race Supplies to check available stock and purchase quantities. For reusable items, check both usable units and remaining stage uses; ten jackets with one use left each are not equivalent to ten new jackets.",
-      "Bidons support hydration, gels support stamina and final efforts, and nutrition packs are particularly useful on longer stages. Adjust quantities to the route and review Stage Supply Effects before saving your plan.",
-      "Race Jersey Complete is strongly recommended. A shortage does not exclude riders from the race; they ride in normal team clothing and the team receives a proportional preparation penalty. Rain jackets are optional and are most useful in relevant wet or cold conditions.",
+      "For normal road stages the team-wide allocation is 1–10 bidons, 0–4 gels and 0–2 nutrition packs per rider. Defaults are 2, 2 and 1 respectively. The separate Power Gel live-energy preview caps at two effective gels; the third and fourth gels can still contribute ordinary supply effects. See the detailed guide before deciding how much to buy.",
+      "Race Jersey Complete is strongly recommended. A shortage does not exclude riders from the race; they ride in normal team clothing and the team receives a proportional preparation penalty. The stage planner automatically selects rain jackets for all riders in qualifying rain or cold weather (below 15°C); a jacket shortage does not prevent participation.",
       "When Stage stock check reports a shortage, use Fast Purchase directly on the Stage Planning page. It buys only the missing quantities, using the existing club purchase system and club cash, then refreshes available stock and the effects preview without changing or saving your plan.",
       "For example, if the current plan requires 48 bidons and only 12 are available for the stage, Fast Purchase buys 36 if the shortage is unchanged. If another purchase has already replenished some of the shortage, the feature reduces the order rather than buying duplicates.",
       "After buying, check the refreshed availability, then save the Stage Plan separately when you are satisfied with its riders, tactics, equipment and supplies. A successful purchase is not a submitted Stage Plan."
@@ -737,6 +737,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Race Preparation",
         "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Stage supply planning and Fast Purchase",
+        "to": "/dashboard/manual?section=race-supplies-deep"
       }
     ]
   },
@@ -2145,11 +2149,11 @@ export const revisedManualSections: ManualSection[] = [
     "facts": [
       {
         "label": "Bidons / Water Bottles",
-        "value": "1–4 per rider in a normal road stage plan; one-use consumable"
+        "value": "1–10 per rider in normal road Stage Planning; one-use consumable"
       },
       {
         "label": "Energy Gels",
-        "value": "0–4 per rider; one-use consumable"
+        "value": "0–4 per rider; at most 2 effective Power Gels"
       },
       {
         "label": "Nutrition Packs",
@@ -2162,19 +2166,29 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Rain Jackets",
         "value": "25 stage uses per unit; optional weather item"
+      },
+      {
+        "label": "Default road-stage quantities",
+        "value": "2 bidons, 2 gels, 1 nutrition pack per rider"
       }
     ],
     "details": [
-      "Start with the selected riders and route. Bidons support hydration and fatigue control, gels help stamina and late effort, and nutrition packs support energy stability and recovery. Use the Stage Supply Effects preview to evaluate quantities rather than automatically allocating the maximum to every rider.",
+      "Start with the selected riders and route. The road Stage Planning controls use the same per-rider quantities for the whole team. The defaults are two bidons, two gels and one nutrition pack per rider. Choose between one and ten bidons, zero and four gels, and zero and two nutrition packs. These are selection limits, not recommended amounts for every race.",
+      "Read Stage Supply Effects as a team-average planning preview, not a speed bonus or a promise of the exact race outcome. Each usable bidon per rider adds 0.6% energy saving and 0.6% fatigue reduction. Each usable gel adds 1.5% energy saving and 0.75 Race Support points. Each usable nutrition pack adds 3% energy saving and 1.5 post-stage recovery points. A usable jersey per rider adds 1.5 support points and 0.75% fatigue reduction.",
+      "Power Gels are a separate late-race live-energy effect: the preview counts at most two effective gels per rider, at five live-energy points each (maximum ten). Gels three and four can still improve the general supply preview; they do not increase that separate live-energy maximum. Available stock can reduce the effective gel count.",
+      "For example, with six riders, three bidons, two gels, one nutrition pack and a usable jersey for each rider, full stock gives a preview of 7.8% energy saving, 2.55% fatigue reduction, 3 support points, 1.5 recovery points and up to 10 live-energy points from Power Gels. These values affect different systems; do not sum them into a single performance percentage.",
+      "A shortage reduces the positive effect to the amount actually usable in the preview. If any planned bidons, gels or nutrition packs are short, the preview adds one 3% fatigue penalty, not 3% for every missing item or category. Deliberately selecting zero gels or nutrition is not itself a stock shortage.",
       "Calculate consumables across stages. For example, six riders using three bidons, two gels and one nutrition pack each need 18 bidons, 12 gels and six packs per stage. Across three identical stages that is 54 bidons, 36 gels and 18 packs, assuming the same riders and allocations. Check actual stage-specific availability before each race.",
       "Jerseys and jackets are reusable. Six riders using one jersey on three stages use 18 rider-stage uses, not necessarily 18 new jerseys. You still need enough usable units for the riders competing simultaneously. Check remaining uses and weather requirements; depleted durable supplies cannot provide protection.",
-      "A jersey shortage never blocks participation. At a full shortage the proportional penalty can reach a 30% reduction of positive preparation bonuses, 8% additional energy use and 15% additional post-stage fatigue. Rain jackets are optional; assess their usefulness for relevant weather.",
+      "A jersey shortage does not exclude riders. The displayed rules specify a proportional penalty up to 30% less positive preparation bonuses, 8% more in-stage energy use and 15% more post-stage fatigue at full shortage. Rain jackets do not block participation either; they protect against exposure in rain or cold. The stage planner automatically selects jackets for all riders in qualifying weather (temperature below 15°C, rain probability at least 40%, precipitation at least 2 mm, or a matching rain, storm, shower, snow or cold weather description). Wind alone is not the jacket trigger. Check the actual stage weather and jacket stock.",
       "When editing an eligible Stage Plan, scroll to Stage stock check. Fast Purchase displays the shortage and buys only the missing amounts across the five supply types. It uses standard club purchase permissions, prices and applicable sponsor discounts, not account Coins.",
       "If a plan requires 48 bidons and 12 are available, the button can buy 36. It checks live availability again before ordering so a recent purchase can reduce the actual order. If nothing is missing, there is nothing to buy. The feature is unavailable for time-trial stages where supplies are disabled, locked or read-only plans, or when live stock cannot be refreshed.",
       "The purchase refreshes stock availability and Stage Supply Effects while preserving the unsaved draft, selected riders, assignments and tactics. It does not navigate away, submit or save the plan. Save the Stage Plan separately before its deadline.",
       "If you lack cash or a purchase fails partway through multiple items, previously completed orders remain valid. Review the refreshed shortages and any purchase message before trying again; do not assume the whole purchase was reversed. Avoid repeating a purchase while its result is uncertain.",
       "Use Equipment > Race Supplies to buy a planned reserve for several future stages. Where Premium auto-restock controls are available, review the threshold and order quantity before saving; the displayed manual restock action uses those rules. Do not confuse those rules with Fast Purchase for one stage, or assume they guarantee future stock.",
-      "Both squads draw from the main club's stock. Check the reservation-aware Stage stock check for the specific race and stage; the general inventory quantity can be higher than the amount available for that particular plan."
+      "Both squads draw from the main club's stock. Check the reservation-aware Stage stock check for the specific race and stage; the general inventory quantity can be higher than the amount available for that particular plan.",
+      "Earlier saved stage commitments can reduce the consumables available to later stages. Reusable kits and jackets also have date-specific availability: a unit cannot be assumed available to both squads racing on the same day. A saved reservation is not the same as actual consumption, and a purchase is not a reservation. The live Stage stock check is the authoritative quantity to use when planning; recheck it after changing plans or when another stage finishes.",
+      "Road-stage supply controls and Fast Purchase are disabled for time-trial stages in the current planning interface. Do not buy road-stage quantities solely because a time trial is next; use the event-specific planning screen."
     ],
     "tips": [
       "Check stock again after each stage and before plan deadlines.",
@@ -2479,11 +2493,26 @@ export const revisedManualSections: ManualSection[] = [
     "subtitle": "Where support points come from, what they affect and how to read the combined benefit.",
     "overview": "Race Preparation does not create one single percentage bonus. Different choices feed different race-engine channels: direct rider performance, energy use, fatigue, recovery, injury protection, mechanical reliability, tactical support and resource wear. The same preparation can therefore help in several different ways without guaranteeing victory.",
     "facts": [
-      { "label": "Five support groups", "value": "Race Support, Fatigue Control, Recovery Support, Health Protection, Mechanical Reliability" },
-      { "label": "Support-group cap", "value": "30 points in each group" },
-      { "label": "Separate channels", "value": "Equipment performance and race-supply effects are applied separately from the five support groups" },
-      { "label": "Passive staff with race effects", "value": "Team Doctor and Mechanic" },
-      { "label": "No passive race-speed bonus", "value": "Sport Director, Head Coach and Scout Analyst do not receive an invented flat performance bonus" }
+      {
+        "label": "Five support groups",
+        "value": "Race Support, Fatigue Control, Recovery Support, Health Protection, Mechanical Reliability"
+      },
+      {
+        "label": "Support-group cap",
+        "value": "30 points in each group"
+      },
+      {
+        "label": "Separate channels",
+        "value": "Equipment performance and race-supply effects are applied separately from the five support groups"
+      },
+      {
+        "label": "Passive staff with race effects",
+        "value": "Team Doctor and Mechanic"
+      },
+      {
+        "label": "No passive race-speed bonus",
+        "value": "Sport Director, Head Coach and Scout Analyst do not receive an invented flat performance bonus"
+      }
     ],
     "details": [
       "The Race Preparation preview first collects exact effects from selected support sources. Each mapped effect is placed into one of five support groups. For example, a +2% medical-response effect contributes 2 Health Protection points, while a +1% post-stage recovery effect contributes 1 Recovery Support point.",
@@ -2498,7 +2527,7 @@ export const revisedManualSections: ManualSection[] = [
       "Mechanic passive bonuses are automatic when the mechanic is selected. Existing mechanic skills can improve setup quality, reduce mechanical risk and reduce equipment condition loss. Maintenance-speed and maintenance-cost bonuses continue to matter outside the race as well.",
       "Sport Director staff can provide tactical suggestions, advisory support and automation features, but there is currently no separate passive flat race-performance bonus just for having a Sport Director assigned. Head Coach bonuses belong primarily to training/development, and Scout Analyst bonuses belong to scouting.",
       "Equipment is a separate rider-level performance channel. The engine calculates a stage-specific equipment percentage from the selected setup, terrain fit and equipment condition. A +5% equipment effect means a rider with a stage-specific skill score of 76 gains about 3.8 suitability points from equipment before other readiness adjustments.",
-      "Race supplies are also separate. Bidons, gels, nutrition packs and other usable supplies can reduce energy use, reduce fatigue, add recovery or provide weather-specific protection. Supply effects depend on what was actually selected and available in stock.",
+      "Race supplies are a separate channel. The Stage Supply Effects preview calculates team-average benefits from planned quantities limited by available stock. Ordinary gel effects can use up to four gels per rider; the separate Power Gel live-energy preview uses at most two effective gels. Do not add live-energy points to energy-saving percentages. See the detailed supply guide for the coefficients, weather triggers and shortage examples.",
       "Do not add every displayed percentage together and call it total performance. A 10% energy saving, 6% fatigue reduction and 15% lower mechanical time loss affect different systems and are not a 31% speed bonus.",
       "Example: a preparation with Race Support 9, Fatigue Control 2, Recovery Support 2, Health Protection 4 and Mechanical Reliability 7 gives about 1.95% lower in-stage energy cost, 3% lower post-stage fatigue, +0.6 recovery points, 6.6% lower health-incident risk, 19.3% lower mechanical-incident risk and 15.35% lower mechanical time loss before separate equipment, supply and weather effects are added.",
       "A well-prepared team therefore gains better efficiency and reliability, but rider skills, terrain fit, fatigue, sharpness, tactics, race dynamics and incidents still decide the final result."
@@ -2509,9 +2538,22 @@ export const revisedManualSections: ManualSection[] = [
       "For stage races, recovery and fatigue control can be as valuable as direct stage-performance bonuses."
     ],
     "relatedLinks": [
-      { "label": "Race Preparation", "to": "/dashboard/race-preparation" },
-      { "label": "Equipment", "to": "/dashboard/equipment" },
-      { "label": "Staff", "to": "/dashboard/staff" }
+      {
+        "label": "Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Equipment",
+        "to": "/dashboard/equipment"
+      },
+      {
+        "label": "Staff",
+        "to": "/dashboard/staff"
+      },
+      {
+        "label": "Race supply effects and stock planning",
+        "to": "/dashboard/manual?section=race-supplies-deep"
+      }
     ]
   },
   {
@@ -2549,7 +2591,8 @@ export const revisedManualSections: ManualSection[] = [
       "Select a stage and inspect its route, distance, terrain, finish, sprint and mountain points, and weather where available.",
       "Choose an objective suited to the riders and stage: for example, protect a GC contender, support a sprinter, or give a suitable rider freedom to pursue a breakaway. Assign compatible roles and individual instructions.",
       "Choose stage equipment with the terrain, weather and available setup capacity in mind. Check that the selected team-car and supplies choices are feasible.",
-      "Consumables are configured for the stage and deducted when the stage is processed. Race jersey kits are recommended but their shortage alone does not block participation; rain jackets are a team-wide choice.",
+      "Road-stage consumables use team-wide per-rider allocations (1–10 bidons, 0–4 gels, 0–2 nutrition packs). A saved plan commits stock; actual use is processed with the race. A jersey shortage does not block participation. Jackets are selected for the whole team and automatically enabled in qualifying rain or cold weather. Time-trial supply controls are disabled.",
+      "Check Stage stock check and Stage Supply Effects. Fast Purchase can replenish missing stock for an editable road-stage plan without saving or changing the draft. Check refreshed availability, then save the stage separately.",
       "Save each stage separately. A change to one stage does not save another. Check the last-saved timestamp and readiness warnings; saved does not necessarily mean complete.",
       "Stage Plans normally lock three in-game hours before stage start. Check the actual lock displayed for your event and finish changes earlier.",
       "A Sport Director suggestion is a starting point, not a guaranteed optimal plan. Review the proposed tactics and resources before saving.",
@@ -2560,6 +2603,10 @@ export const revisedManualSections: ManualSection[] = [
       {
         "label": "Race Preparation",
         "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Supply limits, effects and Fast Purchase",
+        "to": "/dashboard/manual?section=race-supplies-deep"
       }
     ]
   },
