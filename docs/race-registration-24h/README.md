@@ -1,6 +1,6 @@
 # Race registration 30/21/14/1 and editable Race Plans
 
-Status: implementation candidate committed on isolated GitHub branch; 21 policy JS checks, 12 read-only SQL arithmetic checks, 72 localized notification presentation cases and 3 timestamp/marker checks passed. No runtime SQL executed, no full frontend build, no production writes or deployment.
+Status: implementation candidate committed on isolated GitHub branch; 21 policy JS checks, 12 read-only SQL arithmetic checks, 72 localized notification presentation cases, 3 timestamp/marker checks, 14 quote-window checks and 8 calendar-status checks passed. Six previous GitHub workflows passed at commit 37b9bba; latest SQL candidate changes require isolated execution. No production writes or deployment.
 
 ## Approved policy (supersedes 60/7/1 draft)
 
@@ -41,6 +41,10 @@ src/lib/raceRegistrationPolicyV2.mjs implements date calculations, exact lineup 
 
 The Race Detail timeline, version-gated preparation/stage UI, notification presentation (8 locales, existing generic artwork), SQL policy, guarded RPC hooks, notification triggers and scheduler wiring are now in this branch. SQL is deliberately outside supabase/migrations and must not run automatically.
 
-Isolated database execution order: runtime-policy-candidate.sql, runtime-hooks-candidate.sql, runtime-notifications-candidate.sql, runtime-rollout-candidate.sql. The rollout switch defaults OFF. Only enable on a disposable test database after installation checks. A disabled switch does not undo already marked races; rollback of activated races requires an explicit recovery plan.
+Isolated database execution order: runtime-policy-candidate.sql, runtime-hooks-candidate.sql, runtime-notifications-candidate.sql, runtime-rollout-candidate.sql, runtime-calendar-candidate.sql, runtime-security-candidate.sql. The rollout switch defaults OFF. Only enable on a disposable test database after installation checks. A disabled switch does not undo already marked races; rollback of activated races requires an explicit recovery plan.
 
 Before approval: verify full frontend build and all SQL functions on the isolated DB; test ordinary and UWT quotas, late applicants, final review, exact cutoff, plan edits, overlapping deadlines, finance/engine submission idempotency, fallback, notification delivery/deduplication (including existing opening digest and 24h reminder), direct guest writes, race reschedules and season rollover. Recheck candidate marker handling if race records are reused or schedule changes. The test branch creation was blocked by separate Supabase cost approval. No production changes were made.
+
+## Follow-up audit — 15 December 2026
+
+The quote predicate now allows the trusted automatic finalizer from the precise lineup lock through (but excluding) Stage 1 start, even across midnight. Browser saves remain forbidden at or after lock. Missing/inconsistent timestamps fail closed. Existing quote calculation and financial debit logic are unchanged. The older preparation deadline scheduler skips opted-in races, leaving the existing automatic eligible-lineup processor as the single authoritative finalizer. Fixed malformed dollar-quoted SQL bodies in policy and notification candidates. Two read-only regression files exercise the exact candidate predicates against PostgreSQL without installing functions or writing any records: quote-boundary-readonly.sql (14/14) and calendar-boundary-readonly.sql (8/8). They are not database integration tests. The legacy 360-day ordinal is unchanged; marked races use exact UTC game timestamps for the modified application/status paths. Isolated installation, ACL caller compatibility, scheduler delivery, resource conflicts, finance and engine end-to-end testing remain release gates.
