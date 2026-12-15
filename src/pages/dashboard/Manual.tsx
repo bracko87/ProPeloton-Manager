@@ -3360,6 +3360,37 @@ export default function ManualPage(): JSX.Element {
 
                 {isOpen ? (
                   <div className="border-t border-slate-100 px-5 py-5">
+                    {englishRevision ? (
+                      <div data-manual-layout="reading" className="max-w-5xl space-y-6 py-1">
+                        <p className="text-base leading-7 text-slate-800">{section.overview}</p>
+                        {section.facts && section.facts.length > 0 ? (
+                          <dl className="grid gap-x-8 gap-y-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 sm:grid-cols-2">
+                            {section.facts.map(fact => (
+                              <div key={`${section.id}:${fact.label}:${fact.value}`}>
+                                <dt className="text-sm font-medium text-slate-500">{fact.label}</dt>
+                                <dd className="mt-1 text-sm leading-6 text-slate-900">{fact.value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        ) : null}
+                        {section.details.length > 0 ? (
+                          <div className="space-y-4 text-base leading-7 text-slate-700">
+                            {section.details.map((paragraph, index) => (
+                              <p key={`${section.id}:detail:${index}`}>{paragraph}</p>
+                            ))}
+                          </div>
+                        ) : null}
+                        {section.tips && section.tips.length > 0 ? (
+                          <aside className="border-l-4 border-yellow-400 bg-yellow-50 px-4 py-4">
+                            <h3 className="text-base font-semibold text-slate-900">{t('ui.practicalTips')}</h3>
+                            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+                              {section.tips.map((tip, index) => <li key={`${section.id}:tip:${index}`}>{tip}</li>)}
+                            </ul>
+                          </aside>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <>
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.summary')}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -3433,6 +3464,9 @@ export default function ManualPage(): JSX.Element {
                         </ul>
                       </div>
                     ) : null}
+
+                      </>
+                    )}
 
                     {section.relatedLinks && section.relatedLinks.length > 0 ? (
                       <div className="mt-5 flex flex-wrap gap-2">
