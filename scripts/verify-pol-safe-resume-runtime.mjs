@@ -153,13 +153,28 @@ try{
     assert.deepEqual(b,a,'Historical checkpoint result changed across worker update')
     console.log('PASS actual worker checkpoint steps 0-8 and unchanged old resume 5-7:',lane)
   }
-  const heavy=makeInput(f,'baseline_universal',72)
-  await steps(current,heavy,0,10,'{}',correctedBase)
-  console.log('PASS 72-rider checkpoint serialization, scoring and final submission')
-  for(const lane of ['baseline_universal','experimental_mountain_v1','experimental_breakaway_v1']){
-    const input=makeInput(f,lane,12)
-    await steps(current,input,0,10,'{}',lane==='baseline_universal'?correctedBase:correctedPilot)
+  // Compare identical serialized inputs and the full original worker. Never
+  // downgrade a hard publication gate or treat a shared failure as success.
+  const comparisons=[]
+  for(const [lane,count] of [['baseline_universal',72],['baseline_universal',12],['experimental_mountain_v1',12],['experimental_breakaway_v1',12]]){
+    const input=makeInput(f,lane,count)
+    const expected=lane==='baseline_universal'?correctedBase:correctedPilot
+    const outputs=[]
+    for(const [label,worker,pin] of [['original',previous,clock],['candidate',current,expected]]){
+      try{
+        await steps(worker,input,0,10,'{}',pin)
+        outputs.push({label,passed:true})
+      }catch(error){
+        outputs.push({label,passed:false,error:String(error.message)})
+      }
+    }
+    const [a,b]=outputs
+    const sameFailure=!a.passed&&!b.passed&&a.error===b.error
+    const record={lane,count,originalPassed:a.passed,candidatePassed:b.passed,sameFailure,originalError:a.error,candidateError:b.error}
+    comparisons.push(record)
+    console.log('PUBLICATION_COMPARISON',JSON.stringify(record))
   }
+  assert.ok(comparisons.every(c=>c.candidatePassed),'Final publication remains blocked; see PUBLICATION_COMPARISON')
 }finally{
   delete globalThis.__polTestInput
   rmSync(dir,{recursive:true,force:true})
