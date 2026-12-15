@@ -17,13 +17,13 @@ $$;
 -- Shared quote timing predicate. All clocks are wall-clock game timestamps.
 CREATE OR REPLACE FUNCTION private.registration_v2_quote_closed(
   p_now timestamp,p_lock timestamp,p_start timestamp,p_trusted_finalizer boolean)
-RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO 'pg_catalog' AS $
+RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path TO 'pg_catalog' AS $$
  SELECT CASE
    WHEN p_now IS NULL OR p_lock IS NULL OR p_start IS NULL OR p_lock>=p_start THEN true
    WHEN p_now<p_lock THEN false
    WHEN coalesce(p_trusted_finalizer,false) AND p_now<p_start THEN false
    ELSE true END
-$;
+$$;
 REVOKE ALL ON FUNCTION private.registration_v2_quote_closed(timestamp,timestamp,timestamp,boolean) FROM PUBLIC,anon,authenticated;
 
 -- Explicit opt-in; preserve existing final decisions and active preparation records.
