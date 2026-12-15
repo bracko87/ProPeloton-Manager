@@ -1,0 +1,39 @@
+name: Registration v2 full-schema host readiness (no deploy)
+
+on:
+  push:
+    branches:
+      - feature/race-registration-24h-lock-20261215
+    paths:
+      - '.github/workflows/registration-v2-hosted.yml'
+      - 'docs/race-registration-24h/hosted-rehearsal.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registration-v2-hosted-rehearsal
+  cancel-in-progress: false
+
+jobs:
+  hosted-rehearsal:
+    if: github.ref == 'refs/heads/feature/race-registration-24h-lock-20261215'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Production server build, verified using project metadata on 2026-12-15.
+      REGISTRATION_PG_IMAGE: public.ecr.aws/supabase/postgres:17.6.1.063
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify compatible disposable Supabase PostgreSQL environment
+        run: bash docs/race-registration-24h/hosted-rehearsal.sh preflight
+      - name: Report schema input requirement
+        run: |
+          echo 'Cloud database host verified. Full rehearsal requires a securely supplied current schema-only archive.'
+          echo 'No production connection, database dump, data transfer, or deployment was attempted.'
+      - name: Destroy disposable database
+        if: always()
+        run: docker rm -f ppm-registration-rehearsal 2>/dev/null || true
