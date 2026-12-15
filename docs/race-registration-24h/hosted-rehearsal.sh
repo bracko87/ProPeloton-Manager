@@ -96,22 +96,35 @@ echo 'PASS: disposable restore database bootstrapped without archive or producti
 # Never use this role to connect to the production database.
 docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select rolsuper from pg_roles where rolname=current_user;" | grep -qx t
 echo 'PASS: isolated restore administrator has superuser permissions.'
-# These non-login placeholders represent existing production role names only.
-# No production role passwords or grants are transferred here. Archive restores
-# actual object-level grants. Existing managed role attributes are unchanged.
+# All 19 non-pg_* production role names, verified through a read-only pg_roles
+# inventory on 2026-12-15. pg_dump schema archives do not include global roles.
+# Create missing roles ONLY in the isolated container. No passwords, login,
+# elevated attributes or global memberships are copied. The archive restores
+# the actual object ACLs. Existing managed role attributes remain unchanged.
 docker exec -i "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 <<'SQL'
 DO $roles$
 DECLARE role_name text;
 BEGIN
  FOREACH role_name IN ARRAY ARRAY[
-  'supabase_etl_admin','supabase_privileged_role','supabase_read_only_user',
-  'supabase_replication_admin','v4_historical_research_login',
-  'v4_historical_research_reader','v4_live_shadow_read_login'
+  'anon','authenticated','authenticator','dashboard_user','pgbouncer','postgres','service_role','supabase_admin','supabase_auth_admin','supabase_etl_admin','supabase_functions_admin','supabase_privileged_role','supabase_read_only_user','supabase_realtime_admin','supabase_replication_admin','supabase_storage_admin','v4_historical_research_login','v4_historical_research_reader','v4_live_shadow_read_login'
  ] LOOP
   IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname=role_name) THEN
+   -- Fail rather than fabricate core security roles which must be supplied
+   -- by the Supabase image itself.
+   IF role_name IN ('postgres','supabase_admin','anon','authenticated','service_role','authenticator') THEN
+     RAISE EXCEPTION 'Missing core managed role in matching image';
+   END IF;
    EXECUTE format('CREATE ROLE %I NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS NOINHERIT',role_name);
+   RAISE NOTICE 'Provisioned non-login role placeholder: %',role_name;
   END IF;
  END LOOP;
+ IF (SELECT count(*) FROM pg_roles WHERE rolname = ANY(ARRAY['anon','authenticated','authenticator','dashboard_user','pgbouncer','postgres','service_role','supabase_admin','supabase_auth_admin','supabase_etl_admin','supabase_functions_admin','supabase_privileged_role','supabase_read_only_user','supabase_realtime_admin','supabase_replication_admin','supabase_storage_admin','v4_historical_research_login','v4_historical_research_reader','v4_live_shadow_read_login'])) <> 19 THEN
+   RAISE EXCEPTION 'Incomplete production role inventory';
+ END IF;
+ IF (SELECT count(*) FROM pg_roles WHERE rolname = ANY(ARRAY['anon','authenticated','dashboard_user','pgbouncer','postgres','service_role','supabase_auth_admin','supabase_functions_admin','supabase_realtime_admin','supabase_storage_admin','v4_historical_research_reader','v4_live_shadow_read_login'])) <> 12 THEN
+   RAISE EXCEPTION 'Missing role referenced by production database objects';
+ END IF;
+ RAISE NOTICE 'PASS: all 19 production roles present, including all 12 referenced roles';
 END $roles$;
 -- Probe exact production extension installation and cross-owner restoration
 -- without ever receiving the protected archive. Roll back all probe DDL.
@@ -127,7 +140,10 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions VERSION '1.1';
 CREATE SCHEMA registration_restore_probe AUTHORIZATION supabase_auth_admin;
 CREATE TABLE registration_restore_probe.probe(id integer);
 ALTER TABLE registration_restore_probe.probe OWNER TO supabase_auth_admin;
-GRANT SELECT ON registration_restore_probe.probe TO v4_historical_research_reader;
+-- Verify restore of ownership and ACL references across the complete observed set.
+GRANT SELECT ON registration_restore_probe.probe TO anon,authenticated,dashboard_user,pgbouncer,postgres,service_role,supabase_auth_admin,supabase_functions_admin,supabase_realtime_admin,supabase_storage_admin,v4_historical_research_reader,v4_live_shadow_read_login;
+ALTER TABLE registration_restore_probe.probe ENABLE ROW LEVEL SECURITY;
+CREATE POLICY restore_probe_policy ON registration_restore_probe.probe FOR SELECT TO anon,authenticated,dashboard_user,pgbouncer,service_role,supabase_functions_admin,supabase_realtime_admin,supabase_storage_admin,v4_historical_research_reader,v4_live_shadow_read_login USING (true);
 ROLLBACK;
 SQL
 echo 'PASS: all six production extension versions and cross-owner DDL work under isolated restore administrator.'
@@ -136,12 +152,15 @@ docker exec -i "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v
 CREATE SCHEMA registration_restore_probe AUTHORIZATION supabase_auth_admin;
 CREATE TABLE registration_restore_probe.probe(id integer);
 ALTER TABLE registration_restore_probe.probe OWNER TO supabase_auth_admin;
-GRANT SELECT ON registration_restore_probe.probe TO v4_historical_research_reader;
+-- Verify restore of ownership and ACL references across the complete observed set.
+GRANT SELECT ON registration_restore_probe.probe TO anon,authenticated,dashboard_user,pgbouncer,postgres,service_role,supabase_auth_admin,supabase_functions_admin,supabase_realtime_admin,supabase_storage_admin,v4_historical_research_reader,v4_live_shadow_read_login;
+ALTER TABLE registration_restore_probe.probe ENABLE ROW LEVEL SECURITY;
+CREATE POLICY restore_probe_policy ON registration_restore_probe.probe FOR SELECT TO anon,authenticated,dashboard_user,pgbouncer,service_role,supabase_functions_admin,supabase_realtime_admin,supabase_storage_admin,v4_historical_research_reader,v4_live_shadow_read_login USING (true);
 SQL
 docker exec "$name" pg_dump -U supabase_admin -d registration_v2_rehearsal --schema=registration_restore_probe --schema-only --format=custom --file=/tmp/registration-probe.dump
 docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA registration_restore_probe CASCADE;'
 docker exec "$name" pg_restore -U supabase_admin -d registration_v2_rehearsal --schema-only --exit-on-error --no-publications --no-subscriptions /tmp/registration-probe.dump
-docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select pg_get_userbyid(relowner)='supabase_auth_admin' and has_table_privilege('v4_historical_research_reader',oid,'SELECT') from pg_class where oid='registration_restore_probe.probe'::regclass;" | grep -qx t
+docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select pg_get_userbyid(relowner)='supabase_auth_admin' and relrowsecurity and (select bool_and(has_table_privilege(r,oid,'SELECT')) from unnest(ARRAY['anon','authenticated','dashboard_user','pgbouncer','postgres','service_role','supabase_auth_admin','supabase_functions_admin','supabase_realtime_admin','supabase_storage_admin','v4_historical_research_reader','v4_live_shadow_read_login']) r) and exists(select 1 from pg_policy where polrelid=pg_class.oid and polname='restore_probe_policy' and cardinality(polroles)=10) from pg_class where oid='registration_restore_probe.probe'::regclass;" | grep -qx t
 docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA registration_restore_probe CASCADE;'
 docker exec "$name" rm -f /tmp/registration-probe.dump
-echo 'PASS: synthetic custom archive restored with exact object owner and ACL preserved.'
+echo 'PASS: synthetic custom archive restored with exact object owner, all referenced ACL roles and RLS policy preserved.'
