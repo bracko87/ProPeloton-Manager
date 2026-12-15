@@ -182,3 +182,11 @@ jobs:
           test -s /tmp/registration-access-guard.sql
           psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-access-guard.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-access.sql
+      - name: Verify rescheduling, season-copy isolation and actual notification selection
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-calendar-baselines.sql
+          sed -n '/^-- BEGIN registration_v2_schedule_safety$/,/^-- END registration_v2_schedule_safety$/p' runtime-calendar-candidate.sql > /tmp/registration-schedule-safety.sql
+          test -s /tmp/registration-schedule-safety.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-schedule-safety.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-reschedule.sql

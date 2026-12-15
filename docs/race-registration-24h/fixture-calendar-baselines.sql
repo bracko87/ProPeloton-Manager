@@ -1,3 +1,36 @@
+CREATE OR REPLACE FUNCTION public.season_calendar_shift_json_v1(p_value jsonb, p_source_season integer, p_target_season integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+AS $function$
+declare
+  v_type text;
+  v_result jsonb;
+  v_text text;
+  v_source_year text:=(1999+p_source_season)::text;
+  v_target_year text:=(1999+p_target_season)::text;
+begin
+  if p_value is null then return null; end if;
+  v_type:=jsonb_typeof(p_value);
+  if v_type='object' then
+    select coalesce(jsonb_object_agg(e.key,public.season_calendar_shift_json_v1(e.value,p_source_season,p_target_season)),'{}'::jsonb)
+    into v_result from jsonb_each(p_value) e;
+    return v_result;
+  elsif v_type='array' then
+    select coalesce(jsonb_agg(public.season_calendar_shift_json_v1(a.value,p_source_season,p_target_season)),'[]'::jsonb)
+    into v_result from jsonb_array_elements(p_value) a;
+    return v_result;
+  elsif v_type='string' then
+    v_text:=p_value#>>'{}';
+    v_text:=replace(v_text,'Season '||p_source_season::text,'Season '||p_target_season::text);
+    v_text:=replace(v_text,'S'||p_source_season::text||' ','S'||p_target_season::text||' ');
+    v_text:=replace(v_text,v_source_year||'-',v_target_year||'-');
+    return to_jsonb(v_text);
+  end if;
+  return p_value;
+end;
+$function$;
+CREATE OR REPLACE FUNCTION public.process_race_application_daily_update_v1() RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"success":true,"fixture_daily_digest":true}'::jsonb $$;
 -- Synthetic database only; exact baseline definitions from read-only catalog.
 CREATE OR REPLACE FUNCTION public.season_calendar_sanitize_metadata_v1(p_metadata jsonb, p_source_season integer, p_target_season integer, p_kind text)
  RETURNS jsonb
