@@ -122,7 +122,7 @@
       ],
       "details": [
         "Start on Overview. Look for urgent alerts, upcoming races and deadlines. If there are no urgent tasks, you can plan ahead instead of trying to do everything on your first visit.",
-        "Open Squad and look at the riders you already have. In Skills View, find riders suited to flat roads, climbing, sprint finishes and time trials. In Financial View and Form & Development, check wages, contracts, fatigue and availability. Choose riders for the route, not simply by Overall.",
+        "Open Squad and look at the riders you already have. Open individual Rider Profiles to find riders suited to flat roads, climbing, sprint finishes and time trials, and check wages and contracts. Form & Development shows fatigue and health. Premium managers can also compare the roster in Skills View and Financial View. Choose riders for the route, not simply by Overall.",
         "Open Training. Check the current plan before changing it. Riders who are racing soon may need lighter work or recovery; riders with time between races can work on their skills. The Head Coach can also manage a rolling training plan where delegation is available.",
         "Open Equipment and check Inventory and Race Supplies. Find out which items and consumables you already own before visiting Market. You do not need to replace a usable setup simply because a better one is for sale.",
         "Use Calendar to find a suitable race. Read the race profile, entry requirements and application deadline. After your team is accepted, open Race Preparation: select the riders and support resources in the Race Plan, then prepare the Stage Plans. Check the readiness status before the plans lock.",
@@ -390,14 +390,69 @@
         "Availability describes health and eligibility. Fit means no current health restriction of that type. Not fully fit means the rider has not completely recovered and may still be selectable. Injured or Sick riders can be unavailable. Check the actual Selection information in the profile and Race Preparation before confirming your lineup.",
         "Morale describes the rider's current morale, shown from Bad through Low, Okay, Good and Great. If morale is poor, review the rider's recent situation and avoid assuming that another difficult race or more training will fix it.",
         "Race Sharpness is the rider's racing rhythm, not the same as fatigue or skill. A fresh rider who has not raced for a while may lack sharpness. A rider with good sharpness may nevertheless need rest. The detailed Race Sharpness guide explains this balance.",
-        "Potential describes development prospects, not today's race ability. A promising young rider is worth considering for the future, but the Potential label is not a guarantee of how strong they will become. See Rider Development and Training for progression decisions.",
+        "Potential describes development prospects, not today's race ability. Read Rider Development, Age and Potential for the meaning of the Potential labels and how skills improve.",
         "Example: two climbers have similar Climbing and Endurance. One is Fresh and Fit, while the other is Very Tired after several races. If both are eligible, the fresher rider may be the better choice for a new mountain stage. The more tired rider is not necessarily a worse long-term investment."
       ],
       "relatedLinks": [
         "Fitness, fatigue and health",
         "Race Sharpness",
         "The nine attributes",
-        "Open Race Preparation"
+        "Open Race Preparation",
+        "Rider Development, Age and Potential"
+      ]
+    },
+    "rider-development-potential": {
+      "category": "Riders",
+      "title": "Rider Development, Age and Potential",
+      "subtitle": "How riders improve over time, why progress can be slow and what changes as they get older.",
+      "overview": "A rider does not become stronger simply because you sign them or select Hard training. Development comes from useful activity over time. Regular Training, Training Camps and racing can all contribute, while age, inactivity, health and the type of work influence the outcome.",
+      "details": [
+        "Start with a purpose for the rider. If a young rider already has good Climbing and Endurance, you might develop them for mountain stages. A rider with good Flat and Teamwork could become a useful helper. You can work on weaknesses too, but you do not need to turn every rider into an all-rounder.",
+        "Training produces small amounts of progress in individual attributes. A training focus usually favours certain skills while also working on related areas. Sprint training, for example, mainly helps sprinting, with some benefit to other skills. Repeatedly concentrating on one specialty can also contribute to small losses in neglected areas. Use a varied programme when you want to maintain a broader range of abilities.",
+        "Progress is accumulated rather than added as a whole skill point after every session. During the normal weekly development processing, which takes place on in-game Monday, earned changes are converted into visible attribute values when enough progress has accumulated. Smaller amounts carry forward. If Climbing is still 62 after several sessions, that does not necessarily mean the sessions produced nothing.",
+        "Racing also contributes to development. Completing races gives riders experience in areas such as Endurance, Resistance, Race IQ and Teamwork. The race profile and duties can influence additional progress: mountain racing offers climbing experience, time trials offer time-trial experience, and support duties can develop teamwork. A race result is not the only measure of what a rider learned. Racing too often, however, can leave the rider tired for the next event.",
+        "Potential describes a rider's development prospects. The labels are Limited, Average, Promising, High and Elite. A rider with higher Potential generally has a better opportunity to develop, especially while young, but Potential is not the same as Overall or a guaranteed future rating. Two riders with the same label can develop at different speeds.",
+        "Age matters. Younger riders generally benefit more from development and have longer to improve before age-related losses become important. Riders in their twenties can combine development with competitive results. As riders move into their later twenties and thirties, improvement generally becomes slower and age-related physical decline can gradually offset training gains. A rider does not automatically become unsuitable for racing on a particular birthday.",
+        "Older riders can remain valuable. An experienced specialist with strong current attributes may be the best choice for important races now, even when a younger rider has better development prospects. Consider the older rider's current ability, condition, wage and planned role rather than age alone. Continued suitable training and racing can help maintain useful skills.",
+        "Long periods without meaningful training or racing can lead to gradual skill losses. A short planned rest is different from abandoning a rider's development programme. Extended injury or illness can also interrupt progress; allow the rider to recover rather than forcing hard training to make up for missed work.",
+        "Developing Team and Youth Academy are separate routes for building younger riders over time. They have their own eligibility, management and access rules. If you have those programmes available, read their guides before moving a rider or recruiting a prospect. The aim is to give riders a suitable workload and opportunities, not merely to move them into another roster."
+      ],
+      "tips": [
+        "Think in in-game weeks and months rather than individual sessions. Review actual changes and condition together before increasing workload.",
+        "Example: a young climber with High Potential may be a good long-term signing, but an experienced climber who is already strong and fresh may still be your better leader for next week's tour. You can develop the younger rider without expecting them to win immediately."
+      ],
+      "relatedLinks": [
+        "Regular Training",
+        "Training Camps",
+        "Developing Team",
+        "Youth Academy",
+        "Following rider progress"
+      ]
+    },
+    "rider-development-monitoring": {
+      "category": "Riders",
+      "title": "Following Rider Progress",
+      "subtitle": "Understand visible skill changes, recorded history and pending progress.",
+      "overview": "You can follow the progress of a rider by comparing their actual attributes over time. Do not judge a development plan by a single race result, by Overall alone or by the expectation that every training session must produce a visible increase.",
+      "details": [
+        "Open an owned Rider Profile and look at Skill Attributes. When a recent change is available, a small positive or negative indicator can appear beside an attribute. This tells you what changed; the associated source information, where shown, helps explain whether training, racing, age or inactivity contributed.",
+        "Overall can stay the same even when one or more attributes change. For example, an increase from 62 to 63 in Climbing can be useful to a mountain rider even if the displayed Overall has not moved. Look at the skills that matter for the rider's intended role.",
+        "The Performance tab on the owned Rider Profile provides Premium analysis, including Skill progression over the last 26 or 52 in-game weeks where records exist. Use the longer view to distinguish a short plateau from a more persistent trend. The ordinary current skill values are still available without Premium.",
+        "Rider Development Lab is available through the development area in Training and Premium Center. It compares recorded skill changes across the latest eight in-game weeks. The figure is the combined net change across the nine attributes, not the change in Overall. A gain in one skill and a loss in another can offset one another.",
+        "Pending skill progress is earned progress that has not yet been converted into permanent attribute changes. It is not a forecast of the rider's eventual Potential and it should not be added directly to their visible ratings. Several small gains can be spread across different attributes; a positive pending total does not guarantee a particular attribute increase at the next update.",
+        "History coverage tells you how much recorded development information is available. If there are not enough comparable weekly records, the game cannot show a meaningful trend. No recorded change is different from no recorded history. Allow the game to collect real weekly records before drawing conclusions.",
+        "Development leaders, Prospect watch and Fatigue watch can help you decide which riders to inspect. A rider appearing in Prospect watch is worth reviewing, not automatically worth selecting or promoting. If a developing rider repeatedly appears in Fatigue watch, review their workload before adding more sessions. These tools provide information; they do not increase skills by themselves.",
+        "Example: a rider shows no visible change this week, but their pending progress has increased. If the training plan suits their role and they remain in good condition, there is no need to switch to Hard simply to make the numbers move faster. Check again after further weekly processing."
+      ],
+      "tips": [
+        "Compare similar periods with enough history. A rider returning from injury may need time to rebuild before a development trend becomes clear."
+      ],
+      "relatedLinks": [
+        "Open Squad",
+        "Open Rider Development Lab",
+        "Open Premium Center",
+        "Rider Development, Age and Potential",
+        "Regular Training"
       ]
     },
     "developing-team": {
