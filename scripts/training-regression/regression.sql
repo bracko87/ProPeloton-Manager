@@ -164,3 +164,14 @@ begin
   if exists(select 1 from public.trn_test_progress) then raise exception 'nonpositive progress applied'; end if;
 end $$;
 \echo PASS: 176 manual/coach activity cases; 9 focus distributions; null/zero/negative progress unchanged.
+
+\ir ../../supabase/patches/trn-001-002-rollback.sql
+DO $$ begin
+  if md5(replace(pg_get_functiondef('public.apply_focus_progress(uuid,text,numeric)'::regprocedure),chr(13),'')) <> 'a7e5b745b48656ed7491e3ebdd8a3565' then raise exception 'rollback fingerprint mismatch'; end if;
+  if md5(replace(pg_get_functiondef('public.process_daily_coach_regular_training_v1(date)'::regprocedure),chr(13),'')) <> 'cf1b948e0f983eae69c03acc85f0942b' then raise exception 'rollback fingerprint mismatch'; end if;
+  if md5(replace(pg_get_functiondef('public.process_daily_regular_training_base_head_coach_v1()'::regprocedure),chr(13),'')) <> '19dadea590659b3c04dd02b1aa129d15' then raise exception 'rollback fingerprint mismatch'; end if;
+  if md5(replace(pg_get_functiondef('public.process_daily_fatigue()'::regprocedure),chr(13),'')) <> '7bed556c59758ce1af2f1a90c4077e51' then raise exception 'rollback fingerprint mismatch'; end if;
+end $$;
+\echo PASS: guarded rollback restores all four original production fingerprints.
+\ir ../../supabase/patches/trn-001-002.sql
+\echo PASS: reviewed patch reapplies after rollback.
