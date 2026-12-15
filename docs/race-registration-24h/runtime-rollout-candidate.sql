@@ -7,10 +7,11 @@ CREATE TABLE private.registration_v2_rollout (
 );
 INSERT INTO private.registration_v2_rollout(singleton,enabled) VALUES(true,false);
 REVOKE ALL ON private.registration_v2_rollout FROM PUBLIC,anon,authenticated;
-GRANT SELECT,UPDATE ON private.registration_v2_rollout TO service_role;
+-- Activation is a controlled database-owner operation, not a service/browser RPC.
+REVOKE ALL ON private.registration_v2_rollout FROM service_role;
 CREATE OR REPLACE FUNCTION private.registration_v2_tick()
 RETURNS void LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
-DECLARE rec record; v_now timestamp:=public.get_current_game_timestamp()::timestamp;
+DECLARE rec record; v_now timestamp:=public.get_current_game_timestamp() AT TIME ZONE 'UTC';
 BEGIN
   IF NOT coalesce((SELECT enabled FROM private.registration_v2_rollout WHERE singleton),false) OR v_now IS NULL THEN RETURN; END IF;
   FOR rec IN SELECT rr.race_id FROM public.race_entry_rules rr JOIN public.races r ON r.id=rr.race_id
@@ -23,7 +24,8 @@ BEGIN
   PERFORM private.registration_v2_due_notices();
 END $$;
 REVOKE ALL ON FUNCTION private.registration_v2_tick() FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION private.registration_v2_tick() TO service_role;
+-- Called under the public SECURITY DEFINER preselection scheduler's owner.
+REVOKE ALL ON FUNCTION private.registration_v2_tick() FROM service_role;
 DO $wire$
 DECLARE d text; anchor text:='  perform private.registration_v2_review_due();';
 BEGIN
