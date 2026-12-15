@@ -547,41 +547,26 @@
     },
     "training": {
       "category": "Training",
-      "title": "Regular Training and Training Camps",
-      "subtitle": "Improve riders without destroying freshness.",
-      "overview": "Training controls rider development and fatigue. Regular training is ongoing. Training camps are stronger, more expensive blocks with location, weather, riders and staff.",
+      "title": "Training — Planning the Rider's Workload",
+      "subtitle": "Choose useful training, allow recovery and prepare riders for the races that matter.",
+      "overview": "Training is a long-term investment in your riders. The aim is to improve their skills without leaving them too tired to race. Start with the race calendar, then decide what each rider needs between events.",
       "details": [
-        "Regular training can use team defaults and individual rider plans. Focus areas include general, recovery, sprint, climbing, flat, time trial, endurance, resistance, race IQ and teamwork.",
-        "Hard training can create more gains but also more fatigue and risk. Recovery training is useful after hard races or stage races.",
-        "Training camps include location, region, camp type, terrain profile, altitude, stars, cost index, quality multiplier, recovery comfort, preferred weeks, risky weeks and closed weeks.",
-        "Camp quotes can include travel, accommodation, camp fee, logistics, total cost, per-rider cost, weather state, training modifier, missed-day chance and warnings.",
-        "Current camp pages show participants, staff, weather, staff boost summaries, daily reports and training plans for upcoming camp days."
-      ],
-      "facts": [
-        {
-          "label": "Training tabs",
-          "value": "Regular and Camps"
-        },
-        {
-          "label": "Regular intensities",
-          "value": "Recovery, light, normal, hard"
-        },
-        {
-          "label": "Camp types",
-          "value": "General, sprint, climbing, flat, time trial"
-        },
-        {
-          "label": "Camp plan intensities",
-          "value": "Day off, light, normal, hard"
-        }
+        "Regular Training is for everyday sessions when riders are free. Use Team Defaults for the usual plan and Rider Overrides when an individual rider needs something different. The Regular Training guide explains how to save and change these plans.",
+        "Training Camps are separately booked blocks of focused work. They involve travel, accommodation and other expenses, so choose a camp only when it fits your calendar and budget. A camp is not required for normal rider development.",
+        "The development area in Training provides Premium analysis of recorded progress. It does not replace the ordinary training controls, which are available to free managers.",
+        "Before increasing intensity, look at the rider's upcoming races, current fatigue, health and intended role. A rider preparing for an important event tomorrow may benefit more from rest than from another skill-building session.",
+        "Useful sessions contribute to gradual skill development; racing adds experience but also workload. Daily fatigue and longer-term attribute progression are separate processes. Check the rider again after the game has processed the activity rather than expecting immediate permanent gains."
       ],
       "tips": [
-        "Do not train everyone hard all the time.",
-        "Match training to race calendar and rider role.",
-        "Check camp cost before booking."
+        "Start with a manageable Team Default. Adjust riders individually when their health, race schedule or development needs differ."
       ],
       "relatedLinks": [
-        "Open Training"
+        "Open Training",
+        "Regular Training",
+        "Training focus and intensity",
+        "Training Camps",
+        "Rider development",
+        "Fatigue and health"
       ]
     },
     "equipment": {
@@ -1633,58 +1618,56 @@
     },
     "fitness-health-deep": {
       "category": "Riders",
-      "title": "Fitness, Fatigue, Injury and Illness",
-      "subtitle": "Why a strong rider can still be a poor selection.",
-      "overview": "Availability and fatigue can reduce practical race value even when overall and skills are high.",
-      "details": [
-        "A fit rider can still have high fatigue.",
-        "Injured or sick riders require medical recovery rather than normal race selection.",
-        "Not fully fit means the rider may race but is not at ideal readiness.",
-        "Hard training and heavy race calendars both increase overload risk.",
-        "Medical staff and recovery systems can improve handling of health problems.",
-        "A race crash can end with no lasting injury, a minor injury, a moderate injury or a major injury.",
-        "Minor race injuries are short persistent health cases. The rider can still be selected, but remains not fully fit and can lose race sharpness while recovering.",
-        "Moderate race injuries also leave the rider selectable, but the medical case and recovery effects are stronger and can affect the following stages or race days.",
-        "Major race injuries create genuine unavailability. The rider can abandon the current stage and can be blocked from later stages or races until recovery.",
-        "Race health outcomes are written into the real squad state after the stage; they are not replay-only events."
-      ],
+      "title": "Fitness, Fatigue, Rest and Medical Recovery",
+      "subtitle": "Understand workload, health restrictions and how to get riders ready to race.",
+      "overview": "Fatigue is accumulated tiredness, not a rider's long-term ability. Training, racing and repeated demanding days create workload; recovery reduces it. Health restrictions are a separate issue and can affect selection even when the fatigue score looks manageable.",
       "facts": [
         {
-          "label": "Availability",
-          "value": "Fit, not fully fit, injured, sick"
+          "label": "Fatigue scale",
+          "value": "0–100; higher means more tired"
         },
         {
-          "label": "Fatigue",
-          "value": "Represents accumulated tiredness and stress"
+          "label": "Health labels",
+          "value": "Fit, Not fully fit, Injured, Sick"
         }
       ],
+      "details": [
+        "Read fatigue in Form & Development or the individual Rider Profile. Fresh means relatively little accumulated fatigue; Normal means a moderate level; Tired, Very Tired and Exhausted indicate increasing workload. Do not confuse a high fatigue value with a high skill value.",
+        "Fatigue changes as the game processes activities and recovery. Rest, the Recovery attribute and support can help riders recover; racing, travel and hard training may add workload. Riders do not all recover at the same speed. Compare fatigue before and after a completed game day or stage, not immediately after saving a plan.",
+        "High fatigue can reduce effective performance and make repeated heavy days a poor development choice. It can also increase overload risk. If your rider is Exhausted, consider resting them or using another rider before committing to a new race. High fatigue by itself is not the same as an injury or automatic exclusion from race selection.",
+        "Fit means there is no current medical restriction of that type. Not fully fit means the rider has not fully recovered and may remain selectable. Injured or Sick riders can be unavailable. Open Availability & Medical and check Selection, expected recovery and current medical case before planning a race.",
+        "A medical case can have an active unavailable phase and a later recovering phase. Being allowed to return to racing is not the same as being back at full fitness. A recovering rider may still have reduced sharpness or readiness. Do not force them back into Hard training just because selection is available.",
+        "Crashes do not always cause lasting injuries. Minor and moderate race injuries can leave a rider selectable but Not fully fit, with ongoing recovery effects. Major injuries can force abandonment and block subsequent participation until the rider recovers. Check the recorded case rather than guessing from the replay alone.",
+        "Team Doctor and Physio help with medical care and recovery, while Nutritionist supports recovery and fitness consistency. They can improve support but cannot guarantee that illness or injury will never happen.",
+        "When a race finishes, review riders' updated condition before the next stage or event. For a stage race, a rider may have accumulated fatigue even after overnight recovery. Adjust future tactics or select a different rider for the next event when the rules allow it.",
+        "Example: your best climber is Very Tired after a stage race and has an important mountain event soon. A rest day or recovery plan may offer more immediate value than another hard climbing session. If the rider has a medical restriction, follow that restriction first."
+      ],
       "tips": [
-        "Protect key riders before important stage races."
+        "Use Day Off or Recovery focus for planned rest. If a rider's medical status or fatigue is still poor, reassess after processing instead of assuming a fixed number of rest days is sufficient."
+      ],
+      "relatedLinks": [
+        "Open Squad",
+        "Open Training",
+        "Training Focus, Intensity and Rest Days",
+        "Race Sharpness"
       ]
     },
     "race-sharpness-deep": {
       "category": "Riders",
-      "title": "Race Sharpness",
-      "subtitle": "Racing rhythm versus overload.",
-      "overview": "Race sharpness rewards useful racing rhythm but should be balanced with fatigue and freshness.",
+      "title": "Race Sharpness — Racing Rhythm and Freshness",
+      "subtitle": "Keep riders race-ready without overloading their schedule.",
+      "overview": "Race Sharpness describes how accustomed a rider is to racing. It is different from permanent attributes, health and fatigue. A rider can be well rested but short of racing rhythm, or race regularly and still be too tired for the next event.",
       "details": [
-        "Race sharpness is not the same as training fitness.",
-        "A rested rider may still lack race rhythm.",
-        "A sharp rider may still be too fatigued to perform well.",
-        "The best state depends on the next target race and rider role."
+        "Useful race participation helps maintain competitive rhythm. A long period without racing, or time away because of a medical problem, can leave a rider less sharp. Check the rider's Race Sharpness display where available rather than judging by the last result alone.",
+        "Fatigue measures the workload a rider is carrying. Sharpness does not cancel that workload. A rider who has raced several times recently may have good rhythm but need rest before the next target.",
+        "Use the calendar to plan opportunities to race before important events, with enough recovery time in between. A smaller race may be useful preparation when the route and timing suit the rider, but entering every possible race is not necessary.",
+        "If a rider is recovering from an injury or illness, health and safe availability come first. Rebuild race rhythm when the rider is eligible and in a suitable condition.",
+        "Example: two riders have similar skills. One has been away from racing and is fresh; the other has good Race Sharpness but is Exhausted. Neither value alone settles the decision. Consider the upcoming route, their health and how much recovery time remains."
       ],
-      "facts": [
-        {
-          "label": "Too little racing",
-          "value": "Can reduce competitive sharpness"
-        },
-        {
-          "label": "Too much racing",
-          "value": "Can create fatigue and overload"
-        }
-      ],
-      "tips": [
-        "Use smaller races to prepare key riders when appropriate."
+      "relatedLinks": [
+        "Fitness, fatigue and medical recovery",
+        "Rider development",
+        "Open Calendar"
       ]
     },
     "contracts-renewals-release": {
@@ -1855,90 +1838,106 @@
     },
     "regular-training-deep": {
       "category": "Training",
-      "title": "Regular Training Deep Guide",
-      "subtitle": "Team default training, individual plans and intensity.",
-      "overview": "Regular training is the normal ongoing development system for riders outside camps.",
+      "title": "Regular Training — Defaults, Overrides and Head Coach",
+      "subtitle": "Set a daily training plan manually or let an eligible coach manage it.",
+      "overview": "Regular Training lets you choose a Focus and Intensity for your riders. A saved plan controls what happens when the rider is free to train. It is not a request to train on top of a race or an active camp.",
       "details": [
-        "Team defaults give the squad a baseline training approach.",
-        "Individual plans override the team default when a rider needs specialist work.",
-        "Hard intensity increases training stress and fatigue risk.",
-        "Recovery intensity is useful around hard race blocks.",
-        "Training should follow rider role and calendar targets.",
-        "Health and race load matter too: a rider who is injured or not fully fit may lose sharpness or need lighter work even when the normal training plan would otherwise be suitable."
-      ],
-      "facts": [
-        {
-          "label": "Focuses",
-          "value": "General, recovery, sprint, climbing, flat, time trial, endurance, resistance, race IQ, teamwork"
-        },
-        {
-          "label": "Intensity",
-          "value": "Recovery, light, normal, hard"
-        }
+        "Open Training, then Regular Training. Under Team Defaults, choose the team, Focus and Intensity. Enable Auto-apply when rider is free if you want this plan to run automatically on eligible days, then select Save Team Default. A draft is not an active saved plan.",
+        "Rider Overrides let you give a particular rider a different plan. For example, you can leave most riders on General while setting a sprinter to Sprint and giving a tired leader Day Off. When managing manually, Save Override or Create Override saves an individual plan that takes priority over the team default until you change or clear it.",
+        "Read Effective today before changing a plan. Team default means the rider follows the shared plan, Persistent override means an individual plan is saved, and No plan means there is no effective plan displayed. If a plan is marked Manual only, do not assume it will run automatically when the rider is free.",
+        "Head Coach Training Automation is optional and requires Premium and an eligible Head Coach (or U23 Head Coach for the relevant team). Once enabled, the coach prepares a rolling three-day plan. Only today's effective decision is shown; the plan is recalculated as the game moves forward and the rider's condition and commitments change.",
+        "You remain in control. For a coach-managed rider, Save Today Override changes the current game day only. The coach resumes the next game day. Clear Today Override restores the coach's current plan. If you disable automation, the saved Team Defaults and persistent overrides apply again.",
+        "Coach skills affect the quality of decisions: Training supports focus selection and session quality; Recovery Planning helps balance workload and rest; Youth Development helps with younger riders. Experience and Leadership also help planning. A coach who is unavailable because of another assignment or course may provide less support, and manual fallback can apply.",
+        "Races, active camps, existing daily activity and medical restrictions take priority. Injured or sick riders may be unable to train, and a Hard plan can be reduced if a rider is Not fully fit. A saved setting therefore does not guarantee that the exact session will be completed.",
+        "Manual training does not require Premium. Hiring a Head Coach and activating automated planning are separate decisions. Paid Staff Advisory is also separate from these training controls."
       ],
       "tips": [
-        "Do not use Hard as the permanent default for the whole squad."
+        "Check that the settings are saved, then look at Effective today and the rider's activity after processing. If the race calendar changes, review the plan before the next game day."
+      ],
+      "relatedLinks": [
+        "Open Regular Training",
+        "Open Staff",
+        "Training focus and intensity",
+        "Fatigue and recovery"
+      ]
+    },
+    "training-focus-intensity": {
+      "category": "Training",
+      "title": "Training Focus, Intensity and Rest Days",
+      "subtitle": "Choose what to work on and how demanding the session should be.",
+      "overview": "Focus describes the purpose of the session. Intensity describes how demanding it is. Choose the focus according to the rider's development needs, and the intensity according to their current condition and next race.",
+      "details": [
+        "General spreads development across the nine rider attributes. It is a useful starting point for riders who need broad development or for a squad whose future roles are not yet clear. It does not concentrate gains in one specialist skill.",
+        "Sprint prioritizes Sprint, with related work in Flat, Endurance and other skills. Use it for riders you intend to develop for sprint finishes; balance it with broader work if they also need to handle demanding routes.",
+        "Climbing prioritizes Climbing, with supporting development in Endurance, Recovery and Resistance. It suits riders targeting hills and mountains. A climber still needs to arrive fresh for important climbs.",
+        "Flat concentrates on flat-road ability and supports skills such as Sprint and Endurance. Consider it for flat-race specialists, helpers and riders expected to work on the front.",
+        "Time Trial prioritizes Time Trial, supported by Endurance and Resistance. It is useful when developing a rider for efforts against the clock. It does not replace climbing preparation for a hilly time trial.",
+        "Endurance, Resistance, Race IQ and Teamwork are also selectable focuses. They describe intended areas of work. Do not expect a guaranteed increase in the named skill from selecting one of these alone; review the recorded attribute changes. The currently reviewed weekly development logic uses a general skill distribution for these additional focus codes rather than a separate specialist distribution.",
+        "Recovery focus is for reducing workload and allowing fatigue recovery, not for earning skill gains. Day Off is a full rest choice: it produces no skill development or training staff boost and gives the rider a chance to recover. Choose Day Off or the Recovery focus when your aim is rest; do not rely on the Recovery intensity label alone with a different focus.",
+        "Light is a less demanding skill-building session. It can suit riders returning to normal training or preparing for an approaching race, provided they are healthy enough to train. Normal is a reasonable starting intensity for ordinary development when the rider has enough time to recover. Hard can produce more development but creates more workload and greater risk; reserve it for suitable riders with room for recovery.",
+        "Intensity Recovery is a selectable setting in Regular Training. For a recovery day use Recovery focus with Light or Normal, or Day Off. A hard workout is not a substitute for rest, even for a rider with excellent Recovery.",
+        "Plan the next several game days, not only today. A healthy rider with no immediate races may have room for a demanding session. A Very Tired rider with a race approaching should usually recover first. Compare their actual condition again after daily processing.",
+        "Example: a sprinter with no races for several days might use Sprint training while a climber who has just finished a tour takes Day Off. You can use different plans on the same day instead of forcing the entire squad to train equally."
+      ],
+      "tips": [
+        "Training gains accumulate over time. Do not increase intensity solely because the visible attributes have not changed after a session."
+      ],
+      "relatedLinks": [
+        "Open Training",
+        "The nine attributes",
+        "How skill progress becomes visible",
+        "Fitness, fatigue and health"
       ]
     },
     "training-camps-deep": {
       "category": "Training",
-      "title": "Training Camps Deep Guide",
-      "subtitle": "Camp locations, quotes, weather and booking logic.",
-      "overview": "Training camps are stronger planned development blocks with travel, accommodation, camp fees and special training effects.",
+      "title": "Training Camps — Choosing and Booking a Camp",
+      "subtitle": "Decide whether a camp is worth the cost and fits your racing calendar.",
+      "overview": "A Training Camp is a planned block of focused work away from the normal daily programme. It can support development, but it costs money and occupies riders and staff. Book a camp for a specific purpose rather than simply choosing the highest-rated location.",
       "details": [
-        "Camp locations have quality, altitude, terrain and calendar preferences.",
-        "Preferred weeks can improve the camp experience while risky weeks can reduce it.",
-        "Closed weeks prevent booking.",
-        "Quotes should be reviewed before committing because travel and accommodation can be large costs.",
-        "Weather can reduce training value or create missed sessions.",
-        "Staff and rider selection influence the camp outcome."
-      ],
-      "facts": [
-        {
-          "label": "Camp types",
-          "value": "General, sprint, climbing, flat, time trial"
-        },
-        {
-          "label": "Quote components",
-          "value": "Travel, accommodation, camp fee, logistics, total cost"
-        },
-        {
-          "label": "Weather",
-          "value": "Can change modifier, missed-day chance and warnings"
-        }
+        "Open Training, then Training Camps. Filter by region, camp type and cost. The available types are General, Sprint, Climbing, Flat and Time Trial. Choose one that matches the riders you want to develop or the races you are preparing for.",
+        "Read the location information: terrain, altitude, quality, recovery conditions and preferred or risky periods can affect suitability. Preferred periods may offer better conditions; risky weather may reduce gains or increase missed sessions. Closed periods cannot be booked.",
+        "Choose a start date and duration. The earliest start is normally the next in-game day, not today or a past day. Review Calendar and existing camps first. Camps may overlap for different riders, but a rider already booked into an overlapping camp cannot be selected for another one.",
+        "Select at least five riders. Pick riders who will benefit from that camp and check their upcoming race commitments. An injured rider may be allowed to attend but cannot train until recovered, so consider whether using a place on that rider is worthwhile.",
+        "Staff are optional. An available coach or other eligible staff member can provide support, but each selected staff member is charged like a rider. A staff member on a course or assigned to an overlapping camp may not be available. Check what support you actually need rather than automatically taking everybody.",
+        "Review Quote & Booking before confirming. The total includes travel, accommodation, camp fee and logistics, and depends on the number of charged participants. Consider the per-person cost alongside the full cost. Keep enough cash for wages, races and other expenses after paying.",
+        "Review weather warnings and booking validation. A high-quality location does not guarantee perfect sessions every day. Do not schedule a hard camp immediately before an important race unless there is enough time for recovery.",
+        "Cancellation may give only a partial refund or no refund when close to the start. Confirm the current cancellation conditions before cancelling. Once booked, use Current / Planned Training Camp to track the reservation.",
+        "Example: a modest climbing camp for several promising climbers may offer more value than an expensive general camp for a squad that is already racing frequently. If your budget is limited or the calendar is crowded, staying with Regular Training is a valid choice."
       ],
       "tips": [
-        "Book camps around major targets, not randomly."
+        "Check the full quote and race calendar before booking; leave recovery time after the camp."
+      ],
+      "relatedLinks": [
+        "Open Training Camps",
+        "Open Finance",
+        "Open Calendar",
+        "Current Training Camp"
       ]
     },
     "current-camp-deep": {
       "category": "Training",
-      "title": "Current Training Camp",
-      "subtitle": "How to read an active camp page.",
-      "overview": "An active camp page shows participants, staff, weather, training plan, daily reports and progress.",
+      "title": "Current Training Camp — Daily Plans and Reports",
+      "subtitle": "Manage sessions, weather, recovery and rider progress while the camp is running.",
+      "overview": "Once the camp is booked, the full camp interface normally opens one in-game day before it begins, provided another camp is not currently active. Use it to manage the actual sessions rather than assuming the booking quote describes every day's outcome.",
       "details": [
-        "The current camp page should be used to monitor what is actually happening, not only the original booking quote.",
-        "Weather and staff effects can change effective training quality.",
-        "Daily reports show completed sessions and rider impact.",
-        "Upcoming training plan should be adjusted only when the game allows it.",
-        "Camp fatigue should be considered before the next race."
-      ],
-      "facts": [
-        {
-          "label": "Participants",
-          "value": "Selected riders and assigned staff"
-        },
-        {
-          "label": "Plan",
-          "value": "Day off, light, normal or hard for camp days"
-        },
-        {
-          "label": "Reports",
-          "value": "Completed-day gains and fatigue effects"
-        }
+        "Check the participants and assigned staff before the camp starts. A booked rider who is medically unavailable may miss training. An assigned staff member can provide support when available; the Staff boost summary shows the active effects.",
+        "Read Weather for the camp location and upcoming days. Rain, wind or poor conditions can affect the value of training, fatigue and risk. Consider a lighter day or a day off if conditions deteriorate.",
+        "Training program lets you set the whole team or individual riders for the next three camp days. Save training plans after making changes. The next training day's plan must be edited by 23:59 on the previous in-game day; once that deadline passes, the plan is locked.",
+        "Day off gives recovery without skill gains. Light training gives a smaller training benefit with an emphasis on recovering fatigue. Normal intensity is the usual camp workload. Hard intensity aims for greater gains but adds fatigue and risk. The actual result depends on the rider and conditions; these choices are not guaranteed outcomes.",
+        "Do not set the entire camp to Hard without checking the reports. For example, after two demanding sessions a tired rider may need a day off while a fresher teammate continues with Normal intensity.",
+        "Daily camp reports appear after completed days are processed. Use them to see session results, missed riders, fatigue movement and any warnings. Rider progress lets you review daily and total gains for the camp. Recorded camp progress is not necessarily an immediate whole-point increase in permanent skills.",
+        "Staff boost summary explains the available support, including development, recovery, organization and risk reduction. Staff improve the conditions of the camp; they do not remove the need to manage fatigue.",
+        "After the camp ends, review the completed summary and each rider's condition. Plan recovery and the next race accordingly, especially for riders who completed several demanding days."
       ],
       "tips": [
-        "After camp, give riders enough recovery before key races."
+        "Use in-game time for the plan deadline. If no future days are editable, check whether the camp is ending or the plan is already locked."
+      ],
+      "relatedLinks": [
+        "Open Training Camps",
+        "Training Camps booking",
+        "Following rider progress",
+        "Fitness, fatigue and rest"
       ]
     },
     "equipment-category-deep": {
