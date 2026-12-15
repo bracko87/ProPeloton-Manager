@@ -484,3 +484,20 @@ export function registrationNotificationPresentation(payload: Record<string, unk
   const message = copy.message.replace(/\\{(race|final|lock|start)\\}/g, (_, key:string)=>values[key]);
   return {title:copy.title + ': ' + values.race, message, image:artworkBase + registrationEventImages[event]};
 }
+
+export function readRegistrationTimelineV2(metadata: unknown): Record<string, unknown> | null {
+  if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) return null;
+  const value = (metadata as Record<string, unknown>).registration_v2;
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const record = value as Record<string, unknown>;
+  return record.version === 2 ? record : null;
+}
+/** Simulation timestamps are wall-clock game times, never local browser time. */
+export function parseRegistrationGameTime(value: unknown): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(?:Z|\+00(?::?00)?)?$/.exec(String(value ?? '').trim());
+  if (!match) return null;
+  const [,y,m,d,h,minute,seconds='00'] = match;
+  const ts=Date.UTC(Number(y),Number(m)-1,Number(d),Number(h),Number(minute),Number(seconds));
+  const canonical=new Date(ts).toISOString().slice(0,19);
+  return canonical===y+'-'+m+'-'+d+'T'+h+':'+minute+':'+seconds ? ts : null;
+}
