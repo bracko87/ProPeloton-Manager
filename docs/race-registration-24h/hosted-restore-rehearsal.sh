@@ -12,23 +12,19 @@ trap 'rm -rf "$tmp"' EXIT
 docker cp "$archive" "$name:/tmp/registration-schema.dump" >/dev/null
 # Never print the archive TOC or raw restore/SQL diagnostics in public CI logs.
 docker exec "$name" pg_restore --list /tmp/registration-schema.dump > "$tmp/toc" 2>"$tmp/errors"
-if grep -Eq '^[0-9]+;.* (TABLE DATA|SEQUENCE SET|BLOB|BLOBS|SUBSCRIPTION|USER MAPPING) ' "$tmp/toc"; then
+if grep -Eq '^[0-9]+;.* (TABLE DATA|MATERIALIZED VIEW DATA|SEQUENCE SET|BLOB|BLOBS|SUBSCRIPTION|USER MAPPING) ' "$tmp/toc"; then
   echo 'Rejected archive: data or external-connection entries are present.' >&2
   exit 1
 fi
-# Prevent job execution in the disposable database. Do not change any live system.
-docker exec "$name" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET cron.database_name = 'registration_v2_rehearsal';" >"$tmp/bootstrap" 2>&1 || { echo 'Local cron configuration failed.'; exit 1; }
-docker exec "$name" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 -c "ALTER SYSTEM SET cron.launch_active_jobs = off;" >>"$tmp/bootstrap" 2>&1 || { echo 'Local cron disable failed.'; exit 1; }
-docker restart "$name" >/dev/null
-for attempt in $(seq 1 60); do
-  if docker exec "$name" pg_isready -U postgres -d postgres >/dev/null 2>&1; then break; fi
-  if [[ "$attempt" == 60 ]]; then echo 'Local database restart failed.'; exit 1; fi
-  sleep 2
-done
-# Restore into a new empty database, not the image's bootstrap database.
-docker exec "$name" createdb -U postgres -T template0 registration_v2_rehearsal >"$tmp/bootstrap" 2>&1 || { echo 'Local empty database creation failed.'; exit 1; }
-# The template's public schema may already exist; the archive should restore it.
-docker exec "$name" psql -X -U postgres -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA IF EXISTS public CASCADE;' >>"$tmp/bootstrap" 2>&1 || { echo 'Local schema bootstrap failed.'; exit 1; }
+# The credential-free host preflight already created the isolated target and
+# validated pg_cron configuration. Check again before restoring any objects.
+docker exec "$name" psql -X -U postgres -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -Atc "select current_setting('cron.database_name',true)='registration_v2_rehearsal' and current_setting('cron.launch_active_jobs',true)='off';" | grep -qx t
+echo 'PASS: disposable scheduler is disabled.'
+# PostgreSQL may omit CREATE SCHEMA public from pg_dump because template0
+# provides it. Only remove the template's schema when the archive recreates it.
+if grep -Eq '^[0-9]+; [0-9]+ [0-9]+ SCHEMA - public ' "$tmp/toc"; then
+  docker exec "$name" psql -X -U postgres -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA IF EXISTS public CASCADE;' >"$tmp/bootstrap" 2>&1 || { echo 'Local schema bootstrap failed.'; exit 1; }
+fi
 # Existing managed roles must come from the matching image. No production passwords
 # or global role dump. Any missing custom roles or incompatible ACLs must fail closed.
 if ! docker exec "$name" pg_restore -U postgres -d registration_v2_rehearsal --schema-only --exit-on-error --no-publications --no-subscriptions /tmp/registration-schema.dump >"$tmp/restore" 2>&1; then
