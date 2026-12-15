@@ -109,4 +109,112 @@ BEGIN
     END IF;
   END LOOP;
 END $acl$;
+-- Avoid competing finalizers and preserve automatic eligible-rider fallback for marked races.
+DO $guard_legacy$
+BEGIN
+ IF md5(pg_get_functiondef('public.process_due_race_preparation_deadlines_v1()'::regprocedure)) IS DISTINCT FROM 'd1eb71715ac010c29d0c38559aa15dea'
+ THEN RAISE EXCEPTION 'Registration v2 legacy finalizer baseline changed'; END IF;
+END $guard_legacy$;
+CREATE OR REPLACE FUNCTION public.process_due_race_preparation_deadlines_v1()
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'finance'
+AS $function$
+declare
+  v_current_game_date date;
+  v_current_game_at timestamp without time zone;
+  v_row record;
+  v_deadline date;
+  v_result jsonb;
+  v_processed jsonb := '[]'::jsonb;
+  v_failed jsonb := '[]'::jsonb;
+begin
+  v_current_game_date := public.get_current_game_date_date();
+  v_current_game_at := public.get_current_game_timestamp()::timestamp without time zone;
+
+  for v_row in
+    select
+      rp.id as race_preparation_id,
+      rp.race_id,
+      rp.club_id,
+      r.name as race_name,
+      rp.status,
+      rp.startlist_status,
+      rer.rider_submission_deadline_game_at as rider_deadline_game_at,
+      coalesce(
+        rer.rider_submission_deadline::date,
+        make_date(
+          1999 + rer.rider_submission_deadline_season_number::int,
+          rer.rider_submission_deadline_month_number::int,
+          rer.rider_submission_deadline_day_number::int
+        ),
+        r.start_date::date - interval '3 days'
+      )::date as rider_deadline
+    from public.race_preparations rp
+    join public.races r
+      on r.id = rp.race_id
+    left join public.race_entry_rules rer
+      on rer.race_id = rp.race_id
+    where coalesce(rp.status, 'draft') = 'draft'
+      and coalesce(rp.startlist_status, 'draft') = 'draft'
+      -- Registration v2 uses the single authoritative startlist processor, including eligible-rider fallback.
+      and not private.registration_v2_enabled(rp.race_id)
+  loop
+    v_deadline := v_row.rider_deadline;
+
+    if v_row.rider_deadline_game_at is not null then
+      if v_current_game_at < v_row.rider_deadline_game_at then continue; end if;
+    elsif v_deadline is null or v_current_game_date < v_deadline then
+      continue;
+    end if;
+
+    begin
+      v_result := public.submit_race_preparation_v1(
+        v_row.race_id,
+        v_row.club_id,
+        'auto-deadline-finalise-' || v_row.race_preparation_id::text
+      );
+
+      v_processed := v_processed || jsonb_build_array(
+        jsonb_build_object(
+          'race_preparation_id', v_row.race_preparation_id,
+          'race_id', v_row.race_id,
+          'race_name', v_row.race_name,
+          'deadline', v_deadline,
+          'result', v_result
+        )
+      );
+    exception
+      when others then
+        v_failed := v_failed || jsonb_build_array(
+          jsonb_build_object(
+            'race_preparation_id', v_row.race_preparation_id,
+            'race_id', v_row.race_id,
+            'race_name', v_row.race_name,
+            'deadline', v_deadline,
+            'error', sqlerrm
+          )
+        );
+    end;
+  end loop;
+
+  return jsonb_build_object(
+    'success', true,
+    'current_game_date', v_current_game_date,
+    'processed', v_processed,
+    'failed', v_failed
+  );
+end;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.process_due_race_preparation_deadlines_v1() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.process_due_race_preparation_deadlines_v1() TO service_role;
+DO $legacy_acl$
+BEGIN
+ IF has_function_privilege('anon','public.process_due_race_preparation_deadlines_v1()','EXECUTE')
+ OR has_function_privilege('authenticated','public.process_due_race_preparation_deadlines_v1()','EXECUTE')
+ OR NOT has_function_privilege('service_role','public.process_due_race_preparation_deadlines_v1()','EXECUTE')
+ THEN RAISE EXCEPTION 'Registration v2 legacy finalizer ACL validation failed'; END IF;
+END $legacy_acl$;
+
 COMMIT;
