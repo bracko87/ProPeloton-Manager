@@ -473,35 +473,70 @@ const manualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'developing-team',
-    category: 'Riders',
-    title: 'Developing Team',
-    subtitle: 'Coin-funded U23 structure, activation, renewal and movement windows.',
-    overview:
-      'The Developing Team is a coin-funded second team connected to the main club. It is available to every manager after the normal 30 real-life day OR 60 in-game day maturity gate. Premium is not required for the core Developing Team service or the U23 Head Coach.',
-    facts: [
-      { label: 'Availability', value: 'All managers after 30 real-life days OR 60 in-game days' },
-      { label: 'Activation cost', value: '100 coins' },
-      { label: 'Season renewal', value: '100 coins per season' },
-      { label: 'Developing Team max in UI', value: '8 riders' },
-      { label: 'Activation location', value: 'Preferences page' },
-      { label: 'Movement rule', value: 'Riders can move only when the movement window is open' },
-      { label: 'Age warning', value: 'Riders aged 24+ require attention' },
+    "id": "developing-team",
+    "category": "Riders",
+    "title": "Developing Team (U23) — Getting Started",
+    "subtitle": "Decide when to open a second squad and how to keep it operating.",
+    "overview": "The Developing Team is a second racing squad connected to your main club. It gives younger riders opportunities to train and compete while you continue to manage the First Squad. It is an optional paid Premium service, with a separate seasonal coin cost.",
+    "facts": [
+      {
+        "label": "First activation",
+        "value": "After 60 in-game days, with paid Premium and 50 coins"
+      },
+      {
+        "label": "Seasonal renewal",
+        "value": "50 coins, with paid Premium"
+      },
+      {
+        "label": "Roster capacity",
+        "value": "10 riders"
+      },
+      {
+        "label": "Entry age",
+        "value": "23 or younger"
+      },
+      {
+        "label": "Highest competition level",
+        "value": "Continental"
+      }
     ],
-    details: [
-      'Premium is not required to create, reactivate, renew or use the Developing Team. First activation costs 100 coins and seasonal renewal or reactivation costs 100 coins.',
-      'First activation costs 100 coins and seasonal renewal costs 100 coins. The normal time requirement still applies before first activation.',
-      'If seasonal renewal is not paid, Developing Team access becomes unavailable until reactivated; the team, riders, contracts, results and history remain stored.',
-      'Preferences loads Developing Team status from the backend and shows days played, coin balance, costs, requirement status and movement-window state.',
-      'After activation, the app pins the active club back to the main club so the dashboard does not accidentally switch to the developing club.',
-      'Developing Team riders can be moved to the First Squad only if the movement window is open and the First Squad has space.',
-      'If a Developing Team rider is 24 or older, the UI can show an action warning. If the movement window is open, action is required now; otherwise the rider must move next window.',
+    "details": [
+      "Start in Preferences and find Developing Team. The service becomes available once the club has completed 60 in-game days. Having a paid Premium subscription and enough coins is also required. A free trial alone does not satisfy the paid Premium requirement. Waiting longer in real life does not replace the in-game day requirement.",
+      "First activation costs 50 coins. The new team is named after your main club with U23 added to its name. After activation, open Squad and select Developing Team to see the roster, current competition and movement-window information.",
+      "The Developing Team is not a storage area for unlimited spare riders. You have ten roster places. The First Squad has eighteen. Choose younger riders who still need development and meaningful racing opportunities instead of moving everyone who is temporarily out of your senior lineup.",
+      "Plan the financial commitment before activating. The seasonal coin fee is separate from the club's ordinary cash expenses. Riders have contracts and wages, and racing, staff and training can create additional costs. Review Finance and rider contracts before expanding the club structure.",
+      "Developing Team riders can participate in their own races when eligible and when the team has the required access. The team cannot advance above Continental level. It is intended as a development pathway, not a way to create a second top-tier senior squad.",
+      "Activation does not guarantee faster development for every rider. Their age, Potential, training, race activity, fatigue and staff support still matter. Give riders suitable opportunities and enough recovery rather than judging the service only by race wins.",
+      "Seasonal access is separate from your Premium subscription. Review the current season, access end, next renewal and Automatically renew each season setting in Preferences. Renewal costs 50 coins and requires paid Premium. Keep enough coins and check your subscription before the season changes.",
+      "If paid Premium expires during an already purchased season, ordinary U23 management becomes read-only. Eligible riders may finish already-scheduled races and can still move between squads during normal movement windows until the paid season ends. New race preparation and ordinary management are restricted.",
+      "Do not assume that an unpaid renewal simply freezes your roster for later use. At season rollover, an unrenewed Developing Team closes and its remaining riders become Free Agents. Reactivating the service does not automatically restore those riders. Review the roster and available movement windows before deciding not to renew."
     ],
-    tips: ['Use Developing Team for future talent.', 'Keep a First Squad slot open if you plan to promote a rider.'],
-    relatedLinks: [
-      { label: 'Preferences', to: '/dashboard/preferences' },
-      { label: 'Squad', to: '/dashboard/squad' },
+    "tips": [
+      "Activate only if you can support the squad for the season and have a plan for moving its riders into the First Squad.",
+      "Keep renewal coins separate from coins you intend to spend on other optional services."
     ],
+    "relatedLinks": [
+      {
+        "label": "Open Preferences",
+        "to": "/dashboard/preferences"
+      },
+      {
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Developing Team roster and movement",
+        "to": "/dashboard/manual?section=developing-team-deep"
+      }
+    ]
   },
   {
     id: 'staff',
@@ -1680,52 +1715,67 @@ const manualSections: ManualSection[] = [
   {
     "id": "developing-team-deep",
     "category": "Riders",
-    "title": "Developing Team Deep Guide",
-    "subtitle": "Premium access, activation, renewal, roster and movement-window rules.",
-    "overview": "The development squad is a coin-funded second team available to all managers after the normal maturity gate. It stays connected to the main club and its data remains stored if seasonal access expires.",
+    "title": "Developing Team — Roster, Movement and Racing",
+    "subtitle": "Manage younger riders, plan their next step and avoid missing an age-limit deadline.",
+    "overview": "Use the Developing Team to prepare younger riders for a useful future role. A good development plan includes racing, training, recovery and a realistic date for joining the First Squad. The right moment to move a rider depends on readiness and available roster space.",
     "facts": [
       {
-        "label": "Availability",
-        "value": "Premium only"
+        "label": "Movement windows",
+        "value": "1–14 January, April, July and October (in-game)"
       },
       {
-        "label": "Activation / renewal",
-        "value": "100 coins / 100 coins each season"
+        "label": "First Squad capacity",
+        "value": "18 riders"
       },
       {
-        "label": "U23 Head Coach",
-        "value": "Premium only"
+        "label": "Developing Team capacity",
+        "value": "10 riders"
       },
       {
-        "label": "Roster max",
-        "value": "8"
-      },
-      {
-        "label": "Movement",
-        "value": "Only during open movement windows"
-      },
-      {
-        "label": "Older rider warning",
-        "value": "Age 24+"
+        "label": "Age-out",
+        "value": "24th birthday; move by the end of the required movement window"
       }
     ],
     "details": [
-      "Premium membership is required in addition to the normal time and coin requirements.",
-      "The first activation costs 100 coins and each seasonal renewal costs 100 coins.",
-      "If seasonal renewal expires, access is disabled without deleting the Developing Team, riders, contracts, results or history.",
-      "The U23 Head Coach, U23 training automation and U23 race-coach access require active Premium.",
-      "The main club context is restored after activating the development team.",
-      "Promoting a rider requires both an open movement window and free First Squad capacity.",
-      "Age 24+ riders should be moved when the game allows it.",
-      "If a window is closed, the UI can warn users to act in the next window."
+      "Open Squad, then Developing Team. The roster shows your riders and Current Competition. Open individual profiles to review their attributes, health, fatigue, contracts and development. The season charts and consolidated health report provide additional Premium analysis where available.",
+      "Riders can move in either direction between your First Squad and Developing Team only during the normal in-game movement windows: 1–14 January, April, July and October. Check the current or next window displayed on the page rather than using the real-life calendar.",
+      "To promote a rider, choose Move to First Squad from the Developing Team roster when the window is open. The First Squad must have a free place. For a move in the other direction, use the relevant action in the First Squad. The rider remains within your club structure; this is not a purchase or sale on the transfer market.",
+      "To join the Developing Team, the rider must be aged 23 or younger and there must be a free place. The game also checks their Overall against a permitted development-team strength limit based on the First Squad. A young rider can therefore be too strong for the U23 squad even when they meet the age requirement.",
+      "Promote a rider when their current ability and condition fit a meaningful senior role. A high Potential label by itself is not a reason to promote early. If the First Squad already has several specialists competing for the same races, the younger rider may benefit more from regular U23 participation until the next movement window.",
+      "An age warning is particularly important. When a rider turns 24, they must leave the Developing Team by the end of the required movement window. If their birthday falls inside a movement window, that window is the deadline. Otherwise the next window is the deadline. After that, the rider is no longer eligible for Developing Team races.",
+      "Example: a rider turns 24 on 20 February. Their required movement window is 1–14 April. Plan a senior roster place before that window closes. A rider who turns 24 on 5 April has until 14 April. Missing the deadline does not create an extra First Squad slot or an automatic promotion.",
+      "Age eligibility is only one part of race selection. Check the relevant race's requirements, accepted entries, preparation deadlines, rider health and existing commitments. Develop riders in races that suit their abilities instead of trying to enter every event. The paid-season grace period does not permit new race preparation when ordinary U23 management is restricted.",
+      "Choose training and racing together. Use the U23 scope in Regular Training for development-team plans. An eligible U23 Head Coach can support the team, subject to staff and infrastructure requirements; automatic training management has its own Premium and staffing conditions. Youth Academy is a separate programme, not another name for the Developing Team.",
+      "At the end of each season, review upcoming birthdays, senior roster space, contracts, finances and renewal status. If the U23 service is not renewed, remaining riders are released into Free Agents at rollover. Move riders you want to retain during an available movement window before closure, rather than expecting to recover them later."
     ],
     "tips": [
-      "Plan movement before the age warning becomes urgent."
+      "Keep at least one senior roster place available when an age-out deadline is approaching.",
+      "Use the next movement-window label and the rider's birthday to plan ahead. Never leave a necessary movement until the last day."
     ],
     "relatedLinks": [
       {
-        "label": "Preferences",
-        "to": "/dashboard/preferences"
+        "label": "Open Developing Team",
+        "to": "/dashboard/developing-team"
+      },
+      {
+        "label": "Open Squad",
+        "to": "/dashboard/squad"
+      },
+      {
+        "label": "Open Calendar",
+        "to": "/dashboard/calendar"
+      },
+      {
+        "label": "Developing Team activation and renewal",
+        "to": "/dashboard/manual?section=developing-team"
+      },
+      {
+        "label": "Regular Training",
+        "to": "/dashboard/manual?section=regular-training-deep"
+      },
+      {
+        "label": "Youth Academy",
+        "to": "/dashboard/manual?section=youth-academy"
       }
     ]
   },
