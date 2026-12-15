@@ -99,12 +99,20 @@ async function steps(execute,input,from=0,to=8,serialized='{}',expectedPin){
       assert.equal(submitted.calculationSurvival.sourceCommit,expectedPin)
       const u=submitted.universalResult
       assert.ok(u.replayTimeline.checkpoints.length>=2)
+      // The worker's atomic visibility guard deliberately delays display
+      // until all scoring riders cross; an absent award at the leader's
+      // point-marker is valid, an absent final award is not.
+      const rankingRows=rows=>rows.filter(r=>r.pointsAwarded>0||r.bonusSecondsAwarded>0).map(r=>[r.riderId,r.rank,r.pointsAwarded,r.bonusSecondsAwarded]).sort((a,b)=>a[1]-b[1])
       for(const battle of u.intermediatePointBattles.battles){
-        const marker=u.replayTimeline.checkpoints.find(f=>f.checkpointId.endsWith('|replay|point-'+battle.pointId))
-        if(!marker)continue
-        const event=marker.intermediateResults.find(e=>e.pointId===battle.pointId)
-        assert.ok(event,'Missing submitted replay award')
-        assert.deepEqual(event.rankings.map(r=>[r.riderId,r.rank,r.pointsAwarded]),battle.rankings.map(r=>[r.riderId,r.rank,r.pointsAwarded]))
+        const point=input.points.find(p=>p.pointId===battle.pointId)
+        if(!point||point.isFinishPoint||Math.abs(point.kmFromStart-input.stage.distanceKm)<=0.25)continue
+        const expected=rankingRows(battle.rankings)
+        const markerIndex=u.replayTimeline.checkpoints.findIndex(f=>f.checkpointId.endsWith('|replay|point-'+battle.pointId))
+        const appearances=u.replayTimeline.checkpoints.flatMap((f,i)=>f.intermediateResults.filter(e=>e.pointId===battle.pointId).map(event=>({i,event})))
+        assert.ok(appearances.length>0,'Missing submitted replay award: '+battle.pointId)
+        assert.ok(appearances.every(({i})=>i>=markerIndex),'Premature point publication: '+battle.pointId)
+        for(const {event} of appearances)assert.deepEqual(rankingRows(event.rankings),expected)
+        assert.deepEqual(rankingRows(submitted.publication.pointResults.filter(r=>r.pointId===battle.pointId)),expected,'Official point rows mismatch: '+battle.pointId)
       }
       console.log('PASS isolated complete output submission',JSON.stringify({lane:submitted.verification.engineLaneV1,riders:input.riders.length,bytes:Buffer.byteLength(JSON.stringify(submitted)),ms:Math.round(performance.now()-start)}))
       return {saved,submitted}
