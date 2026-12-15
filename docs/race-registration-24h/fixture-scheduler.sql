@@ -71,3 +71,39 @@ SELECT private.assert_fixture((SELECT count(*)=10 FROM public.race_participant_r
 UPDATE private.fixture_clock SET now_game='2000-04-20 14:30+00';
 SELECT private.assert_fixture((private.complete_regular_race_lineup_v1((SELECT id FROM public.race_team_entries WHERE club_id=md5('schedclub1')::uuid))->>'mode')='registration_v2_not_due_or_started','direct helper blocked at race start');
 SELECT private.assert_fixture(NOT has_function_privilege('authenticated','public.process_due_race_startlist_deadlines_v1()','execute') AND NOT has_function_privilege('anon','private.complete_regular_race_lineup_v1(uuid)','execute'),'scheduler functions inaccessible to browser roles');
+
+-- Match live schema ACL: service_role must use the existing public definer entrypoint,
+-- rather than having access to arbitrary private schema objects.
+SELECT private.assert_fixture(NOT has_schema_privilege('service_role','private','USAGE'),'service role has no private schema usage');
+SELECT private.assert_fixture(NOT has_function_privilege('service_role','private.registration_v2_enable_race(uuid)','execute'),'private activation helper not exposed to service role');
+SELECT private.assert_fixture(NOT has_function_privilege('service_role','private.registration_v2_due_notices()','execute'),'private notice helper not exposed to service role');
+BEGIN;
+SET LOCAL ROLE service_role;
+DO $role_test$
+DECLARE result jsonb;
+BEGIN
+  BEGIN
+    PERFORM private.registration_v2_enable_race('00000000-0000-0000-0000-000000000008');
+    RAISE EXCEPTION 'Unexpected private function access';
+  EXCEPTION WHEN insufficient_privilege THEN
+    RAISE NOTICE 'PASS: actual service role denied direct private helper invocation';
+  END;
+  result:=public.process_due_race_startlist_deadlines_v1();
+  IF coalesce((result->>'success')::boolean,false) IS NOT TRUE OR jsonb_array_length(result->'failed')<>0 THEN
+    RAISE EXCEPTION 'Service role scheduler invocation failed: %',result;
+  END IF;
+  RAISE NOTICE 'PASS: actual service role invokes public definer scheduler without private schema usage';
+END $role_test$;
+ROLLBACK;
+BEGIN;
+SET LOCAL ROLE authenticated;
+DO $role_test$
+BEGIN
+  BEGIN
+    PERFORM public.process_due_race_startlist_deadlines_v1();
+    RAISE EXCEPTION 'Unexpected browser scheduler access';
+  EXCEPTION WHEN insufficient_privilege THEN
+    RAISE NOTICE 'PASS: actual authenticated role denied scheduler invocation';
+  END;
+END $role_test$;
+ROLLBACK;
