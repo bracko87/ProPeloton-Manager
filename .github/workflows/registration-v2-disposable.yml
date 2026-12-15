@@ -1,6 +1,12 @@
 name: Registration v2 disposable PostgreSQL checks (no deploy)
 
 on:
+  push:
+    branches:
+      - feature/race-registration-24h-lock-20261215
+    paths:
+      - 'docs/race-registration-24h/**'
+      - '.github/workflows/registration-v2-disposable.yml'
   pull_request:
     paths:
       - 'docs/race-registration-24h/**'
