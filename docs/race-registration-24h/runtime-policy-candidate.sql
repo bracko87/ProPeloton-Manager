@@ -190,5 +190,6 @@ BEGIN
   RETURN n;
 END $$;
 REVOKE ALL ON FUNCTION private.registration_v2_enabled(uuid),private.registration_v2_stage1_at(uuid),private.registration_v2_enable_race(uuid),private.registration_v2_preserve_rules(),private.registration_v2_review_one(uuid),private.registration_v2_review_due() FROM PUBLIC,anon,authenticated;
-GRANT EXECUTE ON FUNCTION private.registration_v2_enable_race(uuid) TO service_role;
+-- Owner-only helper; invoked through existing SECURITY DEFINER scheduler.
+REVOKE ALL ON FUNCTION private.registration_v2_enable_race(uuid) FROM service_role;
 COMMIT;
