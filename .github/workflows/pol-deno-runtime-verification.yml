@@ -1,0 +1,27 @@
+name: POL Deno runtime verification (no deployment)
+on:
+  push:
+    branches: ['test/pol-feedback-combined-20261215']
+    paths:
+      - 'scripts/verify-pol-deno-runtime.mjs'
+      - '.github/workflows/pol-deno-runtime-verification.yml'
+permissions:
+  contents: read
+jobs:
+  deno-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: '2.x'
+      - run: npm ci
+      - name: Run actual worker calculation under Deno without network permissions
+        run: node scripts/verify-pol-deno-runtime.mjs
