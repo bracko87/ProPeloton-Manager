@@ -355,7 +355,7 @@
     {
       "id": "squad-riders",
       "category": "Fahrer",
-      "title": "Squad — Lernen Sie Ihre Reiter kennen",
+      "title": "Squad — Lernen Sie Ihre Fahrer kennen",
       "subtitle": "Verwenden Sie die Dienstplanansichten, um Ihr Team zu verstehen, bevor Sie Änderungen vornehmen.",
       "overview": "Die Mannschaft ist, wo Sie die Fahrer, die zu Ihrem Club gehören verwalten. Beginnen Sie mit First Squad, das ist Ihr Senior-Rennplan. Sie müssen nicht neue Fahrer zu rekrutieren, bis Sie die Stärken und Schwächen der Sie bereits kennen.",
       "facts": [
@@ -443,7 +443,7 @@
       "subtitle": "Wie Fahrer sich im Laufe der Zeit verbessern, warum Fortschritt langsam sein kann und was sich ändert, wenn sie älter werden.",
       "overview": "Ein Fahrer wird nicht stärker, nur weil Sie unterschreiben oder wählen Sie hartes Training. Entwicklung kommt aus nützlichen Aktivitäten im Laufe der Zeit. Regelmäßiges Training, Trainingscamps und Rennen können alle beitragen, während Alter, Inaktivität, Gesundheit und die Art der Arbeit beeinflussen das Ergebnis.",
       "details": [
-        "Starten Sie mit einem Zweck für den Reiter. Wenn ein junger Reiter bereits gute Klettern und Ausdauer hat, können Sie sie für Bergetappen entwickeln. Ein Reiter mit guter Flat und Teamwork könnte ein nützlicher Helfer werden. Sie können auch an Schwächen arbeiten, aber Sie müssen nicht jeden Fahrer zu einem Allrounder machen.",
+        "Starten Sie mit einem Zweck für den Fahrer. Wenn ein junger Fahrer bereits gute Klettern und Ausdauer hat, können Sie sie für Bergetappen entwickeln. Ein Fahrer mit guter Flat und Teamwork könnte ein nützlicher Helfer werden. Sie können auch an Schwächen arbeiten, aber Sie müssen nicht jeden Fahrer zu einem Allrounder machen.",
         "Das Training erzeugt geringe Fortschritte bei den einzelnen Attributen. Ein Trainingsfokus begünstigt in der Regel bestimmte Fähigkeiten und arbeitet auch an verwandten Bereichen. Sprint-Training zum Beispiel hilft vor allem beim Sprinten, mit einigen Vorteilen für andere Fähigkeiten. Wiederholt konzentriert sich auf eine Spezialität kann auch zu kleinen Verlusten in vernachlässigten Bereichen beitragen. Nutzen Sie ein abwechslungsreiches Programm, wenn Sie ein breiteres Spektrum an Fähigkeiten erhalten möchten.",
         "Der Fortschritt wird nach jeder Sitzung nicht als ein ganzer Punkt hinzugefügt, sondern wird während der normalen wöchentlichen Entwicklung, die am Spielmontag stattfindet, in sichtbare Attributwerte umgewandelt, wenn sich genügend Fortschritt angesammelt hat. Kleinere Beträge tragen nach vorn. Wenn das Klettern nach mehreren Sitzungen noch 62 ist, bedeutet das nicht unbedingt, dass die Sitzungen nichts produziert haben.",
         "Das Rennen trägt auch zur Entwicklung bei. Completing-Rennen geben Fahrern Erfahrung in Bereichen wie Ausdauer, Widerstand, Rennen IQ und Teamwork. Das Rennprofil und die Aufgaben können zusätzlichen Fortschritt beeinflussen: Bergrennen bieten Klettererfahrung, Zeitfahren bieten Zeitfahren Erfahrung, und Support-Aufgaben können Teamarbeit entwickeln. Ein Rennergebnis ist nicht das einzige Maß für das, was ein Fahrer gelernt hat. Rennen zu oft kann jedoch den Fahrer müde für die nächste Veranstaltung lassen.",
@@ -451,7 +451,7 @@
         "Alter ist wichtig. Jüngere Fahrer profitieren in der Regel mehr von der Entwicklung und haben länger zu verbessern, bevor altersbedingte Verluste wichtig werden. Fahrer in ihren Zwanziger Jahren können Entwicklung mit wettbewerbsfähigen Ergebnissen kombinieren. Während Fahrer in ihre späten Zwanziger und dreißiger Jahre bewegen, wird Verbesserung in der Regel langsamer und altersbedingte physische Rückgang kann allmählich Ausgleich Trainingsgewinne. Ein Fahrer nicht automatisch ungeeignet für Rennen an einem bestimmten Geburtstag.",
         "Ältere Fahrer können wertvoll bleiben. Ein erfahrener Spezialist mit starken aktuellen Attributen kann die beste Wahl für wichtige Rennen jetzt sein, auch wenn ein jüngerer Fahrer bessere Entwicklungschancen hat. Betrachten Sie die aktuelle Fähigkeit, Zustand, Lohn und geplante Rolle des älteren Fahrers anstatt Alter allein. Fortgesetztes geeignetes Training und Rennen kann helfen, nützliche Fähigkeiten zu erhalten.",
         "Lange Zeiträume ohne sinnvolles Training oder Rennen können zu allmählichen Geschicklichkeitsverlusten führen. Eine kurze geplante Pause unterscheidet sich von der Aufgabe eines Fahrers Entwicklungsprogramm. Erweiterte Verletzung oder Krankheit kann auch den Fortschritt unterbrechen; ermöglichen Sie dem Fahrer, sich zu erholen, anstatt hartes Training zu zwingen, um die verpasste Arbeit wiedergutzumachen.",
-        "Die Entwicklung des Teams und der Jugendakademie sind separate Wege für den Aufbau jüngerer Reiter im Laufe der Zeit. Sie haben ihre eigenen Berechtigungs-, Management- und Zugangsregeln. Wenn Sie diese Programme zur Verfügung haben, lesen Sie ihre Guides, bevor Sie einen Reiter bewegen oder eine Perspektive rekrutieren. Ziel ist es, Fahrern eine angemessene Arbeitsbelastung und Möglichkeiten zu geben, nicht nur, um sie in einen anderen Dienstplan zu verschieben."
+        "Die Entwicklung des Teams und der Jugendakademie sind separate Wege für den Aufbau jüngerer Fahrer im Laufe der Zeit. Sie haben ihre eigenen Berechtigungs-, Management- und Zugangsregeln. Wenn Sie diese Programme zur Verfügung haben, lesen Sie ihre Guides, bevor Sie einen Fahrer bewegen oder eine Perspektive rekrutieren. Ziel ist es, Fahrern eine angemessene Arbeitsbelastung und Möglichkeiten zu geben, nicht nur, um sie in einen anderen Dienstplan zu verschieben."
       ],
       "tips": [
         "Denken Sie an in-Spiel Wochen und Monate statt einzelne Sitzungen. Überprüfen Sie die tatsächlichen Änderungen und Zustand zusammen, bevor die Arbeitsbelastung zu erhöhen.",
@@ -494,7 +494,7 @@
         "Es handelt sich nicht um eine Vorhersage des möglichen Potentials des Fahrers und sollte nicht direkt zu den sichtbaren Bewertungen hinzugefügt werden. Mehrere kleine Gewinne können über verschiedene Attribute verteilt werden; ein positives noch ausstehendes Gesamtergebnis garantiert keine bestimmte Attributerhöhung beim nächsten Update.",
         "Die Geschichte berichtet, wie viele aufgezeichnete Entwicklungsinformationen verfügbar sind. Wenn es nicht genug vergleichbare Wochenrekorde gibt, kann das Spiel keinen aussagekräftigen Trend zeigen. Keine aufgezeichnete Änderung unterscheidet sich von keiner aufgezeichneten Geschichte. Erlauben Sie dem Spiel, echte Wochenrekorde zu sammeln, bevor Sie Rückschlüsse ziehen.",
         "Entwicklungsführer, Prospect Watch und Fatigue Watch können Ihnen helfen, zu entscheiden, welche Fahrer zu inspizieren. Ein Fahrer in Prospect Watch erscheint wert Überprüfung, nicht automatisch wert Auswahl oder Förderung. Wenn ein entwickelnder Fahrer wiederholt erscheint in Fatigue Watch, überprüfen Sie ihre Arbeitsbelastung, bevor Sie weitere Sitzungen. Diese Tools liefern Informationen; sie erhöhen nicht Fähigkeiten von selbst.",
-        "Beispiel: Ein Reiter zeigt in dieser Woche keine sichtbare Veränderung, aber sein anstehender Fortschritt hat sich erhöht. Wenn der Trainingsplan seiner Rolle entspricht und er in gutem Zustand bleibt, besteht keine Notwendigkeit, auf Hard einfach umzusteigen, um die Zahlen schneller zu bewegen."
+        "Beispiel: Ein Fahrer zeigt in dieser Woche keine sichtbare Veränderung, aber sein anstehender Fortschritt hat sich erhöht. Wenn der Trainingsplan seiner Rolle entspricht und er in gutem Zustand bleibt, besteht keine Notwendigkeit, auf Hard einfach umzusteigen, um die Zahlen schneller zu bewegen."
       ],
       "tips": [
         "Vergleichen Sie ähnliche Perioden mit genügend Geschichte. Ein Fahrer, der von der Verletzung zurückkehrt, kann Zeit benötigen, um wieder aufzubauen, bevor ein Entwicklungstrend klar wird."
@@ -891,7 +891,7 @@
         "Aktive Vereine rangieren vor inaktiven Vereinen. Innerhalb der aktiven Gruppe rangieren mehr internationale Punkte zuerst; Krawatten werden durch mehr abgeschlossene Rennen, höheres Rennreputation und alphabetischen Teamnamen gebrochen. Die Schnittstelle verwendet Club-ID als endgültige deterministische Fallback, wenn Namen auch übereinstimmen.",
         "Inaktive oder Saisonend-Removal-dependende Vereine können in der aktuellen Platzierung bleiben, mit Null effektive aktuelle Saisonpunkte und Krawattenbruchwerte, unter aktiven Vereinen. Dies löscht nicht ihre historischen Rennergebnisse oder zuvor archivierte Platzierungen.",
         "Grüne, blaue und rote Reihen identifizieren die aktuellen Direktförderungs-, Playoff- und Relegationszonen. Sie sind Projektionen, die auf der Rangliste basieren, bis der Saisonübergang bestätigt ist. Öffnen Sie die Saisonendregeln, um die spezifischen Positionen Ihrer Division zu sehen.",
-        "Die vergangenen Gewinner zeigen die abgeschlossenen Divisions-Champions, wo historische Daten existieren. Das Team-Ranking ist getrennt von einzelnen Reiter-Rankings, National Championships, World Nations und Jugend-Wettbewerbsplätze."
+        "Die vergangenen Gewinner zeigen die abgeschlossenen Divisions-Champions, wo historische Daten existieren. Das Team-Ranking ist getrennt von einzelnen Fahrer-Rankings, National Championships, World Nations und Jugend-Wettbewerbsplätze."
       ],
       "tips": [
         "Vergleichen Sie Ihre Punkte mit den Teams direkt über und unter Ihnen.",
@@ -936,7 +936,7 @@
           "value": "Rankings und Aufschlüsselung"
         },
         {
-          "label": "Punkte: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "label": "Punkte:.",
           "value": "Internationale Statistik, Sprint und Klettern"
         }
       ],
@@ -1777,7 +1777,7 @@
       "overview": "Mit dem Teamprofil können Benutzer einen anderen Club oder einen eigenen Club aus Rankings, Rennen und Statistiken inspizieren.",
       "facts": [
         {
-          "label": "Art.-Nr.: . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "label": "Art.-Nr.:.",
           "value": "/dashboard/teams/:clubId"
         },
         {
@@ -2110,7 +2110,7 @@
     {
       "id": "rider-skills-deep",
       "category": "Fahrer",
-      "title": "Die neun Reiter-Attribute erklärt",
+      "title": "Die neun Fahrer-Attribute erklärt",
       "subtitle": "Verstehen Sie, was jede Fertigkeit beiträgt und welche Fahrer einem Rennen entsprechen.",
       "overview": "Attribute beschreiben die zugrunde liegenden Fähigkeiten eines Fahrers. Höhere Werte zeigen in der Regel eine größere Fähigkeit in diesem Bereich an, aber eine Fähigkeit ist nur nützlich, wenn die Rennsituation erfordert. Kein einziges Attribut garantiert ein Ergebnis.",
       "details": [
@@ -2472,7 +2472,7 @@
       "subtitle": "Wählen Sie, an was zu arbeiten und wie anspruchsvoll die Sitzung sein sollte.",
       "overview": "Focus beschreibt den Zweck der Sitzung. Intensität beschreibt, wie anspruchsvoll es ist. Wählen Sie den Fokus nach den Entwicklungsbedürfnissen des Fahrers und die Intensität nach ihrem aktuellen Zustand und dem nächsten Rennen.",
       "details": [
-        "Allgemein verbreitet sich die Entwicklung über die neun Reiterattribute. Es ist ein nützlicher Ausgangspunkt für Fahrer, die eine breite Entwicklung benötigen oder für einen Kader, dessen zukünftige Rollen noch nicht klar sind. Es konzentriert sich nicht auf Gewinne in einem Fach.",
+        "General verteilt die Entwicklung auf alle neun Fahrerattribute. Das ist ein sinnvoller Einstieg für Fahrer, die sich breit entwickeln sollen, oder für einen Kader, dessen künftige Rollen noch nicht feststehen. Der Zuwachs konzentriert sich nicht auf eine einzelne Spezialfähigkeit.",
         "Sprint priorisiert Sprint, mit verwandten Arbeiten in Flat, Endurance und andere Fähigkeiten. Verwenden Sie es für Fahrer, die Sie für Sprint-Finishes entwickeln wollen; Gleichgewicht es mit breiteren Arbeit, wenn sie auch anspruchsvolle Routen handhaben müssen.",
         "Klettern priorisiert Klettern, mit Unterstützung der Entwicklung in Endurance, Recovery und Widerstand. Es passt Fahrer auf Hügel und Berge. Ein Kletterer muss immer noch frisch für wichtige Anstiege ankommen.",
         "Flat konzentriert sich auf Flachstraßenfähigkeit und unterstützt Fähigkeiten wie Sprint und Ausdauer. Betrachten Sie es für Flachstrecken-Spezialisten, Helfer und Fahrer erwartet, an der Front zu arbeiten.",
@@ -2518,7 +2518,7 @@
       "details": [
         "Offenes Training, dann Trainingscamps. Filtern Sie nach Region, Lagertyp und Kosten. Die verfügbaren Arten sind Allgemein, Sprint, Klettern, Flat und Time Trial. Wählen Sie eine, die den Fahrern, die Sie entwickeln möchten oder die Rennen, die Sie vorbereiten.",
         "Lesen Sie die Standortinformationen: Gelände, Höhe, Qualität, Erholungsbedingungen und bevorzugte oder riskante Zeiträume können die Eignung beeinflussen. Bevorzugte Zeiträume können bessere Bedingungen bieten; riskantes Wetter kann Gewinne verringern oder verpasste Sitzungen erhöhen. Geschlossene Zeiträume können nicht gebucht werden.",
-        "Wählen Sie Startdatum und -dauer. Der früheste Start ist normalerweise der nächste Spieltag, nicht heute oder ein vergangener Tag. Testkalender und bestehende Camps zuerst. Camps können sich für verschiedene Reiter überschneiden, aber ein bereits in ein überlappendes Camp gebuchter Fahrer kann nicht für ein anderes ausgewählt werden.",
+        "Wählen Sie Startdatum und -dauer. Der früheste Start ist normalerweise der nächste Spieltag, nicht heute oder ein vergangener Tag. Testkalender und bestehende Camps zuerst. Camps können sich für verschiedene Fahrer überschneiden, aber ein bereits in ein überlappendes Camp gebuchter Fahrer kann nicht für ein anderes ausgewählt werden.",
         "Wählen Sie mindestens fünf Fahrer. Pick-Fahrer, die von diesem Camp profitieren und überprüfen Sie ihre kommenden Rennverpflichtungen. Ein verletzter Fahrer darf teilnehmen, kann aber nicht trainieren, bis erholt, so überlegen, ob mit einem Platz auf diesem Fahrer lohnt sich.",
         "Das Personal ist optional. Ein verfügbarer Trainer oder ein anderer förderungsberechtigter Mitarbeiter kann Unterstützung leisten, aber jeder ausgewählte Mitarbeiter wird wie ein Fahrer belastet. Ein Mitarbeiter auf einem Kurs oder einem überlappenden Lager zugeordnet kann nicht verfügbar sein. Überprüfen Sie, welche Unterstützung Sie eigentlich brauchen, anstatt automatisch alle zu nehmen.",
         "Bewertung Angebot & Buchung vor Bestätigung. Die Summe beinhaltet Reise, Unterkunft, Lagergebühr und Logistik, und hängt von der Anzahl der geladenen Teilnehmer. Betrachten Sie die Kosten pro Person neben den vollen Kosten. Halten Sie genug Bargeld für Löhne, Rennen und andere Kosten nach der Zahlung.",
@@ -2560,7 +2560,7 @@
         "Mit dem Trainingsprogramm können Sie das gesamte Team oder die einzelnen Fahrer für die nächsten drei Lagertage einstellen. Nach Änderungen können Sie die Trainingspläne speichern. Der nächste Trainingstagplan muss am vorherigen Spieltag um 23:59 Uhr bearbeitet werden; sobald diese Frist abgelaufen ist, ist der Plan gesperrt.",
         "Der Tag off gibt Erholung ohne Geschicklichkeitsgewinne. Leichtes Training gibt einen kleineren Trainingsvorteil mit einem Schwerpunkt auf die Wiederherstellung der Müdigkeit. Normale Intensität ist die übliche Camp-Workload. Harte Intensität zielt auf größere Gewinne, aber zusätzliche Ermüdung und Risiko. Das tatsächliche Ergebnis hängt vom Fahrer und Bedingungen; diese Entscheidungen sind nicht garantiert Ergebnisse.",
         "Stellen Sie das gesamte Camp nicht auf Hard, ohne die Berichte zu überprüfen. Zum Beispiel nach zwei anspruchsvollen Sitzungen kann ein müder Fahrer einen freien Tag benötigen, während ein frischerer Teamkollege mit normaler Intensität weitergeht.",
-        "Tägliche Lagerberichte erscheinen nach abgeschlossenen Tagen verarbeitet werden. Verwenden Sie sie Sitzungsergebnisse, verpasste Reiter, Ermüdung Bewegung und alle Warnungen zu sehen. Fahrer Fortschritt können Sie täglich und Gesamtgewinne für das Lager überprüfen. Aufgezeichnete Lager Fortschritt ist nicht unbedingt eine sofortige Ganzpunkt-Vergrößerung der permanenten Fähigkeiten.",
+        "Tägliche Lagerberichte erscheinen nach abgeschlossenen Tagen verarbeitet werden. Verwenden Sie sie Sitzungsergebnisse, verpasste Fahrer, Ermüdung Bewegung und alle Warnungen zu sehen. Fahrer Fortschritt können Sie täglich und Gesamtgewinne für das Lager überprüfen. Aufgezeichnete Lager Fortschritt ist nicht unbedingt eine sofortige Ganzpunkt-Vergrößerung der permanenten Fähigkeiten.",
         "Staff Boost Zusammenfassung erklärt die verfügbare Unterstützung, einschließlich Entwicklung, Erholung, Organisation und Risikominderung. Mitarbeiter verbessern die Bedingungen des Lagers; sie entfernen nicht die Notwendigkeit, Müdigkeit zu bewältigen.",
         "Nach dem Ende des Camps, überprüfen Sie die abgeschlossene Zusammenfassung und den Zustand jedes Fahrers. Planen Sie Erholung und das nächste Rennen entsprechend, vor allem für Fahrer, die mehrere anspruchsvolle Tage abgeschlossen."
       ],
@@ -2763,7 +2763,7 @@
         "Zum Beispiel, mit sechs Fahrern, drei Bidonen, zwei Gelen, einem Ernährungspaket und einem nutzbaren Trikot für jeden Fahrer, gibt Full Stock eine Vorschau von 7,8 % Energieeinsparung, 2,55 % Ermüdungsreduktion, 3 Stützpunkte, 1,5 Erholungspunkte und bis zu 10 Live-Energiepunkte von Power Gels. Diese Werte beeinflussen verschiedene Systeme; Summen Sie sie nicht in einem einzigen Leistungsprozentsatz.",
         "Ein Mangel reduziert den positiven Effekt auf die tatsächlich in der Vorschau nutzbare Menge. Wenn geplante Bidone, Gele oder Ernährungspakete kurz sind, fügt die Vorschau eine 3% Ermüdungsstrafe hinzu, nicht 3% für jeden fehlenden Artikel oder Kategorie. Bewusst die Auswahl von Null Gelen oder Ernährung ist selbst kein Lagermangel.",
         "Berechnen Sie Verbrauchsmaterialien über Etappen hinweg. So benötigen zum Beispiel sechs Fahrer mit drei Bidonen, zwei Gelen und einem Ernährungspaket je 18 Bidonen, 12 Gelen und sechs Packungen pro Etappe. Über drei identische Stufen, nämlich 54 Bidonen, 36 Gelen und 18 Packungen, wobei die gleichen Fahrer und Zuteilungen angenommen werden. Prüfen Sie die tatsächliche stufenspezifische Verfügbarkeit vor jedem Rennen.",
-        "Jerseys und Jacken sind wiederverwendbar. Sechs Fahrer mit einem Trikot auf drei Stufen verwenden 18 Reiter-Stufen-Anwendungen, nicht unbedingt 18 neue Trikots. Sie brauchen immer noch genug nutzbare Einheiten für die Fahrer konkurrieren gleichzeitig. Überprüfen Sie die verbleibenden Verwendungen und Wetteranforderungen; erschöpfte langlebige Lieferungen können keinen Schutz bieten.",
+        "Jerseys und Jacken sind wiederverwendbar. Sechs Fahrer mit einem Trikot auf drei Stufen verwenden 18 Fahrer-Stufen-Anwendungen, nicht unbedingt 18 neue Trikots. Sie brauchen immer noch genug nutzbare Einheiten für die Fahrer konkurrieren gleichzeitig. Überprüfen Sie die verbleibenden Verwendungen und Wetteranforderungen; erschöpfte langlebige Lieferungen können keinen Schutz bieten.",
         "Ein Trikotmangel schließt Fahrer nicht aus. Die dargestellten Regeln enthalten eine proportionale Strafe von bis zu 30% weniger positive Vorbereitungsprämien, 8% mehr Energieeinsatz im Stadium und 15% mehr Müdigkeit nach dem Stadium bei voller Knappheit. Regenjacken blockieren auch die Teilnahme nicht; sie schützen vor Regen oder Kälte. Der Bühnenplaner wählt automatisch Jacken für alle Fahrer bei qualifiziertem Wetter (Temperatur unter 15°C, Regenwahrscheinlichkeit mindestens 40%, Niederschlag mindestens 2 mm, oder eine passende Regen-, Sturm-, Dusche-, Schnee- oder Kältewetterbeschreibung). Wind allein ist nicht der Jackenauslöser. Überprüfen Sie das tatsächliche Bühnenwetter und den Jackenbestand.",
         "Wenn Sie einen geeigneten Stage Plan bearbeiten, scrollen Sie zu Stage Stock Check. Fast Purchase zeigt den Mangel an und kauft nur die fehlenden Beträge über die fünf Versorgungsarten. Es verwendet Standard Club Kaufrechte, Preise und anwendbare Sponsorenrabatte, nicht Konto Münzen.",
         "Wenn ein Plan 48 Gebote und 12 verfügbar sind, kann der Button 36 kaufen. Es überprüft Live-Verfügbarkeit wieder vor der Bestellung, so dass ein neuer Kauf kann die tatsächliche Bestellung zu reduzieren. Wenn nichts fehlt, gibt es nichts zu kaufen. Die Funktion ist nicht verfügbar für Zeit-Test-Phasen, in denen Lieferungen deaktiviert sind, gesperrt oder Read-only-Pläne, oder wenn Live-Vorrat nicht aktualisiert werden kann.",
@@ -2933,7 +2933,7 @@
           "value": "Baudauer und Fertigstellung in Spieltagen"
         },
         {
-          "label": "Kosten . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "label": "Kosten.",
           "value": "Voraussichtliche Bauzahlung plus anwendbare monatliche Wartung"
         }
       ],
@@ -3249,7 +3249,7 @@
           "to": "/dashboard/equipment"
         },
         {
-          "label": "Personal wesen und Personal wesen, Personal wesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen............................................................................................................................................................................................................................................................................................",
+          "label": "Personal wesen und Personal wesen, Personal wesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen, Personalwesen.",
           "to": "/dashboard/staff"
         },
         {
@@ -3315,7 +3315,7 @@
     {
       "id": "stage-roles-deep",
       "category": "Rennvorbereitung",
-      "title": "Rollen in der Bühne — jedem Reiter einen Job geben",
+      "title": "Rollen in der Bühne — jedem Fahrer einen Job geben",
       "subtitle": "Wählen Sie einen Führer, Spezialisten und Helfer für die tatsächliche Bühne Ziel.",
       "overview": "Eine Rolle beschreibt die Verantwortung des Fahrers; Phase-Befehle sagen dem Fahrer, wie er es ausführt. Wählen Sie Rollen und Anweisungen zusammen.",
       "details": [
@@ -3598,7 +3598,7 @@
           "value": "Fahrergehalt, Dauer und andere Vertragsbedingungen"
         },
         {
-          "label": "Kosten . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .",
+          "label": "Kosten.",
           "value": "Transfergebühr zuzüglich geltender Vorkosten und Löhne"
         }
       ],
@@ -4272,7 +4272,7 @@
     {
       "id": "faq-rider-underperformed",
       "category": "FAQ",
-      "title": "Warum hat sich mein starker Reiter unterentwickelt?",
+      "title": "Warum hat sich mein starker Fahrer unterentwickelt?",
       "subtitle": "Diagnose des Ergebnisses, bevor Sie Ihr Team wechseln.",
       "overview": "Beurteilen Sie den Fahrer gegen den zugewiesenen Job und die Umstände des Rennens, nicht nur ihre Gesamt- oder Endposition.",
       "details": [
@@ -4437,7 +4437,7 @@
         "Eine angenommene Einladung kann den Fahrer für nationale Pflicht reservieren, so dass sie nicht für gegensätzliche Club-Rennen zur Verfügung stehen. Gesundheit, Müdigkeit und Schärfe des Fahrers sind nach wie vor wichtig. Überprüfen Sie das Pflichtfenster und den Zustand des Fahrers, bevor Sie ein anderes Ereignis annehmen oder planen.",
         "Wenn Qualifikation erforderlich ist, fährt der Fahrer individuell in der zugewiesenen Hitze. Nach der Bearbeitung der Ergebnisse benötigen die Qualifying-Fahrer möglicherweise eine separate endgültige Teilnahmeentscheidung; Fahrer, die nicht vorrücken, erhalten diese letzte Verpflichtung nicht. Lesen Sie die tatsächliche Endfrist, auch wenn Sie bereits das Qualifying-Rennen angenommen haben. Ein erlaubter Rückzug kann die final-refusale Moralfolge tragen.",
         "Verwenden Sie National Duty und die verknüpfte Race Preparation für akzeptierte Fahrer. National Championships verwenden keine Club-Team-Ordnungen oder eine Association-Coach-Team-Strategie. Wo die Kontrollen aktiviert sind, bereiten Sie die individuelle Ausrüstung und Taktik Ihres Managed Riders, einschließlich Zeit-Test-Setup, wenn relevant. Organizer-eigene Mitarbeiter, Unterstützung, Verbrauchsmaterialien und Berechnungen bleiben begrenzt.",
-        "Der Veranstalter bietet eine standardisierte Rennunterstützung; normale Club-Eintritts-, Reise- und Betriebskosten gelten nicht. Dies ist kein Weg, um normale Club-Sponsor-Objektive Kredit zu verdienen: nationale und individuelle Veranstaltungen sind von den Club-Sponsor-Zielen ausgeschlossen. Standardisierte Unterstützung setzt keine echte Reiter-Fitness zurück oder garantiert ein Ergebnis.",
+        "Der Veranstalter bietet eine standardisierte Rennunterstützung; normale Club-Eintritts-, Reise- und Betriebskosten gelten nicht. Dies ist kein Weg, um normale Club-Sponsor-Objektive Kredit zu verdienen: nationale und individuelle Veranstaltungen sind von den Club-Sponsor-Zielen ausgeschlossen. Standardisierte Unterstützung setzt keine echte Fahrer-Fitness zurück oder garantiert ein Ergebnis.",
         "Prüfen Sie das Qualifikationsergebnis, die endgültige Startliste und das offizielle Endergebnis im Laufe der Ausgabe. Gewinnen Sie das Finale erhält den National Champion Titel. Der National Champion und der Saison National Ranking Leader sind separate Leistungen, und der historische Gewinner kann in der Geschichte der Meisterschaft überprüft werden.",
         "Das World Road Championship Grand Finale ist ein weiterer individueller Wettbewerb, der berechtigte National Champions einladen kann. Folgen Sie seinem erwarteten Feld und Einladung anstatt davon auszugehen, dass jeder nationale Gewinner einen bestätigten Start hat. Die Einladung hat eine eigene Annahme Entscheidung und Pflichtfenster; Ablehnung kann eine andere Moralstrafe tragen.",
         "Die World Road Championship nutzt organizer-bedeckte Renneinsätze und vergibt den individuellen Weltmeistertitel. Sie ersetzt nicht das nationale Ranking oder den teambasierten World Nations-Wettbewerb. Wo National Duty eine Frist für den Etappenplan anzeigt, respektieren Sie die tatsächliche Sperrzeit; der nationale Etappenplan schließt normalerweise drei Stunden vor dem Etappenstart im Spiel.",
@@ -4683,7 +4683,7 @@
       "details": [
         "Die Registerkarte Budget trennt die ursprüngliche Saisonzuweisung von aktuellen Mitteln, ausgegebenen Geld, Verpflichtungen und verfügbaren Geld. Die ursprüngliche Zuweisung ist historisch; aktuelle Mittel können sich aufgrund von Race-Einkommen und Transfers ändern. Verfügbares Geld ist das, was nach Ausgaben und Verpflichtungen bleibt.",
         "Verwenden Sie Adjust Academy Budget, um bewusst Geld zwischen dem Senior-Team und Jugendakademie zu übertragen. Ein Senior-to-Youth-Transfer reduziert Senior-Bargeld; ein Jugend-to-Senior-Transfer ist auf Geld beschränkt, das nicht bereits ausgegeben oder gebunden wird. Race-Preiseinkommen bleibt automatisch in der Akademie.",
-        "Ermöglichen Sie wöchentliche Unterstützung für Reiter und Mitarbeiter, bevor Sie Ausrüstung kaufen oder die Auslagerung von Scouts. Auch reservieren Sie Mittel für Unterkunft, Kurse, Rennbedarf, Reise- und Eventkosten. Die 50-Coin-Zugangszahlung deckt diese Kosten nicht.",
+        "Ermöglichen Sie wöchentliche Unterstützung für Fahrer und Mitarbeiter, bevor Sie Ausrüstung kaufen oder die Auslagerung von Scouts. Auch reservieren Sie Mittel für Unterkunft, Kurse, Rennbedarf, Reise- und Eventkosten. Die 50-Coin-Zugangszahlung deckt diese Kosten nicht.",
         "Der Direktor der Youth Academy übernimmt Management- und Rekrutierungsentscheidungen bei delegierten Stellen und kann den Gerätekauf unterstützen. Der U16 Head Coach beeinflusst Training, Entwicklung, Bereitschaft und Rennentscheidungen. Der optionale Youth Scout unterstützt die Erkundung und Bewertung von Perspektiven. Personalqualität ist wichtig, aber kein Mitarbeiter garantiert ein Ergebnis.",
         "Open Responsibilities zu wählen, wer die Rekrutierung, Verhandlungen, Training, Teilnahme an Rennen, Auswahl von Rennstaffeln, Lagern und Ausrüstung. Speichern oder bestätigen Sie Aufträge nach Bedarf. Automatische Rekrutierung braucht geeignete Grenzen und die entsprechenden Delegation Einstellungen; es ist nicht erlaubt, ohne Einschränkungen zu verbringen.",
         "Die Mitarbeiterkurse können vorübergehend die normale Unterstützung einer Person entfernen. Überprüfen Sie die Verfügbarkeit des Personals und die vorübergehende Übergabe der Verantwortung. Der Manager kann übernehmen, oder ein verfügbarer Mitarbeiter kann einen anspruchsberechtigten Dienst mit reduzierter Wirksamkeit decken. Die ursprüngliche Zuweisung kann wieder aufgenommen werden, wenn der Mitarbeiter zurückgibt.",
@@ -4756,7 +4756,7 @@
       "id": "youth-graduation",
       "category": "Fahrer",
       "title": "Alter-16 Graduierung und das Entwicklungsteam",
-      "subtitle": "Wählen Sie einen Weg, bevor ein junger Reiter die Akademie verlässt.",
+      "subtitle": "Wählen Sie einen Weg, bevor ein junger Fahrer die Akademie verlässt.",
       "overview": "Ein Jugendlicher im Alter von 16 Jahren braucht einen Plan für die nächste Etappe ihrer Karriere. Die Graduierung ist keine direkte automatische Beförderung zum ersten Squad. Machen Sie Platz in Ihrem Entwicklungsteam oder entscheiden Sie, ob der Fahrer gehen soll.",
       "facts": [
         {
