@@ -161,3 +161,24 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f fixture-publication-schema.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-publication.sql
           rm -f /tmp/registration-v2-worker-output.json
+      - name: Check browser race-entry writers use authenticated RPCs
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          pattern = re.compile(r"""\.from\s*\(\s*['"]race_team_entries['"]\s*\)\s*\.(?:insert|upsert|update|delete)\s*\(""")
+          hits = []
+          for f in Path("src").rglob("*"):
+              if f.suffix not in (".ts", ".tsx", ".js", ".jsx") or ".test." in f.name: continue
+              if pattern.search(f.read_text(errors="replace")): hits.append(str(f))
+          if hits: raise SystemExit("Direct browser race-entry mutation requires RPC migration: " + ", ".join(hits))
+          print("PASS: no literal direct browser race-entry mutations in source")
+          PY
+      - name: Verify actual access restrictions and exact cancellation deadlines
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-access-schema.sql
+          sed -n '/^-- BEGIN registration_v2_access_guard$/,/^-- END registration_v2_access_guard$/p' runtime-security-candidate.sql > /tmp/registration-access-guard.sql
+          test -s /tmp/registration-access-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-access-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-access.sql
