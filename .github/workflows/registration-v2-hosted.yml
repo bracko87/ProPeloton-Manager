@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/registration-v2-hosted.yml'
       - 'docs/race-registration-24h/hosted-rehearsal.sh'
+      - 'docs/race-registration-24h/hosted-restore-rehearsal.sh'
   workflow_dispatch:
 
 permissions:
@@ -37,3 +38,287 @@ jobs:
       - name: Destroy disposable database
         if: always()
         run: docker rm -f ppm-registration-rehearsal 2>/dev/null || true
+
+  full-schema-rehearsal:
+    # Explicit, temporary owner opt-in only. Never run on a PR or fork.
+    if: github.ref == 'refs/heads/feature/race-registration-24h-lock-20261215' && vars.REGV2_SCHEMA_READY == 'YES'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: registration-v2-schema-rehearsal
+      deployment: false
+    env:
+      REGISTRATION_PG_IMAGE: public.ecr.aws/supabase/postgres:17.6.1.063
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify isolated database host
+        run: bash docs/race-registration-24h/hosted-rehearsal.sh preflight
+      - name: Initialize private temporary transfer directory
+        run: |
+          umask 077
+          mkdir -p "$RUNNER_TEMP/registration-v2-schema"
+          : > "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 1-9
+        env:
+          REGV2_SCHEMA_PART_00: ${{ secrets.REGV2_SCHEMA_PART_00 }}
+          REGV2_SCHEMA_PART_01: ${{ secrets.REGV2_SCHEMA_PART_01 }}
+          REGV2_SCHEMA_PART_02: ${{ secrets.REGV2_SCHEMA_PART_02 }}
+          REGV2_SCHEMA_PART_03: ${{ secrets.REGV2_SCHEMA_PART_03 }}
+          REGV2_SCHEMA_PART_04: ${{ secrets.REGV2_SCHEMA_PART_04 }}
+          REGV2_SCHEMA_PART_05: ${{ secrets.REGV2_SCHEMA_PART_05 }}
+          REGV2_SCHEMA_PART_06: ${{ secrets.REGV2_SCHEMA_PART_06 }}
+          REGV2_SCHEMA_PART_07: ${{ secrets.REGV2_SCHEMA_PART_07 }}
+          REGV2_SCHEMA_PART_08: ${{ secrets.REGV2_SCHEMA_PART_08 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_00" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_01" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_02" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_03" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_04" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_05" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_06" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_07" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_08" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 10-18
+        env:
+          REGV2_SCHEMA_PART_09: ${{ secrets.REGV2_SCHEMA_PART_09 }}
+          REGV2_SCHEMA_PART_10: ${{ secrets.REGV2_SCHEMA_PART_10 }}
+          REGV2_SCHEMA_PART_11: ${{ secrets.REGV2_SCHEMA_PART_11 }}
+          REGV2_SCHEMA_PART_12: ${{ secrets.REGV2_SCHEMA_PART_12 }}
+          REGV2_SCHEMA_PART_13: ${{ secrets.REGV2_SCHEMA_PART_13 }}
+          REGV2_SCHEMA_PART_14: ${{ secrets.REGV2_SCHEMA_PART_14 }}
+          REGV2_SCHEMA_PART_15: ${{ secrets.REGV2_SCHEMA_PART_15 }}
+          REGV2_SCHEMA_PART_16: ${{ secrets.REGV2_SCHEMA_PART_16 }}
+          REGV2_SCHEMA_PART_17: ${{ secrets.REGV2_SCHEMA_PART_17 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_09" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_10" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_11" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_12" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_13" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_14" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_15" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_16" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_17" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 19-27
+        env:
+          REGV2_SCHEMA_PART_18: ${{ secrets.REGV2_SCHEMA_PART_18 }}
+          REGV2_SCHEMA_PART_19: ${{ secrets.REGV2_SCHEMA_PART_19 }}
+          REGV2_SCHEMA_PART_20: ${{ secrets.REGV2_SCHEMA_PART_20 }}
+          REGV2_SCHEMA_PART_21: ${{ secrets.REGV2_SCHEMA_PART_21 }}
+          REGV2_SCHEMA_PART_22: ${{ secrets.REGV2_SCHEMA_PART_22 }}
+          REGV2_SCHEMA_PART_23: ${{ secrets.REGV2_SCHEMA_PART_23 }}
+          REGV2_SCHEMA_PART_24: ${{ secrets.REGV2_SCHEMA_PART_24 }}
+          REGV2_SCHEMA_PART_25: ${{ secrets.REGV2_SCHEMA_PART_25 }}
+          REGV2_SCHEMA_PART_26: ${{ secrets.REGV2_SCHEMA_PART_26 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_18" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_19" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_20" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_21" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_22" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_23" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_24" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_25" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_26" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 28-36
+        env:
+          REGV2_SCHEMA_PART_27: ${{ secrets.REGV2_SCHEMA_PART_27 }}
+          REGV2_SCHEMA_PART_28: ${{ secrets.REGV2_SCHEMA_PART_28 }}
+          REGV2_SCHEMA_PART_29: ${{ secrets.REGV2_SCHEMA_PART_29 }}
+          REGV2_SCHEMA_PART_30: ${{ secrets.REGV2_SCHEMA_PART_30 }}
+          REGV2_SCHEMA_PART_31: ${{ secrets.REGV2_SCHEMA_PART_31 }}
+          REGV2_SCHEMA_PART_32: ${{ secrets.REGV2_SCHEMA_PART_32 }}
+          REGV2_SCHEMA_PART_33: ${{ secrets.REGV2_SCHEMA_PART_33 }}
+          REGV2_SCHEMA_PART_34: ${{ secrets.REGV2_SCHEMA_PART_34 }}
+          REGV2_SCHEMA_PART_35: ${{ secrets.REGV2_SCHEMA_PART_35 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_27" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_28" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_29" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_30" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_31" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_32" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_33" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_34" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_35" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 37-45
+        env:
+          REGV2_SCHEMA_PART_36: ${{ secrets.REGV2_SCHEMA_PART_36 }}
+          REGV2_SCHEMA_PART_37: ${{ secrets.REGV2_SCHEMA_PART_37 }}
+          REGV2_SCHEMA_PART_38: ${{ secrets.REGV2_SCHEMA_PART_38 }}
+          REGV2_SCHEMA_PART_39: ${{ secrets.REGV2_SCHEMA_PART_39 }}
+          REGV2_SCHEMA_PART_40: ${{ secrets.REGV2_SCHEMA_PART_40 }}
+          REGV2_SCHEMA_PART_41: ${{ secrets.REGV2_SCHEMA_PART_41 }}
+          REGV2_SCHEMA_PART_42: ${{ secrets.REGV2_SCHEMA_PART_42 }}
+          REGV2_SCHEMA_PART_43: ${{ secrets.REGV2_SCHEMA_PART_43 }}
+          REGV2_SCHEMA_PART_44: ${{ secrets.REGV2_SCHEMA_PART_44 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_36" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_37" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_38" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_39" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_40" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_41" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_42" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_43" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_44" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 46-54
+        env:
+          REGV2_SCHEMA_PART_45: ${{ secrets.REGV2_SCHEMA_PART_45 }}
+          REGV2_SCHEMA_PART_46: ${{ secrets.REGV2_SCHEMA_PART_46 }}
+          REGV2_SCHEMA_PART_47: ${{ secrets.REGV2_SCHEMA_PART_47 }}
+          REGV2_SCHEMA_PART_48: ${{ secrets.REGV2_SCHEMA_PART_48 }}
+          REGV2_SCHEMA_PART_49: ${{ secrets.REGV2_SCHEMA_PART_49 }}
+          REGV2_SCHEMA_PART_50: ${{ secrets.REGV2_SCHEMA_PART_50 }}
+          REGV2_SCHEMA_PART_51: ${{ secrets.REGV2_SCHEMA_PART_51 }}
+          REGV2_SCHEMA_PART_52: ${{ secrets.REGV2_SCHEMA_PART_52 }}
+          REGV2_SCHEMA_PART_53: ${{ secrets.REGV2_SCHEMA_PART_53 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_45" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_46" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_47" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_48" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_49" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_50" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_51" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_52" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_53" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 55-63
+        env:
+          REGV2_SCHEMA_PART_54: ${{ secrets.REGV2_SCHEMA_PART_54 }}
+          REGV2_SCHEMA_PART_55: ${{ secrets.REGV2_SCHEMA_PART_55 }}
+          REGV2_SCHEMA_PART_56: ${{ secrets.REGV2_SCHEMA_PART_56 }}
+          REGV2_SCHEMA_PART_57: ${{ secrets.REGV2_SCHEMA_PART_57 }}
+          REGV2_SCHEMA_PART_58: ${{ secrets.REGV2_SCHEMA_PART_58 }}
+          REGV2_SCHEMA_PART_59: ${{ secrets.REGV2_SCHEMA_PART_59 }}
+          REGV2_SCHEMA_PART_60: ${{ secrets.REGV2_SCHEMA_PART_60 }}
+          REGV2_SCHEMA_PART_61: ${{ secrets.REGV2_SCHEMA_PART_61 }}
+          REGV2_SCHEMA_PART_62: ${{ secrets.REGV2_SCHEMA_PART_62 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_54" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_55" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_56" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_57" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_58" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_59" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_60" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_61" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_62" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 64-72
+        env:
+          REGV2_SCHEMA_PART_63: ${{ secrets.REGV2_SCHEMA_PART_63 }}
+          REGV2_SCHEMA_PART_64: ${{ secrets.REGV2_SCHEMA_PART_64 }}
+          REGV2_SCHEMA_PART_65: ${{ secrets.REGV2_SCHEMA_PART_65 }}
+          REGV2_SCHEMA_PART_66: ${{ secrets.REGV2_SCHEMA_PART_66 }}
+          REGV2_SCHEMA_PART_67: ${{ secrets.REGV2_SCHEMA_PART_67 }}
+          REGV2_SCHEMA_PART_68: ${{ secrets.REGV2_SCHEMA_PART_68 }}
+          REGV2_SCHEMA_PART_69: ${{ secrets.REGV2_SCHEMA_PART_69 }}
+          REGV2_SCHEMA_PART_70: ${{ secrets.REGV2_SCHEMA_PART_70 }}
+          REGV2_SCHEMA_PART_71: ${{ secrets.REGV2_SCHEMA_PART_71 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_63" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_64" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_65" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_66" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_67" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_68" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_69" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_70" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_71" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 73-81
+        env:
+          REGV2_SCHEMA_PART_72: ${{ secrets.REGV2_SCHEMA_PART_72 }}
+          REGV2_SCHEMA_PART_73: ${{ secrets.REGV2_SCHEMA_PART_73 }}
+          REGV2_SCHEMA_PART_74: ${{ secrets.REGV2_SCHEMA_PART_74 }}
+          REGV2_SCHEMA_PART_75: ${{ secrets.REGV2_SCHEMA_PART_75 }}
+          REGV2_SCHEMA_PART_76: ${{ secrets.REGV2_SCHEMA_PART_76 }}
+          REGV2_SCHEMA_PART_77: ${{ secrets.REGV2_SCHEMA_PART_77 }}
+          REGV2_SCHEMA_PART_78: ${{ secrets.REGV2_SCHEMA_PART_78 }}
+          REGV2_SCHEMA_PART_79: ${{ secrets.REGV2_SCHEMA_PART_79 }}
+          REGV2_SCHEMA_PART_80: ${{ secrets.REGV2_SCHEMA_PART_80 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_72" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_73" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_74" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_75" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_76" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_77" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_78" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_79" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_80" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Receive protected archive parts 82-90
+        env:
+          REGV2_SCHEMA_PART_81: ${{ secrets.REGV2_SCHEMA_PART_81 }}
+          REGV2_SCHEMA_PART_82: ${{ secrets.REGV2_SCHEMA_PART_82 }}
+          REGV2_SCHEMA_PART_83: ${{ secrets.REGV2_SCHEMA_PART_83 }}
+          REGV2_SCHEMA_PART_84: ${{ secrets.REGV2_SCHEMA_PART_84 }}
+          REGV2_SCHEMA_PART_85: ${{ secrets.REGV2_SCHEMA_PART_85 }}
+          REGV2_SCHEMA_PART_86: ${{ secrets.REGV2_SCHEMA_PART_86 }}
+          REGV2_SCHEMA_PART_87: ${{ secrets.REGV2_SCHEMA_PART_87 }}
+          REGV2_SCHEMA_PART_88: ${{ secrets.REGV2_SCHEMA_PART_88 }}
+          REGV2_SCHEMA_PART_89: ${{ secrets.REGV2_SCHEMA_PART_89 }}
+        run: |
+          set +x
+          umask 077
+          printf '%s' "$REGV2_SCHEMA_PART_81" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_82" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_83" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_84" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_85" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_86" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_87" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_88" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+          printf '%s' "$REGV2_SCHEMA_PART_89" >> "$RUNNER_TEMP/registration-v2-schema/encoded"
+      - name: Verify schema archive integrity (no logs or artifacts)
+        env:
+          REGV2_SCHEMA_SHA256: ${{ secrets.REGV2_SCHEMA_SHA256 }}
+        run: |
+          set +x
+          umask 077
+          python3 - <<'PY'
+          import base64, gzip, hashlib, os, pathlib, re
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "registration-v2-schema"
+          expected = os.environ.get("REGV2_SCHEMA_SHA256", "")
+          try:
+              if not re.fullmatch(r"[a-fA-F0-9]{64}", expected):
+                  raise ValueError()
+              raw = gzip.decompress(base64.b64decode((root / "encoded").read_bytes(), validate=True))
+              if hashlib.sha256(raw).hexdigest().lower() != expected.lower():
+                  raise ValueError()
+              if not raw.startswith(b"PGDMP"):
+                  raise ValueError()
+              (root / "schema.dump").write_bytes(raw)
+          except Exception:
+              raise SystemExit("Protected schema transfer missing, corrupt, or not a custom PostgreSQL archive.")
+          finally:
+              (root / "encoded").unlink(missing_ok=True)
+          print("PASS: schema-only archive transfer checksum verified.")
+          PY
+      - name: Rehearse complete schema installation and rollback
+        run: bash docs/race-registration-24h/hosted-restore-rehearsal.sh "$RUNNER_TEMP/registration-v2-schema/schema.dump"
+      - name: Destroy schema and temporary database
+        if: always()
+        run: |
+          rm -rf "$RUNNER_TEMP/registration-v2-schema"
+          docker rm -f ppm-registration-rehearsal 2>/dev/null || true
