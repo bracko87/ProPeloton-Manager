@@ -107,5 +107,19 @@ begin
     end if;
 
     v_activity_type := 'training';$replacement$);
+  -- TRN-001 downstream: an explicit regular recovery activity is not a legacy race day.
+  v_oid := 'public.process_daily_fatigue()'::regprocedure;
+  v_source := replace(pg_get_functiondef(v_oid), chr(13), '');
+  if md5(v_source) <> '7bed556c59758ce1af2f1a90c4077e51' then
+    raise exception 'TRN patch preflight: process_daily_fatigue differs from reviewed baseline';
+  end if;
+  v_anchor := $anchor$    if coalesce(r.participated, false) = true and v_explicit_load = 0 then$anchor$;
+  if (length(v_source)-length(replace(v_source,v_anchor,'')))/length(v_anchor) <> 1 then
+    raise exception 'TRN patch anchor mismatch: process_daily_fatigue';
+  end if;
+  execute replace(v_source, v_anchor, $replacement$    -- TRN-001: zero-load regular recovery is intentional, not legacy participation.
+    if coalesce(r.participated, false) = true and v_explicit_load = 0
+       and not (r.activity_source is not distinct from 'regular_training'
+                and r.activity_type is not distinct from 'recovery') then$replacement$);
 end;
 $trn$;
