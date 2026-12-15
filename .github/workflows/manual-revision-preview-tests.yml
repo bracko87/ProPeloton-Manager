@@ -1,0 +1,64 @@
+name: MAN-025 all-language manual preview tests (no deploy)
+
+on:
+  push:
+    branches:
+      - docs/manual-continuation-20261215
+    paths:
+      - .github/workflows/manual-revision-preview-tests.yml
+      - tests/manualRevisionPreview.test.mjs
+      - src/pages/dashboard/Manual.tsx
+      - src/pages/dashboard/manualRevisionLocales.ts
+      - src/pages/dashboard/manualEnglishRevision.ts
+      - src/i18n/locales/**/manualRevision.json
+      - src/components/i18n/ManualLegacyLocalizationBridge.tsx
+      - src/components/i18n/AppShellLegacyLocalizationBridge.tsx
+      - src/components/i18n/LocaleDateFormattingBridge.tsx
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-revision-preview-tests
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/docs/manual-continuation-20261215'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm English source and protected gameplay paths
+        run: |
+          git diff --exit-code 05d3c571834129147077695ec3900ac0b226d92a HEAD -- src/pages/dashboard/manualEnglishRevision.ts supabase netlify.toml src/universal-race-engine
+      - run: npm ci --no-audit --no-fund
+      - name: Production build (no deployment)
+        run: npm run build
+      - name: Install isolated browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/manual-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          ln -s "$RUNNER_TEMP/manual-test-deps/node_modules/playwright-core" node_modules/playwright-core
+      - name: Validate data and render the actual manual for all languages
+        run: node tests/manualRevisionPreview.test.mjs
+      - name: Local development server smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          PPM_DEV_PORT=8000 node scripts/build.mjs >"$RUNNER_TEMP/manual-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/main.js -o "$RUNNER_TEMP/manual-preview.js"; then break; fi
+            sleep 1
+          done
+          grep -Fq 'reading-v3' "$RUNNER_TEMP/manual-preview.js"
+          grep -Fq 'data-manual-revision-content' "$RUNNER_TEMP/manual-preview.js"
+          echo LOCAL_PREVIEW_PASS
