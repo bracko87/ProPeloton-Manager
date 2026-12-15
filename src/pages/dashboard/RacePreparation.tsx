@@ -1,3 +1,4 @@
+import { readRegistrationTimelineV2, parseRegistrationGameTime, formatRegistrationGameTime, registrationLabels } from '../../lib/raceRegistrationPresentationV2';
 /**
  * RacePreparation.tsx
  * Main dashboard page for Race Preparation.
@@ -1558,11 +1559,12 @@ function getAcceptedRacePreparationState(
   const racePreparationId =
     rowRecord.race_preparation_id ?? preparationRecord.id ?? null;
 
-  const currentTime = parseGameDateTime(currentGameDate);
-  const opensTime = parseGameDateTime(setupWindowOpensOn);
-  const deadlineTime = parseGameDateTime(riderSubmissionDeadlineOn);
+  const timeline = readRegistrationTimelineV2(entryRulesRecord.metadata);
+  const currentTime = timeline ? parseRegistrationGameTime(rowRecord.current_game_timestamp) : parseGameDateTime(currentGameDate);
+  const opensTime = timeline ? currentTime : parseGameDateTime(setupWindowOpensOn);
+  const deadlineTime = timeline ? parseRegistrationGameTime(timeline.rider_lock_game_at) : parseGameDateTime(riderSubmissionDeadlineOn);
 
-  const isDeadlinePassed =
+  const isDeadlinePassed = timeline ? (currentTime === null || deadlineTime === null || currentTime >= deadlineTime) :
     currentTime !== null && deadlineTime !== null && currentTime > deadlineTime;
 
   const isRacePlanOpenByDate =
@@ -1570,7 +1572,7 @@ function getAcceptedRacePreparationState(
     opensTime !== null &&
     deadlineTime !== null &&
     currentTime >= opensTime &&
-    currentTime <= deadlineTime;
+    (timeline ? currentTime < deadlineTime : currentTime <= deadlineTime);
 
   const isDraftRacePreparation =
     Boolean(racePreparationId) &&
@@ -1897,6 +1899,9 @@ export default function RacePreparationPage(): JSX.Element {
 
   const race = target?.race ?? null;
   const entryRules = target?.entry_rules ?? null;
+  const registrationTimeline = readRegistrationTimelineV2(entryRules?.metadata);
+  const registrationLanguage = appI18n.resolvedLanguage ?? appI18n.language;
+  const registrationText = registrationLabels(registrationLanguage);
   const preparation = target?.preparation ?? null;
   const raceId = selectedRaceId ?? (getText(race, "id") || null);
   const raceStatus = target?.race_package_status ?? "not_created";
@@ -2311,28 +2316,36 @@ export default function RacePreparationPage(): JSX.Element {
     supplyReservations,
   ]);
 
-  const currentGameDateTime = parseGameDateTime(target?.current_game_date);
-  const packageOpensTime = parseGameDateTime(target?.setup_window_opens_on);
-  const riderDeadlineTime = parseGameDateTime(
-    target?.rider_submission_deadline_on,
-  );
+  const currentGameDateTime = registrationTimeline ? parseRegistrationGameTime(target?.current_game_timestamp) : parseGameDateTime(target?.current_game_date);
+  const packageOpensTime = registrationTimeline ? currentGameDateTime : parseGameDateTime(target?.setup_window_opens_on);
+  const riderDeadlineTime = registrationTimeline ? parseRegistrationGameTime(registrationTimeline.rider_lock_game_at) : parseGameDateTime(target?.rider_submission_deadline_on);
 
   const isPackageWindowOpen =
     currentGameDateTime !== null &&
     packageOpensTime !== null &&
     riderDeadlineTime !== null &&
     currentGameDateTime >= packageOpensTime &&
-    currentGameDateTime <= riderDeadlineTime;
+    (registrationTimeline ? currentGameDateTime < riderDeadlineTime && getText(target?.entry, 'status') === 'accepted' : currentGameDateTime <= riderDeadlineTime);
 
   const isPackageTooEarly =
     currentGameDateTime !== null &&
     packageOpensTime !== null &&
     currentGameDateTime < packageOpensTime;
 
-  const isPackageDeadlinePassed =
-    currentGameDateTime !== null &&
-    riderDeadlineTime !== null &&
-    currentGameDateTime > riderDeadlineTime;
+  const isPackageDeadlinePassed = registrationTimeline ? (currentGameDateTime === null || riderDeadlineTime === null || currentGameDateTime >= riderDeadlineTime) :
+    currentGameDateTime !== null && riderDeadlineTime !== null && currentGameDateTime > riderDeadlineTime;
+
+  useEffect(() => {
+    if (!registrationTimeline || !raceId) return;
+    let cancelled = false;
+    async function refreshRegistrationClock() {
+      const { data, error } = await supabase.rpc("get_current_game_timestamp");
+      if (!cancelled && !error && data) setTarget(previous => previous?.race?.id === raceId ? {...previous, current_game_timestamp: String(data)} : previous);
+    }
+    void refreshRegistrationClock();
+    const timer = window.setInterval(() => { void refreshRegistrationClock(); }, 15000);
+    return () => { cancelled = true; window.clearInterval(timer); };
+  }, [raceId, Boolean(registrationTimeline)]);
 
   const selectedRaceAllWeatherCanceled =
     isRaceAllWeatherCanceledInPreparation(race);
@@ -2398,7 +2411,7 @@ export default function RacePreparationPage(): JSX.Element {
   const selectedRaceClosed = selectedRaceCancelled || selectedRaceFinished;
 
   const stagePlansOpen =
-    packageSubmitted &&
+    (packageSubmitted || Boolean(registrationTimeline && preparation?.id && prepStatus === 'draft')) &&
     !selectedRaceAllWeatherCanceled &&
     !selectedRaceClosed;
 
@@ -2455,7 +2468,7 @@ export default function RacePreparationPage(): JSX.Element {
     !selectedU23HeadCoachId;
 
   const canSaveRacePlan =
-    canEdit && !riderSelectionTooMany && !u23PlannerChoiceIncomplete;
+    canEdit && !riderSelectionTooMany && !u23PlannerChoiceIncomplete && (!registrationTimeline || riderSelectionValid);
 
   const canSubmitRacePlan =
     canEdit && riderSelectionValid && !u23PlannerChoiceIncomplete;
@@ -3020,7 +3033,7 @@ export default function RacePreparationPage(): JSX.Element {
   }
 
   async function handleSaveDraft() {
-    if (!payload) return;
+    if (!payload || !canEdit || (registrationTimeline && !riderSelectionValid)) return;
 
     if (riderSelectionTooMany) {
       setErrorMessage(
@@ -3541,7 +3554,7 @@ export default function RacePreparationPage(): JSX.Element {
                 raceStatus={racePlanUiStatus}
                 currentGameDate={target.current_game_date}
                 packageOpensOn={target.setup_window_opens_on}
-                riderDeadlineOn={target.rider_submission_deadline_on}
+                riderDeadlineOn={registrationTimeline ? String(registrationTimeline.rider_lock_game_at ?? '') : target.rider_submission_deadline_on}
                 stageCount={target.stages?.length ?? 1}
                 stages={target.stages ?? []}
                 squadOptions={squadOptions}
@@ -3552,6 +3565,11 @@ export default function RacePreparationPage(): JSX.Element {
                 onOpenRacePreview={(id) => setRacePreviewId(id)}
               />
 
+              {registrationTimeline && !selectedRaceAllWeatherCanceled && (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-slate-800">
+                  {isPackageDeadlinePassed ? registrationText.locked : registrationText.editableUntil}: {formatRegistrationGameTime(registrationTimeline.rider_lock_game_at, registrationLanguage)} ({registrationText.gameTime})
+                </div>
+              )}
               {selectedRaceAllWeatherCanceled ? (
                 <WeatherCancellationPreparationNotice race={race} />
               ) : null}
@@ -4078,7 +4096,7 @@ export default function RacePreparationPage(): JSX.Element {
                         {t("racePlan.save")}
                       </button>
 
-                      <button
+                      {!registrationTimeline && <button
                         type="button"
                         disabled={
                           actionLoading || !payload || !canSubmitRacePlan
@@ -4087,7 +4105,7 @@ export default function RacePreparationPage(): JSX.Element {
                         className="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
                       >
                         {t("racePlan.submit")}
-                      </button>
+                      </button>}
                     </div>
                   </RacePackageCard>
 
@@ -5151,7 +5169,7 @@ function RaceHeaderCard({
         />
         <InfoBox
           label={t("header.riderDeadline")}
-          value={formatFullGameDate(riderDeadlineOn)}
+          value={parseRegistrationGameTime(riderDeadlineOn) !== null ? formatRegistrationGameTime(riderDeadlineOn, appI18n.resolvedLanguage ?? appI18n.language) : formatFullGameDate(riderDeadlineOn)}
         />
         <InfoBox label="Stages" value={String(stageCount)} />
       </div>
@@ -7414,10 +7432,17 @@ function StagePlansTab({
       stage: selectedStage,
     });
 
-  const lockInfo = getStagePlanLockInfo({
+  const existingLockInfo = getStagePlanLockInfo({
     stage: selectedStage,
     currentGameTimestamp: stageSelectionGameTimestamp,
   });
+  const stageRegistration = readRegistrationTimelineV2(target?.entry_rules?.metadata);
+  const stageRegistrationCutoff = parseRegistrationGameTime(stageRegistration?.rider_lock_game_at);
+  const stageRegistrationNow = parseRegistrationGameTime(stageSelectionGameTimestamp);
+  const registrationStageLocked = stageRegistrationCutoff === null || stageRegistrationNow === null || stageRegistrationNow >= stageRegistrationCutoff;
+  const stageRegistrationLabels = registrationLabels(appI18n.resolvedLanguage ?? appI18n.language);
+  const stageRegistrationLockLabel = formatRegistrationGameTime(stageRegistration?.rider_lock_game_at, appI18n.resolvedLanguage ?? appI18n.language);
+  const lockInfo = stageRegistration ? {...existingLockInfo, isLocked: registrationStageLocked || existingLockInfo.isLocked, lockLabel: stageRegistrationLabels.lock, lockAtLabel: stageRegistrationLockLabel, statusLabel: registrationStageLocked ? stageRegistrationLabels.locked : stageRegistrationLabels.editableUntil, statusTone: registrationStageLocked || existingLockInfo.isLocked ? 'locked' as const : 'open' as const, statusHint: stageRegistrationLabels.editableUntil + ': ' + stageRegistrationLockLabel, lockMessage: registrationStageLabels.locked + ': ' + stageRegistrationLockLabel} : existingLockInfo;
 
   const stageSaveDisabled =
     !packageSubmitted ||
