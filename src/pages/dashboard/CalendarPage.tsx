@@ -1929,7 +1929,11 @@ export default function CalendarPage(): JSX.Element {
       return
     }
 
-    if (import.meta.env.DEV && currentGameDate && (currentGameDate.match(/^\d{4}-\d{2}-\d{2}/)?.[0])) {
+    if (import.meta.env.DEV) {
+      if (!currentGameDate || !/^\d{4}-\d{2}-\d{2}/.test(currentGameDate)) {
+        setTutorialMessage('Practice race requires the current game date. Reopen the Calendar tutorial once the date is loaded.')
+        return
+      }
       await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
       setTutorialMode('closed')
       navigate('/dashboard/calendar?tutorialPractice=1&practiceDay=' + encodeURIComponent(currentGameDate.slice(0,10)))

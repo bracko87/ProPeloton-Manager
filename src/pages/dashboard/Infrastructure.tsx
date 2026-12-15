@@ -2520,7 +2520,7 @@ export default function InfrastructurePage({ clubId }: { clubId?: string }) {
             tip={facilitiesTutorialSteps[tutorialStepIndex].tip}
             stepLabel={`${tutorialStepIndex + 1}/${facilitiesTutorialSteps.length}`}
             primaryAction={
-              facilitiesTutorialSteps[tutorialStepIndex].primaryAction ?? 'Next'
+              import.meta.env.DEV && tutorialStepIndex === facilitiesTutorialSteps.length - 1 ? 'Continue to Team Ranking' : facilitiesTutorialSteps[tutorialStepIndex].primaryAction ?? 'Next'
             }
             secondaryAction={
               tutorialStepIndex === facilitiesTutorialSteps.length - 1

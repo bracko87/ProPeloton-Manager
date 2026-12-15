@@ -172,7 +172,7 @@ export default function TutorialOverlay({
   )
 
   const isMainTutorialCompletionCard =
-    variant === 'panel' &&
+    !import.meta.env.DEV && variant === 'panel' &&
     title === 'Tutorial Completed' &&
     primaryAction === 'Finish tutorial'
 

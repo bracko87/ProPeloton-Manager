@@ -529,7 +529,7 @@ export default function CommunityVoteButton() {
     return () => { if (node?.open) node.close() }
   }, [])
   return <>
-    <button ref={trigger} type="button" onClick={() => {dialog.current?.showModal();void refreshRemote()}} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
+    <button ref={trigger} data-tutorial-target="header-vote-for-us" type="button" onClick={() => {dialog.current?.showModal();void refreshRemote()}} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
       <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span>
     </button>
     <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-auto rounded-2xl bg-slate-50 p-0 text-slate-900 shadow-2xl backdrop:bg-black/65">

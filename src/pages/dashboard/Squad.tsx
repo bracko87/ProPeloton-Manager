@@ -1182,11 +1182,11 @@ export default function SquadPage() {
             open
             variant="panel"
             title={tTutorial(`${currentTutorialTranslationKey}.title`)}
-            body={tTutorial(`${currentTutorialTranslationKey}.body`)}
+            body={import.meta.env.DEV && isLastTutorialStep ? 'Staff members have their own skills, availability and training courses. Hire for real needs and check staff capacity in Infrastructure. Next, open the Calendar to learn the complete race process in a practice race.' : tTutorial(`${currentTutorialTranslationKey}.body`)}
             accessNote={currentTutorialStep.accessNote}
             tip={currentTutorialStep.tip}
             stepLabel={`${tutorialStepIndex + 1}/${squadTutorialSteps.length}`}
-            primaryAction={tTutorial(`${currentTutorialTranslationKey}.primary`)}
+            primaryAction={import.meta.env.DEV && isLastTutorialStep ? 'Continue to Calendar' : tTutorial(`${currentTutorialTranslationKey}.primary`)}
             secondaryAction={
               isLastTutorialStep
                 ? tTutorial(`${currentTutorialTranslationKey}.secondary`)
