@@ -2939,59 +2939,6 @@ function localizeManualSection(section: ManualSection, t: any): ManualSection {
 
 const manualSectionById = new Map(manualSections.map(section => [section.id, section]))
 
-function getLocalizedSectionGuideParagraphs(
-  section: ManualSection,
-  sourceCategory: string,
-  t: any,
-): string[] {
-  const facts = section.facts ?? []
-  const factText = facts.map(fact => `${fact.label}: ${fact.value}`).join('; ')
-  const key = manualCategoryKey(sourceCategory)
-  const intro = t(`guide.categoryIntro.${key}`, { title: section.title })
-  const factParagraph = factText
-    ? t('guide.factParagraph', { factText })
-    : t('guide.noFactParagraph')
-  const mistakeKey = [
-    'equipment',
-    'finance',
-    'calendar-and-races',
-    'race-preparation',
-    'transfers',
-    'transfers-and-scouting',
-    'training',
-    'infrastructure',
-  ].includes(key) ? key : 'default'
-  return [intro, factParagraph, t(`guide.commonMistake.${mistakeKey}`)]
-}
-
-function getLocalizedExpandedDetailExplanation(
-  section: ManualSection,
-  sourceDetail: string,
-  t: any,
-): string {
-  const d = sourceDetail.toLowerCase()
-  let key = 'default'
-
-  if (d.includes('sold') || d.includes('discarded')) key = 'soldDiscarded'
-  else if (d.includes('ready') && d.includes('worn')) key = 'readyWorn'
-  else if (d.includes('assigned')) key = 'assigned'
-  else if (d.includes('repair quote') || d.includes('quote')) key = 'quote'
-  else if (d.includes('condition')) key = 'condition'
-  else if (d.includes('bidons') || d.includes('gels') || d.includes('nutrition')) key = 'nutrition'
-  else if (d.includes('jersey') || d.includes('rain jackets') || d.includes('rain jacket')) key = 'durableSupplies'
-  else if (d.includes('sponsor') || d.includes('objectives')) key = 'sponsor'
-  else if (d.includes('tax')) key = 'tax'
-  else if (d.includes('deadline') || d.includes('window')) key = 'deadline'
-  else if (d.includes('training') || d.includes('fatigue')) key = 'training'
-  else if (d.includes('scout') || d.includes('scouting')) key = 'scouting'
-  else if (d.includes('cash') || d.includes('cost') || d.includes('salary') || d.includes('balance')) key = 'finance'
-  else if (d.includes('role') || d.includes('skills') || d.includes('overall')) key = 'roleSkills'
-  else if (d.includes('replay') || d.includes('results') || d.includes('classification')) key = 'results'
-
-  return t(`guide.detail.${key}`, { title: section.title })
-}
-
-
 function normalizeText(value: string): string {
   return value.trim().toLowerCase()
 }
@@ -3014,123 +2961,6 @@ function sectionMatchesQuery(section: ManualSection, query: string): boolean {
     .toLowerCase()
 
   return searchable.includes(q)
-}
-
-function getSectionGuideParagraphs(section: ManualSection): string[] {
-  const title = section.title
-  const facts = section.facts ?? []
-  const factText = facts.map(fact => `${fact.label}: ${fact.value}`).join('; ')
-
-  const categoryIntro: Record<string, string> = {
-    'Getting Started': `${title} should be understood as part of the first-management routine. New users should not try to optimize everything immediately. First identify what the page controls, what information is authoritative, what deadlines exist, and which actions can create permanent or expensive consequences.`,
-    'Coins and Account': `${title} belongs to the account layer, not the normal club-cash economy. Users should separate account-level coins and identity/profile settings from team finance. If a feature uses coins, check the account balance and exact live package/service price before confirming anything.`,
-    'Club Identity': `${title} affects the public identity of the club. Branding decisions can be visible in rankings, race lists and team profiles, while naming-rights sponsor rules can temporarily lock or replace parts of that identity.`,
-    Dashboard: `${title} is part of the daily information flow. Dashboard pages are designed to tell the manager what needs attention now. When a card or alert links to another page, use that deeper page for the final decision instead of relying only on the summary.`,
-    Riders: `${title} is connected to squad quality and long-term roster planning. Rider/staff decisions should combine current performance, potential, fatigue/health, contract cost, capacity and future race needs rather than focusing on one headline number.`,
-    Training: `${title} is a development decision with a freshness cost. Training quality matters, but the best training plan is the one that improves riders while still allowing them to arrive at important races fit enough to perform.`,
-    Equipment: `${title} connects owned items, setup bonuses, condition and race preparation. Equipment should be selected for the actual race profile and kept in usable condition; buying expensive gear without setups and maintenance planning wastes value.`,
-    Infrastructure: `${title} is a long-term capacity investment. Facility and asset decisions should solve a real bottleneck, fit the finance plan and be timed around construction/repair durations rather than upgraded automatically.`,
-    'Calendar and Races': `${title} belongs to the competition timeline. Always compare race/application/rider-submission information with authoritative game time, then use Race Detail and Race Preparation for the deeper rules and actions.`,
-    'Race Preparation': `${title} is part of the final pre-race workflow. Accepted entry is not enough: riders, support resources, equipment, supplies, roles and tactics must be complete before the relevant lock/deadline.`,
-    'Rankings and Statistics': `${title} explains the competitive context of the club. Points, standings and specialist tables should guide season targets and scouting, but managers should still open team/rider profiles before making decisions from ranking numbers alone.`,
-    Transfers: `${title} is a squad-building decision with both sporting and financial consequences. Before committing, check role fit, scouting certainty, salary, duration, transfer fee if applicable, roster capacity and the effect on future club cashflow.`,
-    'Transfers and Scouting': `${title} combines market action with information quality. The manager should use scouting to reduce uncertainty, then negotiate only for realistic targets that fit both the squad and the budget.`,
-    Finance: `${title} affects club survival. Always distinguish operating income/expense from debt movement, use transaction rows to explain balance changes, and keep enough cash for mandatory recurring costs before paying for optional improvements.`,
-    'Support and Account': `${title} is an account/support function. Protect account information, use the correct support channel, and remember that user-profile data is separate from public club branding and club-finance systems.`,
-    FAQ: `${title} is a troubleshooting entry. The fastest answer normally comes from identifying which game state is blocking the action, then checking the page that owns that state instead of repeatedly clicking the disabled action.`,
-  }
-
-  const intro =
-    categoryIntro[section.category] ??
-    `${title} is a connected part of ProPeloton Manager. Read the page overview first, then check its status, requirements, cost, deadline and related links before taking action.`
-
-  const factParagraph = factText
-    ? `Important reference values for this topic are: ${factText}. Treat live values from the game page as authoritative whenever a value is database-driven, because prices, quotes, statuses or future balancing can change without the manual needing a code rewrite.`
-    : `This topic does not depend on one fixed numeric value. Use the live page state, warnings and available actions as the authoritative source when making the final decision.`
-
-  const commonMistakeByCategory: Record<string, string> = {
-    Equipment: `A common mistake is to buy the strongest-looking item without checking condition, assignment status, race profile or setup compatibility. The safer approach is to build complete specialist setups and maintain the items that those setups depend on.`,
-    Finance: `A common mistake is to look only at the current balance. A healthy balance can hide future salary, tax, policy, trip or debt obligations. Use recurring-cost information and Transactions together before committing cash.`,
-    'Calendar and Races': `A common mistake is to treat the race date as the only important date. Application, team-list, rider-submission and Stage Plan deadlines can all happen earlier and can block the team before the actual race starts.`,
-    'Race Preparation': `A common mistake is to see a saved plan and assume the race is ready. Saved, complete and usable are not always the same state. Read the readiness summary and fix missing supplies, roles or tactical blocks before lock.`,
-    Transfers: `A common mistake is to judge a deal only by transfer fee or overall rating. Salary, contract length, scouting uncertainty, role fit, roster capacity and future cashflow can make a cheap-looking transfer expensive.`,
-    'Transfers and Scouting': `A common mistake is to negotiate before reducing uncertainty. Scout important targets first, then use negotiation feedback to improve the weakest part of the offer rather than randomly increasing every cost.`,
-    Training: `A common mistake is to maximize training intensity every day. Development only helps if the rider still has enough freshness, morale and health to perform when the important race arrives.`,
-    Infrastructure: `A common mistake is to upgrade a facility because a higher level looks better. Infrastructure should solve staff-capacity, training, medical, scouting, mechanic or logistics needs that the club actually has.`,
-  }
-
-  const mistake =
-    commonMistakeByCategory[section.category] ??
-    `A common mistake is to ignore disabled-state messages, deadlines or prerequisites. When an action is unavailable, first read the visible requirement and then open the related page shown in the manual links.`
-
-  return [intro, factParagraph, mistake]
-}
-
-function getExpandedDetailExplanation(section: ManualSection, detail: string): string {
-  const d = detail.toLowerCase()
-  const title = section.title
-
-  if (d.includes('sold') || d.includes('discarded')) {
-    return 'Once equipment is sold or discarded it leaves the active inventory. Before confirming, check whether the item is still used in a default or specialist setup and whether a replacement exists. Selling is a finance action as well as an equipment action because the decision changes both stock depth and club cash.'
-  }
-
-  if (d.includes('ready') && d.includes('worn')) {
-    return 'Status should be read before condition. Ready means the item can normally participate in normal actions; Assigned means another setup/event currently owns the item; In Maintenance means it is temporarily unavailable; Worn means condition needs attention. The safest pre-race routine is to verify both status and condition for every item in the selected setup.'
-  }
-
-  if (d.includes('assigned')) {
-    return 'Assigned is a protection state. It prevents the user from accidentally selling, repairing or reusing an item or asset that another plan currently depends on. Open the setup, race plan or assignment that owns it, replace/remove it there, then return to the inventory action.'
-  }
-
-  if (d.includes('repair quote') || d.includes('quote')) {
-    return 'A quote is the game’s preview of the real consequence before confirmation. Always review total cost/refund, duration, eligibility and warnings. The quoted value is more reliable than an old manual example because backend balance/configuration can change over time.'
-  }
-
-  if (d.includes('condition')) {
-    return 'Condition is a durability signal. Lower condition increases the need for maintenance and can reduce how safe it is to rely on the item/asset for important plans. Do not wait until every key item is worn at the same time; rotate repairs so the club keeps enough usable depth.'
-  }
-
-  if (d.includes('bidons') || d.includes('gels') || d.includes('nutrition')) {
-    return 'Consumables are multiplied by riders and stages. The manager should calculate required stock using the actual number of selected riders and the whole stage count, then leave a small reserve when possible. A one-day stock estimate is not enough for a multi-stage race.'
-  }
-
-  if (d.includes('jersey') || d.includes('rain jackets') || d.includes('rain jacket')) {
-    return 'Durable race supplies are tracked differently from one-use consumables. Their remaining stage-use capacity matters. Jersey shortages reduce race performance instead of blocking participation; rain-jacket shortages mainly reduce weather flexibility. Replace worn-out units before an important race block.'
-  }
-
-  if (d.includes('sponsor') || d.includes('objectives')) {
-    return 'Sponsor information should be read before signing or targeting races. Guaranteed money is only one part of the deal. Objectives, bonus pools, technical discounts, naming-rights locks and deadlines can change what the club should do during the season. A good sponsor deal fits the team calendar and squad strength.'
-  }
-
-  if (d.includes('tax')) {
-    return 'Tax is not optional background text. It is part of the finance system and can change the real value of income. When income rises from sponsors, prizes or bonuses, the manager should expect tax withholding or monthly adjustment rows and should use the Tax tab to understand the final cash position.'
-  }
-
-  if (d.includes('deadline') || d.includes('window')) {
-    return 'Windows and deadlines are strict because the race engine and season systems need stable data before simulation. If a deadline passes, the user may lose the chance to edit a plan, apply for a race, move a rider or submit a roster. Always compare the page date with the footer game time.'
-  }
-
-  if (d.includes('training') || d.includes('fatigue')) {
-    return 'Training and fatigue must be balanced together. The manager is not trying to maximize every training session; the manager is trying to arrive at important races with riders who are both improving and fresh enough to perform. If fatigue rises too high, reduce intensity or plan recovery.'
-  }
-
-  if (d.includes('scout') || d.includes('scouting')) {
-    return 'Scouting reduces uncertainty. A player should treat unscouted external riders as incomplete information, not as confirmed values. Scout reports make transfer decisions safer because they reveal or estimate overall, potential, strengths and other hidden information with a precision level.'
-  }
-
-  if (d.includes('cash') || d.includes('cost') || d.includes('salary') || d.includes('balance')) {
-    return 'Any mention of cost should be connected to the Finance page. The user should ask: is this a one-time cost, a weekly cost, a monthly cost, a per-trip cost, or a seasonal cost? The difference matters because recurring costs can quietly create more danger than a single purchase.'
-  }
-
-  if (d.includes('role') || d.includes('skills') || d.includes('overall')) {
-    return 'Roles and skills should be matched to the race profile. Overall is useful for a quick comparison, but sprint, climbing, time trial, flat, endurance, recovery, resistance, race IQ and teamwork decide how a rider performs in specific situations. Pick riders for the route, not only for the highest number.'
-  }
-
-  if (d.includes('replay') || d.includes('results') || d.includes('classification')) {
-    return 'Replay and results should be read as an explanation of what happened, not only as a final ranking. Groups, gaps, points, bonus seconds, stage results and classifications can tell the user whether the team tactic worked, whether a rider was isolated, or whether the next race plan should change.'
-  }
-
-  return `In practical terms, this means the user should connect this rule to the visible controls on the ${title} page. Read the status first, then check whether the button is enabled, then understand what will change after clicking it. If the page shows a warning, disabled state, date, cost, count or requirement, that information is usually more important than the button label itself.`
 }
 
 export default function ManualPage(): JSX.Element {
@@ -3380,38 +3210,13 @@ export default function ManualPage(): JSX.Element {
                       </div>
                     ) : null}
 
-                    <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
+                    <div className="mt-5">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.detailedExplanation')}</h3>
                       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700">
-                        {getLocalizedSectionGuideParagraphs(
-                          section,
-                          manualSectionById.get(section.id)?.category ?? section.category,
-                          t,
-                        ).map(paragraph => (
-                          <p key={paragraph}>{paragraph}</p>
+                        {section.details.map((paragraph, index) => (
+                          <p key={`${section.id}:detail:${index}`}>{paragraph}</p>
                         ))}
                       </div>
-                    </div>
-
-                    <div className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
-                      {section.details.map((paragraph, index) => (
-                        <div
-                          key={paragraph}
-                          className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-                        >
-                          <div className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                            {t('ui.rule', { count: index + 1 })}
-                          </div>
-                          <p className="mt-2 font-semibold text-slate-900">{paragraph}</p>
-                          <p className="mt-2 text-slate-700">
-                            {getLocalizedExpandedDetailExplanation(
-                              section,
-                              manualSectionById.get(section.id)?.details[index] ?? paragraph,
-                              t,
-                            )}
-                          </p>
-                        </div>
-                      ))}
                     </div>
 
                     {section.tips && section.tips.length > 0 ? (
