@@ -16,7 +16,7 @@ CREATE TABLE private.registration_v2_notice_events(
 ALTER TABLE private.registration_v2_notice_events ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON private.registration_v2_notice_events FROM PUBLIC,anon,authenticated;
 CREATE OR REPLACE FUNCTION private.registration_v2_notice_once(p_user_id uuid,p_type_code text,p_title text,p_message text,p_action_url text,p_payload_json jsonb,p_event_key text,p_expires_at timestamptz)
-RETURNS text LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $
+RETURNS text LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
 DECLARE v_id text;
 BEGIN
   INSERT INTO private.registration_v2_notice_events(user_id,event_key) VALUES(p_user_id,p_event_key) ON CONFLICT DO NOTHING;
@@ -24,7 +24,7 @@ BEGIN
   v_id:=public.create_user_game_notification_v1(p_user_id,p_type_code,p_title,p_message,p_action_url,p_payload_json,p_event_key,p_expires_at);
   IF v_id IS NULL THEN RAISE EXCEPTION 'Registration notification type inactive or missing'; END IF;
   RETURN v_id;
-END $;
+END $$;
 REVOKE ALL ON FUNCTION private.registration_v2_notice_once(uuid,text,text,text,text,jsonb,text,timestamptz) FROM PUBLIC,anon,authenticated;
 
 CREATE OR REPLACE FUNCTION private.registration_v2_notice_entry()
@@ -92,7 +92,7 @@ FOR EACH ROW EXECUTE FUNCTION private.registration_v2_enrich_notification();
 -- Use the existing 24-hour auto-lineup reminder and fallback copy.
 -- Add a 72-hour reminder and actual-race-start notice with per-entry deduplication.
 CREATE OR REPLACE FUNCTION private.registration_v2_due_notices()
-RETURNS integer LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $
+RETURNS integer LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
 DECLARE rec record; v_now timestamp:=(public.get_current_game_timestamp() AT TIME ZONE 'UTC'); n integer:=0; v_event text; v_code text; v_title text;
 BEGIN
   FOR rec IN SELECT e.id,e.club_id,e.race_id,r.name,r.status,rr.metadata->'registration_v2' AS timeline,
@@ -121,7 +121,7 @@ REVOKE ALL ON FUNCTION private.registration_v2_notice_entry(),private.registrati
 GRANT EXECUTE ON FUNCTION private.registration_v2_due_notices() TO service_role;
 -- Deliver the race-start event when status changes, not just during a daily pass.
 CREATE OR REPLACE FUNCTION private.registration_v2_notice_race_start()
-RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public','private','pg_temp' AS $
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public','private','pg_temp' AS $$
 DECLARE v jsonb; rec record;
 BEGIN
   IF NEW.status<>'active' OR OLD.status='active' THEN RETURN NEW; END IF;
@@ -141,7 +141,7 @@ BEGIN
     END;
   END LOOP;
   RETURN NEW;
-END $;
+END $$;
 CREATE TRIGGER trg_registration_v2_notice_race_start AFTER UPDATE OF status ON public.races
 FOR EACH ROW EXECUTE FUNCTION private.registration_v2_notice_race_start();
 REVOKE ALL ON FUNCTION private.registration_v2_notice_race_start() FROM PUBLIC,anon,authenticated;
