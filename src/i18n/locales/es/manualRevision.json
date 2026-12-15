@@ -873,7 +873,7 @@
       "facts": [
         {
           "label": "Niveles superiores",
-          "value": "Equipo Mundial, ProTeam, Continental, Amateur"
+          "value": "WorldTeam, ProTeam, Continental, Amateur"
         },
         {
           "label": "Zonas de competencia",
@@ -1778,7 +1778,7 @@
       "facts": [
         {
           "label": "Ruta",
-          "value": "/dashboard/equipos/:clubId"
+          "value": "/dashboard/teams/:clubId"
         },
         {
           "label": "Muestra",
@@ -2758,7 +2758,7 @@
       ],
       "details": [
         "Comienza con los pilotos seleccionados y la ruta. Los controles de planificación de la etapa de carretera utilizan las mismas cantidades por rider para todo el equipo. Los valores predeterminados son dos bidons, dos geles y un pack de nutrición por piloto. Elige entre uno y diez bidons, cero y cuatro geles, y cero y dos packs de nutrición. Estos son límites de selección, cantidades no recomendadas para cada carrera.",
-        "Lea Stage Supply Effects como una vista previa de planificación media por equipo, no como una bonificación de velocidad o una promesa del resultado exacto de la carrera. Cada bidón utilizable por piloto añade un 0,6% de ahorro de energía y una reducción de fatiga del 0,6%. Cada gel utilizable añade un 1,5% de ahorro de energía y 0,75 puntos de soporte de carreras. Cada paquete nutricional utilizable añade un 3% de ahorro de energía y 1,5 puntos de recuperación después de la etapa.",
+        "Interpreta los efectos de los suministros de etapa como una previsión media del equipo para planificar, no como una bonificación de velocidad ni una garantía del resultado exacto. Cada bidón utilizable por corredor aporta un 0,6% de ahorro de energía y un 0,6% de reducción de fatiga. Cada gel utilizable aporta un 1,5% de ahorro de energía y 0,75 puntos de apoyo en carrera. Cada paquete de nutrición utilizable aporta un 3% de ahorro de energía y 1,5 puntos de recuperación tras la etapa. Un maillot utilizable por corredor aporta 1,5 puntos de apoyo y un 0,75% de reducción de fatiga.",
         "Los gels de potencia son un efecto de energía viva de última generación independiente: la vista previa cuenta como máximo con dos geles efectivos por piloto, a cinco puntos de energía viva cada uno (máximo diez). Los geles tres y cuatro todavía pueden mejorar la vista previa de la oferta general; no aumentan esa energía viva separada máxima. El stock disponible puede reducir el recuento de gel efectivo.",
         "Por ejemplo, con seis pilotos, tres bidons, dos geles, un pack de nutrición y un jersey utilizable para cada piloto, el stock completo ofrece una previsión del 7,8% de ahorro de energía, reducción de fatiga del 2,55%, 3 puntos de soporte, 1,5 puntos de recuperación y hasta 10 puntos de energía viva de Power Gels. Estos valores afectan a diferentes sistemas; no los suman en un solo porcentaje de rendimiento.",
         "Una escasez reduce el efecto positivo a la cantidad realmente utilizable en la vista previa. Si cualquier bidón planificado, geles o paquetes de nutrición son cortos, la vista previa añade una penalización de fatiga 3%, no 3% para cada artículo o categoría que falta.",
@@ -2883,7 +2883,7 @@
         "Centro Médico: la guía muestra reducciones de riesgo de lesiones/enfermedad prevenibles del 3 al 15%, reducciones de recuperación-duración del 4 al 20% y reducciones de fatiga-piso de rehabilitación de 1 a 5 puntos en los niveles 1 a 5. El nivel 1 añade una segunda ranura Physio, nivel 2 a ranura Nutricionista, nivel 3 a segundo Doctor y tercero Physio, y niveles 4 a 5 ranuras adicionales Physio. Estos beneficios no garantizan que los pilotos eviten lesiones.",
         "Taller de mecánica: la guía detallada enumera las capacidades mecánicas de 2, 3, 4 y 5 en los niveles 1–4, los beneficios de reparación-velocidad del 5%, 12%, 22% y 35%, y las reducciones de costos de reparación de 0%, 8%, 16% y 25%. También mejoran las condiciones de los equipos y los beneficios de la pérdida mecánica-riesgo.",
         "Oficina de Exploración: nivel 1-4 muestra Tapas de calidad de informe básicas, sólidas, fuertes y elite, con capacidad de exploración de dos a cinco. La guía detallada describe rangos de atributos de 10, 5 y 3 puntos aproximados en los tres primeros niveles y posibles valores exactos con los exploradores de calidad Elite en el nivel 4. Una tapa de instalación no es una garantía de la calidad de informe de cada explorador.",
-        "El nivel 2 proporciona U23 +12% desarrollo regular y +10% desarrollo de carreras, U23 Head Coach eficacia de desarrollo +10% y reducción de la decadencia fuera de foco 20%; U16 +15% desarrollo regular y +12% desarrollo de carreras, con un beneficio separado de eficacia de Head Coach +12%. El nivel 1 desbloquea la ranura de Head Coach U23, sujeto a los otros requisitos del rol. La activación inicial de la academia U16 es independiente y no requiere este edificio.",
+        "Instalaciones de la academia juvenil: el nivel 1 aporta a U23 un +6% de desarrollo regular y un +5% de desarrollo en carrera, y a U16 un +8% de desarrollo regular y un +6% en carrera. El nivel 2 aporta a U23 un +12% de desarrollo regular y un +10% en carrera, un +10% de eficacia de desarrollo del entrenador principal U23 y una reducción del 20% de la pérdida de habilidades fuera del enfoque; a U16 aporta un +15% de desarrollo regular y un +12% en carrera, además de un +12% de eficacia del entrenador principal. El nivel 1 desbloquea el puesto de entrenador principal U23, sujeto a los demás requisitos del cargo. La activación inicial de la academia U16 es independiente y no requiere este edificio.",
         "Sprint Performance Circuit requiere un nivel de entrenamiento 2. Su construcción configurada cuesta 700.000, toma 120 días en el juego y tiene un mantenimiento mensual de 4.000. Impulsa el desarrollo centrado en Sprint en un 4% Primer Equipo, 8% U23 y 12% U16, más 5% desarrollo relevante de carreras U23/U16.",
         "El Centro de Desempeño de Escalada requiere el nivel 2 del Centro de Entrenamiento. Su construcción configurada cuesta 800.000, toma 150 días en el juego y tiene un mantenimiento mensual de 5.000. Proporciona el mismo 4% / 8% / 12% bonos de desarrollo para el enfoque de Escalada y 5% relevante U23 / U16 desarrollo de carreras.",
         "Team Time Trial Center requiere nivel 2 del Centro de Entrenamiento. Su construcción configurada cuesta 1.200.000, dura 180 días en el juego y tiene un mantenimiento mensual de 7.000. Los bonos de desarrollo de Time Trial son 4% First Team, 7% U23 y 10% U16, con 5% U23/U16 TTT desarrollo de carreras y un 5% configurado TTT efecto de estimulación-eficiencia. Esto no es una reducción del 5% garantizada en el tiempo de acabado.",
@@ -4755,7 +4755,7 @@
     {
       "id": "youth-graduation",
       "category": "Ciclistas",
-      "title": "La graduación y el equipo en desarrollo",
+      "title": "Graduación a los 16 años y equipo de desarrollo",
       "subtitle": "Escoge un camino antes de que un joven piloto salga de la academia.",
       "overview": "Un piloto joven que se acerca a los 16 años necesita un plan para la siguiente etapa de su carrera. La graduación no es una promoción automática directa a la Primera Escuadra. Haga espacio en su equipo de desarrollo o decida si el piloto debe salir.",
       "facts": [

@@ -1163,7 +1163,7 @@
           "value": "3 po klubu životnog ciklusa"
         },
         {
-          "label": "Ukupna vrijednost kredita u iznosu od 1,0 %",
+          "label": "Glavnica standardnog zajma",
           "value": "50.000 gotovine u klubu"
         },
         {
@@ -1488,7 +1488,7 @@
         "Otvorite ploču za glasanje zajednice i prihvatite pravila sudjelovanja za upis. Autentificirani protok nagrade poslužitelja zahtijeva prihvatljiv registrirani račun s potvrdom e-pošte; gostujući računi ne mogu tvrditi. Koristite potrebne omogućene mjesta za glasanje prikazane u panelu umjesto pretpostavke svih navedenih stranica računa prema svakodnevnom izazovu.",
         "Dovršite pravo glasanje na svakoj potrebnoj stranici. Gdje je samopotvrda podržana, započnite glasanje, vratite se na ploču, čekajte na poslužiteljsko kontrolirani 30-sekundni interval potvrde i potvrdite završetak glasa iskreno. Neki pružatelji koristite vlastitu provjeru. Otvaranje linka sama ne dodjeljuje novčiće.",
         "Dnevno dovršavanje temelji se na UTC kalendarskom danu, a ne na kalendaru u igri. Trenutni izazov koristi šest potrebnih dopuna pružatelja; dvostruka dopuna za isti dan ne stvara dodatni dnevni napredak. Pratite prikazanu raspoloživost, odbrojavanje i status potvrde.",
-        "7-dnevni ciklus kreditira 3 novčanice na dan 2, 3 na dan 4 i 4 na dan 7, za 10 novčanica ukupno. Završene nagrade već zabilježeni ostaju u novčaniku; nedostaje jedan dan prekida niz i može ukloniti nezasluženi napredak u čekanju. Tjedni ciklus ponovno pokreće nakon završetka.",
+        "Sedmodnevni ciklus dodjeljuje 3 Coins na dan 2, 3 na dan 4 i 4 na dan 7, ukupno 10 Coins. Već knjižene nagrade ostaju na računu; propušteni dan prekida niz i može poništiti još neostvareni napredak. Tjedni ciklus počinje iznova nakon dovršetka.",
         "Trideseti-consecutive-day izazov dodjeljuje 45 novčića ukupno u svojim prekretnicama i završetku, ne dodatnih 45 na vrhu tjednih prekretnica kredita, te 10-dnevni ograničeni Premium bon. Poslužitelj može red isplata dok je plaćen pristup aktivan. Limitirani Premium ne zadovolji automatski isplatu za pay-Premium razvoj zahtjeva.",
         "OnlineSportManagers je opcionalna ocjena, odvojena od nagrađenog dnevnog izazova. Njegova potvrda ima pet-real-day interval i ne zarađuje izazove Moins ili Premium. Ostale zajednice linkovi bez provjere nisu također jamčevine izvora nagrade.",
         "Nakon uspješne prekretnice, provjerite potvrdu nagrade i knjigu novčića. Ako je potvrda u čekanju, ponovno otvori ili osvježi ploču; poslužitelj vraća prihvatljive namjere čekanja. Nemojte više puta tvrditi ili se pretvarati da ste glasali. Ako je stranica nedostupna, slijedite prikazani status i podršku za kontakt ako je potrebno."
@@ -1778,7 +1778,7 @@
       "facts": [
         {
           "label": "Put",
-          "value": "/dashboard/timovi/:clubId"
+          "value": "/dashboard/teams/:clubId"
         },
         {
           "label": "Prikazi",
@@ -2760,7 +2760,7 @@
         "Počnite s odabranim jahačima i rutom. Cesta Stage Planing kontrole koriste iste količine po jahaču za cijelu ekipu. Zadane su dva bidona, dva gela i jedan prehranski paket po jahaču. Odaberite između jednog i deset bidona, nula i četiri gela, i nula i dva prehranska pakovanja. To su ograničenja izbora, ne preporučuju se količine za svaku utrku.",
         "Pročitajte Efekat opskrbe kao tim-prosječan pregled planiranja, ne bonus brzine ili obećanje točnog rezultata utrke. Svaki upotrebljiv bidon po vozaču dodaje 0,6% uštede energije i 0,6% smanjenje umora. Svaki gel dodaje 1,5% ušteđevine energije i 0,75% porcije podrške. Svaki upotrebljiv nutricioni paket dodaje 3% ušteđevine energije i 1,5 post-stage oporavak bodova. Upotrebljiv dres po vozaču dodaje 1,5 bodova potpore i 0,75% smanjenje umora.",
         "Energetski gelovi su odvojen kasno-trka živo-energetski efekt: pregled broji na najviše dva učinkovita gela po vozaču, na pet živo-energetskih bodova svaka (maksimalno deset). Gel tri i četiri još uvijek mogu poboljšati opći pregled opće opskrbe; oni ne povećavaju taj odvojeni živo-energetski maksimum. Dostupne zalihe mogu smanjiti efektivan gel.",
-        "Na primjer, sa šest jahača, tri bidona, dva gela, jedan nutricioni paket i upotrebljiv dres za svakog vozača, puna zaliha daje pregled od 7,8% uštede energije, 2,5% smanjenje umora, 3 postotak potpore, 1,5 bodova oporavka i do 10 živo energetskih bodova iz Power Gelsa. Ove vrijednosti utječu na različite sustave; ne sažeti ih u jedan postotak performanse.",
+        "Primjerice, za šest vozača s tri bidona, dva gela, jednim paketom prehrane i uporabljivim dresom po vozaču, pune zalihe daju procjenu od 7,8% uštede energije, 2,55% smanjenja umora, 3 boda podrške, 1,5 bodova oporavka i do 10 bodova energije uživo iz Power Gelova. Te vrijednosti djeluju na različite sustave; nemoj ih zbrajati u jedinstven postotak uspješnosti.",
         "Nestašica smanjuje pozitivan učinak na količinu koja se zapravo može koristiti u prethodnom pregledu. Ako bilo koji planirani bidoni, gelovi ili ishrana paketi su kratki, pregled dodaje jednu 3% kaznu umora, ne 3% za svaku nestalu stavku ili kategoriju. Namjerno odabir nula gela ili prehrana nije samo po sebi nedostatak dionica.",
         "Izračunajte potrošnu robu u fazama. Na primjer, šest vozača koriste tri bidona, dva gela i jedan prehranski paket treba svaki 18 bidona, 12 gelova i šest paketa po fazi. Preko tri identične faze koja je 54 bidona, 36 gela i 18 paketa, uz pretpostavku iste jahače i raspodjele. Provjerite stvarnu fazu specifične dostupnosti prije svake utrke.",
         "Jerseyji i jakne su ponovno korišteni. Šest vozača koriste jedan dres na tri faze koriste 18 stadijuma korištenja, ne nužno 18 novih dresova. Još uvijek trebate dovoljno upotrebljivih jedinica za vozače natječu se istovremeno. Provjerite preostale upotrebe i vremenske zahtjeve; iscrpljena trajna zaliha ne može osigurati zaštitu.",
@@ -2821,7 +2821,7 @@
         "Prije potpisivanja tehničkog sponzora, otvorite izračunani paket ponude. Usporedite ukupnu ugovornu vrijednost, gotovinu plaćenu sada, fond opreme i postotak popusta za prihvatljive kategorije. Viši ukupan iznos ne znači nužno više gotovine na potpisivanju.",
         "Samo komponenta gotovine podrške je pri potpisivanju kreditiran kao gotovina. Proračun za podršku opreme se prati odvojeno i koristi se putem popusta sponzorom-brandirane opreme. Ne možete ga povući za plaćanje plaće, troškova ulaska u rasu ili nepovezane kupovine.",
         "Provjerite pregled opreme za aktivnog sponzora i dostupnu potporu. Popust ovisi o prihvatljivoj marki i kategoriji i preostali proračun potpore. Nema fiksnog broja popustnih jedinica; fond i kupovina su ograničenja.",
-        "Na primjer, ilustrativni paket od 30.000, koji se sastoji od 10.000 gotovine i 20.000 opreme pruža 10.000 bruto neposredne gotovine, a ne 30.000. Ako prihvatljiva stavka cijena na 1000 dobiva 20% popusta i fond ga može pokriti, kupnja će navesti 200 potpora i 800 za plaćanje. Uvijek koristite stvarni citat, posebno blizu iscrpljenosti fondova.",
+        "Primjerice, paket od 30.000 koji se sastoji od 10.000 gotovine i 20.000 potpore za opremu odmah donosi 10.000 bruto gotovine, a ne 30.000. Ako prihvatljivi artikl cijene 1.000 ostvaruje popust od 20% koji fond može pokriti, ponuda za kupnju prikazuje 200 potpore i 800 za plaćanje. Uvijek koristi stvarnu ponudu, posebno kada je fond pri kraju.",
         "Usporedite učinkovitu cijenu jedinice i količinu specifične na tržištu s alternativama. Popustljivi, ali neprikladan ili nepotreban model još uvijek konzumira gotovinu i podršku kluba. Kupite opremu koja se odnosi na stvarnu postavku, stanje ili nedostatak dionica.",
         "Fast Kupnja koristi isti ovlašteni mehanizam za kupnju opskrbe i sve primjenjive popuste, a ne zasebno pravilo o cijeni. Ne pretpostavljajte da svaka utrka opskrba kvalifikuje za tehničku podršku sponzora; provjerite stvarni rezultat kupnje.",
         "Neiskorištena oprema istječe na kraju sezone. Plan prihvatljive kupnje koje vam stvarno trebaju prije isteka fonda, ali ne trošite novac nepotrebno samo za korištenje fonda. Održavanje, fizičke granice dionica i gubitak stanja još uvijek primjenjuju."
@@ -2886,7 +2886,7 @@
         "Objekt za mlade: razina 1 pruža redoviti razvoj U23 +6% i razvoj rase +5%, i U16 redoviti razvoj +8% i razvoj rase +6%. Razina 2 pruža U23 +12% redoviti i +10% razvoj rase, U23 Glavni trener razvojna učinkovitost +10% i izvan fokusa smanjenje raspadanja 20%; U16 +15% redoviti i +12% razvoj utrke, s odvojenim +12% Efikasnost trenera. Razina 1 otključava U23 Glavni trener utor, pod ostalim zahtjevima uloge. Početna aktivacija U16 akademija je odvojena i ne zahtijeva ovu zgradu.",
         "Sprint Performance Circuit zahtijeva razinu obuke 2. Njegova konfigirani troškovi izgradnje 700.000, traje 120 u igrama dana i ima 4.000 mjesečno održavanje. To pojačava Sprint-focused razvoj za 4% Prvi tim, 8% U23 i 12% U16, plus 5% relevantan U23/U16 rasni razvoj.",
         "Penjanje Centru za performanse zahtijeva razinu 2. Njegova podešena troškova izgradnje 800.000, traje 150 dana u igri i ima 5.000 mjesečno održavanje. On pruža iste 4% / 8% / 12% razvojnih bonusa za usmjeravanje na penjanje i 5% relevantnih U23/U16 utrka razvoj.",
-        "Tim Time Trial Center zahtijeva razinu treninga 2. Njegova podešena troškova izgradnje 1,200.000, traje 180 u igrama dana i ima 7000 mjesečno održavanje. Vrijeme razvojna bonusa su 4% Prvi tim, 7% U23 i 10% U16, s 5% U23/U16 TTT utrka razvoj i podešen 5% TTT pacing-effective efekt. To nije zajamčeno 5% smanjenje u završnom vremenu.",
+        "Centar za ekipni kronometar zahtijeva centar za trening razine 2. Prema trenutačnim postavkama izgradnja košta 1.200.000, traje 180 dana u igri i ima 7.000 mjesečnih troškova održavanja. Bonusi razvoja kronometra iznose 4% za prvu momčad, 7% za U23 i 10% za U16, uz 5% razvoja u ekipnim kronometrima U23/U16 i postavljeni učinak od 5% na učinkovitost raspodjele tempa u TTT-u. To ne jamči 5% kraće završno vrijeme.",
         "Tim Residential Campus zahtijeva objekt Mlade akademije razina 1. Njegova podešena troškovi izgradnje 850.000, traje 180 dana u igri i ima 6.000 mjesečno održavanje. Odriče se pogodnih troškova smještaja domaćih vozača i stalnog osoblja, te pruža 5% U23/U16 potpora za oživljavanje djelotvornosti. Odsutni i trening hoteli još uvijek koštaju novca.",
         "Ove četiri specijalističke objekte skupa koštaju 3,550.000 za izgradnju i 22,000 po mjesecu u igri za održavanje, bez preduvjeta i drugih troškova kluba. Provjerite trenutni citat prije narudžbe. Za početnika, dovršetak jedne korisne osnovne ustanove općenito je praktičnije nego predavati se svakom stručnjačkom projektu."
       ],
@@ -3217,7 +3217,7 @@
         }
       ],
       "details": [
-        "Pregled pripreme utrke prvi prikuplja točne učinke iz odabranih izvora potpore. Svaki iscrpan učinak je stavljen u jednu od pet grupa potpore. Na primjer, učinak +2% medicinske odgovore doprinosi 2 zdravstvene zaštitne točke, a učinak nakon faze oporavka doprinosi 1 oporavak.",
+        "Pregled pripreme utrke najprije prikuplja točne učinke odabranih izvora podrške. Svaki učinak razvrstava se u jednu od pet skupina podrške. Primjerice, učinak medicinskog odgovora od +2% doprinosi s 2 boda zdravstvene zaštite, a učinak oporavka nakon etape od +1% s 1 bodom podrške oporavku.",
         "Podrška utrke uglavnom predstavlja hranjenje, tim-auto pokrivenost, logistiku, komunikaciju i podršku incidenta. To može smanjiti u fazi troškove energije, poboljšati neneutralnu taktičku sposobnost i blago jačati zdravlje/mehaničku zaštitu.",
         "Umor Kontrola smanjuje utrku i putovanje tlak umora. Zajedno s oporavak Pomozite joj smanjuje post-stadij umora i poboljšava oporavak nakon faze.",
         "Podrška za oporavak poboljšava oporavak nakon faze. To je posebno vrijedna tijekom pozorničkih utrka gdje slijedeća faza brzo slijedi.",
@@ -3394,10 +3394,10 @@
       "facts": [
         {
           "label": "Tijelo 1",
-          "value": "Svjetski team — 1 podjela"
+          "value": "WorldTeam — 1 divizija"
         },
         {
-          "label": "Ukupni iznos",
+          "label": "Razina 2",
           "value": "ProTeam Zapad i Istok — 2 podjela"
         },
         {
@@ -3479,7 +3479,7 @@
         }
       ],
       "details": [
-        "WorldTeam ima pet mjesta relegacije. ProTeam West i Istok svaka poslati pobjednika izravno gore, s pozicijama od 2 do 4 ulaska u svjetski promotivni bazen. Konfigirani bazen pruža tri daljnja promocija mjesta, što pet ukupno ukupno u dva promotivni divizije.",
+        "WorldTeam ima pet mjesta za ispadanje. Pobjednici divizija ProTeam West i East izravno napreduju, dok momčadi na mjestima od dva do četiri ulaze u doigravanje za WorldTeam. U tom su doigravanju predviđena još tri mjesta za napredovanje, ukupno pet iz dviju ProTeam divizija.",
         "Svaki pobjednik Continental divizije ima direktno mjesto promocije. pozicije dva do četiri ulaze u relevantan Pro playoff bazen. Continental Europe i Amerika hrani Pro West, s tri dodatna mjesta playoff u konfigiranoj strukturi. Kontinentalna Azija, Afrika i Oceanija feed Pro East, s dva dodatna mjesta playoff.",
         "Kontinentalna Europa i Azija pokazuju šest mjesta za stavljanje; Amerika i Afrika pet svaka; Oceania tri. Relegirani klubovi kreću prema zemljopisno odgovarajuće amatersko natjecanje, pod službenim tranzicija i strukturna ravnoteža.",
         "Za Amatersku Europu, četiri prvaka divizije kreću direktno gore i redovi dva i tri iz svake divizije formiraju bazen za dva daljnja mjesta. Za Ameriku i Afriku, dva prvaka kreću izravno i redovi dva do četiri formiraju bazen za tri daljnja mjesta u svakoj regiji. Azija ima tri izravna prvaka i tri dalje playoff mjesta. Amaterska Oceanija ima tri izravna mjesta i nema promocije playoff.",
@@ -3530,7 +3530,7 @@
       "facts": [
         {
           "label": "Tim međunarodnih bodova",
-          "value": "Nagrade u skladu s člankom 2. stavkom 1. točkom (a) pripisuju se timu"
+          "value": "Priznati bodovi za rang-listu dodijeljeni momčadi"
         },
         {
           "label": "Jahač međunarodne točke",
@@ -3557,7 +3557,7 @@
       ],
       "tips": [
         "Usporedite jahače u sličnim rasnim vrstama i vremenskim razdobljima.",
-        "Koristite trenutačne postave za promociju, a ne 12-mjesečnu kartu."
+        "Za odluke o napredovanju koristi poredak tekuće sezone, a ne grafikon vozača za posljednjih dvanaest mjeseci."
       ],
       "relatedLinks": [
         {
@@ -3845,7 +3845,7 @@
         "Na primjer, pretpostavimo da vaš klub prima 20.000 običnih prihoda, plaća 12.000 u operativnim troškovima, uključujući kamate, prima 50.000 kredita za spašavanje i vraća 10.000 glavnica. Operacijska mreža je +8.000, dok se gotovina povećava za 48.000 od tih pokreta. Pozajmljeni novac nije profit; glavnica još uvijek mora biti vraćena.",
         "Sponzor zajamčeni prihod je često velika jednokratna uplata. Dijeljenje ga tijekom preostalih tjedana može pomoći u proračunu, ali ne znači novi novac dolazi svaki tjedan. Nagrada i bonusi sponzora ovise o stvarnim sportskim rezultatima, tako da ih ne tretiraju kao garantirani ponavljajući prihod.",
         "Procjenjuje se tjedni ponavljajuće se plaće od vaših vozača i osoblja te pravila provjere, putovanja i drugih poznatih troškova. Dodajte ne-ponovne obveze kao što su dogovorene isplate transfera, održavanje, izgradnja i kampovi kada je to potrebno. Uključite predstojeći porezne prilagodbe i puni troškovi gotovine za hitne otplate, uključujući glavnicu.",
-        "Primjerice: ako imate 60.000 gotovine, očekujte 8000 u pouzdanim prihodima i trebate 24.000 za obveze tijekom sljedećih četiri u igri tjedana, imate 44.000 predviđene gotovine prije opcionalne kupnje. Ako je vaša željena rezerva je 25,000, ilustrativna troškovna glavna soba je 19.000, ne 60 000. Ponovo provjerite pretpostavke prije troškova.",
+        "Primjer: imaš 60.000 gotovine, očekuješ 8.000 pouzdanih prihoda i trebaš 24.000 za obveze tijekom sljedeća četiri tjedna u igri. Prije neobaveznih kupnji predviđeno stanje iznosi 44.000. Ako želiš zadržati rezervu od 25.000, za dodatne troškove možeš izdvojiti 19.000, a ne 60.000. Ponovno provjeri pretpostavke prije trošenja.",
         "Kada je dostupan, Premium financijski simulator projicira osnovnu vrijednost od bilance i tjednoj neti i omogućava vam dodavanje scenarija prihoda i troškova u odabranom horizontu. Usporeduje predviđenu gotovinu s ciljnom rezervom. Koristite ga za usporedbu prijenosa, promjene politike ili ulaganja; promjena scenarija ne provodi tu kupnju.",
         "Ako vaša prognoza pokazuje nedostatak, odgoditi opcionalnu opremu ili transfere, pregledati skupe politike i razmotriti održive odluke popisu. Nemojte smanjiti esencijalne zalihe rase isključivo kako bi grafikon izgledao bolje; odaberite rasni raspored koji klub može poduprijeti.",
         "Pregled financijskog zdravlja nakon velikih prihoda ili rashoda i prije datuma plaćanja. Usporedite sezonske trendove s pojedinačnim izjava unosa kako biste identificirali jednokratne događaje umjesto ekstrapoliranje jedan neobičan tjedan."
@@ -3956,9 +3956,9 @@
       "details": [
         "Open Finance > Porez za reviziju trenutne u igri mjeseca, oporezivi bruto prihod, očekivani porez, pridržavanje i prilagodba. Zaslon prikazuje standardnu stopu 15%. Očekivani porez se izračunava po primjenjivoj stopi za svaku poreznu transakciju, zaokružen individualno prije nego što se iznosi sakupe.",
         "Sponzorska plaćanja i rasne nagrade mogu se oporezivati. Hitna kreditna gotovina je posuđivanje umjesto obične zarade; ne pretpostavljaju svaki dolazni plaćanje je oporezivanje. Koristite karticu Porez i stvarni izjavu za primjenjivo tretman određene transakcije.",
-        "Odbijanje poreza na kvalificirani dohodak tijekom mjeseca. Na primjer, ilustrativno 20.000 oporeziva plaćanje na 15% proizvodi 3000 poreza i 17.000 gotovine nakon oduzimanja, prije drugih troškova ili prilagodbe. Bruto prihodi i pridržavanje su odvojene unose.",
+        "Porez po odbitku obračunava se na prihvatljive prihode tijekom mjeseca. Primjerice, oporeziva uplata od 20.000 po stopi od 15% znači 3.000 poreza i 17.000 gotovine nakon odbitka, prije ostalih troškova ili korekcija. Bruto prihod i porez po odbitku knjiže se odvojeno.",
         "Mjesečna revizija usporeduje ukupni očekivani porez za mjesec igre s porezom koji je već zadržan. Pripisuje pridržavanje datumu igre izvornog prihoda. Ako iznosi odgovaraju, revizija je OK; nije potrebna daljnja korekcija.",
-        "Ako je očekivani porez iznosio 3000, ali je zadržano samo 2.500, dodatnih 500 naplaćuje se kao mjesečna prilagodba. Ako je umesto toga zadržano 3.400, revizijski povrat na 400. Naknada je korekcija, a ne nova zarada sponzora.",
+        "Ako je očekivani porez 3.000, a odbijeno je samo 2.500, dodatnih 500 naplaćuje se kao mjesečna korekcija. Ako je umjesto toga odbijeno 3.400, obračun vraća 400. Povrat je korekcija, a ne novi prihod od sponzora.",
         "Pregled poreznog izvješća i revizijskog povijesti kako bi se razlikovalo pridržavanje, mjesečna prilagodba i mjesečna povrata. Negativna prilagodba predstavlja dodatni porez; pozitivna prilagodba predstavlja povrat u revizijskom izračunu.",
         "Upotrijebite sljedeći datum revidiranja igre i trenutnu poreznu poziciju za planiranje gotovine. Držite sredstva na raspolaganju za moguće ispravke i ne pretpostavljajte da je očekivani povrat već dostupan. Gdje se pojavi još jedna prihvatljiva porezna plaća ili rabat, pročitajte svoju stvarnu transakciju umjesto oduzimanja pretpostavljenog iznosa."
       ],
@@ -4068,7 +4068,7 @@
         "Razumi koji rezultat broji. Pobjednički dobitak nije isti kao dobitak opće klasifikacije; podij znači vrh tri rezultata, dok je početni cilj je o sudjelovanju. Cilj vidljivosti može računati pojave u kvalificiranim klasifikacijama ili događajima, ovisno o njegovom prikazanom zahtjevu. Provjerite nazivnik napredka i točan cilj.",
         "Ciljevi sponzorstva kluba isključuju Nacionalno prvenstvo, Svjetsko prvenstvo u cesti, utrke svjetskih nacija i druge nacionalne ili individualne događaje. Vozač koji predstavlja njihovu zemlju ne ispunjava automatski komercijalni cilj svog kluba. Odaberite prihvatljive klubske utrke umjesto toga.",
         "Nakon potpisivanja, otvorite objektivne kartice. Za određenu utrku, koristite utrku link ili Prikaži u kalendaru kako biste pronašli rok događaja i prijave. Provjerite prihvatljivost, prihvaćanje, ruta i popis prije počinjanja; sponzorski cilj ne jamči ulazak ili prevazići normalna pravila rase.",
-        "Raspored ciljeva realno. Ako sponzor zahtjeva top-5 planinski rezultat, pregledajte svoje penjače, stanje i pripremu rase prije prihvaćanja. Druga ponuda s ostvarivim početkom ili ciljem vidljivosti može biti bolji pogodak za razvojni tim, čak i kada je maksimalni bonus niži.",
+        "Realno planiraj ciljeve. Ako sponzor traži plasman među prvih pet na brdskoj utrci, prije prihvaćanja provjeri svoje penjače, njihovo stanje i pripremu utrke. Druga ponuda s ostvarivim ciljem sudjelovanja ili vidljivosti može bolje odgovarati razvojnoj momčadi, čak i uz manji maksimalni bonus.",
         "Zakazano znači da cilj čeka relevantnu provjeru ili događaj; Provjerena može značiti da je provjera dogodila dok je rezultat još uvijek u toku. Acheeved pokazuje da je zabilježen potreban rezultat; Promašen znači da nije ispunjen. Plaćena znači isplata je zabilježena. Ne tretirajte Achieve kao dokaz da je novac već stigao do kluba.",
         "Bonusni skup je uvjetan i nagrade mogu se podijeliti na ciljeve. Pročitajte stvarne iznose po cilju i napredak; ne očekujte da cijeli bazen završi samo jedan cilj. Sistem ocjenjuje prihvatljive rezultate i procese; provjerite financijsku transakciju i isplatu stanje nakon toga.",
         "Standardni glavni sponzor ugovor čuva normalno ime tima. Ponuda Naming Rights određuje privremeno sezonsko ime prikaza, koje se može prikazati s originalnim ime kluba u svom prethodnom pregledu povijesti. Trenutno pravilo o pripremi ponude povećava i jamčene i bonus iznose za 30-40% u odnosu na odgovarajuće proracionirane standardne iznose; usporediti stvarne prikazane ponude umjesto nepovezanih sponzorskih tvrtki.",
@@ -4171,7 +4171,7 @@
         },
         {
           "label": "Tjedno plaćanje",
-          "value": "10.000 glavnih + 5000 kamata = 15.000"
+          "value": "10.000 glavnice + 5.000 kamata = 15.000"
         },
         {
           "label": "Standardni raspored plaćanja",
@@ -4184,9 +4184,9 @@
       ],
       "details": [
         "Pregled > Hitni dug za spašavanje korištenih, neisplaćeni glavni rizik, sljedeće otplate i likvidacije. Transakcija spasilačkog kredita označava razlog, iznos i datume. Prvi datum dolaska određuje igra i naknadne rate su sedam dana u igri razdvaja.",
-        "Standardno spašavanje započinje s 50.000 neisplaćenih glavnica. Svaka uspješna normalna tjedno plaćanja smanjuje taj glavnica za 10.000 i naplaćuje još 5.000 kamata. Nakon pet plaćanja je nula, a ukupno plaća je 75 000, uključujući i 25 000 kamata. Pročitajte stvarni dužni raspored umjesto računanja real-world kalendarskih tjedana.",
+        "Standardno hitno financiranje počinje s 50.000 neotplaćene glavnice. Svaka uspješna redovna tjedna uplata smanjuje glavnicu za 10.000 i naplaćuje još 5.000 kamata. Nakon pet uplata glavnica je nula, a ukupno je plaćeno 75.000, uključujući 25.000 kamata. Provjeri stvarni raspored dospijeća umjesto brojanja stvarnih kalendarskih tjedana.",
         "Isplata kredita nije operativni prihod, a glavni otplata nije operativni troškovi, nego oboje utječu na gotovinu. Kamata je operativni trošak. Izjava odvaja isplatu, glavnicu i kamate tako da možete pomiriti dug i raspoloživu gotovinu.",
-        "Ako imate dva standardna aktivna kredita čija otplata padne u istom tjednu, njihova kombinirana planirana plaćanja može biti 30.000. Sa tri, to može biti 45 000. To su ilustrativni preklapajući pune rate; provjerite stvarni preostali raspored svakog kredita.",
+        "Ako imaš dva aktivna standardna zajma čije rate dospijevaju u istom tjednu, ukupna planirana uplata može biti 30.000. S tri zajma može biti 45.000. To su primjeri preklapanja punih rata; provjeri stvarni preostali raspored svakog zajma.",
         "Sama plaćanja su obvezne obveze. Ako nema dovoljno novca za dužno plaćanje, sustav financiranja može izdati još jedno spašavanje ako kapacitet ostane. Velika neotkrivena obvezna troškovi može konzumirati više spasavanja u jednom pokušaju financiranja.",
         "Doživotni brojač se ne resetira kada se kredit isplaćuje tijekom istog klubskog životnog ciklusa. Nakon što su sva tri korištena, još jedna obvezna plaća koja ne može biti pokrivena može likvidirati klub. Samo treće spašavanje ne odmah zatvara klub koji još uvijek može ispuniti svoje obveze.",
         "Nakon spašavanja, tjednog pregleda plaće vozača i osoblja, putovanja, politika i druge obveze. Odgoda opcionalne kupnje i izbjegavanje potpisivanja više ugovora dok imate plan za normalne troškove poslovanja plus svaka dužna otplata. Računati stvarne garantirane ili primljene prihode samo pri odlučivanju mogu li obvezna plaćanja biti pokrivena.",
@@ -4774,7 +4774,7 @@
       ],
       "details": [
         "Otvorite maturalne odluke kada vozač postane prihvatljiv u dobi od 16. godine. Pregledajte njihov profil i procjenu, trenutni status vašeg Razvojnog tima i njegova besplatna mjesta popisa prije donošenja odluke.",
-        "Premještanje u Razvojni tim stvara profesionalnog vozača i stavlja ih u aktivni U23 tim ako postoji prostor. Trebate aktivan Razvojni tim za trenutnu sezonu i slobodno mjesto u okviru svojih 10-rider kapaciteta. Diplomski stupanj također stvara profesionalni ugovor i obvezu plaća.",
+        "Prelazak u Razvojnu momčad stvara profesionalnog vozača i smješta ga u aktivnu U23 momčad ako ima mjesta. Potrebna je aktivna Razvojna momčad za tekuću sezonu i slobodno mjesto unutar kapaciteta od deset vozača. Završetak akademije stvara i profesionalni ugovor te obvezu plaćanja plaće.",
         "Odaberite 30-dnevni Put mladih Diplomirati ako trebate više vremena za organiziranje sljedećeg koraka. Ova privremena ruta pruža trideset u-igre dana za završetak razvojnog tima potez. To nije trajni produženje na popis mladih ili garanciju kasnijeg stavljanja.",
         "Ako put isteče bez završenog poteza, jahač postaje profesionalni slobodni agent. Oslobođenje slobodnih agenta je također eksplicitna opcija kada odlučite ne zadržati vozača. Ne očekujte automatski prijenos u prvi odred.",
         "Plaćeni premijum obično čini akademijski menadžment samo za čitanje. Za već obnovljenu sezonu, maturalne odluke još uvijek mogu biti donesene tijekom normalnog siječnja, travnja, srpnja i listopada kretanja, dana 1-14. Provjerite svoj pristup i rok diplomiranja umjesto da se predpostavi graciozno razdoblje traje neograničeno.",

@@ -448,7 +448,7 @@
         "Il progresso viene accumulato piuttosto che aggiunto come un intero punto di abilità dopo ogni sessione. Durante il normale processo di sviluppo settimanale, che avviene il lunedì del gioco, le modifiche guadagnate vengono convertite in valori attributi visibili quando si sono accumulati abbastanza progressi. Le piccole quantità portano avanti. Se Climbing è ancora 62 dopo diverse sessioni, ciò non significa necessariamente che le sessioni non hanno prodotto nulla.",
         "Il completamento delle gare offre esperienza ai piloti in settori come Endurance, Resistenza, IQ Race e Teamwork. Il profilo e i doveri della gara possono influenzare ulteriori progressi: le gare di montagna offrono esperienza di arrampicata, i test temporali offrono esperienza time-trial e i compiti di supporto possono sviluppare il lavoro di squadra. Un risultato della gara non è l'unica misura di ciò che un pilota ha imparato. Le corse troppo spesso, tuttavia, possono lasciare il pilota stanco per il prossimo evento.",
         "Il potenziale descrive le prospettive di sviluppo di un pilota. Le etichette sono limitate, medie, promettenti, alte ed Elite. Un pilota con potenziale superiore ha in genere una migliore opportunità di sviluppo, soprattutto se giovane, ma il potenziale non è lo stesso di generale o un rating futuro garantito. Due piloti con la stessa etichetta possono svilupparsi a velocità diverse.",
-        "L'età è importante. I piloti più giovani in genere beneficiano di più dallo sviluppo e hanno più tempo per migliorare prima che le perdite legate all'età diventino importanti. I piloti negli anni '20 possono combinare lo sviluppo con risultati competitivi. Man mano che i piloti si spostano verso i loro anni '20 e '30, il miglioramento diventa generalmente più lento e il declino fisico legato all'età può gradualmente compensare i guadagni di formazione. Un pilota non diventa automaticamente inadatto a correre in un particolare compleanno.",
+        "L'età conta. I corridori più giovani in genere traggono maggior beneficio dallo sviluppo e hanno più tempo per migliorare prima che le perdite legate all'età diventino rilevanti. I corridori tra i venti e i trent'anni possono unire crescita e risultati competitivi. Verso la fine dei vent'anni e durante i trent'anni, i progressi generalmente rallentano e il declino fisico legato all'età può gradualmente compensare i guadagni dell'allenamento. Un corridore non diventa automaticamente inadatto a gareggiare a un determinato compleanno.",
         "Un esperto esperto con forti attributi di corrente può essere la scelta migliore per le gare importanti ora, anche quando un pilota più giovane ha migliori prospettive di sviluppo. Considerare la capacità attuale del pilota più anziano, condizione, salario e ruolo pianificato piuttosto che l'età da solo. Continuo allenamento adatto e corse può aiutare a mantenere le abilità utili.",
         "Lunghi periodi senza allenamento significativo o corse possono portare a perdite di competenze graduali. Un breve riposo pianificato è diverso dall'abbandono del programma di sviluppo di un pilota. Lesione prolungata o malattia può anche interrompere il progresso; consentire al pilota di recuperare piuttosto che forzare l'addestramento duro per compensare il lavoro perso.",
         "Il team di sviluppo e la Youth Academy sono percorsi separati per la costruzione di piloti più giovani nel tempo. Essi hanno le loro regole di ammissibilità, gestione e accesso. Se avete questi programmi disponibili, leggere le loro guide prima di spostare un pilota o reclutare una prospettiva. L'obiettivo è quello di dare ai piloti un carico di lavoro e le opportunità adeguate, non semplicemente di spostarli in un altro roster."
@@ -721,7 +721,7 @@
         },
         {
           "label": "Attrezzature riutilizzabili",
-          "value": "Race Jersey Complete (10 stage uses), Rain Jackets (25 stage uses)"
+          "value": "Divisa da gara completa (10 utilizzi in tappa), giacche antipioggia (25 utilizzi in tappa)"
         },
         {
           "label": "Acquisto rapido",
@@ -730,7 +730,7 @@
       ],
       "details": [
         "Attrezzature aperte > Gara Forniture per verificare le disponibilità e le quantità di acquisto. Per gli articoli riutilizzabili, controllare sia le unità utilizzabili e gli usi rimanenti del palco; dieci giacche con un uso lasciato ciascuno non sono equivalenti a dieci nuove giacche.",
-        "Per le normali tappe stradali, l'assegnazione a livello di team è di 1 040210 bidoni, 0 04014 gel e 0 04012 confezioni nutritive per pilota. I valori predefiniti sono rispettivamente 2, 2 e 1. I tappi separati Power Gel in anteprima di energia dal vivo a due gel efficaci; il terzo e il quarto gel possono ancora contribuire agli effetti di fornitura ordinari. Vedi la guida dettagliata prima di decidere quanto acquistare.",
+        "Per le normali tappe su strada, la dotazione comune a tutta la squadra è di 1–10 borracce, 0–4 gel e 0–2 confezioni nutrizionali per corridore. I valori predefiniti sono rispettivamente 2, 2 e 1. L'anteprima separata dell'energia in diretta dei Power Gel conta al massimo due gel efficaci; il terzo e il quarto possono comunque contribuire agli effetti ordinari dei rifornimenti. Consulta la guida dettagliata prima di decidere quanto acquistare.",
         "La mancanza non esclude i piloti dalla gara; guidano in normali abiti di squadra e il team riceve una penalità proporzionale di preparazione. L'allestitore seleziona automaticamente giacche pioggia per tutti i piloti in condizioni di pioggia o freddo di qualifica (sotto i 15°C); una carenza di giacca non impedisce la partecipazione.",
         "Quando il controllo delle scorte stage segnala una carenza, utilizzare l'Acquisto rapido direttamente sulla pagina di pianificazione delle fasi. Compra solo le quantità mancanti, utilizzando il sistema di acquisto delle società esistenti e denaro delle società, quindi aggiorna le scorte disponibili e l'anteprima degli effetti senza modificare o salvare il piano.",
         "Ad esempio, se il piano attuale richiede 48 bidoni e solo 12 sono disponibili per la fase, Fast Purchase acquista 36 se la carenza è invariata. Se un altro acquisto ha già riempito una parte della carenza, la funzione riduce l'ordine piuttosto che l'acquisto di duplicati.",
@@ -991,7 +991,7 @@
         },
         {
           "label": "Durata del contratto",
-          "value": "11.12.2005 Stagioni di gioco nelle trattative di trasferimento"
+          "value": "1–5 stagioni di gioco nelle trattative di trasferimento"
         }
       ],
       "details": [
@@ -1365,7 +1365,7 @@
       "facts": [
         {
           "label": "Nome utente",
-          "value": "3 040224 caratteri; lettere, numeri e sottolineature"
+          "value": "3–24 caratteri; lettere, numeri e trattini bassi"
         },
         {
           "label": "Compleanno",
@@ -1931,7 +1931,7 @@
     {
       "id": "notification-examples",
       "category": "Pannello di controllo",
-      "title": "Notifiche Importanti [54] Come rispondere",
+      "title": "Notifiche importanti — Come rispondere",
       "subtitle": "Riconoscere gli avvertimenti urgenti e identificare la corretta azione di gestione.",
       "overview": "Le notifiche possono descrivere una scadenza, un avviso, un lavoro completato, una transazione finanziaria o una richiesta di decisione. La risposta corretta dipende dall'evento sottostante piuttosto che dal titolo della notifica.",
       "facts": [
@@ -2012,7 +2012,7 @@
         "Leggere la conversazione e verificare se le risposte sono abilitate. Usare la discussione esistente quando si risponde. Aprire un'azione di messaggio diretto per un contatto con una discussione esistente può riutilizzare quella conversazione.",
         "Un amministratore può inviare un messaggio di in-game con l'argomento Bug report risolto, seguito dalla pagina interessata. Si tratta di una risoluzione proposta in attesa del tuo feedback, non necessariamente una conferma finale da parte tua. In precedenza le conversazioni dell'amministratore archiviato possono essere riaperte per la consegna.",
         "Provare nuovamente il problema originale nella pagina pertinente. Se il problema non si verifica più, scegliere Problema risolto. L'azione di feedback registra la conferma e cambia il report in Chiuso.",
-        "Se il problema si verifica ancora, scegliere Issue esiste ancora, descrivere ciò che rimane sbagliato e utilizzare Invia risposta e rapporto di riapertura. La descrizione deve contenere 1 0404000 caratteri. Includere la data di gioco e le fasi di riproduzione in corso, se utile. Ciò riapre il rapporto originale per l'indagine, piuttosto che richiedere un rapporto duplicato.",
+        "Se il problema persiste, seleziona Problema ancora presente, descrivi cosa non funziona e usa Invia risposta e riapri segnalazione. La descrizione deve contenere 1–4000 caratteri. Includi la data di gioco attuale e i passaggi per riprodurre il problema, se utili. Così riapri la segnalazione originale per ulteriori verifiche senza doverne creare una duplicata.",
         "Il feedback viene registrato contro quel messaggio di risoluzione. Una volta inviato, la stessa azione di feedback non può essere cambiata attraverso clic ripetuti. Un rapporto riaperto può ricevere un altro messaggio di risoluzione dopo ulteriori lavori, con una nuova opportunità di confermare il risultato.",
         "Se i controlli di feedback non riescono a caricare o inviare un messaggio restituisce un errore, aggiornare e verificare se la risposta è stata effettivamente registrata. Se necessario, contattare il supporto con il contesto originale del report. Non rivendicare una correzione che non hai testato."
       ],
@@ -2194,7 +2194,7 @@
       "facts": [
         {
           "label": "Scala di affaticamento",
-          "value": "0,031100; più alto significa più stanco"
+          "value": "0–100; un valore più alto indica maggiore affaticamento"
         },
         {
           "label": "Etichette sanitarie",
@@ -2318,7 +2318,7 @@
       "facts": [
         {
           "label": "Finestre di movimento",
-          "value": "13.11.2014 gennaio, aprile, luglio e ottobre (in-game)"
+          "value": "1–14 gennaio, aprile, luglio e ottobre (nel gioco)"
         },
         {
           "label": "Capacità della prima squadra",
@@ -2335,12 +2335,12 @@
       ],
       "details": [
         "Open Squad, poi Developing Team. Il roster mostra i tuoi piloti e la competizione attuale. Apri singoli profili per rivedere i loro attributi, la salute, la fatica, i contratti e lo sviluppo. Le tabelle di stagione e la relazione consolidata sulla salute forniscono ulteriori analisi Premium, ove disponibili.",
-        "I piloti possono muoversi in entrambe le direzioni tra la tua Prima Squadra e il team di sviluppo solo durante le normali finestre di movimento in-game: 11.11.2014 gennaio, aprile, luglio e ottobre. Controlla la finestra attuale o successiva visualizzata sulla pagina piuttosto che utilizzare il calendario reale.",
+        "I corridori possono passare in entrambe le direzioni tra la prima squadra e il team di sviluppo soltanto durante le normali finestre di trasferimento interne al gioco: 1–14 gennaio, aprile, luglio e ottobre. Controlla la finestra attuale o successiva indicata nella pagina, non il calendario reale.",
         "Per promuovere un pilota, scegli Sposta in Prima Squadra dal roster del team di sviluppo quando la finestra è aperta. La Prima Squadra deve avere un posto libero. Per una mossa nell'altra direzione, usa l'azione pertinente nella Prima Squadra. Il pilota rimane all'interno della tua struttura del club; questo non è un acquisto o vendita sul mercato dei trasferimenti.",
         "Per entrare a far parte del team di sviluppo, il pilota deve avere 23 anni o più e deve avere un posto libero. Il gioco controlla anche il suo Overall contro un limite di forza consentito per lo sviluppo-team basato sulla Prima Squadra. Un giovane pilota può quindi essere troppo forte per la squadra U23 anche quando soddisfano il requisito di età.",
         "Promuovere un pilota quando la loro capacità attuale e condizione si adattano a un significativo ruolo senior. Un marchio di alto potenziale da solo non è un motivo per promuovere presto. Se la Prima Squadra ha già diversi specialisti in competizione per le stesse gare, il pilota più giovane può beneficiare di più di regolare partecipazione U23 fino alla finestra del movimento successivo.",
         "Un avvertimento di età è particolarmente importante. Quando un pilota compie 24 anni, deve lasciare il team di sviluppo entro la fine della finestra di movimento richiesta. Se il suo compleanno cade in una finestra di movimento, quella finestra è la scadenza. Altrimenti la finestra successiva è la scadenza. Dopo di che, il pilota non è più ammissibile per le gare di sviluppo del team.",
-        "Esempio: un pilota compie 24 anni il 20 febbraio. La loro finestra di movimento richiesta è il 13.11.2014 Aprile. Pianifica un posto di roster senior prima che quella finestra si chiuda. Un pilota che compie 24 anni il 5 aprile ha fino al 14 aprile. Mancando la scadenza non crea uno slot First Squad in più o una promozione automatica.",
+        "Esempio: un corridore compie 24 anni il 20 febbraio. La finestra obbligatoria di trasferimento è 1–14 aprile. Prevedi un posto nella rosa senior prima della chiusura. Un corridore che compie 24 anni il 5 aprile ha tempo fino al 14 aprile. Superare il termine non crea un posto aggiuntivo nella prima squadra né una promozione automatica.",
         "Eleggibilità dell'età è solo una parte della selezione della gara. Controllare i requisiti della gara pertinente, le iscrizioni accettate, le scadenze di preparazione, la salute del pilota e gli impegni esistenti. Sviluppare piloti in gare che soddisfano le loro capacità invece di cercare di entrare in ogni evento. Il periodo di grazia a pagamento non consente la preparazione di nuova gara quando la gestione ordinaria U23 è limitata.",
         "Scegliere l'allenamento e le corse insieme. Utilizzare il campo di applicazione U23 in Training Regolare per piani di sviluppo-team. Un allenatore responsabile U23 idoneo può supportare il team, soggetto a requisiti di personale e infrastrutture; gestione automatica della formazione ha le sue condizioni Premium e personale. Youth Academy è un programma separato, non un altro nome per il Team di sviluppo.",
         "Alla fine di ogni stagione, rivedere i prossimi compleanni, senior roster space, contratti, finanze e stato di rinnovo. Se il servizio U23 non viene rinnovato, i restanti piloti vengono rilasciati in Free Agents al rollover. Spostare i piloti che si desidera mantenere durante una finestra di movimento disponibile prima della chiusura, piuttosto che aspettarsi di recuperarli più tardi."
@@ -2733,15 +2733,15 @@
       "facts": [
         {
           "label": "Bidons / Bottiglie d'acqua",
-          "value": "11.11.2010 per pilota nella normale pianificazione delle fasi stradali; consumabile monouso"
+          "value": "1–10 per corridore nella normale pianificazione di una tappa su strada; consumabile monouso"
         },
         {
           "label": "Gel per l'energia",
-          "value": "0,014 per pilota; al massimo 2 Power Gel efficaci"
+          "value": "0–4 per corridore; al massimo 2 Power Gel efficaci"
         },
         {
           "label": "Confezioni nutrizionali",
-          "value": "0,0122 per pilota; consumabile monouso"
+          "value": "0–2 per corridore; consumabile monouso"
         },
         {
           "label": "Gara Jersey Completa",
@@ -2878,11 +2878,11 @@
         }
       ],
       "details": [
-        "Club House: la guida dettagliata elenca le riduzioni dei salari del personale dal 2% al livello 1 al 10% al livello 5. Dal livello 2 elenca anche le riduzioni dei salari del pilota (13.12.1994) e degli sconti mensili (2.12.2010); gli sconti dei costi operativi ammissibili vanno dal 1.12.7% a tutti i livelli 13.12.2005. Il livello 2 sblocca lo slot del direttore sportivo. Leggi le voci finanziarie effettive per i costi ammissibili; uno sconto non è una riduzione di ogni fattura.",
-        "Training Center: la guida di livello elenca regolarmente i bonus di sviluppo del 3%, 6%, 9%, 12% e 15% tra i livelli 13.12.2005 per la Prima Squadra e U23. L'efficacia di allenamento, il rischio di allenamento e il supporto al carico di fatica migliorano a livelli più alti. Il livello 3 apre un secondo slot Trainer e il livello 5 al terzo secondo secondo la guida dettagliata. Non confondere le percentuali di sviluppo con i punti di abilità immediata o la velocità di gara.",
-        "Medical Center: la guida mostra riduzioni prevenibili del rischio di lesioni/malattie del 3/201815%, riduzioni della durata di recupero del 4/01/201220% e riduzioni della fatica-pavimento di riabilitazione di 1/01/20125 punti su livelli 1/01/20125. Livello 1 aggiunge un secondo slot Physio, livello 2 a Slot Nutrizionista, livello 3 un secondo Medico e terzo Physio, e livelli 4/03-5 ulteriori slot Physio. Questi benefici non garantiscono che i cavalieri evitano lesioni.",
-        "Mechanics Workshop: la guida dettagliata elenca le capacità meccaniche di 2, 3, 4 e 5 ai livelli 1 02034, i benefici di riparazione-velocità del 5%, 12%, 22% e 35%, e le riduzioni dei costi di riparazione dello 0%, 8%, 16% e 25%. Anche le prestazioni di perdita di condizioni e di rischio meccanico dell'attrezzatura migliorano.",
-        "Scouting Office: display di livello 1 04014 Blocco base, solido, forte e di qualità Elite, con capacità di scout da due a cinque. La guida dettagliata descrive intervalli di attributi di 10-, 5 e 3 punti approssimativi ai primi tre livelli e possibili valori esatti con scout di qualità Elite al livello 4. Un tappo di facilità non è una garanzia della qualità di report di ogni scout.",
+        "Club House: la guida dettagliata indica riduzioni del costo degli stipendi del personale dal 2% al livello 1 al 10% al livello 5. Dal livello 2 indica anche riduzioni degli stipendi dei corridori (1–4%) e rimborsi fiscali mensili (2–10%); i rimborsi delle spese operative ammissibili variano dall'1–7% nei livelli 1–5. Il livello 2 sblocca il posto di direttore sportivo. Controlla le effettive registrazioni finanziarie per le spese ammissibili; un rimborso non riduce ogni fattura.",
+        "Centro di allenamento: la guida dei livelli indica bonus di sviluppo regolare del 3%, 6%, 9%, 12% e 15% ai livelli 1–5 per la prima squadra e gli U23. Ai livelli superiori migliorano l'efficacia degli allenatori, la gestione del rischio e del carico di affaticamento. Secondo la guida dettagliata, il livello 3 sblocca un secondo posto di allenatore e il livello 5 un terzo. Non confondere le percentuali di sviluppo con punti abilità immediati o velocità di gara.",
+        "Centro medico: la guida indica riduzioni del rischio prevenibile di infortunio o malattia del 3–15%, riduzioni della durata del recupero del 4–20% e riduzioni di 1–5 punti della soglia minima di fatica durante la riabilitazione ai livelli 1–5. Il livello 1 aggiunge un secondo posto per fisioterapista, il livello 2 un nutrizionista, il livello 3 un secondo medico e un terzo fisioterapista, e i livelli 4–5 ulteriori posti per fisioterapisti. Questi vantaggi non garantiscono l'assenza di infortuni.",
+        "Officina meccanica: la guida dettagliata indica capacità di 2, 3, 4 e 5 meccanici ai livelli 1–4, miglioramenti della velocità di riparazione del 5%, 12%, 22% e 35% e riduzioni dei costi di riparazione dello 0%, 8%, 16% e 25%. Migliorano anche il contenimento dell'usura dell'attrezzatura e il rischio di guasti. Usa i preventivi e la capacità effettivamente mostrati nel gioco; alcune descrizioni precedenti degli aggiornamenti riportano percentuali diverse.",
+        "Ufficio scouting: i livelli 1–4 mostrano limiti di qualità dei rapporti Base, Solido, Forte ed Elite, con capacità di scout da due a cinque. La guida dettagliata descrive intervalli approssimativi di 10, 5 e 3 punti per gli attributi nei primi tre livelli e possibili valori esatti con scout di qualità Elite al livello 4. Il limite della struttura non garantisce la qualità di ogni rapporto.",
         "Youth Academy Facility: livello 1 fornisce U23 sviluppo regolare +6% e sviluppo gara +5%, e U16 sviluppo regolare +8% e sviluppo gara +6%. Livello 2 fornisce U23 +12% regolare e +10% sviluppo gara, U23 Head Coach efficacia sviluppo +10% e riduzione del decadimento off-focus 20%; U16 +15% regolare e +12% sviluppo gara, con un +12% vantaggio Head Coach efficacia. Livello 1 sblocca il U23 Head Coach slot, soggetto alle altre esigenze del ruolo. Iniziale U16 attivazione accademia è separata e non richiede questo edificio.",
         "Sprint Performance Circuit richiede un training center di livello 2. La sua costruzione configurata costa 700.000, richiede 120 giorni di gioco e ha una manutenzione mensile di 4.000. Aumenta lo sviluppo focalizzato su Sprint del 4% First Team, 8% U23 e 12% U16, più 5% di sviluppo di gara U23/U16 rilevante.",
         "Climbing Performance Center richiede il livello di Training Center 2. La sua costruzione configurata costa 800.000, richiede 150 giorni di gioco e ha 5.000 manutenzione mensile. Fornisce lo stesso 4% / 8% / 12% di bonus di sviluppo per il focus di arrampicata e 5% di rilevante U23 / U16 sviluppo gara.",
@@ -3126,7 +3126,7 @@
         "Supporto Climber: utilizzare in montagna o impegnative tappe in salita quando si dispone di un forte scalatore o concorrente GC. Evitare di fissare un obiettivo di montagna difficile per i piloti che mancano di capacità di arrampicata o freschezza.",
         "Le tappe piatte favoriscono gli specialisti dello sprint e del ritmo; le fasi collinari possono premiare l'accelerazione e l'arrampicata; le tappe di montagna premiano l'arrampicata e la resistenza.",
         "Controllare dove si verificano sprint intermedi e cancelli KOM. Un pilota davanti al pelotone può raggiungere un cancello per primo; un concorso a punti nel pelotone non assegna automaticamente i punti più alti disponibili.",
-        "La loro attuale mappatura segue il ruolo di palcoscenico del pilota piuttosto che forzare uno sprint a punti separati. Dare al pilota un ruolo e una posizione adatti per il cancello intermedio. Non assumere l'istruzione garantisce un attacco o un premio di punti."
+        "Contendere i punti sprint e Contendere i punti KOM sono istruzioni disponibili nella pianificazione. Attualmente vengono associate al ruolo del corridore nella tappa, anziché imporre uno sprint a punti separato. Assegna un ruolo e una posizione adatti al traguardo intermedio. Non presumere che l'istruzione garantisca un attacco o l'assegnazione di punti."
       ]
     },
     {
@@ -3293,7 +3293,7 @@
         "Selezionare una tappa e ispezionare il suo percorso, distanza, terreno, finitura, punti di sprint e montagna, e il tempo, se disponibile.",
         "Scegliere un obiettivo adatto ai piloti e al palcoscenico: ad esempio, proteggere un concorrente GC, supportare uno sprinter, o dare a un pilota adatto la libertà di perseguire un breakaway. Assegnare ruoli compatibili e istruzioni individuali.",
         "Scegliere l'attrezzatura da palco con il terreno, il tempo e la capacità di installazione disponibile in mente. Verificare che la scelta team-car e forniture selezionati sono possibili.",
-        "I materiali di consumo su strada utilizzano allocazioni per rider a livello di team (1.3.1.110 bidoni, 0.3.1.14 gel, 0.3.1.12 confezioni nutritive). Un piano salvato commette stock; l'uso effettivo viene elaborato con la gara. Una carenza di maglia non blocca la partecipazione. Le giacche sono selezionate per l'intera squadra e automaticamente attivate in condizioni di pioggia o freddo qualificanti. I controlli di fornitura in tempo sono disabilitati.",
+        "I consumabili delle tappe su strada prevedono una dotazione comune per corridore (1–10 borracce, 0–4 gel, 0–2 confezioni nutrizionali). Un piano salvato impegna le scorte; il consumo effettivo viene elaborato con la gara. La mancanza di maglie non impedisce la partecipazione. Le giacche sono selezionate per l'intera squadra e si attivano automaticamente in caso di pioggia o freddo secondo i criteri previsti. I controlli dei rifornimenti per le cronometro sono disabilitati.",
         "Controllare il controllo delle scorte e degli effetti di approvvigionamento. L'acquisto rapido può ricostituire le scorte mancanti per un piano di marcia modificabile senza salvare o modificare la bozza. Controllare la disponibilità aggiornata, quindi salvare la fase separatamente.",
         "Salvare ogni fase separatamente. Una modifica ad una fase non salva un'altra. Controllare l'ultimo timestamp salvato e gli avvertimenti di prontezza; salvato non significa necessariamente completare.",
         "I piani di fase normalmente bloccano tre ore di gioco prima dell'inizio della fase. Controllare il blocco reale visualizzato per il vostro evento e finire le modifiche prima.",
@@ -3410,7 +3410,7 @@
         }
       ],
       "details": [
-        "WorldTeam è il livello più alto senior. La struttura configurata si rivolge a 25 club. ProTeam West e East e le cinque divisioni continentali hanno configurato capacità di 20 clubs; occupazione effettiva può differire durante una stagione o bilanciamento strutturale.",
+        "WorldTeam è la massima categoria senior. La struttura configurata prevede 25 club. ProTeam West ed East e le cinque divisioni Continental hanno capienze configurate di 20–25 club; il numero effettivo può variare durante la stagione o il riequilibrio della struttura.",
         "Europa continentale e America alimentare il percorso ProTeam West. Asia continentale, Africa e Oceania alimentare ProTeam Oriente. Geografia determina il percorso applicabile, non la scelta del gestore di filtro classifica.",
         "Le quattro divisioni europee di Amateur sono l'Europa occidentale, l'Europa centrale, l'Europa meridionale e i Balcani e l'Europa settentrionale e orientale.",
         "America del Nord e America del Sud alimentano l'America continentale. Africa occidentale e settentrionale e Africa centrale e Sudafrica alimentano l'Africa continentale.",
@@ -3459,19 +3459,19 @@
         },
         {
           "label": "ProTeam Ovest ed Est",
-          "value": "Ogni vincitore diretto; 2o playoff del 2006; inferiore 5 giù"
+          "value": "Ogni vincitore promosso direttamente; dal 2° al 4° posto ai playoff; ultime 5 retrocesse"
         },
         {
           "label": "Divisioni continentali",
-          "value": "Ogni vincitore diretto; 2° playoff; la retrocessione varia per divisione"
+          "value": "Ogni vincitore promosso direttamente; dal 2° al 4° posto ai playoff; retrocessione variabile secondo la divisione"
         },
         {
           "label": "Europa amatoriale",
-          "value": "Ogni vincitore diretto; 2° playoff"
+          "value": "Ogni vincitore promosso direttamente; dal 2° al 3° posto ai playoff"
         },
         {
           "label": "America amatoriale, Africa e Asia",
-          "value": "Ogni vincitore diretto; 2° playoff"
+          "value": "Ogni vincitore promosso direttamente; dal 2° al 4° posto ai playoff"
         },
         {
           "label": "Amatoriale Oceania",
@@ -3557,7 +3557,7 @@
       ],
       "tips": [
         "Confrontare i piloti in tipi di gara simili e periodi di tempo.",
-        "Utilizzare la classifica delle stagioni in corso per le decisioni di promozione, non un rolling 12 mesi rider chart."
+        "Usa la classifica della stagione corrente per le decisioni di promozione, non il grafico dei corridori relativo agli ultimi dodici mesi."
       ],
       "relatedLinks": [
         {
@@ -3643,7 +3643,7 @@
       "facts": [
         {
           "label": "Lunghezza del contratto",
-          "value": "12.12.2005 Stagioni di gioco"
+          "value": "1–5 stagioni di gioco"
         },
         {
           "label": "Bonus di riferimento basato sul mercato",
@@ -3715,7 +3715,7 @@
         "Leggere insieme la percentuale di accettazione, la banda, l'esito previsto e le ragioni. La percentuale è un indicatore derivato da un punteggio, non una probabilità casuale verificata o una garanzia. Un'accettazione prevista può comunque richiedere una firma finale valida, fondi sufficienti, capacità di roster e un'offerta non scaduta.",
         "Anteprima di un cambiamento prima di presentare un'offerta reale. Se lo stipendio è inferiore al minimo, fissare che prima di aumentare le tasse non correlate; se la durata è l'obiezione, cambiare la lunghezza. Un'offerta presentata può utilizzare un tentativo, attivare un contatore o chiudere la negoziazione. Controllare le informazioni di blocco e di scadenza invece di assumere tentativi illimitati.",
         "Stima del costo totale come tassa di trasferimento + bonus di firma + tassa agente + salari settimanali durante il periodo previsto. L'anteprima di intelligence finanziaria utilizza 52 settimane per stagione intera e moltiplica per stagioni contrattuali per la sua stima salariale. Non è necessariamente l'esatta fattura salariale rimanente di un contratto che inizia a metà stagione.",
-        "Esempio: una tassa di trasferimento di 30.000, bonus di firma di 2.000, tassa di agente di 1000 e salario settimanale di 400 produce 33.000 upfront, 20.800 salari di stagione stimati e 53.800 impegni di prima stagione stimati. Due stagioni intere a tale stipendio darebbero 41.600 salari e 74.600 compresi i costi di upfront. Tutti i numeri sono importi in contanti del club illustrativo.",
+        "Esempio: un'indennità di trasferimento di 30.000, un bonus alla firma di 2.000, una commissione all'agente di 1.000 e uno stipendio settimanale di 400 comportano 33.000 di costi immediati, 20.800 di stipendi stimati per una stagione intera e 53.800 di impegno stimato nella prima stagione. Due stagioni intere a tale stipendio costerebbero 41.600 di stipendi e 74.600 includendo i costi immediati. Tutti gli importi sono esempi nella valuta del club.",
         "Non concludere un affare fino a quando non si può sostenere il costo completo accanto alle spese esistenti. Dopo l'azione finale, controllare lo stato del contratto, squadra e transazioni finanziarie. Una tassa di vendita accettata-club o un'anteprima attraente non è la prova di completamento."
       ],
       "tips": [
@@ -4060,7 +4060,7 @@
         },
         {
           "label": "I diritti di denominazione offrono un elevatore",
-          "value": "Regola di preparazione attuale: 30.0.40% per l'importo garantito e il pool bonus"
+          "value": "Regola attuale di preparazione delle offerte: 30–40% per importo garantito e monte bonus"
         }
       ],
       "details": [
@@ -4071,7 +4071,7 @@
         "Se uno sponsor richiede un risultato top-five in montagna, esamina i tuoi scalatori, le condizioni e la preparazione della gara prima di accettare. Un'offerta diversa con un obiettivo di partenza o visibilità realizzabile può essere una misura migliore per un team in via di sviluppo, anche quando il suo bonus massimo è inferiore.",
         "Programmato significa che l'obiettivo è in attesa del relativo controllo o evento; Controllato può significare che il controllo è avvenuto mentre il risultato è ancora in sospeso. Raggiunto indica che il risultato richiesto è stato registrato; Mancato significa che non è stato raggiunto. Pagato significa che la sovvenzione è registrato. Non trattare Raggiunto come prova che il contante ha già raggiunto il club.",
         "Il pool bonus è condizionato e i premi possono essere suddivisi tra gli obiettivi. Leggere gli importi per obiettivo e il progresso effettivo; non aspettatevi che l'intero pool per il completamento di un solo obiettivo. Il sistema valuta i risultati ammissibili e processi premi; controllare la transazione finanziaria e stato di pagamento in seguito.",
-        "Un contratto di sponsor principale standard mantiene il nome normale del team. Un'offerta di diritti di nomina specifica un nome di visualizzazione stagionale temporaneo, che può essere mostrato con il nome originale del club nella sua anteprima di storia. La regola attuale di preparazione dell'offerta aumenta sia gli importi garantiti che i bonus del 30/01/201240% rispetto ai corrispondenti importi standard prorati; confronta le offerte visualizzate reali piuttosto che le società sponsor indipendenti.",
+        "Un contratto standard di sponsorizzazione principale mantiene il nome normale della squadra. Un'offerta per i diritti di denominazione specifica un nome temporaneo da visualizzare nella stagione, eventualmente mostrato insieme al nome originale del club nell'anteprima dello storico. La regola attuale di preparazione delle offerte aumenta sia l'importo garantito sia il monte bonus del 30–40% rispetto ai corrispondenti importi standard riproporzionati; confronta le offerte effettive visualizzate, non aziende sponsor diverse.",
         "Ad esempio, se il pacchetto standard comparabile è di 80.000 garantiti e 20.000 bonus pool, un uplift con diritto di nomina del 35% darebbe 108.000 garantiti e 27.000 condizionale bonus pool. L'importo extra garantito è di 28.000, non il valore totale del titolo. I valori effettivi possono differire a causa di termini di arrotondamento e offerta.",
         "Mentre un'identità di stagione dei diritti di denominazione è attiva, il nome della squadra, il colore primario e le modifiche di colore secondario sono bloccati. La restrizione è destinata a durare fino alla fine di quella stagione; rivedere il nome visualizzato e il marchio prima di firmare. Non accettare solo per un pagamento più grande se preservare la vostra identità è importante."
       ],
@@ -4508,7 +4508,7 @@
         "La schermata Associazione mostra i membri minimi ammissibili, il conteggio corrente, l'obiettivo di attivazione e il contributo residuo. Un'Associazione formante diventa attiva quando i requisiti di iscrizione applicabili e di moneta sono soddisfatti. Contribuisci solo con l'importo che intendi utilizzare: sono monete di conto, non contanti di club ordinari. Usa i requisiti visualizzati, poiché sono configurabili.",
         "I contributi di attivazione non creano proprietà, voti extra, selezione garantita del pilota o un vantaggio di prestazioni di gara. Non c'è un Tesoro Nazionale spendibile per l'acquisto di supporto più forte gara. Le operazioni di gara nazionale coperti da organizzatori sono separati dal finanziamento di appartenenza.",
         "Una volta legittimamente attivata, un'Associazione conserva la sua identità consolidata; un successivo cambiamento di conteggio dei membri non lo rimuove da sé da una struttura delle Nazioni Unite già consolidata. Per le stagioni future, controlla la sua finestra di rinnovo, l'obiettivo e la scadenza del contributo della prossima stagione. Rinnovati attraverso i controlli del contributo dell'Associazione; un'Associazione non rinnovata può perdere l'accesso alla stagione futura.",
-        "Elezioni aperte quando l'Associazione è attiva. I membri idonei possono registrare una candidatura con il loro nome e manifesto durante la fase di registrazione, quindi i membri votano durante la fase di voto. Ogni membro attivo ha un voto finale per turno. Se i leader si legano, solo i leader legati continuano attraverso 7 giorni di ballottaggio round fino a quando non viene scelto un vincitore unico.",
+        "Apri Elezioni quando l'associazione è attiva. I membri idonei possono registrare la candidatura con nome e programma durante la fase di registrazione, poi votare durante la fase di voto. Ogni membro attivo ha un voto definitivo per turno. In caso di parità al vertice, soltanto i candidati a pari merito partecipano a turni di ballottaggio di sette giorni di gioco fino alla scelta di un unico vincitore.",
         "L'allenatore nazionale attivo ha coach-solo la squadra, lineup e permessi di strategia. Tempi di elezione e il termine del coach vengono visualizzati; un posto vacante o dimissioni può innescare un'elezione di sostituzione. Diventare allenatore non riserva automaticamente un posto di squadra per uno dei corridori del coach. I membri possono seguire i progressi senza avere permessi di modifica sportivi.",
         "Il branding dell'associazione può includere un logo nazionale e una maglia con la bandiera come identità di ripiego. Il kit nazionale-team si applica alla competizione dell'associazione, non automaticamente ai singoli campionati nazionali. Rivedere gli attuali controlli di branding e autorizzazioni.",
         "L'ingresso e la formazione di gruppo delle Nazioni Mondiali sono gestiti dal sistema per le Associazioni Eleggibili. Non è necessaria alcuna domanda ordinaria di gara di club. Il campo è determinato al relativo blocco di stagione. Associazioni che si attivano più tardi possono dover attendere il prossimo ciclo eleggibile. La Stagione 1 ha un programma speciale di lancio/campo-blocco; utilizzare l'edizione corrente piuttosto che applicare quelle date storiche a tutte le stagioni.",
@@ -4724,7 +4724,7 @@
         "Scegliere le priorità di sviluppo che corrispondono al ruolo di ogni pilota e consentire il recupero. Il Coach Testa U16 in grado di gestire la filosofia di allenamento quando tale responsabilità è delegata. Ripetute corse senza riposo adeguato non è un sostituto per lo sviluppo utile.",
         "Apri calendario e seleziona il mese del gioco. Tutte le gare mostrano il calendario più ampio; le opportunità di My Academy si restringono agli eventi rilevanti. Controlla inviti, domande, ammissibilità, scadenze di risposta e costi stimati piuttosto che assumere ogni evento elencato è aperto alla tua accademia.",
         "Approvare o aggiornare il piano di gara mensile. Il piano limita la partecipazione e la spesa per classe e dà all'allenatore un quadro per le decisioni di ingresso quando la partecipazione gara è delegata. Controllare il calendario di nuovo se il budget o roster cambia.",
-        "Selezionare i piloti idonei e una strategia di gara conservativa, bilanciata o aggressiva dove si gestiscono le lineup da soli. Un allenatore può selezionare la formazione e la strategia quando tale responsabilità è delegata. Le corse giovanili coprono normalmente età 12/201815 sotto la regola attuale U16 età; i controlli di ammissibilità evento anche prendere in considerazione la prontezza, fatica e rolling start limiti.",
+        "Se gestisci direttamente le formazioni, seleziona i corridori idonei e una strategia di gara Conservativa, Equilibrata o Aggressiva. Un allenatore può selezionare formazione e strategia se gli deleghi la responsabilità. Le gare giovanili riguardano normalmente i 12–15 anni secondo la regola U16 attuale; i controlli di ammissibilità considerano anche preparazione, affaticamento e limiti di partecipazione su un periodo mobile.",
         "Diverse squadre di accademia possono entrare in eventi sovrapposti, ma lo stesso pilota non può essere selezionato per le gare sovrapposte. Ruota piloti in modo che le opportunità di corse utili non si limitano al gruppo più forte. Non entrare in un pilota solo perché un posto di formazione è vuoto.",
         "Le divisioni World Class, Continental West e East e Regional formano la gerarchia della competizione dell'accademia. Le classifiche dell'accademia utilizzano i risultati della gara di squadra, mentre le classifiche dei piloti sono separate. Controllare le classifiche per la classifica attuale e la classe di competizione. La logica di transizione stagionale colloca da due a quattro in ogni gruppo continentale nel confronto dei playoff promozionali, con i primi due che avanzano insieme ai due campioni del gruppo; i quattro inferiori della World Class sono relegati.",
         "I vincitori regionali possono avanzare al loro gruppo continentale mappato. Controllare la vostra divisione e la classifica attuale prima di pianificare obiettivi di promozione. divisione regionale conta e esatta ripartizione della concorrenza dovrebbe essere letto dal sistema attuale concorrenza piuttosto che assunto da una stagione più vecchia.",
@@ -4777,7 +4777,7 @@
         "Spostati a Developing Team crea il pilota professionista e lo colloca nel tuo team U23 attivo se c'è spazio. Hai bisogno di un team di sviluppo attivo per la stagione in corso e di un posto libero all'interno della sua capacità di dieci rider. La laurea crea anche un impegno contrattuale e salariale professionale.",
         "Scegliete il percorso di 30 giorni per i laureati giovanili se avete bisogno di più tempo per organizzare il passo successivo. Questo percorso temporaneo prevede trenta giorni di gioco per completare il movimento del team di sviluppo. Non è un'estensione permanente per il giro giovanile o una garanzia di posizionamento successivo.",
         "Se il percorso scade senza una mossa completata, il pilota diventa un agente libero professionista. Il rilascio di agenti liberi è anche un'opzione esplicita quando si decide di non mantenere il pilota. Non aspettatevi il trasferimento automatico nella Prima Squadra.",
-        "Paid Premium scadenza normalmente rende la gestione dell'accademia in sola lettura. Per una stagione già rinnovata, le decisioni di graduazione possono ancora essere prese durante le normali finestre di movimento di gennaio, aprile, luglio e ottobre, nei giorni 13.11.2014. Controllare il vostro accesso e la scadenza di graduazione, piuttosto che assumere il periodo di grazia dura indefinitamente.",
+        "La scadenza del Premium a pagamento rende normalmente la gestione dell'accademia di sola lettura. Per una stagione già rinnovata, le decisioni sui diplomati possono ancora essere prese durante le normali finestre di gennaio, aprile, luglio e ottobre, nei giorni 1–14. Controlla il tuo accesso e il termine per il passaggio, senza presumere che il periodo di grazia duri indefinitamente.",
         "Esempio: un pilota promettente raggiunge i 16 anni mentre il tuo Developing Team è pieno. Rivedi il roster U23 prima della scadenza della laurea. Puoi usare il percorso temporaneo se necessario, ma devi creare un posto libero e completare la mossa prima della scadenza. Altrimenti il pilota diventa un agente libero.",
         "Il team U23 si sblocca prima dell'accademia, ma ha ancora bisogno di un premio pagato e di un rinnovo stagionale. Mantenere un percorso adatto per i laureati è parte della gestione dei costi e degli scopi a lungo termine dell'accademia."
       ],
