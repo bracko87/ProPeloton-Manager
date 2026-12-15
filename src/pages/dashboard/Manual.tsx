@@ -1,3 +1,4 @@
+import { revisedManualSections } from './manualEnglishRevision'
 import FacebookLink from '../../components/layout/FacebookLink'
 /**
  * Manual.tsx
@@ -28,7 +29,7 @@ type ManualFact = {
   value: string
 }
 
-type ManualSection = {
+export type ManualSection = {
   id: string
   category: string
   title: string
@@ -2902,7 +2903,7 @@ const manualSections: ManualSection[] = [
     ],
   }]
 
-const manualCategories = Array.from(new Set(manualSections.map(section => section.category)))
+
 
 
 function manualCategoryKey(value: string): string {
@@ -2937,7 +2938,7 @@ function localizeManualSection(section: ManualSection, t: any): ManualSection {
   }
 }
 
-const manualSectionById = new Map(manualSections.map(section => [section.id, section]))
+
 
 function getLocalizedSectionGuideParagraphs(
   section: ManualSection,
@@ -3136,6 +3137,10 @@ function getExpandedDetailExplanation(section: ManualSection, detail: string): s
 export default function ManualPage(): JSX.Element {
   const { t, i18n } = useTranslation('manual')
   const location = useLocation()
+  const englishRevision = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'en'
+  const activeManualSections = englishRevision ? revisedManualSections : manualSections
+  const manualCategories = useMemo(() => Array.from(new Set(activeManualSections.map(section => section.category))), [activeManualSections])
+  const manualSectionById = useMemo(() => new Map(activeManualSections.map(section => [section.id, section])), [activeManualSections])
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [openSectionIds, setOpenSectionIds] = useState<Set<string>>(() => new Set())
@@ -3158,14 +3163,14 @@ export default function ManualPage(): JSX.Element {
         block: 'start',
       })
     })
-  }, [location.search])
+  }, [location.search, manualSectionById])
 
   const filteredSections = useMemo(() => {
-    return manualSections
+    return activeManualSections
       .filter(section => category === 'all' || section.category === category)
-      .map(section => localizeManualSection(section, t))
+      .map(section => englishRevision ? section : localizeManualSection(section, t))
       .filter(section => sectionMatchesQuery(section, query))
-  }, [category, query, t, i18n.language])
+  }, [category, query, t, i18n.language, activeManualSections, englishRevision])
 
   const visibleCountLabel = t('ui.visibleCount', { count: filteredSections.length })
 
@@ -3217,7 +3222,7 @@ export default function ManualPage(): JSX.Element {
 
         <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200">
           <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
-            {t('ui.sectionCount', { count: manualSections.length })}
+            {t('ui.sectionCount', { count: activeManualSections.length })}
           </span>
           <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
             {t('ui.categoryCount', { count: manualCategories.length })}
@@ -3380,6 +3385,7 @@ export default function ManualPage(): JSX.Element {
                       </div>
                     ) : null}
 
+                    {!englishRevision ? (
                     <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.detailedExplanation')}</h3>
                       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700">
@@ -3392,6 +3398,7 @@ export default function ManualPage(): JSX.Element {
                         ))}
                       </div>
                     </div>
+                    ) : null}
 
                     <div className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
                       {section.details.map((paragraph, index) => (
@@ -3403,6 +3410,7 @@ export default function ManualPage(): JSX.Element {
                             {t('ui.rule', { count: index + 1 })}
                           </div>
                           <p className="mt-2 font-semibold text-slate-900">{paragraph}</p>
+                          {!englishRevision ? (
                           <p className="mt-2 text-slate-700">
                             {getLocalizedExpandedDetailExplanation(
                               section,
@@ -3410,6 +3418,7 @@ export default function ManualPage(): JSX.Element {
                               t,
                             )}
                           </p>
+                          ) : null}
                         </div>
                       ))}
                     </div>
