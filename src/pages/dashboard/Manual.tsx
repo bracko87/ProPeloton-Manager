@@ -3209,25 +3209,28 @@ export default function ManualPage(): JSX.Element {
 
   return (
     <div className="w-full space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-gradient-to-r from-slate-950 to-slate-800 p-6 text-white shadow-sm">
-        <p className="text-xs uppercase tracking-[0.2em] text-yellow-300">{t('ui.eyebrow')}</p>
+      <section className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm">
+        <p className="text-xs uppercase tracking-[0.2em] text-yellow-700">{t('ui.eyebrow')}</p>
 
         <h1 className="mt-2 text-2xl font-semibold md:text-3xl">
           {t('ui.title')}
         </h1>
+        {import.meta.env.DEV && englishRevision ? (
+          <p data-manual-preview-version="reading-v2" className="mt-2 text-sm font-medium text-slate-600">English manual — reading layout preview v2</p>
+        ) : null}
 
-        <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-100 md:text-base">
+        <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-700 md:text-base">
           {t('ui.description')}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200">
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-700">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
             {t('ui.sectionCount', { count: activeManualSections.length })}
           </span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
             {t('ui.categoryCount', { count: manualCategories.length })}
           </span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
             {t('ui.closedByDefault')}
           </span>
         </div>
@@ -3235,7 +3238,7 @@ export default function ManualPage(): JSX.Element {
         <div className="mt-5 flex flex-wrap gap-3 text-sm">
           <Link
             to="/dashboard/help"
-            className="rounded-md bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.backToHelp')}
           </Link>
@@ -3243,7 +3246,7 @@ export default function ManualPage(): JSX.Element {
           <button
             type="button"
             onClick={handlePrint}
-            className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.printPdf')}
           </button>
@@ -3252,11 +3255,11 @@ export default function ManualPage(): JSX.Element {
             href="https://discord.gg/9W6rSSjm"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.askDiscord')}
           </a>
-          <FacebookLink className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white" />
+          <FacebookLink className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
         </div>
       </section>
 
