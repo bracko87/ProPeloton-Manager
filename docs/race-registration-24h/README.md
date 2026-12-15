@@ -1,6 +1,6 @@
 # Race registration 30/21/14/1 and editable Race Plans
 
-Status: implementation candidate committed on isolated GitHub branch; 21 policy JS checks, 12 read-only SQL arithmetic checks, 72 localized notification presentation cases, 3 timestamp/marker checks, 14 quote-window checks and 8 calendar-status checks passed. Six previous GitHub workflows passed at commit 37b9bba; latest SQL candidate changes require isolated execution. No production writes or deployment.
+Status: development candidate; disposable PostgreSQL integration, physical offline engine handoff and real price quotation regression passed through commit 8c2c34c. Full-schema rehearsal and official worker persistence remain release gates. No production writes or deployment.
 
 ## Approved policy (supersedes 60/7/1 draft)
 
@@ -64,3 +64,18 @@ GitHub Actions run 49510188307 succeeded at commit 620ff7e4d1dbc7c1c9eaa5ec48d9b
 ## Race engine handoff integration — 15 December 2026
 
 GitHub Actions run 49510904332 completed successfully at commit ca0c461a685e3f2761f70c623e6a2469cb4c70fe. Nine engine-facing SQL assertions and one full offline TypeScript simulation passed. The fixture exported five teams and ten actual finalized synthetic rider rows into the production input adapter, simulated a 120 km road stage, and validated the complete sporting finish, ten stage-result rows and production output manifest. The engine physics were unchanged. Added pending-human-plan safeguards to readiness/self-heal/consistency/captain repair and canonical participating-squad linkage in rider inputs for opted-in races. All 24 candidate baseline fingerprints matched live catalog definitions in a read-only check. The existing engine regression job also passed. Synthetic route, quote, eligibility and command fixtures are not a full-schema or official production-persistence rehearsal. Full real quotation, complete candidate installation on an isolated schema, live worker orchestration/official persistence compatibility and controlled release approval remain required. No live database changes or deployment.
+
+## Real quotation and full-schema rehearsal — 15 December 2026
+
+GitHub Actions run 49511397691 succeeded at commit 8c2c34c3057b5097856f05d57783488e00029400. All 11 new actual-quote assertions passed. The fixture uses the real legacy quote and revised quote core, actual central team trip estimator, country distance/route multipliers, vehicle availability and freight price functions, plus a captured non-user catalog. Six destinations had identical component breakdowns between versions (DE 2735, FR 3086, RS 3244, US 6131, AU 9405, XX fallback 3950). Actual manager quotation fails at and after lock; trusted scheduler quotation succeeds after midnight before Stage 1 with unchanged cash cost. Bonus/fatigue decorations are stubs; all records are synthetic. Earlier scheduler and offline simulation tests passed again in this run. GitHub reports PR #330 mergeable, but it remains a draft.
+
+The full schema cannot be reconstructed from the synthetic fixtures or migration names. Supabase list_branches currently returns only main. A paid development branch was previously blocked by the cost approval requirement; no resource was created. Do not use the live project for rehearsal, even in a rollback transaction.
+
+For a no-cost local rehearsal, restore a sanitized current schema-only snapshot of the game into a disposable local PostgreSQL 17 database named registration_v2_rehearsal, with required Supabase roles, auth schema and extensions. Do not copy real user rows or credentials; do not enable external workers, network hooks, or cron jobs. Ensure the source fingerprint baseline matches all candidate guards. With local psql available, run from the checked-out feature branch in Windows CMD:
+
+```cmd
+set REGISTRATION_V2_LOCAL_REHEARSAL=YES
+node docs/race-registration-24h/rehearse-full-schema.mjs
+```
+
+The script explicitly connects to loopback and the dedicated rehearsal database, checks schema completeness and PostgreSQL version, composes the eight candidate files into one transaction, checks that rollout is OFF, and rolls everything back by default. It is prepared but not yet executed against the full schema. If that first installation rehearsal succeeds, an explicit REGISTRATION_V2_KEEP_LOCAL_INSTALL=YES on a fresh isolated database retains the local installation (still disabled). Then load sanitized synthetic scenario data into the full schema, validate full RLS/ACL, reschedule and season rollover, existing notification and worker orchestration, latest valid edits, official persistence and transition dry-run; obtain owner release approval before any production install. Do not treat successful synthetic CI or mergeability as release authorization.
