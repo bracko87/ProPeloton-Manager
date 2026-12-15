@@ -19939,7 +19939,7 @@ export default function RaceDetailPage({
     return () => { disposed = true; window.clearInterval(timer) }
   }, [raceId, isRegistrationV2])
   const cancellationStatus = effectiveTeamEntryStatus?.toLowerCase() ?? ''
-  const cancellationNow = registrationClock?.raceId === raceId ? registrationClock.gameAt : null
+  const cancellationNow = registrationClock && registrationClock.raceId === raceId ? registrationClock.gameAt : null
   const cancellationDeadline = parseRegistrationGameTime(
     cancellationStatus === 'accepted' ? cancellationTimeline?.rider_lock_game_at : cancellationTimeline?.application_close_game_at
   )
