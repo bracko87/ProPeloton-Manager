@@ -150,6 +150,11 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-quote.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-pricing-schema.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-pricing.sql
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Verify exact deployed worker adapter and engine source pins
+        run: deno run --no-check --allow-import=raw.githubusercontent.com --allow-read=/tmp/registration-v2-engine-input.json --allow-write=/tmp/registration-v2-worker-output.json docs/race-registration-24h/fixture-deployed-worker.ts
       - name: Verify actual hidden submission and official result publication with simulated roster
         working-directory: docs/race-registration-24h
         run: |
