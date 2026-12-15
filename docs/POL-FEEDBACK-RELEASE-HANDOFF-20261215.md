@@ -1,0 +1,66 @@
+# ProPeloton Manager — POL feedback release handoff
+Date: 15/12/2026. **Draft / production release not authorized.**
+
+## Scope and evidence
+- Candidate: `test/pol-feedback-combined-20261215`; record the exact approved HEAD before release. Main/rollback baseline inspected: `40ca4370b570896c79c5eb2b5fc8505c34de1cc2`.
+- POL-005 persistent clock/footer; POL-010 crossing order in all seven engine lanes; safe-resume compression preservation; authoritative replay entitlement UI. No database migration or historical results update is included.
+- Combined regression at `2914566895288e069430be6baba15b299e88ea5a`: https://github.com/bracko87/ProPeloton-Manager/actions/runs/49500785695. Original 551/559, candidate 555/563, same eight inherited failures, no newly failing test names. 7/7 lanes, 28/28 selectors, 4/4 complete mocked worker submissions, 14/14 React DOM replay scenarios. Build passed.
+- Deno 2.9.9: https://github.com/bracko87/ProPeloton-Manager/actions/runs/49502475044. 5/5 synthetic race scenarios including incident-enabled and sharded checkpoint recovery. Peak standalone process RSS 396 MiB, heap 94 MiB; these are not hosted per-isolate limits.
+- Self-hosted Edge resource check is an additional gate, not a hosted test: inspect latest result before release. Actual hosted Supabase RPC persistence, resource limits, network bundling and signed-in UI playback remain unverified.
+- No separate staging project or Supabase preview branch was available on inspection. Creating one could incur cost and must not be done without approval; use synthetic data, not a production copy.
+
+## Rollback source (verified read-only)
+Live entrypoint source text matches main baseline (line endings normalized) on 15/12/2026:
+
+| Slug | Live version | Baseline blob SHA | Hosted bundle SHA-256 |
+|---|---:|---|---|
+| universal-race-stage-safe-resume | 82 | 9e277555393e7f9ffd1376c46eef8df2e96a605f | 1805c624535257a91c7a77b9cc012b554fe4e0922b4b5bb355f0d42b7c872894 |
+| universal-race-stage-runner | 54 | 9d18632d6570b3081fa9bb0db94b6bdd1d1d7167 | 82beab4bbb81737ed645c69085fbaa14a286deeb8e4db80d213d170319de15a9 |
+| universal-race-stage-pass2-resume | 72 | a9c66cb6c515a7b16cde054559c87d95d3db5497 | c475085da710e422c6c3d8be09754ea1bc0efdd6fed441b2cd0b58a44594c084 |
+
+All three existing functions have gateway JWT verification disabled and perform their own authorization; preserve existing authorization/config, do not expose secrets. Runner also has an empty import map (`{"imports":{}}`). No production credentials are included here. Before release, download fresh exact sources/settings and record previous successful Netlify deployment ID. The live versions may change; a mismatch is a STOP gate requiring a new comparison.
+
+## Preflight — read-only
+Re-run immediately before approval and again immediately before switching workers. The prior check found Aotearoa Cycling Classic stage 2 calculated_hidden, running simulation with complete output snapshot. Game clock at 08:57 UTC was 11/01/2000 05:42; scheduled stage start 08:00 game time. Do not recalculate or edit that stage. Wait for normal publication and a quiet interval.
+
+```sql
+select now() as checked_at, public.get_current_game_timestamp() as game_clock;
+select status, count(*) from public.race_stage_safe_calculation_v1 group by status;
+select r.name, rs.stage_number, run.status, s.last_status,
+       (run.result_summary_json ? 'output_snapshot') as calculated_output
+from public.race_stage_simulation_runs run
+join public.races r on r.id=run.race_id
+join public.race_stages rs on rs.id=run.stage_id
+left join public.race_stage_automation_state s on s.stage_id=run.stage_id
+where run.status='running';
+select last_status, count(*) from public.race_stage_automation_state group by last_status;
+select jobid,jobname,schedule,active from cron.job
+where jobname ilike '%race%' order by jobname;
+select active_engine,typescript_execution_enabled,typescript_lifecycle_enabled,
+       legacy_execution_enabled,typescript_calculation_lead_hours,
+       typescript_replay_duration_real_seconds
+from public.race_engine_runtime_control_v1 where singleton_id;
+```
+
+STOP if any pending/running safe job, unfinished direct/pass2 job, active lease, live replay, pending result publication, or imminent calculation. Check current due-stage horizon (production calculation lead 5 game hours) and scheduler triggers. Several worker/guard cron jobs run every minute, so a one-time empty queue check alone is not a mutual-exclusion guarantee. Obtain an explicitly approved coordinated claim freeze or a verified quiet maintenance window before deploying any worker. Do not change runtime flags or cron settings merely on the basis of this document. The general new-calculation claim checks execution/lifecycle flags but the safe-resume claim does not; a blanket execution flag is not a proven freeze of every path. Preserve publication/recovery, record all pre-release states, and avoid disabling unrelated jobs.
+
+## Coordinated release procedure — not executed
+1. Confirm all required CI gates, review the eight inherited test failures, and either pass a hosted staging acceptance test or obtain a documented owner decision to accept the residual risk with a staged production smoke check. Verify the approved exact candidate commit and no main drift.
+2. Confirm Netlify automatic builds are locked/paused or otherwise independently controlled before any main merge. Existing Netlify workflow is linked to main; actual auto-build setting was not inspected. Record the previous published deploy.
+3. Main has an automatic push-triggered single-safe-resume deployment workflow. The candidate changes it to manual main-only dispatch with explicit confirmation; verify that guard is present and effective before merging. Do not dispatch the legacy single-worker workflow for this three-worker release. Do not merge while production is on hold.
+4. Confirm no active work and enforce the approved admission freeze/maintenance window. Preserve existing job rows, source pins, result snapshots, and authorization. Record live worker versions and read-only state again.
+5. Under explicit approval, use the reviewed exact commit to deploy the three named worker functions in a coordinated window. Verify each deployed source and configuration before lifting the freeze. Never run a broad deploy of all functions or a database schema push. New and historical pins are not interchangeable. Do not allow direct worker jobs to span the cutover.
+6. Verify a new real stage from its normal scheduler lifecycle: correct pinned engine, calculation through hidden output, replay at the game start, correct physical crossing order, conserved awards, official ledger matches replay, no duplicate publication, no resource-limit errors or retry loop. Test a non-Premium participant's own replay and unrelated race access without purchasing anything. If frontend deployment is needed for UI testing, use the approved Netlify deployment and verify exact commit and status.
+7. Deploy frontend only via the owner-approved Netlify procedure, exactly once. Confirm persistent footer at desktop/mobile scroll bottom, replay access, and normal existing game functionality.
+8. Compare pre/post official stage counts and state; monitor subsequent flat and mountain race lifecycle. Keep historical Guanacaste Stage 2 unchanged unless separately approved.
+
+## Abort/rollback
+- Stop on source/config mismatch, unexpected main change, active/in-flight work, any new regression, resource error, lost official/replay alignment, duplicate publication, wrong entitlement, or incomplete deployment.
+- Keep scheduling freeze until all three workers are consistent. If no candidate jobs started, restore exact baseline function sources/settings recorded above; verify all three actual versions/source hashes. Restore only the previous Netlify deployment if frontend was released. Avoid destructive database rollback.
+- If a candidate checkpoint already exists, old workers may not recognize the new pins. Do NOT downgrade them while such jobs are active. Preserve the checkpoint, drain or explicitly recover under the candidate-compatible worker, then restore baseline only after an approved plan. If results have been published, do not delete/recalculate them as a rollback mechanism.
+- Release only after worker consistency, restored scheduler states, and correct lifecycle have been verified.
+
+## Owner decisions still required
+- Hosted staging test (new separate environment / possible cost) or explicitly accept remaining hosted risk.
+- Approve maintenance window and exact deployment only after gates pass.
+- Historical correction is not part of this release.
