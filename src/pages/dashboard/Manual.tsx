@@ -244,9 +244,9 @@ const manualSections: ManualSection[] = [
     "overview": "Overview is the place to see what has changed at your club since your last visit. You do not need to visit every menu every day. Start with the items that need your attention, then work on your longer-term plans.",
     "details": [
       "Read Club Status & Team Copilot. The Team Copilot shows core reminders, such as a rider who is unwell, an expiring contract, a race or equipment issue, or low morale. Open the related page to see the full information. An all-clear message means no current reminder was found, not that every future race plan is complete.",
-      "Check your next commitment. Upcoming Schedule includes accepted races, deadlines and other club milestones. Next Team Race shows the next submitted race plan that has not started yet. If it is empty, check Race Preparation for accepted races that still need a plan.",
+      "Check Upcoming Schedule for your next commitment, then open Race Preparation to deal with anything that needs a lineup or Stage Plan. The race information guide explains the difference between Upcoming Schedule and Next Team Race.",
       "Check unread Notifications and Inbox messages. Notifications include game events and warnings, while Inbox is where you read conversations. Deal with deadlines and rider availability before optional purchases.",
-      "Look at your team's recent results. Last Team Race shows the latest completed full race involving your First Team or Developing Team. If the same riders are racing again soon, use Squad and Training to decide whether to rest them or change the selection.",
+      "Review Last Team Race before planning your next lineup. If the same riders are racing again soon, use Squad and Training to decide whether to rest them or change the selection.",
       "Check your finances before committing to a new expense. Finance Health shows how your operating income compares with expenses, not just how much money is in the account. Open Finance if the balance is falling or a large payment is approaching.",
       "Finally, review any ongoing work under Active Operations. For example, if you are waiting for an item to be repaired or a club activity to finish, check the relevant page rather than starting the same work again."
     ],
@@ -1158,7 +1158,7 @@ const manualSections: ManualSection[] = [
       "Last Team Race refers to the latest finished full race involving your club. A stage of an ongoing tour is not necessarily the latest completed full race. Open the race to review the available results and classifications.",
       "Upcoming Schedule lists the next five accepted races, deadlines and club milestones within the overview window. It can include camps and infrastructure events. For a longer planning horizon, use Calendar.",
       "This Day Races lists events taking place on the current game date, including races your own team has not entered. Use the listed time and race link to follow a competition.",
-      "Club Status & Team Copilot also includes recent race results where available. In a stage race, a stage winner and the general classification leader can be different riders. Check the full race results if you want to understand the difference.",
+      "In a stage race, the rider who wins today's stage is not necessarily the leader of the general classification (GC). The stage result covers that day's racing; GC covers the overall competition. Open the full race results to see both.",
       "News Board contains in-game events, team news and world-peloton news. Select a row to read more or follow its related link. Cycling World News is a separate panel for real professional cycling headlines; those stories do not change your club's game results or schedule."
     ],
     "tips": [
