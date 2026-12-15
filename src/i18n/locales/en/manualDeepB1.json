@@ -233,24 +233,25 @@
       ]
     },
     "replayResultsDeep": {
-      "title": "Replay, Results and Commentary",
-      "subtitle": "How to understand what happened in a stage.",
-      "overview": "Replay and commentary explain race dynamics beyond the final result table.",
-      "facts": [
-        "Replay speeds",
-        "1x, 2x, 4x, 8x",
-        "Frame limit",
-        "Up to 50000 rows loaded in current code"
-      ],
+      "title": "Race Results, Classifications and Replays",
+      "subtitle": "Read the official result and learn from what happened.",
+      "overview": "Race Detail presents stage results, available classification snapshots and replay information. A replay explains the stored official calculation; it is not a second race.",
       "details": [
-        "Replay frames show groups, gaps, riders, teams, speed and kilometer markers.",
-        "Live state controls whether results are visible and whether replay speed is locked.",
-        "Standing rows can show leader badges and group position.",
-        "Commentary/report events describe attacks, sprints, climbs, incidents and decisive moments.",
-        "Results show stage rank, time, gap, points, bonus/penalty seconds and status."
+        "Open Race Detail, choose the correct stage and inspect its Results. A stage result describes that day's finish, while cumulative classifications describe the race up to the selected stage where standings are available.",
+        "Read elapsed times and gaps relative to the relevant leader. Riders may share an official group time; finishing position and time gap are not identical measures. Use the published result rather than estimating time from replay animation.",
+        "General Classification (GC) ranks eligible riders by cumulative official time, including applicable adjustments such as time bonuses when the race uses them. A stage winner is not necessarily the GC leader.",
+        "Points classification accumulates the applicable sprint and finish points under the event's scoring rules. A rider can collect useful points without winning a stage.",
+        "Mountain classification accumulates KOM points at designated climbs under the race's rules. Check actual point results and crossing order; riders already ahead can take points before the peloton arrives. The reviewed point-command limitations are explained in the tactics chapter.",
+        "Young classification compares eligible young riders according to the event's rules. Team classification compares eligible teams using the event's team scoring rules. Do not assume every race offers all five classifications.",
+        "Distinguish finished riders from DNS, DNF and other recorded non-finishing statuses. Check the full standings and any recorded reason before judging a missing rider's result.",
+        "Replay availability depends on stage state and access. The reviewed interface allows participating teams to view their own race replay independently of Premium; Premium or a coin unlock may provide access to other world races. Wait for the replay to become available and check the displayed access offer before paying.",
+        "Use the replay timeline, group positions, time gaps and commentary to see where an attack, chase, climb, mechanical incident or other event changed the race. Replay checkpoints summarize the official calculation, not every moment of a rider's movement.",
+        "If a replay is unavailable or appears inconsistent with the official result, note the race, stage and displayed message. A weather-cancelled stage may have no replay or result. Do not purchase access again just to troubleshoot a missing replay.",
+        "After a multi-day stage, review the cumulative standings and squad condition before editing the next unlocked Stage Plan. Protect a valuable GC position, adjust point objectives or give tired helpers a less demanding job as appropriate."
       ],
-      "tips": [
-        "Use replay to diagnose tactics and rider performance."
+      "links": [
+        "Race Preparation",
+        "Calendar"
       ]
     },
     "racePlanDeep": {

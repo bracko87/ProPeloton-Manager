@@ -2370,36 +2370,31 @@
     },
     "replay-results-deep": {
       "category": "Calendar and Races",
-      "title": "Replay, Commentary, Results and Classifications",
-      "subtitle": "How to understand what happened after the engine calculates the stage.",
-      "overview": "The replay is a presentation of the same official simulation result. Results and replay should stay synchronized so the player sees one consistent outcome.",
+      "title": "Race Results, Classifications and Replays",
+      "subtitle": "Read the official result and learn from what happened.",
+      "overview": "Race Detail presents stage results, available classification snapshots and replay information. A replay explains the stored official calculation; it is not a second race.",
       "details": [
-        "The game should not calculate a different replay result from the official result. Replay is read-only presentation of the stored outcome.",
-        "Groups and time gaps show how the race split and where riders lost or gained time.",
-        "Commentary describes important attacks, breakaways, chases, climbs, sprints and finish events.",
-        "Stage result is only one part of a stage race. GC, points, mountain, young and team classifications can change after every stage.",
-        "A rider can have a poor stage position but still achieve a tactical objective such as points, KOM points or protecting a leader.",
-        "Use replay/results as feedback for future tactics rather than changing the already finalized stage.",
-        "Crashes, fatigue and health outcomes shown by the official replay are part of the same stage calculation. When the stage is finalized, persistent consequences such as injuries, not-fully-fit status and post-stage fatigue carry into the real squad state.",
-        "A replay does not create a second result after the fact; it explains the race that was already calculated."
+        "Open Race Detail, choose the correct stage and inspect its Results. A stage result describes that day's finish, while cumulative classifications describe the race up to the selected stage where standings are available.",
+        "Read elapsed times and gaps relative to the relevant leader. Riders may share an official group time; finishing position and time gap are not identical measures. Use the published result rather than estimating time from replay animation.",
+        "General Classification (GC) ranks eligible riders by cumulative official time, including applicable adjustments such as time bonuses when the race uses them. A stage winner is not necessarily the GC leader.",
+        "Points classification accumulates the applicable sprint and finish points under the event's scoring rules. A rider can collect useful points without winning a stage.",
+        "Mountain classification accumulates KOM points at designated climbs under the race's rules. Check actual point results and crossing order; riders already ahead can take points before the peloton arrives. The reviewed point-command limitations are explained in the tactics chapter.",
+        "Young classification compares eligible young riders according to the event's rules. Team classification compares eligible teams using the event's team scoring rules. Do not assume every race offers all five classifications.",
+        "Distinguish finished riders from DNS, DNF and other recorded non-finishing statuses. Check the full standings and any recorded reason before judging a missing rider's result.",
+        "Replay availability depends on stage state and access. The reviewed interface allows participating teams to view their own race replay independently of Premium; Premium or a coin unlock may provide access to other world races. Wait for the replay to become available and check the displayed access offer before paying.",
+        "Use the replay timeline, group positions, time gaps and commentary to see where an attack, chase, climb, mechanical incident or other event changed the race. Replay checkpoints summarize the official calculation, not every moment of a rider's movement.",
+        "If a replay is unavailable or appears inconsistent with the official result, note the race, stage and displayed message. A weather-cancelled stage may have no replay or result. Do not purchase access again just to troubleshoot a missing replay.",
+        "After a multi-day stage, review the cumulative standings and squad condition before editing the next unlocked Stage Plan. Protect a valuable GC position, adjust point objectives or give tired helpers a less demanding job as appropriate."
       ],
-      "facts": [
+      "relatedLinks": [
         {
-          "label": "Result source",
-          "value": "One official race-engine calculation"
+          "label": "Race Preparation",
+          "to": "/dashboard/race-preparation"
         },
         {
-          "label": "Replay purpose",
-          "value": "Visual timeline / checkpoints of the same calculation"
-        },
-        {
-          "label": "Post-stage data",
-          "value": "Stage result, GC/classifications, gaps, points and commentary"
+          "label": "Calendar",
+          "to": "/dashboard/calendar"
         }
-      ],
-      "tips": [
-        "Review where the team lost time before changing the next Stage Plan.",
-        "Check classifications after every important stage."
       ]
     },
     "race-plan-deep": {
@@ -3205,20 +3200,34 @@
     "faq-rider-underperformed": {
       "category": "FAQ",
       "title": "Why Did My Strong Rider Underperform?",
-      "subtitle": "Work out whether the result came from selection, preparation or the race itself.",
-      "overview": "A high Overall is not a promise of victory. Start by asking what the rider was expected to do and whether the race suited that job.",
+      "subtitle": "Diagnose the result before changing your squad.",
+      "overview": "Judge the rider against the assigned job and the circumstances of the race, not only their Overall or finishing position.",
       "details": [
-        "Check the route against the rider's attributes. A strong sprinter may lose contact on a mountain stage before a finish is even possible. A climber may reach a flat finish with the front group but lack the final speed of specialist sprinters.",
-        "Check the condition at the start of the race, if known. Fatigue, morale, health and sharpness can help explain why a rider did not perform as expected. Do not use the post-race fatigue score as if it were the starting value.",
-        "Read the assigned Stage Plan. A Helper / Domestique may have spent effort protecting a teammate, while a Breakaway Chaser may have worked to reduce a gap. Judge these riders against their duties rather than expecting everyone to finish at the front.",
-        "Check the equipment, supplies and support used for the stage. Review the available results or replay for groups, gaps, incidents and the timing of attacks. A final ranking alone does not explain where a rider lost time.",
-        "Look for a pattern over several comparable races before making a transfer or major training change. A single disappointing result may reflect the specific course, opposition or race events rather than a weakness in the squad."
+        "Check the route against the rider's specialist attributes. A strong sprinter may lose contact on a mountain stage, while a climber may lack the final speed needed on a flat finish.",
+        "Check pre-race condition if recorded: fatigue, health, morale and sharpness. Post-race fatigue is not the same as starting fatigue.",
+        "Review the saved Stage Plan. A domestique may have spent energy protecting a leader, a chaser may have closed gaps and a breakaway rider may have pursued points. A poor individual finish can still accompany a successful team objective.",
+        "Inspect the equipment, supplies and support used. Missing or unsuitable resources can contribute to inefficiency, but they are not the only explanation for a poor result.",
+        "Use available replay and official results to identify when contact was lost, whether a move was caught, or whether an incident occurred. Check DNS or DNF reasons when shown.",
+        "For example, if a sprinter repeatedly reaches the finish with little energy, consider reducing early work and improving support before replacing the rider. If a GC leader loses time on climbs, review climbing ability, fatigue and protection.",
+        "Look for patterns across comparable races before making expensive transfers or training changes. Report reproducible discrepancies between official results, point records and replay rather than assuming a surprising result is automatically a bug."
       ],
       "relatedLinks": [
-        "Rider attributes",
-        "Condition and selection",
-        "Stage roles",
-        "Race results and replay"
+        {
+          "label": "Rider attributes",
+          "to": "/dashboard/manual?section=rider-skills-deep"
+        },
+        {
+          "label": "Condition and selection",
+          "to": "/dashboard/manual?section=rider-profile-skills"
+        },
+        {
+          "label": "Stage roles",
+          "to": "/dashboard/manual?section=stage-roles-deep"
+        },
+        {
+          "label": "Race results and replay",
+          "to": "/dashboard/manual?section=replay-results-deep"
+        }
       ]
     },
     "faq-money": {
@@ -3329,34 +3338,20 @@
     },
     "race-engine-basics": {
       "category": "Calendar and Races",
-      "title": "How Race Results Are Decided",
-      "subtitle": "What the race engine considers without exposing internal formulas.",
-      "overview": "There is no single number that guarantees victory. The official race calculation combines rider quality, route fit, current condition, preparation, tactics and what happens dynamically during the stage.",
-      "facts": [
-        {
-          "label": "Rider factors",
-          "value": "Skills, role, fatigue, race sharpness, health, morale and remaining energy"
-        },
-        {
-          "label": "Preparation factors",
-          "value": "Stage tactics, equipment, supplies, staff and race-support assets"
-        },
-        {
-          "label": "Race factors",
-          "value": "Terrain, weather, groups, attacks, chasing, breakaways, incidents and finish type"
-        }
-      ],
+      "title": "How the Race Engine Decides Results",
+      "subtitle": "Understand performance, race groups, energy and incidents.",
+      "overview": "A result reflects the interaction of rider ability, condition, preparation, tactics and the events of the race. No single rating or command guarantees victory.",
       "details": [
-        "The strongest overall rider is not automatically the winner. Specialist skills matter differently on flat, hilly, mountain, cobbled and time-trial stages.",
-        "Fatigue, health, race sharpness and energy can make two riders with similar skills perform very differently on the day.",
-        "Your Stage Plan influences how riders spend energy and react to the race. Roles and tactics can protect a leader, support a sprint, chase, attack or target a breakaway.",
-        "Equipment, supplies, staff and selected support assets can improve preparation, reliability, recovery or efficiency when they are available and used.",
-        "The race itself remains dynamic. Breakaways can succeed or be caught, chase resources can be spent, groups can split, and crashes or mechanical incidents can change the outcome.",
-        "The replay and official result come from the same calculation, so what you see in the replay explains the stored result rather than generating a new one."
-      ],
-      "tips": [
-        "Choose riders for the route, not only by overall rating.",
-        "Arrive at important races with manageable fatigue and complete Stage Plans."
+        "Route suitability matters more than a single Overall rating. Compare sprint, climbing, time-trial and endurance skills with the actual route and finish, not just the headline race category.",
+        "Fatigue represents accumulated workload before and after a race; remaining energy or stamina represents the rider's ability to sustain effort during the stage. They are related but are not interchangeable. Health, morale and sharpness also influence readiness.",
+        "Riding in a sheltered group can save energy compared with doing exposed work. Attacking, chasing and setting a hard pace can consume resources needed later. A strong rider who spends too much early may be unable to respond at the finish.",
+        "The peloton is the main group. A breakaway is a smaller group ahead; chase groups may form between the two, and dropped groups can lose contact behind. A breakaway's survival depends on the riders, terrain, gap, cooperation and pursuit, rather than a guaranteed success from selecting Attack.",
+        "Climbs and hard efforts can split groups. A rider who loses contact may have to work to return; conserving energy before decisive terrain can help avoid this situation.",
+        "Equipment, supplies, staff and support vehicles can help performance, efficiency, recovery or reliability through different channels. They cannot compensate for every tactical or fitness disadvantage.",
+        "Crashes and mechanical incidents can cost time, disrupt a group or prevent a rider from finishing. Medical and technical support can reduce certain risks or consequences, but cannot eliminate incidents.",
+        "DNS means Did Not Start; DNF means Did Not Finish. Neither is a normal finishing position. Check the recorded reason when available rather than assuming every missing rider crashed.",
+        "After a stage, persistent fatigue and health consequences can carry into the squad and affect subsequent stages. Check current condition before the next preparation decision; do not assume every overnight recovery is complete.",
+        "The current manual describes pre-race Stage Plans and stored official race calculations. It does not promise that changing commands while watching a replay alters the official result."
       ],
       "relatedLinks": [
         {

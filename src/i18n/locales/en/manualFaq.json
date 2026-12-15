@@ -31,20 +31,23 @@
       ]
     },
     "riderUnderperformed": {
-      "title": "FAQ: Why did my rider underperform?",
-      "subtitle": "Performance has many causes.",
-      "overview": "A strong rider can perform badly if the role, stage, condition, tactics or support were wrong.",
+      "title": "Why Did My Strong Rider Underperform?",
+      "subtitle": "Diagnose the result before changing your squad.",
+      "overview": "Judge the rider against the assigned job and the circumstances of the race, not only their Overall or finishing position.",
       "details": [
-        "Check if the rider skills matched the terrain.",
-        "Check fatigue and availability.",
-        "Check morale and race sharpness.",
-        "Check stage role and tactics.",
-        "Check equipment and supplies.",
-        "Check weather and incidents.",
-        "Check staff/assets support."
+        "Check the route against the rider's specialist attributes. A strong sprinter may lose contact on a mountain stage, while a climber may lack the final speed needed on a flat finish.",
+        "Check pre-race condition if recorded: fatigue, health, morale and sharpness. Post-race fatigue is not the same as starting fatigue.",
+        "Review the saved Stage Plan. A domestique may have spent energy protecting a leader, a chaser may have closed gaps and a breakaway rider may have pursued points. A poor individual finish can still accompany a successful team objective.",
+        "Inspect the equipment, supplies and support used. Missing or unsuitable resources can contribute to inefficiency, but they are not the only explanation for a poor result.",
+        "Use available replay and official results to identify when contact was lost, whether a move was caught, or whether an incident occurred. Check DNS or DNF reasons when shown.",
+        "For example, if a sprinter repeatedly reaches the finish with little energy, consider reducing early work and improving support before replacing the rider. If a GC leader loses time on climbs, review climbing ability, fatigue and protection.",
+        "Look for patterns across comparable races before making expensive transfers or training changes. Report reproducible discrepancies between official results, point records and replay rather than assuming a surprising result is automatically a bug."
       ],
-      "tips": [
-        "Use replay and commentary to learn."
+      "links": [
+        "Rider attributes",
+        "Condition and selection",
+        "Stage roles",
+        "Race results and replay"
       ]
     },
     "money": {
