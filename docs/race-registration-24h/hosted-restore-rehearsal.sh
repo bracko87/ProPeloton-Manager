@@ -23,11 +23,56 @@ echo 'PASS: disposable scheduler is disabled.'
 # PostgreSQL may omit CREATE SCHEMA public from pg_dump because template0
 # provides it. Only remove the template's schema when the archive recreates it.
 if grep -Eq '^[0-9]+; [0-9]+ [0-9]+ SCHEMA - public ' "$tmp/toc"; then
-  docker exec "$name" psql -X -U postgres -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA IF EXISTS public CASCADE;' >"$tmp/bootstrap" 2>&1 || { echo 'Local schema bootstrap failed.'; exit 1; }
+  docker exec "$name" psql -X -U supabase_admin -d registration_v2_rehearsal -v ON_ERROR_STOP=1 -c 'DROP SCHEMA IF EXISTS public CASCADE;' >"$tmp/bootstrap" 2>&1 || { echo 'Local schema bootstrap failed.'; exit 1; }
 fi
-# Existing managed roles must come from the matching image. No production passwords
-# or global role dump. Any missing custom roles or incompatible ACLs must fail closed.
-if ! docker exec "$name" pg_restore -U postgres -d registration_v2_rehearsal --schema-only --exit-on-error --no-publications --no-subscriptions /tmp/registration-schema.dump >"$tmp/restore" 2>&1; then
+# Existing managed roles and non-login placeholders were verified in preflight.
+# Restore with the disposable image's superuser so the original ownership and
+# grants survive. Candidate SQL still runs with production's postgres role.
+# Never use --no-owner or --no-acl: that would invalidate permission checks.
+safe_diagnostics() {
+  python3 - "$1" <<'PY'
+import re, sys
+from pathlib import Path
+lines = Path(sys.argv[1]).read_text(errors="replace").splitlines()
+# Only output fixed diagnostic categories and numeric TOC/line IDs.
+# Raw messages, object names, SQL statements and hints can contain secrets.
+categories = [
+    ("missing_role", r'role .* does not exist'),
+    ("role_membership", r'must be member of role|must be able to SET ROLE|permission denied to set role'),
+    ("missing_extension", r'extension .* is not available|extension .* has no installation script|could not access file'),
+    ("extension_permission", r'must be superuser to create|permission denied to create extension'),
+    ("existing_object", r'already exists|duplicate key'),
+    ("permission_denied", r'permission denied|must be owner|not owner|must be superuser'),
+    ("missing_schema", r'schema .* does not exist'),
+    ("missing_relation", r'relation .* does not exist'),
+    ("missing_function", r'function .* does not exist'),
+    ("missing_type", r'type .* does not exist'),
+    ("missing_column", r'column .* does not exist'),
+    ("dependency", r'depends on|dependent objects|cannot drop'),
+    ("unsupported_parameter", r'unrecognized configuration parameter|invalid value for parameter'),
+    ("baseline_guard", r'baseline changed|baseline mismatch|fingerprint|baseline definition|baseline guard'),
+    ("scheduler_guard", r'scheduler baseline changed|scheduler configuration|rollout must remain disabled'),
+    ("syntax", r'syntax error|unterminated|invalid input syntax'),
+    ("connection", r'connection .* failed|could not connect|server closed the connection'),
+]
+errors = [l for l in lines if re.search(r'\b(ERROR|FATAL):', l, re.I)]
+if errors:
+    error = errors[0]
+    kind = next((name for name, pattern in categories if re.search(pattern, error, re.I)), "unclassified")
+    print("Safe diagnostic category:", kind)
+    source = re.search(r'psql:[^:]*:(\d+):', error)
+    if source: print("SQL line:", int(source.group(1)))
+else:
+    print("Safe diagnostic category: no SQL error line available")
+for line in lines:
+    toc = re.search(r'from TOC entry (\d+);', line, re.I)
+    if toc:
+        print("Restore TOC entry:", int(toc.group(1)))
+        break
+PY
+}
+if ! docker exec "$name" pg_restore -U supabase_admin -d registration_v2_rehearsal --schema-only --single-transaction --exit-on-error --no-publications --no-subscriptions /tmp/registration-schema.dump >"$tmp/restore" 2>&1; then
+  safe_diagnostics "$tmp/restore"
   echo 'Full-schema restore failed. Raw SQL diagnostics suppressed because this repository is public.' >&2
   exit 1
 fi
@@ -44,6 +89,7 @@ chmod 700 "$tmp/bin/psql"
 if ! PATH="$tmp/bin:$PATH" REGISTRATION_V2_LOCAL_REHEARSAL=YES \
   node docs/race-registration-24h/rehearse-full-schema.mjs >"$tmp/rehearsal" 2>&1; then
   grep -E '^Rehearsing runtime-[a-z-]+-candidate.sql$' "$tmp/rehearsal" || true
+  safe_diagnostics "$tmp/rehearsal"
   echo 'Full-schema candidate rehearsal failed. Raw SQL diagnostics suppressed in public CI.' >&2
   exit 1
 fi
