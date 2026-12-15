@@ -12,6 +12,7 @@
 
 // Phase 9 remains engine-owned: this page consumes the completed deterministic
 // result, exposes its verification report, and never recalculates modifiers.
+import RaceRegistrationTimelineV2, { readRegistrationTimelineV2 } from './race-preparation/RaceRegistrationTimelineV2'
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -283,6 +284,7 @@ type RaceDetailResponse = {
 
 type RaceEntryRulesRow = Pick<
   RaceRewardsEntryOverview,
+  | 'metadata'
   | 'applications_status'
   | 'applications_open_season_number'
   | 'applications_open_month_number'
@@ -3856,6 +3858,7 @@ function RaceLeadersCard({
 }
 
 type RaceRewardsEntryOverview = {
+  metadata?: JsonObject | null
   race_id?: string | null
   race_class_code?: string | null
   display_name?: string | null
@@ -4154,6 +4157,7 @@ function RaceEntryHeaderSummary({
     }
     return date === '—' ? date : `${date} · 00:00:00`
   }
+  const registrationTimeline = race && !isClubApplicationRestrictedRace(race) ? readRegistrationTimelineV2(entry?.metadata) : null
   const bottomRowItems = [
     {
       label: t('summary.applicationsOpen'),
@@ -4216,6 +4220,7 @@ function RaceEntryHeaderSummary({
         ))}
       </div>
 
+      {registrationTimeline ? <RaceRegistrationTimelineV2 timeline={registrationTimeline} /> : (
       <div className="flex flex-wrap gap-2">
         {(race && isClubApplicationRestrictedRace(race) ? bottomRowItems.slice(2) : bottomRowItems).map((item) => (
           <div
@@ -4227,6 +4232,7 @@ function RaceEntryHeaderSummary({
           </div>
         ))}
       </div>
+      )}
       {race && !isClubApplicationRestrictedRace(race) && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) ? (
         <p className="text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
       ) : null}
@@ -18619,6 +18625,7 @@ type ClubFamilyLookupRow = {
 
 
 const RACE_ENTRY_RULES_DETAIL_SELECT = `
+  metadata,
   applications_status,
   applications_open_season_number,
   applications_open_month_number,
