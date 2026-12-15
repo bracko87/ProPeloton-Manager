@@ -163,65 +163,57 @@
       ]
     },
     "seasonCalendarDeep": {
-      "title": "Season Calendar Details",
-      "subtitle": "Daily team activity planning.",
-      "overview": "Season Calendar shows the club’s daily activity and the wider season.",
-      "facts": [
-        "Filters",
-        "Races, Training Camps, Events, Holidays",
-        "Game month length",
-        "30 days in current UI grid"
-      ],
+      "title": "Season Calendar and Scheduling",
+      "subtitle": "Build a realistic programme around riders, staff and deadlines.",
+      "overview": "A good calendar gives riders time to recover and gives the manager time to prepare. Look ahead rather than reacting to the next race only.",
       "details": [
-        "Use it to see race days, camps and events.",
-        "Filters reduce clutter.",
-        "Calendar helps avoid overbooking riders and staff.",
-        "Training camp dates should be checked here.",
-        "Important race months can be planned in advance."
+        "Use the Season view to see races, training camps, events and holidays. Move between dates and months to inspect upcoming commitments.",
+        "Check the game clock before acting on a deadline. An in-game day may progress while you are offline; do not rely on the real-world calendar.",
+        "Consider the entire duration of a stage race, not just its start date. Leave enough time for travel, recovery and subsequent commitments where applicable.",
+        "Avoid assigning the same rider or essential employee to overlapping races or camps. Check actual availability when creating each Race Plan; a calendar entry alone does not reserve every resource.",
+        "Plan around your strongest riders. For example, give a tired climber time to recover before a mountain stage race rather than entering every event that opens.",
+        "Premium season planning tools can show accepted events, planning states and saved stage-plan progress. They help identify missing preparation but do not replace the required submissions.",
+        "Check finances before adding another race. Compare likely travel, staff, equipment and supplies costs against your available cash; prize money is not guaranteed."
       ],
-      "tips": [
-        "Use Season Calendar before booking camps."
+      "links": [
+        "Calendar",
+        "Race Preparation"
       ]
     },
     "raceCalendarDeep": {
-      "title": "Race Calendar Details",
-      "subtitle": "Race cards and application statuses.",
-      "overview": "Race Calendar lists all races and their application state.",
-      "facts": [
-        "Status values",
-        "not_open, open, closed, race_active, race_finished, cancelled"
-      ],
+      "title": "Race Applications and Team Selection",
+      "subtitle": "Understand eligibility, acceptance estimates and entry status.",
+      "overview": "An open application window is an opportunity to request entry, not a guarantee of acceptance. Read the actual race rules and review the outcome before committing resources.",
       "details": [
-        "Race cards can show category, country, host city, type, start/end date and team limits.",
-        "Applications are possible only while status is open.",
-        "Accepted teams count shows how full the race is.",
-        "Sponsor objectives can target specific races or categories.",
-        "Open Race sends users to the Race Detail page."
+        "Use Races to compare categories, countries, dates, race types, team limits and application statuses. Some events are watch-only for ordinary clubs.",
+        "Not open means the application window has not started. Open means applications may be possible subject to eligibility. Closed means normal new applications are no longer available. Active, finished and cancelled races do not accept ordinary new entries.",
+        "Open Race Detail and review eligibility, minimum and maximum riders per team, target and maximum teams and the applicable deadlines. Competition or division restrictions may prevent entry even when the window is open.",
+        "The application preview can display an estimated acceptance chance and competition pressure. Treat this as an estimate, not a confirmed place or a promise that applying earlier improves selection odds.",
+        "Confirm the application and check the resulting club entry status. A pending application still needs a selection decision; do not confuse it with acceptance.",
+        "Check the final team-list announcement and your notifications for the outcome. Rejection means you should look for another suitable event rather than assume that a team place is reserved.",
+        "If you change your plans, use the cancellation option only when available. Wait for confirmation and check the updated status. Review any displayed financial consequences before confirming; do not assume withdrawal is always free or that re-entry is guaranteed.",
+        "Once accepted, open Race Preparation and complete the required plan before the event-specific submission deadline. Do not wait until race morning."
       ],
-      "tips": [
-        "Apply only when the race suits your team."
+      "links": [
+        "Calendar",
+        "Race Preparation"
       ]
     },
     "raceDetailDeep": {
-      "title": "Race Detail Page",
-      "subtitle": "Race profile, stages, participants, results and replay.",
-      "overview": "Race Detail is the full race hub.",
-      "facts": [
-        "Info tabs",
-        "Participants, Results",
-        "Classifications",
-        "General, points, mountain, young, team"
-      ],
+      "title": "Race Detail — Rules, Participants and Route",
+      "subtitle": "Read the event information before applying or preparing.",
+      "overview": "Race Detail is the reference for an individual event. Its dates and entry limits are more useful than a generic assumption about how many days before a race registration closes.",
       "details": [
-        "Race overview includes dates, country, category, race type and status.",
-        "Entry rules show deadlines, team limits, rider limits and prize fund.",
-        "Stages show route, terrain, distance, weather, sprints and climbs.",
-        "Participants show team and rider snapshots.",
-        "Results and classifications become available according to race state.",
-        "Replay can show live or historical frames if access allows."
+        "Read the application window, team-list announcement and rider submission deadline as separate dates. Some events, particularly around the start of a season, can have different timing. Follow the actual event dates rather than applying a universal countdown.",
+        "Check the target and maximum team counts, rider limits, category and prize fund where displayed. The team participant list and the eventual rider start list are not the same thing.",
+        "Inspect every stage before choosing a squad. Distance, terrain, elevation, finish type, sprint and mountain points indicate which riders may be useful.",
+        "Weather and route information help with preparation; check updated conditions close to the race where available.",
+        "During or after the event, use the available live, replay, commentary and results views. Stage races can have General, Points, Mountain, Young and Team classifications depending on their rules.",
+        "Use the official results and classifications to review performance; an Overview notification is a summary rather than a replacement for the race record."
       ],
-      "tips": [
-        "Review race detail before preparing a team."
+      "links": [
+        "Calendar",
+        "Race Preparation"
       ]
     },
     "stageTerrainPoints": {

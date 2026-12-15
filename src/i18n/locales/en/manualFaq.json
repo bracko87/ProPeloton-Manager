@@ -1,19 +1,18 @@
 {
   "sections": {
     "applicationBlocked": {
-      "title": "FAQ: Why can’t I apply to a race?",
-      "subtitle": "Common application blockers.",
-      "overview": "A race application can be blocked by the race status, deadlines, capacity or eligibility.",
+      "title": "FAQ: Why can’t I apply for a race?",
+      "subtitle": "Check the application window, eligibility and existing entry.",
+      "overview": "A missing or disabled application action does not necessarily mean a technical problem.",
       "details": [
-        "Applications may not be open yet.",
-        "Applications may already be closed.",
-        "The race may be active, finished or cancelled.",
-        "The race may be full.",
-        "Your team may not match entry requirements.",
-        "You may already have an application/entry."
+        "Check the in-game date and the race's application status. A race can be scheduled in the future but already closed for applications.",
+        "Check your club's eligibility and the race category. National championships, World Road Championship events and national-association selections use separate pipelines and may be watch-only for your club.",
+        "Check whether the club has already applied or been accepted. Do not submit a second application while an existing entry is active.",
+        "An active, completed, archived or cancelled race is not open to ordinary new entries. If a previous application was withdrawn, reapplying still depends on the available action and server eligibility.",
+        "If the application preview or confirmation returns a restriction, read the message and resolve that condition. If the displayed dates and status appear inconsistent, report the race and game date rather than repeatedly submitting."
       ],
-      "tips": [
-        "Open Race Detail and check entry rules."
+      "links": [
+        "Calendar"
       ]
     },
     "acceptedNotReady": {

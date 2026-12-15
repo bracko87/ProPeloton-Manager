@@ -447,34 +447,21 @@
       ]
     },
     "calendarRaceDetail": {
-      "title": "Calendar, Race Applications and Race Detail",
-      "subtitle": "Find races, apply, inspect profiles and follow results.",
-      "overview": "Calendar shows the season and race opportunities. Race Detail shows the full profile, stages, participants, results, classifications and replay information for a race.",
-      "facts": [
-        "Calendar views",
-        "Season and Races",
-        "Season filters",
-        "Races, Training Camps, Events, Holidays",
-        "Race statuses",
-        "Not open, open, closed, race active, race finished, cancelled",
-        "Classifications",
-        "General, points, mountain, young, team"
-      ],
+      "title": "Calendar — Planning Your Racing Season",
+      "subtitle": "Find suitable races and manage each entry from application to start.",
+      "overview": "Use Season to plan your club's time and Races to find competitions. An application, an accepted entry and a completed Race Plan are three different steps.",
       "details": [
-        "Season Calendar shows a day-by-day view of races, camps, events and holidays.",
-        "Race Calendar shows race cards with category, country, city, date, race type, team limits, accepted teams and application status.",
-        "Race applications depend on open/close dates. If applications are closed, your team cannot apply anymore.",
-        "Race Detail shows entry rules such as team limits, rider limits, application deadline, team list announcement, rider submission deadline and prize fund.",
-        "Stage details can include route, distance, terrain, finish type, summit finish, terrain percentages, elevation gain, profile image, weather, sprints and KOM points.",
-        "After a race starts, Race Detail can show live state, replay frames, commentary, standings, results and classifications."
-      ],
-      "tips": [
-        "Apply to races that fit your team.",
-        "Inspect stage profiles before race preparation.",
-        "Check weather close to race day."
+        "Start by checking the current in-game date. All race deadlines follow game time, not the date or time on your computer.",
+        "Open Calendar and choose Season for a day-by-day overview or Races for the list of competitions. Open an individual race to inspect its dates, category, entry rules and route.",
+        "Choose races that suit the club's competition level and the strengths of its available riders. A prestigious race is not necessarily a good entry if the squad is tired or the trip is too expensive.",
+        "Check the application opening and closing dates, team announcement and rider submission deadline separately. They are different milestones; use the dates displayed for the particular race.",
+        "After applying, watch the entry status. Acceptance reserves a team place; it does not submit riders, staff, equipment or tactics for you.",
+        "National individual championships and national-association selections follow separate entry systems. A race appearing in Calendar does not mean your ordinary club can apply.",
+        "Use Race Preparation after acceptance, and Race Detail for the route, participants and eventual official results."
       ],
       "links": [
-        "Open Calendar"
+        "Calendar",
+        "Race Preparation"
       ]
     },
     "racePreparation": {
