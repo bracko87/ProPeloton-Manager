@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { buildProductionUniversalRaceEngineInput, type ProductionUniversalRaceSources } from './buildProductionRaceInput.ts'
 import { buildProductionUniversalRaceOutput } from './buildProductionRaceOutput.ts'
@@ -20,5 +20,8 @@ describe('registration v2 finalized roster to physical race engine', () => {
     expect(output.applicationManifest.readyForApplication).toBe(true)
     expect(output.verification.officialOutputsWrittenByBuilder).toBe(false)
     expect(output.verification.historicalRowsMutatedByBuilder).toBe(false)
+    if (process.env.REGISTRATION_V2_WORKER_OUTPUT) {
+      writeFileSync(process.env.REGISTRATION_V2_WORKER_OUTPUT, JSON.stringify({input, output}) + '\n')
+    }
   }, 60000)
 })
