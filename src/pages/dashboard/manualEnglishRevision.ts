@@ -666,30 +666,60 @@ export const revisedManualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'infrastructure',
-    category: 'Infrastructure',
-    title: 'Infrastructure Facilities and Assets',
-    subtitle: 'Long-term club buildings, staff capacity and support vehicles.',
-    overview:
-      'Infrastructure is your long-term development system. Facilities unlock staff capacity and improve training, health, scouting and mechanics. Assets provide vehicles and support resources for races and operations.',
-    facts: [
-      { label: 'Facilities', value: 'Club House, Training Center, Medical Center, Youth Academy, Mechanics Workshop, Scouting Office' },
-      { label: 'Facility max levels', value: 'Club House 5, Training Center 5, Medical Center 5, Youth Academy 2, Mechanics Workshop 4, Scouting Office 4' },
-      { label: 'Assets', value: 'Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van' },
+    "id": "infrastructure",
+    "category": "Infrastructure",
+    "title": "Infrastructure — Facilities, Assets and Long-Term Investment",
+    "subtitle": "Build for actual sporting needs and budget for recurring maintenance.",
+    "overview": "Infrastructure has two distinct parts: ten facility types that provide long-term club benefits, and five types of race-support assets that can be delivered, assigned, repaired and sold. Neither is an instant solution to a race deadline.",
+    "facts": [
+      {
+        "label": "Six core facilities",
+        "value": "Club House, Training Center, Medical Center, Youth Academy, Mechanics Workshop, Scouting Office"
+      },
+      {
+        "label": "Four specialist facilities",
+        "value": "Team Residential Campus, Sprint Performance Circuit, Climbing Performance Center, Team Time Trial Center"
+      },
+      {
+        "label": "Five asset types",
+        "value": "Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van"
+      }
     ],
-    details: [
-      'Club House is the main administrative headquarters. It supports organization and future management systems.',
-      'Training Center improves coaching effectiveness, training quality, development support and overload-risk management.',
-      'Medical Center supports Team Doctors, Physios and Nutritionists and improves injury prevention/recovery support.',
-      'Youth Academy supports future riders and U23 development and can unlock U23 Head Coach systems.',
-      'Mechanics Workshop improves repairs, technical support and mechanic capacity.',
-      'Scouting Office improves scouting report quality cap, scouting capacity and market intelligence.',
-      'Infrastructure jobs cost cash and take game days. Active jobs show duration, completion date, paid cost and construction slots.',
-      'Jobs and assets can have cancellation, repair or sale quotes. Quotes show refund/cost/value and whether the action is allowed.',
-      'Assets have condition and status. Assigned or locked assets cannot be repaired or sold until free.',
+    "details": [
+      "Open Infrastructure > Facilities and examine your existing levels. Open the details of a building to compare the current and next levels, staff unlocks, effects, construction price, duration and monthly upkeep. Do not rely solely on its short description.",
+      "Choose the upgrade that addresses an actual bottleneck. A Training Center can support regular development, a Medical Center improves health support, and a Scouting Office can raise report quality and scout capacity. Staff roles may still have separate access and squad eligibility requirements.",
+      "The Club House supports administration and displays payroll, operating-cost and tax-rebate benefits at relevant levels. The Mechanics Workshop supports technical capacity and equipment maintenance. The Youth Academy facility improves youth development; it is not the same as activating the separate U16 academy.",
+      "The four single-level specialist facilities have prerequisites and substantial construction and upkeep costs. Sprint, climbing and time-trial centers target their own development focuses; the residential campus provides home-base accommodation support. See the facility guide for the configured values.",
+      "Facilities are paid for when a construction job starts, with benefits becoming available after completion. Check the in-game completion date, job capacity and ongoing maintenance before confirming.",
+      "Open Assets to review the garage by vehicle type. An asset order uses a garage slot while delivery is pending. Compare the support effects, price and delivery date before buying; an ordered vehicle cannot support a race until it arrives.",
+      "Select available assets in Race Preparation when they suit the event. Check assignment locks and condition before planning maintenance or a sale. Keep funds for wages, tax, supplies and the upkeep of facilities already built."
     ],
-    tips: ['Upgrade based on your bottleneck.', 'Do not start too many expensive jobs at once.', 'Keep race assets repaired.'],
-    relatedLinks: [{ label: 'Open Infrastructure', to: '/dashboard/infrastructure' }],
+    "tips": [
+      "Start with a useful upgrade, not the most expensive building.",
+      "Keep a reserve for future maintenance; construction price is not the complete cost."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Facility levels and specialist buildings",
+        "to": "/dashboard/manual?section=facilities-overview-deep"
+      },
+      {
+        "label": "Construction and cancellation",
+        "to": "/dashboard/manual?section=facility-jobs-deep"
+      },
+      {
+        "label": "Vehicles and garage",
+        "to": "/dashboard/manual?section=assets-deep"
+      },
+      {
+        "label": "Budget planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
+    ]
   },
   {
     "id": "calendar-race-detail",
@@ -2422,81 +2452,181 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "facilities-overview-deep",
     "category": "Infrastructure",
-    "title": "Facilities Deep Guide",
-    "subtitle": "Club House, Training Center, Medical Center, Youth Academy, Workshop and Scouting Office.",
-    "overview": "Facilities are permanent long-term investments that unlock capacity and improve the club’s ability to train, heal, scout, repair and develop riders.",
+    "title": "Facilities — Levels, Unlocks and Specialist Benefits",
+    "subtitle": "Understand all ten buildings, their prerequisites and the effects shown in the facility guide.",
+    "overview": "Facilities have different maximum levels and benefits. Open a building's detailed level guide to see its current and future effects. The following figures describe the configured facility rules and displayed guide, not guaranteed improvements to race results.",
     "facts": [
-      { "label": "Club House max", "value": "Level 5" },
-      { "label": "Training Center max", "value": "Level 5" },
-      { "label": "Medical Center max", "value": "Level 5" },
-      { "label": "Youth Academy max", "value": "Level 2" },
-      { "label": "Mechanics Workshop max", "value": "Level 4" },
-      { "label": "Scouting Office max", "value": "Level 4" }
+      {
+        "label": "Maximum level 5",
+        "value": "Club House, Training Center, Medical Center"
+      },
+      {
+        "label": "Maximum level 4",
+        "value": "Mechanics Workshop, Scouting Office"
+      },
+      {
+        "label": "Maximum level 2",
+        "value": "Youth Academy"
+      },
+      {
+        "label": "Maximum level 1",
+        "value": "Residential Campus, Sprint Circuit, Climbing Center, Team Time Trial Center"
+      }
     ],
     "details": [
-      "Club House supports administration and broader club organization. It can also act as a prerequisite for other systems.",
-      "Training Center improves training quality, coaching effectiveness and development support.",
-      "Medical Center increases medical staff capacity and improves injury/recovery support.",
-      "Youth Academy supports U23/development systems and future youth-related functionality.",
-      "Mechanics Workshop improves repairs and technical staff capacity.",
-      "Scouting Office improves scouting capacity and report-quality limits.",
-      "Facility upgrades cost cash, take game days and use construction capacity."
+      "Club House: the detailed guide lists staff payroll reductions from 2% at level 1 to 10% at level 5. From level 2 it also lists rider payroll reductions (1–4%) and monthly tax rebates (2–10%); eligible operating-cost rebates range from 1–7% across levels 1–5. Level 2 unlocks the Sport Director slot. Read the actual finance entries for eligible costs; a rebate is not a reduction of every bill.",
+      "Training Center: the level guide lists regular development bonuses of 3%, 6%, 9%, 12% and 15% across levels 1–5 for First Team and U23. Coaching effectiveness, training risk and fatigue-load support improve at higher levels. Level 3 opens a second Trainer slot and level 5 a third according to the detailed guide. Do not confuse development percentages with immediate skill points or race speed.",
+      "Medical Center: the guide shows preventable injury/illness risk reductions of 3–15%, recovery-duration reductions of 4–20% and rehabilitation fatigue-floor reductions of 1–5 points across levels 1–5. Level 1 adds a second Physio slot, level 2 a Nutritionist slot, level 3 a second Doctor and third Physio, and levels 4–5 additional Physio slots. These benefits do not guarantee that riders avoid injury.",
+      "Mechanics Workshop: the detailed guide lists Mechanic capacities of 2, 3, 4 and 5 at levels 1–4, repair-speed benefits of 5%, 12%, 22% and 35%, and repair-cost reductions of 0%, 8%, 16% and 25%. Equipment condition-loss and mechanical-risk benefits also improve. Use actual repair quotes and capacity shown in the game; some older upgrade descriptions list different percentages.",
+      "Scouting Office: levels 1–4 display Basic, Solid, Strong and Elite report-quality caps, with scout capacity rising from two to five. The detailed guide describes approximate 10-, 5- and 3-point attribute ranges at the first three levels and possible exact values with Elite-quality scouts at level 4. A facility cap is not a guarantee of every scout's report quality.",
+      "Youth Academy facility: level 1 provides U23 regular development +6% and race development +5%, and U16 regular development +8% and race development +6%. Level 2 provides U23 +12% regular and +10% race development, U23 Head Coach development effectiveness +10% and off-focus decay reduction 20%; U16 +15% regular and +12% race development, with a separate +12% Head Coach effectiveness benefit. Level 1 unlocks the U23 Head Coach slot, subject to the role's other requirements. Initial U16 academy activation is separate and does not require this building.",
+      "Sprint Performance Circuit requires Training Center level 2. Its configured build costs 700,000, takes 120 in-game days and has 4,000 monthly maintenance. It boosts Sprint-focused development by 4% First Team, 8% U23 and 12% U16, plus 5% relevant U23/U16 race development.",
+      "Climbing Performance Center requires Training Center level 2. Its configured build costs 800,000, takes 150 in-game days and has 5,000 monthly maintenance. It provides the same 4% / 8% / 12% development bonuses for Climbing focus and 5% relevant U23/U16 race development.",
+      "Team Time Trial Center requires Training Center level 2. Its configured build costs 1,200,000, takes 180 in-game days and has 7,000 monthly maintenance. Time Trial development bonuses are 4% First Team, 7% U23 and 10% U16, with 5% U23/U16 TTT race development and a configured 5% TTT pacing-efficiency effect. This is not a guaranteed 5% reduction in finishing time.",
+      "Team Residential Campus requires Youth Academy facility level 1. Its configured build costs 850,000, takes 180 in-game days and has 6,000 monthly maintenance. It waives eligible home-base accommodation costs for riders and permanent staff, and provides 5% U23/U16 recovery effectiveness support. Away-race and training-camp hotels still cost money.",
+      "These four specialist facilities together cost 3,550,000 to construct and 22,000 per in-game month to maintain, excluding prerequisites and other club costs. Verify the current quote before ordering. For a beginner, completing one useful basic facility is generally more practical than committing to every specialist project."
     ],
     "tips": [
-      "Upgrade the facility that solves the current bottleneck.",
-      "Do not upgrade everything at once if Finance cannot support it."
+      "Compare facility benefits with your actual staff, race programme and development squads.",
+      "Use the current level guide and finance records where older summary text differs; check the live quote before starting an upgrade."
     ],
     "relatedLinks": [
-      { "label": "Infrastructure", "to": "/dashboard/infrastructure" }
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Construction and upkeep",
+        "to": "/dashboard/manual?section=facility-jobs-deep"
+      },
+      {
+        "label": "Rider development",
+        "to": "/dashboard/manual?section=rider-development-potential"
+      },
+      {
+        "label": "Scouting reports",
+        "to": "/dashboard/manual?section=scouting-deep"
+      },
+      {
+        "label": "Finance planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
     ]
   },
   {
     "id": "facility-jobs-deep",
     "category": "Infrastructure",
-    "title": "Infrastructure Jobs, Quotes and Construction Slots",
-    "subtitle": "How upgrades, repairs and cancellations work over game time.",
-    "overview": "Infrastructure actions are not instant. Jobs have cost, duration, start/completion game dates and can use limited construction slots.",
+    "title": "Construction Jobs, Maintenance and Cancellation",
+    "subtitle": "Understand upfront payments, game-time completion and available project capacity.",
+    "overview": "A facility upgrade is a construction job, not an instant purchase. It progresses to a target level and has a cost, a completion date and a limited project slot. Built facilities may also incur recurring maintenance.",
     "facts": [
-      { "label": "Job data", "value": "Cost, duration, start date, completion date, status" },
-      { "label": "Capacity", "value": "Construction slots can limit simultaneous projects" },
-      { "label": "Cancellation", "value": "Uses a quote/refund rule when cancellation is allowed" }
+      {
+        "label": "Facility construction",
+        "value": "Up to 2 active facility upgrade jobs under the repository capacity guard"
+      },
+      {
+        "label": "Timing",
+        "value": "Construction duration and completion in game days"
+      },
+      {
+        "label": "Cost",
+        "value": "Upfront construction payment plus applicable monthly maintenance"
+      }
     ],
     "details": [
-      "Before starting a facility upgrade, the page should show whether prerequisites and cash requirements are satisfied.",
-      "An active job occupies a construction slot until completion or successful cancellation.",
-      "The completion date is an in-game date. The manager should compare it with the footer game time and future calendar plans.",
-      "Cancellation can return only part of the paid value. The quote should be reviewed before confirming.",
-      "A long upgrade can delay access to staff capacity or bonuses, so timing matters as much as price."
+      "Open a facility's details and compare the current level with the next level. Check the prerequisite, price, duration, benefit and monthly maintenance. A facility cannot be upgraded beyond its configured maximum or have a second pending upgrade for the same building.",
+      "Check the construction slots indicator. The repository capacity guard limits simultaneous pending facility upgrades to two; follow the current available-slot display. Vehicle delivery slots are a separate garage capacity system.",
+      "Start Build or Upgrade only when the club can afford it. The construction cost is charged through Finance when the job starts. The completion date is measured in game time; use the in-game clock rather than real-world days.",
+      "While a job is pending, check its target level and completion date in the job list. Do not plan on the next level's staff unlocks or bonuses before the building is completed. Check the new level and applicable staff capacity afterwards.",
+      "Facility upkeep continues beyond the original build cost. The specialist facility maintenance process charges completed buildings at the start of the in-game month. For example, a completed Sprint Performance Circuit adds 4,000 monthly upkeep under the configured values. Allow for all built facilities in your reserve.",
+      "If you need to cancel a pending facility job, review its cancellation quote. The interface describes a full refund when cancelled immediately and a potentially smaller refund later. Confirm only if the actual refund and loss of progress are acceptable.",
+      "Vehicle delivery cancellation is separate: the interface describes a full refund for cancelled pending deliveries. Confirm that cancellation succeeds and check the returned cash in Transactions; do not assume the same refund rule applies to a facility.",
+      "If the expected completion or refund does not appear, record the game date, job and transaction and use support. Do not start a duplicate project to compensate."
     ],
     "tips": [
-      "Start long jobs when the club can live without the missing upgrade for several game days.",
-      "Keep cash for salaries and tax while construction is active."
+      "Schedule upgrades before you need the unlocked capacity, not on the race deadline.",
+      "Check cash after construction and after the next monthly maintenance charge."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Facility benefits",
+        "to": "/dashboard/manual?section=facilities-overview-deep"
+      },
+      {
+        "label": "Vehicle delivery",
+        "to": "/dashboard/manual?section=assets-deep"
+      },
+      {
+        "label": "Emergency debt",
+        "to": "/dashboard/manual?section=liquidation-deep"
+      }
     ]
   },
   {
     "id": "assets-deep",
     "category": "Infrastructure",
-    "title": "Race Assets and Support Vehicles",
-    "subtitle": "Team cars, bus, equipment van, mobile workshop and medical van.",
-    "overview": "Assets are club-owned support resources. They can be assigned to race plans and have condition, status, purchase value, repair cost and sale value.",
+    "title": "Race Assets — Garage, Delivery, Assignment and Repair",
+    "subtitle": "Choose support vehicles by their job, condition, availability and cost.",
+    "overview": "Race assets provide different types of support when selected for the event. The garage manages owned vehicles and pending deliveries; the Race Plan determines which available assets support a particular race.",
     "facts": [
-      { "label": "Asset types", "value": "Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van" },
-      { "label": "Important values", "value": "Condition, status, purchase cost, repair quote, sale quote" },
-      { "label": "Race use", "value": "Selected in Race Plan logistics/support" }
+      {
+        "label": "Asset types",
+        "value": "Team Cars, Team Bus, Equipment Van, Mobile Workshop, Medical Van"
+      },
+      {
+        "label": "Garage capacity",
+        "value": "Owned assets and pending deliveries occupy slots"
+      },
+      {
+        "label": "Repair eligibility",
+        "value": "Condition below 100%, not assigned, in repair or assignment-locked; final quote applies"
+      }
     ],
     "details": [
-      "Team Cars support race operations and can be required in different quantities depending on the plan.",
-      "Team Bus supports transport and team logistics.",
-      "Equipment Van supports equipment movement and race setup logistics.",
-      "Mobile Workshop provides technical support during racing/travel.",
-      "Medical Van provides extra medical support.",
-      "Assigned or locked assets should not be repaired or sold until they are released from the race/job that uses them.",
-      "Condition should be checked before important races because a technically available asset can still be in poor shape.",
-      "Support assets that are actually used for a race can lose condition after the stage. Repeated race use therefore increases the need for repairs and replacement planning."
+      "Team Cars provide race support such as feeding coverage, tactical communication, mechanical/incident response and fatigue support. Check the selected race's team-car requirements and available fleet. More cars are not automatically useful if they are not needed or selected.",
+      "Team Buses support travel comfort, fatigue control and recovery, especially over a sequence of stages. Equipment Vans support bicycle and spare-part logistics. Mobile Workshops support technical response and mechanical reliability, and Medical Vans support health response and injury protection.",
+      "Open the asset type in Infrastructure > Assets and compare its available tiers, price, condition and support values. The garage shows owned assets, pending delivery, open slots and locked slots. Some additional slots are available during Premium or can be permanently unlocked with Coins as displayed; buying a slot does not purchase a vehicle.",
+      "Choose an available slot and order an appropriate asset for delivery. Read the delivery duration and expected game date. Pending deliveries already consume garage capacity and cannot be assigned to races before arrival.",
+      "After delivery, select suitable available assets in Race Preparation. A vehicle committed to one event or locked by an assignment may be unavailable to another squad or event. Read the actual availability rather than counting all vehicles in the garage as free.",
+      "Assets used in racing can lose condition. Inspect condition before an important race block; open Repair to review cost and duration. The repair action requires condition below 100% and excludes assigned, already-in-repair and assignment-locked assets in the current UI. The server quote decides final eligibility.",
+      "If you no longer need an asset, use Sell where permitted and review the actual sale quote. Assignment or lock can prevent sale. Do not sell a needed car merely to clear a slot or assume the original price will be returned.",
+      "If a pending delivery is unnecessary, use its cancellation action and check the refund in Finance. If the garage is full, compare cancellation, selling an eligible spare or unlocking additional capacity rather than blindly placing a new order.",
+      "Read vehicle effects by channel: support, fatigue, recovery, health or mechanical reliability. These are not a single speed percentage. Select the assets that address the race's needs and compare the resulting Race Preparation preview.",
+      "A beginner should first ensure enough suitable available cars and essential race support for accepted events. A larger specialist fleet can wait until the club's programme and finances justify it. Budget for repairs and delivery lead times as well as purchase prices."
     ],
     "tips": [
-      "Repair support assets before important race blocks.",
-      "Do not sell an asset that is required by an upcoming Race Plan."
+      "Keep an available replacement before sending an essential vehicle for repair.",
+      "Check concurrent First Team and Developing Team race commitments before purchasing or selling vehicles."
+    ],
+    "relatedLinks": [
+      {
+        "label": "Open Infrastructure",
+        "to": "/dashboard/infrastructure"
+      },
+      {
+        "label": "Open Race Preparation",
+        "to": "/dashboard/race-preparation"
+      },
+      {
+        "label": "Race preparation effects",
+        "to": "/dashboard/manual?section=race-preparation-bonuses-deep"
+      },
+      {
+        "label": "Construction and delivery",
+        "to": "/dashboard/manual?section=facility-jobs-deep"
+      },
+      {
+        "label": "Budget planning",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
     ]
   },
   {
@@ -3453,29 +3583,57 @@ export const revisedManualSections: ManualSection[] = [
   {
     "id": "team-policies-deep",
     "category": "Finance",
-    "title": "Team Policies and Operations Deep Guide",
-    "subtitle": "Travel, accommodation, logistics, housing, nutrition, recovery and bonuses.",
-    "overview": "Policies let the manager choose the club’s operating standard. Better options can improve comfort/support but create larger recurring and trip-specific costs.",
+    "title": "Team Policies and Operations — Costs and Travel Choices",
+    "subtitle": "Balance rider and staff support against recurring and trip-specific costs.",
+    "overview": "Policies define the operating standard of the team. Unlike purchasing a vehicle or constructing a building, a policy can change future recurring or trip-related costs. Use the actual estimates and benefits before saving a change.",
     "facts": [
-      { "label": "Trip operations", "value": "Flights, accommodation, ground transport, logistics, staff travel accommodation" },
-      { "label": "Team policies", "value": "Housing, nutrition, recovery, staff equipment, rider bonus, staff bonus" },
-      { "label": "Finance output", "value": "Weekly estimate, monthly estimate, last-month actual and upcoming trip forecast" }
+      {
+        "label": "Trip operations",
+        "value": "Flights, accommodation, ground transport, logistics, staff travel accommodation"
+      },
+      {
+        "label": "Club policies",
+        "value": "Housing, nutrition, recovery, staff equipment, rider and staff bonuses"
+      },
+      {
+        "label": "Budget information",
+        "value": "Weekly/monthly estimates, last-month actual costs, upcoming trip forecasts"
+      }
     ],
     "details": [
-      "Flight policy affects how the team travels to races/camps and can change trip cost.",
-      "Accommodation policy changes hotel/room standards and therefore travel expense.",
-      "Ground transport and logistics policies affect race support operations.",
-      "Housing, nutrition and recovery policies can improve the working environment for riders but create recurring cost.",
-      "Staff equipment and bonus policies affect staff operating cost and reward structure.",
-      "Rider bonus policies can increase expense after successful racing depending on configured rules.",
-      "The estimates panel should be used before increasing multiple policies at once."
+      "Open Finance > Team Policies & Operations. Review the current options, benefits, charging timing and cost estimate before changing a setting. Some options can have separate access requirements; check the available choices in the UI.",
+      "Travel policies affect trip spending and may contribute support or comfort to the team. Compare flight, accommodation, ground transport and logistics options in the context of upcoming races or camps. The cheapest option may be adequate for one trip, while better recovery support may be useful for a demanding tour.",
+      "Housing, nutrition and recovery can affect ongoing rider support and costs. Better standards are not free and do not replace appropriate workload management. Staff equipment and bonuses can also create additional obligations.",
+      "A completed Team Residential Campus waives eligible home-base accommodation for the club, but race and training camp hotels remain chargeable. Include its monthly maintenance in the comparison; do not assume all travel costs disappear.",
+      "Rider and staff bonus policies can create expenses under their selected conditions. Check whether a cost is recurring, trip-based or conditional rather than treating every policy estimate as a one-time purchase.",
+      "Use the estimates and upcoming trip forecasts to compare a proposed policy change against the cash reserve. For example, an extra 2,000 every in-game week costs about 8,000 over four weeks before other expenses. Save only after reviewing the projected cost and actual benefit.",
+      "After saving, monitor actual costs in Finance Transactions and the last-month summary. If the club cannot meet obligations, prioritize sustainable policies and race participation before optional upgrades."
     ],
     "tips": [
-      "Upgrade policies gradually when operating cashflow is stable.",
-      "Check upcoming trip forecast before expensive races or camps."
+      "Change policies gradually and reassess their effect on the budget.",
+      "A high-support policy is useful only when the club can maintain its costs."
     ],
     "relatedLinks": [
-      { "label": "Team Policies", "to": "/dashboard/finance?tab=teamPoliciesOperations" }
+      {
+        "label": "Open Team Policies",
+        "to": "/dashboard/finance?tab=teamPoliciesOperations"
+      },
+      {
+        "label": "Open Finance",
+        "to": "/dashboard/finance"
+      },
+      {
+        "label": "Residential Campus and facilities",
+        "to": "/dashboard/manual?section=facilities-overview-deep"
+      },
+      {
+        "label": "Race support",
+        "to": "/dashboard/manual?section=race-preparation-bonuses-deep"
+      },
+      {
+        "label": "Finance health",
+        "to": "/dashboard/manual?section=finance-health-deep"
+      }
     ]
   },
   {
