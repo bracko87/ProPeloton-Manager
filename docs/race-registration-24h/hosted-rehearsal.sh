@@ -52,3 +52,41 @@ docker exec "$name" pg_dump --version
 docker exec "$name" pg_restore --version
 test "$(docker inspect -f '{{.HostConfig.NetworkMode}}' "$name")" = none
 echo 'PASS: no container network access or published database port.'
+
+# Exercise the exact restore bootstrap WITHOUT the protected schema archive.
+# cron custom parameters do not exist until the library is preloaded. Write
+# startup settings into the disposable container's auto.conf, not ALTER SYSTEM.
+# Keep the existing preload list intact and never enable scheduled jobs.
+data_dir="$(docker exec "$name" psql -X -U postgres -d postgres -Atc 'SHOW data_directory')"
+preload="$(docker exec "$name" psql -X -U postgres -d postgres -Atc 'SHOW shared_preload_libraries')"
+if [[ ! "$data_dir" =~ ^/[a-zA-Z0-9_./-]+$ || ! "$preload" =~ ^[a-zA-Z0-9_,.[:space:]-]*$ ]]; then
+  echo 'Unexpected disposable server configuration.' >&2
+  exit 1
+fi
+# If not already present, preserve existing libraries and add pg_cron.
+if [[ ",${preload// /}," != *,pg_cron,* ]]; then
+  preload="${preload:+$preload,}pg_cron"
+fi
+docker exec --user 0 "$name" sh -c '
+  printf "\n# Disposable registration rehearsal only\nshared_preload_libraries = '\''%s'\''\ncron.database_name = '\''registration_v2_rehearsal'\''\ncron.launch_active_jobs = off\n" "$2" >> "$1/postgresql.auto.conf"
+' sh "$data_dir" "$preload"
+docker exec "$name" createdb -U postgres -T template0 registration_v2_rehearsal
+docker restart "$name" >/dev/null
+for attempt in $(seq 1 60); do
+  if docker exec "$name" pg_isready -U postgres -d registration_v2_rehearsal >/dev/null 2>&1; then break; fi
+  if [[ "$attempt" == 60 ]]; then echo 'Disposable database restart failed.' >&2; docker logs --tail 40 "$name"; exit 1; fi
+  sleep 2
+done
+docker exec -i "$name" psql -X -U postgres -d registration_v2_rehearsal -v ON_ERROR_STOP=1 <<'SQL'
+DO $cron$
+BEGIN
+ IF current_setting('cron.database_name',true) IS DISTINCT FROM 'registration_v2_rehearsal'
+    OR current_setting('cron.launch_active_jobs',true) IS DISTINCT FROM 'off' THEN
+   RAISE EXCEPTION 'Disposable scheduler configuration not applied';
+ END IF;
+ RAISE NOTICE 'PASS: pg_cron preloaded, target database configured, active job launching disabled';
+END $cron$;
+SELECT current_user, rolsuper FROM pg_roles WHERE rolname=current_user;
+SELECT current_database(), current_setting('cron.database_name'), current_setting('cron.launch_active_jobs');
+SQL
+echo 'PASS: disposable restore database bootstrapped without archive or production connection.'
