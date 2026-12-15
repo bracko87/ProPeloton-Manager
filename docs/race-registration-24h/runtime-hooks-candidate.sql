@@ -732,6 +732,10 @@ begin
       end if;
   end;
 
+  IF private.registration_v2_enabled(p_race_id) AND NOT coalesce((v_quote->>'is_valid')::boolean,false) THEN
+    RAISE EXCEPTION 'Invalid Race Plan revision; previous valid plan retained';
+  END IF;
+
   v_cost_breakdown := coalesce(v_quote->'cost_breakdown', '{}'::jsonb);
 
   v_validation_snapshot := jsonb_build_object(
