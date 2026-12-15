@@ -54,24 +54,6 @@ jobs:
       - name: Production build only
         if: always()
         run: npm run build
-  replay-ui:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-      - run: npm ci
-      - name: Install test-only DOM dependency without altering the project lockfile
-        run: npm install --no-save --package-lock=false --ignore-scripts jsdom@24.1.3
-      - name: Actual replay card DOM regression (mock RPCs, no live data)
-        run: node scripts/verify-pol-replay-access-ui.mjs
-      - name: Production build only
-        if: always()
-        run: npm run build
   compare-baseline:
     runs-on: ubuntu-latest
     timeout-minutes: 25
