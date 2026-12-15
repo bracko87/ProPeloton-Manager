@@ -24,18 +24,22 @@ jobs:
           test "$(git rev-parse HEAD:src/pages/dashboard/manualEnglishRevision.ts)" = "2a0d1c87db96f42bee2b31052ae583c6f57c898a"
           test "$(git rev-parse HEAD:src/pages/dashboard/RaceDetailPage.tsx)" = "8d6f60b565ebab81c59906eba72077812baffda9"
           git diff --exit-code 35b9465ed187473eec6a548310dbde51e5e22805 HEAD -- src/universal-race-engine supabase src/components/layout
-          python3 - <<'PY'
-          import json,re,pathlib
-          s=pathlib.Path('src/pages/dashboard/manualEnglishRevision.ts').read_text()
-          sections=json.loads(s[s.index('= [')+2:].strip().rstrip(';'))
-          ids=[x['id'] for x in sections]
-          assert len(ids)==len(set(ids)), 'Duplicate manual section IDs'
-          targets=[l['to'].split('section=',1)[1] for x in sections for l in x.get('relatedLinks',[]) if 'section=' in l['to']]
-          missing=set(targets)-set(ids)
-          assert not missing, f'Invalid section links: {missing}'
-          print('MANUAL_SECTIONS',len(ids),'INTERNAL_SECTION_LINKS',len(targets))
-          PY
       - run: npm ci --no-audit --no-fund
+      - name: Load TypeScript manual and validate section links
+        shell: bash
+        run: |
+          npx esbuild src/pages/dashboard/manualEnglishRevision.ts --bundle --platform=node --format=esm --outfile=/tmp/pol-manual-check.mjs
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {revisedManualSections as sections} from '/tmp/pol-manual-check.mjs'
+          const ids = sections.map(x=>x.id)
+          assert.equal(new Set(ids).size,ids.length,'Duplicate section IDs')
+          const links = sections.flatMap(x=>x.relatedLinks||[])
+          const targets = links.filter(l=>l.to.includes('section=')).map(l=>new URL(l.to,'https://example.invalid').searchParams.get('section'))
+          const missing = [...new Set(targets.filter(id=>!ids.includes(id)))]
+          console.log(JSON.stringify({sections:sections.length,relatedLinks:links.length,internalSectionLinks:targets.length,missing},null,2))
+          assert.deepEqual(missing,[],'Invalid section links')
+          JS
       - name: Exact Netlify production build without deployment
         shell: bash
         run: |
