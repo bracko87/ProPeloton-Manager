@@ -134,6 +134,7 @@ jobs:
       - name: Run actual finalized roster through offline race engine and output adapter
         env:
           REGISTRATION_V2_ENGINE_FIXTURE: /tmp/registration-v2-engine-input.json
+          REGISTRATION_V2_WORKER_OUTPUT: /tmp/registration-v2-worker-output.json
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/registrationV2EngineHandoff.test.ts --reporter=verbose
       - name: Install exact quote and travel pricing functions and compare with legacy
         working-directory: docs/race-registration-24h
@@ -149,3 +150,9 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-quote.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-pricing-schema.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-pricing.sql
+      - name: Verify actual hidden submission and official result publication with simulated roster
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-publication-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-publication.sql
+          rm -f /tmp/registration-v2-worker-output.json
