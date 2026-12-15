@@ -90,3 +90,25 @@ jobs:
       - name: Verify actual ledger, supply and vehicle atomicity and participant synchronization
         working-directory: docs/race-registration-24h
         run: psql -X -v ON_ERROR_STOP=1 -f fixture-finalization.sql
+      - name: Install scheduler fixture and actual scheduler candidate
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-finalizer-candidate.sql").read_text()
+          names = ["private.complete_regular_race_lineup_v1", "public.process_due_race_startlist_deadlines_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          selected += [line for line in source.splitlines() if line.startswith(("REVOKE EXECUTE ON FUNCTION", "GRANT EXECUTE ON FUNCTION"))]
+          Path("/tmp/registration-scheduler-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-scheduler-functions.sql
+      - name: Verify actual automatic rider selection scheduler and safe retries
+        working-directory: docs/race-registration-24h
+        run: psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler.sql
