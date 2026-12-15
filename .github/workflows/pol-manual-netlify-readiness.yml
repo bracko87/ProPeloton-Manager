@@ -20,7 +20,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD:src/pages/dashboard/Manual.tsx)" = "b19b070bad62d77679c1de5b40ac46578fa0fb09"
+          test "$(git rev-parse HEAD:src/pages/dashboard/Manual.tsx)" = "bf4720c23b5854ef6ce150d677241d8a5d60206a"
           test "$(git rev-parse HEAD:src/pages/dashboard/manualEnglishRevision.ts)" = "2a0d1c87db96f42bee2b31052ae583c6f57c898a"
           test "$(git rev-parse HEAD:src/pages/dashboard/RaceDetailPage.tsx)" = "8d6f60b565ebab81c59906eba72077812baffda9"
           git diff --exit-code 35b9465ed187473eec6a548310dbde51e5e22805 HEAD -- src/universal-race-engine supabase src/components/layout src/components/auth src/pages/Login.tsx netlify.toml
@@ -64,7 +64,7 @@ jobs:
       - name: Render actual English manual and check header contrast
         shell: bash
         run: |
-          npm install --no-save --package-lock=false --ignore-scripts jsdom@24.1.3
+          npm install --no-save --package-lock=false --ignore-scripts jsdom@24.1.3 playwright-core@1.51.1
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
           import fs from 'node:fs'
@@ -72,7 +72,7 @@ jobs:
           import {createRequire} from 'node:module'
           import {JSDOM} from 'jsdom'
           const require=createRequire(import.meta.url)
-          const dom=new JSDOM('<div id="app"></div>',{url:'http://localhost:8015/#/dashboard/manual',pretendToBeVisual:true})
+          const dom=new JSDOM('<div id="app"></div>',{url:'http://localhost:8000/#/dashboard/manual',pretendToBeVisual:true})
           for(const [k,v] of Object.entries({window:dom.window,document:dom.window.document,navigator:dom.window.navigator,HTMLElement:dom.window.HTMLElement,IS_REACT_ACT_ENVIRONMENT:true})){
             Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true})
           }
@@ -90,10 +90,11 @@ jobs:
           await React.act(async()=>first.querySelector('button').click())
           const reading=first.querySelector('[data-manual-layout="reading"]')
           assert.ok(reading,'New reading layout did not render')
+          assert.ok(reading.classList.contains('w-full')&&reading.classList.contains('min-w-0')&&!Array.from(reading.classList).some(c=>c.startsWith('max-w-')),'Reading content must fill the available width')
           assert.equal(reading.querySelectorAll('p').length,7,'Overview and six detail paragraphs must render')
           assert.ok(!/RULE\s+1/i.test(first.textContent),'Old RULE labels still rendered')
           assert.equal(reading.querySelectorAll('dl').length,1)
-          assert.ok(document.querySelector('[data-manual-preview-version="reading-v2"]'))
+          assert.ok(document.querySelector('[data-manual-preview-version="reading-v3"]'))
           assert.ok(document.querySelector('section').classList.contains('text-slate-900'))
           for(const file of ['src/pages/Help.tsx','src/pages/dashboard/Manual.tsx']){
             const code=fs.readFileSync(file,'utf8')
@@ -110,14 +111,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          PPM_DEV_PORT=18015 VITE_SATURN_TURNSTILE_SITE_KEY=0x4AAAAAAGMF-dcu2xEPNvrp node scripts/build.mjs >/tmp/pol-preview.log 2>&1 &
+          PPM_DEV_PORT=8000 VITE_SATURN_TURNSTILE_SITE_KEY=0x4AAAAAAGMF-dcu2xEPNvrp node scripts/build.mjs >/tmp/pol-preview.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:18015/main.js -o /tmp/pol-preview.js; then break; fi
+            if curl -fsS http://127.0.0.1:8000/main.js -o /tmp/pol-preview.js; then break; fi
             sleep 1
           done
-          grep -Fq 'reading-v2' /tmp/pol-preview.js
+          grep -Fq 'reading-v3' /tmp/pol-preview.js
           grep -Fq '0x4AAAAAAGMF-dcu2xEPNvrp' /tmp/pol-preview.js
           echo 'LOCAL_PREVIEW_PASS'
       - name: Exact Netlify production build without deployment
@@ -132,3 +133,55 @@ jobs:
           assert os.path.isfile('dist/index.html')
           print('NETLIFY_BUILD_READY')
           PY
+      - name: Measure real browser manual width on desktop and mobile
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import fs from 'node:fs'
+          import {build} from 'esbuild'
+          import {chromium} from 'playwright-core'
+          import {execFileSync} from 'node:child_process'
+          const fixture='node_modules/.pol-manual-width-fixture.tsx'
+          fs.writeFileSync(fixture,`
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import {MemoryRouter} from 'react-router'
+          import i18next from 'i18next'
+          import {I18nextProvider} from 'react-i18next'
+          import Manual from '../src/pages/dashboard/Manual'
+          import translation from '../src/i18n/locales/en/manual.json'
+          i18next.init({lng:'en',fallbackLng:'en',resources:{en:{manual:translation}},interpolation:{escapeValue:false}}).then(()=>{
+            createRoot(document.getElementById('app')!).render(<I18nextProvider i18n={i18next}><MemoryRouter initialEntries={['/dashboard/manual']}><Manual/></MemoryRouter></I18nextProvider>)
+          })
+          `)
+          await build({entryPoints:[fixture],bundle:true,platform:'browser',format:'iife',jsx:'automatic',outfile:'/tmp/pol-manual-width-fixture.js',define:{'import.meta.env.DEV':'true','process.env.NODE_ENV':'"production"'}})
+          const executablePath=execFileSync('sh',['-c','command -v google-chrome || command -v chromium || command -v chromium-browser'],{encoding:'utf8'}).trim()
+          const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']})
+          try{
+            for(const width of [1920,1440,390]){
+              const page=await browser.newPage({viewport:{width,height:900}})
+              await page.route('**/*',route=>route.abort())
+              await page.setContent('<!doctype html><html><body><div class="ui-modernized-shell"><div style="width:100%;min-width:0"><main style="width:100%;padding:16px;box-sizing:border-box"><div id="app"></div></main></div></div></body></html>')
+              await page.addStyleTag({path:'dist/main.css'})
+              await page.addScriptTag({path:'/tmp/pol-manual-width-fixture.js'})
+              const first=page.locator('#manual-section-quick-start')
+              await first.locator('button').first().click()
+              const reading=first.locator('[data-manual-layout="reading"]')
+              await reading.waitFor()
+              const metrics=await reading.evaluate(el=>{
+                const p=el.parentElement,ps=getComputedStyle(p),style=getComputedStyle(el)
+                const available=p.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight)
+                return {width:el.getBoundingClientRect().width,available,maxWidth:style.maxWidth,overflow:el.scrollWidth-el.clientWidth,factsColumns:getComputedStyle(el.querySelector('dl')).gridTemplateColumns.split(' ').length}
+              })
+              console.log('MANUAL_WIDTH',JSON.stringify({viewport:width,...metrics}))
+              assert.ok(Math.abs(metrics.width-metrics.available)<=2,'Manual does not fill available width')
+              assert.equal(metrics.maxWidth,'none')
+              assert.ok(metrics.overflow<=2,'Horizontal content overflow')
+              assert.equal(metrics.factsColumns,width>=640?2:1,'Facts layout must respond to viewport')
+              assert.ok(!(await first.innerText()).match(/RULE\s+1/i))
+              await page.close()
+            }
+          }finally{await browser.close()}
+          console.log('FULL_WIDTH_BROWSER_PASS')
+          JS
