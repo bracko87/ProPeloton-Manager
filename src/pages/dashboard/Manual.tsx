@@ -539,31 +539,30 @@ const manualSections: ManualSection[] = [
     ]
   },
   {
-    id: 'staff',
-    category: 'Riders',
-    title: 'Staff, Staff Roles and Staff Courses',
-    subtitle: 'How staff support your club.',
-    overview:
-      'Staff improve training, recovery, scouting, mechanics, race support and operations. Staff roles have capacity limits that are often connected to infrastructure.',
-    facts: [
-      { label: 'Roles', value: 'Head Coach, Trainer, U23 Head Coach, Team Doctor, Physio, Nutritionist, Mechanic, Sport Director, Scout / Analyst' },
-      { label: 'Staff stats', value: 'Expertise, experience, potential, leadership, efficiency, loyalty' },
-      { label: 'Courses', value: 'Can improve staff attributes over game days and cost cash' },
+    "id": "staff",
+    "category": "Riders",
+    "title": "Staff — Building Your Support Team",
+    "subtitle": "Choose employees according to the work your club needs.",
+    "overview": "Staff salaries are recurring commitments. Start with the positions that solve your current problems rather than filling every available slot.",
+    "details": [
+      "Open Staff to review employees, their role, attributes, current assignments, contracts and available capacity. Use the Staff Market to recruit and Finance to check whether the club can sustain the additional wages.",
+      "A Head Coach is a useful first priority for a development-focused squad. A Team Doctor or Physio is worth considering when health and recovery are a recurring problem. A Mechanic helps protect equipment; a Sport Director is useful when race preparation becomes a priority.",
+      "Choose a Scout / Analyst when recruitment information is a genuine need. An additional Trainer is more useful when you already have a coaching structure and enough budget to support it.",
+      "Do not confuse ordinary employment with paid advisory reports. An employee's normal contribution does not require purchasing Staff Briefing Centre access.",
+      "Check availability before counting on an employee for a race or camp. Courses and overlapping assignments can reduce or suspend their contribution.",
+      "The Head Coach can optionally manage a rolling Today, Tomorrow and Day +2 training plan. Trainers support the plan but do not own this automation.",
+      "The U23 Head Coach can manage developing-team training and generate stage tactics when the relevant automation is enabled. Academy delegation is separate; see the Youth Academy guide."
     ],
-    details: [
-      'Head Coach and Trainers support regular training, training camps and rider development.',
-      'Team Doctor, Physio and Nutritionist support health, recovery, fatigue and medical handling.',
-      'Mechanic supports equipment maintenance and technical systems.',
-      'Sport Director supports race preparation, tactics and stage-plan suggestions.',
-      'Scout / Analyst supports scouting reports and market knowledge.',
-      'Staff courses can be active or recently completed, with duration days, cost and attribute gains.',
-      'Staff contract extensions can include current salary, requested salary, minimum acceptable salary, interest score, willingness and decision reasons.',
-    ],
-    tips: ['Hire staff based on club weakness.', 'Upgrade infrastructure if staff capacity is blocked.'],
-    relatedLinks: [
-      { label: 'Staff Market', to: '/dashboard/transfers?tab=staff' },
-      { label: 'Infrastructure', to: '/dashboard/infrastructure' },
-    ],
+    "relatedLinks": [
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
+    ]
   },
   {
     "id": "training",
@@ -1782,96 +1781,52 @@ const manualSections: ManualSection[] = [
   {
     "id": "staff-roles-deep",
     "category": "Riders",
-    "title": "Staff Roles Deep Guide",
-    "subtitle": "What each staff position contributes.",
-    "overview": "Staff roles support different parts of rider development, race preparation, medical care, scouting and equipment.",
-    "facts": [
-      {
-        "label": "Performance roles",
-        "value": "Head Coach, Trainer, Sport Director"
-      },
-      {
-        "label": "Medical roles",
-        "value": "Team Doctor, Physio, Nutritionist"
-      },
-      {
-        "label": "Technical/knowledge roles",
-        "value": "Mechanic, Scout / Analyst, U23 Head Coach"
-      }
-    ],
+    "title": "Staff Roles and Attributes",
+    "subtitle": "Compare specialist skills rather than a single overall number.",
+    "overview": "The attributes relevant to each job are different. Read the role-specific information on Staff before choosing between candidates.",
     "details": [
-      "Head Coach leads training quality and development.",
-      "Trainers expand coaching support and rider capacity.",
-      "Sport Director supports tactics, stage plans and race preparation suggestions.",
-      "Team Doctor and Physio support health and recovery.",
-      "Nutritionist supports nutrition/recovery systems.",
-      "Mechanic supports repairs and technical systems.",
-      "Scout / Analyst supports external rider information.",
-      "U23 Head Coach supports developing-team riders and is available to managers with an active Developing Team, subject to the normal infrastructure requirement."
-    ],
-    "tips": [
-      "Hire the staff role that solves the current club bottleneck."
+      "Head Coach: Training supports session quality and focus precision; Recovery Planning supports load management; Youth Development supports younger riders. Experience and Leadership help consistency and coordination.",
+      "Trainer: Daily Training improves session delivery; Training Efficiency supports workload handling; Potential Growth supports long-term rider progression. Trainers contribute alongside the Head Coach.",
+      "Team Doctor: Recovery and Prevention support health and recovery; Diagnosis and Experience support medical cases. Leadership helps coordinate medical support.",
+      "Physio: Rehabilitation and Recovery Speed support return to fitness; Experience helps with rehabilitation cases. Medical contributions combine rather than replacing the need for rest.",
+      "Nutritionist: Nutrition Planning and Recovery Support improve medical support and fitness consistency. Race preparation can also benefit from feeding, hydration and post-stage recovery support.",
+      "Mechanic: Setup improves equipment configuration; Reliability reduces wear and mechanical risk. Experience supports technical work; workshop development matters for maintenance support.",
+      "Sport Director: Tactics supports race-plan quality; Organization supports execution; Motivation and Leadership support teamwork. Selected available directors can contribute capped Race Support, not guaranteed wins.",
+      "Scout / Analyst: Evaluation and Accuracy improve reports and confidence; Network supports discovery coverage. Prospect Sense and Communication provide supporting value.",
+      "U23 Head Coach: Youth Training, Training Efficiency and Youth Development support developing riders. Experience and Leadership help consistency and readiness.",
+      "Youth Academy Director: Expertise, Leadership, Efficiency and Experience support programme decisions, spending and delegated recruitment.",
+      "U16 Head Coach: Expertise supports training; Efficiency supports workload; Potential supports development decisions; Leadership supports race selection.",
+      "Youth Scout: Expertise and Efficiency support assessment quality; Experience supports discovery; Potential supports talent recognition. Scouting quality does not change a prospect's hidden Potential.",
+      "Loyalty and other secondary attributes contribute differently by role. Compare the skills that affect the job you need rather than assuming every attribute has equal weight."
     ]
   },
   {
     "id": "staff-capacity-deep",
     "category": "Riders",
-    "title": "Staff Capacity and Infrastructure",
-    "subtitle": "Why a staff role can be locked even when you have cash.",
-    "overview": "Staff capacity is connected to facilities. Infrastructure upgrades can unlock more staff positions.",
-    "facts": [
-      {
-        "label": "Training staff",
-        "value": "Connected to Training Center / Club House rules"
-      },
-      {
-        "label": "Medical staff",
-        "value": "Connected to Medical Center"
-      },
-      {
-        "label": "Mechanics",
-        "value": "Connected to Mechanics Workshop"
-      },
-      {
-        "label": "Scouting",
-        "value": "Connected to Scouting Office"
-      }
-    ],
+    "title": "Staff Capacity and Hiring Requirements",
+    "subtitle": "Understand locked roles and available slots.",
+    "overview": "The live role-capacity display determines whether another employee can be hired. A visible candidate is not proof of eligibility.",
     "details": [
-      "A staff market offer is not enough if the role capacity is already full.",
-      "Infrastructure pages show used and max slots for staff groups.",
-      "Upgrade plans should consider both immediate benefits and future hiring needs.",
-      "Hiring without checking capacity can waste planning time."
-    ],
-    "tips": [
-      "Check Infrastructure before hiring an extra staff member."
+      "Club House development unlocks coaching and Sport Director positions. Training Center development can increase Trainer capacity and support coaching effectiveness.",
+      "Medical Center development supports doctors, physios and nutritionists; Mechanics Workshop supports mechanics; Scouting Office supports scouts.",
+      "The U23 Head Coach requires paid Premium, an active Developing Team and the relevant youth infrastructure requirement.",
+      "The U16 academy roles require paid Premium and active seasonal Academy access. The Director and U16 Head Coach are included on initial activation; the Youth Scout is optional. Initial Academy activation has no infrastructure dependency.",
+      "If the role is full, check the next facility requirement displayed by Staff. If eligibility is unknown, do not assume that hiring will work.",
+      "Only upgrade infrastructure when the extra capacity or facility benefits justify the investment and the resulting salary commitments."
     ]
   },
   {
     "id": "staff-courses-deep",
     "category": "Riders",
-    "title": "Staff Courses",
-    "subtitle": "Temporary staff development jobs.",
-    "overview": "Staff courses cost money, take game days and can improve selected staff attributes.",
-    "facts": [
-      {
-        "label": "Course data",
-        "value": "Title, category, duration, cost and attribute gains"
-      },
-      {
-        "label": "Course states",
-        "value": "Active and recently completed"
-      }
-    ],
+    "title": "Staff Courses and Career Development",
+    "subtitle": "Invest in useful specialist skills without disrupting operations.",
+    "overview": "Courses cost cash and take in-game days. Choose a course for a specific weakness and check the employee's availability before starting.",
     "details": [
-      "Only eligible staff should start a course.",
-      "The course detail preview should be checked before paying.",
-      "Active courses show progress and remaining/completion information.",
-      "Completed courses can be shown in recent history.",
-      "Course costs should be planned with Finance."
-    ],
-    "tips": [
-      "Train valuable long-term staff, not every temporary hire."
+      "Open the employee's course options and review the target attributes, price, duration and completion date before confirming.",
+      "For example, the Head Coach's Recovery Planning Seminar targets workload management, whereas the Youth Development Programme targets work with younger riders. Choose the course that matches your squad's needs.",
+      "A course can reduce or pause an employee's normal contribution. Avoid sending essential staff away when you need them for a race, camp or important training period.",
+      "After starting, check the active course status and completion date. Recent completed courses show recorded attribute gains; use those results rather than assuming a fixed gain.",
+      "Invest first in employees you expect to retain. Compare their contract situation and the club's cash reserve before spending on long courses."
     ]
   },
   {
@@ -2765,29 +2720,26 @@ const manualSections: ManualSection[] = [
   {
     "id": "staff-market-deep",
     "category": "Transfers and Scouting",
-    "title": "Staff Market and Hiring",
-    "subtitle": "Finding specialists while respecting role capacity and salary cost.",
-    "overview": "Staff hiring is part of the Transfers page but must be planned together with Infrastructure and Finance. A good staff candidate is useless if the role has no free slot or the salary breaks the budget.",
-    "facts": [
-      { "label": "Staff attributes", "value": "Expertise, experience, potential, leadership, efficiency, loyalty" },
-      { "label": "Before hiring", "value": "Check role, salary, capacity and infrastructure requirement" },
-      { "label": "Long-term development", "value": "Courses can improve suitable staff after hiring" }
-    ],
+    "title": "Staff Market, Salaries and Contracts",
+    "subtitle": "Recruit, retain and release staff responsibly.",
+    "overview": "Use the Staff Market to find candidates and Staff to manage existing contracts. An affordable weekly salary matters as much as specialist quality.",
     "details": [
-      "The staff market should be filtered by the role the club needs.",
-      "Role capacity can be blocked by missing/low infrastructure even if the user can afford the salary.",
-      "Expertise represents current specialist quality while potential shows longer-term ceiling.",
-      "Experience and leadership can make staff more useful in complex responsibilities.",
-      "Efficiency and loyalty can matter for long-term value depending on the staff system.",
-      "Staff salary becomes a recurring finance cost, so hiring several strong staff at once can create a hidden budget problem."
-    ],
-    "tips": [
-      "Check Infrastructure used/max staff slots before negotiating.",
-      "Hire for a role, not only for the highest overall-looking numbers."
+      "Filter candidates by the role you need. Compare relevant attributes, salary and role eligibility before making a decision.",
+      "Check the offer and any immediate cost, then budget for recurring weekly wages. For example, an extra $2,000 weekly salary adds $8,000 over four paid weeks.",
+      "For an existing employee, open the contract extension dialogue. Review the current salary, requested salary, minimum acceptable salary, willingness and reasons where displayed.",
+      "The extension interface offers one or two seasons. A proposed salary is not an accepted extension until the game confirms the outcome.",
+      "Before releasing an employee, review the compensation shown in the confirmation dialogue. Releasing staff is not a free way to remove wages; consider the cost and whether the role will need a replacement.",
+      "Do not hire a candidate merely because a slot is open. Keep enough cash for existing wages, race costs and essential operations."
     ],
     "relatedLinks": [
-      { "label": "Staff Market", "to": "/dashboard/transfers?tab=staff" },
-      { "label": "Infrastructure", "to": "/dashboard/infrastructure" }
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
     ]
   },
   {
@@ -3121,28 +3073,23 @@ const manualSections: ManualSection[] = [
     "id": "faq-staff-hiring",
     "category": "FAQ",
     "title": "FAQ: Why can’t I hire this staff member?",
-    "subtitle": "Role capacity, facility requirements and finance checks.",
-    "overview": "The most common reason is not the candidate—it is the club. Staff hiring can be blocked because the role has no free slot, the facility level is too low, the club lacks cash or another hiring rule is not satisfied.",
-    "facts": [
-      { "label": "Check capacity", "value": "Used slots versus max slots for that staff role/group" },
-      { "label": "Check facility", "value": "Training, Medical, Workshop, Scouting or Youth infrastructure" },
-      { "label": "Check finance", "value": "Immediate cost and recurring salary" }
-    ],
+    "subtitle": "Check eligibility before changing the offer.",
+    "overview": "Hiring depends on the club's role capacity, access requirements and financial conditions.",
     "details": [
-      "Open Infrastructure and inspect the used/max capacity for the relevant staff group.",
-      "If capacity is full, a facility upgrade may be required before another hire.",
-      "Check whether the candidate role belongs to the facility group you think it does.",
-      "Even with free capacity, the club still needs enough cash and an acceptable contract/offer.",
-      "Staff salary becomes a recurring cost after hiring, so Finance should be checked before confirming.",
-      "If the page shows a hard requirement message, fix that requirement before changing salary repeatedly."
-    ],
-    "tips": [
-      "Infrastructure and Transfers/Staff Market should be used together.",
-      "Do not over-hire staff just because the slots exist."
+      "Check Staff for the role's available slots and any displayed lock reason.",
+      "If capacity is full, review the indicated facility upgrade. Some roles need paid Premium and an active Developing Team or renewed Youth Academy access.",
+      "The U16 Academy does not require infrastructure for initial activation; do not build a facility solely to unlock its initial staff.",
+      "If the role is eligible, review the contract offer and immediate and recurring costs. Do not repeatedly raise salary to overcome a capacity or access restriction."
     ],
     "relatedLinks": [
-      { "label": "Staff Market", "to": "/dashboard/transfers?tab=staff" },
-      { "label": "Infrastructure", "to": "/dashboard/infrastructure" }
+      {
+        "label": "Staff Market",
+        "to": "/dashboard/transfers?tab=staff"
+      },
+      {
+        "label": "Infrastructure",
+        "to": "/dashboard/infrastructure"
+      }
     ]
   },
 

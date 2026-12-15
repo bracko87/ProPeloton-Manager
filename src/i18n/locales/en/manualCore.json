@@ -305,29 +305,17 @@
       ]
     },
     "staff": {
-      "title": "Staff, Staff Roles and Staff Courses",
-      "subtitle": "How staff support your club.",
-      "overview": "Staff improve training, recovery, scouting, mechanics, race support and operations. Staff roles have capacity limits that are often connected to infrastructure.",
-      "facts": [
-        "Roles",
-        "Head Coach, Trainer, U23 Head Coach, Team Doctor, Physio, Nutritionist, Mechanic, Sport Director, Scout / Analyst",
-        "Staff stats",
-        "Expertise, experience, potential, leadership, efficiency, loyalty",
-        "Courses",
-        "Can improve staff attributes over game days and cost cash"
-      ],
+      "title": "Staff — Building Your Support Team",
+      "subtitle": "Choose employees according to the work your club needs.",
+      "overview": "Staff salaries are recurring commitments. Start with the positions that solve your current problems rather than filling every available slot.",
       "details": [
-        "Head Coach and Trainers support regular training, training camps and rider development.",
-        "Team Doctor, Physio and Nutritionist support health, recovery, fatigue and medical handling.",
-        "Mechanic supports equipment maintenance and technical systems.",
-        "Sport Director supports race preparation, tactics and stage-plan suggestions.",
-        "Scout / Analyst supports scouting reports and market knowledge.",
-        "Staff courses can be active or recently completed, with duration days, cost and attribute gains.",
-        "Staff contract extensions can include current salary, requested salary, minimum acceptable salary, interest score, willingness and decision reasons."
-      ],
-      "tips": [
-        "Hire staff based on club weakness.",
-        "Upgrade infrastructure if staff capacity is blocked."
+        "Open Staff to review employees, their role, attributes, current assignments, contracts and available capacity. Use the Staff Market to recruit and Finance to check whether the club can sustain the additional wages.",
+        "A Head Coach is a useful first priority for a development-focused squad. A Team Doctor or Physio is worth considering when health and recovery are a recurring problem. A Mechanic helps protect equipment; a Sport Director is useful when race preparation becomes a priority.",
+        "Choose a Scout / Analyst when recruitment information is a genuine need. An additional Trainer is more useful when you already have a coaching structure and enough budget to support it.",
+        "Do not confuse ordinary employment with paid advisory reports. An employee's normal contribution does not require purchasing Staff Briefing Centre access.",
+        "Check availability before counting on an employee for a race or camp. Courses and overlapping assignments can reduce or suspend their contribution.",
+        "The Head Coach can optionally manage a rolling Today, Tomorrow and Day +2 training plan. Trainers support the plan but do not own this automation.",
+        "The U23 Head Coach can manage developing-team training and generate stage tactics when the relevant automation is enabled. Academy delegation is separate; see the Youth Academy guide."
       ],
       "links": [
         "Staff Market",
