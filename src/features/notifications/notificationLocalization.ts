@@ -1,3 +1,4 @@
+import { registrationNotificationPresentation } from '@/lib/raceRegistrationPresentationV2'
 import i18n from '@/i18n'
 import type { NotificationItem } from './notificationHelpers'
 
@@ -1071,6 +1072,8 @@ export function automaticLineupNotificationCopy(item: NotificationItem): { title
 }
 
 export function localizeNotificationItem(item: NotificationItem): NotificationItem {
+  const registration = registrationNotificationPresentation(payloadOf(item), i18n.resolvedLanguage ?? i18n.language)
+  if (registration) return { ...item, title: registration.title, message: registration.message }
   const automatic = automaticLineupNotificationCopy(item)
   if (automatic) return { ...item, ...automatic }
   if (!shouldLocalizeNotifications()) return item
