@@ -112,3 +112,26 @@ jobs:
       - name: Verify actual automatic rider selection scheduler and safe retries
         working-directory: docs/race-registration-24h
         run: psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler.sql
+      - name: Install engine-facing readiness and input fixture
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-engine-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-engine-handoff-candidate.sql").read_text()
+          names = ["private.registration_v2_pending_human_preparations", "public.race_startlist_engine_readiness_v1", "public.race_startlist_engine_self_heal_v1", "public.repair_race_startlist_consistency_v1", "public.finalize_race_startlist_captains_v1", "public.race_engine_get_stage_rider_inputs_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          Path("/tmp/registration-engine-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-engine-functions.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-engine.sql
+      - name: Run actual finalized roster through offline race engine and output adapter
+        env:
+          REGISTRATION_V2_ENGINE_FIXTURE: /tmp/registration-v2-engine-input.json
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/registrationV2EngineHandoff.test.ts --reporter=verbose
