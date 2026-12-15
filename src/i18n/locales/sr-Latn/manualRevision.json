@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "05d3c571834129147077695ec3900ac0b226d92a",
+  "sections": [
+    {
+      "id": "quick-start",
+      "category": "Prvi koraci",
+      "title": "Tvoji prvi dani kao menadžera",
+      "subtitle": "Šta proveriti pre prve trke.",
+      "overview": "Ne moraš sve da menjaš čim osnuješ tim. Najpre upoznaj svoje vozače, opremu i trke na kojima realno možeš da učestvuješ.",
+      "facts": [
+        {
+          "label": "Svakodnevna početna stranica",
+          "value": "Pregled"
+        },
+        {
+          "label": "Pre trošenja novca",
+          "value": "Finansije i oprema"
+        }
+      ],
+      "details": [
+        "Počni na Pregledu. Potraži hitna obaveštenja, predstojeće trke i rokove. Ako nema hitnih zadataka, planiraj unapred umesto da sve pokušavaš da obaviš prilikom prve posete.",
+        "Otvori sastav tima i pregledaj postojeće vozače. U pojedinačnim profilima pronađi vozače pogodne za ravnicu, uspone, sprint i hronometar, pa proveri plate i ugovore. Forma i razvoj prikazuje umor i zdravstveno stanje. Premium menadžeri mogu da uporede sastav i u prikazima veština i finansija. Biraj vozače prema stazi, a ne samo prema ukupnoj oceni.",
+        "Otvori Trening i proveri trenutni plan pre izmena. Vozačima koji uskoro nastupaju možda su potrebni lakši treninzi ili oporavak; oni koji imaju vremena između trka mogu da razvijaju veštine. Kada je delegiranje dostupno, glavni trener može da vodi i plan treninga koji se redovno ažurira.",
+        "Otvori Opremu i proveri inventar i zalihe za trke. Utvrdi koju opremu i potrošni materijal već imaš pre odlaska na tržište. Ispravnu opremu ne moraš da zameniš samo zato što je bolja dostupna za kupovinu.",
+        "U kalendaru pronađi odgovarajuću trku. Pročitaj profil staze, uslove za učešće i rok prijave. Kada tim bude prihvaćen, otvori Pripremu trke: u planu trke izaberi vozače i resurse za podršku, a zatim pripremi planove etapa. Proveri spremnost pre zaključavanja planova.",
+        "Otvori Finansije i uporedi raspoloživi novac sa očekivanim troškovima pre sledećeg prihoda. Čak i bez novih kupovina timu treba novac za plate, putovanja i zalihe. Odeljak Šta prvo kupiti? objašnjava koja ulaganja mogu da sačekaju."
+      ],
+      "tips": [
+        "Za prvu trku izaberi stazu koja odgovara većem broju postojećih vozača. Tako ćeš naučiti više nego kupovinom jačeg vozača bez poznavanja potreba tima.",
+        "Posle trke proveri rezultate i umor vozača pre ponovne prijave. Po potrebi prilagodi sledeći plan.",
+        "Rokove proveravaj prema satu u podnožju stranice. Datumi u kalendaru i pripremi trke odnose se na vreme u igri."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Otvori Pregled",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Otvori Tim",
+          "to": "/dashboard/squad"
+        },
+        {
+          "label": "Otvori Finansije",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Šta prvo kupiti?",
+          "to": "/dashboard/manual?section=first-purchases"
+        }
+      ]
+    },
+    {
+      "id": "first-purchases",
+      "category": "Prvi koraci",
+      "title": "Šta prvo kupiti?",
+      "subtitle": "Kako iskoristiti početni budžet bez finansijskih problema za tim.",
+      "overview": "Možda već imaš vozače, opremu i zalihe potrebne za trke. Kupi nešto zato što rešava konkretan problem, a ne samo zato što je dostupno ili ima višu ocenu.",
+      "details": [
+        "Sačuvaj novčanu rezervu. U Finansijama proveri stanje, očekivane prihode i predstojeće troškove. Ostavi dovoljno za plate vozača i osoblja, troškove trka, zamensku opremu i nepredviđene izdatke. Nepotpisani sponzorski ugovor ili očekivana nagrada nisu raspoloživi novac. Odloži kupovinu koja ugrožava redovno plaćanje obaveza.",
+        "Zalihe za trke: pre kupovine proveri stanje zaliha. Bidoni za vodu, energetski gelovi i paketi ishrane troše se upotrebom. Etapna trka zahteva zalihe za više dana, ne samo za prvu etapu. Kompletni takmičarski dresovi i kišne jakne imaju ograničen broj upotreba, umesto da se potroše posle jedne etape. Kupi količine prema broju planiranih vozača i etapa i potrebama u planu etape.",
+        "Oprema: otvori inventar i proveri stanje i prikladnost opreme. Pouzdana postojeća oprema može da bude dovoljna za izabrane trke. Po potrebi zameni delove koji nedostaju ili su istrošeni i uporedi ponudu za popravku sa cenom zamene. Idi na tržište kada utvrdiš korisno poboljšanje. Velika doplata za malu prednost u retko korišćenoj kategoriji možda se na početku ne isplati.",
+        "Osoblje: prvo proveri koje su funkcije već pokrivene. Glavni trener pomaže dugoročnom razvoju vozača; medicinsko osoblje zdravlju i oporavku, a mehaničar održavanju opreme. Sportski direktor pomaže u pripremi trka. Utvrdi gde je timu najpotrebnija pomoć pa proveri platu i zahteve u vezi sa objektima pre zapošljavanja. Ne moraš odmah da popuniš sva radna mesta.",
+        "Skauting i transferi: pronađi konkretan nedostatak u sastavu, na primer vozača za uspone ili hronometar. Skautingom smanji neizvesnost o spoljnom vozaču pre važnog ugovora. Zajedno uporedi obeštećenje, platu i trajanje ugovora. I slobodan vozač može da bude skup. Izbegni kupovinu skupog vozača ako ostatak tima ne može da podnese to ulaganje.",
+        "Trening: počni redovnim treningom. Proveri imaju li vozači odgovarajući plan i dovoljno vremena za oporavak. Trening kampovi predstavljaju poseban trošak; pre rezervacije razmotri termin, cilj, cenu i postojeće obaveze na trkama. Kamp nije automatski bolje ulaganje od pouzdanog svakodnevnog plana.",
+        "Infrastruktura: objekti i vozila su dugoročna ulaganja. Unapredi ih kada ti je potreban veći kapacitet osoblja, bolja podrška ili određeno sredstvo za program trka. Pre potvrde proveri cenu, trajanje izgradnje i tekuće troškove. Ne gradi sve odjednom samo zato što su dostupni viši nivoi.",
+        "Ostale kupovine: neobaveznu personalizaciju, Premium usluge i druge dodatke razmatraj odvojeno od neophodnih troškova tima. Coins na nalogu i novac kluba dva su različita stanja. Pre potvrde proveri valutu i šta dobijaš.",
+        "Na primer, ako se približava brdovita etapna trka i već imaš odgovarajuću opremu, možda je bolje odmoriti umorne vozače, dopuniti zalihe i sačuvati novac za plate nego kupiti skupo poboljšanje za ravničarske trke. Drugom timu sa istrošenom opremom zamena može da bude prioritet."
+      ],
+      "tips": [
+        "Koristi stvarne cene i dostupne zalihe na trenutnim stranicama igre, a ne fiksni spisak za kupovinu. Različiti timovi imaju različite potrebe.",
+        "Pre veće kupovine zapitaj se da li će koristiti timu na sledećim trkama, da li je jeftinija mogućnost dovoljna i da li još uvek možeš da platiš račune."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Otvori Finansije",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Otvori Inventar",
+          "to": "/dashboard/equipment?tab=inventory"
+        },
+        {
+          "label": "Otvori Zalihe za trke",
+          "to": "/dashboard/equipment?tab=race-supplies"
+        },
+        {
+          "label": "Otvori Osoblje",
+          "to": "/dashboard/staff"
+        },
+        {
+          "label": "Otvori Skauting",
+          "to": "/dashboard/scouting"
+        },
+        {
+          "label": "Otvori Trening",
+          "to": "/dashboard/training"
+        },
+        {
+          "label": "Otvori Infrastrukturu",
+          "to": "/dashboard/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "game-time",
+      "category": "Prvi koraci",
+      "title": "Vreme u igri i rokovi",
+      "subtitle": "Izračunaj koliko stvarnog vremena preostaje do sledećeg roka.",
+      "overview": "Svi timovi dele isti kalendar igre. Sat u podnožju prikazuje trenutnu sezonu, datum i vreme. Igra se nastavlja posle odjave, pa rok može da istekne dok nisi prisutan.",
+      "facts": [
+        {
+          "label": "Normalna brzina igre",
+          "value": "1 dan u igri = 12 stvarnih sati"
+        },
+        {
+          "label": "1 nedelja u igri",
+          "value": "3½ stvarna dana"
+        }
+      ],
+      "details": [
+        "Pri normalnoj brzini dva dana u igri prođu tokom jednog stvarnog dana. Broj sezone pokazuje u kojoj je sezoni takmičenje; januar u igri ne mora da bude januar u stvarnosti.",
+        "Proveri datum i vreme konkretnog roka, ne samo datum trke. Na primer, ako je u igri 10. maja u 08:00, a plan trke se zatvara 11. maja u 08:00, obično imaš još 12 stvarnih sati. Rok u 12:00 istog dana u igri ostavlja približno dva stvarna sata.",
+        "Kalendar prikazuje datume trka i podatke o prijavama. Priprema trke pokazuje kada treba dovršiti plan trke i planove etapa. To su različiti koraci. Prihvaćena prijava još uvek može da ima nedovršenu pripremu.",
+        "I ostali sistemi koriste vreme igre. Ugovor, trening kamp, ponuda za transfer ili planirano plaćanje mogu da dospeju čak i ako se nisi prijavio. Koristi datum prikazan za pojedinačnu radnju umesto brojanja dana od poslednje posete.",
+        "Administracija igre može da zaustavi sat ili promeni brzinu. Primeri pretpostavljaju normalnu brzinu bez prekida. Ako sat nije dostupan ili deluje da stoji, osveži stranicu i proveri stanje pre nego što se osloniš na procenjeni rok."
+      ],
+      "tips": [
+        "Ako znaš da nećeš biti prisutan tokom noći, dovrši planove koji dospevaju pre sledeće posete. Možeš naknadno da ih pregledaš ili izmeniš dok je uređivanje dozvoljeno."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Otvori Kalendar",
+          "to": "/dashboard/calendar"
+        },
+        {
+          "label": "Otvori Pripremu trke",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Vodič za plan trke",
+          "to": "/dashboard/manual?section=race-plan-deep"
+        },
+        {
+          "label": "Vodič za plan etape",
+          "to": "/dashboard/manual?section=stage-plan-deep"
+        }
+      ]
+    }
+  ]
+}

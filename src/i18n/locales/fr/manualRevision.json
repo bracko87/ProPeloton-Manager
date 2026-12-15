@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "05d3c571834129147077695ec3900ac0b226d92a",
+  "sections": [
+    {
+      "id": "quick-start",
+      "category": "Premiers pas",
+      "title": "Vos premiers jours en tant que manager",
+      "subtitle": "Les points à vérifier avant votre première course.",
+      "overview": "Il n'est pas nécessaire de tout modifier dès la création de votre équipe. Commencez par connaître vos coureurs, vos ressources et les courses auxquelles vous pouvez raisonnablement participer.",
+      "facts": [
+        {
+          "label": "Votre point de départ quotidien",
+          "value": "Vue d'ensemble"
+        },
+        {
+          "label": "Avant de dépenser",
+          "value": "Finances et équipement"
+        }
+      ],
+      "details": [
+        "Commencez par la Vue d'ensemble. Repérez les alertes urgentes, les prochaines courses et les échéances. En l'absence de tâche urgente, prenez le temps de planifier au lieu de vouloir tout faire lors de votre première visite.",
+        "Ouvrez l'effectif et examinez les coureurs dont vous disposez. Consultez leurs profils pour identifier les spécialistes du plat, de la montagne, du sprint et du contre-la-montre, et vérifiez les salaires et les contrats. La rubrique Forme et développement indique la fatigue et l'état de santé. Les managers Premium peuvent aussi comparer l'effectif dans les vues Compétences et Finances. Choisissez les coureurs selon le parcours, et non uniquement selon leur note globale.",
+        "Ouvrez Entraînement et vérifiez le programme actuel avant de le modifier. Les coureurs qui vont bientôt courir peuvent avoir besoin de séances plus légères ou de récupération ; ceux qui disposent de temps entre deux courses peuvent travailler leurs compétences. Lorsque la délégation est disponible, l'entraîneur principal peut également gérer un programme glissant.",
+        "Ouvrez Équipement et vérifiez l'inventaire et les fournitures de course. Identifiez le matériel et les consommables déjà disponibles avant de consulter le marché. Il n'est pas nécessaire de remplacer du matériel utilisable simplement parce qu'un meilleur modèle est en vente.",
+        "Utilisez le calendrier pour trouver une course adaptée. Consultez le profil, les conditions de participation et la date limite de candidature. Une fois votre équipe acceptée, ouvrez Préparation de course : sélectionnez les coureurs et les ressources d'assistance dans le plan de course, puis préparez les plans d'étape. Vérifiez l'état de préparation avant le verrouillage des plans.",
+        "Ouvrez Finances et comparez la trésorerie disponible aux dépenses prévues avant votre prochaine rentrée d'argent. Même sans nouveaux achats, l'équipe doit payer les salaires, les déplacements et les fournitures. La rubrique Que faut-il acheter en premier ? explique quels investissements peuvent attendre."
+      ],
+      "tips": [
+        "Pour votre première course, choisissez un parcours adapté à plusieurs coureurs de votre effectif. Vous en apprendrez davantage qu'en achetant un coureur plus fort sans connaître les besoins de l'équipe.",
+        "Après une course, vérifiez les résultats et la fatigue des coureurs avant de les engager de nouveau. Adaptez votre prochain plan si nécessaire.",
+        "Consultez l'horloge en bas de page pour vérifier les échéances. Les dates du calendrier et de la préparation de course sont exprimées en temps de jeu."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Ouvrir la Vue d'ensemble",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Ouvrir l'effectif",
+          "to": "/dashboard/squad"
+        },
+        {
+          "label": "Ouvrir les finances",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Que faut-il acheter en premier ?",
+          "to": "/dashboard/manual?section=first-purchases"
+        }
+      ]
+    },
+    {
+      "id": "first-purchases",
+      "category": "Premiers pas",
+      "title": "Que faut-il acheter en premier ?",
+      "subtitle": "Utiliser le budget initial sans mettre l'équipe en difficulté financière.",
+      "overview": "Vous disposez peut-être déjà des coureurs, du matériel et des fournitures nécessaires pour courir. Achetez pour répondre à un besoin précis, et non parce qu'un article est disponible ou mieux noté.",
+      "details": [
+        "Conservez une réserve de trésorerie. Dans Finances, vérifiez le solde, les recettes attendues et les dépenses à venir. Prévoyez suffisamment d'argent pour les salaires des coureurs et du personnel, les frais de course, le matériel de remplacement et les imprévus. Un contrat de sponsoring non signé ou une prime espérée ne constituent pas de l'argent disponible. Reportez tout achat qui compromettrait le paiement de vos charges habituelles.",
+        "Fournitures de course : vérifiez les stocks avant d'acheter. Les bidons d'eau, les gels énergétiques et les packs nutritionnels sont consommés à l'utilisation. Une course par étapes exige des provisions pour plusieurs jours, pas uniquement pour la première étape. Les tenues complètes de course et les vestes de pluie ont un nombre limité d'utilisations, au lieu d'être consommées après une seule étape. Achetez en fonction du nombre de coureurs et d'étapes prévus, en vous référant aux quantités du plan d'étape.",
+        "Équipement : ouvrez l'inventaire et examinez l'état et l'adéquation du matériel. Un équipement fiable déjà en votre possession peut suffire pour les courses choisies. Remplacez si nécessaire les articles manquants ou usés et comparez le devis de réparation au prix de remplacement. Consultez le marché après avoir identifié une amélioration utile. Au début, payer cher pour un petit avantage dans une catégorie rarement utilisée n'est pas forcément rentable.",
+        "Personnel : commencez par déterminer les fonctions déjà couvertes. Un entraîneur principal est utile au développement des coureurs ; le personnel médical contribue à leur santé et à leur récupération, et le mécanicien à l'entretien du matériel. Le directeur sportif aide à préparer les courses. Identifiez les besoins prioritaires de l'équipe, puis vérifiez les salaires et les conditions liées aux installations avant de recruter. Tous les postes n'ont pas besoin d'être pourvus immédiatement.",
+        "Recrutement et transferts : cherchez à combler un manque précis dans l'effectif, par exemple un grimpeur ou un spécialiste du contre-la-montre. Faites observer un coureur externe pour réduire l'incertitude avant une transaction importante. Comparez ensemble l'indemnité de transfert, le salaire et la durée du contrat. Même un coureur libre peut coûter cher. Évitez de recruter un coureur onéreux si le reste de l'équipe ne peut pas supporter cette dépense.",
+        "Entraînement : commencez par l'entraînement régulier. Vérifiez que les coureurs suivent un programme adapté et disposent de suffisamment de temps pour récupérer. Les stages d'entraînement entraînent des frais supplémentaires ; examinez la période, l'objectif, le coût et les engagements sportifs avant de réserver. Un stage n'est pas automatiquement préférable à un bon programme quotidien.",
+        "Infrastructure : les installations et les véhicules sont des investissements à long terme. Améliorez-les lorsque vous avez besoin de personnel supplémentaire, d'une meilleure assistance ou d'un équipement spécifique pour votre calendrier. Vérifiez le coût, la durée de construction et les charges récurrentes avant de confirmer. Ne construisez pas tout à la fois sous prétexte que des niveaux supérieurs sont disponibles.",
+        "Autres achats : distinguez la personnalisation facultative, les services Premium et les autres extras des dépenses indispensables de l'équipe. Les Coins du compte et la trésorerie du club sont deux soldes distincts. Vérifiez la devise utilisée et la contrepartie avant de confirmer.",
+        "Par exemple, si une course par étapes vallonnée approche et que votre matériel est adapté, il peut être préférable de laisser récupérer les coureurs fatigués, de refaire les stocks et de réserver le reste de l'argent aux salaires plutôt que d'acheter une amélioration coûteuse pour les courses sur le plat. Une autre équipe dont le matériel est usé devra peut-être privilégier son remplacement."
+      ],
+      "tips": [
+        "Fiez-vous aux prix et aux stocks actuels affichés dans le jeu plutôt qu'à une liste d'achats fixe. Les besoins diffèrent selon les équipes.",
+        "Avant un achat important, demandez-vous s'il profitera à l'équipe lors des prochaines courses, si une solution moins chère suffit et si vous pourrez encore payer vos factures."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Ouvrir les finances",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Ouvrir l'inventaire",
+          "to": "/dashboard/equipment?tab=inventory"
+        },
+        {
+          "label": "Ouvrir les fournitures de course",
+          "to": "/dashboard/equipment?tab=race-supplies"
+        },
+        {
+          "label": "Ouvrir le personnel",
+          "to": "/dashboard/staff"
+        },
+        {
+          "label": "Ouvrir le recrutement",
+          "to": "/dashboard/scouting"
+        },
+        {
+          "label": "Ouvrir l'entraînement",
+          "to": "/dashboard/training"
+        },
+        {
+          "label": "Ouvrir l'infrastructure",
+          "to": "/dashboard/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "game-time",
+      "category": "Premiers pas",
+      "title": "Temps de jeu et échéances",
+      "subtitle": "Calculez le temps réel restant avant la prochaine échéance.",
+      "overview": "Toutes les équipes partagent le même calendrier de jeu. L'horloge en bas de page indique la saison, la date et l'heure actuelles. Le jeu continue lorsque vous vous déconnectez : une échéance peut donc passer en votre absence.",
+      "facts": [
+        {
+          "label": "Vitesse normale du jeu",
+          "value": "1 jour de jeu = 12 heures réelles"
+        },
+        {
+          "label": "1 semaine de jeu",
+          "value": "3½ jours réels"
+        }
+      ],
+      "details": [
+        "À vitesse normale, deux jours de jeu s'écoulent en un jour réel. Le numéro de saison indique la saison de compétition en cours ; janvier dans le jeu ne correspond pas nécessairement à janvier dans la vie réelle.",
+        "Vérifiez la date et l'heure de l'échéance précise, pas seulement la date de la course. Par exemple, si nous sommes le 10 mai à 08:00 dans le jeu et que le plan de course se ferme le 11 mai à 08:00, il vous reste normalement 12 heures réelles. Une échéance à 12:00 le même jour de jeu laisserait environ deux heures réelles.",
+        "Le calendrier indique les dates des courses et les informations relatives aux candidatures. La préparation de course précise quand le plan de course et les plans d'étape doivent être terminés. Il s'agit d'étapes distinctes. Une course acceptée peut encore avoir un plan de préparation incomplet.",
+        "Les autres systèmes suivent également le temps de jeu. Un contrat, un stage d'entraînement, une offre de transfert ou un paiement programmé peut arriver à échéance sans que vous vous soyez connecté. Utilisez la date affichée pour chaque action au lieu de compter les jours depuis votre dernière visite.",
+        "L'administration du jeu peut mettre l'horloge en pause ou modifier sa vitesse. Les exemples ci-dessus supposent une vitesse normale et sans interruption. Si l'horloge est indisponible ou semble arrêtée, actualisez la page et vérifiez son état avant de vous fier à une estimation."
+      ],
+      "tips": [
+        "Si vous savez que vous serez absent pendant la nuit, terminez les plans dont l'échéance précède votre prochaine visite. Vous pourrez les revoir ou les ajuster tant que la période de modification reste ouverte."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Ouvrir le calendrier",
+          "to": "/dashboard/calendar"
+        },
+        {
+          "label": "Ouvrir la préparation de course",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Guide du plan de course",
+          "to": "/dashboard/manual?section=race-plan-deep"
+        },
+        {
+          "label": "Guide du plan d'étape",
+          "to": "/dashboard/manual?section=stage-plan-deep"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "05d3c571834129147077695ec3900ac0b226d92a",
+  "sections": [
+    {
+      "id": "quick-start",
+      "category": "Primeros pasos",
+      "title": "Tus primeros días como mánager",
+      "subtitle": "Qué revisar antes de participar en tu primera carrera.",
+      "overview": "No hace falta cambiarlo todo al crear un equipo. Primero conoce a tus corredores, los recursos de los que dispones y las carreras en las que puedes participar de forma realista.",
+      "facts": [
+        {
+          "label": "Tu punto de partida diario",
+          "value": "Resumen"
+        },
+        {
+          "label": "Antes de gastar",
+          "value": "Finanzas y equipamiento"
+        }
+      ],
+      "details": [
+        "Empieza en Resumen. Busca avisos urgentes, próximas carreras y plazos. Si no hay tareas urgentes, puedes planificar con calma en lugar de intentar hacerlo todo en tu primera visita.",
+        "Abre Plantilla y revisa los corredores que ya tienes. Consulta sus perfiles para identificar especialistas en llano, montaña, esprint y contrarreloj, y comprobar salarios y contratos. Forma y desarrollo muestra la fatiga y la salud. Los mánagers Premium también pueden comparar la plantilla en las vistas de habilidades y finanzas. Elige corredores según el recorrido, no solo por su valoración general.",
+        "Abre Entrenamiento y revisa el plan actual antes de modificarlo. Los corredores que compiten pronto pueden necesitar sesiones más suaves o recuperación; quienes tienen días libres entre carreras pueden desarrollar sus habilidades. El entrenador principal también puede gestionar un plan continuo cuando la delegación esté disponible.",
+        "Abre Equipamiento y comprueba Inventario y Suministros de carrera. Averigua qué material y consumibles posees antes de visitar el mercado. No necesitas sustituir un equipo que funciona solo porque haya otro mejor a la venta.",
+        "Usa el calendario para buscar una carrera adecuada. Lee el perfil, los requisitos de participación y el plazo de inscripción. Una vez aceptado tu equipo, abre Preparación de carrera: elige corredores y recursos de apoyo en el plan de carrera y después prepara los planes de etapa. Comprueba el estado de preparación antes del cierre de los planes.",
+        "Abre Finanzas y compara el saldo disponible con los gastos previstos hasta tu próximo ingreso. Incluso si no haces compras, el equipo necesita dinero para salarios, viajes y suministros. En ¿Qué debería comprar primero? encontrarás inversiones que pueden esperar."
+      ],
+      "tips": [
+        "Para tu primera carrera, elige un recorrido adecuado para varios corredores de tu plantilla. Aprenderás más así que fichando a un corredor más fuerte sin saber qué necesita tu equipo.",
+        "Después de una carrera, revisa los resultados y la fatiga antes de volver a inscribir a los corredores. Ajusta el próximo plan si es necesario.",
+        "Consulta el reloj del pie de página para comprobar los plazos. Las fechas del calendario y de la preparación de carrera corresponden al tiempo del juego."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Abrir Resumen",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Abrir Plantilla",
+          "to": "/dashboard/squad"
+        },
+        {
+          "label": "Abrir Finanzas",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "¿Qué debería comprar primero?",
+          "to": "/dashboard/manual?section=first-purchases"
+        }
+      ]
+    },
+    {
+      "id": "first-purchases",
+      "category": "Primeros pasos",
+      "title": "¿Qué debería comprar primero?",
+      "subtitle": "Cómo utilizar el presupuesto inicial sin dejar al equipo sin dinero.",
+      "overview": "Puede que ya tengas los corredores, el equipamiento y los suministros necesarios para competir. Compra algo porque resuelve un problema concreto, no porque esté disponible o tenga una valoración mayor.",
+      "details": [
+        "Mantén una reserva de dinero. En Finanzas comprueba el saldo, los ingresos previstos y los próximos gastos. Guarda suficiente para salarios de corredores y personal, costes de carrera, material de repuesto e imprevistos. No cuentes un patrocinio sin firmar o un premio esperado como dinero disponible. Si una compra impide cubrir los gastos habituales, aplázala.",
+        "Suministros de carrera: comprueba las existencias antes de comprar. Los bidones de agua, geles energéticos y paquetes de nutrición se consumen al utilizarlos. Una carrera por etapas exige suministros para varios días, no solo para la primera etapa. Los maillots completos de carrera y los impermeables tienen un número limitado de usos en lugar de consumirse tras una sola etapa. Compra según los corredores y etapas previstos; consulta las cantidades necesarias en el plan de etapa.",
+        "Equipamiento: abre Inventario y revisa el estado y la idoneidad del material. Un equipo fiable que ya posees puede bastar para las carreras elegidas. Sustituye el material que falte o esté desgastado cuando sea necesario y compara el presupuesto de reparación con el precio de reemplazo. Acude al mercado cuando hayas identificado una mejora útil. Pagar mucho por una mejora pequeña en una categoría que apenas utilizas quizá no compense al principio.",
+        "Personal: empieza por comprobar qué funciones están cubiertas. Un entrenador principal ayuda al desarrollo continuo; el personal médico favorece la salud y la recuperación, y un mecánico facilita el mantenimiento. Un director deportivo apoya la preparación de carreras. Decide dónde necesita ayuda tu equipo y comprueba los salarios y los requisitos de instalaciones antes de contratar. No es necesario cubrir todos los puestos de inmediato.",
+        "Ojeo y fichajes: busca una carencia concreta en la plantilla, por ejemplo, un especialista en montaña o contrarreloj. Utiliza el ojeo para reducir la incertidumbre sobre un corredor externo antes de cerrar una operación importante. Compara conjuntamente el precio del traspaso, el salario y la duración del contrato. Un agente libre también puede resultar caro. Evita fichar a un corredor costoso si el resto del equipo no puede sostener esa inversión.",
+        "Entrenamiento: empieza con el entrenamiento regular. Comprueba si tus corredores tienen un plan adecuado y suficiente tiempo de recuperación. Las concentraciones de entrenamiento son un gasto adicional; valora el momento, el objetivo, el coste y los compromisos de carrera antes de reservar. Una concentración no es necesariamente mejor inversión que un buen plan diario.",
+        "Infraestructura: las instalaciones y los vehículos son inversiones a largo plazo. Mejora cuando necesites más capacidad de personal, mejor apoyo o un recurso concreto para tu calendario. Comprueba el precio, el tiempo de construcción y los gastos recurrentes antes de confirmar. No construyas todo a la vez solo porque haya niveles superiores disponibles.",
+        "Otras compras: considera la personalización opcional, los servicios Premium y otros extras por separado de los gastos esenciales. Las Coins de la cuenta y el dinero del club son saldos distintos. Comprueba qué moneda se usa y qué recibes antes de confirmar.",
+        "Por ejemplo, si se acerca una carrera por etapas con terreno ondulado y ya tienes material adecuado, puede convenir más dar descanso a los corredores cansados, reponer suministros y reservar dinero para salarios que comprar una costosa mejora para carreras llanas. Otro equipo con material desgastado quizá deba priorizar su sustitución."
+      ],
+      "tips": [
+        "Utiliza los precios y las existencias actuales del juego en vez de una lista de compras fija. Las prioridades dependen de cada equipo.",
+        "Antes de una compra importante, pregúntate si beneficiará al equipo en las próximas carreras, si basta una alternativa más barata y si podrás seguir pagando las facturas."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Abrir Finanzas",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Abrir Inventario",
+          "to": "/dashboard/equipment?tab=inventory"
+        },
+        {
+          "label": "Abrir Suministros de carrera",
+          "to": "/dashboard/equipment?tab=race-supplies"
+        },
+        {
+          "label": "Abrir Personal",
+          "to": "/dashboard/staff"
+        },
+        {
+          "label": "Abrir Ojeo",
+          "to": "/dashboard/scouting"
+        },
+        {
+          "label": "Abrir Entrenamiento",
+          "to": "/dashboard/training"
+        },
+        {
+          "label": "Abrir Infraestructura",
+          "to": "/dashboard/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "game-time",
+      "category": "Primeros pasos",
+      "title": "Tiempo del juego y plazos",
+      "subtitle": "Calcula cuánto tiempo real queda hasta el siguiente plazo.",
+      "overview": "Todos los equipos comparten el mismo calendario del juego. El reloj del pie de página muestra la temporada, la fecha y la hora actuales. El juego sigue avanzando cuando cierras sesión, así que los plazos pueden vencer mientras estás ausente.",
+      "facts": [
+        {
+          "label": "Velocidad normal del juego",
+          "value": "1 día de juego = 12 horas reales"
+        },
+        {
+          "label": "1 semana de juego",
+          "value": "3½ días reales"
+        }
+      ],
+      "details": [
+        "A velocidad normal, transcurren dos días del juego en un día real. El número de temporada indica en qué temporada está la competición; enero en el juego no tiene por qué ser enero en la vida real.",
+        "Lee la fecha y hora del plazo concreto, no solo la fecha de la carrera. Por ejemplo, si en el juego es el 10 de mayo a las 08:00 y el plan de carrera cierra el 11 de mayo a las 08:00, normalmente te quedan 12 horas reales. Un plazo a las 12:00 del mismo día de juego dejaría unas dos horas reales.",
+        "El calendario muestra las fechas de las carreras y los datos de inscripción. Preparación de carrera indica cuándo deben completarse el plan de carrera y los planes de etapa. Son pasos distintos. Una carrera aceptada puede tener todavía una preparación incompleta.",
+        "Otros sistemas también utilizan el tiempo del juego. Un contrato puede vencer, una concentración, oferta de traspaso o pago programado puede llegar a su fecha límite aunque no hayas iniciado sesión. Consulta la fecha de cada acción en lugar de contar los días desde tu última visita.",
+        "La administración puede pausar el reloj del juego o cambiar su velocidad. Los ejemplos anteriores suponen la velocidad normal sin interrupciones. Si el reloj no está disponible o parece detenido, actualiza la página y comprueba el estado antes de confiar en un plazo estimado."
+      ],
+      "tips": [
+        "Si sabes que estarás ausente durante la noche, termina los planes que vencen antes de tu próxima visita. Podrás revisarlos o modificarlos después si el periodo de edición sigue abierto."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Abrir Calendario",
+          "to": "/dashboard/calendar"
+        },
+        {
+          "label": "Abrir Preparación de carrera",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Guía del plan de carrera",
+          "to": "/dashboard/manual?section=race-plan-deep"
+        },
+        {
+          "label": "Guía del plan de etapa",
+          "to": "/dashboard/manual?section=stage-plan-deep"
+        }
+      ]
+    }
+  ]
+}

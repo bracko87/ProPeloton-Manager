@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "05d3c571834129147077695ec3900ac0b226d92a",
+  "sections": [
+    {
+      "id": "quick-start",
+      "category": "Erste Schritte",
+      "title": "Deine ersten Tage als Manager",
+      "subtitle": "Was du vor deinem ersten Rennen prüfen solltest.",
+      "overview": "Du musst nicht gleich nach der Teamgründung alles ändern. Lerne zuerst deine Fahrer, deine Ausrüstung und die Rennen kennen, an denen du realistisch teilnehmen kannst.",
+      "facts": [
+        {
+          "label": "Dein täglicher Ausgangspunkt",
+          "value": "Übersicht"
+        },
+        {
+          "label": "Vor größeren Ausgaben",
+          "value": "Finanzen und Ausrüstung"
+        }
+      ],
+      "details": [
+        "Beginne in der Übersicht. Achte auf dringende Hinweise, anstehende Rennen und Fristen. Gibt es nichts Dringendes, kannst du in Ruhe vorausplanen, statt beim ersten Besuch alles erledigen zu wollen.",
+        "Öffne den Kader und sieh dir deine vorhandenen Fahrer an. In den Fahrerprofilen erkennst du Stärken auf flachen Strecken, am Berg, im Sprint und im Zeitfahren; prüfe auch Gehälter und Verträge. Unter Form & Entwicklung findest du Ermüdung und Gesundheitszustand. Premium-Manager können den Kader zusätzlich in der Fähigkeiten- und Finanzansicht vergleichen. Wähle Fahrer passend zur Strecke, nicht nur nach ihrer Gesamtstärke.",
+        "Öffne das Training und prüfe den aktuellen Plan, bevor du ihn änderst. Fahrer mit baldigen Rennen brauchen möglicherweise leichtere Einheiten oder Erholung; Fahrer mit Rennpausen können an ihren Fähigkeiten arbeiten. Wo die Delegation verfügbar ist, kann der Cheftrainer auch einen fortlaufenden Trainingsplan verwalten.",
+        "Öffne die Ausrüstung und prüfe Inventar und Rennbedarf. Finde heraus, welche Teile und Verbrauchsmaterialien du bereits besitzt, bevor du den Markt besuchst. Eine brauchbare Ausstattung musst du nicht ersetzen, nur weil eine bessere angeboten wird.",
+        "Suche im Kalender ein geeignetes Rennen. Lies Streckenprofil, Teilnahmebedingungen und Bewerbungsfrist. Nach Annahme der Bewerbung öffnest du die Rennvorbereitung: Wähle Fahrer und Unterstützung im Rennplan aus und erstelle dann die Etappenpläne. Prüfe den Bereitschaftsstatus vor Ablauf der Bearbeitungsfristen.",
+        "Öffne die Finanzen und vergleiche dein verfügbares Guthaben mit den erwarteten Ausgaben bis zum nächsten Zahlungseingang. Auch ohne Neuanschaffungen braucht das Team Geld für Gehälter, Reisen und Rennbedarf. Unter Was sollte ich zuerst kaufen? erfährst du, welche Investitionen warten können."
+      ],
+      "tips": [
+        "Wähle für dein erstes Rennen eine Strecke, die zu mehreren deiner vorhandenen Fahrer passt. Daraus lernst du mehr, als wenn du einen stärkeren Fahrer kaufst, ohne zu wissen, was deinem Team fehlt.",
+        "Prüfe nach einem Rennen die Ergebnisse und die Ermüdung deiner Fahrer, bevor du sie erneut einsetzt. Passe den nächsten Plan bei Bedarf an.",
+        "Nutze die Uhr in der Fußzeile zur Kontrolle der Fristen. Kalender und Rennvorbereitung zeigen Spielzeit an."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Übersicht öffnen",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Kader öffnen",
+          "to": "/dashboard/squad"
+        },
+        {
+          "label": "Finanzen öffnen",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Was sollte ich zuerst kaufen?",
+          "to": "/dashboard/manual?section=first-purchases"
+        }
+      ]
+    },
+    {
+      "id": "first-purchases",
+      "category": "Erste Schritte",
+      "title": "Was sollte ich zuerst kaufen?",
+      "subtitle": "So setzt du dein Startbudget ein, ohne das Team in Geldnot zu bringen.",
+      "overview": "Vielleicht besitzt du bereits die nötige Ausrüstung, Fahrer und Vorräte für den Rennbetrieb. Kaufe etwas, weil es ein konkretes Problem löst, nicht nur weil es verfügbar ist oder einen höheren Wert hat.",
+      "details": [
+        "Halte eine Geldreserve. Prüfe unter Finanzen den Kontostand, erwartete Einnahmen und anstehende Ausgaben. Plane genug für Fahrer- und Personalgehälter, Rennkosten, Ersatzausrüstung und Unvorhergesehenes ein. Ein noch nicht unterschriebener Sponsorenvertrag oder erwartetes Preisgeld ist kein verfügbares Guthaben. Gefährdet ein Kauf deine laufenden Zahlungen, verschiebe ihn.",
+        "Rennbedarf: Prüfe zuerst deine Vorräte. Trinkflaschen, Energiegels und Nahrungspakete werden bei Gebrauch verbraucht. Ein Etappenrennen erfordert Vorräte für mehrere Tage, nicht nur für die erste Etappe. Komplette Renntrikots und Regenjacken haben eine begrenzte Anzahl an Einsätzen, statt nach einer Etappe verbraucht zu sein. Kaufe passend zur Zahl der Fahrer und geplanten Etappen; orientiere dich am Bedarf im Etappenplan.",
+        "Ausrüstung: Öffne das Inventar und prüfe Zustand und Eignung deiner Teile. Eine zuverlässige vorhandene Ausstattung kann für die gewählten Rennen ausreichen. Ersetze bei Bedarf fehlende oder verschlissene Teile und vergleiche Reparaturangebot und Ersatzpreis. Besuche den Markt, wenn du eine sinnvolle Verbesserung gefunden hast. Ein kleiner Vorteil in einer selten genutzten Kategorie rechtfertigt anfangs nicht unbedingt einen hohen Aufpreis.",
+        "Personal: Prüfe zuerst, welche Aufgaben bereits abgedeckt sind. Ein Cheftrainer hilft bei der langfristigen Fahrerentwicklung; medizinisches Personal unterstützt Gesundheit und Erholung, ein Mechaniker die Wartung der Ausrüstung. Ein Sportdirektor hilft bei der Rennvorbereitung. Entscheide, wo dein Team Unterstützung braucht, und prüfe Gehalt sowie Gebäudeanforderungen vor der Einstellung. Nicht jede Stelle muss sofort besetzt werden.",
+        "Scouting und Transfers: Suche gezielt nach einer Lücke im Kader, etwa einem Berg- oder Zeitfahrspezialisten. Scouting verringert die Unsicherheit über externe Fahrer vor einem wichtigen Vertragsabschluss. Vergleiche Ablöse, Gehalt und Vertragsdauer gemeinsam. Auch ein ablösefreier Fahrer kann teuer sein. Vermeide einen kostspieligen Einzeltransfer, wenn der übrige Kader darunter leidet.",
+        "Training: Beginne mit dem regulären Training. Prüfe, ob deine Fahrer geeignete Pläne und ausreichend Erholungszeit haben. Trainingslager kosten zusätzlich; berücksichtige Zeitpunkt, Ziel, Kosten und bestehende Renntermine vor der Buchung. Ein Lager ist nicht automatisch sinnvoller als ein verlässlicher Alltagsplan.",
+        "Infrastruktur: Gebäude und Fahrzeuge sind langfristige Investitionen. Baue aus, wenn du mehr Personalkapazität, bessere Unterstützung oder ein bestimmtes Fahrzeug für deine Rennen brauchst. Prüfe Kosten, Bauzeit und laufende Kosten vor der Bestätigung. Baue nicht alles gleichzeitig aus, nur weil höhere Stufen verfügbar sind.",
+        "Weitere Käufe: Beurteile optionale Gestaltung, Premium-Dienste und Extras getrennt von unverzichtbaren Teamkosten. Konto-Coins und Clubguthaben sind verschiedene Guthaben. Prüfe vor der Bestätigung, welche Währung verwendet wird und was du dafür erhältst.",
+        "Beispiel: Steht ein hügeliges Etappenrennen bevor und besitzt du geeignete Ausrüstung, kann es sinnvoller sein, müde Fahrer zu schonen, Rennbedarf aufzufüllen und Geld für Gehälter zurückzulegen, als eine teure Verbesserung für Flachrennen zu kaufen. Bei einem Team mit verschlissenen Teilen kann Ersatz dagegen Vorrang haben."
+      ],
+      "tips": [
+        "Orientiere dich an aktuellen Preisen und verfügbaren Beständen im Spiel statt an einer starren Einkaufsliste. Unterschiedliche Teams brauchen unterschiedliche Anschaffungen.",
+        "Frage dich vor einem größeren Kauf, ob dein Team in den nächsten Rennen davon profitiert, ob eine günstigere Lösung reicht und ob du danach noch deine Rechnungen bezahlen kannst."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Finanzen öffnen",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Inventar öffnen",
+          "to": "/dashboard/equipment?tab=inventory"
+        },
+        {
+          "label": "Rennbedarf öffnen",
+          "to": "/dashboard/equipment?tab=race-supplies"
+        },
+        {
+          "label": "Personal öffnen",
+          "to": "/dashboard/staff"
+        },
+        {
+          "label": "Scouting öffnen",
+          "to": "/dashboard/scouting"
+        },
+        {
+          "label": "Training öffnen",
+          "to": "/dashboard/training"
+        },
+        {
+          "label": "Infrastruktur öffnen",
+          "to": "/dashboard/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "game-time",
+      "category": "Erste Schritte",
+      "title": "Spielzeit und Fristen",
+      "subtitle": "Berechne, wie viel echte Zeit bis zur nächsten Frist bleibt.",
+      "overview": "Alle Teams teilen denselben Spielkalender. Die Uhr in der Fußzeile zeigt Saison, Datum und Uhrzeit. Das Spiel läuft weiter, wenn du dich abmeldest; Fristen können auch in deiner Abwesenheit ablaufen.",
+      "facts": [
+        {
+          "label": "Normale Spielgeschwindigkeit",
+          "value": "1 Spieltag = 12 Stunden in Echtzeit"
+        },
+        {
+          "label": "1 Spielwoche",
+          "value": "3½ Tage in Echtzeit"
+        }
+      ],
+      "details": [
+        "Bei normaler Geschwindigkeit vergehen zwei Spieltage an einem echten Tag. Die Saisonnummer zeigt, in welcher Saison der Wettbewerb stattfindet; Januar im Spiel muss nicht Januar im echten Leben sein.",
+        "Achte auf Datum und Uhrzeit der tatsächlichen Frist, nicht nur auf den Renntag. Ist es beispielsweise im Spiel der 10. Mai um 08:00 Uhr und der Rennplan schließt am 11. Mai um 08:00 Uhr, bleiben normalerweise 12 echte Stunden. Eine Frist am selben Spieltag um 12:00 Uhr lässt ungefähr zwei echte Stunden Zeit.",
+        "Der Kalender zeigt Renntermine und Bewerbungsinformationen. Die Rennvorbereitung zeigt, wann Rennplan und Etappenpläne fertig sein müssen. Das sind getrennte Schritte. Auch bei einer angenommenen Bewerbung kann die Vorbereitung noch fehlen.",
+        "Weitere Systeme nutzen ebenfalls die Spielzeit. Vertragsabläufe, Trainingslager, Transferangebote oder geplante Zahlungen können fällig werden, ohne dass du dich anmeldest. Nutze das angezeigte Datum des jeweiligen Vorgangs, statt die Tage seit deinem letzten Besuch zu zählen.",
+        "Die Spieladministration kann die Uhr anhalten oder die Geschwindigkeit ändern. Die Beispiele gelten für normale Geschwindigkeit ohne Unterbrechungen. Wird die Uhr nicht angezeigt oder scheint sie stillzustehen, aktualisiere die Seite und prüfe den Status, bevor du dich auf eine geschätzte Frist verlässt."
+      ],
+      "tips": [
+        "Wenn du weißt, dass du über Nacht nicht online bist, erledige alle Pläne, deren Frist vor deinem nächsten Besuch liegt. Solange die Bearbeitungsfrist offen ist, kannst du sie später prüfen oder ändern."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Kalender öffnen",
+          "to": "/dashboard/calendar"
+        },
+        {
+          "label": "Rennvorbereitung öffnen",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Leitfaden zum Rennplan",
+          "to": "/dashboard/manual?section=race-plan-deep"
+        },
+        {
+          "label": "Leitfaden zum Etappenplan",
+          "to": "/dashboard/manual?section=stage-plan-deep"
+        }
+      ]
+    }
+  ]
+}

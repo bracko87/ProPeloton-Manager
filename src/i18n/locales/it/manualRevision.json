@@ -1,0 +1,150 @@
+{
+  "sourceCommit": "05d3c571834129147077695ec3900ac0b226d92a",
+  "sections": [
+    {
+      "id": "quick-start",
+      "category": "Primi passi",
+      "title": "I tuoi primi giorni da manager",
+      "subtitle": "Cosa controllare prima di partecipare alla tua prima gara.",
+      "overview": "Non devi cambiare tutto appena crei una squadra. Inizia conoscendo i corridori, le risorse che possiedi e le gare alle quali puoi realisticamente partecipare.",
+      "facts": [
+        {
+          "label": "Il tuo punto di partenza quotidiano",
+          "value": "Panoramica"
+        },
+        {
+          "label": "Prima di spendere",
+          "value": "Finanze e attrezzatura"
+        }
+      ],
+      "details": [
+        "Comincia dalla Panoramica. Cerca avvisi urgenti, prossime gare e scadenze. Se non ci sono attività urgenti, puoi pianificare con calma anziché cercare di fare tutto alla prima visita.",
+        "Apri la rosa e osserva i corridori che hai già. Consulta i profili individuali per individuare chi è adatto alla pianura, alla salita, agli sprint e alle cronometro, e controlla stipendi e contratti. Forma e sviluppo mostra affaticamento e salute. I manager Premium possono anche confrontare la rosa nelle viste Abilità e Finanze. Scegli i corridori in base al percorso, non soltanto alla valutazione complessiva.",
+        "Apri Allenamento e controlla il programma attuale prima di modificarlo. I corridori che gareggeranno presto potrebbero aver bisogno di sedute più leggere o di recupero; quelli con tempo tra le gare possono lavorare sulle abilità. Quando la delega è disponibile, l'allenatore capo può gestire anche un piano di allenamento aggiornato continuamente.",
+        "Apri Attrezzatura e controlla Inventario e Rifornimenti di gara. Scopri quali articoli e materiali di consumo possiedi già prima di andare al mercato. Non devi sostituire una configurazione utilizzabile solo perché ne esiste una migliore in vendita.",
+        "Usa il calendario per trovare una gara adatta. Leggi il profilo del percorso, i requisiti di partecipazione e la scadenza per la candidatura. Dopo l'accettazione della squadra, apri Preparazione gara: seleziona corridori e risorse di supporto nel piano gara, poi prepara i piani di tappa. Verifica lo stato di preparazione prima che i piani vengano bloccati.",
+        "Apri Finanze e confronta la liquidità disponibile con le spese previste prima del prossimo incasso. Anche senza acquisti, la squadra ha bisogno di denaro per stipendi, trasferte e rifornimenti. La sezione Cosa dovrei acquistare per primo? spiega quali investimenti possono aspettare."
+      ],
+      "tips": [
+        "Per la prima gara, scegli un percorso adatto a diversi corridori già in rosa. Imparerai di più che acquistando un corridore più forte senza sapere di cosa ha bisogno la squadra.",
+        "Dopo una gara, controlla risultati e affaticamento prima di schierare nuovamente i corridori. Modifica il prossimo piano se necessario.",
+        "Usa l'orologio a piè di pagina per verificare le scadenze. Le date del calendario e della preparazione gara sono date di gioco."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Apri Panoramica",
+          "to": "/dashboard/overview"
+        },
+        {
+          "label": "Apri Rosa",
+          "to": "/dashboard/squad"
+        },
+        {
+          "label": "Apri Finanze",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Cosa dovrei acquistare per primo?",
+          "to": "/dashboard/manual?section=first-purchases"
+        }
+      ]
+    },
+    {
+      "id": "first-purchases",
+      "category": "Primi passi",
+      "title": "Cosa dovrei acquistare per primo?",
+      "subtitle": "Come utilizzare il budget iniziale senza lasciare la squadra senza denaro.",
+      "overview": "Potresti già disporre dei corridori, dell'attrezzatura e dei rifornimenti necessari per gareggiare. Acquista qualcosa perché risolve un problema concreto, non perché è disponibile o ha una valutazione più alta.",
+      "details": [
+        "Conserva una riserva di liquidità. In Finanze controlla il saldo, le entrate previste e le prossime spese. Tieni da parte abbastanza denaro per gli stipendi di corridori e personale, i costi delle gare, l'attrezzatura sostitutiva e gli imprevisti. Un accordo di sponsorizzazione non firmato o un premio atteso non sono denaro già disponibile. Rimanda un acquisto se impedisce di coprire le spese ordinarie.",
+        "Rifornimenti di gara: controlla le scorte prima di comprare. Borracce d'acqua, gel energetici e confezioni nutrizionali si consumano con l'uso. Una corsa a tappe richiede rifornimenti per diversi giorni, non soltanto per la prima tappa. Le divise da gara complete e le giacche antipioggia hanno un numero limitato di utilizzi, anziché consumarsi dopo una sola tappa. Acquista in base al numero di corridori e tappe previsti; consulta le quantità richieste nel piano di tappa.",
+        "Attrezzatura: apri l'inventario e verifica lo stato e l'idoneità del materiale. Una configurazione affidabile già disponibile può bastare per le gare scelte. Sostituisci gli articoli mancanti o usurati se necessari e confronta il preventivo di riparazione con il prezzo di sostituzione. Visita il mercato quando individui un miglioramento utile. Spendere molto per un piccolo vantaggio in una categoria usata raramente potrebbe non convenire all'inizio.",
+        "Personale: inizia verificando quali mansioni sono già coperte. Un allenatore capo è utile per lo sviluppo continuo; il personale medico aiuta la salute e il recupero, mentre un meccanico supporta la manutenzione dell'attrezzatura. Un direttore sportivo aiuta nella preparazione delle gare. Valuta dove serve più supporto, quindi controlla stipendio e requisiti delle strutture prima di assumere. Non devi occupare subito ogni posizione disponibile.",
+        "Scouting e trasferimenti: cerca una lacuna specifica nella rosa, per esempio uno scalatore o uno specialista delle cronometro. Usa lo scouting per ridurre l'incertezza su un corridore esterno prima di concludere un accordo importante. Confronta insieme costo del trasferimento, stipendio e durata del contratto. Anche uno svincolato può essere costoso. Evita un acquisto oneroso se il resto della squadra non può sostenere l'investimento.",
+        "Allenamento: comincia con l'allenamento regolare. Controlla se i corridori dispongono di un programma adeguato e di sufficiente tempo per recuperare. I ritiri di allenamento sono una spesa separata; valuta periodo, obiettivo, costo e impegni agonistici prima di prenotare. Un ritiro non è automaticamente un investimento migliore di un buon piano quotidiano.",
+        "Infrastrutture: strutture e veicoli sono investimenti a lungo termine. Potenziali quando servono maggiore capacità di personale, supporto migliore o una risorsa specifica per il programma gare. Verifica costi, tempi di costruzione ed eventuali spese ricorrenti prima di confermare. Non costruire tutto contemporaneamente solo perché sono disponibili livelli superiori.",
+        "Altri acquisti: considera personalizzazione facoltativa, servizi Premium e altri extra separatamente dalle spese indispensabili della squadra. I Coins dell'account e la liquidità del club sono saldi distinti. Prima di confermare, verifica la valuta utilizzata e cosa riceverai.",
+        "Per esempio, se si avvicina una corsa a tappe collinare e possiedi già materiale adatto, potrebbe convenire far riposare i corridori stanchi, rifornire le scorte e conservare il resto del denaro per gli stipendi invece di acquistare un costoso miglioramento per le gare in pianura. Una squadra con materiale usurato potrebbe invece dare priorità alla sostituzione."
+      ],
+      "tips": [
+        "Usa i prezzi e le scorte effettivamente disponibili nelle pagine del gioco, non una lista di acquisti fissa. Squadre diverse possono avere priorità diverse.",
+        "Prima di una spesa importante, chiediti se sarà utile nelle prossime gare, se basta un'alternativa più economica e se potrai ancora pagare le fatture."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Apri Finanze",
+          "to": "/dashboard/finance"
+        },
+        {
+          "label": "Apri Inventario",
+          "to": "/dashboard/equipment?tab=inventory"
+        },
+        {
+          "label": "Apri Rifornimenti di gara",
+          "to": "/dashboard/equipment?tab=race-supplies"
+        },
+        {
+          "label": "Apri Personale",
+          "to": "/dashboard/staff"
+        },
+        {
+          "label": "Apri Scouting",
+          "to": "/dashboard/scouting"
+        },
+        {
+          "label": "Apri Allenamento",
+          "to": "/dashboard/training"
+        },
+        {
+          "label": "Apri Infrastrutture",
+          "to": "/dashboard/infrastructure"
+        }
+      ]
+    },
+    {
+      "id": "game-time",
+      "category": "Primi passi",
+      "title": "Tempo di gioco e scadenze",
+      "subtitle": "Calcola quanto tempo reale manca alla prossima scadenza.",
+      "overview": "Tutte le squadre condividono lo stesso calendario di gioco. L'orologio a piè di pagina mostra stagione, data e ora correnti. Il gioco continua dopo la disconnessione, quindi le scadenze possono passare mentre sei assente.",
+      "facts": [
+        {
+          "label": "Velocità normale del gioco",
+          "value": "1 giorno di gioco = 12 ore reali"
+        },
+        {
+          "label": "1 settimana di gioco",
+          "value": "3½ giorni reali"
+        }
+      ],
+      "details": [
+        "A velocità normale, due giorni di gioco trascorrono in un giorno reale. Il numero della stagione indica la stagione della competizione; gennaio nel gioco non coincide necessariamente con gennaio nella vita reale.",
+        "Leggi la data e l'ora della scadenza effettiva, non soltanto la data della gara. Per esempio, se nel gioco è il 10 maggio alle 08:00 e il piano gara chiude l'11 maggio alle 08:00, normalmente restano 12 ore reali. Una scadenza alle 12:00 dello stesso giorno di gioco lascerebbe circa due ore reali.",
+        "Il calendario mostra le date delle gare e le informazioni sulle candidature. Preparazione gara indica quando devono essere completati il piano gara e i piani di tappa. Sono passaggi distinti. Anche una gara accettata può avere una preparazione incompleta.",
+        "Anche altri sistemi seguono il tempo di gioco. La scadenza di un contratto, un ritiro, un'offerta di trasferimento o un pagamento programmato possono diventare imminenti o scadere anche se non accedi. Usa la data indicata per l'azione anziché contare i giorni dall'ultima visita.",
+        "L'amministrazione può mettere in pausa l'orologio di gioco o modificarne la velocità. Gli esempi presuppongono una velocità normale senza interruzioni. Se l'orologio non è disponibile o sembra fermo, aggiorna la pagina e verifica lo stato prima di fare affidamento su una stima."
+      ],
+      "tips": [
+        "Se sai che sarai assente durante la notte, completa i piani che scadono prima della prossima visita. Potrai rivederli o modificarli finché la finestra di modifica resta aperta."
+      ],
+      "relatedLinks": [
+        {
+          "label": "Apri Calendario",
+          "to": "/dashboard/calendar"
+        },
+        {
+          "label": "Apri Preparazione gara",
+          "to": "/dashboard/race-preparation"
+        },
+        {
+          "label": "Guida al piano gara",
+          "to": "/dashboard/manual?section=race-plan-deep"
+        },
+        {
+          "label": "Guida al piano di tappa",
+          "to": "/dashboard/manual?section=stage-plan-deep"
+        }
+      ]
+    }
+  ]
+}
