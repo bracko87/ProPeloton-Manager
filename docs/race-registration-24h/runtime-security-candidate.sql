@@ -217,4 +217,205 @@ BEGIN
  THEN RAISE EXCEPTION 'Registration v2 legacy finalizer ACL validation failed'; END IF;
 END $legacy_acl$;
 
+-- BEGIN registration_v2_access_guard
+-- Existing browser paths use authenticated SECURITY DEFINER application/cancel
+-- RPCs. Do not let table-level writes bypass sporting review or exact deadlines.
+-- This is intentionally a global direct-write restriction, including legacy races;
+-- trusted owner/service writers and public SELECT remain unchanged.
+DO $access_baseline$
+BEGIN
+ IF md5(pg_get_functiondef('public.cancel_race_application_v1(uuid,uuid)'::regprocedure)) IS DISTINCT FROM '9bb9fcf9ae44e1c5ab56818af16df6d0' THEN
+   RAISE EXCEPTION 'Registration v2 cancellation baseline changed';
+ END IF;
+ IF NOT EXISTS(SELECT 1 FROM pg_class WHERE oid='public.race_team_entries'::regclass AND relrowsecurity) THEN
+   RAISE EXCEPTION 'Race entry RLS must already be enabled';
+ END IF;
+END $access_baseline$;
+CREATE POLICY registration_v2_rpc_only_insert ON public.race_team_entries AS RESTRICTIVE FOR INSERT TO anon,authenticated WITH CHECK (false);
+CREATE POLICY registration_v2_rpc_only_update ON public.race_team_entries AS RESTRICTIVE FOR UPDATE TO anon,authenticated USING (false) WITH CHECK (false);
+CREATE POLICY registration_v2_rpc_only_delete ON public.race_team_entries AS RESTRICTIVE FOR DELETE TO anon,authenticated USING (false);
+REVOKE INSERT,UPDATE,DELETE,TRUNCATE ON public.race_team_entries FROM PUBLIC,anon,authenticated;
+
+CREATE OR REPLACE FUNCTION public.cancel_race_application_v1(p_race_id uuid, p_club_id uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_user_id uuid;
+  v_club_id uuid;
+  v_race record;
+  v_existing record;
+  v_deleted_riders integer := 0;
+  v_rule_metadata jsonb;
+  v_marked boolean := false;
+  v_now_game timestamp;
+  v_lock_game timestamp;
+begin
+  v_user_id := auth.uid();
+
+  if v_user_id is null then
+    return jsonb_build_object(
+      'success', false,
+      'error', 'auth_required'
+    );
+  end if;
+
+  v_club_id := p_club_id;
+
+  if v_club_id is null then
+    select public.get_my_primary_club_id()
+    into v_club_id;
+  end if;
+
+  if v_club_id is null then
+    return jsonb_build_object(
+      'success', false,
+      'error', 'club_not_found'
+    );
+  end if;
+
+  -- A temporary test manager may withdraw only an application for the
+  -- precise club attached to its own ACTIVE 14-day lifecycle. This rejects
+  -- expired test users and cross-club references. Permanent-user behavior
+  -- remains untouched for compatibility with existing game workflows.
+  if public.saturn_test_account_requires_guard_v1()
+     and not public.saturn_test_account_can_mutate_v1(v_club_id) then
+    return jsonb_build_object(
+      'success',false,'error','test_account_ineligible_or_expired'
+    );
+  end if;
+
+  -- Same owned, active, non-AI club boundary as the application RPC.
+  if not exists (
+    select 1 from public.clubs c where c.id=v_club_id
+      and c.owner_user_id=v_user_id and c.deleted_at is null
+      and c.is_active is true and c.is_ai is false
+  ) then
+    return jsonb_build_object('success',false,'error','club_access_denied');
+  end if;
+
+  -- Serialize cancellation with rule activation and final selection.
+  select metadata into v_rule_metadata from public.race_entry_rules
+    where race_id=p_race_id for update;
+  v_marked := coalesce(v_rule_metadata#>>'{registration_v2,version}'='2',false);
+
+  select *
+  into v_race
+  from public.races
+  where id = p_race_id;
+
+  if not found then
+    return jsonb_build_object(
+      'success', false,
+      'error', 'race_not_found'
+    );
+  end if;
+
+  if coalesce(v_race.status::text, 'scheduled') in ('active', 'completed', 'archived', 'cancelled') then
+    return jsonb_build_object(
+      'success', false,
+      'error', 'race_locked',
+      'race_status', v_race.status
+    );
+  end if;
+
+  perform pg_advisory_xact_lock(
+    hashtext(p_race_id::text),
+    hashtext(v_club_id::text)
+  );
+
+  select *
+  into v_existing
+  from public.race_team_entries
+  where race_id = p_race_id
+    and club_id = v_club_id
+  order by created_at desc nulls last, id desc
+  limit 1
+  for update;
+
+  if not found then
+    return jsonb_build_object(
+      'success', true,
+      'already_cancelled', true,
+      'race_id', p_race_id,
+      'club_id', v_club_id,
+      'entry_status', null,
+      'message', 'No application found.'
+    );
+  end if;
+
+  if v_marked then
+    -- Re-read the clock after waiting for the rule and entry locks.
+    v_now_game := public.get_current_game_timestamp() AT TIME ZONE 'UTC';
+    v_lock_game := (v_rule_metadata#>>'{registration_v2,rider_lock_game_at}')::timestamp;
+    if v_now_game is null or v_lock_game is null or v_now_game >= v_lock_game then
+      return jsonb_build_object('success',false,'error','race_locked');
+    end if;
+    if v_existing.status in ('applied','under_review','provisionally_accepted')
+      and ((v_rule_metadata#>>'{registration_v2,application_close_game_at}') is null
+        or v_now_game >= (v_rule_metadata#>>'{registration_v2,application_close_game_at}')::timestamp)
+    then return jsonb_build_object('success',false,'error','applications_closed'); end if;
+    -- Never cancel an already financially finalized preparation.
+    if exists(select 1 from public.race_preparations rp where rp.race_id=p_race_id and rp.club_id=v_club_id
+      and (rp.finance_transaction_id is not null or rp.status in ('submitted','locked','sent_to_engine'))) then
+      return jsonb_build_object('success',false,'error','race_locked');
+    end if;
+  end if;
+
+  if v_existing.status not in ('applied', 'accepted')
+     and not (v_marked and v_existing.status in ('under_review','provisionally_accepted')) then
+    return jsonb_build_object(
+      'success', true,
+      'already_cancelled', true,
+      'race_id', p_race_id,
+      'club_id', v_club_id,
+      'entry_id', v_existing.id,
+      'entry_status', v_existing.status,
+      'message', 'Application is already not active.'
+    );
+  end if;
+
+  update public.race_team_entries
+  set
+    status = 'withdrawn',
+    decision_reason = 'Application cancelled by user',
+    withdrawn_at = now(),
+    updated_at = now()
+  where id = v_existing.id;
+
+  if to_regclass('public.race_participant_riders') is not null then
+    delete from public.race_participant_riders
+    where race_id = p_race_id
+      and team_id = case when v_marked then coalesce(v_existing.participating_club_id,v_club_id) else v_club_id end;
+
+    get diagnostics v_deleted_riders = row_count;
+  end if;
+
+  return jsonb_build_object(
+    'success', true,
+    'race_id', p_race_id,
+    'club_id', v_club_id,
+    'entry_id', v_existing.id,
+    'entry_status', 'withdrawn',
+    'deleted_riders', v_deleted_riders,
+    'message', 'Application cancelled.'
+  );
+end;
+$function$;
+-- Preserve authenticated application cancellation through its existing Edge/RPC.
+REVOKE EXECUTE ON FUNCTION public.cancel_race_application_v1(uuid,uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.cancel_race_application_v1(uuid,uuid) TO authenticated,service_role;
+DO $access_post$
+BEGIN
+ IF has_table_privilege('authenticated','public.race_team_entries','INSERT,UPDATE,DELETE,TRUNCATE')
+ OR has_table_privilege('anon','public.race_team_entries','INSERT,UPDATE,DELETE,TRUNCATE')
+ OR NOT has_table_privilege('authenticated','public.race_team_entries','SELECT')
+ OR NOT has_function_privilege('authenticated','public.cancel_race_application_v1(uuid,uuid)','EXECUTE')
+ OR has_function_privilege('anon','public.cancel_race_application_v1(uuid,uuid)','EXECUTE')
+ THEN RAISE EXCEPTION 'Registration entry direct-write/cancellation ACL validation failed'; END IF;
+END $access_post$;
+-- END registration_v2_access_guard
+
 COMMIT;
