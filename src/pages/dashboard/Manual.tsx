@@ -3168,7 +3168,8 @@ export default function ManualPage(): JSX.Element {
         block: 'start',
       })
     })
-  }, [location.search, manualSectionById])
+  // A repeated link to the same section must also reopen it after Close All.
+  }, [location.key, location.search, manualSectionById])
 
   const filteredSections = useMemo(() => {
     return activeManualSections
