@@ -10,6 +10,11 @@ on:
       - src/pages/dashboard/Squad.tsx
       - src/pages/dashboard/Infrastructure.tsx
       - tests/tutorialRacePractice.test.mjs
+      - tests/tutorialRacePracticeBrowser.mjs
+      - src/lib/tutorials.ts
+      - src/lib/advancedTutorials.ts
+      - src/components/tutorial/TutorialOverlay.tsx
+      - src/components/layout/CommunityVoteButton.tsx
       - .github/workflows/tutorial-race-practice.yml
 permissions:
   contents: read
@@ -30,3 +35,8 @@ jobs:
         run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/Manual.tsx src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
       - run: npm run build
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tutorial-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          ln -s "$RUNNER_TEMP/tutorial-test-deps/node_modules/playwright-core" node_modules/playwright-core
+      - run: node tests/tutorialRacePracticeBrowser.mjs
