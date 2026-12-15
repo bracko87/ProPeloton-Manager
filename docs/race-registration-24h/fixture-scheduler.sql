@@ -42,7 +42,11 @@ SELECT private.assert_fixture((SELECT count(*)=6 FROM public.notifications WHERE
 -- Actual scheduler delayed until next calendar day but before race start.
 UPDATE private.fixture_clock SET now_game='2000-04-20 00:01+00';
 CREATE TEMP TABLE fixture_scheduler_results(result jsonb);
-INSERT INTO fixture_scheduler_results SELECT public.process_due_race_startlist_deadlines_v1();
+-- Execute the nonempty batch under the actual production API role, not just a JWT claim.
+SET ROLE service_role;
+SELECT public.process_due_race_startlist_deadlines_v1() AS fixture_batch_result \gset
+RESET ROLE;
+INSERT INTO fixture_scheduler_results VALUES (:'fixture_batch_result'::jsonb);
 SELECT result FROM fixture_scheduler_results;
 SELECT private.assert_fixture((SELECT jsonb_array_length(result->'processed')=5 AND jsonb_array_length(result->'failed')=1 FROM fixture_scheduler_results),'five entries processed and one finance failure reported');
 SELECT private.assert_fixture((SELECT count(*)=4 FROM public.race_preparations WHERE race_id='00000000-0000-0000-0000-000000000008' AND status='submitted'),'four eligible clubs submitted after midnight');
