@@ -1,0 +1,105 @@
+name: MAN-024 bulk translation drafts (no deploy)
+
+on:
+  push:
+    branches:
+      - docs/manual-continuation-20261215
+    paths:
+      - .github/workflows/manual-revision-translation-drafts.yml
+      - .github/scripts/manual_revision_translation_drafts.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manual-revision-translation-drafts
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/docs/manual-continuation-20261215'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: [de, es, fr, it, hr, sr-Latn, ru]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify the exact source before installing translation models
+        run: |
+          python -m py_compile .github/scripts/manual_revision_translation_drafts.py
+          python .github/scripts/manual_revision_translation_drafts.py --check-source
+      - name: Install CPU translation runtime
+        run: |
+          python -m pip install --quiet 'torch==2.6.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'transformers==4.53.0' sentencepiece sacremoses protobuf
+      - name: Translate missing chapters and produce review report
+        env:
+          TOKENIZERS_PARALLELISM: 'false'
+          HF_HUB_DISABLE_XET: '1'
+          PYTHONUNBUFFERED: '1'
+        run: python .github/scripts/manual_revision_translation_drafts.py --locale "${{ matrix.locale }}" --output "${{ runner.temp }}/manual-draft"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manual-${{ matrix.locale }}
+          path: ${{ runner.temp }}/manual-draft/*.json
+          if-no-files-found: error
+          retention-days: 14
+
+  collect:
+    if: github.ref == 'refs/heads/docs/manual-continuation-20261215'
+    needs: translate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: manual-*
+          path: ${{ runner.temp }}/manual-artifacts
+      - name: Validate seven complete drafts and preserve original manual
+        run: |
+          python .github/scripts/manual_revision_translation_drafts.py --collect "${{ runner.temp }}/manual-artifacts" --report .github/manual-revision-translation-review.json
+          git add -- src/i18n/locales/{de,es,fr,it,hr,sr-Latn,ru}/manualRevision.json .github/manual-revision-translation-review.json
+          python - <<'PY'
+          import subprocess
+          expected = {f'src/i18n/locales/{l}/manualRevision.json' for l in ('de','es','fr','it','hr','sr-Latn','ru')}
+          expected.add('.github/manual-revision-translation-review.json')
+          changed = set(subprocess.check_output(['git','diff','--cached','--name-only'], text=True).splitlines())
+          assert changed <= expected, changed
+          PY
+      - name: Commit inactive drafts only if continuation branch has not advanced
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git fetch origin docs/manual-continuation-20261215
+          test "$(git rev-parse FETCH_HEAD)" = "${{ github.sha }}" || { echo 'Branch moved; drafts remain available as artifacts.'; exit 1; }
+          if git diff --cached --quiet; then
+            echo 'No draft changes.'
+          else
+            git commit -m 'MAN-024: generate all seven complete translation drafts for linguistic review'
+            git push origin HEAD:refs/heads/docs/manual-continuation-20261215
+          fi
