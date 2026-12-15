@@ -135,3 +135,17 @@ jobs:
         env:
           REGISTRATION_V2_ENGINE_FIXTURE: /tmp/registration-v2-engine-input.json
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/registrationV2EngineHandoff.test.ts --reporter=verbose
+      - name: Install exact quote and travel pricing functions and compare with legacy
+        working-directory: docs/race-registration-24h
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-hooks-candidate.sql").read_text()
+          matches = list(re.finditer(r"^CREATE OR REPLACE FUNCTION public\.quote_race_preparation_v1\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;", source, re.M | re.S))
+          assert len(matches) == 1
+          Path("/tmp/registration-quote.sql").write_text(matches[0].group(0))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-quote.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-pricing-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-pricing.sql
