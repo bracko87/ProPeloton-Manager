@@ -33,9 +33,17 @@ export default function TutorialRacePractice(): JSX.Element {
   const [stageIndex,setStageIndex]=useState(0)
   const [suppliesOpen,setSuppliesOpen]=useState(false)
   const [fallbackOpen,setFallbackOpen]=useState(false)
-  useEffect(()=>{if(s)try{window.sessionStorage.setItem(STORAGE,JSON.stringify(s))}catch{}},[s])
+  useEffect(()=>{
+    if(!s)return
+    try{window.sessionStorage.setItem(STORAGE,JSON.stringify(s))}catch{}
+    if(day)navigate(location.pathname+'?tutorialPractice=1',{replace:true})
+  },[s,day,location.pathname,navigate])
   function act(a:any) {
-    try{setS(practiceReducer(s,a));setError('')}catch(e){setError(e instanceof Error?e.message:'Practice action failed.')}
+    try {
+      const next=practiceReducer(s,a)
+      try{window.sessionStorage.setItem(STORAGE,JSON.stringify(next))}catch{}
+      setS(next);setError('');return true
+    }catch(e){setError(e instanceof Error?e.message:'Practice action failed.');return false}
   }
   function finish() {
     window.sessionStorage.removeItem(STORAGE)
@@ -78,7 +86,7 @@ export default function TutorialRacePractice(): JSX.Element {
       <p className="font-medium">For this exercise only, the practice entry is immediately accepted regardless of the example dates.</p>
       <button className={BTN} onClick={()=>act({type:'apply'})}>Apply for practice race</button>
     </section>}
-    {s.step==='accepted'&&<section className={PANEL} data-tutorial-target="practice-accepted"><h2 className="text-lg font-bold">Accepted — you now have a place</h2><p>Your practice application was automatically accepted. In the actual game, acceptance depends on eligibility, capacity and sporting selection; a provisional place is not guaranteed. Once accepted, open Race Preparation → Accepted Races → Race Plan. You can revise the plan until the exact lock.</p><button className={BTN} onClick={()=>{act({type:'prepare'});navigate('/dashboard/race-preparation?tutorialPractice=1')}}>Go to Race Preparation</button></section>}
+    {s.step==='accepted'&&<section className={PANEL} data-tutorial-target="practice-accepted"><h2 className="text-lg font-bold">Accepted — you now have a place</h2><p>Your practice application was automatically accepted. In the actual game, acceptance depends on eligibility, capacity and sporting selection; a provisional place is not guaranteed. Once accepted, open Race Preparation → Accepted Races → Race Plan. You can revise the plan until the exact lock.</p><button className={BTN} onClick={()=>{if(act({type:'prepare'}))navigate('/dashboard/race-preparation?tutorialPractice=1')}}>Go to Race Preparation</button></section>}
     {['riders','resources','stages','review','locked','summary'].includes(s.step)&&!inPreparation&&<section className={PANEL}><p>Continue the practice on Race Preparation.</p><button className={BTN} onClick={()=>navigate('/dashboard/race-preparation?tutorialPractice=1')}>Open practice Race Preparation</button></section>}
     {inPreparation&&s.step==='riders'&&<section className={PANEL} data-tutorial-target="practice-riders"><h2 className="text-lg font-bold">Accepted Races → Race Plan — choose riders</h2><p>Choose your participating squad first. The real race tells you its minimum and maximum. This example needs exactly six. Check fitness, terrain, availability and overlapping assignments. An application is not a rider submission. A saved valid lineup must exist before the exact lock.</p><p className="font-bold" aria-live="polite">Selected {s.riders.length} / {MAX_RIDERS} · minimum {MIN_RIDERS}</p>
       <div className="grid gap-2 sm:grid-cols-2">{RIDERS.map(r=><label key={r.id} className="flex gap-3 rounded border p-3"><input type="checkbox" checked={s.riders.includes(r.id)} disabled={!r.eligible||(!s.riders.includes(r.id)&&s.riders.length>=MAX_RIDERS)} onChange={()=>act({type:'toggleRider',id:r.id})}/><span><strong>{r.name}</strong> · {r.role}<br/>{r.condition}</span></label>)}</div><button className={BTN} disabled={s.riders.length!==MIN_RIDERS} onClick={()=>act({type:'confirmRiders'})}>Confirm six practice riders</button></section>}
