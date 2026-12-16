@@ -13,6 +13,7 @@ import { CurrentClubName } from '@/components/shared/CurrentClubName'
 
 // Phase 9 remains engine-owned: this page consumes the completed deterministic
 // result, exposes its verification report, and never recalculates modifiers.
+import { previewRegistrationSchedule } from '../../lib/raceRegistrationPolicyV2.mjs'
 import RaceRegistrationTimelineV2, { readRegistrationTimelineV2 } from './race-preparation/RaceRegistrationTimelineV2'
 import { parseRegistrationGameTime } from '../../lib/raceRegistrationPresentationV2'
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -4119,12 +4120,15 @@ function formatSourceLabel(value?: string | null): string {
 }
 
 function RaceEntryHeaderSummary({
+  stages, today,
   race,
   entry,
   acceptedTeamsCount,
 }: {
   race?: Race | null
   entry?: RaceRewardsEntryOverview | null
+  stages: RaceStage[]
+  today: string | null
   acceptedTeamsCount?: number | null
 }) {
   const { t } = useTranslation('raceDetail')
@@ -4160,6 +4164,12 @@ function RaceEntryHeaderSummary({
     return date === '—' ? date : `${date} · 00:00:00`
   }
   const registrationTimeline = race && !isClubApplicationRestrictedRace(race) ? readRegistrationTimelineV2(entry?.metadata) : null
+  const preview = typeof window !== 'undefined' && ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname)
+    && !registrationTimeline && race && !isClubApplicationRestrictedRace(race) && !acceptedTeams
+    && ['open','scheduled','not_open'].includes(entry?.applications_status ?? '')
+    ? previewRegistrationSchedule(stages,today,entry?.applications_status==='open',
+        entry?.applications_open_season_number && entry?.applications_open_month_number && entry?.applications_open_day_number
+          ? [1999+Number(entry.applications_open_season_number),String(entry.applications_open_month_number).padStart(2,'0'),String(entry.applications_open_day_number).padStart(2,'0')].join('-') : null) : null
   const bottomRowItems = [
     {
       label: t('summary.applicationsOpen'),
@@ -4222,6 +4232,14 @@ function RaceEntryHeaderSummary({
         ))}
       </div>
 
+      {preview && <aside className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
+        <strong>Local preview · Registration v2 · 110% preliminary cap</strong>
+        <p>Projected schedule only. The live deadlines below still apply.</p>
+        <RaceRegistrationTimelineV2 timeline={preview.timeline} />
+        {preview.alreadyOpen && <p>Already open. The original opening date is preserved.</p>}
+        <div className="mt-2 flex flex-wrap gap-4">{preview.tactics.map(({stage,lock}:{stage:number,lock:string}) =>
+          <span key={stage}>Stage {stage} tactics · {lock.slice(5,10)} · {lock.slice(11,16)}</span>)}</div>
+      </aside>}
       {registrationTimeline ? <RaceRegistrationTimelineV2 timeline={registrationTimeline} /> : (
       <div className="flex flex-wrap gap-2">
         {(race && isClubApplicationRestrictedRace(race) ? bottomRowItems.slice(2) : bottomRowItems).map((item) => (
@@ -20708,6 +20726,7 @@ export default function RaceDetailPage({
             ) : null}
 
             <RaceEntryHeaderSummary
+              stages={stages} today={currentGameDate}
               race={race}
               entry={entry}
               acceptedTeamsCount={

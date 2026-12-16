@@ -25,9 +25,9 @@ SELECT race_start, opens, preliminary, final_day, locks,
 FROM policy ORDER BY race_start;
 
 WITH sample(capacity, applicants, expected_retained, expected_rejected) AS (VALUES
- (12,20,14,6),(20,30,24,6),(4,7,4,3),(12,8,8,0),(12,14,14,0))
-SELECT *, least(applicants,capacity+capacity/5)=expected_retained
- AND greatest(0,applicants-capacity-capacity/5)=expected_rejected AS passed
+ (12,20,13,7),(20,30,22,8),(4,7,4,3),(12,8,8,0),(12,14,13,1))
+SELECT *, least(applicants,capacity+capacity/10)=expected_retained
+ AND greatest(0,applicants-capacity-capacity/10)=expected_rejected AS passed
 FROM sample;
 
 -- Audit only: re-run before rollout with ordinary club-race eligibility filter.

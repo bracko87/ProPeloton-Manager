@@ -23,7 +23,7 @@ export function getRaceRegistrationPolicy(stage1Start){
 
 export function shortlistCapacity(targetTeams){
   if(!Number.isSafeInteger(targetTeams)||targetTeams<1||targetTeams>Math.floor(Number.MAX_SAFE_INTEGER/6))throw new Error("Invalid target team capacity");
-  return targetTeams+Math.floor(targetTeams/5);
+  return targetTeams+Math.floor(targetTeams/10);
 }
 
 export function partitionPreliminaryCandidates(rankedCandidateIds,targetTeams,alreadyAccepted=0){
@@ -42,4 +42,28 @@ export function transitionRegistrationPolicy(policy,{gameDay,applicationStatus,o
   const opens=preserveOpen?oldOpen:policy.opens;
   if(policy.applicationCloses<=gameDay)return {changeApplicationWindow:false,opens:oldOpen,applicationCloses:oldClose,finalTeamList:oldClose,preliminary:null,reason:"grandfather_elapsed_cutoff"};
   return {changeApplicationWindow:opens!==oldOpen||policy.applicationCloses!==oldClose,opens,applicationCloses:policy.applicationCloses,finalTeamList:policy.finalTeamList,preliminary:!existingPreliminaryCompleted&&policy.preliminary&&policy.preliminary>gameDay&&policy.preliminary>opens?policy.preliminary:null,reason:"standard_or_future_cutoff"};
+}
+
+export function previewRegistrationSchedule(stages, today, alreadyOpen, originalOpen=null) {
+  const first=stages.find(s=>Number(s.stage_number)===1);
+  function start(s) {
+    if (!s?.stage_date || s.planned_start_hour_number == null) return null;
+    const time=s.stage_date.slice(0,10)+'T'+String(s.planned_start_hour_number).padStart(2,'0')+':'+String(s.planned_start_minute??0).padStart(2,'0')+':00Z';
+    return Number.isFinite(Date.parse(time)) ? time : null;
+  }
+  const time=start(first);
+  if (!time || !today || !/^\d{4}-\d{2}-\d{2}/.test(today)) return null;
+  const p=getRaceRegistrationPolicy(time);
+  const day=today.slice(0,10);
+  if (p.earlyJanuary || p.finalTeamList<=gameDayAdd(day,2)) return null;
+  return {timeline:{
+    application_open_game_at:(alreadyOpen && originalOpen ? originalOpen : p.opens)+'T00:00:00',
+    preliminary_game_at:p.preliminary && p.preliminary>day ? p.preliminary+'T00:00:00' : null,
+    application_close_game_at:p.applicationCloses+'T00:00:00',
+    final_team_list_game_at:p.finalTeamList+'T00:00:00',
+    rider_lock_game_at:p.lock,stage1_start_game_at:time,
+  },alreadyOpen, tactics:stages.flatMap(s=>{
+    const t=start(s);
+    return t ? [{stage:s.stage_number,lock:new Date(Date.parse(t)-10800000).toISOString()}] : [];
+  })};
 }

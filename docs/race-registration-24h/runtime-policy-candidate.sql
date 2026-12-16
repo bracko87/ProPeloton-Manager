@@ -121,7 +121,7 @@ END $$;
 CREATE TRIGGER zzzz_registration_v2_preserve_rules BEFORE INSERT OR UPDATE ON public.race_entry_rules
 FOR EACH ROW EXECUTE FUNCTION private.registration_v2_preserve_rules();
 
--- Keep existing UWT 80/20 sporting quotas and apply the 120% cap per eligible pool.
+-- Keep existing UWT 80/20 sporting quotas and apply the 110% cap per eligible pool.
 CREATE OR REPLACE FUNCTION private.registration_v2_review_one(p_race_id uuid)
 RETURNS integer LANGUAGE plpgsql SET search_path TO 'public','private','pg_temp' AS $$
 DECLARE rr public.race_entry_rules%rowtype; r public.races%rowtype; v jsonb; v_now timestamp;
@@ -136,8 +136,8 @@ BEGIN
     OR lower(coalesce(r.metadata->>'team_list_announcement_finalized','false')) IN ('true','1','yes')
   THEN RETURN 0; END IF;
   target:=least(rr.target_teams,rr.max_teams); IF target<1 THEN RAISE EXCEPTION 'Invalid race target'; END IF;
-  cap:=target+target/5; pro_target:=round(target::numeric*0.20)::int;
-  pro_cap:=pro_target+pro_target/5; world_cap:=cap-pro_cap;
+  cap:=target+target/10; pro_target:=round(target::numeric*0.20)::int;
+  pro_cap:=pro_target+pro_target/10; world_cap:=cap-pro_cap;
   UPDATE public.race_team_entries e SET
     commitment_score_snapshot=coalesce(e.commitment_score_snapshot,public.get_or_create_club_race_commitment_score_v1(e.club_id)),
     acceptance_score=coalesce(e.acceptance_score,coalesce(e.commitment_score_snapshot,public.get_or_create_club_race_commitment_score_v1(e.club_id),50)+random()*10)

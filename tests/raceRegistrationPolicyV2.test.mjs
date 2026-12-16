@@ -9,12 +9,12 @@ test("Jan 31 timeline", () => assert.equal((()=>{const p=getRaceRegistrationPoli
 test("Feb 1 timeline", () => assert.equal((()=>{const p=getRaceRegistrationPolicy("2000-02-01T14:00:00Z");return p.opens==="2000-01-02"&&p.preliminary==="2000-01-11"&&p.finalTeamList==="2000-01-18"&&p.lock==="2000-01-31T14:00:00.000Z"})(), true));
 test("standard timeline", () => assert.equal((()=>{const p=getRaceRegistrationPolicy("2000-03-20T09:15:00Z");return p.opens==="2000-02-19"&&p.preliminary==="2000-02-28"&&p.finalTeamList==="2000-03-06"&&p.lock==="2000-03-19T09:15:00.000Z"})(), true));
 test("next season exception", () => assert.equal((()=>getRaceRegistrationPolicy("2001-01-15T12:00:00Z").lock==="2001-01-15T09:00:00.000Z")(), true));
-test("12 capacity retains 14", () => assert.equal((()=>shortlistCapacity(12)===14)(), true));
-test("20 capacity retains 24", () => assert.equal((()=>shortlistCapacity(20)===24)(), true));
+test("12 capacity retains 13", () => assert.equal((()=>shortlistCapacity(12)===13)(), true));
+test("20 capacity retains 22", () => assert.equal((()=>shortlistCapacity(20)===22)(), true));
 test("small field uses strict cap", () => assert.equal((()=>shortlistCapacity(4)===4)(), true));
-test("20 applicants: 14 retained, six rejected", () => assert.equal((()=>{const ids=Array.from({length:20},(_,i)=>String(i+1));const p=partitionPreliminaryCandidates(ids,12);return p.retained.length===14&&p.rejected.length===6&&p.retained[13]==="14"&&p.rejected[0]==="15"})(), true));
+test("20 applicants: 13 retained, seven rejected", () => assert.equal((()=>{const ids=Array.from({length:20},(_,i)=>String(i+1));const p=partitionPreliminaryCandidates(ids,12);return p.retained.length===13&&p.rejected.length===7&&p.retained[12]==="13"&&p.rejected[0]==="14"})(), true));
 test("under capacity no rejection", () => assert.equal((()=>partitionPreliminaryCandidates(["a","b"],12).rejected.length===0)(), true));
-test("already accepted slots respected", () => assert.equal((()=>partitionPreliminaryCandidates(Array.from({length:20},(_,i)=>String(i)),12,2).retained.length===12)(), true));
+test("already accepted slots respected", () => assert.equal((()=>partitionPreliminaryCandidates(Array.from({length:20},(_,i)=>String(i)),12,2).retained.length===11)(), true));
 test("expired final cutoff grandfathered", () => assert.equal((()=>{const p=transitionRegistrationPolicy(getRaceRegistrationPolicy("2000-01-25T14:00:00Z"),{gameDay:"2000-01-11",applicationStatus:"open",oldOpen:"2000-01-01",oldClose:"2000-01-22"});return p.applicationCloses==="2000-01-22"&&p.preliminary===null&&!p.changeApplicationWindow})(), true));
 test("elapsed preliminary skipped", () => assert.equal((()=>{const p=transitionRegistrationPolicy(getRaceRegistrationPolicy("2000-01-31T14:00:00Z"),{gameDay:"2000-01-11",applicationStatus:"open",oldOpen:"2000-01-01",oldClose:"2000-01-28"});return p.preliminary===null&&p.applicationCloses==="2000-01-17"})(), true));
 test("closed window unchanged", () => assert.equal((()=>{const p=transitionRegistrationPolicy(getRaceRegistrationPolicy("2000-02-10T14:00:00Z"),{gameDay:"2000-01-11",applicationStatus:"closed",oldOpen:"2000-01-01",oldClose:"2000-02-03"});return !p.changeApplicationWindow&&p.applicationCloses==="2000-02-03"})(), true));
@@ -33,3 +33,17 @@ for (const [race, start, lock] of [
     assert.equal(getRaceRegistrationPolicy(start).lock, lock);
   });
 }
+
+test("Provence target 16 keeps up to 17",()=>assert.equal(shortlistCapacity(16),17));
+
+import { previewRegistrationSchedule } from '../src/lib/raceRegistrationPolicyV2.mjs';
+test('Provence preview separates lineup from all three tactical locks',()=>{
+  const stages=[[13,15],[13,30],[11,30]].map(([h,m],i)=>({stage_number:i+1,stage_date:'2000-02-'+(14+i),planned_start_hour_number:h,planned_start_minute:m}));
+  const p=previewRegistrationSchedule(stages,'2000-01-14',true,'2000-01-01');
+  assert.equal(p.timeline.application_open_game_at,'2000-01-01T00:00:00');
+  assert.equal(p.timeline.preliminary_game_at,'2000-01-24T00:00:00');
+  assert.equal(p.timeline.final_team_list_game_at,'2000-01-31T00:00:00');
+  assert.equal(p.timeline.rider_lock_game_at,'2000-02-13T13:15:00.000Z');
+  assert.deepEqual(p.tactics.map(t=>t.lock.slice(5,16)),['02-14T10:15','02-15T10:30','02-16T08:30']);
+  assert.equal(previewRegistrationSchedule(stages,'2000-01-29',true),null);
+});
