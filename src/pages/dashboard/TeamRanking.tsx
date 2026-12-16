@@ -1213,12 +1213,19 @@ function PastWinnersModal({
                         </div>
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-slate-700">
-                        <CountryFlag countryCode={winner.country_code} />
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">
+                        <CountryFlag countryCode={row.countryCode} />
                       </td>
-
-                      <td className="px-4 py-3 text-right text-sm font-semibold text-slate-900">
-                        {winner.points.toLocaleString()}
+                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
+                        {row.points.toLocaleString(displayLocale)}
+                      </td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker1')}>
+                        {formatTieBreakerNumber(row.completedRaceCount)}
+                      </td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker2')}>
+                        {formatTieBreakerNumber(row.raceReputationValue)}
                       </td>
                     </tr>
                   ))}
@@ -1818,26 +1825,30 @@ export default function TeamRankingPage(): JSX.Element {
         <div className="overflow-x-auto">
           <table className="min-w-full">
             <thead className="bg-slate-50">
-              <tr className="text-left">
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600">
+              <tr>
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.position')}
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.team')}
                 </th>
-                <th className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.country')}
                 </th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  {t('table.points')}
+                </th>
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  {t('table.victories')}
+                </th>
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  {t('table.jerseys')}
+                </th>
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.races')}
                 </th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600" title={t('table.tieBreaker2')}>
                   {t('table.raceReputation')}
-                </th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">{t('table.victories')}</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">{t('table.jerseys')}</th>
-                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.points')}
                 </th>
               </tr>
             </thead>
@@ -1875,7 +1886,7 @@ export default function TeamRankingPage(): JSX.Element {
                         ),
                       }}
                     >
-                      <td className="px-4 py-3 text-sm font-semibold text-slate-900">
+                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
                         {row.position}
                       </td>
 
