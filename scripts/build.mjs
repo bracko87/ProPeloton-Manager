@@ -124,7 +124,7 @@ if (isProd) {
 } else {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
-  if (!offlineTutorialPreview) await publishPublicSite()
+  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })\n  else await publishPublicSite()
   // A separate localhost port makes simultaneous worktree previews unambiguous.
   const requestedPort = process.env.PPM_DEV_PORT?.trim()
   const devPort = requestedPort ? Number(requestedPort) : undefined
@@ -133,7 +133,7 @@ if (isProd) {
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
   const serveOptions = offlineTutorialPreview
-    ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: '.' }
+    ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: 'dist' }
     : (devPort === undefined ? {} : { port: devPort })
   const { hosts, port } = await ctx.serve(serveOptions)
   console.log(`Running on:`)
