@@ -1,4 +1,4 @@
-name: TUT-003 isolated practice preview (no deploy)
+name: TUT-003 isolated practice preview (no deploy)\n# Includes the localhost-only acceptance preview safety check.
 on:
   push:
     branches: [docs/manual-continuation-20261215]
