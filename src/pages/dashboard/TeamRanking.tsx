@@ -1825,20 +1825,20 @@ export default function TeamRankingPage(): JSX.Element {
             <colgroup><col style={{ width: '9%' }} /></colgroup>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
               <tr>
-                <th scope="col" rowSpan={3} className="px-2 py-3 text-center align-middle">{t('table.position')}</th>
-                <th scope="col" rowSpan={3} className="px-3 py-3 text-left align-middle">{t('table.team')}</th>
-                <th scope="col" rowSpan={3} className="px-1 py-3 text-center align-middle">{t('table.country')}</th>
-                <th scope="colgroup" colSpan={6} className="px-2 py-2 text-center">{t('table.results')}</th>
+                <th scope="col" rowSpan={3} className="border-r border-gray-200 px-2 py-3 text-center align-middle">{t('table.position')}</th>
+                <th scope="col" rowSpan={3} className="border-r border-gray-200 px-3 py-3 text-left align-middle">{t('table.team')}</th>
+                <th scope="col" rowSpan={3} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.country')}</th>
+                <th scope="colgroup" colSpan={5} className="border-r border-gray-200 px-2 py-2 text-center">{t('table.results')}</th>
+                <th scope="col" rowSpan={3} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.races')}</th>
                 <th scope="col" rowSpan={3} className="px-2 py-3 text-center align-middle">{t('table.points')}</th>
               </tr>
               <tr className="bg-slate-100/70">
-                <th scope="colgroup" colSpan={2} className="px-1 py-2 text-center">{t('table.victories')}</th>
-                <th scope="colgroup" colSpan={3} className="px-1 py-2 text-center">{t('table.jerseys')}</th>
-                <th scope="col" rowSpan={2} className="px-1 py-2 text-center align-middle">{t('table.races')}</th>
+                <th scope="colgroup" colSpan={2} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.victories')}</th>
+                <th scope="colgroup" colSpan={3} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.jerseys')}</th>
               </tr>
               <tr className="bg-slate-100/70">
                 {(['stageWins', 'raceWins', 'pointsJersey', 'mountainJersey', 'youthJersey'] as const).map(key => (
-                  <th key={key} scope="col" className="px-1 py-2 text-center">{t(`table.${key}`)}</th>
+                  <th key={key} scope="col" className={`px-1 py-2 text-center ${key === 'raceWins' || key === 'youthJersey' ? 'border-r border-gray-200' : ''}`}>{t(`table.${key}`)}</th>
                 ))}
               </tr>
             </thead>
@@ -1876,11 +1876,11 @@ export default function TeamRankingPage(): JSX.Element {
                         ),
                       }}
                     >
-                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
+                      <td className="border-r border-gray-200 px-2 py-3 text-center text-sm font-semibold text-slate-900">
                         {row.position}
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-slate-900">
+                      <td className="border-r border-gray-200 px-3 py-3 text-sm text-slate-900">
                         <button
                           type="button"
                           onClick={() => openClubProfile(row.id)}
@@ -1911,15 +1911,15 @@ export default function TeamRankingPage(): JSX.Element {
                         </button>
                       </td>
 
-                      <td className="px-1 py-3 text-center align-middle">
+                      <td className="border-r border-gray-200 px-1 py-3 text-center align-middle">
                         <div className="flex items-center justify-center"><CountryFlag countryCode={row.countryCode} /></div>
                       </td>
                       {(['stage_wins', 'race_wins', 'points_jerseys', 'mountain_jerseys', 'youth_jerseys'] as const).map(key => (
-                        <td key={key} className="px-1 py-3 text-center text-sm text-slate-700">
+                        <td key={key} className={`px-1 py-3 text-center text-sm text-slate-700 ${key === 'race_wins' || key === 'youth_jerseys' ? 'border-r border-gray-200' : ''}`}>
                           {teamHonours ? (teamHonours.get(row.id)?.[key] ?? 0).toLocaleString(displayLocale) : '—'}
                         </td>
                       ))}
-                      <td className="px-1 py-3 text-center text-sm text-slate-700">
+                      <td className="border-r border-gray-200 px-1 py-3 text-center text-sm text-slate-700">
                         {formatTieBreakerNumber(row.completedRaceCount)}
                       </td>
                       <td className="px-2 py-3 text-center text-sm font-semibold text-slate-900">
