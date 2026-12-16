@@ -1,4 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react'\nimport './shadcn.css'\nimport './mobile-responsive.css'
+import React, { useEffect, useMemo, useState } from 'react'
+import './shadcn.css'
+import './mobile-responsive.css'
 import { createRoot } from 'react-dom/client'
 import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router'
