@@ -16,6 +16,7 @@ import {
   transfersTutorialSteps, financeTutorialSteps, menuTutorialSteps, type TutorialStep,
 } from './lib/tutorials'
 
+// Development-only acceptance surface. Never included in the production entry point.
 type PreviewModule = { key: string; label: string; route: string; steps: TutorialStep[] }
 const modules: PreviewModule[] = [
   { key:'overview', label:'Overview', route:'/dashboard/overview', steps:overviewTutorialSteps },
