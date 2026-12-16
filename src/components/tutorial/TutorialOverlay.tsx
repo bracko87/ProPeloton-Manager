@@ -3,6 +3,7 @@ import React from 'react'
 import { createPortal } from 'react-dom'
 import { GripHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { readManualLesson, manualLessonIsLast, endManualLesson, manualLessonLabels } from '../../lib/manualLessonSession.mjs'
 import {
   getTutorialNavigationState,
   restorePreviousTutorial,
@@ -151,6 +152,9 @@ export default function TutorialOverlay({
   compact = false,
 }: TutorialOverlayProps): JSX.Element | null {
   const { t, i18n } = useTranslation('tutorials')
+  const standaloneLesson = import.meta.env.DEV ? readManualLesson(window.sessionStorage) : null
+  const standaloneLabels = import.meta.env.DEV ? manualLessonLabels(i18n.resolvedLanguage ?? i18n.language) : null
+  const finishesStandalone = Boolean(standaloneLesson && standaloneLesson.key !== 'calendar' && manualLessonIsLast(standaloneLesson, stepLabel))
   const bodyScrollRef = React.useRef<HTMLDivElement | null>(null)
   const panelRef = React.useRef<HTMLElement | null>(null)
   const dragRef = React.useRef<{
@@ -172,7 +176,7 @@ export default function TutorialOverlay({
   )
 
   const isMainTutorialCompletionCard =
-    variant === 'panel' &&
+    !import.meta.env.DEV && variant === 'panel' &&
     title === 'Tutorial Completed' &&
     primaryAction === 'Finish tutorial'
 
@@ -259,9 +263,9 @@ export default function TutorialOverlay({
     localizeTutorialLiteral(displayAccessNote) ?? displayAccessNote
   const localizedTip = localizeTutorialLiteral(displayTip) ?? displayTip
   const localizedPrimaryAction =
-    localizeTutorialLiteral(displayPrimaryAction) ?? displayPrimaryAction
+    finishesStandalone ? standaloneLabels!.finish : localizeTutorialLiteral(displayPrimaryAction) ?? displayPrimaryAction
   const localizedSecondaryAction =
-    localizeTutorialLiteral(displaySecondaryAction) ?? displaySecondaryAction
+    standaloneLesson ? standaloneLabels!.back : localizeTutorialLiteral(displaySecondaryAction) ?? displaySecondaryAction
   const localizedFinishAction =
     localizeTutorialLiteral(finishAction) ?? finishAction
 
@@ -397,7 +401,20 @@ export default function TutorialOverlay({
     }
   }
 
+  function returnToManual(): boolean {
+    if (!import.meta.env.DEV || !standaloneLesson) return false
+    const route = endManualLesson(window.sessionStorage)
+    if (!route) return false
+    window.location.hash = '#' + route
+    return true
+  }
+
+  function handleDisplayedClose(): void {
+    if (!returnToManual()) onClose?.()
+  }
+
   function handleDisplayedPrimary(): void {
+    if (finishesStandalone && returnToManual()) return
     if (smoothStartMode === 'offer') {
       setSmoothStartStepIndex(0)
       setSmoothStartMode('guide')
@@ -421,6 +438,7 @@ export default function TutorialOverlay({
   }
 
   function handleDisplayedSecondary(): void {
+    if (returnToManual()) return
     if (smoothStartMode === 'offer' || smoothStartMode === 'guide') {
       onPrimary()
       return
@@ -637,7 +655,7 @@ export default function TutorialOverlay({
             {onClose && !smoothStartIsActive ? (
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleDisplayedClose}
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/25 text-lg font-normal text-white hover:bg-white/10"
                 aria-label={t('common.closeTutorial')}
               >
@@ -684,7 +702,7 @@ export default function TutorialOverlay({
         <div className="shrink-0 border-t border-slate-100 bg-white px-5 py-4">
           <div className="flex w-full flex-wrap items-center justify-between gap-3">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              {onDismiss ? (
+              {onDismiss && !standaloneLesson ? (
                 <button
                   type="button"
                   onClick={onDismiss}
@@ -694,7 +712,7 @@ export default function TutorialOverlay({
                 </button>
               ) : null}
               {localizedSecondaryAction &&
-              (onSecondary || smoothStartIsActive) ? (
+              (onSecondary || smoothStartIsActive || standaloneLesson) ? (
                 <button
                   type="button"
                   onClick={handleDisplayedSecondary}
@@ -732,7 +750,7 @@ export default function TutorialOverlay({
             </div>
 
             <div className="ml-auto flex shrink-0 items-center gap-2">
-              {localizedFinishAction && onFinish ? (
+              {localizedFinishAction && onFinish && !standaloneLesson ? (
                 <button
                   type="button"
                   onClick={onFinish}

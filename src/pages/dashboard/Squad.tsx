@@ -941,8 +941,8 @@ export default function SquadPage() {
 
     await saveTutorialProgress('squad', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
-    navigate('/dashboard/training')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', import.meta.env.DEV ? 'calendar' : 'training')
+    navigate(import.meta.env.DEV ? '/dashboard/calendar' : '/dashboard/training')
   }
 
   async function handleFinishSquadTutorialForNow() {
@@ -1182,11 +1182,11 @@ export default function SquadPage() {
             open
             variant="panel"
             title={tTutorial(`${currentTutorialTranslationKey}.title`)}
-            body={tTutorial(`${currentTutorialTranslationKey}.body`)}
+            body={import.meta.env.DEV && isLastTutorialStep ? 'Staff members have their own skills, availability and training courses. Hire for real needs and check staff capacity in Infrastructure. Next, open the Calendar to learn the complete race process in a practice race.' : tTutorial(`${currentTutorialTranslationKey}.body`)}
             accessNote={currentTutorialStep.accessNote}
             tip={currentTutorialStep.tip}
             stepLabel={`${tutorialStepIndex + 1}/${squadTutorialSteps.length}`}
-            primaryAction={tTutorial(`${currentTutorialTranslationKey}.primary`)}
+            primaryAction={import.meta.env.DEV && isLastTutorialStep ? 'Continue to Calendar' : tTutorial(`${currentTutorialTranslationKey}.primary`)}
             secondaryAction={
               isLastTutorialStep
                 ? tTutorial(`${currentTutorialTranslationKey}.secondary`)

@@ -6,7 +6,8 @@
  */
 
 import React from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
+import { readManualLesson } from '../../lib/manualLessonSession.mjs'
 import { useTranslation } from 'react-i18next'
 import MainLayout from '../../components/layout/MainLayout'
 import TestAccountNotice from '../../components/trial/TestAccountNotice'
@@ -236,6 +237,12 @@ function ClubAccessFailedScreen({
  */
 export default function ClubDashboard(): JSX.Element {
   const { t } = useTranslation('club')
+  const location = useLocation()
+  // Previous within an isolated lesson remounts just the page to re-read the
+  // selected step, not the dashboard shell or the normal onboarding chain.
+  const lessonRevision = import.meta.env.DEV && readManualLesson(window.sessionStorage)
+    ? new URLSearchParams(location.search).get('manualLessonRevision') ?? '0'
+    : '0'
   const [accessStatus, setAccessStatus] =
     React.useState<ClubAccessStatus | null>(null)
 
@@ -336,7 +343,7 @@ export default function ClubDashboard(): JSX.Element {
       />
     )
   } else {
-    content = <Outlet />
+    content = <Outlet key={lessonRevision} />
   }
 
   return (

@@ -2257,8 +2257,8 @@ export default function InfrastructurePage({ clubId }: { clubId?: string }) {
 
     await saveTutorialProgress('facilities', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'calendar')
-    navigate('/dashboard/calendar')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', import.meta.env.DEV ? 'team-ranking' : 'calendar')
+    navigate(import.meta.env.DEV ? '/dashboard/team-ranking' : '/dashboard/calendar')
   }
 
   async function handleFinishFacilitiesTutorialForNow() {
@@ -2520,7 +2520,7 @@ export default function InfrastructurePage({ clubId }: { clubId?: string }) {
             tip={facilitiesTutorialSteps[tutorialStepIndex].tip}
             stepLabel={`${tutorialStepIndex + 1}/${facilitiesTutorialSteps.length}`}
             primaryAction={
-              facilitiesTutorialSteps[tutorialStepIndex].primaryAction ?? 'Next'
+              import.meta.env.DEV && tutorialStepIndex === facilitiesTutorialSteps.length - 1 ? 'Continue to Team Ranking' : facilitiesTutorialSteps[tutorialStepIndex].primaryAction ?? 'Next'
             }
             secondaryAction={
               tutorialStepIndex === facilitiesTutorialSteps.length - 1
