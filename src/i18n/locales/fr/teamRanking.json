@@ -74,7 +74,9 @@
     "tieBreakers": "A-Z: points → courses terminées → réputation de course → A-Z.",
     "noLogo": "Pas de logo",
     "logoAlt": "Logo {{team}}",
-    "unknownCountry": "Pays inconnu"
+    "unknownCountry": "Pays inconnu",
+    "victories": "Victoires",
+    "jerseys": "Maillots de classement"
   },
   "inactivity": {
     "label": "Gestionnaire inactif",

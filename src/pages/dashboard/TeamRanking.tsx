@@ -1249,7 +1249,19 @@ export default function TeamRankingPage(): JSX.Element {
   )
   const shouldAutoSelectMyCompetitionRef = useRef(!initialSelection.hasSelection)
 
+  const [teamHonours, setTeamHonours] = useState<Map<string, { victories: number; jerseys: number }> | null>(null)
   const [teams, setTeams] = useState<TeamRankingRecord[]>([])
+  useEffect(() => {
+    let active = true
+    void supabase.rpc('team_ranking_honours_v1').then(({ data, error }) => {
+      if (!active || error || !Array.isArray(data)) return
+      setTeamHonours(new Map(data.map((row: { team_id: string; victories: number; jerseys: number }) =>
+        [row.team_id, { victories: Number(row.victories) || 0, jerseys: Number(row.jerseys) || 0 }] as const
+      )))
+    }).catch(() => { /* Keep unavailable statistics marked as unknown. */ })
+    return () => { active = false }
+  }, [])
+
   const [loading, setLoading] = useState(true)
   const [rankingLoadFailed, setRankingLoadFailed] = useState(false)
   const [rankingRetryKey, setRankingRetryKey] = useState(0)
@@ -1822,6 +1834,8 @@ export default function TeamRankingPage(): JSX.Element {
                 <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.raceReputation')}
                 </th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">{t('table.victories')}</th>
+                <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">{t('table.jerseys')}</th>
                 <th className="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.points')}
                 </th>
@@ -1831,7 +1845,7 @@ export default function TeamRankingPage(): JSX.Element {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.loading')}
                   </td>
                 </tr>
@@ -1875,7 +1889,7 @@ export default function TeamRankingPage(): JSX.Element {
 
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <div className="flex min-w-0 items-center gap-2">
-                              <span className="truncate font-semibold text-slate-900 hover:underline">
+                              <span className="truncate font-normal text-slate-900 hover:underline">
                                 {row.teamName}
                               </span>
                               <PublicInactivityBadge row={row} />
@@ -1914,6 +1928,8 @@ export default function TeamRankingPage(): JSX.Element {
                         {formatTieBreakerNumber(row.raceReputationValue)}
                       </td>
 
+                      <td className="px-4 py-3 text-right text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
+                      <td className="px-4 py-3 text-right text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
                       <td className="px-4 py-3 text-right text-sm font-semibold text-slate-900">
                         {row.points.toLocaleString(displayLocale)}
                       </td>
@@ -1923,7 +1939,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && !selectedStanding ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.selectStanding')}
                   </td>
                 </tr>
@@ -1931,7 +1947,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && selectedStanding && selectedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.noTeams')}
                   </td>
                 </tr>
@@ -2123,3 +2139,4 @@ export default function TeamRankingPage(): JSX.Element {
     </div>
   )
 }
+

@@ -74,7 +74,9 @@
     "tieBreakers": "Tie-breakers: points → races completed → race reputation → A-Z.",
     "noLogo": "No logo",
     "logoAlt": "{{team}} logo",
-    "unknownCountry": "Unknown country"
+    "unknownCountry": "Unknown country",
+    "victories": "Victories",
+    "jerseys": "Classification jerseys"
   },
   "inactivity": {
     "label": "Inactive manager",

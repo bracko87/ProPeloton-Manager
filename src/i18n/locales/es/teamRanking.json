@@ -74,7 +74,9 @@
     "tieBreakers": "Tie-breakers: puntos → carreras completadas → reputación de la carrera → A-Z.",
     "noLogo": "Sin logotipo",
     "logoAlt": "Logotipo {{team}}",
-    "unknownCountry": "País desconocido"
+    "unknownCountry": "País desconocido",
+    "victories": "Victorias",
+    "jerseys": "Maillots de clasificación"
   },
   "inactivity": {
     "label": "Gestor inactivo",
