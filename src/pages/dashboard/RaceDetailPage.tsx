@@ -14,8 +14,8 @@ import { CurrentClubName } from '@/components/shared/CurrentClubName'
 // Phase 9 remains engine-owned: this page consumes the completed deterministic
 // result, exposes its verification report, and never recalculates modifiers.
 import { previewRegistrationSchedule } from '../../lib/raceRegistrationPolicyV2.mjs'
-import RaceRegistrationTimelineV2, { readRegistrationTimelineV2 } from './race-preparation/RaceRegistrationTimelineV2'
-import { parseRegistrationGameTime } from '../../lib/raceRegistrationPresentationV2'
+import { readRegistrationTimelineV2 } from './race-preparation/RaceRegistrationTimelineV2'
+import { parseRegistrationGameTime, registrationLabels, formatRegistrationGameTime } from '../../lib/raceRegistrationPresentationV2'
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -4120,15 +4120,12 @@ function formatSourceLabel(value?: string | null): string {
 }
 
 function RaceEntryHeaderSummary({
-  stages, today,
   race,
   entry,
   acceptedTeamsCount,
 }: {
   race?: Race | null
   entry?: RaceRewardsEntryOverview | null
-  stages: RaceStage[]
-  today: string | null
   acceptedTeamsCount?: number | null
 }) {
   const { t } = useTranslation('raceDetail')
@@ -4153,6 +4150,34 @@ function RaceEntryHeaderSummary({
     },
   ]
 
+  return (
+    <div className="mt-4 space-y-2">
+      <div className="flex flex-wrap gap-2">
+        {topRowItems.map((item) => (
+          <div
+            key={item.label}
+            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm"
+          >
+            <span className="font-medium text-slate-500">{item.label}: </span>
+            <span className="font-semibold text-slate-950">{item.value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
+  race: Race
+  entry: RaceRewardsEntryOverview | null
+  stages: RaceStage[]
+  today: string | null
+  now: number | null
+  acceptedTeams: number
+}) {
+  const { t, i18n } = useTranslation('raceDetail')
+  const labels = registrationLabels(i18n.resolvedLanguage ?? i18n.language)
+  const [showLive, setShowLive] = useState(false)
   const withGameTime = (date: string, exact?: string | null) => {
     // Game timestamps are wall-clock simulation times, never browser-local time.
     const timestamp = exact?.match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?/)
@@ -4218,45 +4243,65 @@ function RaceEntryHeaderSummary({
     },
   ]
 
+  const restricted = isClubApplicationRestrictedRace(race)
+  const schedule: Record<string, unknown> | null = registrationTimeline ?? (showLive ? null : preview?.timeline ?? null)
+  const time = (at: unknown) => formatRegistrationGameTime(at, i18n.resolvedLanguage ?? i18n.language)
+  const starts = stages.flatMap(stage => {
+    const date = getStageDateOrFallback(stage, race)
+    const clock = getStageStartTimeLabel(stage, race)?.match(/^(\d{1,2}):(\d{2})/)
+    const at = date && clock ? parseRegistrationGameTime(date.slice(0,10)+'T'+clock[1].padStart(2,'0')+':'+clock[2]+':00') : null
+    return at === null ? [] : [{number:stage.stage_number, at}]
+  })
+  const first = starts.find(s => Number(s.number) === 1)
+  const steps = schedule ? [
+    {label:labels.opens, value:time(schedule.application_open_game_at)},
+    ...(schedule.preliminary_game_at ? [{label:labels.preliminary,value:time(schedule.preliminary_game_at)}] : []),
+    {label:labels.closes,value:time(schedule.application_close_game_at)},
+    {label:labels.final,value:time(schedule.final_team_list_game_at)},
+    {label:labels.preparation,value:labels.uponAcceptance},
+    {label:labels.lock,value:time(schedule.rider_lock_game_at)},
+    {label:labels.start,value:time(schedule.stage1_start_game_at)}
+  ] : [
+    ...(restricted ? bottomRowItems.slice(2) : bottomRowItems),
+    {label:labels.start,value:first ? time(new Date(first.at).toISOString()) : formatSeasonChipDate(null,null,null,race.start_date)}
+  ].filter(item => item.value && item.value !== '—')
+  if (!steps.length) return null
+  const checkpoints = schedule ? [schedule.application_open_game_at,schedule.preliminary_game_at,
+    schedule.application_close_game_at,schedule.final_team_list_game_at,schedule.final_team_list_game_at,
+    schedule.rider_lock_game_at,schedule.stage1_start_game_at].filter(Boolean).map(parseRegistrationGameTime) : []
+  const clockNow = now ?? (today ? parseRegistrationGameTime(today.slice(0,10)+'T00:00:00') : null)
+  const active = clockNow === null ? -1 : checkpoints.reduce<number>((last,at,index)=> at !== null && at <= clockNow ? index : last,-1)
+  const lang = (i18n.resolvedLanguage ?? i18n.language).split('-')[0]
+  const tactics = ({de:'Taktikschluss',fr:'Clôture des tactiques',es:'Cierre de tácticas',it:'Blocco tattiche',hr:'Zaključavanje taktike',sr:'Zaključavanje taktike',ru:'Блокировка тактики'} as Record<string,string>)[lang] ?? 'Tactics lock'
   return (
-    <div className="mt-4 space-y-2">
-      <div className="flex flex-wrap gap-2">
-        {topRowItems.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm"
-          >
-            <span className="font-medium text-slate-500">{item.label}: </span>
-            <span className="font-semibold text-slate-950">{item.value}</span>
-          </div>
-        ))}
+    <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm" aria-label={labels.timeline}>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <h2 className="text-sm font-semibold text-slate-900">{labels.timeline}</h2>
+        <div className="flex items-center gap-3 text-xs text-slate-500">
+          {preview && <button type="button" className="rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-700 hover:bg-slate-50"
+            onClick={()=>setShowLive(!showLive)}>{showLive ? 'Live · Show preview' : 'Preview · Show live deadlines'}</button>}
+          {labels.gameTime}
+        </div>
       </div>
-
-      {preview && <aside className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
-        <strong>Local preview · Registration v2 · 110% preliminary cap</strong>
-        <p>Projected schedule only. The live deadlines below still apply.</p>
-        <RaceRegistrationTimelineV2 timeline={preview.timeline} />
-        {preview.alreadyOpen && <p>Already open. The original opening date is preserved.</p>}
-        <div className="mt-2 flex flex-wrap gap-4">{preview.tactics.map(({stage,lock}:{stage:number,lock:string}) =>
-          <span key={stage}>Stage {stage} tactics · {lock.slice(5,10)} · {lock.slice(11,16)}</span>)}</div>
-      </aside>}
-      {registrationTimeline ? <RaceRegistrationTimelineV2 timeline={registrationTimeline} /> : (
-      <div className="flex flex-wrap gap-2">
-        {(race && isClubApplicationRestrictedRace(race) ? bottomRowItems.slice(2) : bottomRowItems).map((item) => (
-          <div
-            key={item.label}
-            className="rounded-full border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm"
-          >
-            <span className="font-medium text-slate-500">{item.label}: </span>
-            <span className="font-semibold text-slate-950">{item.value}</span>
-          </div>
+      <ol className="grid grid-cols-1 gap-px border-t border-slate-100 bg-slate-100 sm:grid-cols-2 lg:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
+        {steps.map((step,i)=>(
+          <li key={i} className="flex min-w-0 items-center gap-2 bg-white px-3 py-3" aria-current={active===i?'step':undefined}>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${active===i?'border-yellow-400 bg-yellow-50 text-slate-900':active>i?'border-emerald-200 text-emerald-700':'border-slate-200 text-slate-600'}`}>{i+1}</span>
+            <div className="min-w-0 text-xs leading-5">
+              <div className="font-medium text-slate-800">{step.label}</div>
+              <div className="tabular-nums text-slate-500">{step.value}</div>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
+      {!restricted && starts.length>0 && <div className="flex gap-5 overflow-x-auto whitespace-nowrap border-t border-slate-100 px-4 py-3 text-xs text-slate-600">
+        <span className="font-medium">{tactics}</span>
+        {starts.map(s=><span key={s.number}>{t('stage.stageNumber', { stage: s.number })} · {time(new Date(s.at-10800000).toISOString())}</span>)}
+      </div>}
+      {!restricted && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) && (
+        <p className="px-4 pb-3 pt-1 text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
       )}
-      {race && !isClubApplicationRestrictedRace(race) && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) ? (
-        <p className="text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
-      ) : null}
-    </div>
+    </section>
   )
 }
 
@@ -20726,7 +20771,6 @@ export default function RaceDetailPage({
             ) : null}
 
             <RaceEntryHeaderSummary
-              stages={stages} today={currentGameDate}
               race={race}
               entry={entry}
               acceptedTeamsCount={
@@ -20829,6 +20873,10 @@ export default function RaceDetailPage({
           </div>
         </div>
       </div>
+
+      <RaceEntryTimeline key={race.id} race={race} entry={entry} stages={stages}
+        today={currentGameDate} now={cancellationNow}
+        acceptedTeams={participantTeams.length || race.accepted_teams || entry?.accepted_teams || 0} />
 
       <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between gap-3">
