@@ -74,7 +74,9 @@
     "tieBreakers": "Cravatte: punti → gare completate → reputazione → A-Z.",
     "noLogo": "Nessun logo",
     "logoAlt": "Logo {{team}}",
-    "unknownCountry": "Paese sconosciuto"
+    "unknownCountry": "Paese sconosciuto",
+    "victories": "Vittorie",
+    "jerseys": "Maglie di classifica"
   },
   "inactivity": {
     "label": "Gestore inattivo",
