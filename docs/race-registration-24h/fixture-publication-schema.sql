@@ -32,7 +32,8 @@ CREATE FUNCTION public.race_engine_apply_international_points_after_stage_v1(uui
 CREATE FUNCTION public.generate_race_prize_awards_v1(uuid,uuid,boolean) RETURNS jsonb LANGUAGE sql AS $$ SELECT private.fixture_effect('prize_award') $$;
 CREATE FUNCTION public.race_engine_pay_prize_awards_v1(uuid,uuid) RETURNS jsonb LANGUAGE sql AS $$ SELECT private.fixture_effect('prize_payment') $$;
 CREATE FUNCTION public.race_stage_planned_start_game_at_v1(uuid) RETURNS timestamp LANGUAGE sql STABLE AS $$ SELECT stage_date::timestamp + make_interval(hours=>planned_start_hour_number,mins=>planned_start_minute) FROM public.race_stages WHERE id=$1 $$;
--- Live definition MD5 0d65bf95d68308cee60ae1bab8989ae0 (universal_race_stage_finalize_core_survival_v1)
+CREATE TABLE public.race_stage_points(id uuid PRIMARY KEY,stage_id uuid,point_type text,points_scheme jsonb,time_bonus_seconds jsonb);
+-- Live definition MD5 7ee1e7f1ea4463b0a2670813a3352716 (universal_race_stage_finalize_core_survival_v1)
 CREATE OR REPLACE FUNCTION public.universal_race_stage_finalize_core_survival_v1(p_stage_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -335,7 +336,21 @@ if v_run.status = 'completed'
     clock_timestamp()
   from jsonb_array_elements(coalesce(v_output #> '{publication,pointResults}', '[]'::jsonb)) row
   where coalesce(nullif(row ->> 'pointsAwarded', '')::integer, 0) <> 0
-     or coalesce(nullif(row ->> 'bonusSecondsAwarded', '')::integer, 0) <> 0;
+     or coalesce(nullif(row ->> 'bonusSecondsAwarded', '')::integer, 0) <> 0
+  union all
+  -- A non-scoring FINISH still needs one winner for authority validation.
+  -- Use this run's official classified finisher, never replay order or a guessed rider.
+  select sr.race_id, sr.stage_id, gate.id, sr.rider_id, sr.team_id, 1,
+         0, 0, sr.rider_name_snapshot, sr.team_name_snapshot, clock_timestamp()
+  from public.race_stage_results sr
+  join public.race_stage_points gate on gate.stage_id = sr.stage_id
+  where sr.stage_id = v_run.stage_id
+    and sr.race_id = v_run.race_id
+    and sr.simulation_run_id = v_run.id
+    and sr.rank = 1 and sr.status = 'finished' and sr.rider_id is not null
+    and upper(gate.point_type) = 'FINISH'
+    and jsonb_array_length(gate.points_scheme) = 0
+    and jsonb_array_length(gate.time_bonus_seconds) = 0;
   get diagnostics v_point_result_count = row_count;
 
   insert into public.race_stage_report_events (
@@ -499,7 +514,9 @@ update public.race_stage_automation_state
       last_published_at = clock_timestamp(),
       last_checked_at = clock_timestamp(),
       last_error = null,
-      details = coalesce(details, '{}'::jsonb) || jsonb_build_object(
+      details = (coalesce(details, '{}'::jsonb) - array['publication_last_error','publication_retry_error','publication_retry_sqlstate'])
+        || jsonb_build_object(
+        'publication_pending', false,
         'results_published', true,
         'results_published_at_real', clock_timestamp(),
         'phase11_persistence_applied', true,

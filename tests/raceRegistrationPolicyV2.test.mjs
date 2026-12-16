@@ -23,3 +23,13 @@ test("existing final decisions preserved", () => assert.equal((()=>!transitionRe
 test("exact lock second", () => assert.equal((()=>{const t=Date.parse(getRaceRegistrationPolicy("2000-03-20T09:15:00Z").lock);return t-1000<t&&!(t<t)})(), true));
 test("invalid date rejected", () => assert.equal((()=>{try{getRaceRegistrationPolicy("2000-02-31T12:00:00Z");return false}catch{return true}})(), true));
 test("duplicate candidates rejected", () => assert.equal((()=>{try{partitionPreliminaryCandidates(["a","a"],12);return false}catch{return true}})(), true));
+
+for (const [race, start, lock] of [
+  ['Andratx', '2000-02-01T13:15:00Z', '2000-01-31T13:15:00.000Z'],
+  ['Alpes-Méditerranée', '2000-02-22T13:30:00Z', '2000-02-21T13:30:00.000Z'],
+  ['Alternative 11:30 start', '2000-02-22T11:30:00Z', '2000-02-21T11:30:00.000Z'],
+]) {
+  test(race + ' lineup deadline ' + lock, () => {
+    assert.equal(getRaceRegistrationPolicy(start).lock, lock);
+  });
+}
