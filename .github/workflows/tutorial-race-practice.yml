@@ -14,6 +14,8 @@ on:
       - tests/tutorialRacePracticeBrowser.mjs
       - src/i18n/index.ts
       - src/i18n/tutorialPreviewTranslations.mjs
+      - src/i18n/tutorialPracticeTranslations.mjs
+      - tests/tutorialPracticeTranslations.test.mjs
       - tests/tutorialPreviewTranslations.test.mjs
       - src/lib/tutorials.ts
       - src/lib/advancedTutorials.ts
@@ -34,7 +36,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs
+      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs
       - name: Confirm manual text and protected runtime paths unchanged
         run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
