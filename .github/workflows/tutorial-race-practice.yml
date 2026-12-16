@@ -4,6 +4,9 @@ on:
     branches: [docs/manual-continuation-20261215]
     paths:
       - src/pages/dashboard/Manual.tsx
+      - src/pages/dashboard/TeamRanking.tsx
+      - src/i18n/locales/*/teamRanking.json
+      - tests/teamHonoursNotificationPolicy.test.mjs
       - src/offlineTutorialPreview.tsx
       - offline-tutorial-preview.html
       - start-offline-tutorial-preview.cmd
@@ -47,7 +50,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs tests/tutorialJourney.test.mjs
+      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs tests/tutorialJourney.test.mjs tests/teamHonoursNotificationPolicy.test.mjs
       - name: Confirm manual text and protected runtime paths unchanged
         run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
