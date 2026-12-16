@@ -4531,7 +4531,7 @@ function RaceRewardsTotalsPanel({
               {payload.prize_team_totals.map((row) => (
                 <tr key={row.team_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
+                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName clubId={row.team_id} fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {formatCash(row.total_prize_cash)}
                   </td>
@@ -4552,7 +4552,7 @@ function RaceRewardsTotalsPanel({
               {payload.ranking_team_totals.map((row) => (
                 <tr key={row.team_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
+                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName clubId={row.team_id} fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {row.total_team_points.toLocaleString()}
                   </td>
@@ -4575,7 +4575,7 @@ function RaceRewardsTotalsPanel({
                 <tr key={row.rider_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
                   <td className="px-4 py-3 font-semibold text-slate-950">{row.rider_name}</td>
-                  <td className="px-4 py-3 text-slate-600"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
+                  <td className="px-4 py-3 text-slate-600"><CurrentClubName clubId={row.team_id} fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {row.total_rider_points.toLocaleString()}
                   </td>
