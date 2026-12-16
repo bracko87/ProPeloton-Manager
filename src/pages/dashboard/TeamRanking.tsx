@@ -1921,28 +1921,19 @@ export default function TeamRankingPage(): JSX.Element {
                         </button>
                       </td>
 
-                      <td className="px-4 py-3 text-sm text-slate-700">
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">
                         <CountryFlag countryCode={row.countryCode} />
                       </td>
-
-                      <td
-                        className="px-4 py-3 text-right text-sm text-slate-700"
-                        title={t('table.tieBreaker1')}
-                      >
+                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
+                        {row.points.toLocaleString(displayLocale)}
+                      </td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
+                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker1')}>
                         {formatTieBreakerNumber(row.completedRaceCount)}
                       </td>
-
-                      <td
-                        className="px-4 py-3 text-right text-sm text-slate-700"
-                        title={t('table.tieBreaker2')}
-                      >
+                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker2')}>
                         {formatTieBreakerNumber(row.raceReputationValue)}
-                      </td>
-
-                      <td className="px-4 py-3 text-right text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-right text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-right text-sm font-semibold text-slate-900">
-                        {row.points.toLocaleString(displayLocale)}
                       </td>
                     </tr>
                   )
