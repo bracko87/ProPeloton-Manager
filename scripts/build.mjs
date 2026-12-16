@@ -124,7 +124,8 @@ if (isProd) {
 } else {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
-  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })\n  else await publishPublicSite()
+  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
+  else await publishPublicSite()
   // A separate localhost port makes simultaneous worktree previews unambiguous.
   const requestedPort = process.env.PPM_DEV_PORT?.trim()
   const devPort = requestedPort ? Number(requestedPort) : undefined
