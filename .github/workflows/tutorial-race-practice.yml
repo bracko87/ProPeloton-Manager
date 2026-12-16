@@ -4,6 +4,12 @@ on:
     branches: [docs/manual-continuation-20261215]
     paths:
       - src/pages/dashboard/Manual.tsx
+      - src/pages/dashboard/ClubDashboard.tsx
+      - src/lib/manualLessonSession.mjs
+      - src/lib/tutorialProgress.ts
+      - src/components/tutorial/FeatureTutorialHost.tsx
+      - tests/tutorialJourney.test.mjs
+      - tests/tutorialManualLessonBrowser.mjs
       - src/lib/tutorialRacePractice.mjs
       - src/components/tutorial/TutorialRacePractice.tsx
       - src/App.tsx
@@ -36,7 +42,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs
+      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs tests/tutorialJourney.test.mjs
       - name: Confirm manual text and protected runtime paths unchanged
         run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
@@ -46,3 +52,4 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/tutorial-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
           ln -s "$RUNNER_TEMP/tutorial-test-deps/node_modules/playwright-core" node_modules/playwright-core
       - run: node tests/tutorialRacePracticeBrowser.mjs
+      - run: node tests/tutorialManualLessonBrowser.mjs

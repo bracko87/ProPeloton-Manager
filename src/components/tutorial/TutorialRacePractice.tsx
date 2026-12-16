@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { createPracticeTranslator } from '../../i18n/tutorialPracticeTranslations.mjs'
+import { readManualLesson, endManualLesson, manualLessonLabels } from '../../lib/manualLessonSession.mjs'
 import { createPractice, practiceReducer, RIDERS, STAFF, ASSETS, STAGES, EQUIPMENT, TACTICS, ROLES, COMMANDS, MIN_RIDERS, MAX_RIDERS, fallbackLineup, stockShortage, PRACTICE_VERSION } from '../../lib/tutorialRacePractice.mjs'
 
 const STORAGE='ppm:tutorial-race-practice-v1'
@@ -30,6 +31,8 @@ export default function TutorialRacePractice(): JSX.Element {
   const location=useLocation(),navigate=useNavigate()
   const { i18n } = useTranslation('tutorials')
   const tr = import.meta.env.DEV ? createPracticeTranslator(i18n.resolvedLanguage ?? i18n.language) : (key: string, _values?: unknown) => key
+  const standalone = import.meta.env.DEV && readManualLesson(window.sessionStorage)?.key === 'calendar'
+  const lessonLabels = import.meta.env.DEV ? manualLessonLabels(i18n.resolvedLanguage ?? i18n.language) : null
   const day=new URLSearchParams(location.search).get('practiceDay')??''
   const inPreparation=location.pathname.endsWith('/race-preparation')
   const [s,setS]=useState(()=>readSession(day))
@@ -50,24 +53,32 @@ export default function TutorialRacePractice(): JSX.Element {
     }catch(e){setError(e instanceof Error?e.message:'Practice action failed.');return false}
   }
   function finish() {
+    if (standalone) {
+      const route = endManualLesson(window.sessionStorage)
+      if (route) { navigate(route); return }
+    }
     window.sessionStorage.removeItem(STORAGE)
     window.sessionStorage.setItem('ppm:auto-start-tutorial','training')
     navigate('/dashboard/training')
   }
   function exit() {
+    if (standalone) {
+      const route = endManualLesson(window.sessionStorage)
+      if (route) { navigate(route); return }
+    }
     window.sessionStorage.removeItem(STORAGE)
     window.sessionStorage.removeItem('ppm:auto-start-tutorial')
     window.sessionStorage.removeItem('ppm:manual-tutorial-chain')
     navigate('/dashboard/calendar')
   }
-  if(!s)return <section className={PANEL}><h1 className="text-xl font-semibold">{tr("Tutorial practice race")}</h1><p>{tr("No active practice session. Open the Calendar tutorial to start a new one.")}</p><button className={ALT} onClick={exit}>{tr("Return to Calendar")}</button></section>
+  if(!s)return <section className={PANEL}><h1 className="text-xl font-semibold">{tr("Tutorial practice race")}</h1><p>{tr("No active practice session. Open the Calendar tutorial to start a new one.")}</p><button className={ALT} onClick={exit}>{standalone ? lessonLabels!.back : tr("Return to Calendar")}</button></section>
   const shortage=stockShortage(s)
   const stage=s.stages[stageIndex]
   const setStage=(key:string,value:any,id?:string)=>act({type:'editStage',index:stageIndex,key,value,id})
   const disabled=s.locked
   return <div data-tutorial-race-practice="true" className="w-full space-y-5 text-slate-900">
     <header className="rounded-xl border-2 border-amber-400 bg-amber-50 p-5 space-y-2">
-      <div className="flex flex-wrap justify-between gap-2"><h1 className="text-xl font-bold">{tr("Tutorial only — Practice Tour")}</h1><button className={ALT} onClick={exit}>{tr("Exit practice")}</button></div>
+      <div className="flex flex-wrap justify-between gap-2"><h1 className="text-xl font-bold">{tr("Tutorial only — Practice Tour")}</h1><button className={ALT} onClick={exit}>{standalone ? lessonLabels!.back : tr("Exit practice")}</button></div>
       <p className="font-semibold">{tr("Simulation only. No official entry, club funds, equipment, rider fatigue, rankings, prizes or game clock will change.")}</p>
       <p className="text-sm">{tr("Development preview · upcoming registration policy · synthetic riders and two fictional stages.")}</p>
       <p className="text-sm">{tr("Real game date at entry: {{day}}. Practice start: {{start}} game time. The exercise compresses the normal deadlines.",{day:s.timeline.gameDay,start:s.timeline.startAt})}</p>
@@ -110,6 +121,6 @@ export default function TutorialRacePractice(): JSX.Element {
     </section>}
     {inPreparation&&s.step==='review'&&<section className={PANEL} data-tutorial-target="practice-review"><h2 className="text-lg font-bold">{tr("Ready for the race — verify the deadline")}</h2><p>{tr("Six eligible riders, practice staff/assets, equipment and both stage plans are saved. Under the upcoming rules, the latest valid saved plan finalizes at the exact race-level lock. You can edit before it, not at or after it.")}</p><p className="font-bold">{tr("Do not rely on the automatic lineup fallback. If you have not submitted the required minimum before the lock, the system attempts to select the minimum number of eligible riders. It cannot invent eligible riders or guarantee your preferred lineup or strategy.")}</p><button className={ALT} onClick={()=>{act({type:'demoFallback'});setFallbackOpen(true)}}>{tr("Show automatic minimum-lineup example")}</button>{(fallbackOpen||s.fallback)&&<div className="rounded bg-slate-50 p-3"><p>{tr("Example: only four riders were chosen. The practice system retains those eligible riders and adds two eligible riders to reach six. It excludes the rider with an overlapping race.")}</p><p>{fallbackLineup(s.riders.slice(0,4)).map(id=>RIDERS.find(r=>r.id===id)?.name).join(', ')}</p><p>{tr("This demonstration does not change your saved lineup.")}</p></div>}<div className="flex gap-2 flex-wrap"><button className={ALT} onClick={()=>act({type:'backStages'})}>{tr("Review stage plans")}</button><button className={BTN} disabled={!s.fallback} onClick={()=>act({type:'lock'})}>{tr("Simulate the 24-hour lock")}</button></div></section>}
     {inPreparation&&s.step==='locked'&&<section className={PANEL}><h2 className="text-lg font-bold">{tr("Plan locked — practice start in one simulated hour")}</h2><p>{tr("In the real game the lock occurs 24 game hours before the first stage under the upcoming standard policy. All preparation edits are disabled. The tutorial now skips the waiting period to one simulated hour before the start. No real timer or game-clock change.")}</p><button className={ALT} disabled={disabled}>{tr("Edit locked plan")}</button> <button className={BTN} onClick={()=>act({type:'start'})}>{tr("Advance practice clock and start race")}</button></section>}
-    {inPreparation&&s.step==='summary'&&<section className={PANEL}><h2 className="text-lg font-bold">{tr("Race process tutorial completed")}</h2><p>{tr("You applied, received acceptance, selected six eligible riders, submitted a Race Plan, saved both Stage Plans, replenished practice supplies, learned about Sport Director suggestions and automatic minimum-lineup selection, and locked the plan before starting the simulated race.")}</p><p>{tr("No official result was generated. In the actual game, follow the published start and deadlines, then watch the race and review the official results when available. Start your next race preparation as soon as your entry is accepted.")}</p><button className={BTN} onClick={finish}>{tr("Continue normal tutorial — Training")}</button></section>}
+    {inPreparation&&s.step==='summary'&&<section className={PANEL}><h2 className="text-lg font-bold">{tr("Race process tutorial completed")}</h2><p>{tr("You applied, received acceptance, selected six eligible riders, submitted a Race Plan, saved both Stage Plans, replenished practice supplies, learned about Sport Director suggestions and automatic minimum-lineup selection, and locked the plan before starting the simulated race.")}</p><p>{tr("No official result was generated. In the actual game, follow the published start and deadlines, then watch the race and review the official results when available. Start your next race preparation as soon as your entry is accepted.")}</p><button className={BTN} onClick={finish}>{standalone ? lessonLabels!.finish : tr("Continue normal tutorial — Training")}</button></section>}
   </div>
 }

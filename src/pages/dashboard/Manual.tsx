@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { advancedTutorialModules } from '../../lib/advancedTutorials'
 import { saveTutorialProgress } from '../../lib/tutorialProgress'
+import { beginManualLesson, discardManualLesson } from '../../lib/manualLessonSession.mjs'
 import { overviewTutorialSteps, squadTutorialSteps, trainingTutorialSteps, equipmentTutorialSteps, facilitiesTutorialSteps, calendarTutorialSteps, teamRankingTutorialSteps, statisticsTutorialSteps, transfersTutorialSteps, financeTutorialSteps, menuTutorialSteps, type TutorialKey, type TutorialStep } from '../../lib/tutorials'
 
 // Preview only: the new registration policy must ship before tutorial activation.
@@ -3177,14 +3178,23 @@ export default function ManualPage(): JSX.Element {
   const navigate = useNavigate()
   const [startingTutorial, setStartingTutorial] = useState(false)
   const [tutorialStartFailed, setTutorialStartFailed] = useState(false)
-  async function launchManualTutorial(key: TutorialKey): Promise<void> {
-    if (startingTutorial) return
+  async function launchManualTutorial(key: TutorialKey, section: string): Promise<void> {
+    if (!import.meta.env.DEV || startingTutorial) return
     const lesson = coreManualTutorials[key] ?? advancedTutorialModules.find(module => module.key === key)
     if (!lesson?.steps[0]) return
     setStartingTutorial(true)
     setTutorialStartFailed(false)
     try {
-      const saved = await saveTutorialProgress(key, 'started', lesson.steps[0].key)
+      if (section !== 'quick-start') {
+        beginManualLesson(window.sessionStorage, {
+          key, route: lesson.route, section, steps: lesson.steps.map(step => step.key),
+        })
+        navigate(lesson.route)
+        return
+      }
+      // Quick Start is the explicit request for the entire onboarding chain.
+      discardManualLesson(window.sessionStorage)
+      const saved = await saveTutorialProgress(key, 'started', lesson.steps[0].key, { historyHash: '#' + lesson.route })
       if (!saved) { setTutorialStartFailed(true); return }
       window.sessionStorage.removeItem('ppm:auto-start-tutorial')
       window.sessionStorage.removeItem('ppm:manual-tutorial-chain')
@@ -3538,7 +3548,7 @@ export default function ManualPage(): JSX.Element {
                       <div className="mt-5 print:hidden">
                         <button type="button" disabled={startingTutorial}
                           data-manual-tutorial={manualTutorialBySection[section.id]}
-                          onClick={() => void launchManualTutorial(manualTutorialBySection[section.id]!)}
+                          onClick={() => void launchManualTutorial(manualTutorialBySection[section.id]!, section.id)}
                           className="rounded-md border border-yellow-500 bg-yellow-50 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-yellow-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-yellow-400">
                           {t(startingTutorial ? 'help:tutorialControl.starting' : 'help:tutorialControl.startRestart')}
                         </button>
