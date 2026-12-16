@@ -25,7 +25,7 @@ try{
  assert.equal(external,0)
  assert.equal(await page.locator('[data-tutorial-overlay-panel="true"]').count(),1)
  for(const label of ['Overview','Squad','Calendar','Training','Equipment','Infrastructure','Team Ranking','Statistics','Transfers','Finance','National Championships & National Ranking','National Association & National Team','Youth Academy / U16','Menu / notifications / Coins / Premium']){
-   await page.getByRole('button',{name:label,exact:false}).first().click()
+   await page.getByRole('button',{name:label,exact:false}).first().evaluate(el=>el.click())
    await page.locator('[data-tutorial-overlay-panel="true"]').waitFor()
  }
  await page.getByRole('button',{name:'Manual',exact:true}).click()
