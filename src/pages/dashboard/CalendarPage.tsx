@@ -2590,17 +2590,19 @@ export default function CalendarPage(): JSX.Element {
                   const sponsorTargetTitle = sponsorTargetsForRace
                     .map((target) => `${target.sponsor_name}: ${target.objective_title}`)
                     .join('\n')
-                  const isFocusedRace = calendarDeepLink.raceId === race.id
+                  const isTourRace = guideActive && race.name === tourName
+                  const isLinkedRace = calendarDeepLink.raceId === race.id
+                  const isFocusedRace = isLinkedRace || isTourRace
                   const isSponsorObjectiveFocus =
-                    isFocusedRace && calendarDeepLink.source === 'sponsor_objective'
+                    isLinkedRace && calendarDeepLink.source === 'sponsor_objective'
 
                   return (
                     <li
                       key={race.id}
                       data-race-id={race.id}
-                      data-tour-focus={guideActive && race.name === tourName}
+                      data-tour-focus={isTourRace}
                       className={`flex flex-col gap-3 rounded-md border p-4 md:flex-row md:items-center md:justify-between ${
-                        (isFocusedRace || (guideActive && race.name === tourName))
+                        isFocusedRace
                           ? 'border-yellow-400 bg-yellow-50 ring-2 ring-yellow-300'
                           : isWatchOnlyRace
                             ? 'border-violet-300 bg-violet-50/80'
