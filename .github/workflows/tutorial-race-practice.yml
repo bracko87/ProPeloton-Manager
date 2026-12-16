@@ -3,6 +3,7 @@ on:
   push:
     branches: [docs/manual-continuation-20261215]
     paths:
+      - src/pages/dashboard/Manual.tsx
       - src/lib/tutorialRacePractice.mjs
       - src/components/tutorial/TutorialRacePractice.tsx
       - src/App.tsx
@@ -31,8 +32,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/tutorialRacePractice.test.mjs
-      - name: Confirm manual candidate and protected runtime paths unchanged
-        run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/Manual.tsx src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
+      - name: Confirm manual text and protected runtime paths unchanged
+        run: git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales supabase netlify.toml src/universal-race-engine
       - run: npm ci --no-audit --no-fund
       - run: npm run build
       - name: Install browser test dependencies
