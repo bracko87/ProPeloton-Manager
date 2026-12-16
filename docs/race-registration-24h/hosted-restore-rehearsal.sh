@@ -12,7 +12,7 @@ trap 'rm -rf "$tmp"' EXIT
 docker cp "$archive" "$name:/tmp/registration-schema.dump" >/dev/null
 # Never print the archive TOC or raw restore/SQL diagnostics in public CI logs.
 docker exec "$name" pg_restore --list /tmp/registration-schema.dump > "$tmp/toc" 2>"$tmp/errors"
-if grep -Eq '^[0-9]+;.* (TABLE DATA|MATERIALIZED VIEW DATA|SEQUENCE SET|BLOB|BLOBS|SUBSCRIPTION|USER MAPPING) ' "$tmp/toc"; then
+if grep -Eq '^[0-9]+;[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+(TABLE DATA|MATERIALIZED VIEW DATA|SEQUENCE SET|BLOB|BLOBS|BLOB DATA|BLOB COMMENTS|BLOB METADATA|LARGE OBJECT|LARGE OBJECT DATA|SUBSCRIPTION|SUBSCRIPTION TABLE|USER MAPPING)[[:space:]]' "$tmp/toc"; then
   echo 'Rejected archive: data or external-connection entries are present.' >&2
   exit 1
 fi
