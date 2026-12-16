@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
-import { TUTORIAL_PREVIEW_TRANSLATIONS as translations, applyTutorialPreviewTranslations } from '../src/i18n/tutorialPreviewTranslations.mjs'
+import { TUTORIAL_PREVIEW_TRANSLATIONS as translations, applyCalendarRouteTranslations, applyTutorialPreviewTranslations } from '../src/i18n/tutorialPreviewTranslations.mjs'
 
 const supported = ['en','sr-Latn','de','hr','es','it','fr','ru']
 const keys = Object.keys(translations.en)
 test('all supported languages cover every changed preview tutorial string', () => {
   assert.deepEqual(Object.keys(translations).sort(), [...supported].sort())
-  assert.equal(keys.length, 24)
+  assert.equal(keys.length, 21)
   for (const language of supported) {
     assert.deepEqual(Object.keys(translations[language]).sort(), [...keys].sort())
     for (const key of keys) {
@@ -53,4 +53,13 @@ test('canonical English literals remain synchronized with the tutorial code', as
   const files = await Promise.all(['src/lib/tutorials.ts','src/pages/dashboard/Squad.tsx','src/pages/dashboard/CalendarPage.tsx','src/pages/dashboard/Infrastructure.tsx'].map(p => fs.readFile(new URL('../' + p, import.meta.url), 'utf8')))
   const source = files.join('\n').replaceAll('\\n', '\n')
   for (const value of Object.values(translations.en)) assert.ok(source.includes(value), value)
+})
+
+test('production route labels lead to Calendar and Team Ranking in all languages', async () => {
+  for (const lang of supported) {
+    const tutorials = JSON.parse(await fs.readFile(new URL('../src/i18n/locales/' + lang + '/tutorials.json', import.meta.url), 'utf8'))
+    applyCalendarRouteTranslations({[lang]: {tutorials}})
+    assert.equal(tutorials.squad.staff.primary, translations[lang]['squad.staff.primary'])
+    assert.equal(tutorials.facilities.assets.primary, translations[lang]['facilities.assets.primary'])
+  }
 })

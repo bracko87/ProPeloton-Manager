@@ -13,6 +13,7 @@ import {
   PremiumFeatureLock,
   PremiumFeatureLoading,
 } from '../../components/premium/PremiumFeatureLock'
+import { tourName, tourSteps } from '../../lib/indonesiaTour.mjs'
 import { calendarTutorialSteps } from '../../lib/tutorials'
 import {
   getTutorialProgress,
@@ -1679,8 +1680,10 @@ export default function CalendarPage(): JSX.Element {
     )
   }, [sponsorObjectiveTargets])
 
+  const guideActive = tutorialMode === 'steps' && tutorialStepIndex >= 2
   const filteredActiveMonthRaces = useMemo(() => {
     return activeMonthRaces.filter(race => {
+      if (guideActive && race.name === tourName) return true
       if (
         premiumRaceFilters.countryCode !== 'all' &&
         normalizeCountryCode(race.country_code) !== premiumRaceFilters.countryCode
@@ -1731,6 +1734,7 @@ export default function CalendarPage(): JSX.Element {
     })
   }, [
     activeMonthRaces,
+    guideActive,
     isPremium,
     premiumRaceFilters,
     sponsorObjectiveTargetsByRaceId,
@@ -1880,21 +1884,27 @@ export default function CalendarPage(): JSX.Element {
     })
   }
 
-  function getFirstAvailableRaceId(): string | null {
-    return activeMonthRaces[0]?.id ?? seasonRaceEntries[0]?.id ?? null
-  }
-
   function moveCalendarTutorialToRaceView() {
-    const firstRaceMonth = seasonRaceEntries[0]?.startGameDate?.monthNumber
-
+    userSelectedRaceMonthRef.current = true
     setActiveView('races')
-
-    if (typeof firstRaceMonth === 'number') {
-      userSelectedRaceMonthRef.current = true
-      setActiveRaceMonth(firstRaceMonth)
-      setDisplayedSeasonMonth(firstRaceMonth)
-    }
+    setActiveRaceMonth(2)
+    setDisplayedSeasonMonth(2)
   }
+
+  // Restore February also when resuming a saved step or using Previous.
+  useEffect(() => {
+    if (tutorialMode !== 'steps' || loading) return
+    if (tutorialStepIndex === 0) setActiveView('season')
+    else moveCalendarTutorialToRaceView()
+  }, [tutorialMode, tutorialStepIndex, loading])
+
+  useEffect(() => {
+    if (!guideActive || loading) return
+    const frame = requestAnimationFrame(() => {
+      document.querySelector('[data-tour-focus="true"]')?.scrollIntoView({ block: 'center' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [guideActive, loading, resolvedActiveRaceMonth, activeView, activeMonthRaces])
 
   async function handleStartCalendarTutorial() {
     const firstStep = calendarTutorialSteps[0]
@@ -1929,31 +1939,10 @@ export default function CalendarPage(): JSX.Element {
       return
     }
 
-    if (import.meta.env.DEV) {
-      if (!currentGameDate || !/^\d{4}-\d{2}-\d{2}/.test(currentGameDate)) {
-        setTutorialMessage('Practice race requires the current game date. Reopen the Calendar tutorial once the date is loaded.')
-        return
-      }
-      await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
-      setTutorialMode('closed')
-      navigate('/dashboard/calendar?tutorialPractice=1&practiceDay=' + encodeURIComponent(currentGameDate.slice(0,10)))
-      return
-    }
-
-    const raceId = getFirstAvailableRaceId()
-
-    if (!raceId) {
-      setTutorialMessage(t('races.noRaceTutorial'))
-      await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
-      setTutorialMode('closed')
-      return
-    }
-
     await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
-
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'race-detail')
-
-    openRaceDetail(raceId)
+    setTutorialMode('closed')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
+    navigate('/dashboard/training')
   }
 
   async function handleFinishCalendarTutorialForNow() {
@@ -1985,18 +1974,14 @@ export default function CalendarPage(): JSX.Element {
   }
 
   const currentTutorialStep = calendarTutorialSteps[tutorialStepIndex]
-  const currentTutorialText = (() => {
+  const currentTutorialText: { title: string; body: string; primaryAction?: string } = (() => {
     switch (currentTutorialStep?.key) {
       case 'calendar-season':
         return { title: t('tutorial.seasonTitle'), body: t('tutorial.seasonBody') }
       case 'calendar-races':
         return { title: t('tutorial.racesTitle'), body: t('tutorial.racesBody') }
-      case 'calendar-open-race':
-        return import.meta.env.DEV
-          ? { title: 'Practice race — learn the entire race process', body: 'We will now open a fictional practice race. Apply, receive immediate practice acceptance, select riders, submit the Race Plan, configure stages and learn the exact lock. Nothing will affect your real club. The new registration policy is still a development candidate.' }
-          : { title: t('tutorial.openRaceTitle'), body: t('tutorial.openRaceBody') }
       default:
-        return { title: t('tutorial.seasonTitle'), body: t('tutorial.seasonBody') }
+        return tourSteps(i18n.resolvedLanguage ?? i18n.language).find(step => step.key === currentTutorialStep?.key) ?? currentTutorialStep
     }
   })()
 
@@ -2613,8 +2598,9 @@ export default function CalendarPage(): JSX.Element {
                     <li
                       key={race.id}
                       data-race-id={race.id}
+                      data-tour-focus={guideActive && race.name === tourName}
                       className={`flex flex-col gap-3 rounded-md border p-4 md:flex-row md:items-center md:justify-between ${
-                        isFocusedRace
+                        (isFocusedRace || (guideActive && race.name === tourName))
                           ? 'border-yellow-400 bg-yellow-50 ring-2 ring-yellow-300'
                           : isWatchOnlyRace
                             ? 'border-violet-300 bg-violet-50/80'
@@ -2751,7 +2737,7 @@ export default function CalendarPage(): JSX.Element {
           stepLabel={`${tutorialStepIndex + 1}/${calendarTutorialSteps.length}`}
           primaryAction={
             tutorialStepIndex === calendarTutorialSteps.length - 1
-              ? (import.meta.env.DEV ? 'Start practice race' : t('tutorial.openRace'))
+              ? (currentTutorialText.primaryAction ?? t('tutorial.next'))
               : t('tutorial.next')
           }
           secondaryAction={

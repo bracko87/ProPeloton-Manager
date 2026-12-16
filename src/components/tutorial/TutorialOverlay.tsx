@@ -154,7 +154,7 @@ export default function TutorialOverlay({
   const { t, i18n } = useTranslation('tutorials')
   const standaloneLesson = import.meta.env.DEV ? readManualLesson(window.sessionStorage) : null
   const standaloneLabels = import.meta.env.DEV ? manualLessonLabels(i18n.resolvedLanguage ?? i18n.language) : null
-  const finishesStandalone = Boolean(standaloneLesson && standaloneLesson.key !== 'calendar' && manualLessonIsLast(standaloneLesson, stepLabel))
+  const finishesStandalone = Boolean(standaloneLesson && manualLessonIsLast(standaloneLesson, stepLabel))
   const bodyScrollRef = React.useRef<HTMLDivElement | null>(null)
   const panelRef = React.useRef<HTMLElement | null>(null)
   const dragRef = React.useRef<{

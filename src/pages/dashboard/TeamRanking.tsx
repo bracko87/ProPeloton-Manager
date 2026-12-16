@@ -1828,12 +1828,10 @@ export default function TeamRankingPage(): JSX.Element {
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-2 py-3 text-center align-middle">{t('table.position')}</th>
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-3 py-3 text-left align-middle">{t('table.team')}</th>
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.country')}</th>
-                <th scope="col" rowSpan={2} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.races')}</th>
-                <th scope="col" rowSpan={2} className="px-2 py-3 text-center align-middle">{t('table.points')}</th>
-              </tr>
-              <tr className="bg-slate-100/70">
                 <th scope="colgroup" colSpan={2} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.victories')}</th>
                 <th scope="colgroup" colSpan={3} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.jerseys')}</th>
+                <th scope="col" rowSpan={2} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.races')}</th>
+                <th scope="col" rowSpan={2} className="px-2 py-3 text-center align-middle">{t('table.points')}</th>
               </tr>
               <tr className="bg-slate-100/70">
                 {(['stageWins', 'raceWins', 'pointsJersey', 'mountainJersey', 'youthJersey'] as const).map(key => (

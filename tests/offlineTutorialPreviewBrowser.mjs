@@ -30,9 +30,16 @@ try{
  }
  await page.getByRole('button',{name:'Manual',exact:true}).click()
  await page.locator('#manual-section-quick-start').waitFor()
- await page.getByRole('button',{name:'Practice race',exact:true}).click()
- await page.locator('[data-tutorial-race-practice="true"]').waitFor()
+ await page.getByRole('button',{name:'Tutorial',exact:true}).click()
+ await page.getByRole('button',{name:'3. Calendar',exact:true}).evaluate(el=>el.click())
+ const panel=page.locator('[data-tutorial-overlay-panel="true"]')
+ for(let i=1;i<=11;i++){
+   await panel.getByText(i+' / 11',{exact:true}).waitFor()
+   if(i>=3)await panel.getByText('Indonesia Tour',{exact:true}).waitFor()
+   await panel.getByRole('button',{name:i===11?'Continue to Training':'Next',exact:true}).evaluate(el=>el.click())
+ }
+ await page.getByText('Simulated Training page',{exact:true}).waitFor()
  assert.equal(external,0)
  assert.deepEqual(errors,[])
- console.log('OFFLINE_ACCEPTANCE_PREVIEW_PASS: tutorial, manual and practice race render with zero external requests')
+ console.log('OFFLINE_ACCEPTANCE_PREVIEW_PASS: tutorial, manual and Indonesia Tour render with zero external requests')
 }finally{await browser.close();await fs.rm(tmp,{recursive:true,force:true})}

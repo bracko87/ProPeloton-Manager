@@ -25,3 +25,12 @@ test('ranking has both columns and normal-weight team names', async () => {
     assert.ok(table.victories && table.jerseys)
   }
 })
+
+test('standings keep two header rows aligned over ten columns', () => {
+  const head = ranking.split('<thead').find(part => part.split('</thead>')[0].includes("t('table.victories')")).split('</thead>')[0]
+  assert.equal(head.match(/<tr\b/g).length, 2)
+  assert.deepEqual([...head.split('</tr>')[0].matchAll(/t\('table\.(\w+)'\)/g)].map(m=>m[1]),
+    ['position','team','country','victories','jerseys','races','points'])
+  assert.equal(head.match(/rowSpan=\{2\}/g).length, 5)
+  assert.match(head, /'stageWins', 'raceWins', 'pointsJersey', 'mountainJersey', 'youthJersey'/)
+})

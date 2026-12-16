@@ -32,9 +32,7 @@ export function beginManualLesson(storage, {key, route, section, steps}) {
 }
 
 export function manualLessonAllowsRoute(lesson, pathname, search = '') {
-  return pathname === lesson.route ||
-    (lesson.key === 'calendar' && pathname === '/dashboard/race-preparation' &&
-      new URLSearchParams(search).get('tutorialPractice') === '1')
+  return pathname === lesson.route
 }
 
 export function discardManualLesson(storage) {

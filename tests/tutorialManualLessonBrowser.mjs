@@ -60,7 +60,7 @@ function Lesson(){
  const step=module.steps[index],last=index===module.steps.length-1
  function forbidden(){throw Error('Standalone lesson ran original completion/skip callback')}
  return <div><h1>Lesson fixture: {module.key}</h1><TutorialOverlay open title={step.title} body={step.body} stepLabel={String(index+1)+'/'+module.steps.length} primaryAction={last?'Continue core chain':'Next'} secondaryAction="Skip tutorial" onClose={forbidden} onDismiss={forbidden} onSecondary={forbidden} onPrimary={()=>{void(async()=>{
-  if(last){if(module.key==='calendar'){(window as any).__calendarPracticeRequested=true;return}forbidden();return}
+  if(last){forbidden();return}
   await saveTutorialProgress(module.key,'started',module.steps[index+1].key)
   setIndex(index+1)
  })()}}/></div>
@@ -104,13 +104,7 @@ try{
     await aside.getByText('2/'+lesson.count,{exact:true}).waitFor()
    }
   }
-  if(lesson.key==='calendar'){
-   await aside.getByRole('button',{name:'Continue core chain',exact:true}).click()
-   await page.waitForFunction(()=>window.__calendarPracticeRequested===true)
-   await aside.getByRole('button',{name:'Return to manual',exact:true}).click()
-  } else {
    await aside.getByRole('button',{name:'Finish lesson',exact:true}).click()
-  }
   await page.getByRole('heading',{name:'Manual fixture'}).waitFor()
   assert.equal(await page.evaluate(()=>location.hash),'#/dashboard/manual?section='+lesson.section)
   assert.equal(await page.evaluate(()=>sessionStorage.getItem('ppm:manual-lesson-v1')),null)

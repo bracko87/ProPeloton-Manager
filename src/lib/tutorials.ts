@@ -1,3 +1,4 @@
+import { tourSteps } from './indonesiaTour.mjs'
 export type TutorialKey =
   | 'overview'
   | 'squad'
@@ -243,10 +244,8 @@ export const squadTutorialSteps: TutorialStep[] = [
     key: 'squad-staff',
     title: 'Staff and Next Page',
     body:
-      'The Staff button shows the staff members working for your club and the current limits of your staff setup.\n\n' +
-      'Staff members have their own skills and can be sent on courses. Staff limits can also be improved by upgrading your infrastructure.\n\n' +
-      'After Squad, the next recommended page is Training, where you can set regular training and plan training camps for your riders.',
-    primaryAction: 'Continue to Training',
+      'Staff members have their own skills, availability and training courses. Hire for real needs and check staff capacity in Infrastructure.',
+    primaryAction: 'Continue to Calendar',
     tip: 'Staff limits and specialisations matter. Hire for a real need instead of filling every available slot immediately.',
     secondaryAction: 'Finish for now',
     target: 'squad-staff',
@@ -386,7 +385,7 @@ export const facilitiesTutorialSteps: TutorialStep[] = [
       'Each asset can have different levels, costs, condition, bonuses, and limits. Open the details for each asset to understand what it brings and how it can help your team perform better.\n\n' +
       'To use this page fully, some advanced functions, management options, or extended tools may require a Premium account or coin purchase.',
     accessNote: 'Normal facilities and asset purchases use club cash. Garage capacity starts with free slots; additional capacity can include Premium slots, and eligible locked slots can also be permanently unlocked with the Coin price shown on the page.',
-    primaryAction: 'Continue to Calendar',
+    primaryAction: 'Continue to Team Ranking',
     tip: 'Buy support assets for your real race programme. More vehicles are useful only when you have enough races to use them.',
     secondaryAction: 'Finish for now',
     target: 'facilities-assets',
@@ -424,17 +423,7 @@ export const calendarTutorialSteps: TutorialStep[] = [
     primaryAction: 'Next',
     tip: 'Choose races that fit both your squad strength and your budget. Early points and prize money are often more valuable than prestige alone.',
   },
-  {
-    key: 'calendar-open-race',
-    title: 'Open a Race Profile',
-    body:
-      'Some races may show a sponsor goal marker. This means the race is connected to a sponsor bonus objective, such as participating or achieving a specific result.\n\n' +
-      'Use the Open Race button when you want to see more details about a race or apply for it.\n\n' +
-      'Next, we will open one race profile so you can see what information is available there.',
-    primaryAction: 'Open Race Profile',
-    tip: 'Open the race profile before applying. The route, category, dates and rider requirements should match your plan.',
-    secondaryAction: 'Finish for now',
-  },
+  ...tourSteps(),
 ]
 
 export const raceDetailTutorialSteps: TutorialStep[] = [
@@ -770,22 +759,20 @@ if (import.meta.env.DEV) {
     const step = steps.find(item => item.key === key)
     if (step) Object.assign(step, patch)
   }
-  revise(overviewTutorialSteps, 'welcome-game', { body: 'Welcome! You are now the manager of your own cycling club. You choose the riders, training, equipment, finances, staff and race strategy. First we will explore your team, then you will enter and prepare a practice race without spending money or affecting your actual club.' })
+  revise(overviewTutorialSteps, 'welcome-game', { body: 'Welcome! You are now the manager of your own cycling club. You choose the riders, training, equipment, finances, staff and race strategy.' })
   revise(overviewTutorialSteps, 'welcome-game-type', { body: 'This is a cycling management game. Your decisions shape how the team develops and performs. The race engine calculates events; where live commands are available you can guide riders during a race. Preparation is essential. One game day lasts 12 real hours, so always read deadlines on the in-game clock.' })
-  revise(overviewTutorialSteps, 'welcome-tutorial-purpose', { body: 'First we will explore Overview, Squad and Calendar. Then you will complete an interactive practice race application, select riders, submit the Race Plan, prepare stages and learn the exact lock. After the exercise we will continue with the other club-management pages. Nothing in the practice race affects your actual club.' })
+  revise(overviewTutorialSteps, 'welcome-tutorial-purpose', { body: 'We’ll visit Overview, Squad and Calendar, follow the Indonesia Tour from application through race day, then continue to Training.' })
   revise(overviewTutorialSteps, 'overview-dashboard', { body: 'Overview is your daily starting point: current game time, priorities, upcoming races, recent results, sponsor and finance information, rider condition and ongoing operations. Start here each time you sign in. The game continues to process time while you are away; check the clock and deadlines first. Some panels may be empty until your club has raced, signed sponsors or hired staff.' })
   revise(overviewTutorialSteps, 'overview-staff-briefing', { body: 'The Head Coach helps with training, Sport Director with race strategy, Team Doctor with health and Chief Mechanic with equipment. Check the actual role and access requirement. Optional Coin-funded advisory reports are separate from employees doing their ordinary work; no report is required for basic gameplay.' })
-  revise(overviewTutorialSteps, 'overview-next-race', { body: 'Check the next accepted event and the exact preparation deadline. Entering or being accepted does not mean you have assigned riders. Open Race Preparation early. The practice exercise will show how to submit the required lineup and stage plans before the lock.' })
+  revise(overviewTutorialSteps, 'overview-next-race', { body: 'Check the next accepted event and the exact preparation deadline. Entering or being accepted does not mean you have assigned riders. Open Race Preparation early.' })
   revise(overviewTutorialSteps, 'overview-last-race', { body: 'After a race, open its result and replay where available. Compare the outcome with your tactical objective: a helper can perform well even when their finishing position is low. Check fatigue, health and equipment condition before the next start.' })
   revise(overviewTutorialSteps, 'overview-progress', { body: 'Monitor rider fitness and fatigue, health alerts, weekly finances, ongoing activities, ranking points and seasonal progress. A positive result is not a reason to ignore recovery or cash obligations. Continue to Squad to inspect the people who will actually race.' })
   revise(squadTutorialSteps, 'squad-developing-team', { body: 'The Developing Team is a pathway for eligible young riders, separate from the First Squad and U16 Youth Academy. It has limited roster capacity, movement windows and separate activation/renewal conditions. Check the live Preferences or Development Services requirements before spending Coins. You do not need this service to enter ordinary First Squad races.', accessNote: 'Check current activation, renewal and eligibility requirements in Preferences. The First Squad does not require this optional service.' })
-  revise(squadTutorialSteps, 'squad-staff', { primaryAction: 'Continue to Calendar' })
-  revise(facilitiesTutorialSteps, 'facilities-assets', { primaryAction: 'Continue to Team Ranking' })
-  revise(equipmentTutorialSteps, 'equipment-race-supplies', { body: 'You already practiced the Race Supplies stock check and Fast Purchase in the race exercise. This tab is the real inventory and purchase area: review consumable quantities, jersey and jacket condition and upcoming commitments. Purchase only what you need; real purchases use club cash.' })
+  revise(equipmentTutorialSteps, 'equipment-race-supplies', { body: 'This tab is the real inventory and purchase area: review consumable quantities, jersey and jacket condition and upcoming commitments. Purchase only what you need; real purchases use club cash.' })
   revise(trainingTutorialSteps, 'training-regular', { body: 'Choose a focus according to the rider’s role and intensity according to condition and the next race. Light and Normal build skills with different workloads; Hard can increase development but creates fatigue and risk. Recovery and Day Off allow rest; until specific recovery-intensity behavior is confirmed, use Day Off or Recovery focus when rest is essential. Use individual plans instead of training every rider the same way. Check recorded development, especially specialist focus gains.' })
   revise(menuTutorialSteps, 'menu-coins', { body: 'The header displays your Coin balance when eligible. Coins are separate from club cash and Premium. Optional services include shared national association funding, development programme access, additional setup or garage slots and other clearly labelled actions. Purchase Coins through Pro Packages if you choose; check the actual price, cost type and confirmation. Running out of Coins does not stop ordinary core gameplay.' })
   revise(menuTutorialSteps, 'menu-premium', { target: 'header-membership', body: 'Premium is an optional account upgrade for selected advanced tools, analysis, templates and automation. Compare the available packages, price, billing interval, renewal and Coin delivery on the actual Pro Packages page. Core squad, manual training, racing, equipment, transfers and finance remain available without Premium. Paid Premium, free trial and limited voting rewards have different access conditions. Do not assume one pays every separate Coin charge.' })
-  revise(menuTutorialSteps, 'menu-finished', { body: 'You have finished the core tutorial. Your daily routine is simple: Overview, rider condition, accepted races and preparation deadlines, training, finances and notifications. You practiced the full race process without affecting your actual club. Remember: applying is not acceptance, and acceptance is not a saved lineup. Use the game manual and Help whenever you need a reminder. Good luck with your team!' })
+  revise(menuTutorialSteps, 'menu-finished', { body: 'You have finished the core tutorial. Your daily routine is simple: Overview, rider condition, accepted races and preparation deadlines, training, finances and notifications. Remember: applying is not acceptance, and acceptance is not a saved lineup. Use the game manual and Help whenever you need a reminder. Good luck with your team!' })
   const premiumIndex = menuTutorialSteps.findIndex(step => step.key === 'menu-premium')
   menuTutorialSteps.splice(premiumIndex, 0, {
     key: 'menu-vote-for-us',

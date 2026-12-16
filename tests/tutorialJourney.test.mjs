@@ -43,14 +43,11 @@ test('replaying previous/next restores a local step without exposing previous on
   assert.equal(readManualLesson(s).index,0)
   assert.equal(endManualLesson(s),'/dashboard/manual?section=first-squad-deep')
 })
-test('calendar practice remains in the same manual session across routes and returns to section',()=>{
+test('calendar walkthrough returns to its manual section',()=>{
   const s=storage()
   lesson(s,'calendar','/dashboard/calendar','stage-plan-deep')
   saveManualLessonStep(s,'calendar','started','c')
-  // The actual Calendar handler saves completed immediately before launching practice.
-  // Local completion is deferred until the mock race finishes.
   saveManualLessonStep(s,'calendar','completed','c')
-  clearManualLessonIfOutside(s,'/dashboard/race-preparation','?tutorialPractice=1')
   assert.equal(readManualLesson(s).key,'calendar')
   s.setItem('ppm:tutorial-race-practice-v1','fixture')
   assert.equal(endManualLesson(s),'/dashboard/manual?section=stage-plan-deep')
@@ -111,11 +108,24 @@ test('real core next-step handlers join the revised development journey in seque
     assert.deepEqual(result.saved[0],[key,'completed','last-step'])
   }
   const calendar=await exerciseHandler('src/pages/dashboard/CalendarPage.tsx','handleNextCalendarTutorialStep',{
-    calendarTutorialSteps:[{key:'calendar-open-race'}],tutorialStepIndex:0,currentGameDate:'2026-03-10'
+    calendarTutorialSteps:[{key:'calendar-review'}],tutorialStepIndex:0
   })
-  assert.equal(calendar.route,'/dashboard/calendar?tutorialPractice=1&practiceDay=2026-03-10')
-  const practice=await read('src/components/tutorial/TutorialRacePractice.tsx')
-  assert.match(practice,/function finish\(\)[\s\S]*?setItem\('ppm:auto-start-tutorial','training'\)[\s\S]*?navigate\('\/dashboard\/training'\)/)
+  assert.equal(calendar.route,'/dashboard/training')
+  assert.equal(calendar.pending,'training')
+  assert.deepEqual(calendar.saved,[['calendar','completed','calendar-review']])
+})
+test('Indonesia Tour guide is complete in every language and uses no practice route',async()=>{
+  const {tourSteps}=await import('../src/lib/indonesiaTour.mjs')
+  for(const lang of ['en','de','es','fr','it','hr','sr-Latn','ru']){
+    const steps=tourSteps(lang)
+    assert.equal(new Set(steps.map(s=>s.key)).size,9)
+    assert.ok(steps.every(s=>s.body && s.title==='Indonesia Tour'))
+    assert.equal(steps.at(-1).key,'calendar-review')
+    if(lang!=='en')assert.notEqual(steps[0].body,tourSteps()[0].body)
+  }
+  for(const path of ['src/App.tsx','src/pages/dashboard/CalendarPage.tsx','src/offlineTutorialPreview.tsx']){
+    assert.doesNotMatch(await read(path),/tutorialPractice|TutorialRacePractice|Start practice race/)
+  }
 })
 test('real advanced bridges lead to Menu; Menu stops the chain',async()=>{
   const host=await read('src/components/tutorial/FeatureTutorialHost.tsx')

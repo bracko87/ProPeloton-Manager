@@ -1,4 +1,4 @@
-import { applyTutorialPreviewTranslations } from './tutorialPreviewTranslations.mjs'
+import { applyCalendarRouteTranslations, applyTutorialPreviewTranslations } from './tutorialPreviewTranslations.mjs'
 import { POWER_TRANSLATIONS } from './powerTranslations'
 import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
@@ -710,6 +710,7 @@ for (const [language, dictionaries] of Object.entries(POWER_TRANSLATIONS)) {
   Object.assign(scoped.premiumCenter, dictionaries.premiumCenter)
 }
 
+applyCalendarRouteTranslations(resources)
 if (import.meta.env.DEV) applyTutorialPreviewTranslations(resources)
 
 enforceCoinsCurrencyName(resources as unknown as Record<string, unknown>)

@@ -6,7 +6,8 @@ import { I18nextProvider } from 'react-i18next'
 import { MemoryRouter } from 'react-router'
 import i18n from './i18n'
 import TutorialOverlay from './components/tutorial/TutorialOverlay'
-import TutorialRacePractice from './components/tutorial/TutorialRacePractice'
+import { tourSteps } from './lib/indonesiaTour.mjs'
+import { useTranslation } from 'react-i18next'
 import ManualLegacyLocalizationBridge from './components/i18n/ManualLegacyLocalizationBridge'
 import Manual from './pages/dashboard/Manual'
 import { advancedTutorialModules } from './lib/advancedTutorials'
@@ -42,13 +43,17 @@ const targetLabels:Record<string,string>={
 const targetClass='rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 shadow-sm'
 
 function Preview(): JSX.Element {
-  const [view,setView]=useState<'tutorial'|'manual'|'practice'>('tutorial')
+  const [view,setView]=useState<'tutorial'|'manual'>('tutorial')
   const [moduleIndex,setModuleIndex]=useState(0)
   const [stepIndex,setStepIndex]=useState(0)
-  const [practicePath,setPracticePath]=useState('/dashboard/calendar')
-  const module=modules[moduleIndex], step=module.steps[stepIndex]
+
+  const { i18n: locale } = useTranslation('tutorials')
+  const module=modules[moduleIndex]
+  const step: TutorialStep = module.key === 'calendar' && stepIndex >= 2
+    ? tourSteps(locale.resolvedLanguage ?? locale.language)[stepIndex-2]
+    : module.steps[stepIndex]
   useEffect(()=>{ document.title='ProPeloton Manager — OFFLINE tutorial acceptance preview' },[])
-  useEffect(()=>{ setStepIndex(0) },[moduleIndex])
+
   useEffect(()=>{
     const deny=()=>{ throw new Error('OFFLINE PREVIEW: network access is disabled') }
     const originalFetch=globalThis.fetch, originalXHR=globalThis.XMLHttpRequest, originalWS=globalThis.WebSocket, originalES=globalThis.EventSource
@@ -64,7 +69,7 @@ function Preview(): JSX.Element {
   const mockTargets=useMemo(()=>targets.map(id=><div key={id} data-tutorial-target={id} className={targetClass}><span className="font-medium">{targetLabels[id]??id}</span><span className="ml-2 text-xs text-slate-400">offline placeholder</span></div>),[])
   const next=()=>{if(stepIndex<module.steps.length-1)setStepIndex(i=>i+1);else if(moduleIndex<modules.length-1){setModuleIndex(i=>i+1);setStepIndex(0)}}
   const prev=()=>{if(stepIndex>0)setStepIndex(i=>i-1);else if(moduleIndex>0){const n=moduleIndex-1;setModuleIndex(n);setStepIndex(modules[n].steps.length-1)}}
-  const resetPractice=()=>{sessionStorage.removeItem('ppm:tutorial-race-practice-v1');setPracticePath('/dashboard/calendar?tutorialPractice=1&practiceDay=2026-03-10');setView('practice')}
+
   return <div className="min-h-screen bg-slate-100 text-slate-900">
     <header className="sticky top-0 z-[1100] border-b border-amber-300 bg-amber-50 px-4 py-3 shadow-sm">
       <div className="mx-auto flex max-w-[1500px] flex-wrap items-center gap-3">
@@ -72,17 +77,17 @@ function Preview(): JSX.Element {
         <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-800">LIVE database blocked</span>
         <button className="rounded-md bg-slate-900 px-3 py-2 text-xs text-white" onClick={()=>setView('tutorial')}>Tutorial</button>
         <button className="rounded-md border bg-white px-3 py-2 text-xs" onClick={()=>setView('manual')}>Manual</button>
-        <button className="rounded-md border bg-white px-3 py-2 text-xs" onClick={resetPractice}>Practice race</button>
+
         <label className="ml-auto text-xs">Language <select className="ml-2 rounded border bg-white p-2" value={i18n.resolvedLanguage??i18n.language} onChange={e=>void i18n.changeLanguage(e.target.value)}>{languages.map(([v,l])=><option key={v} value={v}>{l}</option>)}</select></label>
       </div>
     </header>
     {view==='manual'?<main className="mx-auto max-w-[1500px] p-5"><ManualLegacyLocalizationBridge/><MemoryRouter initialEntries={['/dashboard/manual']}><Manual/></MemoryRouter></main>:null}
-    {view==='practice'?<main className="mx-auto max-w-[1500px] p-5"><MemoryRouter key={practicePath} initialEntries={[practicePath]}><TutorialRacePractice/></MemoryRouter></main>:null}
+
     {view==='tutorial'?<main className="mx-auto max-w-[1500px] p-5">
       <section className="mb-5 rounded-xl border bg-white p-5 shadow-sm">
         <h1 className="text-2xl font-semibold">Tutorial acceptance walkthrough</h1>
         <p className="mt-2 text-sm text-slate-600">This page uses the real tutorial step definitions and real tutorial overlay, but only simulated dashboard placeholders. It never authenticates and never calls Supabase.</p>
-        <div className="mt-4 flex flex-wrap gap-2">{modules.map((m,i)=><button key={m.key} onClick={()=>setModuleIndex(i)} className={'rounded-md px-3 py-2 text-xs '+(i===moduleIndex?'bg-slate-900 text-white':'border bg-white')}>{i+1}. {m.label}</button>)}</div>
+        <div className="mt-4 flex flex-wrap gap-2">{modules.map((m,i)=><button key={m.key} onClick={()=>{setStepIndex(0);setModuleIndex(i)}} className={'rounded-md px-3 py-2 text-xs '+(i===moduleIndex?'bg-slate-900 text-white':'border bg-white')}>{i+1}. {m.label}</button>)}</div>
         <div className="mt-4 flex flex-wrap gap-2"><button className="rounded-md border bg-white px-3 py-2 text-sm disabled:opacity-40" disabled={moduleIndex===0&&stepIndex===0} onClick={prev}>Previous</button><button className="rounded-md bg-yellow-400 px-4 py-2 text-sm" onClick={next}>{moduleIndex===modules.length-1&&stepIndex===module.steps.length-1?'Finish review':'Next'}</button><span className="self-center text-sm text-slate-500">{module.label} · {stepIndex+1}/{module.steps.length}</span></div>
       </section>
       <section className="rounded-xl border bg-slate-50 p-5">
