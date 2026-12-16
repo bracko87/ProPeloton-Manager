@@ -76,7 +76,13 @@
     "logoAlt": "{{team}} Logo",
     "unknownCountry": "Unbekanntes Land",
     "victories": "Siege",
-    "jerseys": "Wertungstrikots"
+    "jerseys": "Wertungstrikots",
+    "results": "Ergebnisse",
+    "stageWins": "Etappensiege",
+    "raceWins": "Rennsiege",
+    "pointsJersey": "Punktetrikot",
+    "mountainJersey": "Bergtrikot",
+    "youthJersey": "Nachwuchstrikot"
   },
   "inactivity": {
     "label": "Inaktiver Manager",

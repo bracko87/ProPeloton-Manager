@@ -76,7 +76,13 @@
     "logoAlt": "Logo tima {{team}}",
     "unknownCountry": "Nepoznata zemlja",
     "victories": "Pobede",
-    "jerseys": "Majice poretka"
+    "jerseys": "Majice poretka",
+    "results": "Rezultati",
+    "stageWins": "Etapne pobede",
+    "raceWins": "Pobede u trci",
+    "pointsJersey": "Bodovna majica",
+    "mountainJersey": "Brdska majica",
+    "youthJersey": "Majica mladih"
   },
   "inactivity": {
     "label": "Neaktivan menadžer",

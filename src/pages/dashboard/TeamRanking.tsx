@@ -1215,18 +1215,10 @@ function PastWinnersModal({
                       </td>
 
                       <td className="px-4 py-3 text-center text-sm text-slate-700">
-                        <CountryFlag countryCode={row.countryCode} />
+                        <div className="flex items-center justify-center"><CountryFlag countryCode={winner.country_code} /></div>
                       </td>
-                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
-                        {row.points.toLocaleString(displayLocale)}
-                      </td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker1')}>
-                        {formatTieBreakerNumber(row.completedRaceCount)}
-                      </td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker2')}>
-                        {formatTieBreakerNumber(row.raceReputationValue)}
+                      <td className="px-4 py-3 text-right text-sm font-semibold text-slate-900">
+                        {winner.points.toLocaleString(displayLocale)}
                       </td>
                     </tr>
                   ))}
@@ -1257,15 +1249,18 @@ export default function TeamRankingPage(): JSX.Element {
   )
   const shouldAutoSelectMyCompetitionRef = useRef(!initialSelection.hasSelection)
 
-  const [teamHonours, setTeamHonours] = useState<Map<string, { victories: number; jerseys: number }> | null>(null)
+  const [teamHonours, setTeamHonours] = useState<Map<string, {
+    stage_wins: number; race_wins: number; points_jerseys: number; mountain_jerseys: number; youth_jerseys: number
+  }> | null>(null)
   const [teams, setTeams] = useState<TeamRankingRecord[]>([])
   useEffect(() => {
     let active = true
-    void supabase.rpc('team_ranking_honours_v1').then(({ data, error }) => {
+    void supabase.rpc('team_ranking_completed_results_v2').then(({ data, error }) => {
       if (!active || error || !Array.isArray(data)) return
-      setTeamHonours(new Map(data.map((row: { team_id: string; victories: number; jerseys: number }) =>
-        [row.team_id, { victories: Number(row.victories) || 0, jerseys: Number(row.jerseys) || 0 }] as const
-      )))
+      setTeamHonours(new Map(data.map((row: {
+        team_id: string; stage_wins: number; race_wins: number;
+        points_jerseys: number; mountain_jerseys: number; youth_jerseys: number
+      }) => [row.team_id, row] as const)))
     }).catch(() => { /* Keep unavailable statistics marked as unknown. */ })
     return () => { active = false }
   }, [])
@@ -1399,10 +1394,23 @@ export default function TeamRankingPage(): JSX.Element {
 
         // The standings view is sufficient for the first render. The canonical
         // tie-breaker RPC may be expensive: it must not block the entire page.
-        const [{ data: authData }, teamsResult] = await Promise.all([
+        const [{ data: authData }, teamsResult, canonical] = await Promise.all([
           supabase.auth.getUser(),
           getTeamRankingTeams(),
+          loadOrderedTeamStandingsByTeamId(),
         ])
+        if (teamsResult.length > 0 && canonical.size === 0) {
+          throw new Error('Completed-race standings are unavailable.')
+        }
+        const completedTeams = teamsResult.map(team => {
+          const standing = canonical.get(team.id)
+          return {
+            ...team,
+            seasonPoints: standing?.internationalPoints ?? 0,
+            completedRaceCount: standing?.completedRaceCount ?? 0,
+            raceReputationValue: standing?.raceReputationValue ?? 0,
+          }
+        })
         // Fetch public inactivity status before painting standings so we do
         // not briefly show forfeited current-season points for dormant managers.
         // The RPC reveals only the existing public inactivity labels.
@@ -1412,28 +1420,12 @@ export default function TeamRankingPage(): JSX.Element {
         if (!mounted) return
 
         setInactivityByClubId(inactivityStatuses)
-        setTeams(teamsResult)
+        setTeams(completedTeams)
         setLoading(false)
 
         void hydrateMyClubContext(authData.user?.id ?? null)
         void hydrateRankingMetadata(teamsResult)
 
-        // Refine with authoritative season-end rank/tie-breaker values when
-        // available. Never replace current logo/name metadata with stale rows.
-        void loadOrderedTeamStandingsByTeamId().then((canonical) => {
-          if (!mounted || canonical.size === 0) return
-
-          setTeams((current) => current.map(team => {
-            const standing = canonical.get(team.id)
-            if (!standing) return team
-            return {
-              ...team,
-              seasonPoints: standing.internationalPoints,
-              completedRaceCount: standing.completedRaceCount,
-              raceReputationValue: standing.raceReputationValue,
-            }
-          }))
-        })
       } catch (error) {
         console.error('Failed to load team ranking page:', error)
         if (mounted) {
@@ -1824,37 +1816,37 @@ export default function TeamRankingPage(): JSX.Element {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="min-w-full">
-            <thead className="bg-slate-50">
+          <table className="w-full min-w-[900px] table-fixed">
+            <colgroup><col style={{ width: '5%' }} /><col style={{ width: '24%' }} /><col style={{ width: '8%' }} /></colgroup>
+            <colgroup>
+              <col style={{ width: '8%' }} /><col style={{ width: '8%' }} /><col style={{ width: '10%' }} />
+              <col style={{ width: '11%' }} /><col style={{ width: '9%' }} /><col style={{ width: '8%' }} />
+            </colgroup>
+            <colgroup><col style={{ width: '9%' }} /></colgroup>
+            <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
               <tr>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.position')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.team')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.country')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.victories')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.jerseys')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.races')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.points')}
-                </th>
+                <th scope="col" rowSpan={3} className="px-2 py-3 text-center align-middle">{t('table.position')}</th>
+                <th scope="col" rowSpan={3} className="px-3 py-3 text-left align-middle">{t('table.team')}</th>
+                <th scope="col" rowSpan={3} className="px-1 py-3 text-center align-middle">{t('table.country')}</th>
+                <th scope="colgroup" colSpan={6} className="px-2 py-2 text-center">{t('table.results')}</th>
+                <th scope="col" rowSpan={3} className="px-2 py-3 text-center align-middle">{t('table.points')}</th>
+              </tr>
+              <tr className="bg-slate-100/70">
+                <th scope="colgroup" colSpan={2} className="px-1 py-2 text-center">{t('table.victories')}</th>
+                <th scope="colgroup" colSpan={3} className="px-1 py-2 text-center">{t('table.jerseys')}</th>
+                <th scope="col" rowSpan={2} className="px-1 py-2 text-center align-middle">{t('table.races')}</th>
+              </tr>
+              <tr className="bg-slate-100/70">
+                {(['stageWins', 'raceWins', 'pointsJersey', 'mountainJersey', 'youthJersey'] as const).map(key => (
+                  <th key={key} scope="col" className="px-1 py-2 text-center">{t(`table.${key}`)}</th>
+                ))}
               </tr>
             </thead>
 
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.loading')}
                   </td>
                 </tr>
@@ -1919,17 +1911,18 @@ export default function TeamRankingPage(): JSX.Element {
                         </button>
                       </td>
 
-                      <td className="px-4 py-3 text-center align-middle text-sm text-slate-700">
-                        <div className="flex items-center justify-center">
-                          <CountryFlag countryCode={row.countryCode} />
-                        </div>
+                      <td className="px-1 py-3 text-center align-middle">
+                        <div className="flex items-center justify-center"><CountryFlag countryCode={row.countryCode} /></div>
                       </td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker1')}>
+                      {(['stage_wins', 'race_wins', 'points_jerseys', 'mountain_jerseys', 'youth_jerseys'] as const).map(key => (
+                        <td key={key} className="px-1 py-3 text-center text-sm text-slate-700">
+                          {teamHonours ? (teamHonours.get(row.id)?.[key] ?? 0).toLocaleString(displayLocale) : '—'}
+                        </td>
+                      ))}
+                      <td className="px-1 py-3 text-center text-sm text-slate-700">
                         {formatTieBreakerNumber(row.completedRaceCount)}
                       </td>
-                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
+                      <td className="px-2 py-3 text-center text-sm font-semibold text-slate-900">
                         {row.points.toLocaleString(displayLocale)}
                       </td>
                     </tr>
@@ -1938,7 +1931,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && !selectedStanding ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.selectStanding')}
                   </td>
                 </tr>
@@ -1946,7 +1939,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && selectedStanding && selectedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.noTeams')}
                   </td>
                 </tr>

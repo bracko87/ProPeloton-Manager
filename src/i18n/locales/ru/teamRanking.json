@@ -76,7 +76,13 @@
     "logoAlt": "{{team}} логотип",
     "unknownCountry": "Неизвестная страна",
     "victories": "Победы",
-    "jerseys": "Майки классификаций"
+    "jerseys": "Майки классификаций",
+    "results": "Результаты",
+    "stageWins": "Победы на этапах",
+    "raceWins": "Победы в гонках",
+    "pointsJersey": "Майка по очкам",
+    "mountainJersey": "Горная майка",
+    "youthJersey": "Майка молодёжи"
   },
   "inactivity": {
     "label": "Неактивный менеджер",

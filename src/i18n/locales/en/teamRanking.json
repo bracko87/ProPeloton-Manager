@@ -76,7 +76,13 @@
     "logoAlt": "{{team}} logo",
     "unknownCountry": "Unknown country",
     "victories": "Victories",
-    "jerseys": "Classification jerseys"
+    "jerseys": "Classification jerseys",
+    "results": "Results",
+    "stageWins": "Stage wins",
+    "raceWins": "Race wins",
+    "pointsJersey": "Points jersey",
+    "mountainJersey": "Mountain jersey",
+    "youthJersey": "Youth jersey"
   },
   "inactivity": {
     "label": "Inactive manager",

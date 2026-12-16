@@ -76,7 +76,13 @@
     "logoAlt": "Logo {{team}}",
     "unknownCountry": "Paese sconosciuto",
     "victories": "Vittorie",
-    "jerseys": "Maglie di classifica"
+    "jerseys": "Maglie di classifica",
+    "results": "Risultati",
+    "stageWins": "Vittorie di tappa",
+    "raceWins": "Vittorie di gara",
+    "pointsJersey": "Maglia a punti",
+    "mountainJersey": "Maglia della montagna",
+    "youthJersey": "Maglia giovani"
   },
   "inactivity": {
     "label": "Gestore inattivo",
