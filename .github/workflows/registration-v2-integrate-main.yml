@@ -1,6 +1,7 @@
 name: Registration v2 integrate latest main (no deploy)
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feature/race-registration-24h-lock-20261215
