@@ -3,7 +3,12 @@ on:
   push:
     branches: [docs/manual-continuation-20261215]
     paths:
-      - src/pages/dashboard/Manual.tsx\n      - src/offlineTutorialPreview.tsx\n      - offline-tutorial-preview.html\n      - start-offline-tutorial-preview.cmd\n      - scripts/build.mjs\n      - tests/offlineTutorialPreviewBrowser.mjs
+      - src/pages/dashboard/Manual.tsx
+      - src/offlineTutorialPreview.tsx
+      - offline-tutorial-preview.html
+      - start-offline-tutorial-preview.cmd
+      - scripts/build.mjs
+      - tests/offlineTutorialPreviewBrowser.mjs
       - src/pages/dashboard/ClubDashboard.tsx
       - src/lib/manualLessonSession.mjs
       - src/lib/tutorialProgress.ts
@@ -52,4 +57,11 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/tutorial-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
           ln -s "$RUNNER_TEMP/tutorial-test-deps/node_modules/playwright-core" node_modules/playwright-core
       - run: node tests/tutorialRacePracticeBrowser.mjs
-      - run: node tests/tutorialManualLessonBrowser.mjs\n      - run: node tests/offlineTutorialPreviewBrowser.mjs\n      - name: Build offline localhost acceptance preview\n        env:\n          PPM_OFFLINE_TUTORIAL_PREVIEW: '1'\n        run: timeout 20s npm run dev > /tmp/offline-preview.log 2>&1 || test $? -eq 124\n      - name: Confirm offline preview is localhost-only\n        run: grep -q '127.0.0.1' /tmp/offline-preview.log && test -f dist/offline-tutorial-preview.js
+      - run: node tests/tutorialManualLessonBrowser.mjs
+      - run: node tests/offlineTutorialPreviewBrowser.mjs
+      - name: Build offline localhost acceptance preview
+        env:
+          PPM_OFFLINE_TUTORIAL_PREVIEW: '1'
+        run: timeout 20s npm run dev > /tmp/offline-preview.log 2>&1 || test $? -eq 124
+      - name: Confirm offline preview is localhost-only
+        run: grep -q '127.0.0.1' /tmp/offline-preview.log && test -f dist/offline-tutorial-preview.js
