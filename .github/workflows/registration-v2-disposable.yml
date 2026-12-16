@@ -22,29 +22,24 @@ jobs:
   synthetic-db:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:17.6
-        env:
-          POSTGRES_USER: fixture
-          POSTGRES_PASSWORD: fixture-only-local
-          POSTGRES_DB: registration_fixture
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U fixture -d registration_fixture"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
     env:
       PGHOST: 127.0.0.1
       PGUSER: fixture
       PGPASSWORD: fixture-only-local
       PGDATABASE: registration_fixture
-      PGPORT: 5432
+      PGPORT: 55432
       PGCONNECT_TIMEOUT: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Start native PostgreSQL on the ephemeral runner
+        run: |
+          set -euo pipefail
+          bin="$(find /usr/lib/postgresql -name initdb | sort -V | tail -1)"
+          bin="$(dirname "$bin")"
+          printf '%s\n' "$PGPASSWORD" > "$RUNNER_TEMP/fixture-password"
+          "$bin/initdb" -D "$RUNNER_TEMP/registration-db" -U "$PGUSER" --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/fixture-password"
+          "$bin/pg_ctl" -D "$RUNNER_TEMP/registration-db" -l "$RUNNER_TEMP/registration.log" -o "-h 127.0.0.1 -p $PGPORT -k $RUNNER_TEMP" -w start
+          createdb "$PGDATABASE"
       - name: Require disposable loopback database
         run: |
           test "$PGHOST" = 127.0.0.1
@@ -190,3 +185,22 @@ jobs:
           test -s /tmp/registration-schedule-safety.sql
           psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-schedule-safety.sql
           psql -X -v ON_ERROR_STOP=1 -f fixture-reschedule.sql
+
+  integrated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Check registration, clock and Fast Purchase
+        run: |
+          if [ ! -d node_modules/jsdom ]; then
+            npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-save --no-audit --no-fund jsdom@24.1.3
+            ln -s "$RUNNER_TEMP/ui/node_modules/jsdom" node_modules/jsdom
+          fi
+          node --test tests/raceRegistrationPolicyV2.test.mjs tests/stageStockFastPurchase.test.mjs tests/stageStockFastPurchaseUi.test.mjs

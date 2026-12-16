@@ -28,6 +28,7 @@ import React, {
 } from 'react'
 import {
   HashRouter,
+  useLocation,
   Navigate,
   Route,
   Routes,
@@ -67,6 +68,7 @@ import YouthRiderProfilePage from './pages/dashboard/riders/YouthRiderProfilePag
 import YouthAcademyTeamProfilePage from './pages/dashboard/YouthAcademyTeamProfilePage'
 import StaffPage from './pages/dashboard/Staff'
 import CalendarPage from './pages/dashboard/CalendarPage'
+import TutorialRacePractice, { isTutorialRacePractice } from './components/tutorial/TutorialRacePractice'
 import RaceDetailPage from './pages/dashboard/RaceDetailPage'
 import RacePreparationPage from './pages/dashboard/RacePreparation'
 import TeamRankingPage from './pages/dashboard/TeamRanking'
@@ -402,6 +404,11 @@ function RequireClub({
  *
  * These must remain public because users need them before login.
  */
+function TutorialPracticeRoute({ children }: { children: JSX.Element }): JSX.Element {
+  const location = useLocation()
+  return isTutorialRacePractice(location.search) ? <TutorialRacePractice /> : children
+}
+
 export default function App(): JSX.Element {
   return (
     <AuthProvider>
@@ -571,7 +578,7 @@ export default function App(): JSX.Element {
             {/* Calendar must stay separate from RaceDetailPage */}
             <Route
               path="calendar"
-              element={<CalendarPage />}
+              element={<TutorialPracticeRoute><CalendarPage /></TutorialPracticeRoute>}
             />
 
             {/* Reserve races are internal only; old bookmarks return to Overview. */}
@@ -589,12 +596,12 @@ export default function App(): JSX.Element {
             {/* Race preparation */}
             <Route
               path="race-preparation"
-              element={<RacePreparationPage />}
+              element={<TutorialPracticeRoute><RacePreparationPage /></TutorialPracticeRoute>}
             />
 
             <Route
               path="team-schedule"
-              element={<RacePreparationPage />}
+              element={<TutorialPracticeRoute><RacePreparationPage /></TutorialPracticeRoute>}
             />
 
             <Route

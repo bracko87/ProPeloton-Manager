@@ -7450,17 +7450,11 @@ function StagePlansTab({
       stage: selectedStage,
     });
 
-  const existingLockInfo = getStagePlanLockInfo({
+  // Stage tactics have their own cutoff, independent of lineup submission.
+  const lockInfo = getStagePlanLockInfo({
     stage: selectedStage,
     currentGameTimestamp: stageSelectionGameTimestamp,
   });
-  const stageRegistration = readRegistrationTimelineV2(target?.entry_rules?.metadata);
-  const stageRegistrationCutoff = parseRegistrationGameTime(stageRegistration?.rider_lock_game_at);
-  const stageRegistrationNow = parseRegistrationGameTime(stageSelectionGameTimestamp);
-  const registrationStageLocked = stageRegistrationCutoff === null || stageRegistrationNow === null || stageRegistrationNow >= stageRegistrationCutoff;
-  const stageRegistrationLabels = registrationLabels(appI18n.resolvedLanguage ?? appI18n.language);
-  const stageRegistrationLockLabel = formatRegistrationGameTime(stageRegistration?.rider_lock_game_at, appI18n.resolvedLanguage ?? appI18n.language);
-  const lockInfo = stageRegistration ? {...existingLockInfo, isLocked: registrationStageLocked, lockLabel: stageRegistrationLabels.lock, lockAtLabel: stageRegistrationLockLabel, statusLabel: registrationStageLocked ? stageRegistrationLabels.locked : stageRegistrationLabels.editableUntil, statusTone: registrationStageLocked ? 'locked' as const : 'open' as const, statusHint: stageRegistrationLabels.editableUntil + ': ' + stageRegistrationLockLabel, lockMessage: registrationStageLabels.locked + ': ' + stageRegistrationLockLabel} : existingLockInfo;
 
   const stageSaveDisabled =
     !packageSubmitted ||

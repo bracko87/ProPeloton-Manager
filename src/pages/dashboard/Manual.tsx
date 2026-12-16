@@ -1,4 +1,5 @@
 import { revisedManualSections } from './manualEnglishRevision'
+import { getLocalizedManualRevision, normalizeManualRevisionLanguage, MANUAL_PREVIEW_LABELS } from './manualRevisionLocales'
 import FacebookLink from '../../components/layout/FacebookLink'
 /**
  * Manual.tsx
@@ -17,7 +18,44 @@ import FacebookLink from '../../components/layout/FacebookLink'
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { advancedTutorialModules } from '../../lib/advancedTutorials'
+import { saveTutorialProgress } from '../../lib/tutorialProgress'
+import { beginManualLesson, discardManualLesson } from '../../lib/manualLessonSession.mjs'
+import { overviewTutorialSteps, squadTutorialSteps, trainingTutorialSteps, equipmentTutorialSteps, facilitiesTutorialSteps, calendarTutorialSteps, teamRankingTutorialSteps, statisticsTutorialSteps, transfersTutorialSteps, financeTutorialSteps, menuTutorialSteps, type TutorialKey, type TutorialStep } from '../../lib/tutorials'
+
+// Preview only: the new registration policy must ship before tutorial activation.
+const manualTutorialBySection: Partial<Record<string, TutorialKey>> = {
+  'quick-start': 'overview', overview: 'overview', 'overview-deep': 'overview',
+  'squad-riders': 'squad', 'first-squad-deep': 'squad', 'rider-profile-skills': 'squad',
+  training: 'training', 'regular-training-deep': 'training', 'training-camps-deep': 'training',
+  equipment: 'equipment', 'equipment-inventory-deep': 'equipment', 'race-supplies': 'equipment',
+  infrastructure: 'facilities', 'facilities-overview-deep': 'facilities',
+  'calendar-race-detail': 'calendar', 'season-calendar-deep': 'calendar', 'race-calendar-deep': 'calendar',
+  'race-detail-deep': 'calendar', 'race-preparation': 'calendar', 'race-plan-deep': 'calendar',
+  'stage-plan-deep': 'calendar', 'stage-roles-deep': 'calendar', 'stage-readiness-deep': 'calendar',
+  'sport-director-deep': 'calendar', 'faq-accepted-not-ready': 'calendar',
+  'team-ranking': 'team-ranking', 'statistics-team-profile': 'statistics', 'statistics-deep': 'statistics',
+  'transfers-scouting': 'transfers', 'staff-market-deep': 'transfers',
+  finance: 'finance', 'finance-health-deep': 'finance', 'sponsors-policies': 'finance',
+  'national-ranking-championships': 'national-championships',
+  'national-association-world-nations': 'national-association',
+  'youth-academy': 'youth-academy', 'developing-team': 'developing-team',
+  'notifications-inbox': 'menu', 'top-menu': 'menu', coins: 'menu', 'pro-packages-deep': 'menu',
+}
+const coreManualTutorials: Partial<Record<TutorialKey, { route: string; steps: TutorialStep[] }>> = {
+  overview: { route: '/dashboard/overview', steps: overviewTutorialSteps },
+  squad: { route: '/dashboard/squad', steps: squadTutorialSteps },
+  training: { route: '/dashboard/training', steps: trainingTutorialSteps },
+  equipment: { route: '/dashboard/equipment', steps: equipmentTutorialSteps },
+  facilities: { route: '/dashboard/infrastructure', steps: facilitiesTutorialSteps },
+  calendar: { route: '/dashboard/calendar', steps: calendarTutorialSteps },
+  'team-ranking': { route: '/dashboard/team-ranking', steps: teamRankingTutorialSteps },
+  statistics: { route: '/dashboard/statistics', steps: statisticsTutorialSteps },
+  transfers: { route: '/dashboard/transfers', steps: transfersTutorialSteps },
+  finance: { route: '/dashboard/finance', steps: financeTutorialSteps },
+  menu: { route: '/dashboard/overview', steps: menuTutorialSteps },
+}
 
 type ManualLink = {
   label: string
@@ -3137,8 +3175,43 @@ function getExpandedDetailExplanation(section: ManualSection, detail: string): s
 export default function ManualPage(): JSX.Element {
   const { t, i18n } = useTranslation('manual')
   const location = useLocation()
-  const englishRevision = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'en'
-  const activeManualSections = englishRevision ? revisedManualSections : manualSections
+  const navigate = useNavigate()
+  const [startingTutorial, setStartingTutorial] = useState(false)
+  const [tutorialStartFailed, setTutorialStartFailed] = useState(false)
+  async function launchManualTutorial(key: TutorialKey, section: string): Promise<void> {
+    if (!import.meta.env.DEV || startingTutorial) return
+    const lesson = coreManualTutorials[key] ?? advancedTutorialModules.find(module => module.key === key)
+    if (!lesson?.steps[0]) return
+    setStartingTutorial(true)
+    setTutorialStartFailed(false)
+    try {
+      // A section lesson is an independent preview; it must not reset saved onboarding progress.
+      if (section !== 'quick-start') {
+        beginManualLesson(window.sessionStorage, {
+          key, route: lesson.route, section, steps: lesson.steps.map(step => step.key),
+        })
+        navigate(lesson.route)
+        return
+      }
+      // Quick Start is the explicit request for the entire onboarding chain.
+      discardManualLesson(window.sessionStorage)
+      const saved = await saveTutorialProgress(key, 'started', lesson.steps[0].key, { historyHash: '#' + lesson.route })
+      if (!saved) { setTutorialStartFailed(true); return }
+      window.sessionStorage.removeItem('ppm:auto-start-tutorial')
+      window.sessionStorage.removeItem('ppm:manual-tutorial-chain')
+      if (key === 'overview') window.sessionStorage.setItem('ppm:manual-tutorial-chain', '1')
+      if (key === 'menu') window.sessionStorage.setItem('ppm:auto-start-tutorial', key)
+      navigate(lesson.route)
+    } catch { setTutorialStartFailed(true) }
+    finally { setStartingTutorial(false) }
+  }
+  const revisionLanguage = normalizeManualRevisionLanguage(i18n.resolvedLanguage ?? i18n.language)
+  const englishRevision = revisionLanguage === 'en'
+  // Release candidate: complete translations in every supported language.
+  // The loader still rejects incomplete or structurally incompatible revisions.
+  const localizedRevision = useMemo(() => getLocalizedManualRevision(revisionLanguage), [revisionLanguage])
+  const useRevisedLayout = englishRevision || Boolean(localizedRevision)
+  const activeManualSections = englishRevision ? revisedManualSections : localizedRevision ?? manualSections
   const manualCategories = useMemo(() => Array.from(new Set(activeManualSections.map(section => section.category))), [activeManualSections])
   const manualSectionById = useMemo(() => new Map(activeManualSections.map(section => [section.id, section])), [activeManualSections])
   const [query, setQuery] = useState('')
@@ -3163,14 +3236,15 @@ export default function ManualPage(): JSX.Element {
         block: 'start',
       })
     })
-  }, [location.search, manualSectionById])
+  // A repeated link to the same section must also reopen it after Close All.
+  }, [location.key, location.search, manualSectionById])
 
   const filteredSections = useMemo(() => {
     return activeManualSections
       .filter(section => category === 'all' || section.category === category)
-      .map(section => englishRevision ? section : localizeManualSection(section, t))
+      .map(section => useRevisedLayout ? { ...section, category: t(`categories.${manualCategoryKey(section.category)}`, { defaultValue: section.category }) } : localizeManualSection(section, t))
       .filter(section => sectionMatchesQuery(section, query))
-  }, [category, query, t, i18n.language, activeManualSections, englishRevision])
+  }, [category, query, t, i18n.language, activeManualSections, useRevisedLayout])
 
   const visibleCountLabel = t('ui.visibleCount', { count: filteredSections.length })
 
@@ -3208,15 +3282,15 @@ export default function ManualPage(): JSX.Element {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-6" data-manual-revision-content={useRevisedLayout ? "true" : undefined}>
       <section className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm">
         <p className="text-xs uppercase tracking-[0.2em] text-yellow-700">{t('ui.eyebrow')}</p>
 
         <h1 className="mt-2 text-2xl font-semibold md:text-3xl">
           {t('ui.title')}
         </h1>
-        {import.meta.env.DEV && englishRevision ? (
-          <p data-manual-preview-version="reading-v3" className="mt-2 text-sm font-medium text-slate-600">English manual — full-width reading preview v3</p>
+        {import.meta.env.DEV && useRevisedLayout ? (
+          <p data-manual-preview-version="reading-v3" className="mt-2 text-sm font-medium text-slate-600">{englishRevision ? "English manual — full-width reading preview v3" : MANUAL_PREVIEW_LABELS[revisionLanguage]}</p>
         ) : null}
 
         <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-700 md:text-base">
@@ -3363,7 +3437,7 @@ export default function ManualPage(): JSX.Element {
 
                 {isOpen ? (
                   <div className="border-t border-slate-100 px-5 py-5">
-                    {englishRevision ? (
+                    {useRevisedLayout ? (
                       <div data-manual-layout="reading" className="w-full min-w-0 space-y-6 py-1">
                         <p className="text-base leading-7 text-slate-800">{section.overview}</p>
                         {section.facts && section.facts.length > 0 ? (
@@ -3419,7 +3493,7 @@ export default function ManualPage(): JSX.Element {
                       </div>
                     ) : null}
 
-                    {!englishRevision ? (
+                    {!useRevisedLayout ? (
                     <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.detailedExplanation')}</h3>
                       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700">
@@ -3444,7 +3518,7 @@ export default function ManualPage(): JSX.Element {
                             {t('ui.rule', { count: index + 1 })}
                           </div>
                           <p className="mt-2 font-semibold text-slate-900">{paragraph}</p>
-                          {!englishRevision ? (
+                          {!useRevisedLayout ? (
                           <p className="mt-2 text-slate-700">
                             {getLocalizedExpandedDetailExplanation(
                               section,
@@ -3471,6 +3545,17 @@ export default function ManualPage(): JSX.Element {
                       </>
                     )}
 
+                    {import.meta.env.DEV && manualTutorialBySection[section.id] ? (
+                      <div className="mt-5 print:hidden">
+                        <button type="button" disabled={startingTutorial}
+                          data-manual-tutorial={manualTutorialBySection[section.id]}
+                          onClick={() => void launchManualTutorial(manualTutorialBySection[section.id]!, section.id)}
+                          className="rounded-md border border-yellow-500 bg-yellow-50 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-yellow-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                          {t(startingTutorial ? 'help:tutorialControl.starting' : 'help:tutorialControl.startRestart')}
+                        </button>
+                        {tutorialStartFailed ? <p role="alert" className="mt-2 text-sm text-red-700">{t('help:tutorialControl.startRestart')}</p> : null}
+                      </div>
+                    ) : null}
                     {section.relatedLinks && section.relatedLinks.length > 0 ? (
                       <div className="mt-5 flex flex-wrap gap-2">
                         {section.relatedLinks.map(link => (

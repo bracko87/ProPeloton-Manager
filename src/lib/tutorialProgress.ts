@@ -1,5 +1,6 @@
 import { supabase } from './supabase'
 import type { TutorialKey } from './tutorials'
+import { readManualLesson, manualLessonProgress, saveManualLessonStep, previousManualLessonStep } from './manualLessonSession.mjs'
 
 export type TutorialStatus =
   | 'not_started'
@@ -28,6 +29,7 @@ type TutorialHistoryEntry = {
 
 type SaveTutorialProgressOptions = {
   remember?: boolean
+  historyHash?: string
 }
 
 type PreviousTutorialRange = {
@@ -322,6 +324,7 @@ function rememberTutorialProgress(
   tutorialKey: TutorialKey,
   status: TutorialStatus,
   lastStepKey?: string | null,
+  historyHash?: string,
 ): void {
   if (!canUseWindow()) return
   if (!isRestorableTutorialStatus(status)) return
@@ -331,6 +334,7 @@ function rememberTutorialProgress(
     status,
     lastStepKey: lastStepKey ?? null,
     ...getCurrentTutorialLocation(),
+    ...(import.meta.env.DEV && historyHash && isDashboardHash(historyHash) ? { locationHash: historyHash } : {}),
     savedAt: Date.now(),
   }
 
@@ -464,6 +468,10 @@ function navigateToHistoryEntry(entry: TutorialHistoryEntry): void {
 }
 
 export function getTutorialNavigationState(): TutorialNavigationState {
+  if (import.meta.env.DEV && canUseWindow()) {
+    const lesson = readManualLesson(window.sessionStorage)
+    if (lesson) return { canGoPrevious: lesson.index > 0, canGoPreviousTutorial: false }
+  }
   const history = readTutorialHistory()
   const currentEntry = history[history.length - 1]
 
@@ -476,6 +484,12 @@ export function getTutorialNavigationState(): TutorialNavigationState {
 }
 
 export async function restorePreviousTutorialStep(): Promise<boolean> {
+  if (import.meta.env.DEV && canUseWindow() && readManualLesson(window.sessionStorage)) {
+    const previousRoute = previousManualLessonStep(window.sessionStorage)
+    if (!previousRoute) return false
+    window.location.hash = '#' + previousRoute
+    return true
+  }
   const history = readTutorialHistory()
   if (history.length <= 1) return false
 
@@ -498,6 +512,7 @@ export async function restorePreviousTutorialStep(): Promise<boolean> {
 }
 
 export async function restorePreviousTutorial(): Promise<boolean> {
+  if (import.meta.env.DEV && canUseWindow() && readManualLesson(window.sessionStorage)) return false
   const history = readTutorialHistory()
   const previousTutorialRange = findPreviousTutorialRange(history)
 
@@ -528,6 +543,10 @@ export async function restorePreviousTutorial(): Promise<boolean> {
 export async function getTutorialProgress(
   tutorialKey: TutorialKey,
 ): Promise<TutorialProgress | null> {
+  if (import.meta.env.DEV && canUseWindow()) {
+    const lesson = readManualLesson(window.sessionStorage)
+    if (lesson) return manualLessonProgress(lesson, tutorialKey) as TutorialProgress
+  }
   const { data, error } = await supabase.rpc('get_my_tutorial_progress_v1', {
     p_tutorial_key: tutorialKey,
   })
@@ -568,6 +587,11 @@ export async function saveTutorialProgress(
   lastStepKey?: string | null,
   options: SaveTutorialProgressOptions = {},
 ): Promise<TutorialProgress | null> {
+  if (import.meta.env.DEV && canUseWindow() && readManualLesson(window.sessionStorage)) {
+    const progress = saveManualLessonStep(window.sessionStorage, tutorialKey, status, lastStepKey)
+    dispatchTutorialHistoryChanged()
+    return progress as TutorialProgress | null
+  }
   const { data, error } = await supabase.rpc('save_my_tutorial_progress_v1', {
     p_tutorial_key: tutorialKey,
     p_status: status,
@@ -588,7 +612,7 @@ export async function saveTutorialProgress(
   clearFinishedTutorialSessionState(tutorialKey, status)
 
   if (options.remember !== false && status !== 'skipped') {
-    rememberTutorialProgress(tutorialKey, status, lastStepKey ?? null)
+    rememberTutorialProgress(tutorialKey, status, lastStepKey ?? null, options.historyHash)
   }
 
   return savedProgress

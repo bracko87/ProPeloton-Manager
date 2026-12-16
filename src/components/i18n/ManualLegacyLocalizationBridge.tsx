@@ -290,6 +290,10 @@ export default function ManualLegacyLocalizationBridge(): null {
 
         while (node) {
           const textNode = node as Text
+          if (textNode.parentElement?.closest('[data-manual-revision-content="true"]')) {
+            node = walker.nextNode()
+            continue
+          }
           const current = normalizeText(textNode.nodeValue ?? '')
 
           if (current) {
@@ -318,6 +322,7 @@ export default function ManualLegacyLocalizationBridge(): null {
         }
 
         root.querySelectorAll('*').forEach(element => {
+          if (element.closest('[data-manual-revision-content="true"]')) return
           let stateMap = attributeState.get(element)
 
           for (const attribute of ['title', 'aria-label', 'placeholder', 'alt'] as const) {

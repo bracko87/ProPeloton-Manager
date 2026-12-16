@@ -74,7 +74,9 @@
     "tieBreakers": "Kriterijumi: bodovi → završene utrke → reputacija na utrkama → A-Z.",
     "noLogo": "Nema logoa",
     "logoAlt": "Logo tima {{team}}",
-    "unknownCountry": "Nepoznata zemlja"
+    "unknownCountry": "Nepoznata zemlja",
+    "victories": "Pobjede",
+    "jerseys": "Majice poretka"
   },
   "inactivity": {
     "label": "Neaktivan menadžer",

@@ -223,6 +223,8 @@ function transformTextNode(
   const current = textNode.nodeValue ?? ''
   const parent = textNode.parentElement
   if (!current || !parent) return
+  // The revised manual contains curated numerical examples, not live data.
+  if (parent.closest('[data-manual-revision-content="true"]')) return
   if (['SCRIPT', 'STYLE', 'TEXTAREA'].includes(parent.tagName)) return
 
   const dateFormatted = transformGameDates(

@@ -74,7 +74,9 @@
     "tieBreakers": "Querbrecher: Punkte → Rennen abgeschlossen → Rennruf → A-Z.",
     "noLogo": "Kein Logo",
     "logoAlt": "{{team}} Logo",
-    "unknownCountry": "Unbekanntes Land"
+    "unknownCountry": "Unbekanntes Land",
+    "victories": "Siege",
+    "jerseys": "Wertungstrikots"
   },
   "inactivity": {
     "label": "Inaktiver Manager",

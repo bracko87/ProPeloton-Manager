@@ -1952,6 +1952,13 @@ begin
     raise exception 'Stage Plan row not found for this race preparation.';
   end if;
 
+  if private.registration_v2_enabled(p_race_id) then
+    if v_stage_json->>'stage_date' is null or v_stage_json->>'planned_start_hour_number' is null then
+      raise exception 'Authoritative stage start not available';
+    end if;
+    v_stage_date := (v_stage_json->>'stage_date')::date;
+  end if;
+
   v_stage_date := coalesce(
     v_stage_date,
     nullif(v_stage_json->>'stage_date', '')::date,
@@ -1979,9 +1986,7 @@ begin
     + make_interval(hours => v_hour, mins => v_minute);
 
   v_lock_ts := v_stage_start_ts - interval '3 hours';
-  if private.registration_v2_enabled(p_race_id) then
-    v_lock_ts:=least(v_lock_ts,public.get_exact_rider_submission_deadline_game_at_v1(p_race_id));
-  end if;
+  -- The lineup lock does not close tactics for this or later stages.
 
   if v_now_game_ts >= v_lock_ts then
     raise exception

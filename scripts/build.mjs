@@ -7,6 +7,7 @@ import tailwindcss from 'tailwindcss'
 
 const args = process.argv.slice(2)
 const isProd = args[0] === '--production'
+const offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [
   'about',
   'how-to-play',
@@ -73,7 +74,9 @@ await rimraf('dist')
  */
 const esbuildOpts = {
   color: true,
-  entryPoints: ['src/main.tsx', 'index.html'],
+  entryPoints: offlineTutorialPreview
+    ? { 'offline-tutorial-preview': 'src/offlineTutorialPreview.tsx' }
+    : ['src/main.tsx', 'index.html'],
   outdir: 'dist',
   entryNames: '[name]',
   write: true,
@@ -121,7 +124,8 @@ if (isProd) {
 } else {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
-  await publishPublicSite()
+  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
+  else await publishPublicSite()
   // A separate localhost port makes simultaneous worktree previews unambiguous.
   const requestedPort = process.env.PPM_DEV_PORT?.trim()
   const devPort = requestedPort ? Number(requestedPort) : undefined
@@ -129,7 +133,10 @@ if (isProd) {
     await ctx.dispose()
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
-  const { hosts, port } = await ctx.serve(devPort === undefined ? {} : { port: devPort })
+  const serveOptions = offlineTutorialPreview
+    ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: 'dist' }
+    : (devPort === undefined ? {} : { port: devPort })
+  const { hosts, port } = await ctx.serve(serveOptions)
   console.log(`Running on:`)
   hosts.forEach((host) => {
     console.log(`http://${host}:${port}`)

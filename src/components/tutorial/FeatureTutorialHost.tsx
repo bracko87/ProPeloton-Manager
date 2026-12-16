@@ -8,6 +8,7 @@ import {
   type AdvancedTutorialModule,
 } from '../../lib/advancedTutorials'
 import { supabase } from '../../lib/supabase'
+import { readManualLesson, clearManualLessonIfOutside } from '../../lib/manualLessonSession.mjs'
 import {
   getTutorialProgress,
   isTutorialActiveInThisSession,
@@ -158,6 +159,9 @@ export default function FeatureTutorialHost(): JSX.Element | null {
     [location.pathname],
   )
 
+  const manualRevision = import.meta.env.DEV && readManualLesson(window.sessionStorage)
+    ? location.search : ''
+
   const [module, setModule] = useState<AdvancedTutorialModule | null>(null)
   const [mode, setMode] = useState<TutorialMode>('closed')
   const [stepIndex, setStepIndex] = useState(0)
@@ -170,6 +174,23 @@ export default function FeatureTutorialHost(): JSX.Element | null {
       setMode('closed')
       setStepIndex(0)
       setModule(null)
+
+      if (import.meta.env.DEV) {
+        clearManualLessonIfOutside(window.sessionStorage, location.pathname, location.search)
+        const lesson = readManualLesson(window.sessionStorage)
+        if (lesson) {
+          // Explicit manual lessons take priority over contextual invitations,
+          // including the two Youth Academy modules that share a route.
+          const explicitModule = getModuleByKey(lesson.key)
+          if (explicitModule && user && !authLoading) {
+            setModule(explicitModule)
+            setStepIndex(lesson.index)
+            setMode('steps')
+          }
+          setLoading(false)
+          return
+        }
+      }
 
       if (
         authLoading ||
@@ -261,7 +282,7 @@ export default function FeatureTutorialHost(): JSX.Element | null {
     return () => {
       alive = false
     }
-  }, [authLoading, location.pathname, routeModule, user])
+  }, [authLoading, location.pathname, routeModule, user, manualRevision])
 
   if (!module || loading || mode === 'closed') return null
 

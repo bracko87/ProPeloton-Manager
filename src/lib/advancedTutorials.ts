@@ -125,10 +125,10 @@ export const advancedTutorialModules: AdvancedTutorialModule[] = [
         key: 'national-association-membership',
         title: 'Membership, Activation and Shared Funding',
         body:
-          'Each country has one National Association. A forming Association needs the required number of eligible managers and the shared activation funding before it becomes active. Contributions are pooled toward the requirement; they do not buy ownership, sporting power or extra voting rights.\n\nOnce you are a member, the Overview shows the current Association status, member count and the actions that are available to you.',
+          (import.meta.env.DEV ? 'Your independent club can cooperate with other managers to represent its country in World Nations. The current Association screen defaults to 3 eligible members and a pooled 50-Coin activation target; use the actual displayed requirements. ' : '') + 'Each country has one National Association. A forming Association needs the required number of eligible managers and the shared activation funding before it becomes active. Contributions are pooled toward the requirement; they do not buy ownership, sporting power or extra voting rights.\n\nOnce you are a member, the Overview shows the current Association status, member count and the actions that are available to you.',
         tip:
           'Contribute only what is still needed. The page shows the remaining activation or renewal amount so members can coordinate instead of overfunding.',
-        accessNote: 'Association membership itself does not give extra voting power for spending more Coins. Formation normally needs at least 5 eligible managers and a shared 50-Coin activation target; the page shows the live requirement.',
+        accessNote: import.meta.env.DEV ? 'Association funding does not buy additional votes or sporting advantages. Check the actual eligible member minimum and pooled Coin target shown on the page.' : 'Association membership itself does not give extra voting power for spending more Coins. Formation normally needs at least 5 eligible managers and a shared 50-Coin activation target; the page shows the live requirement.',
         primaryAction: 'Next',
       },
       {

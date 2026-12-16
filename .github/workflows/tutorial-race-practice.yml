@@ -1,0 +1,73 @@
+name: TUT-003 isolated practice preview (no deploy)\n# Includes the localhost-only acceptance preview safety check.
+on:
+  push:
+    branches: [docs/manual-continuation-20261215]
+    paths:
+      - src/pages/dashboard/Manual.tsx
+      - src/pages/dashboard/TeamRanking.tsx
+      - src/i18n/locales/*/teamRanking.json
+      - tests/teamHonoursNotificationPolicy.test.mjs
+      - src/offlineTutorialPreview.tsx
+      - offline-tutorial-preview.html
+      - start-offline-tutorial-preview.cmd
+      - scripts/build.mjs
+      - tests/offlineTutorialPreviewBrowser.mjs
+      - src/pages/dashboard/ClubDashboard.tsx
+      - src/lib/manualLessonSession.mjs
+      - src/lib/tutorialProgress.ts
+      - src/components/tutorial/FeatureTutorialHost.tsx
+      - tests/tutorialJourney.test.mjs
+      - tests/tutorialManualLessonBrowser.mjs
+      - src/lib/tutorialRacePractice.mjs
+      - src/components/tutorial/TutorialRacePractice.tsx
+      - src/App.tsx
+      - src/pages/dashboard/CalendarPage.tsx
+      - src/pages/dashboard/Squad.tsx
+      - src/pages/dashboard/Infrastructure.tsx
+      - tests/tutorialRacePractice.test.mjs
+      - tests/tutorialRacePracticeBrowser.mjs
+      - src/i18n/index.ts
+      - src/i18n/tutorialPreviewTranslations.mjs
+      - src/i18n/tutorialPracticeTranslations.mjs
+      - tests/tutorialPracticeTranslations.test.mjs
+      - tests/tutorialPreviewTranslations.test.mjs
+      - src/lib/tutorials.ts
+      - src/lib/advancedTutorials.ts
+      - src/components/tutorial/TutorialOverlay.tsx
+      - src/components/layout/CommunityVoteButton.tsx
+      - .github/workflows/tutorial-race-practice.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/tutorialRacePractice.test.mjs tests/tutorialPreviewTranslations.test.mjs tests/tutorialPracticeTranslations.test.mjs tests/tutorialJourney.test.mjs tests/teamHonoursNotificationPolicy.test.mjs
+      - name: Confirm manual text and protected runtime paths unchanged
+        run: |
+          git diff --exit-code 721fca438571fa34ddc9af968bf5f3452588df4b HEAD -- src/pages/dashboard/manualEnglishRevision.ts src/pages/dashboard/manualRevisionLocales.ts src/i18n/locales ':(exclude)src/i18n/locales/*/teamRanking.json' netlify.toml src/universal-race-engine
+          git fetch origin main
+          git diff --exit-code origin/main HEAD -- supabase src/pages/dashboard/TeamRanking.tsx 'src/i18n/locales/*/teamRanking.json' tests/teamHonoursNotificationPolicy.test.mjs
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Install browser test dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tutorial-test-deps" --no-audit --no-fund --no-save --package-lock=false --ignore-scripts playwright-core@1.51.1
+          ln -s "$RUNNER_TEMP/tutorial-test-deps/node_modules/playwright-core" node_modules/playwright-core
+      - run: node tests/tutorialRacePracticeBrowser.mjs
+      - run: node tests/tutorialManualLessonBrowser.mjs
+      - run: node tests/offlineTutorialPreviewBrowser.mjs
+      - name: Build offline localhost acceptance preview
+        env:
+          PPM_OFFLINE_TUTORIAL_PREVIEW: '1'
+        run: timeout 20s npm run dev > /tmp/offline-preview.log 2>&1 || test $? -eq 124
+      - name: Confirm offline preview is localhost-only
+        run: grep -q '127.0.0.1' /tmp/offline-preview.log && test -f dist/offline-tutorial-preview.js
