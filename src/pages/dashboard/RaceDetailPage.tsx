@@ -13,6 +13,8 @@ import { CurrentClubName } from '@/components/shared/CurrentClubName'
 
 // Phase 9 remains engine-owned: this page consumes the completed deterministic
 // result, exposes its verification report, and never recalculates modifiers.
+import RaceRegistrationTimelineV2, { readRegistrationTimelineV2 } from './race-preparation/RaceRegistrationTimelineV2'
+import { parseRegistrationGameTime } from '../../lib/raceRegistrationPresentationV2'
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useTranslation } from 'react-i18next'
@@ -284,6 +286,7 @@ type RaceDetailResponse = {
 
 type RaceEntryRulesRow = Pick<
   RaceRewardsEntryOverview,
+  | 'metadata'
   | 'applications_status'
   | 'applications_open_season_number'
   | 'applications_open_month_number'
@@ -3857,6 +3860,7 @@ function RaceLeadersCard({
 }
 
 type RaceRewardsEntryOverview = {
+  metadata?: JsonObject | null
   race_id?: string | null
   race_class_code?: string | null
   display_name?: string | null
@@ -4155,6 +4159,7 @@ function RaceEntryHeaderSummary({
     }
     return date === '—' ? date : `${date} · 00:00:00`
   }
+  const registrationTimeline = race && !isClubApplicationRestrictedRace(race) ? readRegistrationTimelineV2(entry?.metadata) : null
   const bottomRowItems = [
     {
       label: t('summary.applicationsOpen'),
@@ -4217,6 +4222,7 @@ function RaceEntryHeaderSummary({
         ))}
       </div>
 
+      {registrationTimeline ? <RaceRegistrationTimelineV2 timeline={registrationTimeline} /> : (
       <div className="flex flex-wrap gap-2">
         {(race && isClubApplicationRestrictedRace(race) ? bottomRowItems.slice(2) : bottomRowItems).map((item) => (
           <div
@@ -4228,6 +4234,7 @@ function RaceEntryHeaderSummary({
           </div>
         ))}
       </div>
+      )}
       {race && !isClubApplicationRestrictedRace(race) && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) ? (
         <p className="text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
       ) : null}
@@ -18620,6 +18627,7 @@ type ClubFamilyLookupRow = {
 
 
 const RACE_ENTRY_RULES_DETAIL_SELECT = `
+  metadata,
   applications_status,
   applications_open_season_number,
   applications_open_month_number,
@@ -19905,9 +19913,41 @@ export default function RaceDetailPage({
     effectiveTeamEntryStatus,
     normalizedRaceStatus
   )
-  const canCancelApplication = !startlistLocked && ['accepted', 'applied'].includes(
-    effectiveTeamEntryStatus?.toLowerCase() ?? ''
+  const cancellationTimeline = readRegistrationTimelineV2(entry?.metadata)
+  const isRegistrationV2 = Boolean(cancellationTimeline)
+  const [registrationClock, setRegistrationClock] = useState<{ raceId: string; gameAt: number } | null>(null)
+  // Only marked races need an exact clock for the cancellation control. The
+  // database remains authoritative if a click arrives between refreshes.
+  useEffect(() => {
+    if (!isRegistrationV2 || !raceId) return
+    let disposed = false
+    let inFlight = false
+    async function refreshRegistrationClock() {
+      if (inFlight) return
+      inFlight = true
+      try {
+        const { data, error } = await raceDetailReadRpc('get_current_game_timestamp')
+        const gameAt = error ? null : parseRegistrationGameTime(data)
+        if (!disposed) setRegistrationClock(gameAt === null ? null : { raceId: raceId!, gameAt })
+      } catch {
+        if (!disposed) setRegistrationClock(null)
+      } finally {
+        inFlight = false
+      }
+    }
+    void refreshRegistrationClock()
+    const timer = window.setInterval(refreshRegistrationClock, 15000)
+    return () => { disposed = true; window.clearInterval(timer) }
+  }, [raceId, isRegistrationV2])
+  const cancellationStatus = effectiveTeamEntryStatus?.toLowerCase() ?? ''
+  const cancellationNow = registrationClock && registrationClock.raceId === raceId ? registrationClock.gameAt : null
+  const cancellationDeadline = parseRegistrationGameTime(
+    cancellationStatus === 'accepted' ? cancellationTimeline?.rider_lock_game_at : cancellationTimeline?.application_close_game_at
   )
+  const canCancelApplication = !startlistLocked && (isRegistrationV2
+    ? ['accepted', 'applied', 'under_review', 'provisionally_accepted'].includes(cancellationStatus)
+      && cancellationNow !== null && cancellationDeadline !== null && cancellationNow < cancellationDeadline
+    : ['accepted', 'applied'].includes(cancellationStatus))
   const applicationActionInProgress = applicationActionLoading !== null
 
   function getRaceActionErrorMessage(value: unknown): string {

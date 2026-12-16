@@ -1,0 +1,206 @@
+name: Registration v2 disposable PostgreSQL checks (no deploy)
+
+on:
+  push:
+    branches:
+      - feature/race-registration-24h-lock-20261215
+    paths:
+      - 'docs/race-registration-24h/**'
+      - '.github/workflows/registration-v2-disposable.yml'
+  pull_request:
+    paths:
+      - 'docs/race-registration-24h/**'
+      - 'src/lib/raceRegistrationPolicyV2.mjs'
+      - 'tests/raceRegistrationPolicyV2.test.mjs'
+      - '.github/workflows/registration-v2-disposable.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: fixture
+      PGPASSWORD: fixture-only-local
+      PGDATABASE: registration_fixture
+      PGPORT: 55432
+      PGCONNECT_TIMEOUT: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start native PostgreSQL on the ephemeral runner
+        run: |
+          set -euo pipefail
+          bin="$(find /usr/lib/postgresql -name initdb | sort -V | tail -1)"
+          bin="$(dirname "$bin")"
+          printf '%s\n' "$PGPASSWORD" > "$RUNNER_TEMP/fixture-password"
+          "$bin/initdb" -D "$RUNNER_TEMP/registration-db" -U "$PGUSER" --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/fixture-password"
+          "$bin/pg_ctl" -D "$RUNNER_TEMP/registration-db" -l "$RUNNER_TEMP/registration.log" -o "-h 127.0.0.1 -p $PGPORT -k $RUNNER_TEMP" -w start
+          createdb "$PGDATABASE"
+      - name: Require disposable loopback database
+        run: |
+          test "$PGHOST" = 127.0.0.1
+          test "$PGDATABASE" = registration_fixture
+          psql -X -v ON_ERROR_STOP=1 -c 'select version(), current_database();'
+      - name: Install synthetic schema and actual policy candidates
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime-policy-candidate.sql
+          psql -X -v ON_ERROR_STOP=1 -f runtime-notifications-candidate.sql
+          # Only the actual final-review guard block is needed for this fixture.
+          # The global ACL migration and other runtime functions require the full schema.
+          sed -n '/^DO \$guard\$$/,/^END \$guard\$;/p' runtime-security-candidate.sql > /tmp/registration-final-review-guard.sql
+          test -s /tmp/registration-final-review-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-final-review-guard.sql
+      - name: Run integrated selection, notification and timing assertions
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-integration.sql
+          psql -X -v ON_ERROR_STOP=1 -f quote-boundary-readonly.sql
+          psql -X -v ON_ERROR_STOP=1 -f calendar-boundary-readonly.sql
+      - name: Policy reference tests
+        run: node --test tests/raceRegistrationPolicyV2.test.mjs
+      - name: Install finalization fixture and extract actual candidate functions
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-finalization-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-hooks-candidate.sql").read_text()
+          names = ["private.registration_v2_keep_rider_keys", "private.registration_v2_stage_shells", "public.get_exact_rider_submission_deadline_game_at_v1", "public.submit_race_preparation_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          Path("/tmp/registration-finalization-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-finalization-functions.sql
+      - name: Verify actual ledger, supply and vehicle atomicity and participant synchronization
+        working-directory: docs/race-registration-24h
+        run: psql -X -v ON_ERROR_STOP=1 -f fixture-finalization.sql
+      - name: Install scheduler fixture and actual scheduler candidate
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-finalizer-candidate.sql").read_text()
+          names = ["private.complete_regular_race_lineup_v1", "public.process_due_race_startlist_deadlines_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          selected += [line for line in source.splitlines() if line.startswith(("REVOKE EXECUTE ON FUNCTION", "GRANT EXECUTE ON FUNCTION"))]
+          Path("/tmp/registration-scheduler-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-scheduler-functions.sql
+      - name: Verify actual automatic rider selection scheduler and safe retries
+        working-directory: docs/race-registration-24h
+        run: psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler.sql
+      - name: Install engine-facing readiness and input fixture
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-engine-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-engine-handoff-candidate.sql").read_text()
+          names = ["private.registration_v2_pending_human_preparations", "public.race_startlist_engine_readiness_v1", "public.race_startlist_engine_self_heal_v1", "public.repair_race_startlist_consistency_v1", "public.finalize_race_startlist_captains_v1", "public.race_engine_get_stage_rider_inputs_v1"]
+          selected = []
+          for name in names:
+              pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+              matches = list(re.finditer(pattern, source, re.M | re.S))
+              assert len(matches) == 1, (name, len(matches))
+              selected.append(matches[0].group(0))
+          Path("/tmp/registration-engine-functions.sql").write_text("\n\n".join(selected))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-engine-functions.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-engine.sql
+      - name: Run actual finalized roster through offline race engine and output adapter
+        env:
+          REGISTRATION_V2_ENGINE_FIXTURE: /tmp/registration-v2-engine-input.json
+          REGISTRATION_V2_WORKER_OUTPUT: /tmp/registration-v2-worker-output.json
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/registrationV2EngineHandoff.test.ts --reporter=verbose
+      - name: Install exact quote and travel pricing functions and compare with legacy
+        working-directory: docs/race-registration-24h
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("runtime-hooks-candidate.sql").read_text()
+          matches = list(re.finditer(r"^CREATE OR REPLACE FUNCTION public\.quote_race_preparation_v1\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;", source, re.M | re.S))
+          assert len(matches) == 1
+          Path("/tmp/registration-quote.sql").write_text(matches[0].group(0))
+          PY
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-quote.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-pricing-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-pricing.sql
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Verify exact deployed worker adapter and engine source pins
+        run: deno run --no-check --allow-import=raw.githubusercontent.com --allow-read=/tmp/registration-v2-engine-input.json --allow-write=/tmp/registration-v2-worker-output.json docs/race-registration-24h/fixture-deployed-worker.ts
+      - name: Verify actual hidden submission and official result publication with simulated roster
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-publication-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-publication.sql
+          rm -f /tmp/registration-v2-worker-output.json
+      - name: Check browser race-entry writers use authenticated RPCs
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          pattern = re.compile(r"""\.from\s*\(\s*['"]race_team_entries['"]\s*\)\s*\.(?:insert|upsert|update|delete)\s*\(""")
+          hits = []
+          for f in Path("src").rglob("*"):
+              if f.suffix not in (".ts", ".tsx", ".js", ".jsx") or ".test." in f.name: continue
+              if pattern.search(f.read_text(errors="replace")): hits.append(str(f))
+          if hits: raise SystemExit("Direct browser race-entry mutation requires RPC migration: " + ", ".join(hits))
+          print("PASS: no literal direct browser race-entry mutations in source")
+          PY
+      - name: Verify actual access restrictions and exact cancellation deadlines
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-access-schema.sql
+          sed -n '/^-- BEGIN registration_v2_access_guard$/,/^-- END registration_v2_access_guard$/p' runtime-security-candidate.sql > /tmp/registration-access-guard.sql
+          test -s /tmp/registration-access-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-access-guard.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-access.sql
+      - name: Verify rescheduling, season-copy isolation and actual notification selection
+        working-directory: docs/race-registration-24h
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f fixture-calendar-baselines.sql
+          sed -n '/^-- BEGIN registration_v2_schedule_safety$/,/^-- END registration_v2_schedule_safety$/p' runtime-calendar-candidate.sql > /tmp/registration-schedule-safety.sql
+          test -s /tmp/registration-schedule-safety.sql
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-schedule-safety.sql
+          psql -X -v ON_ERROR_STOP=1 -f fixture-reschedule.sql
+
+  integrated-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - name: Check registration, clock and Fast Purchase
+        run: |
+          if [ ! -d node_modules/jsdom ]; then
+            npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-save --no-audit --no-fund jsdom@24.1.3
+            ln -s "$RUNNER_TEMP/ui/node_modules/jsdom" node_modules/jsdom
+          fi
+          node --test tests/raceRegistrationPolicyV2.test.mjs tests/stageStockFastPurchase.test.mjs tests/stageStockFastPurchaseUi.test.mjs

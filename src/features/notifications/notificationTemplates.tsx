@@ -1,3 +1,5 @@
+import i18n from '@/i18n'
+import { registrationNotificationPresentation, registrationLabels, formatRegistrationGameTime } from '@/lib/raceRegistrationPresentationV2'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 
@@ -378,14 +380,24 @@ function readableDailyIntro(item: NotificationItem): string | null {
 }
 
 export function getNotificationImageSrc(item: NotificationItem): string | null {
-  return getLegacyNotificationImageSrc(item)
+  return registrationNotificationPresentation(payloadOf(item), i18n.resolvedLanguage ?? i18n.language)?.image ?? getLegacyNotificationImageSrc(item)
 }
 
 export function getNotificationIntroText(item: NotificationItem): string | null {
-  return automaticLineupNotificationCopy(item)?.message ?? readableDailyIntro(item) ?? getLegacyNotificationIntroText(item)
+  return registrationNotificationPresentation(payloadOf(item), i18n.resolvedLanguage ?? i18n.language)?.message ?? automaticLineupNotificationCopy(item)?.message ?? readableDailyIntro(item) ?? getLegacyNotificationIntroText(item)
 }
 
 export function getNotificationDetailRows(item: NotificationItem): NotificationDetailRow[] {
+  const registrationPayload = payloadOf(item)
+  const language = i18n.resolvedLanguage ?? i18n.language
+  if (registrationNotificationPresentation(registrationPayload, language)) {
+    const labels = registrationLabels(language)
+    return [
+      { label: labels.final, value: formatRegistrationGameTime(registrationPayload.final_team_list_game_at, language) },
+      { label: labels.lock, value: formatRegistrationGameTime(registrationPayload.rider_lock_game_at, language) },
+      { label: labels.start, value: formatRegistrationGameTime(registrationPayload.stage1_start_game_at, language) },
+    ].filter(row => row.value !== '—')
+  }
   const code = codeOf(item)
 
   if (code === 'RACE_RESULTS_SUMMARY') return raceResultsDetailRows(item)
@@ -396,10 +408,19 @@ export function getNotificationDetailRows(item: NotificationItem): NotificationD
 }
 
 export function getNotificationExtraText(item: NotificationItem): string | null {
+  if (registrationNotificationPresentation(payloadOf(item), i18n.resolvedLanguage ?? i18n.language)) return null
   if (automaticLineupNotificationCopy(item)) return null
   return getLegacyNotificationExtraText(item)
 }
 
 export function getNotificationActions(item: NotificationItem) {
+  const language = i18n.resolvedLanguage ?? i18n.language
+  const payload = payloadOf(item)
+  const registration = registrationNotificationPresentation(payload, language)
+  if (registration && item.action_url && /^\/dashboard\/(?:races\/|race-preparation(?:\?|$))/.test(item.action_url)) {
+    const href = item.action_url
+    const labels = registrationLabels(language)
+    return [{ key: 'open-registration-race', label: href.startsWith('/dashboard/race-preparation') ? labels.preparation : labels.timeline, variant: 'primary' as const, kind: 'navigate' as const, getHref: () => href }]
+  }
   return getLegacyNotificationActions(item)
 }
