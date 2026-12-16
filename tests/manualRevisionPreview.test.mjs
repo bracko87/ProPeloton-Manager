@@ -48,22 +48,23 @@ const fixture = path.resolve('node_modules/.manual-revision-preview-fixture.tsx'
 await fs.writeFile(fixture,[
   "import React from 'react'",
   "import { createRoot } from 'react-dom/client'",
-  "import { MemoryRouter } from 'react-router'",
+  "import { MemoryRouter, useLocation } from 'react-router'",
   "import i18next from 'i18next'",
   "import { I18nextProvider } from 'react-i18next'",
   "import Manual from '../src/pages/dashboard/Manual'",
   "import ManualLegacyLocalizationBridge from '../src/components/i18n/ManualLegacyLocalizationBridge'",
   ...importLines,
+  "function TrackRoute(){const l=useLocation();window.__manualRoute=l.pathname+l.search;return null}",
   "const instance=i18next.createInstance()",
   "instance.init({lng:'en',fallbackLng:'en',resources:{"+res+"},interpolation:{escapeValue:false}}).then(()=>{",
   "window.__setManualLanguage=(l)=>instance.changeLanguage(l)",
-  "createRoot(document.getElementById('app')!).render(<I18nextProvider i18n={instance}><MemoryRouter initialEntries={['/dashboard/manual']}><ManualLegacyLocalizationBridge/><Manual/></MemoryRouter></I18nextProvider>)",
+  "createRoot(document.getElementById('app')!).render(<I18nextProvider i18n={instance}><MemoryRouter initialEntries={['/dashboard/manual']}><TrackRoute/><ManualLegacyLocalizationBridge/><Manual/></MemoryRouter></I18nextProvider>)",
   "})"
 ].join('\n'))
 const previewBundle=path.join(tmp,'preview.js')
 const productionBundle=path.join(tmp,'production.js')
 for(const [outfile,dev] of [[previewBundle,true],[productionBundle,false]]) {
-  await build({entryPoints:[fixture],bundle:true,platform:'browser',format:'iife',jsx:'automatic',outfile,define:{'import.meta.env.DEV':String(dev),'process.env.NODE_ENV':'"production"'}})
+  await build({entryPoints:[fixture],bundle:true,platform:'browser',format:'iife',jsx:'automatic',outfile,define:{'import.meta.env.DEV':String(dev),'process.env.NODE_ENV':'"production"'},plugins:[{name:'manual-no-backend',setup(build){build.onResolve({filter:/^\.\/supabase$/},args=>args.importer.endsWith('tutorialProgress.ts')?{path:'fake-supabase',namespace:'manual-test'}:null);build.onLoad({filter:/.*/,namespace:'manual-test'},()=>({contents:'export const supabase = {rpc: async () => { throw Error("Unexpected backend call in manual rendering test") }}',loader:'js'}))}}]})
 }
 const executablePath=execFileSync('sh',['-c','command -v google-chrome || command -v chromium || command -v chromium-browser'],{encoding:'utf8'}).trim()
 const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']})
@@ -74,7 +75,8 @@ try {
   const errors=[]
   page.on('pageerror',e=>errors.push(String(e)))
   async function mount(p,bundle) {
-    await p.setContent('<!doctype html><html><body><main style="width:100%;padding:16px;box-sizing:border-box"><div id="app"></div></main></body></html>')
+    await p.route('https://manual-preview.invalid/',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><html><body><main style="width:100%;padding:16px;box-sizing:border-box"><div id="app"></div></main></body></html>'}))
+    await p.goto('https://manual-preview.invalid/')
     await p.addStyleTag({path:'dist/main.css'})
     await p.addScriptTag({path:bundle})
     await p.waitForFunction(()=>typeof window.__setManualLanguage==='function')
@@ -137,6 +139,22 @@ try {
     assert.ok((await next.textContent()).includes(expected[locale][1].overview))
     await page.setViewportSize({width:1440,height:900})
     console.log('MANUAL_BROWSER_PASS',mode,locale,'105 sections, 398 links, text, search, categories, deep links, desktop and mobile')
+  }
+  await page.evaluate(()=>window.__setManualLanguage('en'))
+  if(mode==='preview'){
+    await page.getByRole('button',{name:ui.en.ui.openVisible,exact:true}).click()
+    const launch=page.locator('#manual-section-training button[data-manual-tutorial="training"]')
+    await launch.waitFor()
+    await launch.click()
+    await page.waitForFunction(()=>window.__manualRoute==='/dashboard/training')
+    const lesson=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('ppm:manual-lesson-v1')))
+    assert.equal(lesson.key,'training')
+    assert.equal(lesson.section,'training')
+    assert.equal(lesson.index,0)
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('ppm:auto-start-tutorial')),null)
+    console.log('MANUAL_CONTEXTUAL_LAUNCH_PASS: actual manual opens an independent training lesson without backend access')
+  }else{
+    assert.equal(await page.locator('[data-manual-tutorial]').count(),0,'production manual must not show preview lesson buttons')
   }
   assert.deepEqual(errors,[],'browser errors')
   await page.close()

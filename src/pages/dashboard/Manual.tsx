@@ -3185,6 +3185,7 @@ export default function ManualPage(): JSX.Element {
     setStartingTutorial(true)
     setTutorialStartFailed(false)
     try {
+      // A section lesson is an independent preview; it must not reset saved onboarding progress.
       if (section !== 'quick-start') {
         beginManualLesson(window.sessionStorage, {
           key, route: lesson.route, section, steps: lesson.steps.map(step => step.key),
