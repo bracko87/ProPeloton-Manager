@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { ChevronLeft, Loader2, RefreshCw } from 'lucide-react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
@@ -1041,7 +1042,7 @@ export default function NationalChampionshipRacePage(): JSX.Element {
                             </Link>
                           </td>
                           <td className="px-4 py-3 text-slate-600">
-                            {rider.team_name ?? t('ranking.freeAgent')}
+                            <CurrentClubName fallbackName={rider.team_name}>{rider.team_name ?? t('ranking.freeAgent')}</CurrentClubName>
                           </td>
                           <td className="px-4 py-2">
                             <TeamKitStrip
@@ -1132,3 +1133,4 @@ export default function NationalChampionshipRacePage(): JSX.Element {
     </div>
   )
 }
+

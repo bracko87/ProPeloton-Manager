@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -305,7 +306,7 @@ export default function TransferShortlistPage({
                         <strong className="text-slate-900">
                           {t('shortlist.team')}
                         </strong>{' '}
-                        {row.current_club_name ?? t('shortlist.freeAgent')}
+                        <CurrentClubName fallbackName={row.current_club_name}>{row.current_club_name ?? t('shortlist.freeAgent')}</CurrentClubName>
                       </span>
                     </div>
 
@@ -393,3 +394,4 @@ export default function TransferShortlistPage({
     </div>
   )
 }
+

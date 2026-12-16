@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 'use client'
 
 /*
@@ -4429,7 +4430,7 @@ function RaceRewardsTotalsPanel({
               {payload.prize_team_totals.map((row) => (
                 <tr key={row.team_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-950">{row.team_name}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {formatCash(row.total_prize_cash)}
                   </td>
@@ -4450,7 +4451,7 @@ function RaceRewardsTotalsPanel({
               {payload.ranking_team_totals.map((row) => (
                 <tr key={row.team_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-950">{row.team_name}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-950"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {row.total_team_points.toLocaleString()}
                   </td>
@@ -4473,7 +4474,7 @@ function RaceRewardsTotalsPanel({
                 <tr key={row.rider_id} className={`border-t border-slate-100 ${rowClass(row)}`}>
                   <td className="px-4 py-3 font-semibold">{row.rank}</td>
                   <td className="px-4 py-3 font-semibold text-slate-950">{row.rider_name}</td>
-                  <td className="px-4 py-3 text-slate-600">{row.team_name}</td>
+                  <td className="px-4 py-3 text-slate-600"><CurrentClubName fallbackName={row.team_name}>{row.team_name}</CurrentClubName></td>
                   <td className="px-4 py-3 text-right font-semibold">
                     {row.total_rider_points.toLocaleString()}
                   </td>
@@ -6711,7 +6712,7 @@ function RaceFavoritesBox({
 
               <div className="mt-1 flex min-w-0 items-center gap-1.5 text-xs text-slate-500">
                 <SmallCountryFlag code={favorite.country_code} />
-                <span className="truncate">{teamName}</span>
+                <span className="truncate"><CurrentClubName fallbackName={teamName}>{teamName}</CurrentClubName></span>
               </div>
 
               <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
@@ -6952,7 +6953,7 @@ function NationalChampionshipRidersList({
                       {getRaceParticipantRiderDisplayName(rider)}
                     </button>
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{teamName}</td>
+                  <td className="px-4 py-3 text-slate-600"><CurrentClubName fallbackName={teamName}>{teamName}</CurrentClubName></td>
                   <td className="px-4 py-2">
                     {clubKits === null ? (
                       <div
@@ -7115,7 +7116,7 @@ function RaceParticipantsGrid({
                 className="group block w-full border-b border-slate-100 px-5 py-4 text-left transition hover:bg-slate-50"
               >
                 <div className="truncate text-base font-semibold text-slate-950 transition group-hover:text-slate-700" translate="no">
-                  {teamName}
+                  <CurrentClubName fallbackName={teamName}>{teamName}</CurrentClubName>
                 </div>
 
                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
@@ -15062,7 +15063,7 @@ function ReplayRiderNameHover({ riderId, name, countryCode, teamName, participan
                 {age != null ? <span>{t('common.age')} {age}</span> : null}
               </div>
               {role ? <div className="mt-1 font-medium text-slate-700">{formatRiderRole(role)}</div> : null}
-              {teamName ? <div className="mt-1 break-words text-slate-500">{teamName}</div> : null}
+              {teamName ? <div className="mt-1 break-words text-slate-500"><CurrentClubName fallbackName={teamName}>{teamName}</CurrentClubName></div> : null}
             </div>
             <ReplayRiderHoverImage key={jersey} src={jersey} fallback={DEFAULT_TEAM_JERSEY_URL} className="h-16 w-16 shrink-0 rounded-md border border-slate-200 bg-white object-contain" />
           </div>
@@ -18126,7 +18127,7 @@ function UniversalRaceReplayPage({
                                   />
                                 </div>
                                 <div className="mt-0.5 truncate text-[10px] text-slate-500">
-                                  {row.teamName}
+                                  <CurrentClubName fallbackName={row.teamName}>{row.teamName}</CurrentClubName>
                                 </div>
                               </div>
 
@@ -20937,3 +20938,4 @@ export default function RaceDetailPage({
     </>
   )
 }
+

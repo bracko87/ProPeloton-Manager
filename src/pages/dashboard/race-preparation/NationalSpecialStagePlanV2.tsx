@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 
 import React, { useEffect, useState } from 'react'
 import { supabase } from '../../../lib/supabase'
@@ -582,7 +583,7 @@ export default function NationalSpecialStagePlanV2({
               >
                 <div>
                   <div className="text-sm font-semibold text-slate-900">{rider.rider_name}</div>
-                  <div className="mt-0.5 text-xs text-slate-500">{rider.club_name || 'National Team rider'}</div>
+                  <div className="mt-0.5 text-xs text-slate-500"><CurrentClubName fallbackName={rider.club_name}>{rider.club_name || 'National Team rider'}</CurrentClubName></div>
                 </div>
                 <DisabledSelect label="Equipment package" value="National Team standard" />
               </div>
@@ -788,3 +789,4 @@ export default function NationalSpecialStagePlanV2({
     </div>
   )
 }
+

@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {
   Bug,
@@ -765,7 +766,7 @@ export default function AdminBugReportsPage(): JSX.Element {
                   </InfoBlock>
 
                   <InfoBlock label="Club">
-                    {selectedReport.club_name ?? '—'}
+                    <CurrentClubName fallbackName={selectedReport.club_name}>{selectedReport.club_name ?? '—'}</CurrentClubName>
                   </InfoBlock>
 
                   <InfoBlock label="User ID">
@@ -993,3 +994,4 @@ export default function AdminBugReportsPage(): JSX.Element {
     </div>
   )
 }
+

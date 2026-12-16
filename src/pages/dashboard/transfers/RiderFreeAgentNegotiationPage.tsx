@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * RiderFreeAgentNegotiationPage.tsx
  *
@@ -1597,7 +1598,7 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
             <div className="mt-3 space-y-2 text-sm text-slate-700">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-slate-500">{t('negotiation.club')}</span>
-                <span className="font-medium">{clubName}</span>
+                <span className="font-medium"><CurrentClubName fallbackName={clubName}>{clubName}</CurrentClubName></span>
               </div>
 
               <div className="flex items-center justify-between gap-3">
@@ -1860,3 +1861,4 @@ export default function RiderFreeAgentNegotiationPage(): JSX.Element {
     </div>
   )
 }
+

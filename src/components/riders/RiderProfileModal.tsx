@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * src/components/riders/RiderProfileModal.tsx
  */
@@ -248,7 +249,7 @@ export default function RiderProfileModal({
               <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm">
                 <span className="text-gray-500">{t('common.club')}</span>{' '}
                 <span className="font-medium text-gray-900">
-                  {rider.club_name || t('common.noClub')}
+                  <CurrentClubName fallbackName={rider.club_name}>{rider.club_name || t('common.noClub')}</CurrentClubName>
                 </span>
               </div>
 
@@ -354,3 +355,4 @@ export default function RiderProfileModal({
     </div>
   )
 }
+

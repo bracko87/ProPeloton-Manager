@@ -1,3 +1,4 @@
+import { invalidateCurrentClubNames } from '@/components/shared/CurrentClubName'
 /**
  * SponsorsTab.tsx
  * Updated sponsor dashboard UI with:
@@ -2248,6 +2249,7 @@ export function SponsorsTab({
       setBanner(t('sponsors.contractSignedBanner'))
     }
 
+    if (row?.signed_kind === 'main') await invalidateCurrentClubNames()
     setOffersModalKind(null)
     await loadDashboard()
     await loadSponsorObjectives(clubId)
@@ -2423,3 +2425,4 @@ export function SponsorsTab({
     </div>
   )
 }
+

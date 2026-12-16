@@ -1,3 +1,4 @@
+import { useCurrentClubNames } from '@/components/shared/CurrentClubName'
 /**
  * MainLayout.tsx
  * Layout used for in-game pages: retractable sidebar, header, content, and footer with game-time.
@@ -78,6 +79,7 @@ const INACTIVITY_ACTIVITY_WRITE_THROTTLE_MS = 5 * 1000
 const LAST_ACTIVITY_STORAGE_KEY = 'ppm-last-user-activity'
 
 export default function MainLayout({ children }: MainLayoutProps) {
+  const resolveCurrentName = useCurrentClubNames()
   const { t } = useTranslation('appShell')
   // Every dashboard entry starts collapsed, for permanent and guest accounts.
   // Manual toggles apply only to this mounted dashboard, not future logins.
@@ -642,7 +644,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
         <Header
           onToggle={() => setCollapsed(v => !v)}
           clubId={clubUi.id}
-          clubName={clubUi.name}
+          clubName={resolveCurrentName(clubUi.id, clubUi.name)}
           clubCountryCode={clubUi.countryCode}
           clubCountryName={clubUi.countryName}
           clubLogoUrl={clubUi.logoUrl}

@@ -1,3 +1,4 @@
+import { useCurrentClubNames } from '@/components/shared/CurrentClubName'
 /**
  * ClubDashboard.tsx
  * Dashboard top-level wrapper that applies MainLayout for all in-game pages.
@@ -124,6 +125,7 @@ function ClubLiquidatedScreen({
   status: ClubAccessStatus
 }): JSX.Element {
   const { t } = useTranslation('club')
+  const resolveCurrentName = useCurrentClubNames()
   const [isRestartModalOpen, setIsRestartModalOpen] = React.useState(false)
 
   return (
@@ -136,7 +138,7 @@ function ClubLiquidatedScreen({
 
           <h1 className="mt-2 text-2xl font-bold text-gray-900">
             {t('dashboardAccess.liquidatedTitle', {
-              club: status.club_name ?? t('dashboardAccess.yourClub'),
+              club: resolveCurrentName(undefined, status.club_name) ?? t('dashboardAccess.yourClub'),
             })}
           </h1>
 
@@ -361,3 +363,4 @@ export default function ClubDashboard(): JSX.Element {
     </SeasonRolloverGate>
   )
 }
+

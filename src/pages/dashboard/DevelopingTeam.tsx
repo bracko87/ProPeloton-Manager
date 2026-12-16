@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
@@ -1648,7 +1649,7 @@ export default function DevelopingTeamPage() {
 
           <div data-tutorial-target="developing-team-page" className="mb-4 flex items-center justify-between border-b border-gray-200 pb-3">
             <div className="text-base font-semibold text-gray-800">
-              {developingTeamStatus?.developing_club_name ?? t('squad:nav.developingTeam')}
+              <CurrentClubName fallbackName={developingTeamStatus?.developing_club_name}>{t('squad:nav.developingTeam')}</CurrentClubName>
             </div>
             <div className="text-sm text-gray-500">
               {t('page.riders')}:{' '}
@@ -1695,3 +1696,4 @@ export default function DevelopingTeamPage() {
     </div>
   )
 }
+

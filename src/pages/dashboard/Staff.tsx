@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -5629,7 +5630,7 @@ export default function StaffPage() {
             <div className="mt-1 text-sm text-gray-500">
               {t('page.subtitle')}
             </div>
-            {clubName ? <div className="mt-1 text-xs text-gray-400">{clubName}</div> : null}
+            {clubName ? <div className="mt-1 text-xs text-gray-400"><CurrentClubName fallbackName={clubName}>{clubName}</CurrentClubName></div> : null}
           </div>
 
           <button
@@ -5897,3 +5898,4 @@ export default function StaffPage() {
     </div>
   )
 }
+

@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * RiderTransferNegotiationPage.tsx
  *
@@ -970,8 +971,8 @@ export default function RiderTransferNegotiationPage(): JSX.Element {
               {riderDisplayName}
             </h1>
             <div className="mt-2 text-sm text-slate-900/80">
-              Between <span className="font-semibold">{buyerClubName}</span> and{' '}
-              <span className="font-semibold">{sellerClubName}</span>
+              Between <span className="font-semibold"><CurrentClubName fallbackName={buyerClubName}>{buyerClubName}</CurrentClubName></span> and{' '}
+              <span className="font-semibold"><CurrentClubName fallbackName={sellerClubName}>{sellerClubName}</CurrentClubName></span>
             </div>
           </div>
 
@@ -1038,12 +1039,12 @@ export default function RiderTransferNegotiationPage(): JSX.Element {
             <div className="mt-3 space-y-2 text-sm text-slate-700">
               <div className="flex items-center justify-between gap-3">
                 <span className="text-slate-500">Buyer Club</span>
-                <span className="font-medium">{buyerClubName}</span>
+                <span className="font-medium"><CurrentClubName fallbackName={buyerClubName}>{buyerClubName}</CurrentClubName></span>
               </div>
 
               <div className="flex items-center justify-between gap-3">
                 <span className="text-slate-500">Seller Club</span>
-                <span className="font-medium">{sellerClubName}</span>
+                <span className="font-medium"><CurrentClubName fallbackName={sellerClubName}>{sellerClubName}</CurrentClubName></span>
               </div>
 
               <div className="flex items-center justify-between gap-3">

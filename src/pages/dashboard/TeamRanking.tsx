@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * TEAM LOGO CONSISTENCY FIX:
  * - public.clubs.logo_path is the current source of truth for team logos.
@@ -1209,7 +1210,7 @@ function PastWinnersModal({
                       <td className="px-4 py-3 text-sm text-slate-900">
                         <div className="flex items-center gap-3">
                           <TeamLogo src={winner.logo_path} teamName={winner.club_name} />
-                          <span className="font-medium">{winner.club_name}</span>
+                          <span className="font-medium"><CurrentClubName clubId={winner.club_id} fallbackName={winner.club_name}>{winner.club_name}</CurrentClubName></span>
                         </div>
                       </td>
 
@@ -1901,7 +1902,7 @@ export default function TeamRankingPage(): JSX.Element {
                           <div className="flex min-w-0 flex-wrap items-center gap-2">
                             <div className="flex min-w-0 items-center gap-2">
                               <span className="truncate font-normal text-slate-900 hover:underline">
-                                {row.teamName}
+                                <CurrentClubName fallbackName={row.teamName}>{row.teamName}</CurrentClubName>
                               </span>
                               <PublicInactivityBadge row={row} />
                             </div>
@@ -2141,4 +2142,5 @@ export default function TeamRankingPage(): JSX.Element {
     </div>
   )
 }
+
 

@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -816,10 +817,10 @@ export default function YouthRaceDetailPage(): JSX.Element {
                     <div className="min-w-0">
                       {team.is_mine ? (
                         <Link to={`/dashboard/youth-academy/teams/${team.academy_id}`} className="block truncate text-sm font-semibold text-sky-800 hover:underline">
-                          {team.club_name} · {t('raceDetail.myAcademy')}
+                          <CurrentClubName fallbackName={team.club_name}>{team.club_name}</CurrentClubName> · {t('raceDetail.myAcademy')}
                         </Link>
                       ) : (
-                        <span className="block truncate text-sm font-semibold text-slate-900">{team.club_name}</span>
+                        <span className="block truncate text-sm font-semibold text-slate-900"><CurrentClubName fallbackName={team.club_name}>{team.club_name}</CurrentClubName></span>
                       )}
                       <div className="mt-0.5 text-xs text-slate-500">
                         {isFinished ? (
@@ -1090,7 +1091,7 @@ export default function YouthRaceDetailPage(): JSX.Element {
                   <div key={team.academy_id} className="flex items-center gap-3 rounded-2xl bg-slate-50 p-4">
                     <JerseyThumb url={team.jersey_url} name={team.club_name} />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-slate-950">{team.club_name}</div>
+                      <div className="truncate text-sm font-semibold text-slate-950"><CurrentClubName fallbackName={team.club_name}>{team.club_name}</CurrentClubName></div>
                       <div className="text-xs text-slate-500">{t('raceDetail.riderCount', { count: team.lineup_count })}</div>
                     </div>
                   </div>
@@ -1151,3 +1152,4 @@ export default function YouthRaceDetailPage(): JSX.Element {
     </div>
   )
 }
+

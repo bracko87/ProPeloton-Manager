@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useState } from 'react'
 import { Trophy } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -94,7 +95,7 @@ export function WorldChampionshipPastWinners({ seasonNumber }: {
                 {winner.champion_name_snapshot}
               </div>
               {winner.champion_club_name_snapshot && (
-                <div className="text-xs text-slate-600">{winner.champion_club_name_snapshot}</div>
+                <div className="text-xs text-slate-600"><CurrentClubName fallbackName={winner.champion_club_name_snapshot}>{winner.champion_club_name_snapshot}</CurrentClubName></div>
               )}
             </li>
           ))}
@@ -103,3 +104,4 @@ export function WorldChampionshipPastWinners({ seasonNumber }: {
     </aside>
   )
 }
+

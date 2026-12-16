@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
@@ -986,7 +987,7 @@ export default function NationalAssociationSquadPage(): JSX.Element {
                                 className="h-3.5 w-5 shrink-0 rounded-sm border border-slate-200 object-cover"
                               />
                             ) : null}
-                            <span className="truncate">{rider.club_name ?? '—'}</span>
+                            <span className="truncate"><CurrentClubName fallbackName={rider.club_name}>{rider.club_name ?? '—'}</CurrentClubName></span>
                           </div>
                         </td>
                         <td className="px-3 py-3 text-slate-600">
@@ -1052,3 +1053,4 @@ export default function NationalAssociationSquadPage(): JSX.Element {
     </div>
   )
 }
+

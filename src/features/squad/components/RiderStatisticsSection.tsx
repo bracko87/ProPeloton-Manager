@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -642,7 +643,7 @@ export default function RiderStatisticsSection({
                           <td className="py-3 pr-3 text-slate-600">
                             {row.club_id && row.club_name ? (
                               <TeamNameButton onClick={() => openTeamProfile(row.club_id)}>
-                                {row.club_name}
+                                <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                               </TeamNameButton>
                             ) : (
                               '—'
@@ -740,7 +741,7 @@ export default function RiderStatisticsSection({
                           <td className="py-3 pr-3 text-slate-600">
                             {row.club_id && row.club_name ? (
                               <TeamNameButton onClick={() => openTeamProfile(row.club_id)}>
-                                {row.club_name}
+                                <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                               </TeamNameButton>
                             ) : (
                               '—'
@@ -839,7 +840,7 @@ export default function RiderStatisticsSection({
                           <div className="mt-1 text-sm text-slate-500">
                             {row.club_id && row.club_name ? (
                               <TeamNameButton onClick={() => openTeamProfile(row.club_id)}>
-                                {row.club_name}
+                                <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                               </TeamNameButton>
                             ) : (
                               '—'
@@ -866,3 +867,4 @@ export default function RiderStatisticsSection({
     </div>
   )
 }
+

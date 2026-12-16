@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 'use client'
 
 import React, { useEffect, useMemo, useState } from 'react'
@@ -690,7 +691,7 @@ export default function HeadCoachTrainingPanel({
                       </div>
 
                       <p className="mt-1 text-sm text-slate-600">
-                        {team.club_name} · {t('coach.riders', { count: ridersInTeam })}
+                        <CurrentClubName fallbackName={team.club_name}>{team.club_name}</CurrentClubName> · {t('coach.riders', { count: ridersInTeam })}
                       </p>
 
                       {selectedCoach ? (
@@ -801,3 +802,4 @@ export default function HeadCoachTrainingPanel({
     </>
   )
 }
+

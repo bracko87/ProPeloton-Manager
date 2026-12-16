@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * ClubHistory.tsx
  * Full club honours archive for the authenticated user's main club.
@@ -537,7 +538,7 @@ export default function ClubHistoryPage() {
                 {t("history.title")}
               </div>
               <h1 className="mt-1 text-2xl font-bold text-slate-950">
-                {club?.name ?? t("common.club")}
+                <CurrentClubName clubId={club?.id} fallbackName={club?.name}>{t("common.club")}</CurrentClubName>
               </h1>
               <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-500">
                 {clubFlag ? (
@@ -736,3 +737,4 @@ export default function ClubHistoryPage() {
     </div>
   );
 }
+

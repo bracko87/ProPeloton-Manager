@@ -1,3 +1,4 @@
+import { CurrentClubNamesSync } from './components/shared/CurrentClubName'
 import { createRoot } from 'react-dom/client'
 import './shadcn.css'
 import './mobile-responsive.css'
@@ -122,6 +123,7 @@ root.render(
     <CustomizeTeamLegacyLocalizationBridge />
     <ProPackagesLegacyLocalizationBridge />
     <ManualLegacyLocalizationBridge />
+    <CurrentClubNamesSync />
     <App />
   </>,
 )

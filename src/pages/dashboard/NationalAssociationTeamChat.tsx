@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -288,7 +289,7 @@ export default function NationalAssociationTeamChatPage(): JSX.Element {
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <strong className="text-sm text-slate-900">
-                          {row.club_name}
+                          <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                         </strong>
                         <span className="text-xs text-slate-400">
                           {formatDate(row.game_date)} · {formatTime(row.created_at)}
@@ -417,7 +418,7 @@ export default function NationalAssociationTeamChatPage(): JSX.Element {
                   participants.map(participant => (
                     <div key={participant.user_id} className="p-4">
                       <div className="text-sm font-semibold text-slate-900">
-                        {participant.club_name}
+                        <CurrentClubName fallbackName={participant.club_name}>{participant.club_name}</CurrentClubName>
                         {participant.is_me ? ` · ${t('common.you')}` : ''}
                       </div>
                       <div className="mt-1 text-xs text-slate-500">
@@ -436,3 +437,4 @@ export default function NationalAssociationTeamChatPage(): JSX.Element {
     </div>
   )
 }
+

@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -627,7 +628,7 @@ export default function TeamStatisticsSection({
                     onClick={() => openTeamProfile(topCurrentTeam.id)}
                     className="font-semibold"
                   >
-                    {topCurrentTeam.name}
+                    <CurrentClubName fallbackName={topCurrentTeam.name}>{topCurrentTeam.name}</CurrentClubName>
                   </TeamNameButton>
                 ) : (
                   '—'
@@ -820,7 +821,7 @@ export default function TeamStatisticsSection({
                     onClick={() => openTeamProfile(latestWinner.club_id)}
                     className="font-semibold"
                   >
-                    {latestWinner.club_name}
+                    <CurrentClubName fallbackName={latestWinner.club_name}>{latestWinner.club_name}</CurrentClubName>
                   </TeamNameButton>
                 ) : (
                   '—'
@@ -865,7 +866,7 @@ export default function TeamStatisticsSection({
 
                           <td className="py-3 pr-3">
                             <TeamNameButton onClick={() => openTeamProfile(row.club_id)}>
-                              {row.club_name}
+                              <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                             </TeamNameButton>
                           </td>
 
@@ -952,7 +953,7 @@ export default function TeamStatisticsSection({
 
                           <td className="py-3 pr-3">
                             <TeamNameButton onClick={() => openTeamProfile(row.club_id)}>
-                              {row.club_name}
+                              <CurrentClubName fallbackName={row.club_name}>{row.club_name}</CurrentClubName>
                             </TeamNameButton>
                           </td>
 
@@ -1011,3 +1012,4 @@ export default function TeamStatisticsSection({
     </div>
   )
 }
+

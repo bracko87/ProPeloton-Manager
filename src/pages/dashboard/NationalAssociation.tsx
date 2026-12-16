@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
@@ -1284,7 +1285,7 @@ export default function NationalAssociationPage(): JSX.Element {
                                   </span>
                                 </div>
                                 <div className="mt-0.5 text-xs text-slate-500">
-                                  {member.club_name ?? t('common.freeAgent')}
+                                  <CurrentClubName fallbackName={member.club_name}>{member.club_name ?? t('common.freeAgent')}</CurrentClubName>
                                 </div>
                               </div>
                             </div>
@@ -1370,7 +1371,7 @@ export default function NationalAssociationPage(): JSX.Element {
                                 />
                               ) : null}
                               <span className="font-medium text-slate-700">
-                                {member.club_name}
+                                <CurrentClubName fallbackName={member.club_name}>{member.club_name}</CurrentClubName>
                               </span>
                             </div>
                           </td>
@@ -1484,7 +1485,7 @@ export default function NationalAssociationPage(): JSX.Element {
                                 className="h-3.5 w-5 rounded-sm border border-slate-200 object-cover"
                               />
                             ) : null}
-                            <span>{callup.club_name ?? t('common.freeAgent')}</span>
+                            <span><CurrentClubName fallbackName={callup.club_name}>{callup.club_name ?? t('common.freeAgent')}</CurrentClubName></span>
                           </span>
                           <span className="text-slate-300">·</span>
                           <span>{t('common.deadline')} {formatGameDate(callup.response_deadline)}</span>
@@ -1587,3 +1588,4 @@ export default function NationalAssociationPage(): JSX.Element {
     </div>
   )
 }
+

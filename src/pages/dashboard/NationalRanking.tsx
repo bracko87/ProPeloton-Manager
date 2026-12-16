@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -1623,7 +1624,7 @@ export default function NationalRankingPage(): JSX.Element {
                           </div>
                         </td>
                         <td className="px-4 py-3 text-sm text-slate-700">
-                          {row.club_name ?? t('ranking.freeAgent')}
+                          <CurrentClubName fallbackName={row.club_name}>{row.club_name ?? t('ranking.freeAgent')}</CurrentClubName>
                         </td>
                         <td className="px-4 py-3 text-right text-sm font-semibold text-slate-900">
                           {formatPoints(row.weighted_points)}
@@ -1740,7 +1741,7 @@ export default function NationalRankingPage(): JSX.Element {
                           {entry.rider_name}
                         </Link>
                         <div className="text-xs text-slate-500">
-                          {t('world.nationalChampionLabel', { country: localizedCountryName(entry.country_code, i18n.resolvedLanguage || i18n.language) })} · {entry.club_name ?? t('ranking.freeAgent')}
+                          {t('world.nationalChampionLabel', { country: localizedCountryName(entry.country_code, i18n.resolvedLanguage || i18n.language) })} · <CurrentClubName fallbackName={entry.club_name}>{entry.club_name ?? t('ranking.freeAgent')}</CurrentClubName>
                         </div>
                       </div>
                     </div>
@@ -1925,7 +1926,7 @@ export default function NationalRankingPage(): JSX.Element {
                           {entry.rider_name}
                         </Link>
                         <div className="text-xs text-slate-500">
-                          {entry.club_name ?? t('ranking.freeAgent')}
+                          <CurrentClubName fallbackName={entry.club_name}>{entry.club_name ?? t('ranking.freeAgent')}</CurrentClubName>
                         </div>
                       </div>
                     </div>
@@ -2144,7 +2145,7 @@ export default function NationalRankingPage(): JSX.Element {
                       <Link to={riderProfilePath(result.rider_id, result.club_id)}
                         className="text-sm font-normal text-slate-900 hover:underline">{result.rider_name}</Link>
                     </div>
-                    <span className="text-xs text-slate-500">{result.club_name ?? t('ranking.freeAgent')}</span>
+                    <span className="text-xs text-slate-500"><CurrentClubName fallbackName={result.club_name}>{result.club_name ?? t('ranking.freeAgent')}</CurrentClubName></span>
                   </div>
                 ))}
                 {extraMyRiders.length > 0 ? (
@@ -2158,7 +2159,7 @@ export default function NationalRankingPage(): JSX.Element {
                           <Link to={riderProfilePath(result.rider_id, result.club_id)}
                             className="text-sm font-normal text-slate-900 hover:underline">{result.rider_name}</Link>
                         </div>
-                        <span className="text-xs text-slate-500">{result.club_name ?? t('ranking.freeAgent')}</span>
+                        <span className="text-xs text-slate-500"><CurrentClubName fallbackName={result.club_name}>{result.club_name ?? t('ranking.freeAgent')}</CurrentClubName></span>
                       </div>
                     ))}
                   </div>
@@ -2191,7 +2192,7 @@ export default function NationalRankingPage(): JSX.Element {
                       ) : null}
                     </div>
                     <div className="text-xs text-slate-500">
-                      {champion.champion_club_name_snapshot ?? t('results.independent')}
+                      <CurrentClubName fallbackName={champion.champion_club_name_snapshot}>{champion.champion_club_name_snapshot ?? t('results.independent')}</CurrentClubName>
                     </div>
                   </div>
                 ))}
@@ -2206,3 +2207,4 @@ export default function NationalRankingPage(): JSX.Element {
   )
 
 }
+

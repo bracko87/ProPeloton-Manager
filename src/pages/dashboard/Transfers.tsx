@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
@@ -3687,7 +3688,7 @@ export default function TransfersPage() {
               </div>
               <div>
                 <span className="font-semibold text-gray-900">{t('transferOffer.buyer')}:</span>{' '}
-                {sellerReviewClubInfo.clubName}
+                <CurrentClubName fallbackName={sellerReviewClubInfo.clubName}>{sellerReviewClubInfo.clubName}</CurrentClubName>
               </div>
               <div>
                 <span className="font-semibold text-gray-900">{t('transferOffer.offerValue')}:</span>{' '}
@@ -3812,3 +3813,4 @@ export default function TransfersPage() {
     </div>
   )
 }
+

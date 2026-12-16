@@ -1,3 +1,4 @@
+import { useCurrentClubNames } from '@/components/shared/CurrentClubName'
 /**
  * TEAM LOGO CONSISTENCY FIX:
  * - public.clubs.logo_path is authoritative.
@@ -1029,6 +1030,7 @@ function PublicInactivityProfileNotice({
  * Top-level page component that renders a club profile by :clubId route param.
  */
 export default function TeamProfilePage(): JSX.Element {
+  const resolveCurrentName = useCurrentClubNames()
   const { t, i18n } = useTranslation('club')
   const navigate = useNavigate()
   const location = useLocation()
@@ -1323,7 +1325,7 @@ export default function TeamProfilePage(): JSX.Element {
     profile.owner_user_id !== currentUserId
 
   const currentPath = `${location.pathname}${location.search}${location.hash}`
-  const clubName = profile?.club_name ?? 'Team'
+  const clubName = resolveCurrentName(profile?.club_id, profile?.club_name) ?? 'Team'
   const returnState = (location.state ?? null) as ProfileReturnState | null
 
   function getReturnNumber(...values: Array<number | undefined>): number | undefined {
@@ -1407,9 +1409,9 @@ export default function TeamProfilePage(): JSX.Element {
         displayName:
           profile.owner_display_name ||
           profile.owner_username ||
-          profile.club_name ||
+          (resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team') ||
           'Player',
-        clubName: profile.club_name || '',
+        clubName: (resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team') || '',
       })
     )
 
@@ -1447,7 +1449,7 @@ export default function TeamProfilePage(): JSX.Element {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-3">
                         <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">
-                          <span translate="no">{profile.club_name}</span>
+                          <span translate="no">{(resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team')}</span>
                         </h1>
                         <CountryFlagBadge countryCode={profile.country_code} className="h-5 w-7" />
                       </div>
@@ -1491,11 +1493,11 @@ export default function TeamProfilePage(): JSX.Element {
                         <ReportPlayerButton
                           reportedUserId={profile.owner_user_id}
                           reportedClubId={profile.club_id}
-                          reportedClubName={profile.club_name}
+                          reportedClubName={(resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team')}
                           reportedDisplayName={
                             profile.owner_display_name ||
                             profile.owner_username ||
-                            profile.club_name ||
+                            (resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team') ||
                             'Player'
                           }
                           currentPageLabel="Team profile"
@@ -1508,7 +1510,7 @@ export default function TeamProfilePage(): JSX.Element {
                     <div className="flex justify-start lg:justify-end">
                       <TeamLogo
                         src={profile.logo_path}
-                        teamName={profile.club_name}
+                        teamName={(resolveCurrentName(profile.club_id, profile.club_name) ?? 'Team')}
                         className="h-28 w-48 md:h-32 md:w-56"
                       />
                     </div>
@@ -1591,3 +1593,4 @@ export default function TeamProfilePage(): JSX.Element {
     </div>
   )
 }
+

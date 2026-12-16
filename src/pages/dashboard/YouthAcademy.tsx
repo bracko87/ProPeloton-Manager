@@ -1,3 +1,4 @@
+import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -2255,7 +2256,7 @@ export default function YouthAcademyPage(): JSX.Element {
             </span>
           </div>
           <p className="mt-1 text-sm text-slate-500">
-            {data.club_name} · {t('header.capacity', {
+            <CurrentClubName fallbackName={data.club_name}>{data.club_name}</CurrentClubName> · {t('header.capacity', {
               current: data.academy?.active_riders ?? riders.length,
               max: 16,
             })}
@@ -6832,3 +6833,4 @@ export default function YouthAcademyPage(): JSX.Element {
     </div>
   )
 }
+
