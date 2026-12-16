@@ -18,7 +18,43 @@ import FacebookLink from '../../components/layout/FacebookLink'
 
 import React, { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useLocation } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { advancedTutorialModules } from '../../lib/advancedTutorials'
+import { saveTutorialProgress } from '../../lib/tutorialProgress'
+import { overviewTutorialSteps, squadTutorialSteps, trainingTutorialSteps, equipmentTutorialSteps, facilitiesTutorialSteps, calendarTutorialSteps, teamRankingTutorialSteps, statisticsTutorialSteps, transfersTutorialSteps, financeTutorialSteps, menuTutorialSteps, type TutorialKey, type TutorialStep } from '../../lib/tutorials'
+
+// Preview only: the new registration policy must ship before tutorial activation.
+const manualTutorialBySection: Partial<Record<string, TutorialKey>> = {
+  'quick-start': 'overview', overview: 'overview', 'overview-deep': 'overview',
+  'squad-riders': 'squad', 'first-squad-deep': 'squad', 'rider-profile-skills': 'squad',
+  training: 'training', 'regular-training-deep': 'training', 'training-camps-deep': 'training',
+  equipment: 'equipment', 'equipment-inventory-deep': 'equipment', 'race-supplies': 'equipment',
+  infrastructure: 'facilities', 'facilities-overview-deep': 'facilities',
+  'calendar-race-detail': 'calendar', 'season-calendar-deep': 'calendar', 'race-calendar-deep': 'calendar',
+  'race-detail-deep': 'calendar', 'race-preparation': 'calendar', 'race-plan-deep': 'calendar',
+  'stage-plan-deep': 'calendar', 'stage-roles-deep': 'calendar', 'stage-readiness-deep': 'calendar',
+  'sport-director-deep': 'calendar', 'faq-accepted-not-ready': 'calendar',
+  'team-ranking': 'team-ranking', 'statistics-team-profile': 'statistics', 'statistics-deep': 'statistics',
+  'transfers-scouting': 'transfers', 'staff-market-deep': 'transfers',
+  finance: 'finance', 'finance-health-deep': 'finance', 'sponsors-policies': 'finance',
+  'national-ranking-championships': 'national-championships',
+  'national-association-world-nations': 'national-association',
+  'youth-academy': 'youth-academy', 'developing-team': 'developing-team',
+  'notifications-inbox': 'menu', 'top-menu': 'menu', coins: 'menu', 'pro-packages-deep': 'menu',
+}
+const coreManualTutorials: Partial<Record<TutorialKey, { route: string; steps: TutorialStep[] }>> = {
+  overview: { route: '/dashboard/overview', steps: overviewTutorialSteps },
+  squad: { route: '/dashboard/squad', steps: squadTutorialSteps },
+  training: { route: '/dashboard/training', steps: trainingTutorialSteps },
+  equipment: { route: '/dashboard/equipment', steps: equipmentTutorialSteps },
+  facilities: { route: '/dashboard/infrastructure', steps: facilitiesTutorialSteps },
+  calendar: { route: '/dashboard/calendar', steps: calendarTutorialSteps },
+  'team-ranking': { route: '/dashboard/team-ranking', steps: teamRankingTutorialSteps },
+  statistics: { route: '/dashboard/statistics', steps: statisticsTutorialSteps },
+  transfers: { route: '/dashboard/transfers', steps: transfersTutorialSteps },
+  finance: { route: '/dashboard/finance', steps: financeTutorialSteps },
+  menu: { route: '/dashboard/overview', steps: menuTutorialSteps },
+}
 
 type ManualLink = {
   label: string
@@ -3138,6 +3174,26 @@ function getExpandedDetailExplanation(section: ManualSection, detail: string): s
 export default function ManualPage(): JSX.Element {
   const { t, i18n } = useTranslation('manual')
   const location = useLocation()
+  const navigate = useNavigate()
+  const [startingTutorial, setStartingTutorial] = useState(false)
+  const [tutorialStartFailed, setTutorialStartFailed] = useState(false)
+  async function launchManualTutorial(key: TutorialKey): Promise<void> {
+    if (startingTutorial) return
+    const lesson = coreManualTutorials[key] ?? advancedTutorialModules.find(module => module.key === key)
+    if (!lesson?.steps[0]) return
+    setStartingTutorial(true)
+    setTutorialStartFailed(false)
+    try {
+      const saved = await saveTutorialProgress(key, 'started', lesson.steps[0].key)
+      if (!saved) { setTutorialStartFailed(true); return }
+      window.sessionStorage.removeItem('ppm:auto-start-tutorial')
+      window.sessionStorage.removeItem('ppm:manual-tutorial-chain')
+      if (key === 'overview') window.sessionStorage.setItem('ppm:manual-tutorial-chain', '1')
+      if (key === 'menu') window.sessionStorage.setItem('ppm:auto-start-tutorial', key)
+      navigate(lesson.route)
+    } catch { setTutorialStartFailed(true) }
+    finally { setStartingTutorial(false) }
+  }
   const revisionLanguage = normalizeManualRevisionLanguage(i18n.resolvedLanguage ?? i18n.language)
   const englishRevision = revisionLanguage === 'en'
   // Release candidate: complete translations in every supported language.
@@ -3478,6 +3534,17 @@ export default function ManualPage(): JSX.Element {
                       </>
                     )}
 
+                    {import.meta.env.DEV && manualTutorialBySection[section.id] ? (
+                      <div className="mt-5 print:hidden">
+                        <button type="button" disabled={startingTutorial}
+                          data-manual-tutorial={manualTutorialBySection[section.id]}
+                          onClick={() => void launchManualTutorial(manualTutorialBySection[section.id]!)}
+                          className="rounded-md border border-yellow-500 bg-yellow-50 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-yellow-100 disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                          {t(startingTutorial ? 'help:tutorialControl.starting' : 'help:tutorialControl.startRestart')}
+                        </button>
+                        {tutorialStartFailed ? <p role="alert" className="mt-2 text-sm text-red-700">{t('help:tutorialControl.startRestart')}</p> : null}
+                      </div>
+                    ) : null}
                     {section.relatedLinks && section.relatedLinks.length > 0 ? (
                       <div className="mt-5 flex flex-wrap gap-2">
                         {section.relatedLinks.map(link => (
