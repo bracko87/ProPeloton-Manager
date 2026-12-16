@@ -74,7 +74,7 @@ try {
     # Keep database credentials out of the GitHub transfer process.
     $env:PGPASSWORD = $null
     $toc = & pg_restore --list $archive 2> (Join-Path $temp 'toc.err')
-    if ($LASTEXITCODE -ne 0 -or ($toc | Where-Object { $_ -match '^\d+;.* (TABLE DATA|MATERIALIZED VIEW DATA|SEQUENCE SET|BLOB|BLOBS|SUBSCRIPTION|USER MAPPING) ' })) {
+    if ($LASTEXITCODE -ne 0 -or ($toc | Where-Object { $_ -cmatch '^\d+;\s+\d+\s+\d+\s+(TABLE DATA|MATERIALIZED VIEW DATA|SEQUENCE SET|BLOB|BLOBS|BLOB DATA|BLOB COMMENTS|BLOB METADATA|LARGE OBJECT|LARGE OBJECT DATA|SUBSCRIPTION|SUBSCRIPTION TABLE|USER MAPPING)\s' })) {
         throw 'Archive contains unexpected data/connection entries or invalid archive format.'
     }
     $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
