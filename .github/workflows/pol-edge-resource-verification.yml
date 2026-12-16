@@ -1,0 +1,24 @@
+name: POL self-hosted Edge resource limits (no deployment)
+on:
+  push:
+    branches: ['test/pol-feedback-combined-20261215']
+    paths:
+      - 'scripts/verify-pol-edge-runtime.mjs'
+      - '.github/workflows/pol-edge-resource-verification.yml'
+permissions:
+  contents: read
+jobs:
+  edge-resource:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Synthetic races in self-hosted Supabase Edge Runtime
+        run: node scripts/verify-pol-edge-runtime.mjs

@@ -654,7 +654,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           {mainContent}
         </main>
 
-        <Footer />
+        <Footer persistent />
       </div>
 
       <WelcomePremiumTrial />

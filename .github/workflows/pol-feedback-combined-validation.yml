@@ -1,0 +1,92 @@
+name: POL feedback combined validation (no deployment)
+on:
+  push:
+    branches: ['test/pol-feedback-combined-20261215']
+permissions:
+  contents: read
+concurrency:
+  group: pol-feedback-combined
+  cancel-in-progress: true
+jobs:
+  lane-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Execute each exact pinned and corrected race engine offline
+        run: node --expose-gc scripts/verify-pol-point-crossing-lanes.mjs
+      - name: Existing pilot and selector tests
+        if: always()
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/runSelectedRaceEngineV1.test.ts src/universal-race-engine/mountainEngineLaneV1.test.ts src/universal-race-engine/mountainOpeningBreakawayV1.test.ts src/universal-race-engine/breakawayFullPilotRealRoster.test.ts --reporter=dot
+  worker-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Verify all immutable worker source pins and routing
+        run: |
+          node scripts/verify-pinned-replay-cpu-fork.mjs
+          node scripts/verify-summit-worker-pins.mjs
+          node scripts/verify-mountain-pilot-worker-routing.mjs
+      - name: Compile all three worker entrypoints without deployment
+        if: always()
+        run: |
+          for slug in universal-race-stage-runner universal-race-stage-pass2-resume universal-race-stage-safe-resume; do
+            npx esbuild supabase/functions/$slug/index.ts --bundle --platform=neutral --format=esm --external:'https://*' --external:'npm:*' --external:'jsr:*' --outfile=/tmp/$slug.mjs
+          done
+      - name: Execute actual safe-resume checkpoint steps using mock RPC persistence
+        if: always()
+        run: node --max-old-space-size=4096 --expose-gc scripts/verify-pol-safe-resume-runtime.mjs
+      - name: Production build only
+        if: always()
+        run: npm run build
+  compare-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Compare legacy test failures against unchanged baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          candidate=$(git rev-parse HEAD)
+          baseline=40ca4370b570896c79c5eb2b5fc8505c34de1cc2
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=json --outputFile=/tmp/pol-candidate.json --pool=threads || true
+          git checkout --detach "$baseline"
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=json --outputFile=/tmp/pol-baseline.json --pool=threads || true
+          git checkout --detach "$candidate"
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'
+          const read = path => {
+            const report = JSON.parse(fs.readFileSync(path, 'utf8'))
+            const failed = report.testResults.flatMap(file => file.assertionResults || []).filter(t => t.status === 'failed').map(t => t.fullName)
+            return { total: report.numTotalTests, passed: report.numPassedTests, failed: report.numFailedTests, names: failed.sort() }
+          }
+          const base = read('/tmp/pol-baseline.json')
+          const next = read('/tmp/pol-candidate.json')
+          const introduced = next.names.filter(name => !base.names.includes(name))
+          const resolved = base.names.filter(name => !next.names.includes(name))
+          console.log(JSON.stringify({ baseline: base, candidate: next, introduced, resolved }, null, 2))
+          if (!base.total || !next.total || introduced.length || next.total < base.total) process.exitCode = 1
+          JS

@@ -29,6 +29,14 @@ import {
   saveTutorialProgress,
 } from "../../lib/tutorialProgress";
 import { supabase } from "../../lib/supabase";
+import { getRaceSupplies, purchaseRaceSupplies } from "./equipment/equipmentApi";
+import { makeIdempotencyKey } from "./equipment/equipmentFormatters";
+import {
+  STAGE_STOCK_KEYS,
+  getStageStockShortages,
+  purchaseMissingStageSupplies,
+  type StageStockNeeds,
+} from "./race-preparation/stageStockFastPurchase";
 import { getRiderImageUrl } from "../../features/squad/utils/rider-ui";
 import RaceDetailPage, {
   StageProfileChart,
@@ -7228,6 +7236,16 @@ function StagePlansTab({
   const [stageSupplyRefreshing, setStageSupplyRefreshing] = useState(false);
   const [stageSupplyRefreshError, setStageSupplyRefreshError] =
     useState<string | null>(null);
+  const [fastPurchasing, setFastPurchasing] = useState(false);
+  const [fastPurchaseMessage, setFastPurchaseMessage] = useState<string | null>(null);
+  const [fastPurchaseError, setFastPurchaseError] = useState<string | null>(null);
+  const fastPurchaseInFlightRef = useRef(false);
+  const fastPurchaseScopeRef = useRef("");
+  const fastPurchaseMountedRef = useRef(true);
+  useEffect(() => {
+    fastPurchaseMountedRef.current = true;
+    return () => { fastPurchaseMountedRef.current = false; };
+  }, []);
   const stageSupplyRequestIdRef = React.useRef(0);
   const stageSupplyAutoRefreshAtRef = React.useRef(0);
   const [stageDraftsByStageKey, setStageDraftsByStageKey] = useState<
@@ -7453,6 +7471,19 @@ function StagePlansTab({
     stagePlanControlsReadOnly ||
     savingStagePlan;
 
+  const fastPurchaseNeeds = getStageSupplyNeeds(
+    selectedRiders,
+    getStageTeamSupplyPlan({ riders: selectedRiders, suppliesByRider: selectedDraft.suppliesByRider, stage: selectedStage }),
+    selectedStage,
+  );
+  const fastPurchaseDisabled = stageSaveDisabled || suppliesDisabledForTT ||
+    !selectedStageSupplyId || !selectedStageSupplyTeamId || Boolean(stageSupplyRefreshError);
+  const fastPurchaseScope = JSON.stringify([
+    selectedStageSupplyId, selectedStageSupplyTeamId, fastPurchaseDisabled,
+    ...STAGE_STOCK_KEYS.map(key => fastPurchaseNeeds[key]),
+  ]);
+  fastPurchaseScopeRef.current = fastPurchaseScope;
+
 const refreshStageSupplyAvailability = React.useCallback(
   async (
     { showStatus = false }: { showStatus?: boolean } = {},
@@ -7518,6 +7549,61 @@ const refreshStageSupplyAvailability = React.useCallback(
   },
   [selectedStageSupplyId, selectedStageSupplyTeamId, supplyOptions],
 );
+
+  const latestStockRefreshRef = useRef(refreshStageSupplyAvailability);
+  latestStockRefreshRef.current = refreshStageSupplyAvailability;
+
+  async function handleFastPurchaseStageStock(): Promise<void> {
+    if (fastPurchaseDisabled || stageSupplyRefreshing || fastPurchaseInFlightRef.current) return;
+    const needs: StageStockNeeds = fastPurchaseNeeds;
+    const displayedStock = stageSupplyOptions;
+    if (STAGE_STOCK_KEYS.every(key => getStageStockShortages(needs, displayedStock)[key] === 0)) return;
+
+    fastPurchaseInFlightRef.current = true;
+    setFastPurchasing(true);
+    setFastPurchaseMessage(null);
+    setFastPurchaseError(null);
+    const scope = fastPurchaseScope;
+    const teamId = selectedStageSupplyTeamId;
+    const stageId = selectedStageSupplyId;
+    try {
+      const result = await purchaseMissingStageSupplies({
+        teamId, needs, displayedStock,
+        loadCatalog: () => getRaceSupplies(teamId),
+        loadAvailability: async () => {
+          const { data, error } = await supabase.rpc("get_race_stage_supply_availability_v1", {
+            p_stage_id: stageId, p_team_id: teamId,
+          });
+          if (error) throw error;
+          return toArray<JsonRecord>(data).map(row => ({
+            supply_key: String(row.supply_key ?? ""),
+            quantity_available: row.quantity_available == null ? NaN : Number(row.quantity_available),
+          }));
+        },
+        purchase: purchaseRaceSupplies,
+        makeIdempotencyKey: () => makeIdempotencyKey("stage_stock_fast_purchase"),
+        isCurrent: () => fastPurchaseMountedRef.current && fastPurchaseScopeRef.current === scope,
+      });
+      if (!fastPurchaseMountedRef.current) return;
+      const count = result.purchased.reduce((sum, item) => sum + item.quantity, 0);
+      const cost = result.purchased.reduce((sum, item) => sum + item.cost, 0);
+      if (count > 0) setFastPurchaseMessage(racePrepText("screen.fastPurchaseDone", { count, cost: formatMoney(cost) }));
+      if (result.error) {
+        setFastPurchaseError(racePrepText(result.error === "changed" ? "screen.fastPurchaseChanged" : "screen.fastPurchaseFailed"));
+      } else if (count === 0) {
+        setFastPurchaseMessage(racePrepText("screen.fastPurchaseNoNeed"));
+      }
+    } finally {
+      // Only refresh the current stock view. Never save, reload, navigate, or
+      // mutate the Stage Plan draft or any rider assignment.
+      try {
+        if (fastPurchaseMountedRef.current) await latestStockRefreshRef.current({ showStatus: true });
+      } finally {
+        fastPurchaseInFlightRef.current = false;
+        if (fastPurchaseMountedRef.current) setFastPurchasing(false);
+      }
+    }
+  }
 
 useEffect(() => {
   void refreshStageSupplyAvailability();
@@ -8767,6 +8853,11 @@ useEffect(() => {
           }
           stockRefreshing={stageSupplyRefreshing}
           stockRefreshError={stageSupplyRefreshError}
+          onFastPurchase={() => void handleFastPurchaseStageStock()}
+          fastPurchaseDisabled={fastPurchaseDisabled}
+          fastPurchasing={fastPurchasing}
+          fastPurchaseMessage={fastPurchaseMessage}
+          fastPurchaseError={fastPurchaseError}
         />
 
         <StageFinalCalculationCard
@@ -11525,6 +11616,11 @@ function StageRaceSuppliesCard({
   onRefreshStock,
   stockRefreshing,
   stockRefreshError,
+  onFastPurchase,
+  fastPurchaseDisabled,
+  fastPurchasing,
+  fastPurchaseMessage,
+  fastPurchaseError,
 }: {
   stage: JsonRecord | null;
   riders: JsonRecord[];
@@ -11538,6 +11634,11 @@ function StageRaceSuppliesCard({
   onRefreshStock: () => void;
   stockRefreshing: boolean;
   stockRefreshError: string | null;
+  onFastPurchase: () => void;
+  fastPurchaseDisabled: boolean;
+  fastPurchasing: boolean;
+  fastPurchaseMessage: string | null;
+  fastPurchaseError: string | null;
 }) {
   const teamPlan = getStageTeamSupplyPlan({ riders, suppliesByRider, stage });
   const needs = getStageSupplyNeeds(riders, teamPlan, stage);
@@ -11567,6 +11668,8 @@ function StageRaceSuppliesCard({
     : needs;
   const rainJacketsMissing =
     !suppliesDisabledForTT && displayNeeds.rain_jackets > rainAvailable;
+  const stockShortages = getStageStockShortages(displayNeeds, supplyOptions);
+  const totalStockMissing = STAGE_STOCK_KEYS.reduce((sum, key) => sum + stockShortages[key], 0);
 
   function updatePlan(patch: Partial<StageTeamSupplyPlan>) {
     onApplyTeamPlan({
@@ -11872,7 +11975,7 @@ function StageRaceSuppliesCard({
   <button
     type="button"
     onClick={onRefreshStock}
-    disabled={stockRefreshing}
+    disabled={stockRefreshing || fastPurchasing}
     className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm hover:bg-slate-50 disabled:cursor-wait disabled:opacity-60"
   >
     {stockRefreshing ? "Refreshing…" : "Refresh stock"}
@@ -11926,6 +12029,24 @@ function StageRaceSuppliesCard({
             durabilityText="25 stage uses per jacket"
           />
         </div>
+        {!suppliesDisabledForTT ? (
+          <div className="mt-4 border-t border-slate-200 pt-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onFastPurchase}
+                disabled={fastPurchaseDisabled || stockRefreshing || fastPurchasing || totalStockMissing === 0}
+                className="rounded-lg bg-yellow-400 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-yellow-300 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+                data-stage-stock-fast-purchase
+              >
+                {fastPurchasing ? racePrepText("screen.fastPurchaseBusy") : racePrepText("screen.fastPurchaseButton", { count: totalStockMissing })}
+              </button>
+              <p className="text-xs text-slate-600">{racePrepText("screen.fastPurchaseHelp")}</p>
+            </div>
+            {fastPurchaseMessage ? <p role="status" className="mt-2 text-sm text-emerald-700">{fastPurchaseMessage}</p> : null}
+            {fastPurchaseError ? <p role="alert" className="mt-2 text-sm text-red-700">{fastPurchaseError}</p> : null}
+          </div>
+        ) : null}
       </div>
 
       <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-3 py-2 text-sm text-blue-800">

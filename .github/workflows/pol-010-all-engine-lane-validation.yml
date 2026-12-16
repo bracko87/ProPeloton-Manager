@@ -1,0 +1,56 @@
+name: POL-010 all engine lane validation
+on:
+  push:
+    branches: ['fix/pol-kom-all-engine-lanes']
+permissions:
+  contents: read
+concurrency:
+  group: pol-010-all-lanes
+  cancel-in-progress: true
+jobs:
+  lane-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Execute each exact pinned and corrected race engine offline
+        run: node --expose-gc scripts/verify-pol-point-crossing-lanes.mjs
+      - name: Existing pilot and selector tests
+        if: always()
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/runSelectedRaceEngineV1.test.ts src/universal-race-engine/mountainEngineLaneV1.test.ts src/universal-race-engine/mountainOpeningBreakawayV1.test.ts src/universal-race-engine/breakawayFullPilotRealRoster.test.ts --reporter=dot
+  worker-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm ci
+      - name: Verify all immutable worker source pins and routing
+        run: |
+          node scripts/verify-pinned-replay-cpu-fork.mjs
+          node scripts/verify-summit-worker-pins.mjs
+          node scripts/verify-mountain-pilot-worker-routing.mjs
+      - name: Compile all three worker entrypoints without deployment
+        if: always()
+        run: |
+          for slug in universal-race-stage-runner universal-race-stage-pass2-resume universal-race-stage-safe-resume; do
+            npx esbuild supabase/functions/$slug/index.ts --bundle --platform=neutral --format=esm --external:'https://*' --external:'npm:*' --external:'jsr:*' --outfile=/tmp/$slug.mjs
+          done
+      - name: Execute actual safe-resume checkpoint steps using mock RPC persistence
+        if: always()
+        run: node --max-old-space-size=4096 --expose-gc scripts/verify-pol-safe-resume-runtime.mjs
+      - name: Production build only
+        if: always()
+        run: npm run build

@@ -38,6 +38,8 @@ import {
   UNIVERSAL_ROAD_COMMANDS,
   assertUniversalFinishResolutionComplete,
   buildUniversalFinishResolutionFoundation,
+  buildUniversalIntermediatePointPlan,
+  buildUniversalIntermediatePointBattles,
   buildUniversalPostStageUpdateSummary,
   buildTeamTimeTrialSuitabilityRules,
   calculateRoadCommandEffect,
@@ -19161,4 +19163,59 @@ describe('Phase 11G organic race physics and replay continuity', () => {
     expect(violations).toEqual([])
   }, 180_000)
 
+})
+
+/** POL-010: the actual checkpoint crossing order outranks end-of-stage groups. */
+describe('POL-010 physical intermediate crossing order', () => {
+  function runGate(frontCount: number, pointType: 'KOM' | 'INTERMEDIATE_SPRINT' = 'KOM') {
+    const base = createExpandedFieldInput(12)
+    const input: UniversalRaceEngineInput = {
+      ...base,
+      points: base.points.map(point => point.pointId === 'point-kom'
+        ? {...point, pointType, komCategory: pointType === 'KOM' ? point.komCategory : null, pointsScheme: [5, 3, 2, 1], timeBonusSeconds: []}
+        : point),
+      stagePlans: base.stagePlans.map(plan => ({
+        ...plan,
+        riders: plan.riders.map(rider => ({
+          ...rider,
+          commands: {...rider.commands, phase4: pointType === 'KOM' ? 'fight_kom_points' : 'fight_sprint_points'},
+        })),
+      })),
+    }
+    const result = runRaceEngine(input)
+    const front = input.riders.slice(0, frontCount).map(rider => rider.riderId)
+    const rest = input.riders.slice(frontCount).map(rider => rider.riderId)
+    const groups = [
+      ...(front.length ? [{groupCode: 'breakaway', physicalPosition: 'ahead_of_peloton', groupOrder: 1, gapSeconds: 0, riderIds: front}] : []),
+      {groupCode: 'main_peloton', physicalPosition: 'peloton', groupOrder: 2, gapSeconds: front.length ? 157 : 0, riderIds: rest},
+    ] as unknown as ReturnType<NonNullable<Parameters<typeof buildUniversalIntermediatePointPlan>[3]>>
+    const plan = buildUniversalIntermediatePointPlan(input, result.roadCommandResolution, result.roadRaceResolution, () => groups)
+    const battle = buildUniversalIntermediatePointBattles(input, result.riderReadiness, result.roadRaceResolution, plan).battles.find(row => row.pointId === 'point-kom')!
+    return {front, rest, battle}
+  }
+
+  it('awards all four KOM places to five riders still ahead, despite their later catch', () => {
+    const {front, battle} = runGate(5)
+    expect(battle.rankings.filter(row => row.pointsAwarded > 0).every(row => front.includes(row.riderId))).toBe(true)
+    expect(battle.rankings.slice(0, 5).every(row => front.includes(row.riderId))).toBe(true)
+    expect(battle.totalPointsAwarded).toBe(11)
+  })
+
+  it('allows the peloton to contest only the remaining places after two escapees', () => {
+    const {front, rest, battle} = runGate(2)
+    expect(battle.rankings.slice(0, 2).every(row => front.includes(row.riderId))).toBe(true)
+    expect(battle.rankings.slice(2, 4).every(row => rest.includes(row.riderId))).toBe(true)
+    expect(battle.rankings.slice(0, 4).map(row => row.pointsAwarded)).toEqual([5, 3, 2, 1])
+  })
+
+  it('does not prioritize a former escape after it has already been caught', () => {
+    const {battle} = runGate(0)
+    expect(battle.rankings.every(row => row.racePosition === 'main_peloton')).toBe(true)
+    expect(battle.rankings[0].score).toBeGreaterThanOrEqual(battle.rankings[1].score)
+  })
+
+  it('uses the same physical group priority for intermediate sprints', () => {
+    const {front, battle} = runGate(5, 'INTERMEDIATE_SPRINT')
+    expect(battle.rankings.filter(row => row.pointsAwarded > 0).every(row => front.includes(row.riderId))).toBe(true)
+  })
 })

@@ -1,3 +1,4 @@
+import { revisedManualSections } from './manualEnglishRevision'
 import FacebookLink from '../../components/layout/FacebookLink'
 /**
  * Manual.tsx
@@ -28,7 +29,7 @@ type ManualFact = {
   value: string
 }
 
-type ManualSection = {
+export type ManualSection = {
   id: string
   category: string
   title: string
@@ -2902,7 +2903,7 @@ const manualSections: ManualSection[] = [
     ],
   }]
 
-const manualCategories = Array.from(new Set(manualSections.map(section => section.category)))
+
 
 
 function manualCategoryKey(value: string): string {
@@ -2937,7 +2938,7 @@ function localizeManualSection(section: ManualSection, t: any): ManualSection {
   }
 }
 
-const manualSectionById = new Map(manualSections.map(section => [section.id, section]))
+
 
 function getLocalizedSectionGuideParagraphs(
   section: ManualSection,
@@ -3136,6 +3137,10 @@ function getExpandedDetailExplanation(section: ManualSection, detail: string): s
 export default function ManualPage(): JSX.Element {
   const { t, i18n } = useTranslation('manual')
   const location = useLocation()
+  const englishRevision = (i18n.resolvedLanguage ?? i18n.language).split('-')[0] === 'en'
+  const activeManualSections = englishRevision ? revisedManualSections : manualSections
+  const manualCategories = useMemo(() => Array.from(new Set(activeManualSections.map(section => section.category))), [activeManualSections])
+  const manualSectionById = useMemo(() => new Map(activeManualSections.map(section => [section.id, section])), [activeManualSections])
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [openSectionIds, setOpenSectionIds] = useState<Set<string>>(() => new Set())
@@ -3158,14 +3163,14 @@ export default function ManualPage(): JSX.Element {
         block: 'start',
       })
     })
-  }, [location.search])
+  }, [location.search, manualSectionById])
 
   const filteredSections = useMemo(() => {
-    return manualSections
+    return activeManualSections
       .filter(section => category === 'all' || section.category === category)
-      .map(section => localizeManualSection(section, t))
+      .map(section => englishRevision ? section : localizeManualSection(section, t))
       .filter(section => sectionMatchesQuery(section, query))
-  }, [category, query, t, i18n.language])
+  }, [category, query, t, i18n.language, activeManualSections, englishRevision])
 
   const visibleCountLabel = t('ui.visibleCount', { count: filteredSections.length })
 
@@ -3204,25 +3209,28 @@ export default function ManualPage(): JSX.Element {
 
   return (
     <div className="w-full space-y-6">
-      <section className="rounded-xl border border-slate-200 bg-gradient-to-r from-slate-950 to-slate-800 p-6 text-white shadow-sm">
-        <p className="text-xs uppercase tracking-[0.2em] text-yellow-300">{t('ui.eyebrow')}</p>
+      <section className="rounded-xl border border-slate-200 bg-white p-6 text-slate-900 shadow-sm">
+        <p className="text-xs uppercase tracking-[0.2em] text-yellow-700">{t('ui.eyebrow')}</p>
 
         <h1 className="mt-2 text-2xl font-semibold md:text-3xl">
           {t('ui.title')}
         </h1>
+        {import.meta.env.DEV && englishRevision ? (
+          <p data-manual-preview-version="reading-v3" className="mt-2 text-sm font-medium text-slate-600">English manual — full-width reading preview v3</p>
+        ) : null}
 
-        <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-100 md:text-base">
+        <p className="mt-3 max-w-5xl text-sm leading-relaxed text-slate-700 md:text-base">
           {t('ui.description')}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-200">
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
-            {t('ui.sectionCount', { count: manualSections.length })}
+        <div className="mt-4 flex flex-wrap gap-2 text-xs text-slate-700">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
+            {t('ui.sectionCount', { count: activeManualSections.length })}
           </span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
             {t('ui.categoryCount', { count: manualCategories.length })}
           </span>
-          <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1">
+          <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1">
             {t('ui.closedByDefault')}
           </span>
         </div>
@@ -3230,7 +3238,7 @@ export default function ManualPage(): JSX.Element {
         <div className="mt-5 flex flex-wrap gap-3 text-sm">
           <Link
             to="/dashboard/help"
-            className="rounded-md bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md bg-slate-900 px-4 py-2 font-medium text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.backToHelp')}
           </Link>
@@ -3238,7 +3246,7 @@ export default function ManualPage(): JSX.Element {
           <button
             type="button"
             onClick={handlePrint}
-            className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.printPdf')}
           </button>
@@ -3247,11 +3255,11 @@ export default function ManualPage(): JSX.Element {
             href="https://discord.gg/9W6rSSjm"
             target="_blank"
             rel="noreferrer"
-            className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
+            className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400"
           >
             {t('ui.askDiscord')}
           </a>
-          <FacebookLink className="rounded-md border border-white/50 px-4 py-2 font-medium text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white" />
+          <FacebookLink className="rounded-md border border-slate-300 bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-yellow-400" />
         </div>
       </section>
 
@@ -3355,6 +3363,37 @@ export default function ManualPage(): JSX.Element {
 
                 {isOpen ? (
                   <div className="border-t border-slate-100 px-5 py-5">
+                    {englishRevision ? (
+                      <div data-manual-layout="reading" className="w-full min-w-0 space-y-6 py-1">
+                        <p className="text-base leading-7 text-slate-800">{section.overview}</p>
+                        {section.facts && section.facts.length > 0 ? (
+                          <dl className="grid gap-x-8 gap-y-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-4 sm:grid-cols-2">
+                            {section.facts.map(fact => (
+                              <div key={`${section.id}:${fact.label}:${fact.value}`}>
+                                <dt className="text-sm font-medium text-slate-500">{fact.label}</dt>
+                                <dd className="mt-1 text-sm leading-6 text-slate-900">{fact.value}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        ) : null}
+                        {section.details.length > 0 ? (
+                          <div className="space-y-4 text-base leading-7 text-slate-700">
+                            {section.details.map((paragraph, index) => (
+                              <p key={`${section.id}:detail:${index}`}>{paragraph}</p>
+                            ))}
+                          </div>
+                        ) : null}
+                        {section.tips && section.tips.length > 0 ? (
+                          <aside className="border-l-4 border-yellow-400 bg-yellow-50 px-4 py-4">
+                            <h3 className="text-base font-semibold text-slate-900">{t('ui.practicalTips')}</h3>
+                            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700">
+                              {section.tips.map((tip, index) => <li key={`${section.id}:tip:${index}`}>{tip}</li>)}
+                            </ul>
+                          </aside>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <>
                     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.summary')}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-700">
@@ -3380,6 +3419,7 @@ export default function ManualPage(): JSX.Element {
                       </div>
                     ) : null}
 
+                    {!englishRevision ? (
                     <div className="mt-5 rounded-xl border border-blue-100 bg-blue-50 p-4">
                       <h3 className="text-sm font-semibold text-slate-900">{t('ui.detailedExplanation')}</h3>
                       <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700">
@@ -3392,6 +3432,7 @@ export default function ManualPage(): JSX.Element {
                         ))}
                       </div>
                     </div>
+                    ) : null}
 
                     <div className="mt-5 space-y-4 text-sm leading-7 text-slate-700">
                       {section.details.map((paragraph, index) => (
@@ -3403,6 +3444,7 @@ export default function ManualPage(): JSX.Element {
                             {t('ui.rule', { count: index + 1 })}
                           </div>
                           <p className="mt-2 font-semibold text-slate-900">{paragraph}</p>
+                          {!englishRevision ? (
                           <p className="mt-2 text-slate-700">
                             {getLocalizedExpandedDetailExplanation(
                               section,
@@ -3410,6 +3452,7 @@ export default function ManualPage(): JSX.Element {
                               t,
                             )}
                           </p>
+                          ) : null}
                         </div>
                       ))}
                     </div>
@@ -3424,6 +3467,9 @@ export default function ManualPage(): JSX.Element {
                         </ul>
                       </div>
                     ) : null}
+
+                      </>
+                    )}
 
                     {section.relatedLinks && section.relatedLinks.length > 0 ? (
                       <div className="mt-5 flex flex-wrap gap-2">

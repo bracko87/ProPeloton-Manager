@@ -12,7 +12,7 @@ const pass1 = read('universal-race-stage-pass1-resume')
 const pass2 = read('universal-race-stage-pass2-resume')
 const safe = read('universal-race-stage-safe-resume')
 const selector = '7bb8cffa1631077d893f60ae0d10bbde3803b751'
-const clockCommit = '92de26698126e646f6ecc4ae74455bfc831e66c2'
+const clockCommit = 'f86091cd650f33c1cacb8e62eb8953bafd4f9f27'
 for (const [name, code] of [['runner', runner], ['pass2', pass2]]) {
   assert.ok(code.includes(`${selector}/src/universal-race-engine/runSelectedRaceEngineV1.ts`))
   assert.match(code, /runSelectedRaceEngineV1\(input/)
@@ -31,7 +31,7 @@ assert.match(safe, /selectedEngineLaneV1:engineLaneV1/)
 assert.match(safe, /selectedEngineSourceCommit:effectiveSourceCommit/)
 assert.match(safe, /const savedLane=text\(checkpoint.selectedEngineLaneV1\)/)
 assert.match(safe, /const savedEngineSourceCommit=text\(checkpoint.selectedEngineSourceCommit\)/)
-assert.match(safe, /selectedCore=savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
+assert.match(safe, /savedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT\s*\? pointCrossingBaselineCore\s*:\s*savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT/)
 for (const method of [
   'resolveRoadPhase1Opening','resolveRoadPhase2Development',
   'resolveRoadPhase3Decisive','resolveRoadPhase4Finish',
