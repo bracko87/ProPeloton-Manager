@@ -6,7 +6,7 @@ import autoprefixer from 'autoprefixer'
 import tailwindcss from 'tailwindcss'
 
 const args = process.argv.slice(2)
-const isProd = args[0] === '--production'
+const isProd = args[0] === '--production'\nconst offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [
   'about',
   'how-to-play',
@@ -73,7 +73,7 @@ await rimraf('dist')
  */
 const esbuildOpts = {
   color: true,
-  entryPoints: ['src/main.tsx', 'index.html'],
+  entryPoints: offlineTutorialPreview\n    ? { 'offline-tutorial-preview': 'src/offlineTutorialPreview.tsx' }\n    : ['src/main.tsx', 'index.html'],
   outdir: 'dist',
   entryNames: '[name]',
   write: true,
@@ -129,7 +129,7 @@ if (isProd) {
     await ctx.dispose()
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
-  const { hosts, port } = await ctx.serve(devPort === undefined ? {} : { port: devPort })
+  const serveOptions = offlineTutorialPreview\n    ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: '.' }\n    : (devPort === undefined ? {} : { port: devPort })\n  const { hosts, port } = await ctx.serve(serveOptions)
   console.log(`Running on:`)
   hosts.forEach((host) => {
     console.log(`http://${host}:${port}`)
