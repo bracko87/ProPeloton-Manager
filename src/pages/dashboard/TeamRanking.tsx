@@ -1837,9 +1837,6 @@ export default function TeamRankingPage(): JSX.Element {
                   {t('table.country')}
                 </th>
                 <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                  {t('table.points')}
-                </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.victories')}
                 </th>
                 <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -1848,8 +1845,8 @@ export default function TeamRankingPage(): JSX.Element {
                 <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
                   {t('table.races')}
                 </th>
-                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600" title={t('table.tieBreaker2')}>
-                  {t('table.raceReputation')}
+                <th scope="col" className="px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
+                  {t('table.points')}
                 </th>
               </tr>
             </thead>
@@ -1857,7 +1854,7 @@ export default function TeamRankingPage(): JSX.Element {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.loading')}
                   </td>
                 </tr>
@@ -1922,19 +1919,18 @@ export default function TeamRankingPage(): JSX.Element {
                         </button>
                       </td>
 
-                      <td className="px-4 py-3 text-center text-sm text-slate-700">
-                        <CountryFlag countryCode={row.countryCode} />
-                      </td>
-                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
-                        {row.points.toLocaleString(displayLocale)}
+                      <td className="px-4 py-3 text-center align-middle text-sm text-slate-700">
+                        <div className="flex items-center justify-center">
+                          <CountryFlag countryCode={row.countryCode} />
+                        </div>
                       </td>
                       <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.victories ?? 0).toLocaleString(displayLocale) : '—'}</td>
                       <td className="px-4 py-3 text-center text-sm text-slate-700">{teamHonours ? (teamHonours.get(row.id)?.jerseys ?? 0).toLocaleString(displayLocale) : '—'}</td>
                       <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker1')}>
                         {formatTieBreakerNumber(row.completedRaceCount)}
                       </td>
-                      <td className="px-4 py-3 text-center text-sm text-slate-700" title={t('table.tieBreaker2')}>
-                        {formatTieBreakerNumber(row.raceReputationValue)}
+                      <td className="px-4 py-3 text-center text-sm font-semibold text-slate-900">
+                        {row.points.toLocaleString(displayLocale)}
                       </td>
                     </tr>
                   )
@@ -1942,7 +1938,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && !selectedStanding ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.selectStanding')}
                   </td>
                 </tr>
@@ -1950,7 +1946,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && selectedStanding && selectedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={7} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.noTeams')}
                   </td>
                 </tr>
