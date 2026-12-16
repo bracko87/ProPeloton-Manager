@@ -4195,9 +4195,21 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
     ? previewRegistrationSchedule(stages,today,entry?.applications_status==='open',
         entry?.applications_open_season_number && entry?.applications_open_month_number && entry?.applications_open_day_number
           ? [1999+Number(entry.applications_open_season_number),String(entry.applications_open_month_number).padStart(2,'0'),String(entry.applications_open_day_number).padStart(2,'0')].join('-') : null) : null
+  function dayStart(season?: number | null, month?: number | null, day?: number | null, fallback?: string | null) {
+    const date = season && month && day
+      ? [1999 + Number(season), String(month).padStart(2,'0'), String(day).padStart(2,'0')].join('-')
+      : fallback?.slice(0,10)
+    return date ? parseRegistrationGameTime(date+'T00:00:00') : null
+  }
   const bottomRowItems = [
     {
       label: t('summary.applicationsOpen'),
+      at: dayStart(
+        race?.applications_open_season_number ?? entry?.applications_open_season_number,
+        race?.applications_open_month_number ?? entry?.applications_open_month_number,
+        race?.applications_open_day_number ?? entry?.applications_open_day_number,
+        race?.applications_open_game_date ?? entry?.applications_open_game_date
+      ),
       value: withGameTime(formatSeasonChipDate(
         race?.applications_open_season_number ?? entry?.applications_open_season_number,
         race?.applications_open_month_number ?? entry?.applications_open_month_number,
@@ -4210,6 +4222,12 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
     },
     {
       label: t('summary.applicationsClose'),
+      at: dayStart(
+        race?.applications_close_season_number ?? entry?.applications_close_season_number,
+        race?.applications_close_month_number ?? entry?.applications_close_month_number,
+        race?.applications_close_day_number ?? entry?.applications_close_day_number,
+        race?.applications_close_game_date ?? entry?.applications_close_game_date
+      ),
       value: withGameTime(formatSeasonChipDate(
         race?.applications_close_season_number ?? entry?.applications_close_season_number,
         race?.applications_close_month_number ?? entry?.applications_close_month_number,
@@ -4222,6 +4240,11 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
     },
     {
       label: t('summary.teamListAnnouncement'),
+      at: dayStart(
+        race?.team_list_announcement_season_number ?? entry?.team_list_announcement_season_number,
+        race?.team_list_announcement_month_number ?? entry?.team_list_announcement_month_number,
+        race?.team_list_announcement_day_number ?? entry?.team_list_announcement_day_number
+      ),
       value: withGameTime(formatGameDateFromParts(
         race?.team_list_announcement_season_number ??
           entry?.team_list_announcement_season_number,
@@ -4232,6 +4255,11 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
     },
     {
       label: t('summary.riderSubmissionDeadline'),
+      at: parseRegistrationGameTime(entry?.rider_submission_deadline_game_at ?? race?.rider_submission_deadline_game_at) ?? dayStart(
+        race?.rider_submission_deadline_season_number ?? entry?.rider_submission_deadline_season_number,
+        race?.rider_submission_deadline_month_number ?? entry?.rider_submission_deadline_month_number,
+        race?.rider_submission_deadline_day_number ?? entry?.rider_submission_deadline_day_number
+      ),
       value: withGameTime(formatGameDateFromParts(
         race?.rider_submission_deadline_season_number ??
           entry?.rider_submission_deadline_season_number,
@@ -4254,23 +4282,21 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
   })
   const first = starts.find(s => Number(s.number) === 1)
   const steps = schedule ? [
-    {label:labels.opens, value:time(schedule.application_open_game_at)},
-    ...(schedule.preliminary_game_at ? [{label:labels.preliminary,value:time(schedule.preliminary_game_at)}] : []),
-    {label:labels.closes,value:time(schedule.application_close_game_at)},
-    {label:labels.final,value:time(schedule.final_team_list_game_at)},
-    {label:labels.preparation,value:labels.uponAcceptance},
-    {label:labels.lock,value:time(schedule.rider_lock_game_at)},
-    {label:labels.start,value:time(schedule.stage1_start_game_at)}
+    {label:labels.opens, at:parseRegistrationGameTime(schedule.application_open_game_at),value:time(schedule.application_open_game_at)},
+    ...(schedule.preliminary_game_at ? [{label:labels.preliminary,at:parseRegistrationGameTime(schedule.preliminary_game_at),value:time(schedule.preliminary_game_at)}] : []),
+    {label:labels.closes,at:parseRegistrationGameTime(schedule.application_close_game_at),value:time(schedule.application_close_game_at)},
+    {label:labels.final,at:parseRegistrationGameTime(schedule.final_team_list_game_at),value:time(schedule.final_team_list_game_at)},
+    {label:labels.preparation,at:parseRegistrationGameTime(schedule.final_team_list_game_at),value:labels.uponAcceptance},
+    {label:labels.lock,at:parseRegistrationGameTime(schedule.rider_lock_game_at),value:time(schedule.rider_lock_game_at)},
+    {label:labels.start,at:parseRegistrationGameTime(schedule.stage1_start_game_at),value:time(schedule.stage1_start_game_at)}
   ] : [
     ...(restricted ? bottomRowItems.slice(2) : bottomRowItems),
-    {label:labels.start,value:first ? time(new Date(first.at).toISOString()) : formatSeasonChipDate(null,null,null,race.start_date)}
+    {label:labels.start,at:first?.at ?? null,value:first ? time(new Date(first.at).toISOString()) : formatSeasonChipDate(null,null,null,race.start_date)}
   ].filter(item => item.value && item.value !== '—')
   if (!steps.length) return null
-  const checkpoints = schedule ? [schedule.application_open_game_at,schedule.preliminary_game_at,
-    schedule.application_close_game_at,schedule.final_team_list_game_at,schedule.final_team_list_game_at,
-    schedule.rider_lock_game_at,schedule.stage1_start_game_at].filter(Boolean).map(parseRegistrationGameTime) : []
   const clockNow = now ?? (today ? parseRegistrationGameTime(today.slice(0,10)+'T00:00:00') : null)
-  const active = clockNow === null ? -1 : checkpoints.reduce<number>((last,at,index)=> at !== null && at <= clockNow ? index : last,-1)
+  const reached = (at: number | null) => at !== null && clockNow !== null && clockNow >= at
+  const active = steps.reduce((last,step,index)=>reached(step.at) ? index : last,-1)
   const lang = (i18n.resolvedLanguage ?? i18n.language).split('-')[0]
   const tactics = ({de:'Taktikschluss',fr:'Clôture des tactiques',es:'Cierre de tácticas',it:'Blocco tattiche',hr:'Zaključavanje taktike',sr:'Zaključavanje taktike',ru:'Блокировка тактики'} as Record<string,string>)[lang] ?? 'Tactics lock'
   return (
@@ -4285,18 +4311,23 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
       </div>
       <ol className="grid grid-cols-1 gap-px border-t border-slate-100 bg-slate-100 sm:grid-cols-2 lg:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
         {steps.map((step,i)=>(
-          <li key={i} className="flex min-w-0 items-center gap-2 bg-white px-3 py-3" aria-current={active===i?'step':undefined}>
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${active===i?'border-yellow-400 bg-yellow-50 text-slate-900':active>i?'border-emerald-200 text-emerald-700':'border-slate-200 text-slate-600'}`}>{i+1}</span>
+          <li key={i} className={`flex min-w-0 items-center gap-2 px-3 py-3 ${reached(step.at) ? 'bg-yellow-50' : 'bg-white'}`} aria-current={active===i?'step':undefined}>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${reached(step.at)?'border-yellow-400 bg-yellow-300 text-slate-950':'border-slate-200 text-slate-600'}`}>{reached(step.at) ? '✓' : i+1}</span>
             <div className="min-w-0 text-xs leading-5">
               <div className="font-medium text-slate-800">{step.label}</div>
-              <div className="tabular-nums text-slate-500">{step.value}</div>
+              <div className="font-bold tabular-nums text-slate-900">{step.value}</div>
             </div>
           </li>
         ))}
       </ol>
       {!restricted && starts.length>0 && <div className="flex gap-5 overflow-x-auto whitespace-nowrap border-t border-slate-100 px-4 py-3 text-xs text-slate-600">
         <span className="font-medium">{tactics}</span>
-        {starts.map(s=><span key={s.number}>{t('stage.stageNumber', { stage: s.number })} · {time(new Date(s.at-10800000).toISOString())}</span>)}
+        {starts.map(s=>{
+          const lock = s.at - 3 * 3600000
+          return <span key={s.number} className={reached(lock) ? 'rounded bg-yellow-100 px-2 text-slate-900' : ''}>
+            {reached(lock) && '✓ '}{t('stage.stageNumber', { stage: s.number })} · <strong className="font-bold tabular-nums">{time(new Date(lock).toISOString())}</strong>
+          </span>
+        })}
       </div>}
       {!restricted && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) && (
         <p className="px-4 pb-3 pt-1 text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
@@ -19979,14 +20010,14 @@ export default function RaceDetailPage({
   const cancellationTimeline = readRegistrationTimelineV2(entry?.metadata)
   const isRegistrationV2 = Boolean(cancellationTimeline)
   const [registrationClock, setRegistrationClock] = useState<{ raceId: string; gameAt: number } | null>(null)
-  // Only marked races need an exact clock for the cancellation control. The
+  // Share one game clock between the timeline and the v2 cancellation control. The
   // database remains authoritative if a click arrives between refreshes.
   useEffect(() => {
-    if (!isRegistrationV2 || !raceId) return
+    if (!raceId) return
     let disposed = false
     let inFlight = false
     async function refreshRegistrationClock() {
-      if (inFlight) return
+      if (inFlight || document.hidden) return
       inFlight = true
       try {
         const { data, error } = await raceDetailReadRpc('get_current_game_timestamp')
@@ -20000,8 +20031,13 @@ export default function RaceDetailPage({
     }
     void refreshRegistrationClock()
     const timer = window.setInterval(refreshRegistrationClock, 15000)
-    return () => { disposed = true; window.clearInterval(timer) }
-  }, [raceId, isRegistrationV2])
+    document.addEventListener('visibilitychange', refreshRegistrationClock)
+    return () => {
+      disposed = true
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refreshRegistrationClock)
+    }
+  }, [raceId])
   const cancellationStatus = effectiveTeamEntryStatus?.toLowerCase() ?? ''
   const cancellationNow = registrationClock && registrationClock.raceId === raceId ? registrationClock.gameAt : null
   const cancellationDeadline = parseRegistrationGameTime(
