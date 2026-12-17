@@ -4436,7 +4436,76 @@ function normalizeRaceRewardsTotalsPayload(
   }
 }
 
+type PositionReward = { kind: string; pos: number; prize: number; points: number }
+const rewardLabels: Record<string, string[]> = {
+  "en": [
+    "Rewards by position",
+    "Race finish",
+    "Per stage",
+    "GC leader after each stage",
+    "International points",
+    "Rider and team each earn the points shown. Jersey points are scored separately."
+  ],
+  "de": [
+    "Prämien nach Platzierung",
+    "Zieleinlauf",
+    "Pro Etappe",
+    "Gesamtführender nach jeder Etappe",
+    "Internationale Punkte",
+    "Fahrer und Team erhalten jeweils die angezeigten Punkte. Trikotpunkte zählen separat."
+  ],
+  "sr": [
+    "Nagrade po plasmanu",
+    "Cilj trke",
+    "Po etapi",
+    "Lider posle svake etape",
+    "Međunarodni bodovi",
+    "Vozač i tim dobijaju po prikazani broj bodova. Bodovi za majice se računaju posebno."
+  ],
+  "hr": [
+    "Nagrade po plasmanu",
+    "Cilj utrke",
+    "Po etapi",
+    "Vodeći nakon svake etape",
+    "Međunarodni bodovi",
+    "Vozač i tim dobivaju prikazani broj bodova. Bodovi za majice računaju se zasebno."
+  ],
+  "es": [
+    "Premios por puesto",
+    "Llegada",
+    "Por etapa",
+    "Líder de la general tras cada etapa",
+    "Puntos internacionales",
+    "El ciclista y el equipo reciben cada uno los puntos indicados. Los puntos de los maillots se cuentan aparte."
+  ],
+  "it": [
+    "Premi per posizione",
+    "Arrivo",
+    "Per tappa",
+    "Leader della generale dopo ogni tappa",
+    "Punti internazionali",
+    "Il corridore e la squadra ricevono ciascuno i punti indicati. I punti per le maglie si contano a parte."
+  ],
+  "fr": [
+    "Récompenses par place",
+    "Arrivée",
+    "Par étape",
+    "Leader du général après chaque étape",
+    "Points internationaux",
+    "Le coureur et son équipe reçoivent chacun les points indiqués. Les points des maillots sont comptés séparément."
+  ],
+  "ru": [
+    "Награды по местам",
+    "Финиш гонки",
+    "За этап",
+    "Лидер общего зачёта после каждого этапа",
+    "Международные очки",
+    "Гонщик и команда получают по указанному числу очков. Очки за майки учитываются отдельно."
+  ]
+}
+
 type RaceRewardTotalsView =
+  | 'schedule'
   | 'prize_team'
   | 'ranking_team'
   | 'ranking_rider'
@@ -4448,11 +4517,12 @@ function RaceRewardsTotalsPanel({
   raceId: string
   viewerTeamId?: string | null
 }) {
-  const { t } = useTranslation('raceDetail')
+  const { t, i18n } = useTranslation('raceDetail')
   const [payload, setPayload] = useState<RaceRewardsTotalsPayload | null>(null)
   const [loading, setLoading] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const [view, setView] = useState<RaceRewardTotalsView>('prize_team')
+  const [view, setView] = useState<RaceRewardTotalsView>('schedule')
+  const [schedule, setSchedule] = useState<PositionReward[]>([])
 
   useEffect(() => {
     let cancelled = false
@@ -4472,6 +4542,9 @@ function RaceRewardsTotalsPanel({
         setPayload(null)
         setErrorMessage(error.message)
       } else {
+        const rows = Array.isArray(data?.position_rewards) ? data.position_rewards : []
+        setSchedule(rows)
+        setView(rows.length ? 'schedule' : 'prize_team')
         setPayload(normalizeRaceRewardsTotalsPayload(data))
       }
 
@@ -4497,6 +4570,14 @@ function RaceRewardsTotalsPanel({
     return <div className="text-sm text-slate-500">{t('rewards.noData')}</div>
   }
 
+  const [title, finish, stage, leader, international, note] =
+    rewardLabels[(i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]] || rewardLabels.en
+  const groups: Record<string, string> = {
+    oneday_finish: finish, final_gc: t('results.general'), stage_finish: stage, leader_day: leader,
+    final_points: t('results.points'), final_mountain: t('results.mountain'),
+    final_young: t('results.young'), final_team: t('results.teamClassification'),
+    oneday_team: t('results.teamClassification'),
+  }
   const rowClass = (row: ViewerTeamComparableRow) =>
     viewerTeamRowClass(row, viewerTeamId)
 
@@ -4504,7 +4585,7 @@ function RaceRewardsTotalsPanel({
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm text-slate-500">
-          {t('rewards.select')}
+          {view === 'schedule' ? note : t('rewards.select')}
         </div>
 
         <select
@@ -4512,6 +4593,7 @@ function RaceRewardsTotalsPanel({
           onChange={(event) => setView(event.target.value as RaceRewardTotalsView)}
           className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
         >
+          {schedule.length > 0 && <option value="schedule">{title}</option>}
           <option value="prize_team">{t('rewards.prizeByTeam')}</option>
           <option value="ranking_team">{t('rewards.pointsByTeam')}</option>
           <option value="ranking_rider">{t('rewards.pointsByRider')}</option>
@@ -4519,7 +4601,34 @@ function RaceRewardsTotalsPanel({
       </div>
 
       <div className="overflow-hidden rounded-2xl border border-slate-200">
-        {view === 'prize_team' ? (
+        {view === 'schedule' ? (
+          <div className="max-h-96 overflow-auto">
+            <table className="w-full text-sm tabular-nums">
+              <thead className="sticky top-0 bg-slate-50 text-xs uppercase text-slate-600">
+                <tr>
+                  <th className="px-4 py-3 text-left">#</th>
+                  <th className="px-4 py-3 text-right">{t('rewards.prize')}</th>
+                  <th className="px-4 py-3 text-right">{international}</th>
+                </tr>
+              </thead>
+              {Object.entries(groups).map(([kind, label]) => {
+                const rows = schedule.filter(row => row.kind === kind)
+                return rows.length ? (
+                  <tbody key={kind}>
+                    <tr><th scope="rowgroup" colSpan={3} className="bg-slate-100 px-4 py-2 text-left">{label}</th></tr>
+                    {rows.map(row => (
+                      <tr key={row.pos} className="border-t border-slate-100">
+                        <th scope="row" className="px-4 py-2 text-left font-medium">{row.pos}</th>
+                        <td className="px-4 py-2 text-right">{formatCash(row.prize)}</td>
+                        <td className="px-4 py-2 text-right">{row.points}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                ) : null
+              })}
+            </table>
+          </div>
+        ) : view === 'prize_team' ? (
           <table className="w-full text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
               <tr>
