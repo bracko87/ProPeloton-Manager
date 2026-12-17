@@ -4444,7 +4444,7 @@ const rewardLabels: Record<string, string[]> = {
     "Per stage",
     "GC leader after each stage",
     "International points",
-    "Rider and team each earn the points shown. Jersey points are scored separately."
+    "Rider and team each receive the points shown. Final top-three finishes in points, mountains and young rider classifications count separately and can be combined."
   ],
   "de": [
     "Prämien nach Platzierung",
@@ -4452,7 +4452,7 @@ const rewardLabels: Record<string, string[]> = {
     "Pro Etappe",
     "Gesamtführender nach jeder Etappe",
     "Internationale Punkte",
-    "Fahrer und Team erhalten jeweils die angezeigten Punkte. Trikotpunkte zählen separat."
+    "Fahrer und Team erhalten jeweils die angezeigten Punkte. Podestplätze in der Punkte-, Berg- und Nachwuchswertung zählen am Ende der Rundfahrt einzeln und können kombiniert werden."
   ],
   "sr": [
     "Nagrade po plasmanu",
@@ -4460,7 +4460,7 @@ const rewardLabels: Record<string, string[]> = {
     "Po etapi",
     "Lider posle svake etape",
     "Međunarodni bodovi",
-    "Vozač i tim dobijaju po prikazani broj bodova. Bodovi za majice se računaju posebno."
+    "Vozač i tim dobijaju prikazane bodove. Prva tri mesta u konačnom plasmanu po bodovima, na brdima i među mladima boduju se zasebno i sabiraju."
   ],
   "hr": [
     "Nagrade po plasmanu",
@@ -4468,7 +4468,7 @@ const rewardLabels: Record<string, string[]> = {
     "Po etapi",
     "Vodeći nakon svake etape",
     "Međunarodni bodovi",
-    "Vozač i tim dobivaju prikazani broj bodova. Bodovi za majice računaju se zasebno."
+    "Vozač i tim dobivaju prikazane bodove. Prva tri mjesta u konačnom bodovnom, brdskom i poretku mladih boduju se zasebno i zbrajaju."
   ],
   "es": [
     "Premios por puesto",
@@ -4476,7 +4476,7 @@ const rewardLabels: Record<string, string[]> = {
     "Por etapa",
     "Líder de la general tras cada etapa",
     "Puntos internacionales",
-    "El ciclista y el equipo reciben cada uno los puntos indicados. Los puntos de los maillots se cuentan aparte."
+    "El ciclista y el equipo reciben los puntos indicados. Los podios finales de puntos, montaña y jóvenes se acumulan."
   ],
   "it": [
     "Premi per posizione",
@@ -4484,7 +4484,7 @@ const rewardLabels: Record<string, string[]> = {
     "Per tappa",
     "Leader della generale dopo ogni tappa",
     "Punti internazionali",
-    "Il corridore e la squadra ricevono ciascuno i punti indicati. I punti per le maglie si contano a parte."
+    "Corridore e squadra ricevono i punti indicati. I podi finali nelle classifiche a punti, scalatori e giovani si sommano."
   ],
   "fr": [
     "Récompenses par place",
@@ -4492,7 +4492,7 @@ const rewardLabels: Record<string, string[]> = {
     "Par étape",
     "Leader du général après chaque étape",
     "Points internationaux",
-    "Le coureur et son équipe reçoivent chacun les points indiqués. Les points des maillots sont comptés séparément."
+    "Le coureur et son équipe reçoivent chacun les points indiqués. Les podiums finaux des classements par points, de la montagne et des jeunes se cumulent."
   ],
   "ru": [
     "Награды по местам",
@@ -4500,7 +4500,7 @@ const rewardLabels: Record<string, string[]> = {
     "За этап",
     "Лидер общего зачёта после каждого этапа",
     "Международные очки",
-    "Гонщик и команда получают по указанному числу очков. Очки за майки учитываются отдельно."
+    "Гонщик и команда получают по указанному числу очков. Награды за первые три места в итоговом спринтерском, горном и молодёжном зачётах суммируются."
   ]
 }
 
