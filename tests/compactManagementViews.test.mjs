@@ -70,3 +70,15 @@ test('inventory compact view retains existing action guards', () => {
   assert.match(inventory, /disabled=\{!canRunAction\(item\)\}/)
   assert.match(inventory, /openActionModal\('sell',item\)/)
 })
+
+test('personal offer activity is compact by default and appears above market tools and listings', () => {
+  const s = read('src/pages/dashboard/transfers/RiderTransferListPage.tsx')
+  assert.match(s, /useState<ManagementView>\('compact'\)/)
+  const activity = s.indexOf("t('activity.title')")
+  const tools = s.indexOf('{marketTools}', activity)
+  const market = s.indexOf("t('transferList.title')")
+  assert.ok(activity >= 0 && tools > activity && market > tools)
+  assert.ok(s.indexOf('<TransferHistoryPanel', market) > market)
+  const parent = read('src/pages/dashboard/Transfers.tsx')
+  assert.match(parent, /<RiderTransferListPage\s+marketTools=\{marketTools\}/)
+})

@@ -688,6 +688,7 @@ function MarketListRow({
 }
 
 type RiderTransferListPageProps = {
+  marketTools?: React.ReactNode
   clubId: string
   riderLoading: boolean
   gameState: GameStateRow | null
@@ -742,9 +743,10 @@ type RiderTransferListPageProps = {
 export default function RiderTransferListPage(props: RiderTransferListPageProps) {
   const { t } = useTranslation('transfers')
   const { t: tc } = useTranslation('common')
-  const [activityView, setActivityView] = useState<ManagementView>('detailed')
+  const [activityView, setActivityView] = useState<ManagementView>('compact')
 
   const {
+    marketTools,
     clubId,
     riderLoading,
     gameState,
@@ -1418,174 +1420,7 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
 
   return (
     <div className="space-y-4">
-      <div className="rounded-lg border border-gray-100 bg-white p-4 shadow">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
-          <div>
-            <h4 className="font-semibold text-gray-900">{t('transferList.title')}</h4>
-            <div className="mt-1 text-sm text-gray-500">
-              {t('transferList.subtitle')}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
-            <div className="xl:col-span-2">
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
-                {t('common.search')}
-              </label>
-              <input
-                type="text"
-                value={marketSearch}
-                onChange={(e) => setMarketSearch(e.target.value)}
-                placeholder={t('transferList.searchPlaceholder')}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
-              />
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
-                {t('common.role')}
-              </label>
-              <select
-                value={marketRoleFilter}
-                onChange={(e) => setMarketRoleFilter(e.target.value)}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
-              >
-                <option value="all">{t('common.allRoles')}</option>
-                {riderRoleOptions.map((role) => (
-                  <option key={role} value={role}>
-                    {role}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
-                {t('common.sort')}
-              </label>
-              <select
-                value={marketSort}
-                onChange={(e) => setMarketSort(e.target.value as RiderMarketSort)}
-                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
-              >
-                <option value="active">{t('sort.activeFirst')}</option>
-                <option value="scouted">{t('sort.scoutedFirst')}</option>
-                <option value="expires">{t('sort.expiresSoonest')}</option>
-                <option value="overall_desc">{t('sort.overallHighLow')}</option>
-                <option value="overall_asc">{t('sort.overallLowHigh')}</option>
-                <option value="price_desc">{t('sort.priceHighLow')}</option>
-                <option value="price_asc">{t('sort.priceLowHigh')}</option>
-                <option value="name_asc">{t('sort.nameAZ')}</option>
-                <option value="name_desc">{t('sort.nameZA')}</option>
-                <option value="age_asc">{t('sort.ageLowHigh')}</option>
-                <option value="age_desc">{t('sort.ageHighLow')}</option>
-              </select>
-            </div>
-
-            <div className="flex flex-col justify-end gap-2 pb-1">
-              <label className="flex items-center gap-2 text-sm text-gray-700">
-                <input
-                  type="checkbox"
-                  checked={marketOnlyActive}
-                  onChange={(e) => setMarketOnlyActive(e.target.checked)}
-                  className="rounded border-gray-300"
-                />
-                {t('common.onlyMyActive')}
-              </label>
-
-              <label className="flex items-center gap-2 text-sm text-gray-700">
-                <input
-                  type="checkbox"
-                  checked={marketHideOwn}
-                  onChange={(e) => setMarketHideOwn(e.target.checked)}
-                  className="rounded border-gray-300"
-                />
-                {t('common.hideOwn')}
-              </label>
-            </div>
-
-            <div className="flex items-end">
-              <button
-                type="button"
-                onClick={onSaveCurrentSearch}
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-              >
-                {t('common.saveSearch')}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          {riderLoading ? (
-            <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
-              {t('transferList.loading')}
-            </div>
-          ) : paginatedUnifiedMarketRows.length === 0 ? (
-            <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
-              {t('transferList.empty')}
-            </div>
-          ) : (
-            paginatedUnifiedMarketRows.map((item) => (
-              <MarketListRow
-                key={item.key}
-                item={item}
-                gameState={gameState}
-                isSelected={item.listing_id === selectedMarketListingId}
-                onSelect={() => onSelectMarketItem(item)}
-                onQuickAction={() => onQuickActionMarketItem(item)}
-                clubId={clubId}
-              />
-            ))
-          )}
-        </div>
-
-        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs text-gray-500">
-            {t('transferList.showing', {
-              start: marketPageStart,
-              end: marketPageEnd,
-              total: totalMarketRows,
-            })}
-          </div>
-
-          {totalMarketRows > 30 ? (
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={onPrevMarketPage}
-                disabled={marketPage === 1}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                  marketPage === 1
-                    ? 'cursor-not-allowed bg-gray-200 text-gray-500'
-                    : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                {t('common.previous')}
-              </button>
-
-              <div className="px-2 text-sm text-gray-600">
-                {t('common.page', { page: marketPage, pages: marketTotalPages })}
-              </div>
-
-              <button
-                type="button"
-                onClick={onNextMarketPage}
-                disabled={marketPage === marketTotalPages}
-                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
-                  marketPage === marketTotalPages
-                    ? 'cursor-not-allowed bg-gray-200 text-gray-500'
-                    : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
-                }`}
-              >
-                {t('common.next')}
-              </button>
-            </div>
-          ) : null}
-        </div>
-      </div>
-
-      <div className="mt-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">{t('activity.title')}</h3>
@@ -1757,6 +1592,175 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
                 disabled={activityPage === activityTotalPages}
                 className={`rounded-md px-3 py-2 text-sm font-medium transition ${
                   activityPage === activityTotalPages
+                    ? 'cursor-not-allowed bg-gray-200 text-gray-500'
+                    : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                {t('common.next')}
+              </button>
+            </div>
+          ) : null}
+        </div>
+      </div>
+
+      {marketTools}
+
+      <div className="rounded-lg border border-gray-100 bg-white p-4 shadow">
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
+          <div>
+            <h4 className="font-semibold text-gray-900">{t('transferList.title')}</h4>
+            <div className="mt-1 text-sm text-gray-500">
+              {t('transferList.subtitle')}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-6">
+            <div className="xl:col-span-2">
+              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
+                {t('common.search')}
+              </label>
+              <input
+                type="text"
+                value={marketSearch}
+                onChange={(e) => setMarketSearch(e.target.value)}
+                placeholder={t('transferList.searchPlaceholder')}
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
+                {t('common.role')}
+              </label>
+              <select
+                value={marketRoleFilter}
+                onChange={(e) => setMarketRoleFilter(e.target.value)}
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
+              >
+                <option value="all">{t('common.allRoles')}</option>
+                {riderRoleOptions.map((role) => (
+                  <option key={role} value={role}>
+                    {role}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">
+                {t('common.sort')}
+              </label>
+              <select
+                value={marketSort}
+                onChange={(e) => setMarketSort(e.target.value as RiderMarketSort)}
+                className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700"
+              >
+                <option value="active">{t('sort.activeFirst')}</option>
+                <option value="scouted">{t('sort.scoutedFirst')}</option>
+                <option value="expires">{t('sort.expiresSoonest')}</option>
+                <option value="overall_desc">{t('sort.overallHighLow')}</option>
+                <option value="overall_asc">{t('sort.overallLowHigh')}</option>
+                <option value="price_desc">{t('sort.priceHighLow')}</option>
+                <option value="price_asc">{t('sort.priceLowHigh')}</option>
+                <option value="name_asc">{t('sort.nameAZ')}</option>
+                <option value="name_desc">{t('sort.nameZA')}</option>
+                <option value="age_asc">{t('sort.ageLowHigh')}</option>
+                <option value="age_desc">{t('sort.ageHighLow')}</option>
+              </select>
+            </div>
+
+            <div className="flex flex-col justify-end gap-2 pb-1">
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={marketOnlyActive}
+                  onChange={(e) => setMarketOnlyActive(e.target.checked)}
+                  className="rounded border-gray-300"
+                />
+                {t('common.onlyMyActive')}
+              </label>
+
+              <label className="flex items-center gap-2 text-sm text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={marketHideOwn}
+                  onChange={(e) => setMarketHideOwn(e.target.checked)}
+                  className="rounded border-gray-300"
+                />
+                {t('common.hideOwn')}
+              </label>
+            </div>
+
+            <div className="flex items-end">
+              <button
+                type="button"
+                onClick={onSaveCurrentSearch}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              >
+                {t('common.saveSearch')}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 space-y-3">
+          {riderLoading ? (
+            <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
+              {t('transferList.loading')}
+            </div>
+          ) : paginatedUnifiedMarketRows.length === 0 ? (
+            <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
+              {t('transferList.empty')}
+            </div>
+          ) : (
+            paginatedUnifiedMarketRows.map((item) => (
+              <MarketListRow
+                key={item.key}
+                item={item}
+                gameState={gameState}
+                isSelected={item.listing_id === selectedMarketListingId}
+                onSelect={() => onSelectMarketItem(item)}
+                onQuickAction={() => onQuickActionMarketItem(item)}
+                clubId={clubId}
+              />
+            ))
+          )}
+        </div>
+
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="text-xs text-gray-500">
+            {t('transferList.showing', {
+              start: marketPageStart,
+              end: marketPageEnd,
+              total: totalMarketRows,
+            })}
+          </div>
+
+          {totalMarketRows > 30 ? (
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={onPrevMarketPage}
+                disabled={marketPage === 1}
+                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+                  marketPage === 1
+                    ? 'cursor-not-allowed bg-gray-200 text-gray-500'
+                    : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                }`}
+              >
+                {t('common.previous')}
+              </button>
+
+              <div className="px-2 text-sm text-gray-600">
+                {t('common.page', { page: marketPage, pages: marketTotalPages })}
+              </div>
+
+              <button
+                type="button"
+                onClick={onNextMarketPage}
+                disabled={marketPage === marketTotalPages}
+                className={`rounded-md px-3 py-2 text-sm font-medium transition ${
+                  marketPage === marketTotalPages
                     ? 'cursor-not-allowed bg-gray-200 text-gray-500'
                     : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
                 }`}

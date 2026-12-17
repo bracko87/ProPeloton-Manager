@@ -3212,6 +3212,67 @@ export default function TransfersPage() {
     )
   }
 
+  const marketTools = clubId && riderMarketSubTab !== 'shortlist' ? (
+        <TransferIntelligencePanel
+          clubId={clubId}
+          marketType={
+            activeTab === 'staff'
+              ? 'staff'
+              : riderMarketSubTab
+          }
+          currentSearch={marketSearch}
+          currentRole={
+            activeTab === 'staff'
+              ? roleFilter
+              : marketRoleFilter
+          }
+          currentSort={
+            activeTab === 'staff'
+              ? `${sortField}:${sortDirection}`
+              : marketSort
+          }
+          onlyActive={marketOnlyActive}
+          hideOwn={marketHideOwn}
+          saveRequestToken={transferSaveSearchRequestToken}
+          onApplySavedSearch={criteria => {
+            const searchValue =
+              typeof criteria.search === 'string'
+                ? criteria.search
+                : ''
+            const roleValue =
+              typeof criteria.role === 'string'
+                ? criteria.role
+                : 'all'
+            const sortValue =
+              typeof criteria.sort === 'string'
+                ? criteria.sort
+                : 'active'
+
+            setMarketSearch(searchValue)
+            setMarketRoleFilter(roleValue)
+            if (
+              [
+                'active',
+                'expires',
+                'scouted',
+                'overall_desc',
+                'overall_asc',
+                'price_desc',
+                'price_asc',
+                'name_asc',
+                'name_desc',
+                'age_asc',
+                'age_desc',
+              ].includes(sortValue)
+            ) {
+              setMarketSort(sortValue as RiderMarketSort)
+            }
+            setMarketOnlyActive(criteria.only_active !== false)
+            setMarketHideOwn(criteria.hide_own !== false)
+          }}
+        />
+      ) : null
+
   return (
     <div className="w-full">
       <div className="mb-5 flex items-start justify-between gap-4">
@@ -3280,66 +3341,7 @@ export default function TransfersPage() {
         </div>
       </div>
 
-      {clubId && riderMarketSubTab !== 'shortlist' ? (
-        <TransferIntelligencePanel
-          clubId={clubId}
-          marketType={
-            activeTab === 'staff'
-              ? 'staff'
-              : riderMarketSubTab
-          }
-          currentSearch={marketSearch}
-          currentRole={
-            activeTab === 'staff'
-              ? roleFilter
-              : marketRoleFilter
-          }
-          currentSort={
-            activeTab === 'staff'
-              ? `${sortField}:${sortDirection}`
-              : marketSort
-          }
-          onlyActive={marketOnlyActive}
-          hideOwn={marketHideOwn}
-          saveRequestToken={transferSaveSearchRequestToken}
-          onApplySavedSearch={criteria => {
-            const searchValue =
-              typeof criteria.search === 'string'
-                ? criteria.search
-                : ''
-            const roleValue =
-              typeof criteria.role === 'string'
-                ? criteria.role
-                : 'all'
-            const sortValue =
-              typeof criteria.sort === 'string'
-                ? criteria.sort
-                : 'active'
-
-            setMarketSearch(searchValue)
-            setMarketRoleFilter(roleValue)
-            if (
-              [
-                'active',
-                'expires',
-                'scouted',
-                'overall_desc',
-                'overall_asc',
-                'price_desc',
-                'price_asc',
-                'name_asc',
-                'name_desc',
-                'age_asc',
-                'age_desc',
-              ].includes(sortValue)
-            ) {
-              setMarketSort(sortValue as RiderMarketSort)
-            }
-            setMarketOnlyActive(criteria.only_active !== false)
-            setMarketHideOwn(criteria.hide_own !== false)
-          }}
-        />
-      ) : null}
+      {!(activeTab === 'riders' && riderMarketSubTab === 'transfer_list') ? marketTools : null}
 
       {activeTab === 'riders' && riderError ? (
         <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -3387,6 +3389,7 @@ export default function TransfersPage() {
           />
         ) : riderMarketSubTab === 'transfer_list' ? (
           <RiderTransferListPage
+            marketTools={marketTools}
             clubId={clubId}
             riderLoading={riderLoading}
             gameState={gameState}
