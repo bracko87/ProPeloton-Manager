@@ -108,19 +108,19 @@ test('real core next-step handlers join the revised development journey in seque
     assert.deepEqual(result.saved[0],[key,'completed','last-step'])
   }
   const calendar=await exerciseHandler('src/pages/dashboard/CalendarPage.tsx','handleNextCalendarTutorialStep',{
-    calendarTutorialSteps:[{key:'calendar-review'}],tutorialStepIndex:0
+    guideRace:null,calendarTutorialSteps:[{key:'calendar-open-race'}],tutorialStepIndex:0
   })
   assert.equal(calendar.route,'/dashboard/training')
   assert.equal(calendar.pending,'training')
-  assert.deepEqual(calendar.saved,[['calendar','completed','calendar-review']])
+  assert.deepEqual(calendar.saved,[['calendar','completed','calendar-open-race']])
 })
-test('Indonesia Tour guide is complete in every language and uses no practice route',async()=>{
+test('Great Barrier Reef Coast Tour guide is complete in every language and uses no practice route',async()=>{
   const {tourSteps}=await import('../src/lib/indonesiaTour.mjs')
   for(const lang of ['en','de','es','fr','it','hr','sr-Latn','ru']){
     const steps=tourSteps(lang)
     assert.equal(new Set(steps.map(s=>s.key)).size,9)
-    assert.ok(steps.every(s=>s.body && s.title==='Indonesia Tour'))
-    assert.equal(steps.at(-1).key,'calendar-review')
+    assert.ok(steps.every(s=>s.body && s.title==='Great Barrier Reef Coast Tour'))
+    assert.equal(steps.at(-1).key,'race-review')
     if(lang!=='en')assert.notEqual(steps[0].body,tourSteps()[0].body)
   }
   for(const path of ['src/App.tsx','src/pages/dashboard/CalendarPage.tsx','src/offlineTutorialPreview.tsx']){
@@ -148,4 +148,28 @@ test('real advanced bridges lead to Menu; Menu stops the chain',async()=>{
   assert.equal(menu.route,'')
   assert.equal(menu.pending,null)
   assert.deepEqual(menu.saved[0],['menu','completed','menu-finished'])
+})
+
+test('December guide waits for the race link and leads from detail to Training',async()=>{
+  const calendar='src/pages/dashboard/CalendarPage.tsx'
+  const detail='src/pages/dashboard/RaceDetailPage.tsx'
+  const guideRace={id:'december'}
+  const waiting=await exerciseHandler(calendar,'handleNextCalendarTutorialStep',{
+    guideRace,calendarTutorialSteps:[{key:'calendar-open-race'}],tutorialStepIndex:0
+  })
+  assert.equal(waiting.route,'')
+  assert.deepEqual(waiting.saved,[])
+  let opened
+  const link=await exerciseHandler(calendar,'openGuidedRace',{
+    guideRace,guideActive:true,readManualLesson:()=>null,openRaceDetail:r=>{opened=r}
+  })
+  assert.equal(opened,guideRace)
+  assert.equal(link.pending,'race-detail')
+  const {tourSteps}=await import('../src/lib/indonesiaTour.mjs')
+  const raceDetailTutorialSteps=tourSteps().slice(1)
+  const source=await read(detail)
+  for(const step of raceDetailTutorialSteps)assert.ok(source.includes('data-tutorial-target="'+step.target+'"'),step.target)
+  const done=await exerciseHandler(detail,'handleNextRaceDetailTutorialStep',{raceDetailTutorialSteps,tutorialStepIndex:raceDetailTutorialSteps.length-1})
+  assert.equal(done.route,'/dashboard/training')
+  assert.equal(done.pending,'training')
 })

@@ -53,6 +53,7 @@ import {
 } from '../../universal-race-engine/runRaceEngine'
 import TutorialOverlay from '../../components/tutorial/TutorialOverlay'
 import TutorialTargetFrame from '../../components/tutorial/TutorialTargetFrame'
+import { tourName, tourSteps } from '../../lib/indonesiaTour.mjs'
 import { raceDetailTutorialSteps } from '../../lib/tutorials'
 import {
   getTutorialProgress,
@@ -18619,7 +18620,7 @@ function RaceStageProfilePanel({
           </div>
         ) : null}
 
-        <div className="mt-4">
+        <div data-tutorial-target="race-profile" className="mt-4">
           <StageProfileChart
             points={getDisplayOnlyStageProfilePoints(
               selectedStage?.id,
@@ -18638,7 +18639,7 @@ function RaceStageProfilePanel({
 
         {stagePoints.length > 0 || shouldShowFinishCard || !isTimeTrialProfileStage ? (
           <div className="mt-6">
-            <section>
+            <section data-tutorial-target="race-points">
               <h3 className="text-lg font-semibold text-slate-900">{t('stage.points')}</h3>
 
               <div className="mt-4 space-y-3">
@@ -18673,7 +18674,7 @@ function RaceStageProfilePanel({
         ) : null}
       </div>
 
-      <div className="space-y-6">
+      <div data-tutorial-target="race-weather" className="space-y-6">
         <StageReplayAccessCard
           race={race}
           stage={selectedStage}
@@ -19111,6 +19112,7 @@ export default function RaceDetailPage({
   useEffect(() => {
     let alive = true
 
+    if (!race || race.name !== tourName) { setTutorialMode('closed'); return }
     async function loadRaceDetailTutorialProgress() {
       setTutorialLoading(true)
 
@@ -19155,7 +19157,22 @@ export default function RaceDetailPage({
     return () => {
       alive = false
     }
-  }, [])
+  }, [race?.id])
+
+  const guideStep = tourSteps(i18n.resolvedLanguage ?? i18n.language)[tutorialStepIndex + 1]
+  useEffect(() => {
+    if (tutorialMode !== 'steps' || tutorialLoading || loading || race?.name !== tourName) return
+    const focus = () => {
+      const section = document.querySelector<HTMLElement>('[data-tutorial-target="' + guideStep.target + '"]')
+      if (!section) return false
+      section.scrollIntoView({block: 'center'})
+      return true
+    }
+    if (focus()) return
+    const observer = new MutationObserver(() => { if (focus()) observer.disconnect() })
+    observer.observe(document.body, { childList: true, subtree: true })
+    return () => observer.disconnect()
+  }, [guideStep.target, tutorialMode, tutorialLoading, loading, race?.name, selectedStage?.id])
 
   useEffect(() => {
     if (loading || participantsLoading) return
@@ -20176,8 +20193,8 @@ export default function RaceDetailPage({
 
     await saveTutorialProgress('race-detail', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'race-preparation')
-    navigate('/dashboard/race-preparation')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
+    navigate('/dashboard/training')
   }
 
   async function handleFinishRaceDetailTutorialForNow() {
@@ -20806,6 +20823,7 @@ export default function RaceDetailPage({
               </div>
             ) : null}
 
+<div data-tutorial-target="race-detail-overview">
             <RaceEntryHeaderSummary
               race={race}
               entry={entry}
@@ -20815,6 +20833,7 @@ export default function RaceDetailPage({
                   : race.accepted_teams ?? entry?.accepted_teams ?? 0
               }
             />
+</div>
 
             {raceLifecycleNotice ? (
               <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
@@ -20846,7 +20865,7 @@ export default function RaceDetailPage({
               </div>
             ) : null}
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div data-tutorial-target="race-application" className="mt-5 flex flex-wrap gap-2">
               {clubApplicationRestricted ? (
                 <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700">
                   Individual / national-team event — club applications are not allowed.
@@ -20861,7 +20880,7 @@ export default function RaceDetailPage({
                     <button
                       type="button"
                       onClick={handleApplyForRace}
-                      disabled={applicationActionInProgress}
+                      disabled={tutorialMode === "steps" || applicationActionInProgress}
                       className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
                         applicationActionInProgress
                           ? 'cursor-wait border-slate-200 bg-slate-100 text-slate-400'
@@ -20875,7 +20894,7 @@ export default function RaceDetailPage({
                   <button
                     type="button"
                     onClick={handleCancelApplication}
-                    disabled={!canCancelApplication || applicationActionInProgress}
+                    disabled={tutorialMode === "steps" || !canCancelApplication || applicationActionInProgress}
                     className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
                       canCancelApplication && !applicationActionInProgress
                         ? 'border-red-200 bg-white text-red-700 hover:bg-red-50'
@@ -20910,11 +20929,13 @@ export default function RaceDetailPage({
         </div>
       </div>
 
+<div data-tutorial-target="race-timeline">
       <RaceEntryTimeline key={race.id} race={race} entry={entry} stages={stages}
         today={currentGameDate} now={cancellationNow}
         acceptedTeams={participantTeams.length || race.accepted_teams || entry?.accepted_teams || 0} />
+</div>
 
-      <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div data-tutorial-target="race-stages" className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-3 flex items-center justify-between gap-3">
           <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
             {t('page.stages')}
@@ -21019,6 +21040,7 @@ export default function RaceDetailPage({
           />
 
           {!hideRaceInformation ? (
+<div data-tutorial-target="race-review">
             <RaceResultsHub
               race={race}
               stages={stages}
@@ -21036,6 +21058,7 @@ export default function RaceDetailPage({
               onOpenRiderProfile={handleOpenRiderProfile}
               stageResultsOverride={effectiveStageResultsOverride}
             />
+</div>
           ) : null}
         </div>
       ) : (
@@ -21044,23 +21067,24 @@ export default function RaceDetailPage({
         </div>
       )}
 
-      {!tutorialLoading && tutorialMode === 'steps' ? (
+      {race.name === tourName && !tutorialLoading && tutorialMode === 'steps' ? (
         <TutorialTargetFrame
           target={raceDetailTutorialSteps[tutorialStepIndex].target ?? 'dashboard-page-body'}
         />
       ) : null}
 
-      {!tutorialLoading && tutorialMode === 'steps' ? (
+      {race.name === tourName && !tutorialLoading && tutorialMode === 'steps' ? (
         <TutorialOverlay
           open
           variant="panel"
-          title={t(tutorialStepIndex === 0 ? 'tutorial.profileTitle' : 'tutorial.stagesTitle')}
-          body={t(tutorialStepIndex === 0 ? 'tutorial.profileBody' : 'tutorial.stagesBody')}
+          title={[t('tutorial.profileTitle'), t('summary.apply'), registrationLabels(i18n.resolvedLanguage ?? i18n.language).timeline,
+            t('page.stages'), t('stage.profile'), t('stage.points'), t('weather.title'), t('participants.raceInformation')][tutorialStepIndex]}
+          body={guideStep.body}
           accessNote={raceDetailTutorialSteps[tutorialStepIndex].accessNote}
           tip={raceDetailTutorialSteps[tutorialStepIndex].tip}
-          stepLabel={t('tutorial.step', { current: tutorialStepIndex + 1, total: raceDetailTutorialSteps.length })}
+          stepLabel={`${tutorialStepIndex + 1}/${raceDetailTutorialSteps.length}`}
           primaryAction={
-            tutorialStepIndex === raceDetailTutorialSteps.length - 1 ? t('tutorial.continuePreparation') : t('tutorial.next')
+            tutorialStepIndex === raceDetailTutorialSteps.length - 1 ? guideStep.primaryAction : t('tutorial.next')
           }
           secondaryAction={
             tutorialStepIndex === raceDetailTutorialSteps.length - 1

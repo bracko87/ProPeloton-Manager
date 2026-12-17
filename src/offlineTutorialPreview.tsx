@@ -22,7 +22,7 @@ type PreviewModule = { key: string; label: string; route: string; steps: Tutoria
 const modules: PreviewModule[] = [
   { key:'overview', label:'Overview', route:'/dashboard/overview', steps:overviewTutorialSteps },
   { key:'squad', label:'Squad', route:'/dashboard/squad', steps:squadTutorialSteps },
-  { key:'calendar', label:'Calendar', route:'/dashboard/calendar', steps:calendarTutorialSteps },
+  { key:'calendar', label:'Calendar', route:'/dashboard/calendar', steps:[...calendarTutorialSteps,...tourSteps().slice(1)] },
   { key:'training', label:'Training', route:'/dashboard/training', steps:trainingTutorialSteps },
   { key:'equipment', label:'Equipment', route:'/dashboard/equipment', steps:equipmentTutorialSteps },
   { key:'facilities', label:'Infrastructure', route:'/dashboard/infrastructure', steps:facilitiesTutorialSteps },

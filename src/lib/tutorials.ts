@@ -423,32 +423,10 @@ export const calendarTutorialSteps: TutorialStep[] = [
     primaryAction: 'Next',
     tip: 'Choose races that fit both your squad strength and your budget. Early points and prize money are often more valuable than prestige alone.',
   },
-  ...tourSteps(),
+  tourSteps()[0],
 ]
 
-export const raceDetailTutorialSteps: TutorialStep[] = [
-  {
-    key: 'race-detail-overview',
-    title: 'Race Profile',
-    body:
-      'This is the Race Profile page.\n\n' +
-      'Here you can see the most important race information: how many teams can participate, the prize fund, when applications close, when participating teams are announced, and how many riders each team can bring.\n\n' +
-      'For stage races, you can also see how many stages are included.',
-    primaryAction: 'Next',
-    tip: 'Before applying, check the complete date window and rider limits, not only the race day itself.',
-  },
-  {
-    key: 'race-detail-stages-results',
-    title: 'Stages, Results and Replay',
-    body:
-      'The race profile also shows detailed stage information.\n\n' +
-      'You can review stage profiles, route maps, terrain split, stage weather, sprint points, mountain points, and other stage details. Weather is only published close to the race, so it may appear later.\n\n' +
-      'Further down, Race Information shows participating teams and riders before the race, and results after the race. If your team participates and the race is active or finished, you can use Watch Race or Watch Replay to follow the action on the map.',
-    primaryAction: 'Continue to Race Preparation',
-    tip: 'For stage races, inspect more than one stage. A race that looks suitable overall can still contain one decisive stage that does not fit your team.',
-    secondaryAction: 'Finish for now',
-  },
-]
+export const raceDetailTutorialSteps: TutorialStep[] = tourSteps().slice(1)
 
 export const racePreparationWelcomeTutorial = {
   title: 'Need help with Race Preparation?',
@@ -761,7 +739,7 @@ if (import.meta.env.DEV) {
   }
   revise(overviewTutorialSteps, 'welcome-game', { body: 'Welcome! You are now the manager of your own cycling club. You choose the riders, training, equipment, finances, staff and race strategy.' })
   revise(overviewTutorialSteps, 'welcome-game-type', { body: 'This is a cycling management game. Your decisions shape how the team develops and performs. The race engine calculates events; where live commands are available you can guide riders during a race. Preparation is essential. One game day lasts 12 real hours, so always read deadlines on the in-game clock.' })
-  revise(overviewTutorialSteps, 'welcome-tutorial-purpose', { body: 'We’ll visit Overview, Squad and Calendar, follow the Indonesia Tour from application through race day, then continue to Training.' })
+  revise(overviewTutorialSteps, 'welcome-tutorial-purpose', { body: 'We’ll visit Overview, Squad and Calendar, follow the Great Barrier Reef Coast Tour from application through race day, then continue to Training.' })
   revise(overviewTutorialSteps, 'overview-dashboard', { body: 'Overview is your daily starting point: current game time, priorities, upcoming races, recent results, sponsor and finance information, rider condition and ongoing operations. Start here each time you sign in. The game continues to process time while you are away; check the clock and deadlines first. Some panels may be empty until your club has raced, signed sponsors or hired staff.' })
   revise(overviewTutorialSteps, 'overview-staff-briefing', { body: 'The Head Coach helps with training, Sport Director with race strategy, Team Doctor with health and Chief Mechanic with equipment. Check the actual role and access requirement. Optional Coin-funded advisory reports are separate from employees doing their ordinary work; no report is required for basic gameplay.' })
   revise(overviewTutorialSteps, 'overview-next-race', { body: 'Check the next accepted event and the exact preparation deadline. Entering or being accepted does not mean you have assigned riders. Open Race Preparation early.' })

@@ -14,7 +14,8 @@ import {
   PremiumFeatureLoading,
 } from '../../components/premium/PremiumFeatureLock'
 import { tourName, tourSteps } from '../../lib/indonesiaTour.mjs'
-import { calendarTutorialSteps } from '../../lib/tutorials'
+import { readManualLesson, beginManualLesson } from '../../lib/manualLessonSession.mjs'
+import { calendarTutorialSteps, raceDetailTutorialSteps } from '../../lib/tutorials'
 import {
   getTutorialProgress,
   saveTutorialProgress,
@@ -1461,7 +1462,7 @@ export default function CalendarPage(): JSX.Element {
           (step) => step.key === progress.last_step_key,
         )
 
-        setTutorialStepIndex(savedStepIndex >= 0 ? savedStepIndex : 0)
+        setTutorialStepIndex(savedStepIndex >= 0 ? savedStepIndex : progress.last_step_key?.startsWith('calendar-') ? 2 : 0)
         setTutorialMode('steps')
       } else {
         setTutorialMode('closed')
@@ -1680,10 +1681,11 @@ export default function CalendarPage(): JSX.Element {
     )
   }, [sponsorObjectiveTargets])
 
+  const guideRace = seasonRaceEntries.find(race => race.startGameDate.monthNumber === 12 && race.name === tourName)
   const guideActive = tutorialMode === 'steps' && tutorialStepIndex >= 2
   const filteredActiveMonthRaces = useMemo(() => {
     return activeMonthRaces.filter(race => {
-      if (guideActive && race.name === tourName) return true
+      if (guideActive && race.id === guideRace?.id) return true
       if (
         premiumRaceFilters.countryCode !== 'all' &&
         normalizeCountryCode(race.country_code) !== premiumRaceFilters.countryCode
@@ -1735,6 +1737,7 @@ export default function CalendarPage(): JSX.Element {
   }, [
     activeMonthRaces,
     guideActive,
+    guideRace,
     isPremium,
     premiumRaceFilters,
     sponsorObjectiveTargetsByRaceId,
@@ -1887,11 +1890,11 @@ export default function CalendarPage(): JSX.Element {
   function moveCalendarTutorialToRaceView() {
     userSelectedRaceMonthRef.current = true
     setActiveView('races')
-    setActiveRaceMonth(2)
-    setDisplayedSeasonMonth(2)
+    setActiveRaceMonth(12)
+    setDisplayedSeasonMonth(12)
   }
 
-  // Restore February also when resuming a saved step or using Previous.
+  // Restore December also when resuming a saved step or using Previous.
   useEffect(() => {
     if (tutorialMode !== 'steps' || loading) return
     if (tutorialStepIndex === 0) setActiveView('season')
@@ -1939,10 +1942,26 @@ export default function CalendarPage(): JSX.Element {
       return
     }
 
+    if (guideRace) return
     await saveTutorialProgress('calendar', 'completed', currentStep?.key ?? null)
     setTutorialMode('closed')
     window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
     navigate('/dashboard/training')
+  }
+
+  async function openGuidedRace() {
+    if (!guideRace || !guideActive) return
+    const lesson = import.meta.env.DEV && readManualLesson(window.sessionStorage)
+    if (lesson) {
+      beginManualLesson(window.sessionStorage, {
+        key: 'race-detail', route: '/dashboard/races/' + guideRace.id,
+        section: lesson.section, steps: raceDetailTutorialSteps.map(step => step.key),
+      })
+    } else {
+      await saveTutorialProgress('calendar', 'completed', 'calendar-open-race')
+      window.sessionStorage.setItem('ppm:auto-start-tutorial', 'race-detail')
+    }
+    openRaceDetail(guideRace)
   }
 
   async function handleFinishCalendarTutorialForNow() {
@@ -2590,7 +2609,7 @@ export default function CalendarPage(): JSX.Element {
                   const sponsorTargetTitle = sponsorTargetsForRace
                     .map((target) => `${target.sponsor_name}: ${target.objective_title}`)
                     .join('\n')
-                  const isTourRace = guideActive && race.name === tourName
+                  const isTourRace = guideActive && race.id === guideRace?.id
                   const isLinkedRace = calendarDeepLink.raceId === race.id
                   const isFocusedRace = isLinkedRace || isTourRace
                   const isSponsorObjectiveFocus =
@@ -2624,7 +2643,7 @@ export default function CalendarPage(): JSX.Element {
                           <div className="font-medium text-gray-900">
                             <button
                               type="button"
-                              onClick={() => openRaceDetail(race)}
+                              onClick={() => isTourRace ? void openGuidedRace() : openRaceDetail(race)}
                               className="text-left hover:underline"
                             >
                               <span className="mr-2 inline-flex align-middle">
@@ -2686,6 +2705,8 @@ export default function CalendarPage(): JSX.Element {
                         ) : null}
 
                         <Link
+                          data-tutorial-target={isTourRace ? 'calendar-open-race' : undefined}
+                          onClick={isTourRace ? event => { event.preventDefault(); void openGuidedRace() } : undefined}
                           to={getCalendarRaceTarget(race)}
                           state={getCalendarReturnState(race.id)}
                           className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-gray-700"
@@ -2732,14 +2753,15 @@ export default function CalendarPage(): JSX.Element {
         <TutorialOverlay
           open
           variant="panel"
-          title={currentTutorialText.title}
-          body={currentTutorialText.body}
+          title={guideActive && !guideRace ? t("tutorial.racesTitle") : currentTutorialText.title}
+          body={guideActive && !guideRace ? t('races.noRaceTutorial') : currentTutorialText.body}
+
           accessNote={calendarTutorialSteps[tutorialStepIndex].accessNote}
           tip={calendarTutorialSteps[tutorialStepIndex].tip}
           stepLabel={`${tutorialStepIndex + 1}/${calendarTutorialSteps.length}`}
           primaryAction={
             tutorialStepIndex === calendarTutorialSteps.length - 1
-              ? (currentTutorialText.primaryAction ?? t('tutorial.next'))
+              ? (guideRace ? t('races.openRace') : t('tutorial.next'))
               : t('tutorial.next')
           }
           secondaryAction={
@@ -2747,7 +2769,7 @@ export default function CalendarPage(): JSX.Element {
               ? t('tutorial.finish')
               : t('tutorial.skip')
           }
-          onPrimary={handleNextCalendarTutorialStep}
+          onPrimary={guideActive && guideRace ? openGuidedRace : handleNextCalendarTutorialStep}
           onSecondary={
             tutorialStepIndex === calendarTutorialSteps.length - 1
               ? handleFinishCalendarTutorialForNow

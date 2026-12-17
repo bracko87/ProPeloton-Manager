@@ -35,11 +35,11 @@ try{
  const panel=page.locator('[data-tutorial-overlay-panel="true"]')
  for(let i=1;i<=11;i++){
    await panel.getByText(i+' / 11',{exact:true}).waitFor()
-   if(i>=3)await panel.getByText('Indonesia Tour',{exact:true}).waitFor()
+   if(i>=3)await panel.getByText('Great Barrier Reef Coast Tour',{exact:true}).waitFor()
    await panel.getByRole('button',{name:i===11?'Continue to Training':'Next',exact:true}).evaluate(el=>el.click())
  }
  await page.getByText('Simulated Training page',{exact:true}).waitFor()
  assert.equal(external,0)
  assert.deepEqual(errors,[])
- console.log('OFFLINE_ACCEPTANCE_PREVIEW_PASS: tutorial, manual and Indonesia Tour render with zero external requests')
+ console.log('OFFLINE_ACCEPTANCE_PREVIEW_PASS: tutorial, manual and Great Barrier Reef Coast Tour render with zero external requests')
 }finally{await browser.close();await fs.rm(tmp,{recursive:true,force:true})}
