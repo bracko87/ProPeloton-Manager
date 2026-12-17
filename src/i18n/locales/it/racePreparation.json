@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Piano gara inviato"
   },
   "accepted": {
+    "pendingTitle": "Candidature in sospeso",
+    "pendingDescription": "Le tue candidature sono in attesa di conferma. La preparazione della gara si apre solo dopo l’accettazione.",
+    "awaitingConfirmation": "In attesa di conferma",
     "title": "Gare accettate",
     "description": "Partecipazioni confermate. Lo stato mostra cosa può essere fatto ora per Race Plan e Stage Plans.",
     "missedStartlist": "La tua squadra ha perso la Startlist e non partecipa",

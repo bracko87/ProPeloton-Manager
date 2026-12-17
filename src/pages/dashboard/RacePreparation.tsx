@@ -55,7 +55,7 @@ import {
 import {
   askSportDirectorForStagePlan,
   getRiderName,
-  loadAcceptedRacePreparations,
+  loadRacePreparationEntries,
   loadExistingRacePreparationDraft,
   loadRacePreparationContext,
   loadRacePreparationSelectableData,
@@ -1800,6 +1800,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   const [acceptedRaces, setAcceptedRaces] = useState<
     AcceptedRacePreparationRow[]
   >([]);
+  const [pendingRaces, setPendingRaces] = useState<AcceptedRacePreparationRow[]>([]);
   const [target, setTarget] = useState<RacePreparationTarget | null>(null);
   const [selectableData, setSelectableData] =
     useState<RacePreparationSelectableData | null>(null);
@@ -2661,8 +2662,9 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
       const resolvedClubId = await withRacePrepReadTimeout(resolveCurrentClubId());
       setClubId(resolvedClubId);
 
-      const rawAcceptedResult =
-        await withRacePrepReadTimeout(loadAcceptedRacePreparations(resolvedClubId));
+      const { accepted: rawAcceptedResult, pending } =
+        await withRacePrepReadTimeout(loadRacePreparationEntries(resolvedClubId));
+      setPendingRaces(pending);
 
       /*
        * The first pass does not need the game date to remove cancelled races.
@@ -2741,7 +2743,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   }
 
   async function selectRace(raceIdToSelect: UUID, nextTab: RacePreparationTab) {
-    if (!clubId) return;
+    if (!clubId || !acceptedRaces.some(row => row.race_id === raceIdToSelect && row.entry_status === "accepted")) return;
 
     setActionLoading(true);
     setErrorMessage(null);
@@ -2787,8 +2789,8 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   async function refreshSelectedRace() {
     if (!clubId || !raceId) return;
 
-    const [rawAcceptedResult, context] = await Promise.all([
-      loadAcceptedRacePreparations(clubId),
+    const [{ accepted: rawAcceptedResult, pending }, context] = await Promise.all([
+      loadRacePreparationEntries(clubId),
       loadRacePreparationContext(clubId, raceId),
     ]);
 
@@ -2798,6 +2800,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     );
 
     setAcceptedRaces(visibleAcceptedResult);
+    setPendingRaces(pending);
 
     if (
       !visibleAcceptedResult.some((row) => row.race_id === raceId)
@@ -2853,7 +2856,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
         entry:{status:"accepted"},race_package_status:status,preparation:{status,cost_breakdown_json:{
           policy_travel_cost_cash:2200,policy_accommodation_cost_cash:1600,asset_transport_cost_cash:900,policy_logistics_cost_cash:300,total_cost_cash:5000}}};
       setTarget(demo as unknown as RacePreparationTarget);
-      setAcceptedRaces([{...demo,race_id:"demo",race_team_entry_id:"demo",stage_count:3,status:"accepted"}] as unknown as AcceptedRacePreparationRow[]);
+      setAcceptedRaces([{...demo,race_id:"demo",race_team_entry_id:"demo",stage_count:3,status:"accepted",entry_status:"accepted"}] as unknown as AcceptedRacePreparationRow[]);
       setSelectableData({riders,staff,assets,blockedResources:[],equipmentPresets:[{id:"default",label:"Road",is_default:true}],
         supplies:STAGE_STOCK_KEYS.map(supply_key=>({supply_key,quantity_available:80}))} as unknown as RacePreparationSelectableData);
       setSelectedRiderIds(riders.slice(0,5).map(r=>r.rider_id));
@@ -3616,6 +3619,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
           />}
           <AcceptedRacesTab
             acceptedRaces={acceptedRaces}
+            pendingRaces={pendingRaces}
             selectedRaceId={exampleTab ? "demo" : raceId}
             currentGameDate={target?.current_game_date}
             actionLoading={actionLoading}
@@ -4392,6 +4396,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
 function AcceptedRacesTab({
   acceptedRaces,
+  pendingRaces,
   selectedRaceId,
   currentGameDate,
   actionLoading,
@@ -4399,6 +4404,7 @@ function AcceptedRacesTab({
   onOpenStages,
 }: {
   acceptedRaces: AcceptedRacePreparationRow[];
+  pendingRaces: AcceptedRacePreparationRow[];
   selectedRaceId: UUID | null;
   currentGameDate?: string;
   actionLoading: boolean;
@@ -4407,7 +4413,7 @@ function AcceptedRacesTab({
 }) {
   const { t } = useTranslation("racePreparation");
 
-  if (acceptedRaces.length === 0) {
+  if (acceptedRaces.length === 0 && pendingRaces.length === 0) {
     return <EmptyCard message={t("page.noAcceptedFound")} />;
   }
 
@@ -4421,6 +4427,7 @@ function AcceptedRacesTab({
       </div>
 
       <div className="space-y-3">
+        {acceptedRaces.length === 0 && <p className="text-sm text-slate-500">{t("page.noAcceptedFound")}</p>}
         {acceptedRaces.map((row) => {
           const selected = selectedRaceId === row.race_id;
           const race = row.race;
@@ -4591,6 +4598,47 @@ function AcceptedRacesTab({
           );
         })}
       </div>
+      {pendingRaces.length > 0 && (
+        <div className="mt-6 border-t border-slate-200 pt-4">
+          <h3 className="text-base font-semibold text-slate-700">{t("accepted.pendingTitle")}</h3>
+          <p className="mb-3 mt-1 text-sm text-slate-500">{t("accepted.pendingDescription")}</p>
+          <div className="space-y-3">
+            {pendingRaces.map(row => {
+              const race = row.race;
+              const formatShortDate = (value: unknown) => {
+                const parts = parseDateParts(value);
+                return parts ? `${String(parts.day).padStart(2, "0")} ${t(`dates.shortMonths.${monthLabels[parts.month - 1]}`)}` : "—";
+              };
+              return (
+                <div key={row.race_team_entry_id} className="rounded-2xl border border-slate-200 bg-slate-100 p-4 text-slate-500" aria-label={t("accepted.awaitingConfirmation")}>
+                  <div className="grid gap-4 md:grid-cols-[80px_1fr_auto] md:items-center">
+                    <div className="flex items-center gap-4">
+                      <div className="w-16 text-right text-sm font-semibold leading-tight">
+                        <div>{formatShortDate(race.start_date)}</div>
+                        {race.start_date !== race.end_date && <div>{formatShortDate(race.end_date)}</div>}
+                      </div>
+                      <div className="h-14 w-px bg-slate-300" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="grayscale opacity-70"><CountryFlag code={String(race.country_code ?? "")} /></span>
+                        <span className="text-base font-semibold text-slate-600">{race.name}</span>
+                        <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold">{String(row.entry_rules?.race_class_code ?? race.race_class_code ?? race.category ?? "—")}</span>
+                        <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold">{row.stage_count > 1 ? t("status.stageRace") : t("status.oneDay")}</span>
+                      </div>
+                      <div className="mt-1 text-xs">{getRaceRouteLine(race, row.stage_count, t)}</div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                      <span className="rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-700">{t("accepted.awaitingConfirmation")}</span>
+                      <button type="button" disabled className="cursor-not-allowed rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold text-slate-400">{t("tabs.racePlan")}</button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

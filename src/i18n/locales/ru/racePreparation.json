@@ -29,6 +29,9 @@
     "racePlanSubmitted": "План гонки отправлен"
   },
   "accepted": {
+    "pendingTitle": "Заявки на рассмотрении",
+    "pendingDescription": "Твои заявки ожидают подтверждения. Подготовка к гонке открывается только после принятия заявки.",
+    "awaitingConfirmation": "Ожидает подтверждения",
     "title": "Принятые гонки",
     "description": "Статус показывает, что можно сделать сейчас для Race Plan и Stage Plans.",
     "missedStartlist": "Ваша команда пропустила Startlist и не участвует",

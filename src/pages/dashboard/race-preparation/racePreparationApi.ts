@@ -608,14 +608,26 @@ export async function loadBlockedRacePreparationResources({
   return (data ?? []) as BlockedRacePreparationResource[];
 }
 
-export async function loadAcceptedRacePreparations(
+// Only unresolved, upcoming applications are shown. They never enter preparation selection.
+function isPendingRaceApplication(row: AcceptedRacePreparationRow, currentGameDate?: string): boolean {
+  if (row.entry_status !== "applied") return false;
+  const race = row.race as JsonRecord;
+  const status = String(race.status ?? "").trim().toLowerCase();
+  if (["completed", "finished", "archived", "cancelled", "canceled", "weather_cancelled", "weather_canceled", "active", "running", "in_progress"].includes(status)) return false;
+  if (asRecord(race.metadata).forward_only_terminal_closure === true) return false;
+  const today = toDateOnly(currentGameDate);
+  const raceStart = toDateOnly(race.start_date);
+  return !today || !raceStart || today <= raceStart;
+}
+
+export async function loadRacePreparationEntries(
   clubId: UUID,
-): Promise<AcceptedRacePreparationRow[]> {
+): Promise<{ accepted: AcceptedRacePreparationRow[]; pending: AcceptedRacePreparationRow[] }> {
   const { data: entriesData, error: entriesError } = await supabase
     .from("race_team_entries")
     .select("id, race_id, club_id, status")
     .eq("club_id", clubId)
-    .eq("status", "accepted");
+    .in("status", ["accepted", "applied"]);
 
   if (entriesError) {
     throw entriesError;
@@ -623,9 +635,10 @@ export async function loadAcceptedRacePreparations(
 
   const entries = toArray<JsonRecord>(entriesData);
   const raceIds = entries.map((entry) => String(entry.race_id)).filter(Boolean);
+  const acceptedRaceIds = entries.filter(entry => entry.status === "accepted").map(entry => String(entry.race_id)).filter(Boolean);
 
   if (raceIds.length === 0) {
-    return [];
+    return { accepted: [], pending: [] };
   }
 
   const [currentGameDate, currentGameTimestamp] = await Promise.all([loadCurrentGameDate(), loadCurrentGameTimestamp()]);
@@ -634,11 +647,11 @@ export async function loadAcceptedRacePreparations(
     await Promise.all([
       supabase.from("races").select("*").in("id", raceIds),
       supabase.from("race_entry_rules").select("*").in("race_id", raceIds),
-      supabase
+      acceptedRaceIds.length > 0 ? supabase
         .from("race_preparations")
         .select("*")
         .eq("club_id", clubId)
-        .in("race_id", raceIds),
+        .in("race_id", acceptedRaceIds) : Promise.resolve({ data: [], error: null }),
       supabase
         .from("race_stages")
         .select("id, race_id, stage_number, stage_date")
@@ -680,7 +693,7 @@ export async function loadAcceptedRacePreparations(
     stageCountMap.set(raceId, (stageCountMap.get(raceId) ?? 0) + 1);
   });
 
-  return entries
+  const rows = entries
     .map((entry) => {
       const raceId = String(entry.race_id);
       const race = raceMap.get(raceId);
@@ -689,7 +702,7 @@ export async function loadAcceptedRacePreparations(
 
       const raceRecord = race as JsonRecord;
       const entryRules = rulesMap.get(raceId) ?? null;
-      const preparation = prepMap.get(raceId) ?? null;
+      const preparation = entry.status === "accepted" ? prepMap.get(raceId) ?? null : null;
       const setupWindow = resolveSetupWindowOpen(raceRecord, entryRules, currentGameDate);
       const deadline = resolveDeadlineFromRules(raceRecord, entryRules);
       const stageCount =
@@ -721,6 +734,11 @@ export async function loadAcceptedRacePreparations(
         String(b!.race.start_date ?? ""),
       ),
     ) as AcceptedRacePreparationRow[];
+
+  return {
+    accepted: rows.filter(row => row.entry_status === "accepted"),
+    pending: rows.filter(row => isPendingRaceApplication(row, currentGameDate)),
+  };
 }
 
 export async function loadRacePreparationContext(

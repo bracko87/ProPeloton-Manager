@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Plan de course envoyé"
   },
   "accepted": {
+    "pendingTitle": "Candidatures en attente",
+    "pendingDescription": "Tes candidatures attendent une confirmation. La préparation de la course ne s’ouvre qu’après acceptation.",
+    "awaitingConfirmation": "En attente de confirmation",
     "title": "Courses acceptées",
     "description": "Participations confirmées. L'état montre ce qui peut être fait maintenant pour Race Plan et Stage Plans.",
     "missedStartlist": "Votre équipe a raté la Startlist et n'y participe pas",

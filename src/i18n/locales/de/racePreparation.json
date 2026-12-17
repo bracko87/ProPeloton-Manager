@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Rennplan eingereicht"
   },
   "accepted": {
+    "pendingTitle": "Ausstehende Bewerbungen",
+    "pendingDescription": "Deine Bewerbungen warten auf Bestätigung. Die Rennvorbereitung öffnet erst nach der Annahme.",
+    "awaitingConfirmation": "Wartet auf Bestätigung",
     "title": "Angenommene Rennen",
     "description": "Bestätigte Teilnahmen. Der Status zeigt, was aktuell im Race Plan und in den Stage Plans möglich ist.",
     "missedStartlist": "Ihr Team hat die Startlist verpasst und nimmt nicht teil",

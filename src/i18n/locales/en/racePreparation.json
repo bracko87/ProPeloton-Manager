@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Race Plan Submitted"
   },
   "accepted": {
+    "pendingTitle": "Pending applications",
+    "pendingDescription": "Your applications are awaiting confirmation. Race preparation opens only after acceptance.",
+    "awaitingConfirmation": "Awaiting confirmation",
     "title": "Accepted Races",
     "description": "Confirmed participations. The status shows what can be done now for Race Plan and Stage Plans.",
     "missedStartlist": "Your team missed the startlist and is not participating",

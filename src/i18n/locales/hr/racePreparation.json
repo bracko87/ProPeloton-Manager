@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Plan utrke je poslan"
   },
   "accepted": {
+    "pendingTitle": "Prijave na čekanju",
+    "pendingDescription": "Tvoje prijave čekaju potvrdu. Priprema utrke otvara se tek nakon prihvaćanja.",
+    "awaitingConfirmation": "Čeka potvrdu",
     "title": "Prihvaćene utrke",
     "description": "Potvrđena učešća. Status pokazuje šta trenutno možete uraditi u Race Plan i Stage Plans.",
     "missedStartlist": "Vaš tim je propustio Startlist i ne sudjeluje",
