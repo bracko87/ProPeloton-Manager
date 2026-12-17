@@ -170,6 +170,30 @@ test('December guide waits for the race link and leads from detail to Training',
   const source=await read(detail)
   for(const step of raceDetailTutorialSteps)assert.ok(source.includes('data-tutorial-target="'+step.target+'"'),step.target)
   const done=await exerciseHandler(detail,'handleNextRaceDetailTutorialStep',{raceDetailTutorialSteps,tutorialStepIndex:raceDetailTutorialSteps.length-1})
-  assert.equal(done.route,'/dashboard/training')
-  assert.equal(done.pending,'training')
+  assert.equal(done.route,'/dashboard/race-preparation')
+  assert.equal(done.pending,'race-preparation')
+  const {preparationGuide}=await import('../src/lib/preparationGuide.mjs')
+  const racePreparationTutorialSteps=preparationGuide()
+  for(const lang of ['en','de','es','it','fr','ru','sr-Latn','hr']){
+    const steps=preparationGuide(lang)
+    assert.equal(steps.length,9)
+    assert.ok(steps.every(s=>s.body && s.target))
+    assert.match(steps[1].body,/5–6/)
+    assert.match(steps[2].body,/0–7/)
+    assert.match(steps[3].body,/24/)
+    assert.match(steps[8].body,/3/)
+  }
+  const prep=await exerciseHandler('src/pages/dashboard/RacePreparation.tsx','handleNextRacePreparationTutorialStep',{racePreparationTutorialSteps,tutorialStepIndex:8})
+  assert.equal(prep.route,'/dashboard/training')
+  assert.equal(prep.pending,'training')
+})
+
+test('preparation lesson uses live option lists and cannot submit a club plan',async()=>{
+  const source=await read('src/pages/dashboard/RacePreparation.tsx')
+  const lesson=source.split('// Never bind the hypothetical acceptance')[1].split('  if (loading)')[0]
+  for(const list of ['STAGE_TACTIC_PLAN_OPTIONS','STAGE_RIDER_ROLE_OPTIONS','ROAD_PHASE_1_TO_3_TACTIC_OPTIONS','ROAD_PHASE_4_TACTIC_OPTIONS','TT_TACTIC_OPTIONS','TT_PACING_OPTIONS']){
+    assert.ok(lesson.includes('options('+list),list)
+  }
+  assert.doesNotMatch(lesson,/supabase|handleSubmit|handleSave|saveRaceStagePlan/)
+  assert.match(source,/STAGE_PLAN_LOCK_HOURS_BEFORE_START = 3/)
 })

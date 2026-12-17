@@ -1,3 +1,5 @@
+import { preparationGuide } from '../../lib/preparationGuide.mjs';
+import { tourName } from '../../lib/indonesiaTour.mjs';
 import { readRegistrationTimelineV2, parseRegistrationGameTime, formatRegistrationGameTime, registrationLabels } from '../../lib/raceRegistrationPresentationV2';
 /**
  * RacePreparation.tsx
@@ -890,15 +892,7 @@ function normalizeRacePreparationTab(value: string | null): RacePreparationTab {
 function getRacePreparationTabForTutorialStepKey(
   stepKey?: string | null,
 ): RacePreparationTab {
-  switch (stepKey) {
-    case "race-preparation-race-plan":
-      return "racePackage";
-    case "race-preparation-stage-plans":
-      return "stagePlans";
-    case "race-preparation-accepted-races":
-    default:
-      return "acceptedRaces";
-  }
+  return (preparationGuide().find(step => step.key === stepKey)?.tab ?? "acceptedRaces") as RacePreparationTab;
 }
 
 function buildSelectedRacePlanRiders(
@@ -3264,8 +3258,8 @@ export default function RacePreparationPage(): JSX.Element {
       currentStep?.key ?? null,
     );
 
-    window.sessionStorage.setItem("ppm:auto-start-tutorial", "team-ranking");
-    navigate("/dashboard/team-ranking");
+    window.sessionStorage.setItem("ppm:auto-start-tutorial", "training");
+    navigate("/dashboard/training");
   }
 
   async function handleFinishRacePreparationTutorialForNow() {
@@ -3441,6 +3435,66 @@ export default function RacePreparationPage(): JSX.Element {
         [assetKey]: assetId,
       };
     });
+  }
+
+  // Never bind the hypothetical acceptance to a real club's editable plan.
+  if (!tutorialLoading && tutorialMode === "steps") {
+    const guide = preparationGuide(locale)[tutorialStepIndex];
+    const tab = guide.tab as RacePreparationTab;
+    const tabs = {acceptedRaces: t("tabs.accepted"), racePackage: t("tabs.racePlan"), stagePlans: t("tabs.stagePlans")};
+    const options = (items: ReadonlyArray<{value:string; label:string; description:string}>) => (
+      <dl className="divide-y divide-slate-100">
+        {items.map(item => <div key={item.value} className="py-2">
+          <dt className="font-semibold">{localizeRacePrepBackendText(item.label)}</dt>
+          <dd className="text-sm text-slate-600">{localizeRacePrepBackendText(item.description)}</dd>
+        </div>)}
+      </dl>
+    );
+    return <div className="space-y-5 p-6">
+      <h1 className="text-2xl font-bold">{t("page.title")} · {tourName}</h1>
+      <div className="flex flex-wrap gap-2">
+        {Object.entries(tabs).map(([id,label]) => <span key={id} className={id===tab ? "rounded-lg bg-yellow-400 px-4 py-2 font-semibold" : "rounded-lg bg-white px-4 py-2"}>{label}</span>)}
+      </div>
+      <section key={guide.key} data-tutorial-target={guide.target}
+        ref={node=>{ if(node) node.scrollIntoView({block:"start"}) }}
+        className="scroll-mt-24 max-w-2xl space-y-4 rounded-xl border bg-white p-5 text-slate-900 xl:w-1/2">
+        <h2 className="font-semibold">{tabs[tab]} · {tourName}</h2>
+        {tutorialStepIndex===0 && <p>26–28 Dec · 2.2 · Port Douglas → Atherton → Cairns</p>}
+        {tutorialStepIndex===1 && <div className="grid grid-cols-3 gap-3">{[1,2,3,4,5,6].map(n=>
+          <div key={n} className="rounded border p-3">{n===6 ? "＋" : "✓"} #{n}</div>)}</div>}
+        {tutorialStepIndex===2 && <>
+          <p>{Object.values(staffRoleLabelKeys).map(k=>t(k)).join(" · ")}</p>
+          <ul className="grid grid-cols-2 gap-2">{raceAssetKeys.map(k=><li className="rounded border p-2" key={k}>{t(assetLabelKeys[k])}</li>)}</ul>
+        </>}
+        {tutorialStepIndex===3 && <p className="rounded-lg bg-amber-50 p-4">{t("tabs.racePlan")} · 🔒 −24 h</p>}
+        {tutorialStepIndex===4 && <>
+          <p>1 · Port Douglas · 128.2 km<br/>2 · Atherton · 147.8 km<br/>3 · Cairns · 151.8 km</p>
+          {options(STAGE_TACTIC_PLAN_OPTIONS)}
+        </>}
+        {tutorialStepIndex===5 && options(STAGE_RIDER_ROLE_OPTIONS)}
+        {tutorialStepIndex===6 && <><h3>1–3</h3>{options(ROAD_PHASE_1_TO_3_TACTIC_OPTIONS)}</>}
+        {tutorialStepIndex===7 && <><h3>4</h3>{options(ROAD_PHASE_4_TACTIC_OPTIONS)}
+          <details><summary className="cursor-pointer font-semibold">ITT / TTT</summary>
+            {options(TT_TACTIC_OPTIONS)}
+            {options(TT_PACING_OPTIONS.map(o=>({...o, description: ({
+              follow_team_plan: "Use the team pacing strategy.",
+              controlled: "Ride conservatively to reduce fatigue and the risk of fading.",
+              steady: "Maintain a normal, even rhythm.",
+              hard: "Go faster at a higher energy cost.",
+              maximum_effort: "Use full power with a high risk of fading before the finish.",
+            } as Record<string,string>)[o.value]})))}
+          </details></>}
+        {tutorialStepIndex===8 && <ul>{["Port Douglas","Atherton","Cairns"].map((city,i)=>
+          <li className="border-b py-3" key={city}>{i+1} · {city} · 🔒 −{STAGE_PLAN_LOCK_HOURS_BEFORE_START} h</li>)}</ul>}
+      </section>
+      <TutorialTargetFrame target={guide.target}/>
+      <TutorialOverlay open variant="panel" title={tabs[tab]} body={guide.body}
+        stepLabel={`${tutorialStepIndex+1}/${racePreparationTutorialSteps.length}`}
+        primaryAction={guide.primaryAction} onPrimary={handleNextRacePreparationTutorialStep}
+        secondaryAction={tutorialStepIndex===8 ? "Finish for now" : "Skip tutorial"}
+        onSecondary={tutorialStepIndex===8 ? handleFinishRacePreparationTutorialForNow : handleSkipRacePreparationTutorial}
+        onClose={handleCloseRacePreparationTutorial}/>
+    </div>
   }
 
   if (loading) {
@@ -4298,39 +4352,7 @@ export default function RacePreparationPage(): JSX.Element {
         />
       ) : null}
 
-      {!tutorialLoading && tutorialMode === "steps" ? (
-        <TutorialTargetFrame
-          target={racePreparationTutorialSteps[tutorialStepIndex].target ?? 'dashboard-page-body'}
-        />
-      ) : null}
 
-      {!tutorialLoading && tutorialMode === "steps" ? (
-        <TutorialOverlay
-          open
-          variant="panel"
-          title={racePreparationTutorialSteps[tutorialStepIndex].title}
-          body={racePreparationTutorialSteps[tutorialStepIndex].body}
-          accessNote={racePreparationTutorialSteps[tutorialStepIndex].accessNote}
-          tip={racePreparationTutorialSteps[tutorialStepIndex].tip}
-          stepLabel={`${tutorialStepIndex + 1}/${racePreparationTutorialSteps.length}`}
-          primaryAction={
-            racePreparationTutorialSteps[tutorialStepIndex].primaryAction ??
-            "Next"
-          }
-          secondaryAction={
-            tutorialStepIndex === racePreparationTutorialSteps.length - 1
-              ? racePreparationTutorialSteps[tutorialStepIndex].secondaryAction
-              : "Skip tutorial"
-          }
-          onPrimary={handleNextRacePreparationTutorialStep}
-          onSecondary={
-            tutorialStepIndex === racePreparationTutorialSteps.length - 1
-              ? handleFinishRacePreparationTutorialForNow
-              : handleSkipRacePreparationTutorial
-          }
-          onClose={handleCloseRacePreparationTutorial}
-        />
-      ) : null}
     </div>
   );
 }

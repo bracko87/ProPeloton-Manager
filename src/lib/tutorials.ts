@@ -1,3 +1,4 @@
+import { preparationGuide } from './preparationGuide.mjs'
 import { tourSteps } from './indonesiaTour.mjs'
 export type TutorialKey =
   | 'overview'
@@ -436,45 +437,7 @@ export const racePreparationWelcomeTutorial = {
   secondaryAction: 'No thanks',
 }
 
-export const racePreparationTutorialSteps: TutorialStep[] = [
-  {
-    key: 'race-preparation-accepted-races',
-    title: 'Accepted Races',
-    body:
-      'This is the Race Preparation page.\n\n' +
-      'The Accepted Races tab shows races where your team has been accepted to participate.\n\n' +
-      'Here you can see the most important race information, but also your team’s preparation status. For example, you may see Race Plan Open, Stage Plans Open, Rider Deadline Reached, Race Active, Race Finished, or All Set.\n\n' +
-      'When your team is accepted to a race, you should come here to prepare your riders, staff, assets, equipment, supplies, and tactics. This is one of the pages you will visit most often during the season.',
-    primaryAction: 'Next',
-    tip: 'Visit Race Preparation as soon as a team is accepted. Waiting until the deadline removes your ability to react to conflicts.',
-  },
-  {
-    key: 'race-preparation-race-plan',
-    title: 'Race Plan',
-    body:
-      'The Race Plan tab is where you prepare your team for an accepted race.\n\n' +
-      'Important: game time moves faster than real life. One in-game day is 12 hours in real-life time. This means two in-game days equal one real-life day. Keep this in mind when checking race plan windows, rider deadlines, and stage plan deadlines.\n\n' +
-      'When the Race Plan window is open, you can choose whether your First Team or Developing Team will race, if you have a Developing Team available.\n\n' +
-      'You must also check the rider submission deadline. Until that date, you can choose the riders who will participate. The page shows the minimum and maximum number of riders allowed for the race.\n\n' +
-      'The rider list shows who can be selected and who is blocked because they are already assigned to another overlapping race. You can also assign race staff and race assets if they are available.\n\n' +
-      'The cost preview updates while you build the plan, so you can see how much the race will cost. On the right side, the bonus preview shows possible support bonuses from staff, assets, equipment, and team policies.',
-    primaryAction: 'Next',
-    tip: 'Build the rider list first, then staff, assets and support. That makes the cost and availability picture easier to understand.',
-  },
-  {
-    key: 'race-preparation-stage-plans',
-    title: 'Stage Plans',
-    body:
-      'The Stage Plans tab opens after the Race Plan has been submitted.\n\n' +
-      'Here you prepare the tactics for each stage. You can define rider roles, equipment, supplies, team tactics, and individual tactics for every stage. A Race Jersey Kit shortage is a performance warning, not a participation blocker: the plan can still be saved and the team still races.\n\n' +
-      'Stage Plans are important because different stages need different plans. A flat sprint stage, mountain stage, time trial, or hilly stage may all require different riders, tactics, and support.\n\n' +
-      'After Race Preparation, the next recommended page is Team Ranking.',
-    accessNote: 'Race Plan and Stage Plans are core gameplay. Premium adds the Race Strategy Lab, smart prefills and advanced strategy analysis; Premium is not required to submit a normal race or stage plan.',
-    primaryAction: 'Continue to Team Ranking',
-    tip: 'Do not copy the same plan to every stage. Rider roles and tactics should change with the terrain and race objective.',
-    secondaryAction: 'Finish for now',
-  },
-]
+export const racePreparationTutorialSteps: TutorialStep[] = preparationGuide()
 
 export const teamRankingWelcomeTutorial = {
   title: 'Need help with Team Ranking?',

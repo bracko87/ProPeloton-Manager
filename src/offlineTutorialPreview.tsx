@@ -1,3 +1,4 @@
+import { preparationGuide } from './lib/preparationGuide.mjs'
 import React, { useEffect, useMemo, useState } from 'react'
 import './shadcn.css'
 import './mobile-responsive.css'
@@ -23,6 +24,7 @@ const modules: PreviewModule[] = [
   { key:'overview', label:'Overview', route:'/dashboard/overview', steps:overviewTutorialSteps },
   { key:'squad', label:'Squad', route:'/dashboard/squad', steps:squadTutorialSteps },
   { key:'calendar', label:'Calendar', route:'/dashboard/calendar', steps:[...calendarTutorialSteps,...tourSteps().slice(1)] },
+  { key:'preparation', label:'Race Preparation', route:'/dashboard/race-preparation', steps:preparationGuide() },
   { key:'training', label:'Training', route:'/dashboard/training', steps:trainingTutorialSteps },
   { key:'equipment', label:'Equipment', route:'/dashboard/equipment', steps:equipmentTutorialSteps },
   { key:'facilities', label:'Infrastructure', route:'/dashboard/infrastructure', steps:facilitiesTutorialSteps },
@@ -51,7 +53,7 @@ function Preview(): JSX.Element {
   const module=modules[moduleIndex]
   const step: TutorialStep = module.key === 'calendar' && stepIndex >= 2
     ? tourSteps(locale.resolvedLanguage ?? locale.language)[stepIndex-2]
-    : module.steps[stepIndex]
+    : module.key === 'preparation' ? preparationGuide(locale.resolvedLanguage ?? locale.language)[stepIndex] : module.steps[stepIndex]
   useEffect(()=>{ document.title='ProPeloton Manager — OFFLINE tutorial acceptance preview' },[])
 
   useEffect(()=>{

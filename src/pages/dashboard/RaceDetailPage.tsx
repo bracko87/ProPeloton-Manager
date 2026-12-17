@@ -20302,8 +20302,8 @@ export default function RaceDetailPage({
 
     await saveTutorialProgress('race-detail', 'completed', currentStep?.key ?? null)
 
-    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'training')
-    navigate('/dashboard/training')
+    window.sessionStorage.setItem('ppm:auto-start-tutorial', 'race-preparation')
+    navigate('/dashboard/race-preparation')
   }
 
   async function handleFinishRaceDetailTutorialForNow() {

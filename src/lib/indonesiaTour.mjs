@@ -1,7 +1,7 @@
 export const tourName = 'Great Barrier Reef Coast Tour'
 const copy = {
   "en": {
-    "action": "Continue to Training",
+    "action": "Race Preparation",
     "steps": [
       "Click the highlighted Open Race button in December to start the guided tour. Opening the page does not apply for the race.",
       "Check costs, team limits and riders per team. Compare these with your budget and available riders.",
@@ -11,11 +11,11 @@ const copy = {
       "Follow the elevation chart from left to right. Locate the last climb and check how far it is from the finish before planning an attack.",
       "Check intermediate sprints, climbs and the finish. Decide where to contest points and where to save energy.",
       "Review the terrain split and weather when published. Use the race or replay controls here when available.",
-      "Expand Race Information to check teams, riders and later the results. After acceptance, save riders, equipment and staff in Race Plan before the 24-hour lock. Save tactics 3 hours before each stage."
+      "Expand Race Information to check teams, riders and later the results. Assume your team has been accepted for the Great Barrier Reef Coast Tour. This guide changes nothing in your club. In Accepted Races, find the race, check its deadline and open Race Plan. Under the standard schedule, confirmation opens preparation 14 game days before the start."
     ]
   },
   "de": {
-    "action": "Weiter zum Training",
+    "action": "Rennvorbereitung",
     "steps": [
       "Klicke im Dezember auf die markierte Schaltfläche „Rennen öffnen“. Dadurch meldest du dich nicht an.",
       "Prüfe Kosten, Teamlimits und Fahrerzahl. Vergleiche sie mit Budget und Kader.",
@@ -25,11 +25,11 @@ const copy = {
       "Lies das Höhenprofil von links nach rechts. Prüfe den Abstand vom letzten Anstieg zum Ziel.",
       "Prüfe Zwischensprints, Bergwertungen und Ziel. Wo lohnt sich der Kampf um Punkte?",
       "Prüfe Gelände und Wetter, sobald verfügbar. Hier findest du auch Rennen und Wiederholung.",
-      "Öffne die Renninformationen für Teams, Fahrer und Ergebnisse. Nach Zusage Fahrer, Material und Personal vor der Sperre 24 Stunden vor dem Start speichern, Taktik 3 Stunden vor jeder Etappe."
+      "Öffne die Renninformationen für Teams, Fahrer und Ergebnisse. Angenommen, dein Team ist angenommen. Diese Anleitung ändert nichts. Öffne unter Angenommene Rennen den Rennplan. Normalerweise beginnt die Vorbereitung 14 Spieltage vor dem Start."
     ]
   },
   "es": {
-    "action": "Ir a Entrenamiento",
+    "action": "Preparación de carrera",
     "steps": [
       "Pulsa el botón resaltado para abrir la carrera de diciembre. Esto no envía una solicitud.",
       "Revisa costes, equipos y ciclistas permitidos según tu presupuesto y plantilla.",
@@ -39,11 +39,11 @@ const copy = {
       "Lee el perfil de izquierda a derecha. Comprueba la distancia entre la última subida y la meta.",
       "Revisa esprints, puertos y meta para decidir dónde disputar puntos.",
       "Consulta terreno y previsión cuando esté disponible. Aquí puedes ver la carrera o la repetición.",
-      "Abre la información de carrera para ver equipos, ciclistas y resultados. Tras la aceptación guarda ciclistas, material y personal antes del cierre 24 horas antes de la salida y tácticas 3 horas antes de cada etapa."
+      "Abre la información de carrera para ver equipos, ciclistas y resultados. Supón que te han aceptado. La guía no cambia tu club. Abre el plan desde Carreras aceptadas. Normalmente dispones de 14 días de juego."
     ]
   },
   "fr": {
-    "action": "Passer à l’entraînement",
+    "action": "Préparation de course",
     "steps": [
       "Clique sur le bouton surligné pour ouvrir la course de décembre. Cela ne dépose aucune candidature.",
       "Vérifie les coûts, les limites d’équipes et de coureurs selon ton budget et ton effectif.",
@@ -53,11 +53,11 @@ const copy = {
       "Lis le profil de gauche à droite. Vérifie la distance entre la dernière montée et l’arrivée.",
       "Repère les sprints, les cols et l’arrivée pour choisir où marquer des points.",
       "Consulte le terrain et la météo une fois publiée. Regarde ici la course ou sa rediffusion si disponible.",
-      "Ouvre les informations pour voir équipes, coureurs et résultats. Après acceptation enregistre coureurs, matériel et personnel avant le verrouillage 24 h avant le départ et les tactiques 3 h avant chaque étape."
+      "Ouvre les informations pour voir équipes, coureurs et résultats. Supposons ton équipe acceptée. Ce guide ne modifie rien. Ouvre le plan depuis les courses acceptées, normalement 14 jours de jeu avant le départ."
     ]
   },
   "it": {
-    "action": "Vai all’allenamento",
+    "action": "Preparazione gara",
     "steps": [
       "Premi il pulsante evidenziato per aprire la gara di dicembre. Non viene inviata alcuna domanda.",
       "Verifica costi, squadre e corridori ammessi rispetto a budget e rosa.",
@@ -67,11 +67,11 @@ const copy = {
       "Leggi il profilo da sinistra a destra. Controlla la distanza dall’ultima salita al traguardo.",
       "Controlla sprint, salite e arrivo per decidere dove cercare punti.",
       "Consulta terreno e meteo quando pubblicato. Qui puoi vedere gara o replay se disponibili.",
-      "Apri le informazioni per squadre, corridori e risultati. Dopo la conferma salva corridori, attrezzatura e staff prima del blocco 24 ore prima del via e le tattiche 3 ore prima di ogni tappa."
+      "Apri le informazioni per squadre, corridori e risultati. Supponi di essere stato accettato. La guida non cambia il club. Apri il piano dalle gare accettate, normalmente 14 giorni di gioco prima."
     ]
   },
   "ru": {
-    "action": "К тренировкам",
+    "action": "Подготовка к гонке",
     "steps": [
       "Нажми выделенную кнопку открытия декабрьской гонки. Это не отправит заявку.",
       "Сверь расходы и лимиты команд и гонщиков с бюджетом и составом.",
@@ -81,11 +81,11 @@ const copy = {
       "Читай профиль слева направо. Проверь расстояние от последнего подъёма до финиша.",
       "Изучи спринты, подъёмы и финиш. Реши, где бороться за очки.",
       "Проверь рельеф и прогноз после публикации. Здесь можно посмотреть гонку или повтор, когда они доступны.",
-      "Открой сведения о гонке для просмотра команд, участников и результатов. После подтверждения сохрани состав, оборудование и персонал до блокировки за 24 часа до старта, тактику за 3 часа до каждого этапа."
+      "Открой сведения о гонке для просмотра команд, участников и результатов. Предположим, команду приняли. Урок ничего не меняет. Открой план в списке принятых гонок, обычно за 14 игровых дней."
     ]
   },
   "hr": {
-    "action": "Nastavi na trening",
+    "action": "Priprema utrke",
     "steps": [
       "Klikni označeni gumb za otvaranje utrke u prosincu. Time ne šalješ prijavu.",
       "Provjeri troškove i broj ekipa i vozača prema proračunu i sastavu.",
@@ -95,11 +95,11 @@ const copy = {
       "Čitaj profil slijeva nadesno. Provjeri udaljenost zadnjeg uspona od cilja.",
       "Provjeri sprinteve, uspone i cilj te odaberi gdje se boriti za bodove.",
       "Provjeri teren i prognozu kad bude objavljena. Ovdje možeš pratiti utrku ili snimku kada je dostupna.",
-      "Otvori informacije za ekipe, vozače i rezultate. Nakon potvrde spremi vozače, opremu i osoblje prije zaključavanja 24 sata prije starta, a taktiku 3 sata prije svake etape."
+      "Otvori informacije za ekipe, vozače i rezultate. Pretpostavimo da je ekipa prihvaćena. Vodič ništa ne mijenja. Otvori plan iz prihvaćenih utrka, obično 14 dana igre prije starta."
     ]
   },
   "sr-Latn": {
-    "action": "Nastavi na trening",
+    "action": "Priprema trke",
     "steps": [
       "Klikni na označeno dugme za otvaranje trke u decembru. Time ne šalješ prijavu.",
       "Proveri troškove i broj ekipa i vozača prema budžetu i sastavu.",
@@ -109,7 +109,7 @@ const copy = {
       "Čitaj profil sleva nadesno. Proveri udaljenost poslednjeg uspona od cilja.",
       "Proveri sprintove, uspone i cilj i izaberi gde se boriti za bodove.",
       "Proveri teren i prognozu kada bude objavljena. Ovde možeš pratiti trku ili snimak kada je dostupan.",
-      "Otvori informacije za ekipe, vozače i rezultate. Posle potvrde sačuvaj vozače, opremu i osoblje pre zaključavanja 24 sata pre starta, a taktiku 3 sata pre svake etape."
+      "Otvori informacije za ekipe, vozače i rezultate. Pretpostavimo da je ekipa prihvaćena. Vodič ništa ne menja. Otvori plan iz prihvaćenih trka, obično 14 dana igre pre starta."
     ]
   }
 }
