@@ -742,7 +742,7 @@ type RiderTransferListPageProps = {
 export default function RiderTransferListPage(props: RiderTransferListPageProps) {
   const { t } = useTranslation('transfers')
   const { t: tc } = useTranslation('common')
-  const [marketView,setMarketView] = useState<ManagementView>('detailed')
+  const [activityView, setActivityView] = useState<ManagementView>('detailed')
 
   const {
     clubId,
@@ -1304,16 +1304,40 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
     outgoingNegotiationActivityItems,
   ])
 
-  const visibleTransferActivityItems = useMemo(
-    () => (activityMode === 'incoming' ? incomingActivityItems : outgoingActivityItems),
-    [activityMode, incomingActivityItems, outgoingActivityItems]
-  )
+  // The compact view is strictly club-owned offer activity, never the public market.
+  // Match seller negotiations back to their original offer so the fee stays visible.
+  const teamOffersByActivityId = useMemo(() => {
+    const result = new Map<string, TransferOfferRow>()
+    const received = new Map<string, TransferOfferRow>()
+    for (const offer of mySentOffers || []) {
+      if (offer.buyer_club_id === clubId) result.set(`incoming-offer-${offer.id}`, offer)
+    }
+    for (const offer of myReceivedOffers || []) {
+      if (offer.seller_club_id !== clubId) continue
+      result.set(`outgoing-offer-${offer.id}`, offer)
+      received.set(offer.id, offer)
+    }
+    for (const negotiation of mySellerNegotiations || []) {
+      const offer = received.get(negotiation.offer_id)
+      if (offer && negotiation.seller_club_id === clubId) {
+        result.set(`outgoing-negotiation-${negotiation.id}`, offer)
+      }
+    }
+    return result
+  }, [clubId, mySentOffers, myReceivedOffers, mySellerNegotiations])
+
+  const visibleTransferActivityItems = useMemo(() => {
+    const items = activityMode === 'incoming' ? incomingActivityItems : outgoingActivityItems
+    return activityView === 'compact'
+      ? items.filter(item => teamOffersByActivityId.has(item.id))
+      : items
+  }, [activityMode, activityView, incomingActivityItems, outgoingActivityItems, teamOffersByActivityId])
 
   const [activityPage, setActivityPage] = useState(1)
 
   useEffect(() => {
     setActivityPage(1)
-  }, [activityMode, visibleTransferActivityItems.length])
+  }, [activityMode, activityView, visibleTransferActivityItems.length])
 
   const activityTotalPages = Math.max(
     1,
@@ -1327,6 +1351,70 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
       startIndex + ACTIVITY_ITEMS_PER_PAGE
     )
   }, [visibleTransferActivityItems, activityPage])
+
+  const renderActivityActions = (item: TransferActivityItem) => (
+    <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 lg:self-center">
+      {item.riderId ? (
+        <button
+          type="button"
+          onClick={() =>
+            onOpenRiderProfile(item.riderId!, item.riderIsOwnedByUser)
+          }
+          className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
+        >
+          {t('activity.openRider')}
+        </button>
+      ) : null}
+
+      {item.actionLabel ? (
+        <button
+          type="button"
+          disabled={item.actionDisabled}
+          onClick={() => {
+            if (item.actionKind === 'open_negotiation' && item.negotiationIdToOpen) {
+              onOpenNegotiation(item.negotiationIdToOpen)
+              return
+            }
+
+            if (item.actionKind === 'review_offer' && item.offerIdToReview) {
+              onOpenOfferReview(item.offerIdToReview)
+              return
+            }
+
+            if (item.actionKind === 'withdraw_offer' && item.withdrawOfferId) {
+              onWithdrawSentOffer(item.withdrawOfferId)
+            }
+          }}
+          className={`rounded-md px-3 py-1.5 text-xs font-medium ${
+            item.actionDisabled
+              ? 'cursor-not-allowed border border-gray-200 bg-gray-100 text-gray-400'
+              : 'bg-yellow-400 text-black hover:bg-yellow-300'
+          }`}
+        >
+          {item.actionLabel}
+        </button>
+      ) : null}
+
+      {item.cancelNegotiationLabel && item.cancelNegotiationId ? (
+        <button
+          type="button"
+          disabled={item.cancelNegotiationDisabled}
+          onClick={() => {
+            if (item.cancelNegotiationId) {
+              onWithdrawNegotiation(item.cancelNegotiationId)
+            }
+          }}
+          className={`rounded-md px-3 py-1.5 text-xs font-medium ${
+            item.cancelNegotiationDisabled
+              ? 'cursor-not-allowed border border-gray-200 bg-gray-100 text-gray-400'
+              : 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
+          }`}
+        >
+          {item.cancelNegotiationLabel}
+        </button>
+      ) : null}
+    </div>
+  )
 
   return (
     <div className="space-y-4">
@@ -1428,7 +1516,6 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
           </div>
         </div>
 
-        <div className="mt-4 flex justify-end"><ManagementViewToggle value={marketView} onChange={setMarketView} /></div>
         <div className="mt-4 space-y-3">
           {riderLoading ? (
             <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
@@ -1438,23 +1525,6 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
             <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
               {t('transferList.empty')}
             </div>
-          ) : marketView === 'compact' ? (
-            <ManagementCompactTable columns={['rider','age','role','overall','seller','price','expires','actions'].map(key => tc('compactManagement.' + key))}
-              rows={paginatedUnifiedMarketRows.map(item => {
-                const riderName = getPreferredRiderName({full_name:item.raw.full_name, display_name:item.display_name || item.raw.display_name,rider_id:item.rider_id},t('common.unknownRider'))
-                const expiredLabel = t('common.expired')
-                const countdown = getGameCountdownLabel(item.expires_on_game_date,gameState,t('common.noExpiry'),expiredLabel,item.raw.time_left_label)
-                return {id:item.key,selected:item.is_user_active || item.listing_id === selectedMarketListingId,cells:[
-                  <div><button type="button" onClick={() => onSelectMarketItem(item)} className="font-semibold text-blue-700 hover:underline">{riderName}</button>{item.is_own_item && <div className="text-blue-700">{t('transferList.own')}</div>}{item.is_user_active && <div className="text-amber-800">{t('transferList.activeOffer')}</div>}</div>,
-                  item.age_years ?? '—', item.role && /^ttt?$/i.test(item.role.trim()) ? item.role.toUpperCase() : item.role || '—',
-                  item.overall_label ?? '—',stripLabelPrefix(item.seller_label),formatTransferAmount(item.amount_value),countdown,
-                  <div className="flex flex-wrap items-center gap-2 whitespace-nowrap">
-                    {!item.is_own_item && <RiderShortlistButton clubId={clubId} riderId={item.rider_id} riderName={riderName} sourceType="transfer_list" sourceId={item.listing_id}/>}
-                    <MarketActionButton label={item.is_user_active ? t('transferList.offerActive') : t('transferList.makeOffer')}
-                      onClick={() => onQuickActionMarketItem(item)} disabled={item.is_own_item || countdown === expiredLabel || item.is_user_active}/>
-                  </div>
-                ]}
-              })} />
           ) : (
             paginatedUnifiedMarketRows.map((item) => (
               <MarketListRow
@@ -1524,7 +1594,8 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <ManagementViewToggle value={activityView} onChange={setActivityView} />
             <label className="text-xs font-medium uppercase tracking-wide text-gray-500">
               {t('activity.view')}
             </label>
@@ -1544,6 +1615,31 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
             <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50 px-4 py-5 text-sm text-gray-500">
               {t('activity.empty')}
             </div>
+          ) : activityView === 'compact' ? (
+            <ManagementCompactTable
+              columns={[
+                tc('compactManagement.rider'),
+                activityMode === 'incoming' ? t('activity.seller') : t('transferOffer.buyer'),
+                tc('compactManagement.price'),
+                tc('compactManagement.status'),
+                tc('compactManagement.expires'),
+                tc('compactManagement.actions'),
+              ]}
+              rows={paginatedTransferActivityItems.map(item => {
+                const offer = teamOffersByActivityId.get(item.id)!
+                const otherClub = item.mode === 'incoming'
+                  ? safeText(offer.seller_club_name || clubNameMap[offer.seller_club_id], unknownClubLabel)
+                  : resolveBuyerClubName(item, unknownClubLabel)
+                return { id: item.id, cells: [
+                  <span className="font-semibold">{item.riderName}</span>,
+                  otherClub,
+                  formatMoney(offer.offered_price),
+                  <span className={`inline-flex rounded-md border px-2 py-1 text-xs ${getActivityStatusClasses(item.tone)}`}>{item.statusLabel}</span>,
+                  item.detailChips?.find(chip => chip.label === t('activity.expires'))?.value ?? noExpiryLabel,
+                  renderActivityActions(item),
+                ] }
+              })}
+            />
           ) : (
             paginatedTransferActivityItems.map((item) => (
               <div
@@ -1614,67 +1710,7 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
                     ) : null}
                   </div>
 
-                  <div className="ml-auto flex shrink-0 flex-wrap items-center justify-end gap-2 lg:self-center">
-                    {item.riderId ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onOpenRiderProfile(item.riderId!, item.riderIsOwnedByUser)
-                        }
-                        className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50"
-                      >
-                        {t('activity.openRider')}
-                      </button>
-                    ) : null}
-
-                    {item.actionLabel ? (
-                      <button
-                        type="button"
-                        disabled={item.actionDisabled}
-                        onClick={() => {
-                          if (item.actionKind === 'open_negotiation' && item.negotiationIdToOpen) {
-                            onOpenNegotiation(item.negotiationIdToOpen)
-                            return
-                          }
-
-                          if (item.actionKind === 'review_offer' && item.offerIdToReview) {
-                            onOpenOfferReview(item.offerIdToReview)
-                            return
-                          }
-
-                          if (item.actionKind === 'withdraw_offer' && item.withdrawOfferId) {
-                            onWithdrawSentOffer(item.withdrawOfferId)
-                          }
-                        }}
-                        className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                          item.actionDisabled
-                            ? 'cursor-not-allowed border border-gray-200 bg-gray-100 text-gray-400'
-                            : 'bg-yellow-400 text-black hover:bg-yellow-300'
-                        }`}
-                      >
-                        {item.actionLabel}
-                      </button>
-                    ) : null}
-
-                    {item.cancelNegotiationLabel && item.cancelNegotiationId ? (
-                      <button
-                        type="button"
-                        disabled={item.cancelNegotiationDisabled}
-                        onClick={() => {
-                          if (item.cancelNegotiationId) {
-                            onWithdrawNegotiation(item.cancelNegotiationId)
-                          }
-                        }}
-                        className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                          item.cancelNegotiationDisabled
-                            ? 'cursor-not-allowed border border-gray-200 bg-gray-100 text-gray-400'
-                            : 'border border-red-200 bg-red-50 text-red-700 hover:bg-red-100'
-                        }`}
-                      >
-                        {item.cancelNegotiationLabel}
-                      </button>
-                    ) : null}
-                  </div>
+                  {renderActivityActions(item)}
                 </div>
               </div>
             ))

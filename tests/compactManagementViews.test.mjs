@@ -43,17 +43,28 @@ test('training overview uses effective plans while detailed editing and premium 
   assert.match(s, /isPremium && clubId \? \(\s*<PremiumRiderDevelopmentPanel/)
   assert.match(s, /tutorialMode !== 'steps'/)
 })
-test('race preparation and stage equipment retain existing selection and capacity guards', () => {
+test('race preparation uses original rider and equipment cards with the locks and capacity guards intact', () => {
   const s = read('src/pages/dashboard/RacePreparation.tsx')
-  assert.match(s, /disabled=\{!canEdit \|\| Boolean\(blockedReason\) \|\| Boolean\(medicalReason\)\}/)
-  assert.match(s, /onChange=\{\(\) => toggleRider\(option.rider_id\)\}/)
+  assert.doesNotMatch(s, /ManagementViewToggle|ManagementCompactTable|riderSelectionView|equipmentView/)
+  assert.match(s, /const selectable = canEdit && !blocked && !medicallyUnavailable/)
+  assert.match(s, /<RiderSelectionCard/)
   assert.match(s, /equipmentSaveDisabled = saveDisabled \|\| capacityConflicts.length > 0/)
-  assert.match(s, /equipmentView === 'compact'/)
 })
-test('transfer and inventory compact views use masked ratings and existing action guards', () => {
-  const transfer = read('src/pages/dashboard/transfers/RiderTransferListPage.tsx').split("marketView === 'compact'")[1].split('paginatedUnifiedMarketRows.map((item)')[0]
-  assert.match(transfer, /item.overall_label/)
-  assert.match(transfer, /disabled=\{item.is_own_item \|\| countdown === expiredLabel \|\| item.is_user_active\}/)
+test('only personal transfer activity uses the compact table with existing actions', () => {
+  const s = read('src/pages/dashboard/transfers/RiderTransferListPage.tsx')
+  assert.doesNotMatch(s, /marketView/)
+  assert.match(s, /offer.buyer_club_id === clubId/)
+  assert.match(s, /offer.seller_club_id !== clubId/)
+  assert.match(s, /items.filter\(item => teamOffersByActivityId.has\(item.id\)\)/)
+  assert.match(s, /paginatedUnifiedMarketRows.map\(\(item\) => \(\s*<MarketListRow/)
+  const compact = s.split("activityView === 'compact' ? (")[1].split('paginatedTransferActivityItems.map((item)')[0]
+  assert.match(compact, /teamOffersByActivityId.get\(item.id\)/)
+  assert.match(compact, /formatMoney\(offer.offered_price\)/)
+  assert.match(compact, /renderActivityActions\(item\)/)
+  assert.match(s, /onOpenOfferReview\(item.offerIdToReview\)/)
+  assert.match(s, /onWithdrawSentOffer\(item.withdrawOfferId\)/)
+})
+test('inventory compact view retains existing action guards', () => {
   const inventory = read('src/pages/dashboard/equipment/components/EquipmentInventoryTab.tsx').split("inventoryView === 'compact'")[1].split('groupedItems.map')[0]
   assert.match(inventory, /disabled=\{!canRepair\(item\)\}/)
   assert.match(inventory, /disabled=\{!canRunAction\(item\)\}/)
