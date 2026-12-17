@@ -8,6 +8,7 @@
  * Repair, Sell, and Discard actions live here instead of a separate Maintenance tab.
  */
 
+import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import type { TFunction } from 'i18next'
 import { getEquipmentTerrainRole, type EquipmentTerrainRole } from '../equipmentTerrain'
@@ -297,6 +298,8 @@ export default function EquipmentInventoryTab({
   equipmentAccess,
 }: EquipmentInventoryTabProps): JSX.Element {
   const { t } = useTranslation('equipment')
+  const { t: tc } = useTranslation('common')
+  const [inventoryView,setInventoryView] = useState<ManagementView>('detailed')
   const [items, setItems] = useState<EquipmentInventoryItem[]>([])
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState<EquipmentCategory>('frame')
@@ -909,7 +912,7 @@ export default function EquipmentInventoryTab({
 
       <div className="rounded-lg bg-white shadow-sm">
         <div className="border-b border-gray-100 p-4">
-          <h3 className="font-semibold text-gray-900">{t('inventory.ownedEquipment')}</h3>
+          <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-gray-900">{t('inventory.ownedEquipment')}</h3><ManagementViewToggle value={inventoryView} onChange={setInventoryView} /></div>
           <p className="text-xs text-gray-500">
             {terrainRole
               ? t('inventory.showingRole', {
@@ -932,6 +935,19 @@ export default function EquipmentInventoryTab({
               category: getEquipmentCategoryDisplayLabel(category, t),
             })}
           </div>
+        ) : inventoryView === 'compact' ? (
+          <ManagementCompactTable columns={['item','quality','condition','status','assignedRider','actions'].map(key => tc('compactManagement.' + key))}
+            rows={filteredItems.map(item => ({id:item.id,cells:[
+              <div><span className="font-semibold">{item.display_name}</span><div className="text-slate-500">{getEquipmentCategoryDisplayLabel(item.equipment_category,t)}</div>{item.used_in_default_setup && <div className="text-blue-700">{t('inventory.defaultSetup')}</div>}</div>,
+              t(getQualityTranslationKey(item.quality_score)), formatCondition(item.condition_percent),
+              <span className={`rounded px-2 py-1 ${getStatusBadgeClass(item.status)}`}>{getEquipmentStatusDisplayLabel(item.status,t)}</span>,
+              item.assigned_rider_name ?? '—',
+              <div className="flex flex-wrap gap-2 whitespace-nowrap">
+                <button type="button" disabled={!canRepair(item)} onClick={() => void openActionModal('repair',item)} className="font-medium text-yellow-700 disabled:opacity-40">{t('inventory.repair')}</button>
+                <button type="button" disabled={!canRunAction(item)} onClick={() => void openActionModal('sell',item)} className="font-medium text-green-700 disabled:opacity-40">{t('inventory.sell')}</button>
+                <button type="button" disabled={!canRunAction(item)} onClick={() => void openActionModal('discard',item)} className="font-medium text-red-700 disabled:opacity-40">{t('inventory.discard')}</button>
+              </div>
+            ]}))} />
         ) : (
           <div className="divide-y divide-gray-100">
             {groupedItems.map(group => {

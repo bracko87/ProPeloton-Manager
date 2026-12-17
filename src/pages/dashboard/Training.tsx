@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import PremiumRiderDevelopmentPanel from './training/PremiumRiderDevelopmentPanel'
 import {
   PremiumFeatureLock,
@@ -1154,6 +1155,7 @@ function isClubLevelActiveCampOnlyError(message: string): boolean {
 
 export default function TrainingPage(): JSX.Element {
   const { t, i18n } = useTranslation('training')
+  const { t: tc } = useTranslation('common')
   const isSerbianUi = (i18n.resolvedLanguage ?? i18n.language ?? 'en').startsWith('sr')
   const translateCampSystemMessage = (message: string): string => {
     const normalized = message.trim()
@@ -1180,6 +1182,8 @@ export default function TrainingPage(): JSX.Element {
   const initialTrainingTab: TabKey =
     requestedTab === 'development' || requestedTab === 'camps' ? requestedTab : 'regular'
   const [activeTab, setActiveTab] = useState<TabKey>(initialTrainingTab)
+  const [regularView, setRegularView] = useState<ManagementView>(focusedRiderId ? 'detailed' : 'compact')
+  const [compactEditRiderId, setCompactEditRiderId] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [isPremium, setIsPremium] = useState(false)
   const [premiumStatusLoading, setPremiumStatusLoading] = useState(true)
@@ -1256,13 +1260,12 @@ export default function TrainingPage(): JSX.Element {
   )
 
   const orderedRegularRoster = useMemo(() => {
-    if (!focusedRiderId) return roster
-
-    const matchedRider = roster.find(rider => rider.rider_id === focusedRiderId)
+    const preferredId = compactEditRiderId ?? focusedRiderId
+    if (!preferredId) return roster
+    const matchedRider = roster.find(rider => rider.rider_id === preferredId)
     if (!matchedRider) return roster
-
-    return [matchedRider, ...roster.filter(rider => rider.rider_id !== focusedRiderId)]
-  }, [roster, focusedRiderId])
+    return [matchedRider, ...roster.filter(rider => rider.rider_id !== preferredId)]
+  }, [roster, focusedRiderId, compactEditRiderId])
 
   const currentGameDateIso = useMemo(() => currentGameDate, [currentGameDate])
 
@@ -1993,6 +1996,7 @@ export default function TrainingPage(): JSX.Element {
   useEffect(() => {
     if (focusedRiderId) {
       setActiveTab('regular')
+      setRegularView('detailed')
     }
   }, [focusedRiderId])
 
@@ -3536,16 +3540,36 @@ export default function TrainingPage(): JSX.Element {
           ) : null}
 
           <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-            <div className="mb-4">
+            <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+              <div>
               <h3 className="text-lg font-semibold text-gray-900">{t('regular.riderOverrides')}</h3>
               <p className="mt-1 text-sm text-gray-600">
                 {isPremium
                   ? t('regular.riderOverridesPremium')
                   : t('regular.manualTrainingHelp')}
               </p>
+              </div>
+              {tutorialMode !== 'steps' && <ManagementViewToggle value={regularView} onChange={setRegularView} />}
             </div>
 
-            <div className="space-y-3">
+            {!isPremium && !premiumStatusLoading && <p className="mb-4 rounded-lg border border-yellow-200 bg-yellow-50 px-3 py-2 text-xs text-yellow-900">{tc('compactManagement.trainingPremiumNote')}</p>}
+
+            {regularView === 'compact' && tutorialMode !== 'steps' ? (
+              <ManagementCompactTable columns={['rider','role','overall','fatigue','availability','focus','intensity','plan','actions'].map(key => tc('compactManagement.' + key))}
+                rows={orderedRegularRoster.map(rider => {
+                  const effective = getEffectiveRegularTraining(rider)
+                  const sourceKey = { head_coach: 'regular.headCoach', manual_today: 'regular.manualToday', override: 'regular.persistentOverride', default: 'regular.teamDefault', none: 'regular.noPlan' }[effective.source]
+                  return { id: rider.rider_id, cells: [
+                    <div><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="font-semibold hover:underline">{getFullRiderName(rider)}</Link><div className="text-[11px] text-gray-500">{rider.team_label === 'U23' ? t('common.u23') : t('common.firstTeam')}</div></div>,
+                    rider.assigned_role ?? '—', rider.overall ?? '—', rider.fatigue == null ? '—' : `${rider.fatigue}/100`,
+                    <span className={`whitespace-nowrap rounded-full px-2 py-1 ${AVAILABILITY_BADGE_STYLES[rider.availability_status]}`}>{t(AVAILABILITY_TRANSLATION_KEYS[rider.availability_status])}</span>,
+                    effective.focus_code ? formatTrainingFocusLabel(effective.focus_code, t) : t('regular.noPlan'),
+                    effective.intensity && !isDayOffFocus(effective.focus_code ?? '') ? formatTrainingIntensityLabel(effective.intensity, t) : '—',
+                    t(sourceKey),
+                    <button type="button" className="rounded border border-slate-300 px-2 py-1 font-medium hover:bg-slate-100" onClick={() => {setCompactEditRiderId(rider.rider_id); setRegularView('detailed')}}>{tc('compactManagement.edit')}</button>
+                  ] }
+                })} />
+            ) : <div className="space-y-3">
               {orderedRegularRoster.map(rider => {
                 const effective = getEffectiveRegularTraining(rider)
                 const draft = buildPlanRowForRider(rider)
@@ -3559,7 +3583,7 @@ export default function TrainingPage(): JSX.Element {
                 const hasClearableOverride = coachEnabled
                   ? hasTodayOverride
                   : hasPersistentOverride
-                const isFocusedRider = focusedRiderId === rider.rider_id
+                const isFocusedRider = (compactEditRiderId ?? focusedRiderId) === rider.rider_id
                 const draftIsDayOff = isDayOffFocus(draft.focus_code)
 
                 return (
@@ -3770,7 +3794,7 @@ export default function TrainingPage(): JSX.Element {
                   </div>
                 )
               })}
-            </div>
+            </div>}
           </div>
         </div>
       ) : null}

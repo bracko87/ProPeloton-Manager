@@ -1,3 +1,4 @@
+import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import React, { useEffect, useMemo, useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import TransferHistoryPanel from './TransferHistoryPanel'
@@ -740,6 +741,8 @@ type RiderTransferListPageProps = {
 
 export default function RiderTransferListPage(props: RiderTransferListPageProps) {
   const { t } = useTranslation('transfers')
+  const { t: tc } = useTranslation('common')
+  const [marketView,setMarketView] = useState<ManagementView>('detailed')
 
   const {
     clubId,
@@ -1425,6 +1428,7 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
           </div>
         </div>
 
+        <div className="mt-4 flex justify-end"><ManagementViewToggle value={marketView} onChange={setMarketView} /></div>
         <div className="mt-4 space-y-3">
           {riderLoading ? (
             <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
@@ -1434,6 +1438,23 @@ export default function RiderTransferListPage(props: RiderTransferListPageProps)
             <div className="rounded-lg border border-gray-100 bg-gray-50 p-4 text-sm text-gray-500">
               {t('transferList.empty')}
             </div>
+          ) : marketView === 'compact' ? (
+            <ManagementCompactTable columns={['rider','age','role','overall','seller','price','expires','actions'].map(key => tc('compactManagement.' + key))}
+              rows={paginatedUnifiedMarketRows.map(item => {
+                const riderName = getPreferredRiderName({full_name:item.raw.full_name, display_name:item.display_name || item.raw.display_name,rider_id:item.rider_id},t('common.unknownRider'))
+                const expiredLabel = t('common.expired')
+                const countdown = getGameCountdownLabel(item.expires_on_game_date,gameState,t('common.noExpiry'),expiredLabel,item.raw.time_left_label)
+                return {id:item.key,selected:item.is_user_active || item.listing_id === selectedMarketListingId,cells:[
+                  <div><button type="button" onClick={() => onSelectMarketItem(item)} className="font-semibold text-blue-700 hover:underline">{riderName}</button>{item.is_own_item && <div className="text-blue-700">{t('transferList.own')}</div>}{item.is_user_active && <div className="text-amber-800">{t('transferList.activeOffer')}</div>}</div>,
+                  item.age_years ?? '—', item.role && /^ttt?$/i.test(item.role.trim()) ? item.role.toUpperCase() : item.role || '—',
+                  item.overall_label ?? '—',stripLabelPrefix(item.seller_label),formatTransferAmount(item.amount_value),countdown,
+                  <div className="flex flex-wrap items-center gap-2 whitespace-nowrap">
+                    {!item.is_own_item && <RiderShortlistButton clubId={clubId} riderId={item.rider_id} riderName={riderName} sourceType="transfer_list" sourceId={item.listing_id}/>}
+                    <MarketActionButton label={item.is_user_active ? t('transferList.offerActive') : t('transferList.makeOffer')}
+                      onClick={() => onQuickActionMarketItem(item)} disabled={item.is_own_item || countdown === expiredLabel || item.is_user_active}/>
+                  </div>
+                ]}
+              })} />
           ) : (
             paginatedUnifiedMarketRows.map((item) => (
               <MarketListRow

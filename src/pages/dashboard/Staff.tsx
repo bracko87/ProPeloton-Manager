@@ -1,3 +1,4 @@
+import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import { CurrentClubName } from '@/components/shared/CurrentClubName'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
@@ -4879,6 +4880,8 @@ function StaffRolesInformationModal({
 
 export default function StaffPage() {
   const { t } = useTranslation('staff')
+  const { t: tc } = useTranslation('common')
+  const [staffView,setStaffView] = useState<ManagementView>('detailed')
   const location = useLocation()
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -5673,6 +5676,23 @@ export default function StaffPage() {
           />
         </div>
 
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-semibold text-gray-900">{tc('compactManagement.staffOverview')}</h3>
+          <ManagementViewToggle value={staffView} onChange={setStaffView} />
+        </div>
+        {staffView === 'compact' ? <div className="mt-3">
+          <ManagementCompactTable columns={['staff','role','expertise','salary','contract','assignment'].map(key => tc('compactManagement.' + key))}
+            rows={staffMembers.filter(staff => visibleRoleTabs.some(tab => tab.role === staff.role)).map(staff => ({
+              id: staff.id, cells: [
+                <button type="button" onClick={() => setSelectedStaff(staff)} className="font-semibold text-blue-700 hover:underline">{staff.name}</button>,
+                t(ROLE_TRANSLATION_KEYS[staff.role].label),
+                staff.stats[0]?.value ?? '—',
+                formatCurrency(staff.salaryWeekly),
+                staff.contractPrimaryLabel,
+                getStaffAssignmentLabel(staff, t).text,
+              ]
+            }))} />
+        </div> : null}
         <div className="mt-8">
           <SectionTitle
             title={t('rolesSection.title')}
@@ -5728,7 +5748,7 @@ export default function StaffPage() {
             </div>
           ) : null}
 
-          {selectedRoleMembers.length > 0 ? (
+          {selectedRoleMembers.length > 0 ? staffView === 'compact' ? null : (
             <div className="space-y-4">
               {selectedRoleMembers.map((staff) => (
                 <StaffListRow key={staff.id} staff={staff} onOpen={setSelectedStaff} />

@@ -15,6 +15,7 @@ import { readRegistrationTimelineV2, parseRegistrationGameTime, formatRegistrati
  */
 
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import { useTranslation } from "react-i18next";
 import appI18n from "../../i18n";
 import type { TFunction } from "i18next";
@@ -1785,6 +1786,8 @@ export default function RacePreparationPage(): JSX.Element {
 
 function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): JSX.Element {
   const { t, i18n } = useTranslation("racePreparation");
+  const { t: tc } = useTranslation('common');
+  const [riderSelectionView,setRiderSelectionView] = useState<ManagementView>('detailed');
   const locale = i18n.resolvedLanguage || i18n.language;
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -3762,7 +3765,22 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                       </div>
                     ) : null}
 
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="mb-3 flex justify-end"><ManagementViewToggle value={riderSelectionView} onChange={setRiderSelectionView} /></div>
+                    {riderSelectionView === 'compact' ? <ManagementCompactTable
+                      columns={['selected','rider','role','fatigue','availability'].map(key => tc('compactManagement.' + key))}
+                      rows={visibleRiderOptions.map(option => {
+                        const rider = asRecord(option.rider)
+                        const selected = cleanSelectedRiderIds.includes(option.rider_id)
+                        const blockedReason = formatBlockedResourceReason(blockedRiderMap.get(option.rider_id))
+                        const medicalReason = medicallyUnavailableRiderMap.get(option.rider_id)
+                        return {id: option.rider_id, selected, cells: [
+                          <input type="checkbox" checked={selected} disabled={!canEdit || Boolean(blockedReason) || Boolean(medicalReason)} aria-label={getRiderName(option.rider)} onChange={() => toggleRider(option.rider_id)} />,
+                          <span className="font-semibold">{getRiderName(option.rider)}</span>,
+                          localizeRacePrepBackendText(option.assigned_role ?? '—'),
+                          medicalReason || blockedReason ? '—' : String(rider.fatigue ?? '—'),
+                          medicalReason || blockedReason || localizeRacePrepBackendText(formatAvailabilityStatusLabel(getRiderAvailabilityStatus(rider))),
+                        ]}
+                      })} /> : <div className="grid gap-3 md:grid-cols-2">
                       {visibleRiderOptions.map((option) => {
                         const selected = cleanSelectedRiderIds.includes(
                           option.rider_id,
@@ -3792,7 +3810,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                           />
                         );
                       })}
-                    </div>
+                    </div>}
                   </RacePackageCard>
 
                   <RacePackageCard
@@ -10906,6 +10924,7 @@ function StageRiderEquipmentCard({
   saving: boolean;
   disabled: boolean;
 }) {
+  const [equipmentView, setEquipmentView] = useState<ManagementView>('detailed');
   const assignmentCounts = getEquipmentPresetAssignmentCounts(equipmentByRider);
   const capacityConflicts = getEquipmentCapacityConflicts({
     equipmentPresetOptions,
@@ -10984,7 +11003,8 @@ function StageRiderEquipmentCard({
         </div>
       ) : null}
 
-      <div className="mt-4 flex-1 space-y-3">
+      <div className="mt-3 flex justify-end"><ManagementViewToggle value={equipmentView} onChange={setEquipmentView} /></div>
+      <div className={equipmentView === 'compact' ? "mt-2 flex-1 space-y-1" : "mt-4 flex-1 space-y-3"}>
         {riders.length === 0 && (
           <div className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">
             No riders found from the submitted Race Plan yet.
@@ -11009,7 +11029,7 @@ function StageRiderEquipmentCard({
             <div
               key={riderId}
               className={[
-                "grid gap-3 rounded-xl border p-3 md:grid-cols-[1fr_300px]",
+                equipmentView === 'compact' ? "grid items-center gap-1 rounded-md border px-2 py-1 md:grid-cols-[1fr_300px]" : "grid gap-3 rounded-xl border p-3 md:grid-cols-[1fr_300px]",
                 selectedIsOverCapacity
                   ? "border-red-200 bg-red-50/50"
                   : "border-slate-200 bg-white",
