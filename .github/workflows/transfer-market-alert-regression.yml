@@ -1,0 +1,45 @@
+name: Transfer market alert SQL regression
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'tests/sql/transfer_market_alert_*.sql'
+      - '.github/workflows/transfer-market-alert-regression.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'tests/sql/transfer_market_alert_*.sql'
+      - '.github/workflows/transfer-market-alert-regression.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer-alerts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: isolated_fixture_only
+          POSTGRES_DB: transfer_alert_test
+        options: >-
+          --health-cmd "pg_isready -U postgres -d transfer_alert_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the transfer worker against synthetic PostgreSQL data only
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          set -euo pipefail
+          cat tests/sql/transfer_market_alert_fixture.sql \
+            supabase/migrations/20261217180059_repair_transfer_market_alert_contract_and_pagination.sql \
+            tests/sql/transfer_market_alert_regression.sql |
+            docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d transfer_alert_test
