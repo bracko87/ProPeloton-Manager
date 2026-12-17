@@ -1780,6 +1780,10 @@ function getStageHeaderProfileTranslationKey(label: string): string {
 }
 
 export default function RacePreparationPage(): JSX.Element {
+  return <PreparationWorkspace />;
+}
+
+function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): JSX.Element {
   const { t, i18n } = useTranslation("racePreparation");
   const locale = i18n.resolvedLanguage || i18n.language;
   const [searchParams] = useSearchParams();
@@ -1892,7 +1896,7 @@ export default function RacePreparationPage(): JSX.Element {
       setTutorialLoading(false);
     }
 
-    void loadRacePreparationTutorialProgress();
+    if (!exampleTab) void loadRacePreparationTutorialProgress();
 
     return () => {
       alive = false;
@@ -2818,6 +2822,47 @@ export default function RacePreparationPage(): JSX.Element {
   }
 
   useEffect(() => {
+    if (exampleTab) {
+      // Only public stage IDs are used for profile reads. No club or preparation IDs.
+      const race = { name:tourName, country_code:"AU", category:"2.2", start_date:"2000-12-26", end_date:"2000-12-28", status:"scheduled", is_stage_race:true, stage_count:3 };
+      const stages = [
+        ["730b90c0-7b0f-4675-8256-d124d35a6e12","Cairns","Port Douglas","flat",128.2],
+        ["a89d6d13-3761-44a8-acf6-b0a51b50af07","Innisfail","Atherton","mountain",147.8],
+        ["23f959da-4008-440d-b3d3-179da98dbf45","Innisfail","Cairns","hilly",151.8],
+      ].map(([id,start,finish,terrain,distance],i)=>({
+        id, stage_number:i+1, stage_date:'2000-12-'+(26+i), start_city:start, finish_city:finish,
+        start_city_name:start, finish_city_name:finish, distance_km:distance, terrain_type:terrain,
+        planned_start_hour_number:6, planned_start_minute:45, planned_start_time_label:"06:45",
+      }));
+      const riders = [
+        ["Luca Moretti","Sprinter","IT",12],["Mateo Silva","Climber","PT",19],
+        ["Elias Weber","All-rounder","DE",16],["Ivan Kovač","Domestique","HR",25],
+        ["Max Reid","Domestique","AU",10],["Noah Martin","Breakaway","FR",42],
+      ].map(([name,role,country,fatigue],i)=>({
+        rider_id:"demo-"+i,club_rider_id:"demo-"+i,assigned_role:role,
+        rider:{id:"demo-"+i,full_name:name,first_name:String(name).split(" ")[0],last_name:String(name).split(" ")[1],
+          country_code:country,fatigue,availability_status:"available",role_label:role,fitness:87-i},
+      }));
+      const staff = Object.keys(staffRoleLabelKeys).map((role_type,i)=>({id:"staff-"+i,role_type,staff_name:["Alex Rossi","Jan Klein","Marc Dupont","Tom Ellis"][i]}));
+      const assets = Object.fromEntries([...new Set(raceAssetKeys.map(getAssetInventoryKey))].map(k=>[k,
+        raceAssetKeys.filter(slot=>getAssetInventoryKey(slot)===k).map(slot=>({id:slot,display_name:racePrepText(assetLabelKeys[slot]),asset_level:2,condition_percent:96}))]));
+      const status=exampleTab==="stagePlans"?"submitted":"draft";
+      const demo = {has_target:true,race,stages,stage_plans:[],current_game_date:"2000-12-14",
+        current_game_timestamp:"2000-12-14T10:00:00",setup_window_opens_on:"2000-12-12",rider_submission_deadline_on:"2000-12-25",
+        entry_rules:{min_riders_per_team:5,max_riders_per_team:6,race_class_code:"2.2"},
+        entry:{status:"accepted"},race_package_status:status,preparation:{status,cost_breakdown_json:{
+          policy_travel_cost_cash:2200,policy_accommodation_cost_cash:1600,asset_transport_cost_cash:900,policy_logistics_cost_cash:300,total_cost_cash:5000}}};
+      setTarget(demo as unknown as RacePreparationTarget);
+      setAcceptedRaces([{...demo,race_id:"demo",race_team_entry_id:"demo",stage_count:3,status:"accepted"}] as unknown as AcceptedRacePreparationRow[]);
+      setSelectableData({riders,staff,assets,blockedResources:[],equipmentPresets:[{id:"default",label:"Road",is_default:true}],
+        supplies:STAGE_STOCK_KEYS.map(supply_key=>({supply_key,quantity_available:80}))} as unknown as RacePreparationSelectableData);
+      setSelectedRiderIds(riders.slice(0,5).map(r=>r.rider_id));
+      setSelectedStaffIds(staff.map(r=>r.id));
+      setSelectedAssets({...createEmptySelectedAssets(),team_bus:"team_bus",team_car_1:"team_car_1",equipment_van:"equipment_van"});
+      setActiveTab(exampleTab);
+      setLoading(false);
+      return;
+    }
     const tabFromUrl = normalizeRacePreparationTab(searchParams.get("tab"));
     const raceIdFromUrl = searchParams.get("raceId");
 
@@ -3437,64 +3482,51 @@ export default function RacePreparationPage(): JSX.Element {
     });
   }
 
-  // Never bind the hypothetical acceptance to a real club's editable plan.
-  if (!tutorialLoading && tutorialMode === "steps") {
-    const guide = preparationGuide(locale)[tutorialStepIndex];
+  const guide = preparationGuide(locale)[tutorialStepIndex];
+  const guiding = !exampleTab && !tutorialLoading && tutorialMode === "steps";
+  useLayoutEffect(() => {
+    if (!guiding) return;
+    const find = () => {
+      const node = document.querySelector<HTMLElement>('[data-tutorial-target="' + guide.target + '"]');
+      if (!node) return false;
+      node.scrollIntoView({block:node.offsetHeight > window.innerHeight * .7 ? "start" : "center",inline:"nearest"});
+      if (node.offsetHeight > window.innerHeight * .7) window.scrollBy(0,-95);
+      return true;
+    };
+    if (find()) return;
+    const observer = new MutationObserver(()=>{if(find()) observer.disconnect()});
+    observer.observe(document.body,{subtree:true,childList:true});
+    return ()=>observer.disconnect();
+  }, [guiding,guide.target]);
+
+  if (guiding) {
     const tab = guide.tab as RacePreparationTab;
-    const tabs = {acceptedRaces: t("tabs.accepted"), racePackage: t("tabs.racePlan"), stagePlans: t("tabs.stagePlans")};
-    const options = (items: ReadonlyArray<{value:string; label:string; description:string}>) => (
-      <dl className="divide-y divide-slate-100">
-        {items.map(item => <div key={item.value} className="py-2">
-          <dt className="font-semibold">{localizeRacePrepBackendText(item.label)}</dt>
-          <dd className="text-sm text-slate-600">{localizeRacePrepBackendText(item.description)}</dd>
-        </div>)}
-      </dl>
-    );
-    return <div className="space-y-5 p-6">
-      <h1 className="text-2xl font-bold">{t("page.title")} · {tourName}</h1>
-      <div className="flex flex-wrap gap-2">
-        {Object.entries(tabs).map(([id,label]) => <span key={id} className={id===tab ? "rounded-lg bg-yellow-400 px-4 py-2 font-semibold" : "rounded-lg bg-white px-4 py-2"}>{label}</span>)}
+    const last = tutorialStepIndex === racePreparationTutorialSteps.length-1;
+    const glossary = guide.target === "guide-early" ? ROAD_PHASE_1_TO_3_TACTIC_OPTIONS
+      : guide.target === "guide-finish" ? ROAD_PHASE_4_TACTIC_OPTIONS
+      : guide.target === "guide-roles" ? [...STAGE_TACTIC_PLAN_OPTIONS, ...STAGE_RIDER_ROLE_OPTIONS] : [];
+    const detail = glossary.map(item=>localizeRacePrepBackendText(item.label)+" — "+localizeRacePrepBackendText(item.description));
+    const titles:Record<string,string> = {
+      "guide-accepted-races":t("tabs.accepted"), "guide-race-plan":t("racePlan.ridersTitle"),
+      "guide-staff":t("racePlan.raceStaffTitle"), "guide-assets":t("racePlan.assetsTitle"),
+      "guide-submission":t("racePlan.costPreview"), "guide-validation":t("racePlan.validation"),
+      "guide-equipment":t("screen.riderEquipmentPackages"), "guide-supplies":t("screen.stageRaceSupplies"),
+      "guide-early":t("screen.individualTactics")+" · 1–3", "guide-finish":t("screen.individualTactics")+" · 4",
+      "guide-review":t("screen.selectedStageSave")
+    };
+    return <>
+      <div ref={node=>{ if(node) node.setAttribute("inert","") }} onClickCapture={event=>{event.preventDefault();event.stopPropagation()}}>
+        <PreparationWorkspace key={tab} exampleTab={tab}/>
       </div>
-      <section key={guide.key} data-tutorial-target={guide.target}
-        ref={node=>{ if(node) node.scrollIntoView({block:"start"}) }}
-        className="scroll-mt-24 max-w-2xl space-y-4 rounded-xl border bg-white p-5 text-slate-900 xl:w-1/2">
-        <h2 className="font-semibold">{tabs[tab]} · {tourName}</h2>
-        {tutorialStepIndex===0 && <p>26–28 Dec · 2.2 · Port Douglas → Atherton → Cairns</p>}
-        {tutorialStepIndex===1 && <div className="grid grid-cols-3 gap-3">{[1,2,3,4,5,6].map(n=>
-          <div key={n} className="rounded border p-3">{n===6 ? "＋" : "✓"} #{n}</div>)}</div>}
-        {tutorialStepIndex===2 && <>
-          <p>{Object.values(staffRoleLabelKeys).map(k=>t(k)).join(" · ")}</p>
-          <ul className="grid grid-cols-2 gap-2">{raceAssetKeys.map(k=><li className="rounded border p-2" key={k}>{t(assetLabelKeys[k])}</li>)}</ul>
-        </>}
-        {tutorialStepIndex===3 && <p className="rounded-lg bg-amber-50 p-4">{t("tabs.racePlan")} · 🔒 −24 h</p>}
-        {tutorialStepIndex===4 && <>
-          <p>1 · Port Douglas · 128.2 km<br/>2 · Atherton · 147.8 km<br/>3 · Cairns · 151.8 km</p>
-          {options(STAGE_TACTIC_PLAN_OPTIONS)}
-        </>}
-        {tutorialStepIndex===5 && options(STAGE_RIDER_ROLE_OPTIONS)}
-        {tutorialStepIndex===6 && <><h3>1–3</h3>{options(ROAD_PHASE_1_TO_3_TACTIC_OPTIONS)}</>}
-        {tutorialStepIndex===7 && <><h3>4</h3>{options(ROAD_PHASE_4_TACTIC_OPTIONS)}
-          <details><summary className="cursor-pointer font-semibold">ITT / TTT</summary>
-            {options(TT_TACTIC_OPTIONS)}
-            {options(TT_PACING_OPTIONS.map(o=>({...o, description: ({
-              follow_team_plan: "Use the team pacing strategy.",
-              controlled: "Ride conservatively to reduce fatigue and the risk of fading.",
-              steady: "Maintain a normal, even rhythm.",
-              hard: "Go faster at a higher energy cost.",
-              maximum_effort: "Use full power with a high risk of fading before the finish.",
-            } as Record<string,string>)[o.value]})))}
-          </details></>}
-        {tutorialStepIndex===8 && <ul>{["Port Douglas","Atherton","Cairns"].map((city,i)=>
-          <li className="border-b py-3" key={city}>{i+1} · {city} · 🔒 −{STAGE_PLAN_LOCK_HOURS_BEFORE_START} h</li>)}</ul>}
-      </section>
-      <TutorialTargetFrame target={guide.target}/>
-      <TutorialOverlay open variant="panel" title={tabs[tab]} body={guide.body}
+      <TutorialTargetFrame key={guide.target} target={guide.target}/>
+      <TutorialOverlay open compact alignLeft={["guide-submission","guide-validation","guide-roles","guide-finish","guide-calculation"].includes(guide.target)} variant="panel" title={titles[guide.target] ?? t("tabs.stagePlans")}
+        body={[guide.body,...detail].join("\n\n")}
         stepLabel={`${tutorialStepIndex+1}/${racePreparationTutorialSteps.length}`}
         primaryAction={guide.primaryAction} onPrimary={handleNextRacePreparationTutorialStep}
-        secondaryAction={tutorialStepIndex===8 ? "Finish for now" : "Skip tutorial"}
-        onSecondary={tutorialStepIndex===8 ? handleFinishRacePreparationTutorialForNow : handleSkipRacePreparationTutorial}
+        secondaryAction={last ? "Finish for now" : "Skip tutorial"}
+        onSecondary={last ? handleFinishRacePreparationTutorialForNow : handleSkipRacePreparationTutorial}
         onClose={handleCloseRacePreparationTutorial}/>
-    </div>
+    </>
   }
 
   if (loading) {
@@ -3574,17 +3606,17 @@ export default function RacePreparationPage(): JSX.Element {
 
       {activeTab === "acceptedRaces" && (
         <div className="space-y-5">
-          <UnifiedNationalRacePreparationPanel
+          {!exampleTab && <UnifiedNationalRacePreparationPanel
             onOpenRacePlan={(selection) =>
               selectNationalRace(selection, "racePackage")
             }
             onOpenStagePlans={(selection) =>
               selectNationalRace({ ...selection, submitted: true }, "stagePlans")
             }
-          />
+          />}
           <AcceptedRacesTab
             acceptedRaces={acceptedRaces}
-            selectedRaceId={raceId}
+            selectedRaceId={exampleTab ? "demo" : raceId}
             currentGameDate={target?.current_game_date}
             actionLoading={actionLoading}
             onPrepareRace={(id) => selectRace(id, "racePackage")}
@@ -3653,7 +3685,7 @@ export default function RacePreparationPage(): JSX.Element {
               <section className="grid gap-6 xl:grid-cols-[1.4fr_0.8fr]">
                 <div className="space-y-6">
                   <RacePackageCard
-                    title={t("racePlan.ridersTitle")}
+                    guideTarget="guide-race-plan" title={t("racePlan.ridersTitle")}
                     action={
                       <InfoTooltip
                         label={t("racePlan.riderFreshnessHelp")}
@@ -3764,7 +3796,7 @@ export default function RacePreparationPage(): JSX.Element {
                   </RacePackageCard>
 
                   <RacePackageCard
-                    title={t("racePlan.raceStaffTitle")}
+                    guideTarget="guide-staff" title={t("racePlan.raceStaffTitle")}
                     action={
                       <InfoTooltip
                         label={t("racePlan.raceStaffHelp")}
@@ -4037,7 +4069,7 @@ export default function RacePreparationPage(): JSX.Element {
                     </div>
                   </RacePackageCard>
 
-                  <RacePackageCard title={t("racePlan.assetsTitle")}>
+                  <RacePackageCard guideTarget="guide-assets" title={t("racePlan.assetsTitle")}>
                     {blockedAssetIds.size > 0 ? (
                       <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
                         {blockedAssetIds.size === 1
@@ -4113,7 +4145,7 @@ export default function RacePreparationPage(): JSX.Element {
                 </div>
 
                 <aside className="space-y-6">
-                  <RacePackageCard title={t("racePlan.costPreview")}>
+                  <RacePackageCard guideTarget="guide-submission" title={t("racePlan.costPreview")}>
                     <div className="space-y-2 text-sm">
                       <CostLine label={t("racePlan.travelTickets")} value={travelTickets} />
                       <CostLine label={t("racePlan.accommodation")} value={accommodation} />
@@ -4171,7 +4203,7 @@ export default function RacePreparationPage(): JSX.Element {
                     </div>
                   </RacePackageCard>
 
-                  <RacePackageCard title={t("racePlan.validation")}>
+                  <RacePackageCard guideTarget="guide-validation" title={t("racePlan.validation")}>
                     {quote?.errors?.length ? (
                       <div className="space-y-2">
                         {quote.errors.map((error) => (
@@ -4220,6 +4252,7 @@ export default function RacePreparationPage(): JSX.Element {
           <NationalSpecialStagePlan selection={nationalSpecialSelection} />
         ) : (
           <StagePlansTab
+            example={Boolean(exampleTab)}
             target={target}
             packageSubmitted={stagePlansOpen}
             raceId={raceId}
@@ -4379,7 +4412,7 @@ function AcceptedRacesTab({
   }
 
   return (
-    <section className="rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target="guide-accepted-races" className="rounded-2xl border bg-white p-5 shadow-sm">
       <div className="mb-4">
         <h2 className="text-lg font-semibold text-slate-900">{t("accepted.title")}</h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -7212,6 +7245,7 @@ function getAutomaticStagePlanIndex(
 }
 
 function StagePlansTab({
+  example,
   target,
   packageSubmitted,
   raceId,
@@ -7227,6 +7261,7 @@ function StagePlansTab({
   selectedStageIdFromUrl,
   onOpenRacePreview,
 }: {
+  example: boolean;
   target: RacePreparationTarget | null;
   packageSubmitted: boolean;
   raceId: UUID | null;
@@ -7829,7 +7864,7 @@ useEffect(() => {
   }, [target?.current_game_timestamp]);
 
   useEffect(() => {
-    if (!packageSubmitted) return;
+    if (example || !packageSubmitted) return;
 
     let cancelled = false;
 
@@ -7851,7 +7886,7 @@ useEffect(() => {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [packageSubmitted]);
+  }, [packageSubmitted, example]);
 
   useEffect(() => {
     const preparationId = String(target?.preparation?.id ?? "");
@@ -8496,7 +8531,7 @@ useEffect(() => {
               selectedStageQualityScore !== undefined &&
               selectedStageQualityScore !== null ? (
                 <span className="rounded-full border border-emerald-300 bg-white/70 px-2.5 py-1">
-                  {t(selectedStageQualityTierKey)} ·{" "}
+                  {racePrepText(selectedStageQualityTierKey)} ·{" "}
                   {Math.round(
                     normalizeNumericValue(selectedStageQualityScore, 0),
                   )}
@@ -8590,7 +8625,7 @@ useEffect(() => {
       />
 
       {!lockInfo.isLocked && !targetRaceAllWeatherCanceled && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+        <div data-tutorial-target="guide-review" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
           <div className="space-y-1 text-sm text-slate-600">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-semibold text-slate-900">{racePrepText("screen.selectedStageSave")}</span>
@@ -8610,7 +8645,7 @@ useEffect(() => {
                 {lockInfo.statusLabel}
               </span>
               {selectedStageWeatherCanceled ? (
-                <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200">{t('screen.stageCanceled')}</span>
+                <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 ring-1 ring-red-200">{racePrepText('screen.stageCanceled')}</span>
               ) : null}
               {isU23ManagedRace ? (
                 <span className="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700">
@@ -9764,7 +9799,7 @@ function StageCardsScroller({
   }
 
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div data-tutorial-target="guide-stage-plans" className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
           Stages
@@ -10021,7 +10056,7 @@ function RoleExplanationTooltip({ stage }: { stage?: JsonRecord | null }) {
       label="Team tactic and rider role help"
       panelWidthClass="w-[28rem]"
     >
-      <div className="mb-3 text-sm font-semibold text-slate-900">{t('screen.teamTacticPlans')}</div>
+      <div className="mb-3 text-sm font-semibold text-slate-900">{racePrepText('screen.teamTacticPlans')}</div>
       <div className="space-y-2">
         {STAGE_TACTIC_PLAN_OPTIONS.map((option) => (
           <div key={option.value}>
@@ -10879,7 +10914,7 @@ function StageRiderEquipmentCard({
   const equipmentSaveDisabled = saveDisabled || capacityConflicts.length > 0;
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target="guide-equipment" className="flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">{racePrepText("screen.riderEquipmentPackages")}</h2>
@@ -11696,7 +11731,7 @@ function StageRaceSuppliesCard({
   }
 
   return (
-    <section
+    <section data-tutorial-target="guide-supplies"
       className={[
         "rounded-2xl border p-5 shadow-sm",
         suppliesDisabledForTT
@@ -11734,7 +11769,7 @@ function StageRaceSuppliesCard({
           >
             {suppliesDisabledForTT ? (
               <>
-                <div className="text-sm font-semibold text-slate-900">{t('screen.timeTrialSupplies')}</div>
+                <div className="text-sm font-semibold text-slate-900">{racePrepText('screen.timeTrialSupplies')}</div>
                 <p className="mt-2">
                   Stage supplies are disabled for Prologue, ITT and TTT stages.
                 </p>
@@ -11900,7 +11935,7 @@ function StageRaceSuppliesCard({
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="text-sm font-semibold text-slate-900">{t('screen.raceJerseyKit')}</div>
+                <div className="text-sm font-semibold text-slate-900">{racePrepText('screen.raceJerseyKit')}</div>
                 <div className="mt-1 text-xs text-slate-500">
                   Strongly recommended for all selected riders. A shortage does not
                   block the stage; riders without a kit race with the team penalty.
@@ -12265,7 +12300,7 @@ function StageFinalCalculationCard({
   void exactBonusPreview;
 
   return (
-    <section className="rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target="guide-calculation" className="rounded-2xl border bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">{racePrepText("screen.finalStageCalculation")}</h2>
@@ -12608,7 +12643,7 @@ function StageTeamTacticCard({
     : "Time Trial Rider";
 
   return (
-    <section className="flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target="guide-roles" className="flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
@@ -12801,7 +12836,7 @@ function StageIndividualTacticsCard({
   const phaseGridTemplate = `250px repeat(${phases.length}, minmax(150px, 1fr))`;
 
   return (
-    <section className="rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target="guide-early" className="rounded-2xl border bg-white p-5 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">{racePrepText("screen.individualTactics")}</h2>
@@ -12937,7 +12972,7 @@ function StageIndividualTacticsCard({
             </div>
           )}
 
-          {riders.map((rider) => {
+          {riders.map((rider, riderIndex) => {
             const riderId = String(rider.id ?? "");
             const riderTactics = normalizeIndividualTacticsForRider(
               individualTacticsByRider[riderId],
@@ -12993,6 +13028,7 @@ function StageIndividualTacticsCard({
 
                   return (
                     <select
+                      data-tutorial-target={riderIndex===0 && phase.key===phases[phases.length-1].key ? "guide-finish" : undefined}
                       key={`${riderId}-${phase.key}`}
                       value={command}
                       disabled={disabled}
@@ -13474,16 +13510,18 @@ function InfoBox({ label, value }: { label: string; value: string }) {
 }
 
 function RacePackageCard({
+  guideTarget,
   title,
   action,
   children,
 }: {
+  guideTarget?: string;
   title: string;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border bg-white p-5 shadow-sm">
+    <section data-tutorial-target={guideTarget} className="rounded-2xl border bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-start justify-between gap-3">
         <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
         {action ? <div className="shrink-0">{action}</div> : null}
@@ -13565,7 +13603,7 @@ function RaceSharpnessDetailBox({
     <div className={`rounded-xl border px-3 py-2 ${toneClass}`}>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-semibold uppercase tracking-wide opacity-70">{t('screen.raceSharpness')}</div>
+          <div className="text-[10px] font-semibold uppercase tracking-wide opacity-70">{racePrepText('screen.raceSharpness')}</div>
           <div className="mt-0.5 text-sm font-bold">
             {percent}/100 · {localizeRacePrepBackendText(sharpness.race_sharpness_label)}
           </div>
@@ -13878,7 +13916,7 @@ function RacePreviewModal({
     <div className="fixed inset-0 z-50 bg-slate-950/60 p-3 sm:p-4">
       <div className="mx-auto flex h-[calc(100vh-1.5rem)] w-full max-w-[min(1680px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-slate-100 shadow-2xl sm:h-[calc(100vh-2rem)]">
         <div className="flex items-center justify-between border-b border-slate-200 bg-white px-5 py-3">
-          <div className="font-semibold text-slate-900">{t('screen.racePagePreview')}</div>
+          <div className="font-semibold text-slate-900">{racePrepText('screen.racePagePreview')}</div>
 
           <button
             type="button"

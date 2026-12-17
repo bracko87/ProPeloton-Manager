@@ -38,9 +38,9 @@ try{
    if(i>=3)await panel.getByText('Great Barrier Reef Coast Tour',{exact:true}).waitFor()
    await panel.getByRole('button',{name:i===11?'Race Preparation':'Next',exact:true}).evaluate(el=>el.click())
  }
- for(let i=1;i<=9;i++){
-   await panel.getByText(i+' / 9',{exact:true}).waitFor()
-   await panel.getByRole('button',{name:i===9?'Continue to Training':'Next',exact:true}).evaluate(el=>el.click())
+ for(let i=1;i<=14;i++){
+   await panel.getByText(i+' / 14',{exact:true}).waitFor()
+   await panel.getByRole('button',{name:i===14?'Continue to Training':'Next',exact:true}).evaluate(el=>el.click())
  }
  await page.getByText('Simulated Training page',{exact:true}).waitFor()
  assert.equal(external,0)

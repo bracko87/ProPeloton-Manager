@@ -30,6 +30,7 @@ type TutorialOverlayProps = {
   onDismiss?: () => void
   dismissLabel?: string
   primaryDisabled?: boolean
+  alignLeft?: boolean
   compact?: boolean
 }
 
@@ -149,6 +150,7 @@ export default function TutorialOverlay({
   onDismiss,
   dismissLabel = 'Dismiss tutorial',
   primaryDisabled = false,
+  alignLeft = false,
   compact = false,
 }: TutorialOverlayProps): JSX.Element | null {
   const { t, i18n } = useTranslation('tutorials')
@@ -611,7 +613,7 @@ export default function TutorialOverlay({
         key={`tutorial-panel-${contentKey}`}
         data-tutorial-overlay-panel="true"
         data-tutorial-draggable="true"
-        className={`fixed right-4 top-24 z-[1000] flex max-h-[calc(100vh-112px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl ${
+        className={`fixed ${alignLeft ? 'left-4' : 'right-4'} top-24 z-[1000] flex max-h-[calc(100vh-112px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl ${
           compact ? 'w-[560px]' : 'w-[640px]'
         }`}
         style={
