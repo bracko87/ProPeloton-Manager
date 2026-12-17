@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Terrain",
+    "all": "Tous les terrains",
+    "flat": "Plat",
+    "hilly": "Vallonné",
+    "mountain": "Montagne",
+    "timeTrial": "Contre-la-montre",
+    "cobbled": "Pavés",
+    "mixed": "Mixte"
+  },
   "page": {
     "title": "Calendrier",
     "description": "Aperçu de la saison, calendrier des courses et météo par équipe pour la date actuelle du match.",

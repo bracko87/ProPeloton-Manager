@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Terreno",
+    "all": "Todos los terrenos",
+    "flat": "Llano",
+    "hilly": "Ondulado",
+    "mountain": "Montaña",
+    "timeTrial": "Contrarreloj",
+    "cobbled": "Adoquines",
+    "mixed": "Mixto"
+  },
   "page": {
     "title": "Calendario",
     "description": "Descripción general de la temporada, calendario de carreras y clima del equipo para la fecha actual del juego.",

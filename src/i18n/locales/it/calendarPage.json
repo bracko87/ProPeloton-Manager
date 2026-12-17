@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Terreno",
+    "all": "Tutti i terreni",
+    "flat": "Pianura",
+    "hilly": "Collinare",
+    "mountain": "Montagna",
+    "timeTrial": "Cronometro",
+    "cobbled": "Pavé",
+    "mixed": "Misto"
+  },
   "page": {
     "title": "Calendario",
     "description": "Panoramica della stagione, calendario delle gare e tempo in squadra per la data attuale del gioco.",

@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Terrain",
+    "all": "All terrains",
+    "flat": "Flat",
+    "hilly": "Hilly",
+    "mountain": "Mountain",
+    "timeTrial": "Time trial",
+    "cobbled": "Cobbled",
+    "mixed": "Mixed"
+  },
   "page": {
     "title": "Calendar",
     "description": "Season overview, race schedule, and team-country weather for the current in-game date.",

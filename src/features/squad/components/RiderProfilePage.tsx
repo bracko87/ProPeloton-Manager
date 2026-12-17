@@ -5698,6 +5698,51 @@ export default function RiderProfilePage({
               </div>
 
               <div className="space-y-4">
+                <SectionCard
+                  title={t('skills.skillAttributes')}
+                  headerAction={
+                    <div className="inline-flex overflow-hidden rounded-full border border-slate-200 bg-slate-50 p-1">
+                      {(['basic', 'modern'] as RiderSkillViewMode[]).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => handleSkillViewModeChange(mode)}
+                          className={`rounded-full px-3 py-1 text-xs font-semibold transition ${skillViewMode === mode ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                        >
+                          {mode === 'basic' ? t('skills.basicView') : t('skills.modernView')}
+                        </button>
+                      ))}
+                    </div>
+                  }
+                >
+                  {skillViewMode === 'basic' ? (
+                    <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
+                      {skillRowColumns.map((column, columnIndex) => (
+                        <div key={columnIndex} className="divide-y divide-slate-100">
+                          {column.map((stat) => {
+                            const delta = skillDeltaMap[stat.key]
+                            const showDelta = Boolean(delta?.has_visible_delta && delta.delta_label)
+                            return (
+                              <DetailRow
+                                key={stat.key}
+                                label={stat.label}
+                                value={<span className="inline-flex min-w-[84px] items-center justify-end gap-2 whitespace-nowrap"><span className="w-8 text-right">{stat.value ?? 0}</span>{showDelta ? <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${getSkillDeltaBadgeClasses(delta?.delta_direction)}`} title={formatSkillDeltaSource(delta?.primary_source) ?? undefined}>{delta?.delta_label}</span> : null}</span>}
+                              />
+                            )
+                          })}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {skillRows.map((stat) => {
+                        const delta = skillDeltaMap[stat.key]
+                        return <SimpleAttributeRow key={stat.key} attributeCode={stat.key} label={stat.label} value={stat.value ?? 0} deltaLabel={delta?.has_visible_delta ? delta.delta_label : null} deltaDirection={delta?.has_visible_delta ? delta.delta_direction : null} sourceLabel={delta?.has_visible_delta ? formatSkillDeltaSource(delta.primary_source) : null} />
+                      })}
+                    </div>
+                  )}
+                </SectionCard>
+
                 <RiderPowerProfile riderId={selectedRider.id} skills={selectedRider} />
                 <SectionCard title={t('ownedProfile.basicInformation')}>
                   <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
@@ -5744,51 +5789,6 @@ export default function RiderProfilePage({
                       <div className="rounded-lg bg-slate-50 px-4 py-3 text-sm text-slate-700">{t('ownedProfile.development')}: <span className="font-semibold">{currentHealthCase.development_blocked ? t('statusLabels.blocked') : t('statusLabels.allowed')}</span></div>
                     </div>
                   ) : null}
-                </SectionCard>
-
-                <SectionCard
-                  title={t('skills.skillAttributes')}
-                  headerAction={
-                    <div className="inline-flex overflow-hidden rounded-full border border-slate-200 bg-slate-50 p-1">
-                      {(['basic', 'modern'] as RiderSkillViewMode[]).map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          onClick={() => handleSkillViewModeChange(mode)}
-                          className={`rounded-full px-3 py-1 text-xs font-semibold transition ${skillViewMode === mode ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
-                        >
-                          {mode === 'basic' ? t('skills.basicView') : t('skills.modernView')}
-                        </button>
-                      ))}
-                    </div>
-                  }
-                >
-                  {skillViewMode === 'basic' ? (
-                    <div className="grid grid-cols-1 gap-x-6 md:grid-cols-2">
-                      {skillRowColumns.map((column, columnIndex) => (
-                        <div key={columnIndex} className="divide-y divide-slate-100">
-                          {column.map((stat) => {
-                            const delta = skillDeltaMap[stat.key]
-                            const showDelta = Boolean(delta?.has_visible_delta && delta.delta_label)
-                            return (
-                              <DetailRow
-                                key={stat.key}
-                                label={stat.label}
-                                value={<span className="inline-flex min-w-[84px] items-center justify-end gap-2 whitespace-nowrap"><span className="w-8 text-right">{stat.value ?? 0}</span>{showDelta ? <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold ${getSkillDeltaBadgeClasses(delta?.delta_direction)}`} title={formatSkillDeltaSource(delta?.primary_source) ?? undefined}>{delta?.delta_label}</span> : null}</span>}
-                              />
-                            )
-                          })}
-                        </div>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="space-y-3">
-                      {skillRows.map((stat) => {
-                        const delta = skillDeltaMap[stat.key]
-                        return <SimpleAttributeRow key={stat.key} attributeCode={stat.key} label={stat.label} value={stat.value ?? 0} deltaLabel={delta?.has_visible_delta ? delta.delta_label : null} deltaDirection={delta?.has_visible_delta ? delta.delta_direction : null} sourceLabel={delta?.has_visible_delta ? formatSkillDeltaSource(delta.primary_source) : null} />
-                      })}
-                    </div>
-                  )}
                 </SectionCard>
 
                 <SectionCard title={t('ownedProfile.lastFiveRaces')} subtitle={t('ownedProfile.lastFiveSubtitle')}>

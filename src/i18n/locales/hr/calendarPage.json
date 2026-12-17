@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Teren",
+    "all": "Svi tereni",
+    "flat": "Ravno",
+    "hilly": "Brdovito",
+    "mountain": "Planinsko",
+    "timeTrial": "Kronometar",
+    "cobbled": "Kocke",
+    "mixed": "Mješovito"
+  },
   "page": {
     "title": "Kalendar",
     "description": "Pregled sezone, raspored utrka i vremenski uvjeti zemlje vašeg tima za trenutni datum u igri.",

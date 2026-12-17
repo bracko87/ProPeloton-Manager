@@ -1,4 +1,14 @@
 {
+  "terrain": {
+    "label": "Streckenprofil",
+    "all": "Alle Streckenprofile",
+    "flat": "Flach",
+    "hilly": "Hügelig",
+    "mountain": "Gebirge",
+    "timeTrial": "Zeitfahren",
+    "cobbled": "Kopfsteinpflaster",
+    "mixed": "Gemischt"
+  },
   "page": {
     "title": "Kalender",
     "description": "Saisonübersicht, Rennplan und Wetter im Land Ihres Teams für das aktuelle Datum im Spiel.",

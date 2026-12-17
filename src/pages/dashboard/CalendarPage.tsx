@@ -105,6 +105,7 @@ type RaceStageCalendarRow = {
   race_id: string
   stage_number: number | null
   stage_date: string
+  terrain_type?: string | null
   weather_cancelled?: boolean | null
   weather_cancellation_reason?: string | null
 }
@@ -145,6 +146,7 @@ type PremiumRaceFilters = {
   countryCode: string
   category: string
   raceType: string
+  terrain: string
   myRaceStatus: string
   applicationStatus: string
   sponsorTargetsOnly: boolean
@@ -154,6 +156,7 @@ const DEFAULT_PREMIUM_RACE_FILTERS: PremiumRaceFilters = {
   countryCode: 'all',
   category: 'all',
   raceType: 'all',
+  terrain: 'all',
   myRaceStatus: 'all',
   applicationStatus: 'all',
   sponsorTargetsOnly: false,
@@ -828,8 +831,41 @@ function resolvePremiumStatus(data: unknown): boolean {
   return possibleValues.some(value => value === true || value === 'true' || value === 1)
 }
 
-function isRaceAcceptedForUser(race: RaceCalendarItem): boolean {
-  return race.existing_application_status?.toLowerCase() === 'accepted'
+function isRacePlannedForUser(race: RaceCalendarItem): boolean {
+  const status = race.existing_application_status?.toLowerCase()
+  return status === 'accepted' || status === 'applied'
+}
+
+const RACE_TERRAIN_TYPES = ['flat', 'hilly', 'mountain', 'timeTrial', 'cobbled'] as const
+type RaceTerrain = typeof RACE_TERRAIN_TYPES[number]
+function getRaceTerrains(stages: RaceStageCalendarRow[]): RaceTerrain[] {
+  return Array.from(new Set(stages.flatMap(stage => {
+    const raw = stage.terrain_type?.trim().toLowerCase()
+    if (raw === 'individual_time_trial' || raw === 'team_time_trial' || raw === 'time_trial' || raw === 'prologue') return ['timeTrial' as const]
+    return RACE_TERRAIN_TYPES.includes(raw as RaceTerrain) ? [raw as RaceTerrain] : []
+  })))
+}
+
+const TERRAIN_ICON_PATHS: Record<RaceTerrain | 'mixed', string> = {
+  flat: '1,17 8,16 16,17 24,16 31,16',
+  hilly: '1,18 8,9 15,17 23,8 31,16',
+  mountain: '1,18 10,3 17,17 25,1 31,13',
+  timeTrial: '1,17 10,15 20,16 31,14',
+  cobbled: '1,17 6,12 11,17 16,12 21,17 26,12 31,17',
+  mixed: '1,18 8,17 14,6 20,17 26,3 31,15',
+}
+function RaceTerrainBadge({ terrains, t }: { terrains: RaceTerrain[]; t: CalendarT }) {
+  if (!terrains.length) return null
+  const type = terrains.length > 1 ? 'mixed' : terrains[0]
+  const label = t('terrain.' + type)
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700" title={terrains.map(item => t('terrain.' + item)).join(' · ')}>
+      <svg aria-hidden="true" viewBox="0 0 32 20" className="h-4 w-7 shrink-0 text-emerald-700">
+        <polyline points={TERRAIN_ICON_PATHS[type]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      {label}
+    </span>
+  )
 }
 
 function cleanRouteCity(value: string | null | undefined): string | null {
@@ -1239,7 +1275,7 @@ export default function CalendarPage(): JSX.Element {
                 supabase
                   .from('race_stages')
                   .select(
-                    'id, race_id, stage_number, stage_date, weather_cancelled, weather_cancellation_reason'
+                    'id, race_id, stage_number, stage_date, terrain_type, weather_cancelled, weather_cancellation_reason'
                   )
                   .in('race_id', chunk)
                   .order('stage_date', { ascending: true })
@@ -1265,6 +1301,7 @@ export default function CalendarPage(): JSX.Element {
                 race_id: stage.race_id,
                 stage_number: stage.stage_number,
                 stage_date: stage.stage_date,
+                terrain_type: stage.terrain_type ?? null,
                 weather_cancelled: stage.weather_cancelled ?? false,
                 weather_cancellation_reason: stage.weather_cancellation_reason ?? null,
               })
@@ -1636,6 +1673,7 @@ export default function CalendarPage(): JSX.Element {
       premiumRaceFilters.countryCode !== 'all',
       premiumRaceFilters.category !== 'all',
       premiumRaceFilters.raceType !== 'all',
+      premiumRaceFilters.terrain !== 'all',
       premiumRaceFilters.myRaceStatus !== 'all',
       premiumRaceFilters.applicationStatus !== 'all',
       isPremium && premiumRaceFilters.sponsorTargetsOnly,
@@ -1662,8 +1700,8 @@ export default function CalendarPage(): JSX.Element {
     return () => window.clearTimeout(timer)
   }, [loading, activeView, resolvedActiveRaceMonth, activeMonthRaces.length, location.search])
 
-  const acceptedSeasonRaceEntries = useMemo(() => {
-    return seasonRaceEntries.filter(race => isRaceAcceptedForUser(race))
+  const plannedSeasonRaceEntries = useMemo(() => {
+    return seasonRaceEntries.filter(race => isRacePlannedForUser(race))
   }, [seasonRaceEntries])
 
   const calendarDeepLink = useMemo(() => {
@@ -1707,6 +1745,11 @@ export default function CalendarPage(): JSX.Element {
         return false
       }
 
+      if (premiumRaceFilters.terrain !== 'all') {
+        const terrains = getRaceTerrains(raceStagesByRaceId[race.id] ?? [])
+        if (premiumRaceFilters.terrain === 'mixed' ? terrains.length < 2 : !terrains.includes(premiumRaceFilters.terrain as RaceTerrain)) return false
+      }
+
       const myRaceStatus = race.existing_application_status?.toLowerCase() ?? 'not_entered'
       if (
         premiumRaceFilters.myRaceStatus !== 'all' &&
@@ -1740,6 +1783,7 @@ export default function CalendarPage(): JSX.Element {
     guideRace,
     isPremium,
     premiumRaceFilters,
+    raceStagesByRaceId,
     sponsorObjectiveTargetsByRaceId,
   ])
 
@@ -2174,7 +2218,7 @@ export default function CalendarPage(): JSX.Element {
                   : []
 
                 const dayRaces = seasonFilters.races
-                  ? acceptedSeasonRaceEntries.filter(race =>
+                  ? plannedSeasonRaceEntries.filter(race =>
                       isDateWithinRange(
                         day.canonicalDate,
                         race.start_date,
@@ -2215,7 +2259,9 @@ export default function CalendarPage(): JSX.Element {
                               'rounded-md px-2 py-1 text-[11px] font-medium',
                               stageWeatherCanceled || raceAllWeatherCanceled
                                 ? 'bg-red-100 text-red-800 ring-1 ring-red-200'
-                                : 'bg-blue-100 text-blue-700',
+                                : race.existing_application_status?.toLowerCase() === 'applied'
+                                  ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-200'
+                                  : 'bg-green-100 text-green-700',
                             ].join(' ')}
                           >
                             <button
@@ -2224,6 +2270,7 @@ export default function CalendarPage(): JSX.Element {
                               className="text-left hover:underline"
                             >
                               {formatRaceBadgeLabel(race, day.canonicalDateString, raceStagesByRaceId, t)}
+                              {race.existing_application_status?.toLowerCase() === 'applied' ? <span className="block text-[10px]">{t('races.applied')}</span> : null}
                             </button>
                           </div>
                         )
@@ -2515,6 +2562,15 @@ export default function CalendarPage(): JSX.Element {
                       </label>
 
                       <label className="text-xs font-medium text-gray-600">
+                        {t('terrain.label')}
+                        <select value={premiumRaceFilters.terrain} onChange={event => updatePremiumRaceFilter('terrain', event.target.value)}
+                          className="mt-1 w-full rounded-md border border-gray-200 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-yellow-400 focus:outline-none focus:ring-1 focus:ring-yellow-400">
+                          <option value="all">{t('terrain.all')}</option>
+                          {[...RACE_TERRAIN_TYPES, 'mixed'].map(type => <option key={type} value={type}>{t('terrain.' + type)}</option>)}
+                        </select>
+                      </label>
+
+                      <label className="text-xs font-medium text-gray-600">
                         {t('filters.myRaceStatus')}
                         <select
                           value={premiumRaceFilters.myRaceStatus}
@@ -2693,6 +2749,8 @@ export default function CalendarPage(): JSX.Element {
                             {race.category}
                           </span>
                         ) : null}
+
+                        <RaceTerrainBadge terrains={getRaceTerrains(raceStagesByRaceId[race.id] ?? [])} t={t} />
 
                         {race.race_type ? (
                           <span
