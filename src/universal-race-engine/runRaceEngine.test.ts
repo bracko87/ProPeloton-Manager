@@ -19219,3 +19219,24 @@ describe('POL-010 physical intermediate crossing order', () => {
     expect(battle.rankings.filter(row => row.pointsAwarded > 0).every(row => front.includes(row.riderId))).toBe(true)
   })
 })
+
+
+describe('Prospective mountain rebalance simulation-only benchmark', () => {
+  it('reports 100 deterministic mountain flat-finish simulations without persistence', () => {
+    const rows = []
+    for (let seed = 0; seed < 100; seed++) {
+      const base = createPhase11iTerrainScenarioInput('medium_mountain')
+      const input = { ...base, engine: { ...base.engine, deterministicSeed: 'mountain-rebalance-benchmark-' + seed } }
+      const result = runRaceEngine(input)
+      const finish = result.finishResolution.classification
+      const winner = finish.find(row => row.rank === 1)!
+      expect(winner).toBeDefined()
+      expect(result.replaySynchronization.synchronized).toBe(true)
+      const leading = finish.filter(row => row.status === 'finished' && row.gapSeconds === 0)
+      const skills = new Map(input.riders.map(rider => [rider.riderId, rider.climbing]))
+      rows.push({ seed, leadingGroup: leading.length, weakInLead: leading.filter(row => (skills.get(row.riderId) ?? 100) < 60).length, winnerClimbing: skills.get(winner.riderId), winnerId: winner.riderId })
+    }
+    console.log('MOUNTAIN_REBALANCE_BENCHMARK ' + JSON.stringify(rows))
+    expect(rows).toHaveLength(100)
+  }, 180000)
+})
