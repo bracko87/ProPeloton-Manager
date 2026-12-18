@@ -8590,15 +8590,15 @@ function calculateRoadStepEnergyComponents(
     1,
   )
   const climbSkillCoefficient =
-    0.00125 + climbGradientPressure * 0.0015
+    0.0025 + climbGradientPressure * 0.003
   const terrainSkillEnergyMultiplier =
     effectiveTerrainType === 'climb' || effectiveTerrainType === 'steep_climb'
       ? clamp(
           1 +
             (50 - clamp(rider.climbing, 1, 100)) *
               climbSkillCoefficient,
-          0.93,
-          1.1,
+          0.85,
+          1.2,
         )
       : 1
   const riderEfficiencyMultiplier = clamp(
