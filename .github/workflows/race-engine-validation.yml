@@ -133,6 +133,20 @@ jobs:
           --reporter=dot
           -t "uses one 82% reactive-counterattack decision for the whole second opening wave and exposes it in replay|stores accepted opening attacks and the one original breakaway formation|never freezes an established opening escape at its launch gap|never publishes a road finisher with zero usable reserve|keeps every successful peloton attack in a physical F lifecycle|does not retroactively drop a rider before a later successful peloton attack|lets some successful decisive attacks establish a meaningful physical move before the chase fully organizes"
 
+      - name: Compare mountain benchmark against frozen original engine
+        if: github.event_name == 'pull_request' && github.head_ref == 'review/mountain-race-rebalance'
+        run: |
+          engine=src/universal-race-engine/runRaceEngine.ts
+          cp "$engine" /tmp/mountain-candidate.ts
+          trap 'cp /tmp/mountain-candidate.ts "$engine"' EXIT
+          git fetch --no-tags --depth=1 origin 88d7b706e04283aa9858fb7a25d46a835a449895
+          git show 88d7b706e04283aa9858fb7a25d46a835a449895:"$engine" > "$engine"
+          echo "ORIGINAL ENGINE BENCHMARK"
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts -t "reports 100 deterministic mountain flat-finish simulations without persistence" --reporter=verbose
+          cp /tmp/mountain-candidate.ts "$engine"
+          echo "CANDIDATE ENGINE BENCHMARK"
+          npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts -t "reports 100 deterministic mountain flat-finish simulations without persistence" --reporter=verbose
+
       - name: Run full legacy race-engine suite for visibility
         continue-on-error: true
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=dot --pool=threads
