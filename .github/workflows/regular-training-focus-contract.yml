@@ -1,0 +1,29 @@
+name: Regular training focus contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/pages/dashboard/Training.tsx'
+      - 'src/features/squad/components/RiderProfilePage.tsx'
+      - 'supabase/migrations/**'
+      - 'scripts/verify-regular-training-focus-contract.mjs'
+      - '.github/workflows/regular-training-focus-contract.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/pages/dashboard/Training.tsx'
+      - 'src/features/squad/components/RiderProfilePage.tsx'
+      - 'supabase/migrations/**'
+      - 'scripts/verify-regular-training-focus-contract.mjs'
+      - '.github/workflows/regular-training-focus-contract.yml'
+permissions:
+  contents: read
+jobs:
+  focus-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node scripts/verify-regular-training-focus-contract.mjs
