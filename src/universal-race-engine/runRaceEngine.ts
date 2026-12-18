@@ -16792,13 +16792,13 @@ export function resolveRoadPhase4Finish(
           suitabilityByRiderId.get(row.riderId)?.suitabilityScore ?? 0
         const phaseCommand = phase.commandEffect.performanceModifier
         const lowClimberPressure =
-          Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *
+          Math.max(0, (input.stage.terrainType === 'mountain' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *
           effort.hardness *
-          (input.stage.terrainType === 'hilly' ? 0.16 : 0.24)
+          (input.stage.terrainType === 'mountain' ? 0.32 : input.stage.terrainType === 'hilly' ? 0.16 : 0.24)
         const strongClimberSupport =
           Math.max(0, clamp(rider.climbing, 1, 100) - 60) *
           effort.hardness *
-          0.045
+          (input.stage.terrainType === 'mountain' ? 0.09 : 0.045)
         const holdScore = deterministicRound(
           climbingAbility * 0.55 +
             suitability * 0.08 +
@@ -16917,7 +16917,9 @@ export function resolveRoadPhase4Finish(
         // high-mountain selection. A 10s+ score margin masked the entire
         // 40-to-80 climbing-ability spread even on successive 5% climbs.
         ? clamp(8 - effort.hardness * 5, 4, 8)
-        : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)
+        : input.stage.terrainType === 'mountain'
+          ? clamp(7.5 - effort.hardness * 5, 2.5, 7.5)
+          : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)
     const requiredHoldScore = deterministicRound(
       calibratedSummit ? summitCalibration!.requiredHoldScore : referenceHoldScore - holdWindow,
       6,
