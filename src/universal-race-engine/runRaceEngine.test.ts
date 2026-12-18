@@ -19240,3 +19240,22 @@ describe('Prospective mountain rebalance simulation-only benchmark', () => {
     expect(rows).toHaveLength(100)
   }, 180000)
 })
+
+
+// Private local-only historical snapshot; never commit the input or output.
+describe('Private historical mountain snapshot comparison', () => {
+  const snapshotPath = process.env.PPM_PRIVATE_RACE_SNAPSHOT
+  it.skipIf(!snapshotPath)('runs a private historical snapshot without persistence', () => {
+    const input = JSON.parse(readFileSync(snapshotPath!, 'utf8')) as UniversalRaceEngineInput
+    expect(input.stage.terrainType).toBe('mountain')
+    expect(input.stage.finishType).toBe('flat_finish')
+    const result = runRaceEngine(input)
+    expect(result.replaySynchronization.synchronized).toBe(true)
+    const finish = result.finishResolution.classification
+    console.log('PRIVATE_RACE_SUMMARY ' + JSON.stringify({
+      riders: input.riders.length,
+      leadingGroup: finish.filter(row => row.status === 'finished' && row.gapSeconds === 0).length,
+      classification: finish.map(row => ({ riderId: row.riderId, rank: row.rank, gapSeconds: row.gapSeconds, status: row.status })),
+    }))
+  }, 180000)
+})
