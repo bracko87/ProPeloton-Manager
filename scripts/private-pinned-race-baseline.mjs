@@ -14,7 +14,15 @@ const candidate = process.argv.includes('--mountain-candidate')
 if (candidate && (!safe || !process.argv.includes('--safe-phase-diagnostic'))) throw new Error('Candidate requires safe phase diagnostic')
 const finishAudit = process.argv.includes('--finish-audit')
 if (finishAudit && (!safe || !process.argv.includes('--safe-phase-diagnostic'))) throw new Error('Finish audit requires safe phase diagnostic')
+const energyCandidate = process.argv.includes('--mountain-energy-candidate')
+if (energyCandidate && !candidate) throw new Error('Energy experiment requires mountain candidate')
 const loaded = new Set()
+function applyEnergyCandidate(source) {
+  const before = "          1 +\n            (50 - clamp(rider.climbing, 1, 100)) *\n              climbSkillCoefficient,\n          0.93,\n          1.1,"
+  const after = "          1 +\n            (50 - clamp(rider.climbing, 1, 100)) *\n              climbSkillCoefficient +\n            Math.max(0, 80 - clamp(rider.climbing, 1, 100)) * (0.004 + climbGradientPressure * 0.004) +\n            Math.max(0, 80 - endurance) * (0.002 + climbGradientPressure * 0.002),\n          0.93,\n          1.18,"
+  if (source.split(before).length !== 2) throw new Error('Energy patch guard failed')
+  return source.replace(before, after)
+}
 function applyCandidate(source) {
   const changes = [
     ["Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'hilly' ? 0.16 : 0.24)", "Math.max(0, (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.32 : input.stage.terrainType === 'hilly' ? 0.16 : 0.24)"],
@@ -49,7 +57,7 @@ const bundle = await build({
     b.onLoad({filter: /.*/, namespace: 'pinned'}, args => {
       const contents = execFileSync('git', ['show', args.path], {encoding:'utf8', maxBuffer: 32*1024*1024})
       loaded.add(args.path)
-      return {contents: candidate && args.path === entry ? applyCandidate(contents) : contents, loader:'ts'}
+      return {contents: candidate && args.path === entry ? (energyCandidate ? applyEnergyCandidate(applyCandidate(contents)) : applyCandidate(contents)) : contents, loader:'ts'}
     })
   }}]
 })
@@ -74,11 +82,11 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
   const finalization = c.buildUniversalIntermediatePointFinalization(input, readiness, commands, plan, battles)
   const grouping = c.buildUniversalPhase5GroupingSummary(input, difficulty, readiness, suitability, road)
   const finish = c.resolveUniversalFinishResolution({input, stageClassification:classification, riderReadiness:readiness, riderSuitability:suitability, roadCommandResolution:commands, roadRaceResolution:road, groupAndTimeResolution:grouping})
-  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
+  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, energyCandidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
   if (finishAudit) {
     const contexts = new Map(finish.riderContexts.map(r=>[r.riderId,r]))
     const riders = new Map(input.riders.map(r=>[r.riderId,r]))
-    console.log('PRIVATE_FINISH_AUDIT', JSON.stringify({mode:finish.finishMode, candidate, rows:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).map(r=>{
+    console.log('PRIVATE_FINISH_AUDIT', JSON.stringify({mode:finish.finishMode, candidate, energyCandidate, rows:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).map(r=>{
       const x=contexts.get(r.riderId), rider=riders.get(r.riderId)
       return {riderId:r.riderId,rank:r.rank,teamId:r.teamId,sprint:rider?.sprint,climbing:rider?.climbing,endurance:rider?.endurance,fatigue:rider?.fatigueBeforeStage,energy:x?.remainingEnergy,phase4Rank:x?.phase4FinishRank,phase4Score:x?.phase4FinishScore,command:x?.phase4Command,finishScore:r.finishScore,components:r.components}
     })}))
