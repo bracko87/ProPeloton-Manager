@@ -42,7 +42,7 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $
 DECLARE v_decision public.mountain_rebalance_stage_decision_v1;
 BEGIN
  IF p_stage_id IS NULL THEN RAISE EXCEPTION 'Missing stage identity'; END IF;
- PERFORM pg_advisory_xact_lock(hashtext('phase11b_claim:' || p_stage_id::text));
+ PERFORM pg_advisory_xact_lock(hashtextextended('phase11b_claim:' || p_stage_id::text,0));
  SELECT * INTO v_decision FROM public.mountain_rebalance_stage_decision_v1 WHERE stage_id=p_stage_id;
  IF FOUND THEN RETURN v_decision; END IF;
  INSERT INTO public.mountain_rebalance_stage_decision_v1(stage_id,lane)
@@ -52,7 +52,7 @@ BEGIN
 END;
 $;
 REVOKE ALL ON FUNCTION public.reserve_existing_mountain_stage_decision_v1(uuid) FROM PUBLIC, anon, authenticated, service_role;
--- Do not wire this helper until the exact production lock expression is verified.
+-- Lock expression matches the supplied v2 claim implementation; integration remains pending.
 -- Future SECURITY DEFINER claim integration will be the sole writer.
 -- No activation, backfill, triggers or worker changes in this draft.
 ROLLBACK;
