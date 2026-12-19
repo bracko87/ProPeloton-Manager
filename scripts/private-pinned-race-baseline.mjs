@@ -10,7 +10,22 @@ const allowed = new Set([worker, dependency])
 const snapshot = process.env.PPM_PRIVATE_RACE_SNAPSHOT
 if (!snapshot) throw new Error('Set PPM_PRIVATE_RACE_SNAPSHOT to a private local JSON file')
 const entry = worker + ':src/universal-race-engine/' + (safe ? 'runRaceEngineReplayCpuOptimizedPointCrossingV1.ts' : 'runRaceEngineDirectWorkerPointCrossingV1.ts')
+const candidate = process.argv.includes('--mountain-candidate')
+if (candidate && (!safe || !process.argv.includes('--safe-phase-diagnostic'))) throw new Error('Candidate requires safe phase diagnostic')
 const loaded = new Set()
+function applyCandidate(source) {
+  const changes = [
+    ["Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'hilly' ? 0.16 : 0.24)", "Math.max(0, (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.32 : input.stage.terrainType === 'hilly' ? 0.16 : 0.24)"],
+    ["effort.hardness *\n          0.045\n        const holdScore", "effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.09 : 0.045)\n        const holdScore"],
+    [": clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore", ": input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish'\n          ? clamp(7.5 - effort.hardness * 5, 2.5, 7.5)\n          : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore"]
+  ]
+  for (const [before, after] of changes) {
+    if (source.split(before).length !== 2) throw new Error('Candidate patch guard failed')
+    source = source.replace(before, after)
+  }
+  return source
+}
+
 const bundle = await build({
   stdin: { contents: 'export * from "pinned-entry";', resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, write: false, platform: 'node', format: 'esm',
@@ -32,7 +47,7 @@ const bundle = await build({
     b.onLoad({filter: /.*/, namespace: 'pinned'}, args => {
       const contents = execFileSync('git', ['show', args.path], {encoding:'utf8', maxBuffer: 32*1024*1024})
       loaded.add(args.path)
-      return {contents, loader:'ts'}
+      return {contents: candidate && args.path === entry ? applyCandidate(contents) : contents, loader:'ts'}
     })
   }}]
 })
@@ -57,7 +72,7 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
   const finalization = c.buildUniversalIntermediatePointFinalization(input, readiness, commands, plan, battles)
   const grouping = c.buildUniversalPhase5GroupingSummary(input, difficulty, readiness, suitability, road)
   const finish = c.resolveUniversalFinishResolution({input, stageClassification:classification, riderReadiness:readiness, riderSuitability:suitability, roadCommandResolution:commands, roadRaceResolution:road, groupAndTimeResolution:grouping})
-  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
+  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
   const replay = c.buildUniversalReplayTimeline(input, readiness, commands, road, battles, finalization, grouping, finish, groupsAtKm => {
     const p = c.buildUniversalIntermediatePointPlan(input, commands, road, groupsAtKm)
     const b = c.buildUniversalIntermediatePointBattles(input, readiness, road, p)
