@@ -13631,50 +13631,6 @@ function RaceSharpnessInlineText({
   );
 }
 
-function RaceSharpnessDetailBox({
-  sharpness,
-}: {
-  sharpness: RiderRaceSharpnessUiRow;
-}) {
-  const percent = Math.max(
-    0,
-    Math.min(
-      100,
-      Math.round(normalizeNumericValue(sharpness.race_sharpness_percent, 50)),
-    ),
-  );
-  const raceDaysLast14 = normalizeNumericValue(sharpness.race_days_last_14, 0);
-  const raceDaysLast30 = normalizeNumericValue(sharpness.race_days_last_30, 0);
-  const toneClass = getRaceSharpnessToneClass(sharpness.badge_tone);
-
-  return (
-    <div className={`rounded-xl border px-3 py-2 ${toneClass}`}>
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <div className="text-[10px] font-semibold uppercase tracking-wide opacity-70">{racePrepText('screen.raceSharpness')}</div>
-          <div className="mt-0.5 text-sm font-bold">
-            {percent}/100 · {localizeRacePrepBackendText(sharpness.race_sharpness_label)}
-          </div>
-        </div>
-        <div className="text-right text-[11px] font-semibold opacity-80">
-          {raceDaysLast14} / 14d
-          <br />
-          {raceDaysLast30} / 30d
-        </div>
-      </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/70">
-        <div
-          className="h-full rounded-full bg-current"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-      {sharpness.overload_warning ? (
-        <div className="mt-1 text-[11px] font-medium">{localizeRacePrepBackendText(sharpness.race_sharpness_message)}</div>
-      ) : null}
-    </div>
-  );
-}
-
 function RiderSelectionCard({
   option,
   selected,
@@ -13794,7 +13750,9 @@ function RiderSelectionCard({
                 })}
               </div>
             ) : null}
-
+            <div className="mt-2 text-[11px] leading-relaxed text-slate-400">
+              {racePrepText("screen.startingFreshnessHelp")}
+            </div>
           </>
         )}
       </button>
@@ -13808,7 +13766,6 @@ function RiderSelectionCard({
           <RiderInfoPopover
             option={option}
             currentGameDate={currentGameDate}
-            raceSharpness={raceSharpness}
           />
         </div>
       ) : null}
@@ -13819,11 +13776,9 @@ function RiderSelectionCard({
 function RiderInfoPopover({
   option,
   currentGameDate,
-  raceSharpness,
 }: {
   option: RacePreparationSelectableData["riders"][number];
   currentGameDate?: string;
-  raceSharpness?: RiderRaceSharpnessUiRow | null;
 }) {
   const rider = asRecord(option.rider);
   const countryCode = getRiderCountryCode(rider);
@@ -13873,33 +13828,6 @@ function RiderInfoPopover({
         <RiderPopupMetric label={racePrepText("screen.ranking", { defaultValue: "International ranking" })} value={ranking?.rank ?? "—"} />
         <RiderPopupMetric label={racePrepText("screen.points", { defaultValue: "International points" })} value={ranking?.points ?? "—"} />
       </div>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        <RiderPopupMetric
-          label={racePrepText("screen.fatigue")}
-          value={String(rider.fatigue ?? "—")}
-        />
-        <RiderPopupMetric
-          label={racePrepText("screen.fitness", { defaultValue: "Fitness" })}
-          value={String(
-            rider.fitness ??
-              rider.fitness_level ??
-              rider.form ??
-              rider.condition ??
-              "—",
-          )}
-        />
-        <RiderPopupMetric
-          label={racePrepText("screen.availability")}
-          value={String(rider.availability_status ?? "fit")}
-        />
-      </div>
-
-      {raceSharpness ? (
-        <div className="mt-3">
-          <RaceSharpnessDetailBox sharpness={raceSharpness} />
-        </div>
-      ) : null}
-
 
       <div className="mt-4">
         <div className="mb-2 font-semibold text-slate-900">Key skills</div>
