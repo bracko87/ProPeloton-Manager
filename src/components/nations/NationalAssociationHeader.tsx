@@ -53,7 +53,7 @@ export default function NationalAssociationHeader({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-col gap-4 2xl:flex-row 2xl:items-start 2xl:justify-between">
+      <div className="flex flex-col gap-4">
         <div className="flex items-start gap-3">
         {countryFlag ? (
           <img
@@ -108,10 +108,10 @@ export default function NationalAssociationHeader({
         </div>
       </div>
 
-        <div className="flex min-w-0 max-w-full flex-col items-end gap-2 self-start">
+        <div className="flex w-full min-w-0 flex-wrap items-center justify-between gap-2">
           <NationalAssociationTabs isCoach={isCoach} showGuide={showGuide} />
           {onRefresh ? (
-            <div className="flex w-full justify-end">
+            <div className="ml-auto flex shrink-0 justify-end">
               <button
                 type="button"
                 onClick={onRefresh}
