@@ -68,6 +68,12 @@ const module = await import('data:text/javascript;base64,' + Buffer.from(bundle.
 if (process.argv.includes('--safe-phase-diagnostic')) {
   if (!safe) throw new Error('Requires --safe-resume-core and the calculation input snapshot')
   const c = module
+  const seedCount = Number(process.env.PPM_PRIVATE_SEED_COUNT || '1')
+  if (!Number.isInteger(seedCount) || seedCount < 1 || seedCount > 100) throw new Error('Seed count must be 1–100')
+  const originalSeed = input.engine.deterministicSeed
+  const summaries = []
+  for (let seedIndex=0; seedIndex<seedCount; seedIndex++) {
+  input.engine.deterministicSeed = seedIndex === 0 ? originalSeed : originalSeed + ':private-benchmark:' + seedIndex
   const readiness = c.calculateAllRiderReadiness(input.riders)
   const classification = c.classifyStage(input.stage)
   const difficulty = c.calculateDifficulty(input, c.analyzeTerrain(input.stage))
@@ -82,8 +88,8 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
   const finalization = c.buildUniversalIntermediatePointFinalization(input, readiness, commands, plan, battles)
   const grouping = c.buildUniversalPhase5GroupingSummary(input, difficulty, readiness, suitability, road)
   const finish = c.resolveUniversalFinishResolution({input, stageClassification:classification, riderReadiness:readiness, riderSuitability:suitability, roadCommandResolution:commands, roadRaceResolution:road, groupAndTimeResolution:grouping})
-  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, energyCandidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
-  if (finishAudit) {
+  if (seedCount === 1) console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, energyCandidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
+  if (finishAudit && seedCount === 1) {
     const contexts = new Map(finish.riderContexts.map(r=>[r.riderId,r]))
     const riders = new Map(input.riders.map(r=>[r.riderId,r]))
     console.log('PRIVATE_FINISH_AUDIT', JSON.stringify({mode:finish.finishMode, candidate, energyCandidate, rows:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).map(r=>{
@@ -96,7 +102,15 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
     const b = c.buildUniversalIntermediatePointBattles(input, readiness, road, p)
     return {battles:b,finalization:c.buildUniversalIntermediatePointFinalization(input, readiness, commands, p, b)}
   })
-  console.log('PRIVATE_BASE_REPLAY', JSON.stringify({checkpoints:replay.checkpoints.length, validated:false, finalizationComplete:false}))
+  if (seedCount === 1) console.log('PRIVATE_BASE_REPLAY', JSON.stringify({checkpoints:replay.checkpoints.length, validated:false, finalizationComplete:false}))
+  const riderMap = new Map(input.riders.map(r=>[r.riderId,r]))
+  const leaders = finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0)
+  const winner = riderMap.get(finish.classification.find(r=>r.rank===1)?.riderId)
+  const row = {seedIndex,leadingGroup:leaders.length,weakClimbers:leaders.filter(r=>riderMap.get(r.riderId)?.climbing<70).length,strongClimbers:leaders.filter(r=>riderMap.get(r.riderId)?.climbing>=80).length,winnerClimbing:winner?.climbing,winnerSprint:winner?.sprint,winnerRole:winner?.riderType ?? winner?.role ?? null,checkpoints:replay.checkpoints.length}
+  summaries.push(row)
+  if (seedCount>1 && (seedIndex+1)%10===0) console.log('PRIVATE_BENCHMARK_PROGRESS', seedIndex+1)
+  }
+  if (seedCount>1) console.log('PRIVATE_BENCHMARK',JSON.stringify({candidate,energyCandidate,seedCount,validated:false,rows:summaries}))
   process.exit(0)
 }
 let result
