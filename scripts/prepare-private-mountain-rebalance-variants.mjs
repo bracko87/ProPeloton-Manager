@@ -24,15 +24,16 @@ const sources=[
  [direct,'runRaceEnginePass2FallbackPointCrossingV1.ts'],
  ['10aa4634882d0c8619a65c03595b960bde1c3996','runRaceEngineReplayCpuOptimizedPointCrossingV1.ts'],
 ];
+const verifyOnly=process.argv.includes('--verify-only');
 const dir=resolve('.mountain-rebalance-private-variants');
-if(existsSync(dir)) throw new Error('Output directory already exists; preserve previous review artifacts');
+if(!verifyOnly && existsSync(dir)) throw new Error('Output directory already exists; preserve previous review artifacts');
 const outputs=sources.map(([sha,name])=>{
  const source=execFileSync('git',['show',sha+':src/universal-race-engine/'+name],{encoding:'utf8',maxBuffer:32*1024*1024});
  return {sha,name,source:applyCandidate(source)};
 });
-mkdirSync(dir);
+if(!verifyOnly) mkdirSync(dir);
 for(const {sha,name,source} of outputs){
- writeFileSync(resolve(dir,name),source,{flag:'wx'});
+ if(!verifyOnly) writeFileSync(resolve(dir,name),source,{flag:'wx'});
  console.log('PATCH VERIFIED',sha,name);
 }
 console.log('Private review sources only; imports and worker compatibility still require validation.');
