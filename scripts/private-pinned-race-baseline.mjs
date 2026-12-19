@@ -12,7 +12,7 @@ if (!snapshot) throw new Error('Set PPM_PRIVATE_RACE_SNAPSHOT to a private local
 const entry = worker + ':src/universal-race-engine/' + (safe ? 'runRaceEngineReplayCpuOptimizedPointCrossingV1.ts' : 'runRaceEngineDirectWorkerPointCrossingV1.ts')
 const loaded = new Set()
 const bundle = await build({
-  stdin: { contents: 'export { runRaceEngine } from "pinned-entry";', resolveDir: process.cwd(), loader: 'ts' },
+  stdin: { contents: 'export * from "pinned-entry";', resolveDir: process.cwd(), loader: 'ts' },
   bundle: true, write: false, platform: 'node', format: 'esm',
   plugins: [{ name: 'immutable-git-source', setup(b) {
     b.onResolve({filter: /.*/}, args => {
@@ -40,6 +40,32 @@ console.log('PINNED_SOURCES', JSON.stringify([...loaded].sort()))
 const input = JSON.parse(readFileSync(snapshot, 'utf8'))
 if (input.stage?.terrainType !== 'mountain' || input.stage?.finishType !== 'flat_finish') throw new Error('Unexpected stage type')
 const module = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'))
+if (process.argv.includes('--safe-phase-diagnostic')) {
+  if (!safe) throw new Error('Requires --safe-resume-core and the calculation input snapshot')
+  const c = module
+  const readiness = c.calculateAllRiderReadiness(input.riders)
+  const classification = c.classifyStage(input.stage)
+  const difficulty = c.calculateDifficulty(input, c.analyzeTerrain(input.stage))
+  const suitability = c.calculateRiderSuitabilityScores(input, readiness, c.calculateStageSkillModel(input.stage))
+  const commands = c.buildRoadCommandResolution(input, readiness)
+  const p1 = c.resolveRoadPhase1Opening(input, readiness, commands)
+  const p2 = c.resolveRoadPhase2Development(input, readiness, suitability, commands, p1)
+  const p3 = c.resolveRoadPhase3Decisive(input, readiness, suitability, commands, p2)
+  const road = c.resolveRoadPhase4Finish(input, readiness, suitability, commands, p3)
+  const plan = c.buildUniversalIntermediatePointPlan(input, commands, road)
+  const battles = c.buildUniversalIntermediatePointBattles(input, readiness, road, plan)
+  const finalization = c.buildUniversalIntermediatePointFinalization(input, readiness, commands, plan, battles)
+  const grouping = c.buildUniversalPhase5GroupingSummary(input, difficulty, readiness, suitability, road)
+  const finish = c.resolveUniversalFinishResolution({input, stageClassification:classification, riderReadiness:readiness, riderSuitability:suitability, roadCommandResolution:commands, roadRaceResolution:road, groupAndTimeResolution:grouping})
+  console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
+  const replay = c.buildUniversalReplayTimeline(input, readiness, commands, road, battles, finalization, grouping, finish, groupsAtKm => {
+    const p = c.buildUniversalIntermediatePointPlan(input, commands, road, groupsAtKm)
+    const b = c.buildUniversalIntermediatePointBattles(input, readiness, road, p)
+    return {battles:b,finalization:c.buildUniversalIntermediatePointFinalization(input, readiness, commands, p, b)}
+  })
+  console.log('PRIVATE_BASE_REPLAY', JSON.stringify({checkpoints:replay.checkpoints.length, validated:false, finalizationComplete:false}))
+  process.exit(0)
+}
 let result
 try { result = module.runRaceEngine(input) } catch (error) {
   console.error('PRIVATE_RACE_ERROR', error instanceof Error ? error.message : String(error))
