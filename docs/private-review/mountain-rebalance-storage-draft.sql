@@ -20,6 +20,18 @@ CREATE TABLE IF NOT EXISTS public.mountain_rebalance_stage_decision_v1 (
 ALTER TABLE public.mountain_rebalance_control_v1 ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.mountain_rebalance_stage_decision_v1 ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.mountain_rebalance_control_v1, public.mountain_rebalance_stage_decision_v1 FROM PUBLIC, anon, authenticated, service_role;
+-- Enforce immutability even for accidental privileged application writes.
+CREATE OR REPLACE FUNCTION public.reject_mountain_rebalance_decision_mutation_v1()
+RETURNS trigger LANGUAGE plpgsql SET search_path = pg_catalog AS $
+BEGIN
+ RAISE EXCEPTION 'Stage engine decisions are immutable';
+END;
+$;
+REVOKE ALL ON FUNCTION public.reject_mountain_rebalance_decision_mutation_v1() FROM PUBLIC, anon, authenticated, service_role;
+DROP TRIGGER IF EXISTS mountain_rebalance_decision_immutable_v1 ON public.mountain_rebalance_stage_decision_v1;
+CREATE TRIGGER mountain_rebalance_decision_immutable_v1
+BEFORE UPDATE OR DELETE ON public.mountain_rebalance_stage_decision_v1
+FOR EACH ROW EXECUTE FUNCTION public.reject_mountain_rebalance_decision_mutation_v1();
 -- Future SECURITY DEFINER claim integration will be the sole writer.
 -- No activation, backfill, triggers or worker changes in this draft.
 ROLLBACK;
