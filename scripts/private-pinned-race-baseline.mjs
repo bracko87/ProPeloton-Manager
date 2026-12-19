@@ -12,6 +12,8 @@ if (!snapshot) throw new Error('Set PPM_PRIVATE_RACE_SNAPSHOT to a private local
 const entry = worker + ':src/universal-race-engine/' + (safe ? 'runRaceEngineReplayCpuOptimizedPointCrossingV1.ts' : 'runRaceEngineDirectWorkerPointCrossingV1.ts')
 const candidate = process.argv.includes('--mountain-candidate')
 if (candidate && (!safe || !process.argv.includes('--safe-phase-diagnostic'))) throw new Error('Candidate requires safe phase diagnostic')
+const finishAudit = process.argv.includes('--finish-audit')
+if (finishAudit && (!safe || !process.argv.includes('--safe-phase-diagnostic'))) throw new Error('Finish audit requires safe phase diagnostic')
 const loaded = new Set()
 function applyCandidate(source) {
   const changes = [
@@ -73,6 +75,14 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
   const grouping = c.buildUniversalPhase5GroupingSummary(input, difficulty, readiness, suitability, road)
   const finish = c.resolveUniversalFinishResolution({input, stageClassification:classification, riderReadiness:readiness, riderSuitability:suitability, roadCommandResolution:commands, roadRaceResolution:road, groupAndTimeResolution:grouping})
   console.log('PRIVATE_PROVISIONAL_FINISH', JSON.stringify({official:false, candidate, leadingGroup:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).length, classification:finish.classification.map(r=>({riderId:r.riderId,rank:r.rank,gapSeconds:r.gapSeconds,status:r.status}))}))
+  if (finishAudit) {
+    const contexts = new Map(finish.riderContexts.map(r=>[r.riderId,r]))
+    const riders = new Map(input.riders.map(r=>[r.riderId,r]))
+    console.log('PRIVATE_FINISH_AUDIT', JSON.stringify({mode:finish.finishMode, candidate, rows:finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0).map(r=>{
+      const x=contexts.get(r.riderId), rider=riders.get(r.riderId)
+      return {riderId:r.riderId,rank:r.rank,teamId:r.teamId,sprint:rider?.sprint,climbing:rider?.climbing,endurance:rider?.endurance,fatigue:rider?.fatigueBeforeStage,energy:x?.remainingEnergy,phase4Rank:x?.phase4FinishRank,phase4Score:x?.phase4FinishScore,command:x?.phase4Command,finishScore:r.finishScore,components:r.components}
+    })}))
+  }
   const replay = c.buildUniversalReplayTimeline(input, readiness, commands, road, battles, finalization, grouping, finish, groupsAtKm => {
     const p = c.buildUniversalIntermediatePointPlan(input, commands, road, groupsAtKm)
     const b = c.buildUniversalIntermediatePointBattles(input, readiness, road, p)
