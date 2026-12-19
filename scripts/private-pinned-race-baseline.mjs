@@ -204,7 +204,7 @@ function normalizeWorkerStep9(replayTimelineInput, commands, incidents, calculat
         if(step9PreviousCheckpoint&&Array.isArray(replayCheckpoint?.riderStates)){
           const previousByRider=new Map(
             (Array.isArray(step9PreviousCheckpoint?.riderStates)?step9PreviousCheckpoint.riderStates:[])
-              .map((row)=>[String(row?.riderId??""),row] as const)
+              .map((row)=>[String(row?.riderId??""),row])
           );
           const changedRiderIds=replayCheckpoint.riderStates
             .filter((row)=>{
