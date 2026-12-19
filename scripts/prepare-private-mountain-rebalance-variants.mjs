@@ -2,14 +2,20 @@
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
-function applyCandidate(source) {
+function applyCandidate(source, label) {
   const changes = [
     ["Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'hilly' ? 0.16 : 0.24)", "Math.max(0, (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.32 : input.stage.terrainType === 'hilly' ? 0.16 : 0.24)"],
     ["effort.hardness *\n          0.045\n        const holdScore", "effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.09 : 0.045)\n        const holdScore"],
     [": clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore", ": input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish'\n          ? clamp(7.5 - effort.hardness * 5, 2.5, 7.5)\n          : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore"]
   ]
-  for (const [before, after] of changes) {
-    if (source.split(before).length !== 2) throw new Error('Candidate patch guard failed')
+  for (const [index, [before, after]] of changes.entries()) {
+    const matches=source.split(before).length-1;
+    if(matches!==1) {
+      const lines=source.split('\n');
+      const needle=['lowClimberPressure','strongClimberSupport','const holdWindow'][index];
+      const hits=lines.flatMap((line,i)=>line.includes(needle)?[lines.slice(Math.max(0,i-3),i+12).join('\n')]:[]);
+      throw new Error(label+' patch '+(index+1)+' matches='+matches+'\n'+hits.slice(0,4).join('\n---\n'));
+    }
     source = source.replace(before, after)
   }
   return source
@@ -29,7 +35,7 @@ const dir=resolve('.mountain-rebalance-private-variants');
 if(!verifyOnly && existsSync(dir)) throw new Error('Output directory already exists; preserve previous review artifacts');
 const outputs=sources.map(([sha,name])=>{
  const source=execFileSync('git',['show',sha+':src/universal-race-engine/'+name],{encoding:'utf8',maxBuffer:32*1024*1024});
- return {sha,name,source:applyCandidate(source)};
+ return {sha,name,source:applyCandidate(source, name+' @ '+sha)};
 });
 if(!verifyOnly) mkdirSync(dir);
 for(const {sha,name,source} of outputs){
