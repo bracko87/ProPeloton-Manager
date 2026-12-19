@@ -8,6 +8,13 @@ function applyCandidate(source, label) {
     ["effort.hardness *\n          0.045\n        const holdScore", "effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.09 : 0.045)\n        const holdScore"],
     [": clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore", ": input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish'\n          ? clamp(7.5 - effort.hardness * 5, 2.5, 7.5)\n          : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore"]
   ]
+  // Older fallback cores use a fixed 0.24 penalty. Preserve it outside the candidate terrain.
+  const fixedBefore = "Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          0.24";
+  if (label.startsWith('runRaceEngineRunnerFallbackPointCrossingV1.ts') || label.startsWith('runRaceEnginePass2FallbackPointCrossingV1.ts')) {
+    if (source.split(changes[0][0]).length === 1 && source.split(fixedBefore).length === 2) {
+      changes[0] = [fixedBefore, "Math.max(0, (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.32 : 0.24)"];
+    }
+  }
   for (const [index, [before, after]] of changes.entries()) {
     const matches=source.split(before).length-1;
     if(matches!==1) {
