@@ -150,6 +150,9 @@ jobs:
       - name: Mandatory future-only mountain routing protection
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/mountainRebalanceRoutingV1.test.ts --reporter=verbose
 
+      - name: Mandatory mountain rebalance recovery pin protection
+        run: npx --yes vitest@3.2.4 run src/universal-race-engine/mountainRebalancePinV1.test.ts --reporter=verbose
+
       - name: Mandatory cross-terrain and time-trial regression gate
         run: >-
           npx --yes vitest@3.2.4 run
