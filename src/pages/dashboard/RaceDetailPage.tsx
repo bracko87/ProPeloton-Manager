@@ -4315,7 +4315,7 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
           <li key={i} className={`flex min-w-0 items-center gap-1.5 px-2 py-3 ${reached(step.at) ? 'bg-yellow-50' : 'bg-white'}`} aria-current={active===i?'step':undefined}>
             <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-semibold ${reached(step.at)?'border-yellow-400 bg-yellow-300 text-slate-950':'border-slate-200 text-slate-600'}`}>{reached(step.at) ? '✓' : i+1}</span>
             <div className="min-w-0 text-xs leading-5">
-              <div className="font-medium text-slate-800">{step.label}</div>
+              <div className="text-[10px] leading-4 font-medium text-slate-800">{step.label}</div>
               <div className="whitespace-nowrap text-[10px] leading-4 font-bold tabular-nums text-slate-900">{step.value}</div>
             </div>
           </li>
