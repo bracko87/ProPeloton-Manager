@@ -147,6 +147,13 @@ jobs:
           echo "CANDIDATE ENGINE BENCHMARK"
           npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts -t "reports 100 deterministic mountain flat-finish simulations without persistence" --reporter=verbose
 
+      - name: Mandatory cross-terrain and time-trial regression gate
+        run: >-
+          npx --yes vitest@3.2.4 run
+          src/universal-race-engine/runRaceEngine.test.ts
+          --reporter=verbose
+          -t "returns one complete deterministic classification for a flat sprint|returns one complete deterministic classification for a summit finish|keeps mixed flat, hilly, mountain and cobbled tactical races synchronized|makes flat, hilly, medium-mountain and hard-summit profiles create materially different physical race shapes|keeps Phase 10 status and replay synchronization valid for ITT, prologue, TTT and pair time trial|creates real temporary C groups on an early hilly climb|uses the production flat sprint score"
+
       - name: Run full legacy race-engine suite for visibility
         continue-on-error: true
         run: npx --yes vitest@3.2.4 run src/universal-race-engine/runRaceEngine.test.ts --reporter=dot --pool=threads
