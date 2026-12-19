@@ -32,6 +32,27 @@ DROP TRIGGER IF EXISTS mountain_rebalance_decision_immutable_v1 ON public.mounta
 CREATE TRIGGER mountain_rebalance_decision_immutable_v1
 BEFORE UPDATE OR DELETE ON public.mountain_rebalance_stage_decision_v1
 FOR EACH ROW EXECUTE FUNCTION public.reject_mountain_rebalance_decision_mutation_v1();
+-- Internal claim helper: invoke only inside the existing claim transaction,
+-- after sporting/startlist checks and before the first simulation run insert.
+-- Existing routing is deliberately the only assignable lane until the
+-- authoritative history checks and candidate worker deployment are validated.
+CREATE OR REPLACE FUNCTION public.reserve_existing_mountain_stage_decision_v1(p_stage_id uuid)
+RETURNS public.mountain_rebalance_stage_decision_v1
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public AS $
+DECLARE v_decision public.mountain_rebalance_stage_decision_v1;
+BEGIN
+ IF p_stage_id IS NULL THEN RAISE EXCEPTION 'Missing stage identity'; END IF;
+ PERFORM pg_advisory_xact_lock(hashtext('phase11b_claim:' || p_stage_id::text));
+ SELECT * INTO v_decision FROM public.mountain_rebalance_stage_decision_v1 WHERE stage_id=p_stage_id;
+ IF FOUND THEN RETURN v_decision; END IF;
+ INSERT INTO public.mountain_rebalance_stage_decision_v1(stage_id,lane)
+ VALUES(p_stage_id,'existing_routing') ON CONFLICT(stage_id) DO NOTHING;
+ SELECT * INTO STRICT v_decision FROM public.mountain_rebalance_stage_decision_v1 WHERE stage_id=p_stage_id;
+ RETURN v_decision;
+END;
+$;
+REVOKE ALL ON FUNCTION public.reserve_existing_mountain_stage_decision_v1(uuid) FROM PUBLIC, anon, authenticated, service_role;
+-- Do not wire this helper until the exact production lock expression is verified.
 -- Future SECURITY DEFINER claim integration will be the sole writer.
 -- No activation, backfill, triggers or worker changes in this draft.
 ROLLBACK;
