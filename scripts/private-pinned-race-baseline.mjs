@@ -103,6 +103,22 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
     return {battles:b,finalization:c.buildUniversalIntermediatePointFinalization(input, readiness, commands, p, b)}
   })
   if (seedCount === 1) console.log('PRIVATE_BASE_REPLAY', JSON.stringify({checkpoints:replay.checkpoints.length, validated:false, finalizationComplete:false}))
+  if (process.argv.includes('--final-replay-diagnostic')) {
+    if (seedCount !== 1 || energyCandidate) throw new Error('Final diagnostic requires one seed and no energy experiment')
+    const sourcePath = process.env.PPM_PRIVATE_SOURCE_SNAPSHOT
+    if (!sourcePath) throw new Error('Set PPM_PRIVATE_SOURCE_SNAPSHOT to the original source input')
+    const sourceInput = JSON.parse(readFileSync(sourcePath,'utf8'))
+    if (sourceInput.stage.stageId !== input.stage.stageId || sourceInput.engine.deterministicSeed !== input.engine.deterministicSeed) throw new Error('Source snapshot mismatch')
+    const phase9 = c.buildUniversalPhase9ModifierSummary(sourceInput)
+    const incidents = c.resolveUniversalPhase10Incidents({input,sourceInput,phase9,riderReadiness:readiness,roadCommandResolution:commands,baseFinishResolution:finish,baseReplayTimeline:replay})
+    const correctedBattles = c.reconcileFinishLineIntermediatePointBattlesV1(input,battles,incidents.finishResolution)
+    const correctedFinalization = c.buildUniversalIntermediatePointFinalization(input,readiness,commands,plan,correctedBattles)
+    const finalReplay = c.reconcileReplayTimelineIntermediatePointsV1(incidents.replayTimeline,correctedFinalization)
+    const sync = c.buildUniversalReplaySynchronizationSummary(input,readiness,commands,correctedFinalization,grouping,incidents.finishResolution,incidents.summary,finalReplay,road)
+    const policy = c.classifyUniversalReplaySynchronizationForPublication(sync)
+    console.log('PRIVATE_FINAL_REPLAY_DIAGNOSTIC',JSON.stringify({candidate,synchronized:sync.synchronized,blockingIssues:policy.blockingIssues,checkpoints:finalReplay.checkpoints.length,workerNormalizationReproduced:false,official:false}))
+    if (!sync.synchronized) process.exitCode=1
+  }
   const riderMap = new Map(input.riders.map(r=>[r.riderId,r]))
   const leaders = finish.classification.filter(r=>r.status==='finished' && r.gapSeconds===0)
   const winner = riderMap.get(finish.classification.find(r=>r.rank===1)?.riderId)
@@ -111,7 +127,7 @@ if (process.argv.includes('--safe-phase-diagnostic')) {
   if (seedCount>1 && (seedIndex+1)%10===0) console.log('PRIVATE_BENCHMARK_PROGRESS', seedIndex+1)
   }
   if (seedCount>1) console.log('PRIVATE_BENCHMARK',JSON.stringify({candidate,energyCandidate,seedCount,validated:false,rows:summaries}))
-  process.exit(0)
+  process.exit(process.exitCode || 0)
 }
 let result
 try { result = module.runRaceEngine(input) } catch (error) {
