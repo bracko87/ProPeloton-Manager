@@ -42,13 +42,13 @@ function RaceCard({ item }: { item: HomepageRaceDayItem }): JSX.Element {
       <div className="w-[62px] shrink-0 text-center text-sm font-semibold leading-5 text-black">
         {item.dateLabel || item.timeLabel}
       </div>
-      <div aria-hidden="true" className="h-14 w-1 shrink-0 rounded-full bg-green-400" />
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-center gap-2 font-medium text-gray-900">
+      <div aria-hidden="true" className="h-8 w-1 shrink-0 rounded-full bg-green-400" />
+      <div className="flex min-w-0 flex-1 items-center gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2 font-medium text-gray-900">
           {flag && <img src={flag} alt="" className="h-4 w-6 shrink-0 rounded-[2px] object-cover" loading="lazy" />}
-          <span className="break-words group-hover:underline">{item.title}</span>
+          <span title={item.title} className="min-w-0 truncate group-hover:underline">{item.title}</span>
         </div>
-        <div className="mt-1 text-xs text-gray-500">{item.subtitle}</div>
+        <div className="ml-auto shrink-0 whitespace-nowrap text-xs text-gray-500">{item.subtitle}</div>
       </div>
     </div>
   )
