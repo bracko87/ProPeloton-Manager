@@ -13668,13 +13668,9 @@ function RaceSharpnessDetailBox({
           style={{ width: `${percent}%` }}
         />
       </div>
-      <div className="mt-2 text-[11px] leading-relaxed opacity-85">
-        {localizeRacePrepBackendText(sharpness.race_sharpness_message)}
-      </div>
-      <div className="mt-2 rounded-lg bg-white/60 px-2 py-1.5 text-[11px] leading-relaxed opacity-90">
-        Race sharpness improves rhythm, but it does not cancel heavy fatigue.
-        Race-start freshness is calculated from both values.
-      </div>
+      {sharpness.overload_warning ? (
+        <div className="mt-1 text-[11px] font-medium">{localizeRacePrepBackendText(sharpness.race_sharpness_message)}</div>
+      ) : null}
     </div>
   );
 }
@@ -13798,9 +13794,7 @@ function RiderSelectionCard({
                 })}
               </div>
             ) : null}
-            <div className="mt-2 text-[11px] leading-relaxed text-slate-400">
-              {racePrepText("screen.startingFreshnessHelp")}
-            </div>
+
           </>
         )}
       </button>
@@ -13835,15 +13829,37 @@ function RiderInfoPopover({
   const countryCode = getRiderCountryCode(rider);
   const ageLabel = getRiderAgeLabel(rider, currentGameDate);
   const topSkills = getTopRiderSkills(rider);
+  const photo = getRiderImageUrl(getOptionalText(rider, "image_url") ?? getOptionalText(rider, "rider_image_url"));
+  const season = parseDateParts(currentGameDate)?.year;
+  const [ranking, setRanking] = useState<{ rank: string; points: string } | null>(null);
+  useEffect(() => {
+    let active = true;
+    setRanking(null);
+    if (!season || !option.rider_id) return;
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc("get_rider_international_points_summary_v1", {
+          p_rider_id: option.rider_id,
+          p_season_year: season,
+        });
+        if (!active || error) return;
+        const row = Array.isArray(data) ? data[0] : null;
+        setRanking({ rank: row?.international_rank == null ? "—" : "#" + String(row.international_rank), points: String(row?.international_points ?? 0) });
+      } catch {
+        // Keep unavailable ranking distinct from zero points.
+      }
+    })();
+    return () => { active = false; };
+  }, [option.rider_id, season]);
 
   return (
     <div className="w-[360px] max-w-[calc(100vw-3rem)] rounded-2xl border border-slate-200 bg-white p-4 text-xs shadow-xl">
       <div className="flex items-start gap-3">
-        <CountryFlag code={countryCode} />
+        <img src={photo} alt="" className="h-16 w-14 shrink-0 rounded-lg border border-slate-200 bg-slate-50 object-contain" onError={(event) => { const fallback = getRiderImageUrl(null); if (event.currentTarget.getAttribute("src") !== fallback) event.currentTarget.src = fallback; }} />
 
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold text-slate-900">
-            {getRiderName(option.rider)}
+            <span className="inline-flex items-center gap-2"><CountryFlag code={countryCode} />{getRiderName(option.rider)}</span>
           </div>
 
           <div className="mt-1 text-slate-500">
@@ -13853,13 +13869,17 @@ function RiderInfoPopover({
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <RiderPopupMetric label={racePrepText("screen.ranking", { defaultValue: "International ranking" })} value={ranking?.rank ?? "—"} />
+        <RiderPopupMetric label={racePrepText("screen.points", { defaultValue: "International points" })} value={ranking?.points ?? "—"} />
+      </div>
+      <div className="mt-2 grid grid-cols-3 gap-2">
         <RiderPopupMetric
-          label="Fatigue"
+          label={racePrepText("screen.fatigue")}
           value={String(rider.fatigue ?? "—")}
         />
         <RiderPopupMetric
-          label="Fitness"
+          label={racePrepText("screen.fitness", { defaultValue: "Fitness" })}
           value={String(
             rider.fitness ??
               rider.fitness_level ??
@@ -13869,7 +13889,7 @@ function RiderInfoPopover({
           )}
         />
         <RiderPopupMetric
-          label="Availability"
+          label={racePrepText("screen.availability")}
           value={String(rider.availability_status ?? "fit")}
         />
       </div>
@@ -13880,13 +13900,6 @@ function RiderInfoPopover({
         </div>
       ) : null}
 
-      <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-600">
-        <span className="font-semibold text-slate-800">
-          Race-start freshness:
-        </span>{" "}
-        fatigue lowers the red bar, race sharpness helps it, and the minimum
-        starting freshness is 50/100.
-      </div>
 
       <div className="mt-4">
         <div className="mb-2 font-semibold text-slate-900">Key skills</div>
@@ -13896,10 +13909,15 @@ function RiderInfoPopover({
             {topSkills.map((skill) => (
               <div
                 key={skill.key}
-                className="flex items-center justify-between rounded-xl bg-slate-50 px-3 py-2"
+                className="rounded-lg bg-slate-50 px-2 py-1.5"
               >
-                <span className="text-slate-600">{skill.label}</span>
-                <span className="font-bold text-slate-900">{skill.value}</span>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-slate-600">{skill.label}</span>
+                  <span className="font-semibold tabular-nums text-slate-900">{skill.value}</span>
+                </div>
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-slate-200">
+                  <div className="h-full rounded-full bg-blue-500" style={{ width: Math.max(0, Math.min(100, skill.value)) + "%" }} />
+                </div>
               </div>
             ))}
           </div>
