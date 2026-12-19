@@ -1,0 +1,38 @@
+// Local-only candidate source generator. No database or deployment operations.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+function applyCandidate(source) {
+  const changes = [
+    ["Math.max(0, 60 - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'hilly' ? 0.16 : 0.24)", "Math.max(0, (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 70 : 60) - clamp(rider.climbing, 1, 100)) *\n          effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.32 : input.stage.terrainType === 'hilly' ? 0.16 : 0.24)"],
+    ["effort.hardness *\n          0.045\n        const holdScore", "effort.hardness *\n          (input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish' ? 0.09 : 0.045)\n        const holdScore"],
+    [": clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore", ": input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish'\n          ? clamp(7.5 - effort.hardness * 5, 2.5, 7.5)\n          : clamp(10.5 - effort.hardness * 7, 3.5, 10.5)\n    const requiredHoldScore"]
+  ]
+  for (const [before, after] of changes) {
+    if (source.split(before).length !== 2) throw new Error('Candidate patch guard failed')
+    source = source.replace(before, after)
+  }
+  return source
+}
+
+
+
+const direct='f86091cd650f33c1cacb8e62eb8953bafd4f9f27';
+const sources=[
+ [direct,'runRaceEngineDirectWorkerPointCrossingV1.ts'],
+ [direct,'runRaceEngineRunnerFallbackPointCrossingV1.ts'],
+ [direct,'runRaceEnginePass2FallbackPointCrossingV1.ts'],
+ ['10aa4634882d0c8619a65c03595b960bde1c3996','runRaceEngineReplayCpuOptimizedPointCrossingV1.ts'],
+];
+const dir=resolve('.mountain-rebalance-private-variants');
+if(existsSync(dir)) throw new Error('Output directory already exists; preserve previous review artifacts');
+const outputs=sources.map(([sha,name])=>{
+ const source=execFileSync('git',['show',sha+':src/universal-race-engine/'+name],{encoding:'utf8',maxBuffer:32*1024*1024});
+ return {sha,name,source:applyCandidate(source)};
+});
+mkdirSync(dir);
+for(const {sha,name,source} of outputs){
+ writeFileSync(resolve(dir,name),source,{flag:'wx'});
+ console.log('PATCH VERIFIED',sha,name);
+}
+console.log('Private review sources only; imports and worker compatibility still require validation.');
