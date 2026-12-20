@@ -124,7 +124,7 @@ serve(async req => {
       body.plan_code || "premium_monthly",
     ).trim()
 
-    if (!["premium_monthly", "premium_quarterly", "premium_yearly"].includes(planCode)) {
+    if (!["premium_monthly", "premium_quarterly", "premium_half_yearly", "premium_yearly"].includes(planCode)) {
       return json(
         { error: "Unsupported Premium plan" },
         400,
