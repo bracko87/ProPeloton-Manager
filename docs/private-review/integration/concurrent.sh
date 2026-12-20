@@ -28,7 +28,7 @@ wait_for "select exists(select from pg_stat_activity where application_name='fir
 # A competing insert starts while the original pin is still uncommitted.
 PGAPPNAME=second "${db[@]}" -c "$insert" 3>&- &
 second=$!
-wait_for "select exists(select from pg_stat_activity where application_name='second' and wait_event='advisory')"
+wait_for "select exists(select from pg_stat_activity where application_name='second' and wait_event='transactionid')"
 echo "delete from private.mountain_approval_v1 where stage_id='$id'; commit;" >&3
 exec 3>&-
 wait "$first"
@@ -36,3 +36,26 @@ wait "$second"
 [[ $("${db[@]}" -c "select count(*) from race_stage_simulation_runs r where stage_id='$id'
 and mountain_run_route_v1(stage_id,id)->>'lane'='mountain_rebalance_v1'") == 2 ]]
 echo 'PASS competing run inserts reuse the first decision after approval removal'
+
+# Reproduce the live lock sequence and duplicate-run check separately.
+"${db[@]}" -f claim-order.sql
+id=00000000-0000-4000-8000-000000000002
+"${db[@]}" -c "insert into race_stages(id,race_id) values('$id','$id');
+insert into private.mountain_approval_v1 values('$id','2000-01-25','2000-01-26 12:15')"
+PGAPPNAME=holder "${db[@]}" < "$tmp/in" > "$tmp/holder" &
+first=$!
+exec 3>"$tmp/in"
+echo "begin; select private.fixture_claim('$id');" >&3
+wait_for "select exists(select from pg_stat_activity where application_name='holder' and state='idle in transaction' and query like 'select private.fixture_claim%')"
+PGAPPNAME=contender "${db[@]}" -c "select private.fixture_claim('$id')" 3>&- > "$tmp/contender" &
+second=$!
+wait_for "select exists(select from pg_stat_activity where application_name='contender' and wait_event='advisory')"
+echo 'commit;' >&3
+exec 3>&-
+wait "$first"
+wait "$second"
+grep -qx claimed "$tmp/holder"
+grep -qx already_claimed "$tmp/contender"
+[[ $("${db[@]}" -c "select count(*) from race_stage_simulation_runs where stage_id='$id'") == 1 ]]
+[[ $("${db[@]}" -c "select count(*) from private.mountain_run_v1 where stage_id='$id'") == 1 ]]
+echo 'PASS one claim and one run binding under competing claims'

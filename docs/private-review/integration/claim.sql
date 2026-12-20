@@ -33,8 +33,9 @@ declare
   game_now timestamp;
 begin
   if new.stage_id is null then return new; end if;
-  -- Same transaction and lock as the existing Phase 11B claim.
-  perform pg_advisory_xact_lock(hashtextextended('phase11b_claim:'||new.stage_id::text,0));
+  -- Phase 11B already holds the stage lock before point preparation.
+  -- Never wait on that advisory lock after BEFORE INSERT has taken row locks.
+  -- The unique stage key arbitrates competing inserts from other writers.
   if not exists (select from private.mountain_route_v1 where stage_id=new.stage_id) then
     if new.status='running' and new.engine_version='race_engine_ts_v1'
        and new.simulation_mode='deterministic_road_race_v1'
@@ -50,6 +51,9 @@ begin
           and s.stage_format='road_race' and s.terrain_type='mountain'
           and s.finish_type='flat_finish' and s.is_summit_finish is false
           and s.weather_cancelled is false
+          -- Any audit membership takes precedence, including incomplete rows.
+          and not exists (select from public.race_engine_mountain_pilot_audit_v1 p where p.stage_id=s.id)
+          -- Keep the worker-pinned mountain and breakaway exclusions too.
           and s.id not in (
             '0885f370-5082-4bbe-994f-3938f00b7b11',
             '17a68003-e433-4927-ab0b-c62c57aebc7b',
@@ -71,7 +75,8 @@ begin
           and not exists (select from public.race_stage_safe_calculation_v1 r where r.stage_id=s.id)
           and not exists (select from public.race_safe_checkpoint_shards_v1 r where r.stage_id=s.id)
           and not exists (select from public.race_stage_calculation_quarantine_v1 r where r.stage_id=s.id)
-          and not exists (select from public.race_stage_automation_state r where r.stage_id=s.id and r.attempt_count>0)
+          and not exists (select from public.race_stage_automation_state r where r.stage_id=s.id and (r.attempt_count is distinct from 0 or r.simulation_run_id is not null
+            or r.last_started_at is not null or r.last_published_at is not null))
       ) into eligible;
     end if;
     insert into private.mountain_route_v1 values
