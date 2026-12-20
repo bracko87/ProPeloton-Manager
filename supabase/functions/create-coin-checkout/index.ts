@@ -149,6 +149,25 @@ serve(async (req) => {
       if (session.status === "open") await stripe.checkout.sessions.expire(session.id)
       return json({ error: "Promotional amount mismatch" }, 503, origin)
     }
+    if (discountedAmount !== null) {
+      const { error: authorizationError } = await admin
+        .from("studio_coin_checkout_authorizations")
+        .insert({
+          stripe_checkout_session_id: session.id,
+          user_id: userId,
+          campaign_key: "winter-nations-2026",
+          package_code: pkg.code,
+          coins: Number(pkg.coins),
+          regular_amount_cents: Number(pkg.price_cents),
+          authorized_amount_cents: discountedAmount,
+          currency: "EUR",
+          expires_at: new Date(session.expires_at * 1000).toISOString(),
+        })
+      if (authorizationError) {
+        if (session.status === "open") await stripe.checkout.sessions.expire(session.id)
+        return json({ error: "Promotional authorization unavailable" }, 503, origin)
+      }
+    }
     return json({ url: session.url }, 200, origin)
   } catch (e) {
     console.error(e)
