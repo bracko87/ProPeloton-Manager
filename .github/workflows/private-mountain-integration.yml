@@ -1,0 +1,36 @@
+name: Private mountain claim and recovery
+on:
+  pull_request:
+    paths:
+      - 'docs/private-review/integration/**'
+      - '.github/workflows/private-mountain-integration.yml'
+permissions:
+  contents: read
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local_fixture_only
+        ports:
+          - 5432/tcp
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Apply review patch in disposable checkout and test pins
+        run: |
+          git apply docs/private-review/integration/workers.patch
+          node docs/private-review/integration/check.mjs
+      - name: Test synthetic claims in disposable PostgreSQL
+        env:
+          PGPASSWORD: local_fixture_only
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+        run: psql -X -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f docs/private-review/integration/test.sql

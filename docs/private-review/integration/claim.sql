@@ -1,0 +1,99 @@
+-- Disposable PostgreSQL review database only. Install in one caller-owned
+-- transaction. Never install alongside the earlier storage/claim drafts.
+-- No approvals are inserted here. Existing runs are recorded as legacy.
+lock table public.race_stage_simulation_runs in share row exclusive mode;
+create table private.mountain_approval_v1 (
+  stage_id uuid primary key,
+  activate_at timestamp not null,
+  expected_start timestamp not null check (expected_start >= activate_at)
+);
+create table private.mountain_route_v1 (
+  stage_id uuid primary key,
+  candidate boolean not null,
+  source_sha text,
+  check (case when candidate then source_sha is not distinct from
+    '6a510b0bfbb842856f471624f157807f1d3aa731' else source_sha is null end)
+);
+create table private.mountain_run_v1 (
+  run_id uuid primary key,
+  stage_id uuid not null references private.mountain_route_v1(stage_id)
+);
+revoke all on private.mountain_approval_v1, private.mountain_route_v1,
+  private.mountain_run_v1 from public, anon, authenticated, service_role;
+
+insert into private.mountain_route_v1(stage_id,candidate)
+select distinct stage_id,false from public.race_stage_simulation_runs where stage_id is not null;
+insert into private.mountain_run_v1(run_id,stage_id)
+select id,stage_id from public.race_stage_simulation_runs where stage_id is not null;
+
+create function private.pin_mountain_claim_v1() returns trigger
+language plpgsql security definer set search_path = pg_catalog, pg_temp as $fn$
+declare
+  eligible boolean := false;
+  game_now timestamp;
+begin
+  if new.stage_id is null then return new; end if;
+  -- Same transaction and lock as the existing Phase 11B claim.
+  perform pg_advisory_xact_lock(hashtextextended('phase11b_claim:'||new.stage_id::text,0));
+  if not exists (select from private.mountain_route_v1 where stage_id=new.stage_id) then
+    if new.status='running' and new.engine_version='race_engine_ts_v1'
+       and new.simulation_mode='deterministic_road_race_v1'
+       and new.result_summary_json->>'calculation_contract'='phase11b_claim_pending_v1'
+       and exists (select from private.mountain_approval_v1 where stage_id=new.stage_id) then
+      game_now := public.get_current_game_timestamp()::timestamp;
+      select exists (
+        select from private.mountain_approval_v1 a
+        join public.race_stages s on s.id=a.stage_id
+        where a.stage_id=new.stage_id and s.race_id=new.race_id
+          and a.activate_at<=game_now and a.expected_start>game_now
+          and a.expected_start=public.race_stage_planned_start_game_at_v1(s.id)::timestamp
+          and s.stage_format='road_race' and s.terrain_type='mountain'
+          and s.finish_type='flat_finish' and s.is_summit_finish is false
+          and s.weather_cancelled is false
+          and s.id not in (
+            '0885f370-5082-4bbe-994f-3938f00b7b11',
+            '17a68003-e433-4927-ab0b-c62c57aebc7b',
+            '1f651095-bea0-4e3b-a0f5-d45c9159de92',
+            '335708f7-d56a-4816-9068-38399e8f74e3',
+            '5523cf76-8fd4-4a12-ab28-7f285c9829ff',
+            '62c7ca62-b6aa-470f-bf32-0822f64849c0',
+            '7f69e552-b116-453c-bf55-16ef655ea021',
+            '8a320efa-36af-40ab-b106-0af6e4a9ff31',
+            '9c329adc-ccbf-45cf-8b5f-5b07604b341a',
+            'a448f8a2-7c9a-426f-8482-d098de506bdb',
+            'dd6681d1-e565-43f3-8449-0bb203b0eb07',
+            'e00c9ead-91fd-41ce-95f0-de3e4d241e16',
+            'eb74b4c3-1930-4c90-9092-1cd964c138aa',
+            'fbe8548d-19c6-4c1b-a8cb-dc8e2bf52dc9'
+          )
+          and not exists (select from public.race_stage_simulation_runs r where r.stage_id=s.id and r.id<>new.id)
+          and not exists (select from public.race_stage_authoritative_runs r where r.stage_id=s.id)
+          and not exists (select from public.race_stage_safe_calculation_v1 r where r.stage_id=s.id)
+          and not exists (select from public.race_safe_checkpoint_shards_v1 r where r.stage_id=s.id)
+          and not exists (select from public.race_stage_calculation_quarantine_v1 r where r.stage_id=s.id)
+          and not exists (select from public.race_stage_automation_state r where r.stage_id=s.id and r.attempt_count>0)
+      ) into eligible;
+    end if;
+    insert into private.mountain_route_v1 values
+      (new.stage_id,eligible,case when eligible then '6a510b0bfbb842856f471624f157807f1d3aa731' end)
+      on conflict (stage_id) do nothing;
+  end if;
+  insert into private.mountain_run_v1 values(new.id,new.stage_id);
+  return new;
+end;
+$fn$;
+revoke all on function private.pin_mountain_claim_v1() from public,anon,authenticated,service_role;
+create trigger pin_mountain_claim_v1 after insert on public.race_stage_simulation_runs
+for each row execute function private.pin_mountain_claim_v1();
+
+create function public.mountain_run_route_v1(p_stage_id uuid,p_run_id uuid)
+returns jsonb language sql stable security definer set search_path = pg_catalog, pg_temp as $fn$
+  select jsonb_build_object('stageId',d.stage_id,'runId',m.run_id,
+    'lane',case when d.candidate then 'mountain_rebalance_v1' else 'existing_routing' end,
+    'sourceCommit',d.source_sha)
+  from private.mountain_run_v1 m join private.mountain_route_v1 d using(stage_id)
+  join public.race_stage_simulation_runs r on r.id=m.run_id and r.stage_id=m.stage_id
+  where m.run_id=p_run_id and m.stage_id=p_stage_id and r.status='running'
+$fn$;
+revoke all on function public.mountain_run_route_v1(uuid,uuid) from public,anon,authenticated;
+grant execute on function public.mountain_run_route_v1(uuid,uuid) to service_role;

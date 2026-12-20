@@ -1,0 +1,366 @@
+--- a/supabase/functions/universal-race-stage-runner/index.ts
++++ b/supabase/functions/universal-race-stage-runner/index.ts
+@@ -1,4 +1,6 @@
+ /// <reference lib="deno.ns" />
++import { readRoute, lane, revision, requireEligible } from "../../../docs/private-review/integration/routing.ts";
++import * as mountainCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/6a510b0bfbb842856f471624f157807f1d3aa731/src/universal-race-engine/runMountainRebalanceDirectV1.ts";
+ import { runSelectedRaceEngineV1, selectCompleteRaceEngineLaneV1 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/7bb8cffa1631077d893f60ae0d10bbde3803b751/src/universal-race-engine/runSelectedRaceEngineV1.ts";
+ import { runRaceEngine as runCorrectedMountainPilotRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
+ import { runRaceEngine as runCorrectedFlatBaselineRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEngineDirectWorkerPointCrossingV1.ts";
+@@ -388,6 +390,8 @@
+   const degradedComponents: string[] = [];
+   let fallbackReason = "";
+   try {
++    const pin = await rpc<JsonObject>(supabase, "mountain_run_route_v1", { p_stage_id: stageId, p_run_id: simulationRunId });
++    const candidate = readRoute(pin, stageId, simulationRunId);
+     let survivalMode = object(claim.survival_mode);
+     if (Object.keys(survivalMode).length === 0) {
+       try {
+@@ -397,12 +401,13 @@
+       }
+     }
+     let useFallback = survivalMode.use_fallback === true;
++    if (candidate && useFallback) throw Error("Candidate fallback refused");
+     fallbackReason = String(survivalMode.fallback_reason ?? "");
+ 
+     await heartbeat(supabase, stageId, simulationRunId, "claimed", {
+       requested_fallback: useFallback,
+       fallback_reason: fallbackReason,
+-      primary_source_commit: SOURCE_COMMIT,
++      primary_source_commit: candidate ? revision : SOURCE_COMMIT,
+       fallback_source_commit: FALLBACK_SOURCE_COMMIT,
+     });
+ 
+@@ -444,6 +449,7 @@
+         currentBaseInput = buildProductionUniversalRaceEngineInput(sources);
+       }
+     } catch (error) {
++      if (candidate) throw error;
+       useFallback = true;
+       fallbackReason = fallbackReason || "primary_input_adapter_exception";
+       degradedComponents.push("primary_input_adapter_failed");
+@@ -480,10 +486,10 @@
+       input = buildProductionInputWithTimeTrialRules(currentBaseInput, timeTrialRule);
+       await heartbeat(supabase, stageId, simulationRunId, "primary_engine_started", {
+         rider_count: Array.isArray(input?.riders) ? input.riders.length : null,
+-        selected_engine_lane: isBreakawayOfficialPilotStageV1(input.stage)
++        selected_engine_lane: candidate ? lane : isBreakawayOfficialPilotStageV1(input.stage)
+           ? "experimental_breakaway_v1" : MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)
+           ? "experimental_mountain_v1" : "existing_production_selector",
+-        selected_engine_source_commit: isBreakawayOfficialPilotStageV1(input.stage)
++        selected_engine_source_commit: candidate ? revision : isBreakawayOfficialPilotStageV1(input.stage)
+           ? SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+@@ -492,16 +498,20 @@
+         if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) && !isMountainEnginePilotStageV1(input.stage)) {
+           throw new Error("Mandatory October Mountain V2 pilot stage eligibility mismatch.");
+         }
+-        const rawResult = isBreakawayOfficialPilotStageV1(input.stage)
++        if (candidate) requireEligible(input.stage, stageId,
++          isBreakawayOfficialPilotStageV1(input.stage) || isMountainEnginePilotStageV1(input.stage) ||
++          MANDATORY_BREAKAWAY_PILOT_IDS.has(stageId) || MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ||
++          selectCompleteRaceEngineLaneV1(input.stage) !== "baseline_universal");
++        const rawResult = candidate ? mountainCore.runRaceEngine(input) as unknown as UniversalRaceEngineResult : isBreakawayOfficialPilotStageV1(input.stage)
+           ? runBreakawayPilotRaceEngine(input)
+           : selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? runCorrectedFlatBaselineRaceEngine(input)
+           : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? runCorrectedMountainPilotRaceEngine(input)
+           : runSelectedRaceEngineV1(input);
+-        if (isBreakawayOfficialPilotStageV1(input.stage) &&
++        if ((candidate || isBreakawayOfficialPilotStageV1(input.stage)) &&
+             (!rawResult.replaySynchronization.synchronized || !rawResult.phase78Acceptance.passed)) {
+-          throw new Error("Breakaway V1 replay synchronization failed: refusing degraded official publication.");
++          throw new Error("Specialist replay synchronization failed: refusing degraded official publication.");
+         }
+         await heartbeat(supabase, stageId, simulationRunId, "primary_engine_finished", {
+           elapsed_ms: performance.now() - started,
+@@ -514,6 +524,7 @@
+         }
+         output = addFinishRankCompatibilityAlias(buildProductionOutputWithReplayProgressGuarantee(input, result));
+       } catch (primaryError) {
++        if (candidate) throw primaryError;
+         degradedComponents.push("primary_engine_or_output_failed");
+         fallbackReason = "primary_engine_or_output_exception";
+         await heartbeat(supabase, stageId, simulationRunId, "primary_engine_failed_switching_to_fallback", {
+@@ -524,6 +535,7 @@
+     }
+ 
+     if (useFallback) {
++      if (candidate) throw Error("Candidate fallback refused");
+       if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)) {
+         throw new Error("Mandatory October Mountain V2 pilot cannot publish baseline fallback.");
+       }
+@@ -563,20 +575,21 @@
+         calculationSurvivalModel: "race_calculation_survival_v1",
+         fallbackUsed: useFallback,
+         fallbackReason: fallbackReason || null,
+-        primarySourceCommit: !useFallback && input && !isBreakawayOfficialPilotStageV1(input.stage) &&
++        primarySourceCommit: candidate ? revision : !useFallback && input && !isBreakawayOfficialPilotStageV1(input.stage) &&
+           selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+-        selectedEngineLaneV1: !useFallback && input && isBreakawayOfficialPilotStageV1(input.stage)
++        selectedEngineLaneV1: candidate ? lane : !useFallback && input && isBreakawayOfficialPilotStageV1(input.stage)
+           ? "experimental_breakaway_v1" : !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)
+           ? "experimental_mountain_v1" : null,
+-        engineLaneV1: !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "experimental_mountain_v1" : null,
+-        routingSourceCommit: MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "7bb8cffa1631077d893f60ae0d10bbde3803b751" : null,
++        engineLaneV1: candidate ? lane : !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "experimental_mountain_v1" : null,
++        routingSourceCommit: candidate ? revision : MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "7bb8cffa1631077d893f60ae0d10bbde3803b751" : null,
+         fallbackSourceCommit: useFallback ? FALLBACK_SOURCE_COMMIT : null,
+         degradedComponents,
+       },
+       calculationSurvival: {
+         modelVersion: "race_calculation_survival_v1",
++        ...(candidate ? { sourceCommit: revision, engineLaneV1: lane } : {}),
+         fallbackUsed: useFallback,
+         fallbackReason: fallbackReason || null,
+         degradedComponents,
+@@ -696,10 +709,12 @@
+       const stageId = String(claim.stage_id ?? "");
+       const simulationRunId = String(claim.simulation_run_id ?? "");
+       if (!stageId || !simulationRunId) throw new Error("Accelerated claim is missing stage identity.");
++      const pin = await rpc<JsonObject>(supabase, "mountain_run_route_v1", { p_stage_id: stageId, p_run_id: simulationRunId });
++      const candidate = readRoute(pin, stageId, simulationRunId);
+       const delegated = object(await rpc<unknown>(supabase,"universal_race_stage_enable_safe_mode_v1",{
+         p_stage_id:stageId,
+         p_simulation_run_id:simulationRunId,
+-        p_reason:"accelerated_clock_checkpointed_calculation",
++        p_reason:candidate ? lane : "accelerated_clock_checkpointed_calculation",
+         p_workload_score:0,
+       }));
+       if (delegated.status !== "safe_mode_enabled") {
+--- a/supabase/functions/universal-race-stage-pass1-resume/index.ts
++++ b/supabase/functions/universal-race-stage-pass1-resume/index.ts
+@@ -1,4 +1,5 @@
+ /// <reference lib="deno.ns" />
++import { readRoute } from "../../../docs/private-review/integration/routing.ts";
+ import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.57.4";
+ import {
+   buildScenarioProductionUniversalRaceEngineInput,
+@@ -157,7 +158,9 @@
+   const runId = text(claim.simulation_run_id);
+   if (!stageId || !runId) throw new Error("Pass 1 claim is missing stage/run identity.");
+ 
+-  await heartbeat(supabase, stageId, runId, "pass1_payload_loading", { source_commit: SOURCE_COMMIT });
++  const pin = await rpc<JsonObject>(supabase, "mountain_run_route_v1", { p_stage_id: stageId, p_run_id: runId });
++  const candidate = readRoute(pin, stageId, runId);
++  await heartbeat(supabase, stageId, runId, "pass1_payload_loading", { source_commit: candidate ? revision : SOURCE_COMMIT });
+   const payload = object(await rpc(supabase, "universal_race_stage_get_calculation_payload_v2", {
+     p_stage_id: stageId,
+   }));
+@@ -171,8 +174,9 @@
+       p_reason: "preemptive_heavy_stage",
+       p_workload_score: safeDecision.score,
+     }));
+-    try { await rpc(supabase, "universal_race_stage_kick_safe_worker_v1"); } catch {}
+-    await heartbeat(supabase, stageId, runId, "safe_mode_pending", {
++    if (candidate && enabled.status !== "safe_mode_enabled") throw Error("Safe handoff rejected");
++      try { await rpc(supabase, "universal_race_stage_kick_safe_worker_v1"); } catch {}
++      await heartbeat(supabase, stageId, runId, "safe_mode_pending", {
+       source_commit: SOURCE_COMMIT,
+       reason: "preemptive_heavy_stage",
+       safe_decision: safeDecision,
+--- a/supabase/functions/universal-race-stage-pass2-resume/index.ts
++++ b/supabase/functions/universal-race-stage-pass2-resume/index.ts
+@@ -1,4 +1,6 @@
+ /// <reference lib="deno.ns" />
++import { readRoute, lane, revision, requireEligible } from "../../../docs/private-review/integration/routing.ts";
++import * as mountainCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/6a510b0bfbb842856f471624f157807f1d3aa731/src/universal-race-engine/runMountainRebalanceDirectV1.ts";
+ import { runSelectedRaceEngineV1, selectCompleteRaceEngineLaneV1 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/7bb8cffa1631077d893f60ae0d10bbde3803b751/src/universal-race-engine/runSelectedRaceEngineV1.ts";
+ import { runRaceEngine as runCorrectedMountainPilotRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
+ import { runRaceEngine as runCorrectedFlatBaselineRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEngineDirectWorkerPointCrossingV1.ts";
+@@ -448,6 +450,9 @@
+   const fallbackReason = legacyFallbackRequested ? "phase4_cpu_retry_budget_exhausted" : null;
+ 
+   try {
++    const pin = await rpc<JsonObject>(supabase, "mountain_run_route_v1", { p_stage_id: stageId, p_run_id: runId });
++    const candidate = readRoute(pin, stageId, runId);
++    if (candidate && useFallback) throw Error("Candidate fallback refused");
+     if (useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)) {
+       throw new Error("Mandatory October Mountain V2 pilot cannot use sporting fallback.");
+     }
+@@ -466,6 +471,7 @@
+         p_reason: "preemptive_heavy_stage",
+         p_workload_score: safeDecision.score,
+       }));
++      if (candidate && enabled.status !== "safe_mode_enabled") throw Error("Safe handoff rejected");
+       try { await rpc(supabase, "universal_race_stage_kick_safe_worker_v1"); } catch {}
+       await heartbeat(supabase, stageId, runId, "safe_mode_pending", {
+         source_commit: SOURCE_COMMIT,
+@@ -540,10 +546,10 @@
+         rider_count: Array.isArray(input.riders) ? input.riders.length : null,
+         template_id: scenarioData?.template_id ?? null,
+         source_commit: SOURCE_COMMIT,
+-        selected_engine_lane: isBreakawayOfficialPilotStageV1(input.stage)
++        selected_engine_lane: candidate ? lane : isBreakawayOfficialPilotStageV1(input.stage)
+           ? "experimental_breakaway_v1" : MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)
+           ? "experimental_mountain_v1" : "existing_production_selector",
+-        selected_engine_source_commit: isBreakawayOfficialPilotStageV1(input.stage)
++        selected_engine_source_commit: candidate ? revision : isBreakawayOfficialPilotStageV1(input.stage)
+           ? SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+@@ -552,16 +558,20 @@
+       if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) && !isMountainEnginePilotStageV1(input.stage)) {
+         throw new Error("Mandatory October Mountain V2 pilot stage eligibility mismatch.");
+       }
+-      const rawResult = (isBreakawayOfficialPilotStageV1(input.stage)
++      if (candidate) requireEligible(input.stage, stageId,
++          isBreakawayOfficialPilotStageV1(input.stage) || isMountainEnginePilotStageV1(input.stage) ||
++          MANDATORY_BREAKAWAY_PILOT_IDS.has(stageId) || MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ||
++          selectCompleteRaceEngineLaneV1(input.stage) !== "baseline_universal");
++        const rawResult = candidate ? mountainCore.runRaceEngine(input) as unknown as UniversalRaceEngineResult : (isBreakawayOfficialPilotStageV1(input.stage)
+         ? runBreakawayPilotRaceEngine(input as any)
+         : selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+         ? runCorrectedFlatBaselineRaceEngine(input as any)
+         : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+         ? runCorrectedMountainPilotRaceEngine(input as any)
+         : runSelectedRaceEngineV1(input as any)) as UniversalRaceEngineResult;
+-      if (isBreakawayOfficialPilotStageV1(input.stage) &&
++      if ((candidate || isBreakawayOfficialPilotStageV1(input.stage)) &&
+           (!rawResult.replaySynchronization.synchronized || !rawResult.phase78Acceptance.passed)) {
+-        throw new Error("Breakaway V1 replay synchronization failed: refusing degraded official publication.");
++        throw new Error("Specialist replay synchronization failed: refusing degraded official publication.");
+       }
+       await heartbeat(supabase, stageId, runId, "primary_engine_finished", {
+         resumed_pass2: true,
+@@ -578,15 +588,15 @@
+       verification: {
+         ...object(output.verification),
+         resumedPass2: true,
+-        primarySourceCommit: !useFallback && !isBreakawayOfficialPilotStageV1(input.stage) &&
++        primarySourceCommit: candidate ? revision : !useFallback && !isBreakawayOfficialPilotStageV1(input.stage) &&
+           selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+-        selectedEngineLaneV1: !useFallback && isBreakawayOfficialPilotStageV1(input.stage)
++        selectedEngineLaneV1: candidate ? lane : !useFallback && isBreakawayOfficialPilotStageV1(input.stage)
+           ? "experimental_breakaway_v1" : !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId)
+           ? "experimental_mountain_v1" : null,
+-        engineLaneV1: !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "experimental_mountain_v1" : null,
+-        routingSourceCommit: MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "7bb8cffa1631077d893f60ae0d10bbde3803b751" : null,
++        engineLaneV1: candidate ? lane : !useFallback && MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "experimental_mountain_v1" : null,
++        routingSourceCommit: candidate ? revision : MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ? "7bb8cffa1631077d893f60ae0d10bbde3803b751" : null,
+         fallbackUsed: useFallback,
+         fallbackReason,
+         fallbackSourceCommit: useFallback ? FALLBACK_SOURCE_COMMIT : null,
+@@ -599,12 +609,12 @@
+       calculationSurvival: {
+         modelVersion: "split_pass_v4_same_full_input",
+         resumedPass2: true,
+-        sourceCommit: useFallback ? FALLBACK_SOURCE_COMMIT
++        sourceCommit: candidate ? revision : useFallback ? FALLBACK_SOURCE_COMMIT
+           : !isBreakawayOfficialPilotStageV1(input.stage) &&
+             selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+-        primarySourceCommit: !useFallback && !isBreakawayOfficialPilotStageV1(input.stage) &&
++        primarySourceCommit: candidate ? revision : !useFallback && !isBreakawayOfficialPilotStageV1(input.stage) &&
+           selectCompleteRaceEngineLaneV1(input.stage) === "baseline_universal"
+           ? FLAT_BASELINE_SOURCE_COMMIT : selectCompleteRaceEngineLaneV1(input.stage) === "experimental_mountain_v1"
+           ? MOUNTAIN_PILOT_SOURCE_COMMIT : SOURCE_COMMIT,
+--- a/supabase/functions/universal-race-stage-safe-resume/index.ts
++++ b/supabase/functions/universal-race-stage-safe-resume/index.ts
+@@ -1,5 +1,7 @@
+-
+ /// <reference lib="deno.ns" />
++import { readRoute, lane, revision, requireEligible, checkResume } from "../../../docs/private-review/integration/routing.ts";
++import * as mountainCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/6a510b0bfbb842856f471624f157807f1d3aa731/src/universal-race-engine/runMountainRebalanceSafeResumeV1.ts";
++
+ // Prospective-only winner clock. Historical source pins remain for in-flight races.
+ import { BREAKAWAY_RECOVERY_POLICY_V2, applyUniversalBreakawayRecoveryV2 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/ed919bdf870f3c8a081eba9b5e36806d284b289c/src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs";
+ import * as pointCrossingBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/10aa4634882d0c8619a65c03595b960bde1c3996/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts";
+@@ -611,8 +613,16 @@
+   let phase9Modifiers: any;
+   let calculationInput: any;
+   let scenarioPreserved = false;
++  const pin = await rpc<JsonObject>(supabase, "mountain_run_route_v1", { p_stage_id: stageId, p_run_id: runId });
++  const candidate = readRoute(pin, stageId, runId);
++  if (candidate && claim.step !== step) throw Error("Invalid candidate step");
++  checkResume(candidate, checkpoint, step, stageId, runId);
++  const validateStage = (stage: any) => requireEligible(stage, stageId,
++    isBreakawayOfficialPilotStageV1(stage) || isMountainEnginePilotStageV1(stage) ||
++    MANDATORY_BREAKAWAY_PILOT_IDS.has(stageId) || MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) ||
++    selectMountainEngineLaneV1(stage) !== "baseline_universal");
+   let selectedCore: typeof acceptedCore = acceptedCore;
+-  let engineLaneV1: "baseline_universal" | "experimental_mountain_v1" | "experimental_breakaway_v1" = "baseline_universal";
++  let engineLaneV1: typeof lane | "baseline_universal" | "experimental_mountain_v1" | "experimental_breakaway_v1" = "baseline_universal";
+ 
+   if(step===0){
+     const built=await buildInput(supabase,stageId,runId);
+@@ -625,6 +635,11 @@
+     selectedCore=engineLaneV1 === "experimental_breakaway_v1"
+       ? pointCrossingBreakawayCore : engineLaneV1 === "experimental_mountain_v1"
+       ? pointCrossingMountainCore : pointCrossingBaselineCore;
++    if (candidate) {
++      validateStage(input.stage);
++      engineLaneV1=lane;
++      selectedCore=mountainCore as unknown as typeof acceptedCore;
++    }
+     phase9Modifiers=selectedCore.buildUniversalPhase9ModifierSummary(input);
+     calculationInput=selectedCore.applyUniversalPhase9ModifiersToInput(input,phase9Modifiers);
+   } else {
+@@ -672,6 +687,13 @@
+           ? calibratedBaselineCore : acceptedCore);
+   }
+ 
++  if (candidate) {
++    validateStage(input.stage);
++    validateStage(calculationInput.stage);
++    engineLaneV1=lane;
++    selectedCore=mountainCore as unknown as typeof acceptedCore;
++  }
++
+   // Preserve October mountain pilot lane and original physical source across resumes.
+   if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) &&
+       (engineLaneV1 !== "experimental_mountain_v1" ||
+@@ -688,7 +710,7 @@
+        (step > 0 && !["e00c4e694c0629efa5b06497dd514b505b166934", CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, PILOT_POINT_CROSSING_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
+     throw new Error("Breakaway V1 checkpoint stage/source mismatch.");
+   }
+-  const effectiveSourceCommit = step === 0
++  const effectiveSourceCommit = candidate ? revision : step === 0
+     ? engineLaneV1 === "baseline_universal" ? POINT_CROSSING_SOURCE_COMMIT : PILOT_POINT_CROSSING_SOURCE_COMMIT
+     : text(checkpoint.selectedEngineSourceCommit) || PREVIOUS_SOURCE_COMMIT;
+   let next: JsonObject={...checkpoint};
+@@ -714,6 +736,7 @@
+       // The checkpoint is the activation boundary: only newly claimed runs
+       // receive this flag. Pre-deployment resumed checkpoints stay frozen.
+       breakawayRecoveryPolicyVersion:BREAKAWAY_RECOVERY_POLICY_V2,
++      ...(candidate ? { mountainPin:pin } : {}),
+       selectedEngineLaneV1:engineLaneV1,
+       selectedEngineSourceCommit:effectiveSourceCommit,
+       stageClassification,
+@@ -763,7 +786,7 @@
+     let correctedPointPlan=checkpoint.intermediatePointPlan;
+     let correctedPointBattles=checkpoint.provisionalIntermediatePointBattles;
+     let correctedPointFinalization=checkpoint.provisionalIntermediatePointFinalization;
+-    const usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT || effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT;
++    const usePhysicalPointCrossings=candidate || effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT || effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT;
+     const replayArgs=[
+       calculationInput,
+       checkpoint.riderReadiness as any,
+@@ -1376,9 +1399,9 @@
+       phase78Acceptance,
+       calibrationSummary,
+     };
+-    if (engineLaneV1 === "experimental_breakaway_v1" &&
++    if ((candidate || engineLaneV1 === "experimental_breakaway_v1") &&
+         (!result.replaySynchronization.synchronized || !result.phase78Acceptance.passed)) {
+-      throw new Error("Breakaway V1 replay synchronization failed: refusing degraded official publication.");
++      throw new Error("Specialist replay synchronization failed: refusing degraded official publication.");
+     }
+     try { result=applyAtomicIntermediatePointReplayPublication(input,result); } catch {}
+     await heartbeat(supabase,stageId,runId,"step10_preparing_output",{});
+@@ -1417,7 +1440,7 @@
+         ...(universalBreakawayRecoveryEnabled ? {
+           breakawayRecoveryTierPolicy:BREAKAWAY_RECOVERY_POLICY_V2,
+           breakawayRecoveryHelperSourceCommit:BREAKAWAY_RECOVERY_V2_HELPER_COMMIT,
+-          originalSportingPhysicsSourceCommit:PROSPECTIVE_CLOCK_SOURCE_COMMIT,
++          originalSportingPhysicsSourceCommit:candidate ? revision : PROSPECTIVE_CLOCK_SOURCE_COMMIT,
+         } : {}),
+       },
+       calculationSurvival:{
