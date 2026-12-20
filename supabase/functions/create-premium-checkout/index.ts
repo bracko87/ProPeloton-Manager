@@ -382,13 +382,15 @@ serve(async req => {
       }
 
     // Winter Nations: server-owned offer selection; never accept coupon IDs from clients.
-    const campaignAdmin = createClient(
-      requireEnv("SUPABASE_URL"),
-      requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
-      { auth: { persistSession: false, autoRefreshToken: false } },
-    )
+    const fiveMinuteBucket = Math.floor(Date.now() / 300000)
     let campaignCoupon = ""
+    let authorizedAmount: number | null = null
     if (planCode !== "premium_monthly") {
+      const campaignAdmin = createClient(
+        requireEnv("SUPABASE_URL"),
+        requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      )
       const now = new Date().toISOString()
       const { data: campaign, error: campaignError } = await campaignAdmin
         .from("studio_promotional_campaigns")
@@ -425,9 +427,13 @@ serve(async req => {
         if (end - Math.floor(Date.now() / 1000) < 1860) {
           return json({ error: "Promotional checkout is closing; please try again after the campaign." }, 409, origin)
         }
+        if (Deno.env.get("WINTER_PAYMENT_FULFILLMENT_READY") !== "true") {
+          return json({ error: "Promotional payment fulfillment is not ready" }, 503, origin)
+        }
         campaignCoupon = coupon.id
+        authorizedAmount = Math.round(Number(plan.price_cents) * (100 - pct) / 100)
         params.discounts = [{ coupon: campaignCoupon }]
-        params.expires_at = Math.min(end, Math.floor(Date.now() / 1000) + 3600)
+        params.expires_at = Math.min(end, fiveMinuteBucket * 300 + 3600)
         metadata.campaign_key = campaign.campaign_key
         metadata.campaign_coupon_id = campaignCoupon
       }
@@ -448,12 +454,6 @@ serve(async req => {
         user.email
     }
 
-    const fiveMinuteBucket =
-      Math.floor(
-        Date.now() /
-          (5 * 60 * 1000),
-      )
-
     const session =
       await stripe.checkout.sessions.create(
         params,
@@ -466,6 +466,12 @@ serve(async req => {
             `${campaignCoupon || "regular"}_${fiveMinuteBucket}`,
         },
       )
+
+    if (authorizedAmount !== null &&
+        (session.amount_total !== authorizedAmount || session.currency !== "eur")) {
+      if (session.status === "open") await stripe.checkout.sessions.expire(session.id)
+      return json({ error: "Promotional price verification failed" }, 503, origin)
+    }
 
     if (!session.url) {
       console.error(
