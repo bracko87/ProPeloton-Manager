@@ -1,3 +1,5 @@
+-- REVIEW DRAFT: NEVER run against production. Independent rollback protects this file.
+BEGIN;
 -- PRIVATE LOCAL REVIEW ONLY. Requires storage draft installed in the same transaction.
 -- Guard exact reviewed function body before replacement.
 DO $guard$
@@ -227,3 +229,5 @@ begin
 end;
 $function$;
 -- Candidate activation intentionally blocked; no worker deployment.
+
+ROLLBACK;
