@@ -664,10 +664,10 @@ export default function HomePage(): JSX.Element {
             </a>
           </nav>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-px z-10 h-3">
           <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
             <defs>
-              <linearGradient id="holiday-snow-edge" x2="0" y2="1">
+              <linearGradient id="holiday-snow-edge" x2="0%" y2="100%">
                 <stop stopColor="#ffffff" />
                 <stop offset=".55" stopColor="#eef7fc" />
                 <stop offset="1" stopColor="#a9c8da" />
@@ -675,10 +675,10 @@ export default function HomePage(): JSX.Element {
             </defs>
             <path d="M0 8 Q15 5 30 7 T60 6 T90 8 T120 5 T150 7 T180 4 T210 7 T240 6 T270 8 T300 5 T330 7 T360 6 T390 8 T420 4 T450 6 T480 7 T510 5 T540 8 T570 6 T600 5 T630 7 T660 4 T690 7 T720 6 T750 8 T780 5 T810 7 T840 4 T870 6 T900 8 T930 5 T960 7 T990 6 T1020 8 T1050 5 T1080 7 T1110 4 T1140 7 T1170 5 T1200 7 V12 H0Z" fill="url(#holiday-snow-edge)" />
           </svg>
-          {[{left: '8%', width: 29, height: 35}, {left: '23%', width: 19, height: 24}, {left: '39%', width: 33, height: 43}, {left: '57%', width: 22, height: 29}, {left: '73%', width: 30, height: 39}, {left: '91%', width: 20, height: 27}].map((ice, i) => (
-            <svg key={ice.left} className="absolute" style={{ top: 'calc(100% - 3px)', left: ice.left, width: ice.width, height: ice.height, transform: i % 2 ? 'scaleX(-1)' : undefined }} viewBox="0 0 36 48" preserveAspectRatio="none">
+          {[{left: '0%', width: 48, height: 53}, {left: '3%', width: 34, height: 39}, {left: '7%', width: 22, height: 26}, {left: '26%', width: 13, height: 18}, {left: '71%', width: 13, height: 17}, {left: 'calc(93% - 10px)', width: 22, height: 26}, {left: 'calc(97% - 24px)', width: 34, height: 39}, {left: 'calc(100% - 48px)', width: 48, height: 53}].map((ice, i) => (
+            <svg key={ice.left} className="absolute" style={{ top: 'calc(100% + 2px)', left: ice.left, width: ice.width, height: ice.height, transform: i % 2 ? 'scaleX(-1)' : undefined }} viewBox="0 0 36 48" preserveAspectRatio="none">
               <defs>
-                <linearGradient id={`holiday-ice-${i}`} x1="0" y1="0" x2="1" y2=".3">
+                <linearGradient id={`holiday-ice-${i}`} x1="0%" y1="0%" x2="100%" y2="30%">
                   <stop stopColor="#719bb7" stopOpacity=".65" />
                   <stop offset=".23" stopColor="#e9faff" stopOpacity=".96" />
                   <stop offset=".43" stopColor="#b6dce9" stopOpacity=".65" />
