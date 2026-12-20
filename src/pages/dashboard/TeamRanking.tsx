@@ -1816,11 +1816,11 @@ export default function TeamRankingPage(): JSX.Element {
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[1050px] table-fixed">
-            <colgroup><col style={{ width: '5%' }} /><col style={{ width: '22%' }} /><col style={{ width: '7%' }} /></colgroup>
+          <table className="w-full min-w-[900px] table-fixed">
+            <colgroup><col style={{ width: '5%' }} /><col style={{ width: '24%' }} /><col style={{ width: '8%' }} /></colgroup>
             <colgroup>
-              <col style={{ width: '7%' }} /><col style={{ width: '7%' }} /><col style={{ width: '10%' }} />
-              <col style={{ width: '10%' }} /><col style={{ width: '10%' }} /><col style={{ width: '9%' }} /><col style={{ width: '6%' }} />
+              <col style={{ width: '8%' }} /><col style={{ width: '8%' }} /><col style={{ width: '10%' }} />
+              <col style={{ width: '11%' }} /><col style={{ width: '9%' }} /><col style={{ width: '8%' }} />
             </colgroup>
             <colgroup><col style={{ width: '9%' }} /></colgroup>
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -1828,18 +1828,14 @@ export default function TeamRankingPage(): JSX.Element {
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-2 py-3 text-center align-middle">{t('table.position')}</th>
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-3 py-3 text-left align-middle">{t('table.team')}</th>
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.country')}</th>
-                <th scope="colgroup" colSpan={1} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.oneDayRaces', { defaultValue: 'One-day races' })}</th>
-                <th scope="colgroup" colSpan={5} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.tours', { defaultValue: 'Tours' })}</th>
+                <th scope="colgroup" colSpan={2} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.victories')}</th>
+                <th scope="colgroup" colSpan={3} className="border-r border-gray-200 px-1 py-2 text-center">{t('table.jerseys')}</th>
                 <th scope="col" rowSpan={2} className="border-r border-gray-200 px-1 py-3 text-center align-middle">{t('table.races')}</th>
                 <th scope="col" rowSpan={2} className="px-2 py-3 text-center align-middle">{t('table.points')}</th>
               </tr>
               <tr className="bg-slate-100/70">
-                {[
-                  ['oneDayWins', 'Wins'], ['stageWins', 'Stage wins'],
-                  ['generalClassification', 'General classification'], ['pointsClassification', 'Points classification'],
-                  ['mountainClassification', 'Mountain classification'], ['youthClassification', 'Youth classification'],
-                ].map(([key, label]) => (
-                  <th key={key} scope="col" className={`px-1 py-2 text-center ${key === 'oneDayWins' || key === 'youthClassification' ? 'border-r border-gray-200' : ''}`}>{t(`table.${key}`, { defaultValue: label })}</th>
+                {(['stageWins', 'raceWins', 'pointsJersey', 'mountainJersey', 'youthJersey'] as const).map(key => (
+                  <th key={key} scope="col" className={`px-1 py-2 text-center ${key === 'raceWins' || key === 'youthJersey' ? 'border-r border-gray-200' : ''}`}>{t(`table.${key}`)}</th>
                 ))}
               </tr>
             </thead>
@@ -1847,7 +1843,7 @@ export default function TeamRankingPage(): JSX.Element {
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.loading')}
                   </td>
                 </tr>
@@ -1915,9 +1911,9 @@ export default function TeamRankingPage(): JSX.Element {
                       <td className="border-r border-gray-200 px-1 py-3 text-center align-middle">
                         <div className="flex items-center justify-center"><CountryFlag countryCode={row.countryCode} /></div>
                       </td>
-                      {(['one_day_wins', 'stage_wins', 'tour_wins', 'points_jerseys', 'mountain_jerseys', 'youth_jerseys'] as const).map(key => (
-                        <td key={key} className={`px-1 py-3 text-center text-sm text-slate-700 ${key === 'one_day_wins' || key === 'youth_jerseys' ? 'border-r border-gray-200' : ''}`}>
-                          {key === 'one_day_wins' || key === 'tour_wins' ? '—' : teamHonours ? (teamHonours.get(row.id)?.[key] ?? 0).toLocaleString(displayLocale) : '—'}
+                      {(['stage_wins', 'race_wins', 'points_jerseys', 'mountain_jerseys', 'youth_jerseys'] as const).map(key => (
+                        <td key={key} className={`px-1 py-3 text-center text-sm text-slate-700 ${key === 'race_wins' || key === 'youth_jerseys' ? 'border-r border-gray-200' : ''}`}>
+                          {teamHonours ? (teamHonours.get(row.id)?.[key] ?? 0).toLocaleString(displayLocale) : '—'}
                         </td>
                       ))}
                       <td className="border-r border-gray-200 px-1 py-3 text-center text-sm text-slate-700">
@@ -1932,7 +1928,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && !selectedStanding ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.selectStanding')}
                   </td>
                 </tr>
@@ -1940,7 +1936,7 @@ export default function TeamRankingPage(): JSX.Element {
 
               {!loading && selectedStanding && selectedRows.length === 0 ? (
                 <tr>
-                  <td colSpan={11} className="px-4 py-6 text-center text-sm text-slate-500">
+                  <td colSpan={10} className="px-4 py-6 text-center text-sm text-slate-500">
                     {t('page.noTeams')}
                   </td>
                 </tr>
