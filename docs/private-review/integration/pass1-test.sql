@@ -120,7 +120,7 @@ begin
     'recovered_failed_run',v_status = 'failed'
   );
 end;
-$function$
+$function$;
 
 \ir pass1-guard.sql
 do $$
