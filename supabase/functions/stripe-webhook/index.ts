@@ -615,6 +615,35 @@ async function creditPurchaseAndCompleteReferral(params: {
     )
   }
 
+  // Winter Nations: verify the server-authorized discounted payment.
+  if (session.metadata?.campaign_key === "winter-nations-2026") {
+    const regular = Number(session.metadata.regular_amount_cents)
+    const authorized = Number(session.metadata.authorized_amount_cents)
+    const { data: pkg, error: packageError } = await supabaseAdmin
+      .from("coin_packages").select("code,coins,currency")
+      .eq("code", packageCode).single()
+    if (packageError || !pkg ||
+        Number(pkg.coins) !== coins ||
+        String(pkg.currency).toUpperCase() !== "EUR" ||
+        session.client_reference_id !== userId ||
+        session.mode !== "payment" || session.status !== "complete" ||
+        session.payment_status !== "paid" || currency !== "EUR" ||
+        !Number.isSafeInteger(regular) || regular <= 0 ||
+        !Number.isSafeInteger(authorized) || authorized <= 0 ||
+        authorized !== Math.round(regular * 0.8) ||
+        amountTotal !== authorized) {
+      throw new Error("Winter coin payment validation failed")
+    }
+    const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 2 })
+    if (items.has_more || items.data.length !== 1 ||
+        items.data[0].quantity !== 1 ||
+        items.data[0].amount_total !== authorized ||
+        items.data[0].price?.unit_amount !== authorized ||
+        items.data[0].currency !== "eur") {
+      throw new Error("Winter coin line item validation failed")
+    }
+  }
+
   const systemKey =
     `stripe_session_${session.id}`
 
