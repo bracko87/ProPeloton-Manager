@@ -72,11 +72,12 @@
     "yearlyTitle": "12 Months · Save 15%",
     "yearlySummary": "{{monthlyPrice}}/month · {{coins}} Coins",
     "coinDeliveryTitle": "When should your Premium Coins arrive?",
-    "coinDeliveryHelp": "For quarterly and yearly Premium choose 30 Coins monthly or the full reward immediately. The total is identical.",
+    "coinDeliveryHelp": "For quarterly, six-month and yearly Premium, choose 30 Coins monthly or the full reward immediately. The total is identical.",
     "coinDeliveryMonthly": "30 Coins now, then 30 Coins on each monthly anniversary",
-    "coinDeliveryUpfront": "All 90 quarterly / 360 yearly Coins immediately",
+    "coinDeliveryUpfront": "All 90 quarterly / 180 six-month / 360 yearly Coins immediately",
     "coinDeliveryMonthlyPlan": "Monthly Premium always credits 30 Coins after each successful monthly payment.",
-    "a8": "Premium-only Developing Team / U23: 50 Coins activation and 50 Coins per season after 60 game days."
+    "a8": "Premium-only Developing Team / U23: 50 Coins activation and 50 Coins per season after 60 game days.",
+    "halfYearTitle": "6 Months"
   },
   "advantages": {
     "a1": "30 coins after every successful monthly Premium payment.",
