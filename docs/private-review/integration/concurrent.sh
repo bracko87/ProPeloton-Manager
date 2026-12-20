@@ -5,7 +5,29 @@ cd "$(dirname "$0")"
 export PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=postgres
 db=(psql -X -qAt -v ON_ERROR_STOP=1)
 # Reuse the synthetic schema and commit only inside the disposable service.
-sed '/^do \$test\$/,$d' test.sql | "${db[@]}" -c 'select 1' -f - -c 'commit'
+sed '/^\\ir claim.sql/,$d' test.sql | "${db[@]}" -f - -c 'commit'
+"${db[@]}" -f install-disabled.sql
+"${db[@]}" <<'SQL'
+do $$
+begin
+  begin
+    insert into private.mountain_approval_v1 values(gen_random_uuid(),now(),now());
+    raise exception 'Unexpected approval';
+  exception when check_violation then null;
+  end;
+end;
+$$;
+grant select on public.race_stage_simulation_runs to service_role;
+set role service_role;
+select 1 / (count(*)=1)::int from public.race_stage_simulation_runs r
+where public.mountain_run_route_v1(r.stage_id,r.id)->>'lane'='existing_routing';
+SQL
+"${db[@]}" -f rollback-disabled.sql
+[[ $("${db[@]}" -c "select count(*) from race_stage_simulation_runs") == 1 ]]
+echo 'PASS disabled installation and pre-activation rollback'
+"${db[@]}" -f install-disabled.sql
+# Only this isolated fixture removes the approval block.
+"${db[@]}" -c 'alter table private.mountain_approval_v1 drop constraint rollout_disabled'
 id=00000000-0000-4000-8000-000000000001
 "${db[@]}" -c "insert into race_stages(id,race_id) values('$id','$id');
 insert into private.mountain_approval_v1 values('$id','2000-01-25','2000-01-26 12:15')"
