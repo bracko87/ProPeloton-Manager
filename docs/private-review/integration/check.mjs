@@ -27,6 +27,7 @@ for(let step=1;step<=10;step++){
 for (const name of ['runner','pass1-resume','pass2-resume','safe-resume']) {
   const source=readFileSync('supabase/functions/universal-race-stage-'+name+'/index.ts','utf8')
   stripTypeScriptTypes(source)
+  assert.match(source,/import \{[^}]*\brevision\b[^}]*\} from "[^"]+routing\.ts"/)
   assert.match(source,/readRoute\(pin, stageId,/)
   if(name!=='pass1-resume') assert.ok(source.includes('/'+revision+'/src/universal-race-engine/runMountainRebalance'))
 }

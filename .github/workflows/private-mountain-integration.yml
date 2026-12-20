@@ -33,4 +33,6 @@ jobs:
         env:
           PGPASSWORD: local_fixture_only
           PGPORT: ${{ job.services.postgres.ports[5432] }}
-        run: psql -X -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f docs/private-review/integration/test.sql
+        run: |
+          psql -X -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f docs/private-review/integration/test.sql
+          bash docs/private-review/integration/concurrent.sh

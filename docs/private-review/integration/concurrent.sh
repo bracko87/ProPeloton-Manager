@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Run only in the throwaway CI service after test.sql rolled back.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PGHOST=127.0.0.1 PGUSER=postgres PGDATABASE=postgres
+db=(psql -X -qAt -v ON_ERROR_STOP=1)
+# Reuse the synthetic schema and commit only inside the disposable service.
+sed '/^do \$test\$/,$d' test.sql | "${db[@]}" -c 'select 1' -f - -c 'commit'
+id=00000000-0000-4000-8000-000000000001
+"${db[@]}" -c "insert into race_stages(id,race_id) values('$id','$id');
+insert into private.mountain_approval_v1 values('$id','2000-01-25','2000-01-26 12:15')"
+insert="insert into race_stage_simulation_runs(stage_id,race_id) values('$id','$id');"
+wait_for() {
+  for i in {1..100}; do
+    if [[ $("${db[@]}" -c "$1") == t ]]; then return; fi
+    sleep .05
+  done
+  echo 'Concurrent session barrier timed out' >&2
+  exit 1
+}
+tmp=$(mktemp -d)
+mkfifo "$tmp/in"
+PGAPPNAME=first "${db[@]}" < "$tmp/in" &
+first=$!
+exec 3>"$tmp/in"
+echo "begin; $insert" >&3
+wait_for "select exists(select from pg_stat_activity where application_name='first' and state='idle in transaction' and query like 'insert%')"
+# A competing insert starts while the original pin is still uncommitted.
+PGAPPNAME=second "${db[@]}" -c "$insert" 3>&- &
+second=$!
+wait_for "select exists(select from pg_stat_activity where application_name='second' and wait_event='advisory')"
+echo "delete from private.mountain_approval_v1 where stage_id='$id'; commit;" >&3
+exec 3>&-
+wait "$first"
+wait "$second"
+[[ $("${db[@]}" -c "select count(*) from race_stage_simulation_runs r where stage_id='$id'
+and mountain_run_route_v1(stage_id,id)->>'lane'='mountain_rebalance_v1'") == 2 ]]
+echo 'PASS competing run inserts reuse the first decision after approval removal'
