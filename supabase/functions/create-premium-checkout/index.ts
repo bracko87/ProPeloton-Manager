@@ -473,6 +473,32 @@ serve(async req => {
       return json({ error: "Promotional price verification failed" }, 503, origin)
     }
 
+    if (authorizedAmount !== null) {
+      const admin = createClient(
+        requireEnv("SUPABASE_URL"),
+        requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
+        { auth: { persistSession: false, autoRefreshToken: false } },
+      )
+      const { error: authorizationError } = await admin
+        .from("studio_premium_checkout_authorizations")
+        .upsert({
+          stripe_checkout_session_id: session.id,
+          user_id: user.id,
+          campaign_key: "winter-nations-2026",
+          plan_code: plan.code,
+          stripe_price_id: priceId,
+          stripe_coupon_id: campaignCoupon,
+          regular_amount_cents: Number(plan.price_cents),
+          authorized_amount_cents: authorizedAmount,
+          currency: "EUR",
+          expires_at: new Date(session.expires_at * 1000).toISOString(),
+        }, { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true })
+      if (authorizationError) {
+        if (session.status === "open") await stripe.checkout.sessions.expire(session.id)
+        return json({ error: "Promotional authorization failed" }, 503, origin)
+      }
+    }
+
     if (!session.url) {
       console.error(
         "Stripe Checkout Session has no URL:",
