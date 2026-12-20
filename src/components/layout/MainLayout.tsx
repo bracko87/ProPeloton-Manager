@@ -652,6 +652,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           coinBalance={coinBalance}
         />
 
+        <div style={{display:"flex",justifyContent:"flex-end",padding:"0 16px"}}><WinterPromotion /></div>
         <main className="p-6 lg:p-8 flex-1 overflow-auto">
           {mainContent}
         </main>
@@ -691,4 +692,69 @@ export default function MainLayout({ children }: MainLayoutProps) {
 
     </div>
   )
+}
+
+
+function WinterPromotion() {
+  const navigate = useNavigate()
+  const { i18n } = useTranslation()
+  const [active, setActive] = useState(false)
+  const [open, setOpen] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const language = i18n.language.split('-')[0]
+  const labels: Record<string, [string,string,string]> = {
+    en: ['Christmas offers', 'Explore Christmas offers', 'Close'],
+    de: ['Weihnachtsangebote', 'Weihnachtsangebote entdecken', 'Schließen'],
+    fr: ['Offres de Noël', 'Découvrir les offres de Noël', 'Fermer'],
+    es: ['Ofertas de Navidad', 'Ver ofertas de Navidad', 'Cerrar'],
+    it: ['Offerte di Natale', 'Scopri le offerte di Natale', 'Chiudi'],
+    pt: ['Ofertas de Natal', 'Descobrir ofertas de Natal', 'Fechar'],
+    ru: ['Новогодние предложения', 'Посмотреть предложения', 'Закрыть'],
+    sr: ['Praznične ponude', 'Pogledaj praznične ponude', 'Zatvori'],
+    hr: ['Božićne ponude', 'Pogledaj božićne ponude', 'Zatvori'],
+  }
+  const [title, explore, close] = labels[language] ?? labels.en
+  useEffect(() => {
+    let alive = true
+    let busy = false
+    async function refresh() {
+      if (busy || document.visibilityState !== 'visible') return
+      busy = true
+      try {
+        const { data, error } = await supabase.rpc('get_winter_promotion_v1', { p_claim_popup: true })
+        if (!alive) return
+        if (error || !data?.active) { setActive(false); setOpen(false); return }
+        setActive(true)
+        if (data.show_popup) setOpen(true)
+      } catch {
+        if (alive) { setActive(false); setOpen(false) }
+      } finally { busy = false }
+    }
+    void refresh()
+    const timer = window.setInterval(() => void refresh(), 60000)
+    const onVisible = () => { void refresh() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { alive = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible) }
+  }, [])
+  useEffect(() => {
+    const node = dialog.current
+    if (open && node && !node.open) node.showModal()
+    if (!open && node?.open) node.close()
+  }, [open, active])
+  const goToShop = () => { setOpen(false); navigate('/dashboard/pro') }
+  if (!active) return null
+  return <>
+    <button type="button" onClick={goToShop} title={title} aria-label={title} style={{border:0,background:'transparent',padding:0,cursor:'pointer',flexShrink:0}}>
+      <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20dashboard%20icon.png" alt={title} style={{width:56,height:56,objectFit:'contain',display:'block'}} />
+    </button>
+    <dialog ref={dialog} aria-label={title} onCancel={() => setOpen(false)} onClose={() => setOpen(false)}
+      style={{width:'min(94vw,1100px)',maxWidth:'94vw',maxHeight:'94dvh',padding:16,border:0,borderRadius:12,background:'#fff',color:'#111',overflow:'auto'}}>
+      <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>
+        <strong>{title}</strong>
+        <button type="button" aria-label={close} onClick={() => setOpen(false)} style={{fontSize:24,padding:'4px 12px'}}>×</button>
+      </div>
+      <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20main%20promotion.png" alt={title} style={{display:'block',width:'100%',maxHeight:'70dvh',objectFit:'contain'}} />
+      <button type="button" onClick={goToShop} style={{display:'block',margin:'12px auto 0',padding:'12px 24px',border:0,borderRadius:8,fontWeight:700,background:'#facc15',color:'#111',cursor:'pointer'}}>{explore}</button>
+    </dialog>
+  </>
 }
