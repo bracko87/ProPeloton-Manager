@@ -1,0 +1,316 @@
+--- a/direct/original-direct.ts
++++ b/direct/original-direct.ts
+@@ -1213,6 +1213,7 @@
+ }
+ 
+ export interface UniversalRoadCommandEffect {
++  readonly preSprintEffort?: number
+   readonly effectReferenceCommand: ProductionCommandEffectReference
+   readonly baseEffortMultiplier: number
+   readonly roleAdjustedEffortMultiplier: number
+@@ -7927,12 +7928,35 @@
+               riderPlan.commands,
+               phase.phaseNumber,
+             )
+-            const resolution = resolveRoadCommandForPhase(
++            const requested = resolveRoadCommandForPhase(
+               savedCommand,
+               riderPlan.stageRole,
+               teamTactic,
+               phase.phaseNumber,
+             )
++            // V1 sprint timing. Keep saved instructions intact for audit.
++            const sprint = requested.resolvedCommand === 'sprint' ||
++              requested.resolvedCommand === 'final_sprint'
++            const flatFinish = input.stage.finishType === 'flat_finish' &&
++              !input.stage.summitFinish
++            const restrictSprint = sprint && input.stage.stageFormat === 'road_race' &&
++              (input.stage.terrainType !== 'flat' || !flatFinish)
++            const allowFinishSprint = flatFinish && phase.phaseNumber === 4
++            const resolution = restrictSprint && !allowFinishSprint
++              ? { ...requested, resolvedCommand: 'stay_near_front' as const }
++              : requested
++            const effect = calculateRoadCommandEffect(
++              resolution.resolvedCommand, riderPlan.stageRole, phase.phaseNumber,
++            )
++            // A sprint costs normal front positioning before the final km.
++            // Neither a saved nor a role-default sprint helps hold a climb.
++            const commandEffect = restrictSprint ? {
++              ...effect,
++              performanceModifier: 0,
++              preSprintEffort: calculateRoadCommandEffect(
++                'stay_near_front', riderPlan.stageRole, phase.phaseNumber,
++              ).roleAdjustedEffortMultiplier,
++            } : effect
+             const behaviour = getRoadCommandBehaviour(
+               resolution.resolvedCommand,
+             )
+@@ -7951,11 +7975,7 @@
+               resolvedSource: resolution.resolvedSource,
+               precedenceRank: resolution.precedenceRank,
+               behaviour,
+-              commandEffect: calculateRoadCommandEffect(
+-                resolution.resolvedCommand,
+-                riderPlan.stageRole,
+-                phase.phaseNumber,
+-              ),
++              commandEffect,
+               intermediateSprintPointIds,
+               komPointIds,
+               deliberateAttack: resolveAttackEligibility(
+@@ -9787,6 +9807,9 @@
+ function getGeneralPhaseEffortMultiplier(
+   phaseResolution: UniversalRoadCommandPhaseResolution,
+ ): number {
++  if (phaseResolution.commandEffect.preSprintEffort !== undefined) {
++    return phaseResolution.commandEffect.preSprintEffort
++  }
+   if (
+     phaseResolution.commandEffect.effectTiming === 'objective_only' ||
+     phaseResolution.commandEffect.effectTiming === 'finish_only'
+@@ -19248,7 +19271,7 @@
+                 input,
+                 rider,
+                 readiness,
+-                1,
++                phase.commandEffect.preSprintEffort ?? 1,
+                 Math.max(phaseBoundary.startKm, input.stage.distanceKm - 1),
+                 input.stage.distanceKm,
+               ),
+--- a/safe/original-safe.ts
++++ b/safe/original-safe.ts
+@@ -1220,6 +1220,7 @@
+ }
+ 
+ export interface UniversalRoadCommandEffect {
++  readonly preSprintEffort?: number
+   readonly effectReferenceCommand: ProductionCommandEffectReference
+   readonly baseEffortMultiplier: number
+   readonly roleAdjustedEffortMultiplier: number
+@@ -7938,12 +7939,35 @@
+               riderPlan.commands,
+               phase.phaseNumber,
+             )
+-            const resolution = resolveRoadCommandForPhase(
++            const requested = resolveRoadCommandForPhase(
+               savedCommand,
+               riderPlan.stageRole,
+               teamTactic,
+               phase.phaseNumber,
+             )
++            // V1 sprint timing. Keep saved instructions intact for audit.
++            const sprint = requested.resolvedCommand === 'sprint' ||
++              requested.resolvedCommand === 'final_sprint'
++            const flatFinish = input.stage.finishType === 'flat_finish' &&
++              !input.stage.summitFinish
++            const restrictSprint = sprint && input.stage.stageFormat === 'road_race' &&
++              (input.stage.terrainType !== 'flat' || !flatFinish)
++            const allowFinishSprint = flatFinish && phase.phaseNumber === 4
++            const resolution = restrictSprint && !allowFinishSprint
++              ? { ...requested, resolvedCommand: 'stay_near_front' as const }
++              : requested
++            const effect = calculateRoadCommandEffect(
++              resolution.resolvedCommand, riderPlan.stageRole, phase.phaseNumber,
++            )
++            // A sprint costs normal front positioning before the final km.
++            // Neither a saved nor a role-default sprint helps hold a climb.
++            const commandEffect = restrictSprint ? {
++              ...effect,
++              performanceModifier: 0,
++              preSprintEffort: calculateRoadCommandEffect(
++                'stay_near_front', riderPlan.stageRole, phase.phaseNumber,
++              ).roleAdjustedEffortMultiplier,
++            } : effect
+             const behaviour = getRoadCommandBehaviour(
+               resolution.resolvedCommand,
+             )
+@@ -7962,11 +7986,7 @@
+               resolvedSource: resolution.resolvedSource,
+               precedenceRank: resolution.precedenceRank,
+               behaviour,
+-              commandEffect: calculateRoadCommandEffect(
+-                resolution.resolvedCommand,
+-                riderPlan.stageRole,
+-                phase.phaseNumber,
+-              ),
++              commandEffect,
+               intermediateSprintPointIds,
+               komPointIds,
+               deliberateAttack: resolveAttackEligibility(
+@@ -9798,6 +9818,9 @@
+ function getGeneralPhaseEffortMultiplier(
+   phaseResolution: UniversalRoadCommandPhaseResolution,
+ ): number {
++  if (phaseResolution.commandEffect.preSprintEffort !== undefined) {
++    return phaseResolution.commandEffect.preSprintEffort
++  }
+   if (
+     phaseResolution.commandEffect.effectTiming === 'objective_only' ||
+     phaseResolution.commandEffect.effectTiming === 'finish_only'
+@@ -19259,7 +19282,7 @@
+                 input,
+                 rider,
+                 readiness,
+-                1,
++                phase.commandEffect.preSprintEffort ?? 1,
+                 Math.max(phaseBoundary.startKm, input.stage.distanceKm - 1),
+                 input.stage.distanceKm,
+               ),
+--- a/Runner/original-Runner.ts
++++ b/Runner/original-Runner.ts
+@@ -1202,6 +1202,7 @@
+ }
+ 
+ export interface UniversalRoadCommandEffect {
++  readonly preSprintEffort?: number
+   readonly effectReferenceCommand: ProductionCommandEffectReference
+   readonly baseEffortMultiplier: number
+   readonly roleAdjustedEffortMultiplier: number
+@@ -7841,12 +7842,35 @@
+               riderPlan.commands,
+               phase.phaseNumber,
+             )
+-            const resolution = resolveRoadCommandForPhase(
++            const requested = resolveRoadCommandForPhase(
+               savedCommand,
+               riderPlan.stageRole,
+               teamTactic,
+               phase.phaseNumber,
+             )
++            // V1 sprint timing. Keep saved instructions intact for audit.
++            const sprint = requested.resolvedCommand === 'sprint' ||
++              requested.resolvedCommand === 'final_sprint'
++            const flatFinish = input.stage.finishType === 'flat_finish' &&
++              !input.stage.summitFinish
++            const restrictSprint = sprint && input.stage.stageFormat === 'road_race' &&
++              (input.stage.terrainType !== 'flat' || !flatFinish)
++            const allowFinishSprint = flatFinish && phase.phaseNumber === 4
++            const resolution = restrictSprint && !allowFinishSprint
++              ? { ...requested, resolvedCommand: 'stay_near_front' as const }
++              : requested
++            const effect = calculateRoadCommandEffect(
++              resolution.resolvedCommand, riderPlan.stageRole, phase.phaseNumber,
++            )
++            // A sprint costs normal front positioning before the final km.
++            // Neither a saved nor a role-default sprint helps hold a climb.
++            const commandEffect = restrictSprint ? {
++              ...effect,
++              performanceModifier: 0,
++              preSprintEffort: calculateRoadCommandEffect(
++                'stay_near_front', riderPlan.stageRole, phase.phaseNumber,
++              ).roleAdjustedEffortMultiplier,
++            } : effect
+             const behaviour = getRoadCommandBehaviour(
+               resolution.resolvedCommand,
+             )
+@@ -7865,11 +7889,7 @@
+               resolvedSource: resolution.resolvedSource,
+               precedenceRank: resolution.precedenceRank,
+               behaviour,
+-              commandEffect: calculateRoadCommandEffect(
+-                resolution.resolvedCommand,
+-                riderPlan.stageRole,
+-                phase.phaseNumber,
+-              ),
++              commandEffect,
+               intermediateSprintPointIds,
+               komPointIds,
+               deliberateAttack: resolveAttackEligibility(
+@@ -9187,6 +9207,9 @@
+ function getGeneralPhaseEffortMultiplier(
+   phaseResolution: UniversalRoadCommandPhaseResolution,
+ ): number {
++  if (phaseResolution.commandEffect.preSprintEffort !== undefined) {
++    return phaseResolution.commandEffect.preSprintEffort
++  }
+   if (
+     phaseResolution.commandEffect.effectTiming === 'objective_only' ||
+     phaseResolution.commandEffect.effectTiming === 'finish_only'
+@@ -16988,7 +17011,7 @@
+                 input,
+                 rider,
+                 readiness,
+-                1,
++                phase.commandEffect.preSprintEffort ?? 1,
+                 Math.max(phaseBoundary.startKm, input.stage.distanceKm - 1),
+                 input.stage.distanceKm,
+               ),
+--- a/Pass2/original-Pass2.ts
++++ b/Pass2/original-Pass2.ts
+@@ -1208,6 +1208,7 @@
+ }
+ 
+ export interface UniversalRoadCommandEffect {
++  readonly preSprintEffort?: number
+   readonly effectReferenceCommand: ProductionCommandEffectReference
+   readonly baseEffortMultiplier: number
+   readonly roleAdjustedEffortMultiplier: number
+@@ -7921,12 +7922,35 @@
+               riderPlan.commands,
+               phase.phaseNumber,
+             )
+-            const resolution = resolveRoadCommandForPhase(
++            const requested = resolveRoadCommandForPhase(
+               savedCommand,
+               riderPlan.stageRole,
+               teamTactic,
+               phase.phaseNumber,
+             )
++            // V1 sprint timing. Keep saved instructions intact for audit.
++            const sprint = requested.resolvedCommand === 'sprint' ||
++              requested.resolvedCommand === 'final_sprint'
++            const flatFinish = input.stage.finishType === 'flat_finish' &&
++              !input.stage.summitFinish
++            const restrictSprint = sprint && input.stage.stageFormat === 'road_race' &&
++              (input.stage.terrainType !== 'flat' || !flatFinish)
++            const allowFinishSprint = flatFinish && phase.phaseNumber === 4
++            const resolution = restrictSprint && !allowFinishSprint
++              ? { ...requested, resolvedCommand: 'stay_near_front' as const }
++              : requested
++            const effect = calculateRoadCommandEffect(
++              resolution.resolvedCommand, riderPlan.stageRole, phase.phaseNumber,
++            )
++            // A sprint costs normal front positioning before the final km.
++            // Neither a saved nor a role-default sprint helps hold a climb.
++            const commandEffect = restrictSprint ? {
++              ...effect,
++              performanceModifier: 0,
++              preSprintEffort: calculateRoadCommandEffect(
++                'stay_near_front', riderPlan.stageRole, phase.phaseNumber,
++              ).roleAdjustedEffortMultiplier,
++            } : effect
+             const behaviour = getRoadCommandBehaviour(
+               resolution.resolvedCommand,
+             )
+@@ -7945,11 +7969,7 @@
+               resolvedSource: resolution.resolvedSource,
+               precedenceRank: resolution.precedenceRank,
+               behaviour,
+-              commandEffect: calculateRoadCommandEffect(
+-                resolution.resolvedCommand,
+-                riderPlan.stageRole,
+-                phase.phaseNumber,
+-              ),
++              commandEffect,
+               intermediateSprintPointIds,
+               komPointIds,
+               deliberateAttack: resolveAttackEligibility(
+@@ -9715,6 +9735,9 @@
+ function getGeneralPhaseEffortMultiplier(
+   phaseResolution: UniversalRoadCommandPhaseResolution,
+ ): number {
++  if (phaseResolution.commandEffect.preSprintEffort !== undefined) {
++    return phaseResolution.commandEffect.preSprintEffort
++  }
+   if (
+     phaseResolution.commandEffect.effectTiming === 'objective_only' ||
+     phaseResolution.commandEffect.effectTiming === 'finish_only'
+@@ -18987,7 +19010,7 @@
+                 input,
+                 rider,
+                 readiness,
+-                1,
++                phase.commandEffect.preSprintEffort ?? 1,
+                 Math.max(phaseBoundary.startKm, input.stage.distanceKm - 1),
+                 input.stage.distanceKm,
+               ),
