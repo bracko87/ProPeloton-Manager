@@ -381,6 +381,58 @@ serve(async req => {
         billing_address_collection: "auto",
       }
 
+    // Winter Nations: server-owned offer selection; never accept coupon IDs from clients.
+    const campaignAdmin = createClient(
+      requireEnv("SUPABASE_URL"),
+      requireEnv("SUPABASE_SERVICE_ROLE_KEY"),
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    )
+    let campaignCoupon = ""
+    if (planCode !== "premium_monthly") {
+      const now = new Date().toISOString()
+      const { data: campaign, error: campaignError } = await campaignAdmin
+        .from("studio_promotional_campaigns")
+        .select("campaign_key,ends_at")
+        .eq("campaign_key", "winter-nations-2026")
+        .eq("enabled", true)
+        .lte("starts_at", now)
+        .gt("ends_at", now)
+        .maybeSingle()
+      if (campaignError) throw new Error("Could not verify promotional pricing")
+      if (campaign) {
+        const { data: offer, error: offerError } = await campaignAdmin
+          .from("studio_campaign_payment_offers")
+          .select("stripe_coupon_id,discount_percent,first_payment_only")
+          .eq("campaign_key", campaign.campaign_key)
+          .eq("offer_code", planCode)
+          .eq("enabled", true)
+          .maybeSingle()
+        if (offerError || !offer) throw new Error("Promotional checkout is not ready")
+        const expected: Record<string, number> = {
+          premium_quarterly: 20, premium_half_yearly: 25, premium_yearly: 30,
+        }
+        const pct = expected[planCode]
+        if (!offer.first_payment_only || offer.discount_percent !== pct ||
+            offer.stripe_coupon_id !== `winter_nations_2026_premium_${pct}`) {
+          throw new Error("Invalid promotional offer configuration")
+        }
+        const coupon = await stripe.coupons.retrieve(offer.stripe_coupon_id)
+        if (!coupon.valid || coupon.duration !== "once" || coupon.percent_off !== pct) {
+          throw new Error("Stripe promotional coupon is unavailable")
+        }
+        // Stripe requires at least 30 minutes for a custom session expiry.
+        const end = Math.floor(Date.parse(campaign.ends_at) / 1000)
+        if (end - Math.floor(Date.now() / 1000) < 1860) {
+          return json({ error: "Promotional checkout is closing; please try again after the campaign." }, 409, origin)
+        }
+        campaignCoupon = coupon.id
+        params.discounts = [{ coupon: campaignCoupon }]
+        params.expires_at = Math.min(end, Math.floor(Date.now() / 1000) + 3600)
+        metadata.campaign_key = campaign.campaign_key
+        metadata.campaign_coupon_id = campaignCoupon
+      }
+    }
+
     const existingCustomerId = String(
       existingSubscription
         ?.stripe_customer_id || "",
@@ -411,7 +463,7 @@ serve(async req => {
             `${user.id}_` +
             `${plan.code}_` +
             `${coinDistribution}_` +
-            `${fiveMinuteBucket}`,
+            `${campaignCoupon || "regular"}_${fiveMinuteBucket}`,
         },
       )
 
