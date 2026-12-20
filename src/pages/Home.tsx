@@ -664,6 +664,17 @@ export default function HomePage(): JSX.Element {
             </a>
           </nav>
         </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3">
+          <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 240 12" preserveAspectRatio="none">
+            <path d="M0 7 Q8 2 17 6 T35 5 T53 7 T72 4 T91 6 T111 3 T130 6 T150 5 T170 7 T190 4 T211 6 T240 5 V12 H0Z" fill="#f1f8ff" />
+          </svg>
+          {[{left: '8%', width: 12, height: 22}, {left: '21%', width: 8, height: 14}, {left: '37%', width: 13, height: 26}, {left: '53%', width: 9, height: 17}, {left: '68%', width: 15, height: 29}, {left: '83%', width: 10, height: 20}, {left: '94%', width: 7, height: 13}].map((ice) => (
+            <svg key={ice.left} className="absolute top-full" style={{ left: ice.left, width: ice.width, height: ice.height }} viewBox="0 0 16 32" preserveAspectRatio="none">
+              <path d="M0 0 H16 L11 13 L8 32 L5 15 Z" fill="#d9f3ff" fillOpacity=".88" />
+              <path d="M3 0 H7 L8 27 L5 12 Z" fill="white" fillOpacity=".8" />
+            </svg>
+          ))}
+        </div>
       </header>
 
 
@@ -983,7 +994,7 @@ export default function HomePage(): JSX.Element {
         </section>
       </main>
 
-      <footer className="border-t border-yellow-400/20 bg-[#050f1d] py-12">
+      <footer className="relative border-t border-yellow-400/20 bg-[#050f1d] py-12">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-x-10">
           <div>
             <div className="text-lg font-semibold">ProPeloton Manager</div>
@@ -1154,6 +1165,12 @@ export default function HomePage(): JSX.Element {
               </a>
             </div>
           </div>
+        </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-5">
+          <svg className="h-full w-full" viewBox="0 0 240 20" preserveAspectRatio="none">
+            <path d="M0 11 Q10 2 20 9 T40 8 T60 12 T80 5 T100 10 T120 6 T140 11 T160 7 T180 12 T200 5 T220 9 T240 8 V20 H0Z" fill="#dbeaf5" />
+            <path d="M0 14 Q12 8 24 13 T48 12 T72 15 T96 10 T120 13 T144 11 T168 14 T192 10 T216 13 T240 12 V20 H0Z" fill="#f8fcff" />
+          </svg>
         </div>
       </footer>
     </div>
