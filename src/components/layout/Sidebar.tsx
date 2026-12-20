@@ -46,7 +46,7 @@ interface NavItem {
 }
 
 const GAME_LOGO_URL =
-  'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Brend%20images/transparent%20logo%20hhh.png'
+  'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/PPM%20Santa%20logo.png'
 
 const navItems: NavItem[] = [
   {
