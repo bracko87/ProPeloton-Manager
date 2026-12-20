@@ -136,7 +136,7 @@
 +++ b/supabase/functions/universal-race-stage-pass1-resume/index.ts
 @@ -1,4 +1,5 @@
  /// <reference lib="deno.ns" />
-+import { readRoute } from "../../../docs/private-review/integration/routing.ts";
++import { readRoute, revision } from "../../../docs/private-review/integration/routing.ts";
  import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.57.4";
  import {
    buildScenarioProductionUniversalRaceEngineInput,
