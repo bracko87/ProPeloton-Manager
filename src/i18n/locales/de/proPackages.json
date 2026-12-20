@@ -72,11 +72,12 @@
     "yearlyTitle": "12 Monate · 15 % sparen",
     "yearlySummary": "{{monthlyPrice}}/Monat · {{coins}} Coins",
     "coinDeliveryTitle": "Wann erhalten Sie Ihre Premium-Münzen?",
-    "coinDeliveryHelp": "Bei drei- und zwölfmonatigem Premium wählen Sie 30 Münzen pro Monat oder alle Münzen sofort. Die Gesamtzahl ist gleich.",
+    "coinDeliveryHelp": "Bei Premium für 3, 6 oder 12 Monate: 30 Coins monatlich oder die gesamte Belohnung sofort. Die Gesamtsumme bleibt gleich.",
     "coinDeliveryMonthly": "30 Münzen sofort, danach monatlich weitere 30",
-    "coinDeliveryUpfront": "Alle 90 Quartals- oder 360 Jahresmünzen sofort",
+    "coinDeliveryUpfront": "Sofort alle 90 / 180 / 360 Coins für 3 / 6 / 12 Monate",
     "coinDeliveryMonthlyPlan": "Monatliches Premium vergibt nach jeder erfolgreichen Zahlung 30 Münzen.",
-    "a8": "U23-Entwicklungsteam nur mit bezahltem Premium: 50 Münzen Aktivierung und 50 pro Saison nach 60 Spieltagen."
+    "a8": "U23-Entwicklungsteam nur mit bezahltem Premium: 50 Münzen Aktivierung und 50 pro Saison nach 60 Spieltagen.",
+    "halfYearTitle": "6 Monate"
   },
   "advantages": {
     "a1": "30 Coins nach jeder erfolgreichen monatlichen Premium-Zahlung.",
