@@ -82,12 +82,40 @@ serve(async (req) => {
 
     if (pkgErr || !pkg) return json({ error: "Package not found" }, 404, origin)
 
-    const lineItem = pkg.provider_price_id
+    const admin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
+    const now = new Date()
+    const { data: campaign, error: campaignError } = await admin
+      .from("studio_promotional_campaigns").select("campaign_key,ends_at,coin_discount_percent")
+      .eq("campaign_key", "winter-nations-2026").eq("enabled", true)
+      .lte("starts_at", now.toISOString()).gt("ends_at", now.toISOString()).maybeSingle()
+    if (campaignError) return json({ error: "Campaign configuration unavailable" }, 503, origin)
+    let discountedAmount: number | null = null
+    let expiresAt: number | undefined
+    if (campaign) {
+      const { data: offer, error: offerError } = await admin
+        .from("studio_campaign_payment_offers").select("discount_percent,enabled")
+        .eq("campaign_key", campaign.campaign_key).eq("offer_code", "coin_packs").single()
+      if (offerError || !offer?.enabled || offer.discount_percent !== 20 ||
+          campaign.coin_discount_percent !== 20 ||
+          Deno.env.get("WINTER_COIN_FULFILLMENT_READY") !== "true") {
+        return json({ error: "Promotional checkout not ready" }, 503, origin)
+      }
+      const regular = Number(pkg.price_cents)
+      if (!Number.isSafeInteger(regular) || regular <= 0 || String(pkg.currency).toUpperCase() !== "EUR")
+        return json({ error: "Invalid package price" }, 503, origin)
+      discountedAmount = Math.round(regular * 0.8)
+      const nowSeconds = Math.floor(now.getTime() / 1000)
+      expiresAt = Math.min(Math.floor(Date.parse(campaign.ends_at) / 1000), nowSeconds + 3600)
+      if (expiresAt - nowSeconds < 1860)
+        return json({ error: "Promotion checkout closing" }, 409, origin)
+    }
+
+    const lineItem = pkg.provider_price_id && discountedAmount === null
       ? { price: pkg.provider_price_id, quantity: 1 }
       : {
           price_data: {
             currency: String(pkg.currency || "EUR").toLowerCase(),
-            unit_amount: Number(pkg.price_cents),
+            unit_amount: discountedAmount ?? Number(pkg.price_cents),
             product_data: {
               name: `◎ ${pkg.coins} Coins`,
               metadata: {
@@ -104,17 +132,23 @@ serve(async (req) => {
 
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
+      ...(expiresAt ? { expires_at: expiresAt } : {}),
       line_items: [lineItem],
       success_url: successUrl,
       cancel_url: cancelUrl,
       client_reference_id: userId,
       metadata: {
+        ...(discountedAmount !== null ? { campaign_key: "winter-nations-2026", authorized_amount_cents: String(discountedAmount), regular_amount_cents: String(pkg.price_cents) } : {}),
         user_id: userId,
         package_code: pkg.code,
         coins: String(pkg.coins),
       },
     })
 
+    if (discountedAmount !== null && (session.amount_total !== discountedAmount || session.currency !== "eur" || !session.url)) {
+      if (session.status === "open") await stripe.checkout.sessions.expire(session.id)
+      return json({ error: "Promotional amount mismatch" }, 503, origin)
+    }
     return json({ url: session.url }, 200, origin)
   } catch (e) {
     console.error(e)
