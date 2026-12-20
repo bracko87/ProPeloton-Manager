@@ -72,11 +72,12 @@
     "yearlyTitle": "12 mjeseci · Uštedi 15%",
     "yearlySummary": "{{monthlyPrice}} mjesečno · {{coins}} Coins",
     "coinDeliveryTitle": "Kada stižu Premium novčići?",
-    "coinDeliveryHelp": "Za tromjesečni ili godišnji Premium odaberite 30 novčića mjesečno ili sve odmah. Ukupno je jednako.",
+    "coinDeliveryHelp": "Za Premium od 3, 6 ili 12 mjeseci odaberite 30 novčića mjesečno ili cijelu nagradu odmah. Ukupan iznos je isti.",
     "coinDeliveryMonthly": "30 novčića odmah, pa po 30 svakog mjeseca",
-    "coinDeliveryUpfront": "Svih 90 tromjesečnih ili 360 godišnjih novčića odmah",
+    "coinDeliveryUpfront": "Svih 90 / 180 / 360 novčića odmah za 3 / 6 / 12 mjeseci",
     "coinDeliveryMonthlyPlan": "Mjesečni Premium daje 30 novčića po uspješnoj uplati.",
-    "a8": "Razvojni U23 tim: plaćeni Premium, 50 novčića aktivacija i 50 po sezoni nakon 60 dana igre."
+    "a8": "Razvojni U23 tim: plaćeni Premium, 50 novčića aktivacija i 50 po sezoni nakon 60 dana igre.",
+    "halfYearTitle": "6 mjeseci"
   },
   "advantages": {
     "a1": "30 coins after every successful monthly Premium payment.",
