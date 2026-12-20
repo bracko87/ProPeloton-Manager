@@ -72,11 +72,12 @@
     "yearlyTitle": "12 месяцев · Экономия 15%",
     "yearlySummary": "{{monthlyPrice}}/мес. · {{coins}} Coins",
     "coinDeliveryTitle": "Когда получать монеты Premium?",
-    "coinDeliveryHelp": "Для квартального или годового Premium выберите по 30 монет каждый месяц либо все сразу. Всего монет одинаково.",
+    "coinDeliveryHelp": "Для Premium на 3, 6 или 12 месяцев выберите 30 монет ежемесячно или всю награду сразу. Общая сумма одинакова.",
     "coinDeliveryMonthly": "30 монет сейчас и по 30 каждый месяц",
-    "coinDeliveryUpfront": "Все 90 квартальных или 360 годовых монет сразу",
+    "coinDeliveryUpfront": "Все 90 / 180 / 360 монет сразу за 3 / 6 / 12 месяцев",
     "coinDeliveryMonthlyPlan": "Месячный Premium выдаёт 30 монет после каждого успешного платежа.",
-    "a8": "Команда U23 только с платным Premium: активация за 50 монет и продление за 50 за сезон после 60 игровых дней."
+    "a8": "Команда U23 только с платным Premium: активация за 50 монет и продление за 50 за сезон после 60 игровых дней.",
+    "halfYearTitle": "6 месяцев"
   },
   "advantages": {
     "a1": "30 coins after every successful monthly Premium payment.",
