@@ -615,16 +615,24 @@ async function creditPurchaseAndCompleteReferral(params: {
     )
   }
 
-  // Winter Nations: verify the server-authorized discounted payment.
-  if (session.metadata?.campaign_key === "winter-nations-2026") {
-    const regular = Number(session.metadata.regular_amount_cents)
-    const authorized = Number(session.metadata.authorized_amount_cents)
-    const { data: pkg, error: packageError } = await supabaseAdmin
-      .from("coin_packages").select("code,coins,currency")
-      .eq("code", packageCode).single()
-    if (packageError || !pkg ||
-        Number(pkg.coins) !== coins ||
-        String(pkg.currency).toUpperCase() !== "EUR" ||
+  // Winter Nations: use the immutable checkout snapshot, not today's catalog.
+  const { data: authorization, error: authorizationError } = await supabaseAdmin
+    .from("studio_coin_checkout_authorizations")
+    .select("user_id,campaign_key,package_code,coins,regular_amount_cents,authorized_amount_cents,currency,fulfilled_at")
+    .eq("stripe_checkout_session_id", session.id).maybeSingle()
+  if (authorizationError) throw new Error("Coin authorization lookup failed")
+  if (authorization || session.metadata?.campaign_key) {
+    const regular = Number(session.metadata?.regular_amount_cents)
+    const authorized = Number(session.metadata?.authorized_amount_cents)
+    if (!authorization ||
+        authorization.campaign_key !== "winter-nations-2026" ||
+        session.metadata?.campaign_key !== authorization.campaign_key ||
+        authorization.user_id !== userId ||
+        authorization.package_code !== packageCode ||
+        Number(authorization.coins) !== coins ||
+        Number(authorization.regular_amount_cents) !== regular ||
+        Number(authorization.authorized_amount_cents) !== authorized ||
+        authorization.currency !== "EUR" ||
         session.client_reference_id !== userId ||
         session.mode !== "payment" || session.status !== "complete" ||
         session.payment_status !== "paid" || currency !== "EUR" ||
@@ -632,7 +640,7 @@ async function creditPurchaseAndCompleteReferral(params: {
         !Number.isSafeInteger(authorized) || authorized <= 0 ||
         authorized !== Math.round(regular * 0.8) ||
         amountTotal !== authorized) {
-      throw new Error("Winter coin payment validation failed")
+      throw new Error("Winter coin payment authorization mismatch")
     }
     const items = await stripe.checkout.sessions.listLineItems(session.id, { limit: 2 })
     if (items.has_more || items.data.length !== 1 ||
@@ -691,6 +699,15 @@ async function creditPurchaseAndCompleteReferral(params: {
       500,
       origin,
     )
+  }
+
+  if (authorization && !authorization.fulfilled_at) {
+    const { error: fulfillmentError } = await supabaseAdmin
+      .from("studio_coin_checkout_authorizations")
+      .update({ fulfilled_at: new Date().toISOString() })
+      .eq("stripe_checkout_session_id", session.id)
+      .is("fulfilled_at", null)
+    if (fulfillmentError) throw new Error("Coin authorization fulfillment update failed")
   }
 
   await createUserNotification({
