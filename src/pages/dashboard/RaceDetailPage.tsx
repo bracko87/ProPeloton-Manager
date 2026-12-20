@@ -7701,6 +7701,8 @@ function RaceResultsHub({
   const raceInformationSectionRef = useRef<HTMLElement | null>(null)
   const [classificationView, setClassificationView] =
     useState<ClassificationView>('general')
+  const [classificationStageChoice, setClassificationStageChoice] = useState('latest')
+  useEffect(() => { setClassificationStageChoice('latest') }, [race.id])
   const [stageId, setStageId] = useState<string>(preferredStageId ?? stages[0]?.id ?? '')
   const [stageResultView, setStageResultView] =
     useState<StageResultView>('stage_general')
@@ -7978,7 +7980,7 @@ function RaceResultsHub({
     return () => {
       cancelled = true
     }
-  }, [race.id, activeTab, isExpanded])
+  }, [race.id, activeTab, isExpanded, publishedStageIds])
 
   const availableClassificationStageIdSet =
     useMemo(
@@ -7989,23 +7991,22 @@ function RaceResultsHub({
       [availableClassificationStageIds]
     )
 
-  /*
-   * Stage 1 selected → classification after Stage 1
-   * Stage 2 selected → classification after Stage 2
-   * Stage 3 selected → classification after Stage 3,
-   * but only after Stage 3 is published.
-   */
+  const classificationStages = publishedStages.filter(
+    (stage) => !isStageWeatherCanceled(stage) &&
+      publishedStageIdSet.has(stage.id) &&
+      availableClassificationStageIdSet.has(stage.id)
+  )
+  const latestClassificationStageId =
+    classificationStages[classificationStages.length - 1]?.id ?? null
   const classificationResultsStageId =
-    selectedStage &&
-    !isStageWeatherCanceled(selectedStage) &&
-    publishedStageIdSet.has(
-      selectedStage.id
-    ) &&
-    availableClassificationStageIdSet.has(
-      selectedStage.id
-    )
-      ? selectedStage.id
-      : null
+    classificationStageChoice === 'latest'
+      ? latestClassificationStageId
+      : classificationStages.find((stage) => stage.id === classificationStageChoice)?.id
+        ?? latestClassificationStageId
+  const effectiveClassificationStageId =
+    stages.length <= 1 && stageResultsOverride?.stageId === stageId
+      ? stageId
+      : classificationResultsStageId
 
   useEffect(() => {
     if (
@@ -8076,11 +8077,11 @@ function RaceResultsHub({
 
       if (
         stageResultsOverride &&
-        stageResultsOverride.stageId === stageId
+        stageResultsOverride.stageId === effectiveClassificationStageId
       ) {
         setClassificationPayload({
           race_id: race.id,
-          stage_id: stageId,
+          stage_id: effectiveClassificationStageId,
           stage_results: stageResultsOverride.rows.map((row) => ({ ...row })),
           point_results: (stageResultsOverride.pointRows ?? []).map(
             (row) => ({ ...row })
@@ -8099,6 +8100,8 @@ function RaceResultsHub({
 
       if (!classificationResultsStageId) {
         setClassificationPayload(null)
+        setClassificationLoading(false)
+        setClassificationError(null)
         return
       }
 
@@ -8159,7 +8162,7 @@ function RaceResultsHub({
     classificationResultsStageId,
     activeTab,
     isExpanded,
-    stageId,
+    effectiveClassificationStageId,
     stageResultsOverride,
   ])
 
@@ -8614,6 +8617,22 @@ function RaceResultsHub({
                   </div>
                 </div>
 
+                <div className="flex flex-wrap justify-end gap-2">
+                  {stages.length > 1 ? (
+                    <select
+                      aria-label={t('results.currentStandings')}
+                      value={classificationStages.some((stage) => stage.id === classificationStageChoice) ? classificationStageChoice : 'latest'}
+                      onChange={(event) => setClassificationStageChoice(event.target.value)}
+                      className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+                    >
+                      <option value="latest">{t('results.currentStandings')}</option>
+                      {classificationStages.map((stage) => (
+                        <option key={stage.id} value={stage.id}>
+                          {t('results.stageResultsNumber', { stage: stage.stage_number })}
+                        </option>
+                      ))}
+                    </select>
+                  ) : null}
                 <select
                   value={classificationView}
                   onChange={(event) =>
@@ -8627,6 +8646,7 @@ function RaceResultsHub({
                     </option>
                   ))}
                 </select>
+                </div>
               </div>
 
               {raceAllStagesWeatherCanceled ? (
@@ -8718,7 +8738,7 @@ function RaceResultsHub({
                     }
                     participantTeams={participantTeams}
                     ncClubKits={isNationalChampionshipRace(race) ? ncClubKits : undefined}
-                    classificationRows={classificationPayload?.classifications ?? []}
+                    classificationRows={stageResultsPayload?.classifications ?? []}
                     currentClubId={viewerTeamId}
                     viewerClubFamilyIds={viewerTeamIds}
                     onOpenTeamProfile={openTeamProfileFromRaceInfo}
