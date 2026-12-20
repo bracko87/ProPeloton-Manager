@@ -1510,6 +1510,8 @@ function RegisteredProPackagesPage(): JSX.Element {
         </div>
       </div>
 
+        <WinterShopBanner />
+
       {premiumNotice ? (
         <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
           {premiumNotice}
@@ -2684,4 +2686,46 @@ function HistoryEmpty(props: { message: string }): JSX.Element {
       {props.message}
     </div>
   )
+}
+
+
+function WinterShopBanner() {
+  const { i18n } = useTranslation()
+  const [active, setActive] = useState(false)
+  const copy: Record<string, [string,string]> = {
+    en: ['Christmas and New Year offers', 'Premium discounts apply to the first billing period only. Regular renewal prices apply afterwards.'],
+    de: ['Weihnachts- und Neujahrsangebote', 'Premium-Rabatte gelten nur für den ersten Abrechnungszeitraum. Danach gelten die regulären Verlängerungspreise.'],
+    fr: ['Offres de Noël et du Nouvel An', 'Les réductions Premium concernent uniquement la première période de facturation. Les tarifs habituels s’appliquent ensuite.'],
+    es: ['Ofertas de Navidad y Año Nuevo', 'Los descuentos Premium solo se aplican al primer período de facturación. Después se aplican los precios habituales de renovación.'],
+    it: ['Offerte di Natale e Capodanno', 'Gli sconti Premium valgono solo per il primo periodo di fatturazione. Successivamente si applicano i prezzi di rinnovo ordinari.'],
+    pt: ['Ofertas de Natal e Ano Novo', 'Os descontos Premium aplicam-se apenas ao primeiro período de faturação. Depois aplicam-se os preços normais de renovação.'],
+    ru: ['Рождественские и новогодние предложения', 'Скидки Premium действуют только на первый расчётный период. Далее действуют обычные цены продления.'],
+    sr: ['Božićne i novogodišnje ponude', 'Premium popusti važe samo za prvi obračunski period. Nakon toga važe redovne cene obnove.'],
+    hr: ['Božićne i novogodišnje ponude', 'Premium popusti vrijede samo za prvo obračunsko razdoblje. Nakon toga vrijede redovne cijene obnove.'],
+  }
+  const [title, terms] = copy[i18n.language.split('-')[0]] ?? copy.en
+  useEffect(() => {
+    let alive = true
+    let busy = false
+    async function refresh() {
+      if (busy) return
+      busy = true
+      try {
+        const { data, error } = await supabase.rpc('get_winter_promotion_v1', { p_claim_popup: false })
+        if (alive) setActive(!error && data?.active === true)
+      } catch {
+        if (alive) setActive(false)
+      } finally { busy = false }
+    }
+    void refresh()
+    const timer = window.setInterval(() => { if (document.visibilityState === 'visible') void refresh() }, 60000)
+    const onVisible = () => { if (document.visibilityState === 'visible') void refresh() }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => { alive = false; window.clearInterval(timer); document.removeEventListener('visibilitychange', onVisible) }
+  }, [])
+  if (!active) return null
+  return <section aria-label={title} style={{margin:'16px 0',padding:12,borderRadius:12,background:'#fff',color:'#111'}}>
+    <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20main%20promotion.png" alt={title} style={{display:'block',width:'100%',maxHeight:480,objectFit:'contain',borderRadius:8}} />
+    <p style={{fontSize:13,textAlign:'center',margin:'8px 0 0'}}>{terms}</p>
+  </section>
 }
