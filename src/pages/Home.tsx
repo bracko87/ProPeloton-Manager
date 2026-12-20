@@ -664,6 +664,30 @@ export default function HomePage(): JSX.Element {
             </a>
           </nav>
         </div>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-5 overflow-hidden">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1200 20" preserveAspectRatio="none">
+            <path d="M0 1 Q50 17 100 1 T200 1 T300 1 T400 1 T500 1 T600 1 T700 1 T800 1 T900 1 T1000 1 T1100 1 T1200 1" fill="none" stroke="#64745b" strokeWidth="1" />
+          </svg>
+          {Array.from({ length: 25 }, (_, i) => (
+            <span key={i} className="absolute rounded-full" style={{ left: `${i * 4}%`, top: i % 2 ? 9 : 3, width: 4, height: 6, background: '#ffe6a0', boxShadow: '0 0 5px 2px #eebc5666' }} />
+          ))}
+        </div>
+        {['left', 'right'].map((side) => (
+          <svg key={side} aria-hidden="true" className={`pointer-events-none absolute bottom-2 z-10 h-10 w-16 sm:h-12 sm:w-24 ${side === 'left' ? 'left-0' : 'right-0'}`} style={{ transform: side === 'right' ? 'scaleX(-1)' : undefined }} viewBox="0 0 100 50">
+            <path d="M0 47 Q25 27 91 5 M0 47 Q24 18 49 1 M0 47 Q35 40 95 35" fill="none" stroke="#65503a" strokeWidth="2" />
+            {[0,1,2].map((branch) => (
+              <g key={branch} transform={`translate(0 46) rotate(${[-42,-65,-9][branch]})`}>
+                {Array.from({length: 12}, (_, j) => (
+                  <g key={j} transform={`translate(${j * 5 + 3} 0)`}>
+                    <path d="M0 0 L-9 -9 M0 0 L-11 7 M2 0 L-4 -12 M2 0 L-5 11" stroke={j % 2 ? '#43846b' : '#245d47'} strokeWidth="1.5" strokeLinecap="round" />
+                    <path d="M-8 -8 L-5 -6 M-4 -11 L-2 -8" stroke="#e1edf0" strokeOpacity=".8" strokeWidth="1.2" strokeLinecap="round" />
+                  </g>
+                ))}
+              </g>
+            ))}
+            <g fill="#bc303e" stroke="#f08a85" strokeWidth=".5"><circle cx="18" cy="33" r="3.5"/><circle cx="24" cy="36" r="3"/><circle cx="25" cy="29" r="3.2"/></g>
+          </svg>
+        ))}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-px z-10 h-3">
           <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
             <defs>
