@@ -81,3 +81,5 @@ grep -qx already_claimed "$tmp/contender"
 [[ $("${db[@]}" -c "select count(*) from race_stage_simulation_runs where stage_id='$id'") == 1 ]]
 [[ $("${db[@]}" -c "select count(*) from private.mountain_run_v1 where stage_id='$id'") == 1 ]]
 echo 'PASS one claim and one run binding under competing claims'
+
+"${db[@]}" -f pass1-test.sql
