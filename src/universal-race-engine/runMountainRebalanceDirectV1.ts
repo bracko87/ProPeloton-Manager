@@ -16498,6 +16498,10 @@ export function resolveRoadPhase4Finish(
   }
 
 
+  // A permanent loss survives the next climb boundary. Check later
+  // resolved attacks too, and check front membership at the loss itself.
+  const checkMountainContinuity =
+    input.stage.terrainType === 'mountain' && input.stage.finishType === 'flat_finish'
   const conflictingPelotonAttackProofKm = (
     riderId: string,
     contactLossKm: number,
@@ -16508,7 +16512,8 @@ export function resolveRoadPhase4Finish(
       (row) =>
         row.riderId === riderId &&
         row.kmFromStart > contactLossKm + 0.000001 &&
-        row.kmFromStart <= corridorEndKm + 0.000001 &&
+        ((checkMountainContinuity && rejoinKm === null) ||
+          row.kmFromStart <= corridorEndKm + 0.000001) &&
         (rejoinKm === null || rejoinKm > row.kmFromStart + 0.000001),
     )
     return proof?.kmFromStart ?? null
@@ -16992,9 +16997,12 @@ export function resolveRoadPhase4Finish(
           rejoinKm,
           recoveryCorridorEndKm,
         )
-        if (conflictingAttackKm !== null) {
+        if (
+          conflictingAttackKm !== null ||
+          (checkMountainContinuity && isKnownFrontRiderAtProfileKm(row.riderId, contactLossKm))
+        ) {
           /*
-           * The previously resolved attack proves this rider was still in P.
+           * The resolved attack or front membership contradicts this loss.
            * Keep the climb selection from inventing an impossible P -> C ->
            * (no rejoin) -> P teleport before the attack. Other riders on the
            * same climb keep their calculated splits unchanged.
@@ -38602,3 +38610,4 @@ export function runRaceEngine(
     calibrationSummary,
   }
 }
+
