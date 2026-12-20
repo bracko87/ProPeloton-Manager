@@ -665,13 +665,30 @@ export default function HomePage(): JSX.Element {
           </nav>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-3">
-          <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 240 12" preserveAspectRatio="none">
-            <path d="M0 7 Q8 2 17 6 T35 5 T53 7 T72 4 T91 6 T111 3 T130 6 T150 5 T170 7 T190 4 T211 6 T240 5 V12 H0Z" fill="#f1f8ff" />
+          <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="holiday-snow-edge" x2="0" y2="1">
+                <stop stopColor="#ffffff" />
+                <stop offset=".55" stopColor="#eef7fc" />
+                <stop offset="1" stopColor="#a9c8da" />
+              </linearGradient>
+            </defs>
+            <path d="M0 8 Q15 5 30 7 T60 6 T90 8 T120 5 T150 7 T180 4 T210 7 T240 6 T270 8 T300 5 T330 7 T360 6 T390 8 T420 4 T450 6 T480 7 T510 5 T540 8 T570 6 T600 5 T630 7 T660 4 T690 7 T720 6 T750 8 T780 5 T810 7 T840 4 T870 6 T900 8 T930 5 T960 7 T990 6 T1020 8 T1050 5 T1080 7 T1110 4 T1140 7 T1170 5 T1200 7 V12 H0Z" fill="url(#holiday-snow-edge)" />
           </svg>
-          {[{left: '8%', width: 12, height: 22}, {left: '21%', width: 8, height: 14}, {left: '37%', width: 13, height: 26}, {left: '53%', width: 9, height: 17}, {left: '68%', width: 15, height: 29}, {left: '83%', width: 10, height: 20}, {left: '94%', width: 7, height: 13}].map((ice) => (
-            <svg key={ice.left} className="absolute top-full" style={{ left: ice.left, width: ice.width, height: ice.height }} viewBox="0 0 16 32" preserveAspectRatio="none">
-              <path d="M0 0 H16 L11 13 L8 32 L5 15 Z" fill="#d9f3ff" fillOpacity=".88" />
-              <path d="M3 0 H7 L8 27 L5 12 Z" fill="white" fillOpacity=".8" />
+          {[{left: '8%', width: 29, height: 35}, {left: '23%', width: 19, height: 24}, {left: '39%', width: 33, height: 43}, {left: '57%', width: 22, height: 29}, {left: '73%', width: 30, height: 39}, {left: '91%', width: 20, height: 27}].map((ice, i) => (
+            <svg key={ice.left} className="absolute" style={{ top: 'calc(100% - 3px)', left: ice.left, width: ice.width, height: ice.height, transform: i % 2 ? 'scaleX(-1)' : undefined }} viewBox="0 0 36 48" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id={`holiday-ice-${i}`} x1="0" y1="0" x2="1" y2=".3">
+                  <stop stopColor="#719bb7" stopOpacity=".65" />
+                  <stop offset=".23" stopColor="#e9faff" stopOpacity=".96" />
+                  <stop offset=".43" stopColor="#b6dce9" stopOpacity=".65" />
+                  <stop offset=".68" stopColor="#f4fdff" stopOpacity=".91" />
+                  <stop offset="1" stopColor="#6b9db9" stopOpacity=".48" />
+                </linearGradient>
+              </defs>
+              <path d="M0 0 Q4 5 5 13 Q6 20 8 25 Q10 18 11 11 Q13 7 15 13 C18 23 16 32 19 47 C22 42 23 28 25 19 Q27 10 29 13 L32 26 Q34 17 36 0Z" fill={`url(#holiday-ice-${i})`} stroke="#d8effa" strokeOpacity=".4" strokeWidth=".55" />
+              <path d="M15 3 Q19 12 19 22 T19 43 M5 3 Q7 11 8 20 M28 3 L32 21" fill="none" stroke="#fff" strokeOpacity=".68" strokeWidth="1.1" strokeLinecap="round" />
+              <path d="M22 8 Q24 17 21 32 M11 4 L10 12" fill="none" stroke="#77a9c4" strokeOpacity=".5" strokeWidth=".8" />
             </svg>
           ))}
         </div>
