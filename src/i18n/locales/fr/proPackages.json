@@ -72,11 +72,12 @@
     "yearlyTitle": "12 mois · Économisez 15 %",
     "yearlySummary": "{{monthlyPrice}}/mois · {{coins}} Coins",
     "coinDeliveryTitle": "Quand recevoir vos pièces Premium ?",
-    "coinDeliveryHelp": "Pour Premium trimestriel ou annuel, choisissez 30 pièces par mois ou tout immédiatement. Le total reste identique.",
+    "coinDeliveryHelp": "Pour Premium de 3, 6 ou 12 mois, choisissez 30 pièces par mois ou la totalité immédiatement. Le total est identique.",
     "coinDeliveryMonthly": "30 pièces maintenant, puis 30 chaque mois",
-    "coinDeliveryUpfront": "Les 90 pièces trimestrielles ou 360 annuelles immédiatement",
+    "coinDeliveryUpfront": "90 / 180 / 360 pièces immédiatement pour 3 / 6 / 12 mois",
     "coinDeliveryMonthlyPlan": "Premium mensuel crédite 30 pièces après chaque paiement réussi.",
-    "a8": "Équipe U23 réservée à Premium payant : activation à 50 pièces et 50 par saison après 60 jours de jeu."
+    "a8": "Équipe U23 réservée à Premium payant : activation à 50 pièces et 50 par saison après 60 jours de jeu.",
+    "halfYearTitle": "6 mois"
   },
   "advantages": {
     "a1": "30 coins after every successful monthly Premium payment.",
