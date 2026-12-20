@@ -72,11 +72,12 @@
     "yearlyTitle": "12 mesi · Risparmia il 15%",
     "yearlySummary": "{{monthlyPrice}} al mese · {{coins}} Coins",
     "coinDeliveryTitle": "Quando vuoi ricevere le monete Premium?",
-    "coinDeliveryHelp": "Per Premium trimestrale o annuale scegli 30 monete al mese oppure tutte subito. Il totale non cambia.",
+    "coinDeliveryHelp": "Per Premium di 3, 6 o 12 mesi, scegli 30 monete al mese o l'intero premio subito. Il totale è identico.",
     "coinDeliveryMonthly": "30 monete ora, poi altre 30 ogni mese",
-    "coinDeliveryUpfront": "Tutte le 90 trimestrali o 360 annuali subito",
+    "coinDeliveryUpfront": "90 / 180 / 360 monete subito per 3 / 6 / 12 mesi",
     "coinDeliveryMonthlyPlan": "Premium mensile assegna 30 monete per ogni pagamento riuscito.",
-    "a8": "Squadra U23 solo con Premium a pagamento: 50 monete di attivazione e 50 a stagione dopo 60 giorni di gioco."
+    "a8": "Squadra U23 solo con Premium a pagamento: 50 monete di attivazione e 50 a stagione dopo 60 giorni di gioco.",
+    "halfYearTitle": "6 mesi"
   },
   "advantages": {
     "a1": "30 coins after every successful monthly Premium payment.",
