@@ -672,22 +672,6 @@ export default function HomePage(): JSX.Element {
             <span key={i} className="absolute rounded-full" style={{ left: `${i * 4}%`, top: i % 2 ? 9 : 3, width: 4, height: 6, background: '#ffe6a0', boxShadow: '0 0 5px 2px #eebc5666' }} />
           ))}
         </div>
-        {['left', 'right'].map((side) => (
-          <svg key={side} aria-hidden="true" className={`pointer-events-none absolute bottom-2 z-10 h-10 w-16 sm:h-12 sm:w-24 ${side === 'left' ? 'left-0' : 'right-0'}`} style={{ transform: side === 'right' ? 'scaleX(-1)' : undefined }} viewBox="0 0 100 50">
-            <path d="M0 47 Q25 27 91 5 M0 47 Q24 18 49 1 M0 47 Q35 40 95 35" fill="none" stroke="#65503a" strokeWidth="2" />
-            {[0,1,2].map((branch) => (
-              <g key={branch} transform={`translate(0 46) rotate(${[-42,-65,-9][branch]})`}>
-                {Array.from({length: 12}, (_, j) => (
-                  <g key={j} transform={`translate(${j * 5 + 3} 0)`}>
-                    <path d="M0 0 L-9 -9 M0 0 L-11 7 M2 0 L-4 -12 M2 0 L-5 11" stroke={j % 2 ? '#43846b' : '#245d47'} strokeWidth="1.5" strokeLinecap="round" />
-                    <path d="M-8 -8 L-5 -6 M-4 -11 L-2 -8" stroke="#e1edf0" strokeOpacity=".8" strokeWidth="1.2" strokeLinecap="round" />
-                  </g>
-                ))}
-              </g>
-            ))}
-            <g fill="#bc303e" stroke="#f08a85" strokeWidth=".5"><circle cx="18" cy="33" r="3.5"/><circle cx="24" cy="36" r="3"/><circle cx="25" cy="29" r="3.2"/></g>
-          </svg>
-        ))}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-px z-10 h-3">
           <svg className="absolute inset-x-0 bottom-0 h-3 w-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
             <defs>
@@ -697,7 +681,7 @@ export default function HomePage(): JSX.Element {
                 <stop offset="1" stopColor="#a9c8da" />
               </linearGradient>
             </defs>
-            <path d="M0 8 Q15 5 30 7 T60 6 T90 8 T120 5 T150 7 T180 4 T210 7 T240 6 T270 8 T300 5 T330 7 T360 6 T390 8 T420 4 T450 6 T480 7 T510 5 T540 8 T570 6 T600 5 T630 7 T660 4 T690 7 T720 6 T750 8 T780 5 T810 7 T840 4 T870 6 T900 8 T930 5 T960 7 T990 6 T1020 8 T1050 5 T1080 7 T1110 4 T1140 7 T1170 5 T1200 7 V12 H0Z" fill="url(#holiday-snow-edge)" />
+            <path d="M0 8 C10 8 20 7 30 7 C40 7 50 5 60 5 C70 5 80 8 90 8 C100 8 110 6 120 6 C130 6 140 7 150 7 C160 7 170 4 180 4 C190 4 200 8 210 8 C220 8 230 6 240 6 C250 6 260 5 270 5 C280 5 290 8 300 8 C310 8 320 7 330 7 C340 7 350 5 360 5 C370 5 380 8 390 8 C400 8 410 6 420 6 C430 6 440 4 450 4 C460 4 470 7 480 7 C490 7 500 8 510 8 C520 8 530 5 540 5 C550 5 560 7 570 7 C580 7 590 6 600 6 C610 6 620 8 630 8 C640 8 650 4 660 4 C670 4 680 7 690 7 C700 7 710 5 720 5 C730 5 740 8 750 8 C760 8 770 6 780 6 C790 6 800 7 810 7 C820 7 830 4 840 4 C850 4 860 8 870 8 C880 8 890 6 900 6 C910 6 920 5 930 5 C940 5 950 7 960 7 C970 7 980 8 990 8 C1000 8 1010 5 1020 5 C1030 5 1040 7 1050 7 C1060 7 1070 6 1080 6 C1090 6 1100 4 1110 4 C1120 4 1130 8 1140 8 C1150 8 1160 6 1170 6 C1180 6 1190 7 1200 7 V12 H0Z" fill="url(#holiday-snow-edge)" />
           </svg>
           {[{left: '0%', width: 48, height: 53}, {left: '3%', width: 34, height: 39}, {left: '7%', width: 22, height: 26}, {left: '26%', width: 13, height: 18}, {left: '71%', width: 13, height: 17}, {left: 'calc(93% - 10px)', width: 22, height: 26}, {left: 'calc(97% - 24px)', width: 34, height: 39}, {left: 'calc(100% - 48px)', width: 48, height: 53}].map((ice, i) => (
             <svg key={ice.left} className="absolute" style={{ top: 'calc(100% + 2px)', left: ice.left, width: ice.width, height: ice.height, transform: i % 2 ? 'scaleX(-1)' : undefined }} viewBox="0 0 36 48" preserveAspectRatio="none">
