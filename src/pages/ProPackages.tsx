@@ -719,6 +719,7 @@ function RegisteredProPackagesPage(): JSX.Element {
 
   const premiumPrice = eur(PRO_PREMIUM_PRICE_EUR)
   const quarterlyPlan = premiumPlans.find(plan => plan.code === 'premium_quarterly')
+  const halfYearPlan = premiumPlans.find(plan => plan.code === 'premium_half_yearly')
   const yearlyPlan = premiumPlans.find(plan => plan.code === 'premium_yearly')
   const monthlyPlan = premiumPlans.find(plan => plan.code === 'premium_monthly')
   const featuredPrice = eur((quarterlyPlan?.price_cents ?? 949) / 100)
@@ -906,7 +907,7 @@ function RegisteredProPackagesPage(): JSX.Element {
             .select(
               'code, name, description, price_cents, currency, interval_unit, interval_count, coins_per_paid_invoice, active',
             )
-            .in('code', ['premium_monthly', 'premium_quarterly', 'premium_yearly'])
+            .in('code', ['premium_monthly', 'premium_quarterly', 'premium_half_yearly', 'premium_yearly'])
             .eq('active', true),
           supabase.rpc('get_my_premium_status'),
           supabase
@@ -1362,7 +1363,7 @@ function RegisteredProPackagesPage(): JSX.Element {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  async function handleStartPremiumCheckout(planCode: 'premium_monthly' | 'premium_quarterly' | 'premium_yearly' = 'premium_quarterly') {
+  async function handleStartPremiumCheckout(planCode: 'premium_monthly' | 'premium_quarterly' | 'premium_half_yearly' | 'premium_yearly' = 'premium_quarterly') {
     setPremiumError(null)
     setPremiumNotice(null)
     setStartingPremiumCheckout(true)
@@ -1786,6 +1787,18 @@ function RegisteredProPackagesPage(): JSX.Element {
                   <div className="mt-1 text-lg font-bold">{eur((monthlyPlan?.price_cents ?? 329) / 100)}</div>
                   <div className="text-xs text-gray-600">{t('premium.monthlySummary', { coins: monthlyPlan?.coins_per_paid_invoice ?? 30 })}</div>
                 </button>
+                {halfYearPlan && (
+                  <button
+                    type="button"
+                    onClick={() => void handleStartPremiumCheckout('premium_half_yearly')}
+                    disabled={loadingPremium || startingPremiumCheckout || premiumCheckoutBlocked}
+                    className="rounded-xl border border-gray-200 bg-white p-4 text-left text-black hover:border-yellow-500 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <div className="font-semibold">{t('premium.halfYearTitle')}</div>
+                    <div className="mt-1 text-lg font-bold">{eur(halfYearPlan.price_cents / 100)}</div>
+                    <div className="text-xs text-gray-600">{t('premium.yearlySummary', { monthlyPrice: eur(halfYearPlan.price_cents / 600), coins: halfYearPlan.coins_per_paid_invoice })}</div>
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => void handleStartPremiumCheckout('premium_yearly')}
