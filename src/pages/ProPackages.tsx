@@ -209,14 +209,7 @@ const DEFAULT_DEVELOPING_TEAM_RENEWAL_COIN_COST = 100
  // This page is the only ProPeloton area that intentionally displays EUR.
 const PRO_PREMIUM_PRICE_EUR = 3.29
 const PRO_PREMIUM_MONTHLY_COINS = 30
-const PRO_COIN_PACKAGE_PRICES_EUR: Record<string, number> = {
-  coins_70: 2.99,
-  coins_130: 4.99,
-  coins_270: 9.99,
-  coins_390: 13.99,
-  coins_570: 19.99,
-  coins_900: 29.99,
-}
+
 const STRIPE_RETURN_RETRY_DELAYS_MS = [0, 1500, 3000, 5000, 8000, 12000]
 
 type StripeReturnResult = 'success' | 'cancel' | 'portal_return'
@@ -601,6 +594,7 @@ function RegisteredProPackagesPage(): JSX.Element {
   const [premiumError, setPremiumError] = useState<string | null>(null)
   const [premiumNotice, setPremiumNotice] = useState<string | null>(null)
 
+  const [winterActive, setWinterActive] = useState(false)
   const [packages, setPackages] = useState<UiCoinPackage[]>([])
   const [loadingPackages, setLoadingPackages] = useState(true)
   const [buyingCode, setBuyingCode] = useState<string | null>(null)
@@ -722,7 +716,9 @@ function RegisteredProPackagesPage(): JSX.Element {
   const halfYearPlan = premiumPlans.find(plan => plan.code === 'premium_half_yearly')
   const yearlyPlan = premiumPlans.find(plan => plan.code === 'premium_yearly')
   const monthlyPlan = premiumPlans.find(plan => plan.code === 'premium_monthly')
-  const featuredPrice = eur((quarterlyPlan?.price_cents ?? 949) / 100)
+  const salePrice = (price: number, pct: number) => winterActive ? Math.round(Math.round(price * 100) * (100 - pct) / 100) / 100 : price
+  const offerPrice = (price: number, pct: number) => winterActive && pct > 0 ? <><del style={{fontSize:'0.65em',opacity:0.75}}>{eur(price)}</del>{' '}{eur(salePrice(price,pct))}{' '}<small style={{fontSize:'0.6em',whiteSpace:'nowrap'}}>−{pct}%</small></> : eur(price)
+  const featuredPrice = offerPrice((quarterlyPlan?.price_cents ?? 949) / 100, 20)
   const premiumCoins = PRO_PREMIUM_MONTHLY_COINS
 
   const statusLabel = useMemo(() => {
@@ -976,7 +972,6 @@ function RegisteredProPackagesPage(): JSX.Element {
         code: row.code,
         coins: Number(row.coins),
         priceEur:
-          PRO_COIN_PACKAGE_PRICES_EUR[row.code] ??
           Number(row.price_cents) / 100,
         tagline: taglineForCoins(Number(row.coins)),
       }))
@@ -1369,6 +1364,13 @@ function RegisteredProPackagesPage(): JSX.Element {
     setStartingPremiumCheckout(true)
 
     try {
+      if (planCode !== 'premium_monthly') {
+        const { data: promotion, error: promotionError } = await supabase.rpc('get_winter_promotion_v1', { p_claim_popup: false })
+        if (promotionError || (promotion?.active === true) !== winterActive) {
+          if (!promotionError) setWinterActive(promotion?.active === true)
+          throw new Error(t('premium.checkoutFailed'))
+        }
+      }
       const response = await callAuthenticatedEdgeFunction(
         'create-premium-checkout',
         { plan_code: planCode, coin_distribution: planCode === 'premium_monthly' ? 'monthly' : premiumCoinTiming },
@@ -1446,6 +1448,13 @@ function RegisteredProPackagesPage(): JSX.Element {
     setBuyingCode(code)
 
     try {
+      if (true) {
+        const { data: promotion, error: promotionError } = await supabase.rpc('get_winter_promotion_v1', { p_claim_popup: false })
+        if (promotionError || (promotion?.active === true) !== winterActive) {
+          if (!promotionError) setWinterActive(promotion?.active === true)
+          throw new Error(t('packages.checkoutFailed'))
+        }
+      }
       const response = await callAuthenticatedEdgeFunction(
         'create-coin-checkout',
         { package_code: code },
@@ -1510,7 +1519,7 @@ function RegisteredProPackagesPage(): JSX.Element {
         </div>
       </div>
 
-        <WinterShopBanner />
+        <WinterShopBanner onActive={setWinterActive} />
 
       {premiumNotice ? (
         <div className="mt-4 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-900">
@@ -1797,7 +1806,7 @@ function RegisteredProPackagesPage(): JSX.Element {
                     className="rounded-xl border border-gray-200 bg-white p-4 text-left text-black hover:border-yellow-500 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <div className="font-semibold">{t('premium.halfYearTitle')}</div>
-                    <div className="mt-1 text-lg font-bold">{eur(halfYearPlan.price_cents / 100)}</div>
+                    <div className="mt-1 text-lg font-bold">{offerPrice(halfYearPlan.price_cents / 100, 25)}</div>
                     <div className="text-xs text-gray-600">{t('premium.yearlySummary', { monthlyPrice: eur(halfYearPlan.price_cents / 600), coins: halfYearPlan.coins_per_paid_invoice })}</div>
                   </button>
                 )}
@@ -1808,7 +1817,7 @@ function RegisteredProPackagesPage(): JSX.Element {
                   className="rounded-xl border border-gray-200 bg-white p-4 text-left text-black hover:border-yellow-500 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <div className="font-semibold">{t('premium.yearlyTitle')}</div>
-                  <div className="mt-1 text-lg font-bold">{eur((yearlyPlan?.price_cents ?? 3349) / 100)}</div>
+                  <div className="mt-1 text-lg font-bold">{offerPrice((yearlyPlan?.price_cents ?? 3349) / 100, 30)}</div>
                   <div className="text-xs text-gray-600">{t('premium.yearlySummary', { monthlyPrice: eur((yearlyPlan?.price_cents ?? 3349) / 1200), coins: yearlyPlan?.coins_per_paid_invoice ?? 360 })}</div>
                 </button>
               </div>
@@ -1956,10 +1965,10 @@ function RegisteredProPackagesPage(): JSX.Element {
 
                   <div className="mt-5">
                     <div className="text-2xl font-normal text-black">
-                      {eur(item.priceEur)}
+                      {offerPrice(item.priceEur, 20)}
                     </div>
                     <div className="mt-1 text-xs text-gray-500">
-                      ≈ {eur(perCoin(item.priceEur, item.coins))} {t('packages.perCoin')}
+                      ≈ {eur(perCoin(salePrice(item.priceEur,20), item.coins))} {t('packages.perCoin')}
                     </div>
                   </div>
 
@@ -2689,7 +2698,7 @@ function HistoryEmpty(props: { message: string }): JSX.Element {
 }
 
 
-function WinterShopBanner() {
+function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void }) {
   const { i18n } = useTranslation()
   const [active, setActive] = useState(false)
   const copy: Record<string, [string,string]> = {
@@ -2712,9 +2721,9 @@ function WinterShopBanner() {
       busy = true
       try {
         const { data, error } = await supabase.rpc('get_winter_promotion_v1', { p_claim_popup: false })
-        if (alive) setActive(!error && data?.active === true)
+        if (alive) { const next = !error && data?.active === true; setActive(next); onActive(next) }
       } catch {
-        if (alive) setActive(false)
+        if (alive) { setActive(false); onActive(false) }
       } finally { busy = false }
     }
     void refresh()
