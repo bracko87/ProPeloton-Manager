@@ -1677,10 +1677,13 @@ export default function PremiumCommandCenter(): JSX.Element {
                   </span>
                 </div>
                 {workspace.attention_queue.length ? (
-                  <div className="mt-4 grid gap-2 lg:grid-cols-2 xl:grid-cols-3">
-                    {workspace.attention_queue.map(issue => (
+                  <div className="mt-3 flex flex-col divide-y divide-slate-100">
+                    {workspace.attention_queue.slice().sort((a, b) => {
+                      const priority = (severity: string) => severity === 'danger' ? 0 : severity === 'warning' ? 1 : 2
+                      return priority(a.severity) - priority(b.severity)
+                    }).map(issue => (
                       <Link key={issue.issue_id} to={issue.route}
-                        className={'flex items-start justify-between gap-3 rounded-xl border p-3 no-underline hover:bg-white hover:no-underline ' +
+                        className={'flex items-center justify-between gap-3 px-3 py-2 no-underline hover:bg-white hover:no-underline ' +
                           (issue.severity === 'danger' ? 'border-red-200 bg-red-50 text-red-900' :
                            issue.severity === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-950' :
                            'border-slate-200 bg-slate-50 text-slate-900')}>
