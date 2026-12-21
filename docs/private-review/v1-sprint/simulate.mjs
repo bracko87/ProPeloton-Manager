@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 
 // Mirrors the individual Safe Resume calculations on the saved input.
 // Run the strict check before normalization, since step 9 adds commentary.
-export function simulate(c,input,sourceInput,roles) {
+export function simulate(c,input,sourceInput,roles,details=false) {
   const readiness=c.calculateAllRiderReadiness(input.riders);
   const classification=c.classifyStage(input.stage);
   const difficulty=c.calculateDifficulty(input,c.analyzeTerrain(input.stage));
@@ -38,10 +38,13 @@ export function simulate(c,input,sourceInput,roles) {
   const climbs=road.phase4Finish.profileClimbSelections
   const rows=incidents.finishResolution.classification.map(x=>{
     const r=byId.get(x.riderId)
-    return {rank:x.rank,name:r.snapshot.displayName,role:roles.get(x.riderId),
+    const context=finish.riderContexts.find(t=>t.riderId===x.riderId)
+    const extra=details?{id:x.riderId,group:context?.physicalGroupOrder??null,
+      start:readiness.find(t=>t.riderId===x.riderId)?.fatigueBalance.startEnergy??null}:{}
+    return {...extra,rank:x.rank,name:r.snapshot.displayName,role:roles.get(x.riderId),
       climbing:r.climbing,sprint:r.sprint,status:x.status,gap:x.gapSeconds,
       energy:climbs.map(s=>s.riders.find(t=>t.riderId===x.riderId)?.energyAtSummit??null),
-      finishEnergy:finish.riderContexts.find(t=>t.riderId===x.riderId)?.remainingEnergy??null}
+      finishEnergy:context?.remainingEnergy??null}
   })
   assert.equal(rows.length,input.riders.length)
   assert.equal(new Set(incidents.finishResolution.classification.map(x=>x.riderId)).size,rows.length)

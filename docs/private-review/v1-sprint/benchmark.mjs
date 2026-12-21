@@ -17,7 +17,7 @@ const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:4000000}
 const digest=s=>createHash('sha256').update(s).digest('hex')
 const script=fileURLToPath(import.meta.url)
 
-function build(root,out,extra) {
+export function build(root,out,extra) {
   const versions={}
   for(const [k,[sha,,blob]] of Object.entries(pins)){
     const base=join(root,k,'original-'+k+'.ts')
@@ -51,10 +51,10 @@ function build(root,out,extra) {
   return paths
 }
 
-if(!isMainThread){
+if(!isMainThread && workerData?.tasks){
   const {dir,out,paths,tasks}=workerData
   await batch(dir,out,paths,tasks)
-}else{
+}else if(isMainThread && process.argv[1] && resolve(process.argv[1])===script){
   const [, ,folder,prepared='.v1-sprint-review',count='100',jobs='3',mode='standard']=process.argv
   if(!folder)throw Error('Supply the private directory with both snapshots and coffee-stage4-roles.json')
   const dir=resolve(folder), n=Number(count), threads=Number(jobs)
