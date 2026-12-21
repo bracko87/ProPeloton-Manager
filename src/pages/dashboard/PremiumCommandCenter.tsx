@@ -717,17 +717,17 @@ function CommandSummaryCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex min-h-[245px] w-full flex-col rounded-2xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${toneClass}`}
+      className={`group flex w-full flex-col rounded-lg border bg-white p-3 text-left transition hover:bg-slate-50 ${toneClass}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="text-sm font-medium text-slate-700">{title}</div>
         <ChevronRight size={17} className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5" />
       </div>
 
-      <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">{metric}</div>
-      <p className="mt-2 min-h-[44px] text-sm leading-5 text-slate-600">{body}</p>
+      <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">{metric}</div>
+      <p className="mt-1 text-xs leading-4 text-slate-600">{body}</p>
 
-      <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+      <div className="mt-2 rounded-md bg-slate-50 p-2">
         {visual}
         <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-slate-500">
           <span className="min-w-0 truncate">{detailLeft}</span>
@@ -735,7 +735,7 @@ function CommandSummaryCard({
         </div>
       </div>
 
-      <div className="mt-auto pt-4 text-xs font-medium text-yellow-700">
+      <div className="mt-auto pt-2 text-xs font-medium text-yellow-700">
         {actionLabel}
       </div>
     </button>
@@ -753,22 +753,22 @@ function CommandWorkspaceDetail({
   children?: React.ReactNode
 }): JSX.Element {
   return (
-    <div className="space-y-5">
-      <Card className="p-5">
+    <div className="space-y-3">
+      <Card className="p-3">
         <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
         <p className="mt-1 text-sm leading-6 text-slate-500">{description}</p>
       </Card>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map(item => (
-          <Card key={item.label} className="p-5">
+          <Card key={item.label} className="p-3">
             <div className="text-sm font-medium text-slate-600">{item.label}</div>
-            <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">{item.value}</div>
+            <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">{item.value}</div>
             {item.note ? <div className="mt-2 text-xs text-slate-500">{item.note}</div> : null}
           </Card>
         ))}
       </div>
       {children}
-      <Card className="p-5">
+      <Card className="p-3">
         <div className="mb-3 text-sm font-semibold text-slate-900">Open management pages</div>
         <div className="flex flex-wrap gap-3">
           {links.map(link => (
@@ -1641,8 +1641,8 @@ export default function PremiumCommandCenter(): JSX.Element {
           ) : null}
 
           {workspace && tab === 'summary' ? (
-            <div className="space-y-5">
-              <Card className="p-5">
+            <div className="space-y-3">
+              <Card className="p-3">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
                     <h2 className="text-lg font-semibold text-slate-950">{t('summary.title')}</h2>
@@ -1662,7 +1662,7 @@ export default function PremiumCommandCenter(): JSX.Element {
               </Card>
 
 
-              <Card className="p-5">
+              <Card className="p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="flex items-center gap-2 font-semibold text-slate-950">
@@ -1703,7 +1703,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <CommandSummaryCard
                   title={t('tabs.strategy')}
                   metric={t('commandOverview.racesValue', {
