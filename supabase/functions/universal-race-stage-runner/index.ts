@@ -15,12 +15,13 @@ import {
   buildScenarioProductionUniversalRaceEngineInput as buildProductionUniversalRaceEngineInput,
   getRoadScenarioAuditV1,
   type ScenarioProductionUniversalRaceSources as ProductionUniversalRaceSources,
-} from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/buildProductionRaceInputScenarioV1.ts";
+} from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38c7635fd9727b85aee1b1d843cd14963a2a0885/src/universal-race-engine/buildProductionRaceInputScenarioV1.ts";
 import { buildProductionUniversalRaceOutput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/buildProductionRaceOutput.ts";
 
 // Accepted V5.2 is kept as the emergency sporting fallback only. It is used
 // only after a failed/orphaned primary attempt or at the mandatory T-15 deadline.
 import { runRaceEngine as runFallbackRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEngineRunnerFallbackPointCrossingV1.ts";
+import { restoreCompactEquipmentEffects } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38c7635fd9727b85aee1b1d843cd14963a2a0885/src/universal-race-engine/buildProductionRaceInput.ts";
 import { buildProductionUniversalRaceEngineInput as buildFallbackProductionUniversalRaceEngineInput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/90fc6ce06197f4537b6088d30252b60025f39253/src/universal-race-engine/buildProductionRaceInput.ts";
 import { buildProductionUniversalRaceOutput as buildFallbackProductionUniversalRaceOutput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/90fc6ce06197f4537b6088d30252b60025f39253/src/universal-race-engine/buildProductionRaceOutput.ts";
 
@@ -467,7 +468,10 @@ await heartbeat(supabase, stageId, simulationRunId, "scenario_reserved", {
     const started = performance.now();
 
     const runFallbackPackage = () => {
-      const fallbackBaseInput = buildFallbackProductionUniversalRaceEngineInput(sources as any) as any;
+      const fallbackBaseInput = restoreCompactEquipmentEffects(
+        buildFallbackProductionUniversalRaceEngineInput(sources as any) as any,
+        sources.phase9Payload as any,
+      ) as any;
       const fallbackInput = buildProductionInputWithTimeTrialRules(fallbackBaseInput, timeTrialRule);
       const fallbackResult = runFallbackRaceEngine(fallbackInput as any) as any;
       const fallbackOutput = addFinishRankCompatibilityAlias(
