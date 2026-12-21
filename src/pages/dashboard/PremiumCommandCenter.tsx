@@ -1550,7 +1550,7 @@ export default function PremiumCommandCenter(): JSX.Element {
     return () => { active = false }
   }, [isPremium, clubId, briefingSeasonYear])
 
-  const [recentTeamRaces, setRecentTeamRaces] = useState<Array<{id:string; name:string; end_date:string}> | null>(null)
+  const [recentTeamRaces, setRecentTeamRaces] = useState<Array<{id:string; name:string; end_date:string; start_date:string; country_code:string|null; category:string|null; stage_count:number; is_stage_race:boolean}> | null>(null)
   useEffect(() => {
     let active = true
     setRecentTeamRaces(null)
@@ -1562,7 +1562,7 @@ export default function PremiumCommandCenter(): JSX.Element {
         if (entryError) return
         const ids = Array.from(new Set((entries ?? []).map(row => row.race_id)))
         if (!ids.length) { if(active) setRecentTeamRaces([]); return }
-        const {data: races,error: raceError} = await supabase.from('races').select('id,name,end_date').in('id',ids).lte('end_date',gameDay).order('end_date',{ascending:false}).limit(15)
+        const {data: races,error: raceError} = await supabase.from('races').select('id,name,end_date,start_date,country_code,category,stage_count,is_stage_race').in('id',ids).lte('end_date',gameDay).order('end_date',{ascending:false}).limit(15)
         if (raceError) return
         const raceIds = (races ?? []).map(row => row.id)
         if (!raceIds.length) { if(active) setRecentTeamRaces([]); return }
@@ -1574,6 +1574,19 @@ export default function PremiumCommandCenter(): JSX.Element {
     })()
     return () => { active = false }
   }, [isPremium,clubId,workspace?.game_now])
+
+  const [dismissedIssues,setDismissedIssues] = useState<string[]>([])
+  useEffect(() => {
+    try { setDismissedIssues(JSON.parse(localStorage.getItem('ppm-briefing-dismissed:'+clubId) || '[]')) } catch { setDismissedIssues([]) }
+  },[clubId])
+  const visibleIssues = (workspace?.attention_queue ?? []).filter(issue => !dismissedIssues.includes(issue.issue_id))
+  function dismissIssue(id:string) {
+    const next = Array.from(new Set([...dismissedIssues,id]))
+    setDismissedIssues(next)
+    try { localStorage.setItem('ppm-briefing-dismissed:'+clubId,JSON.stringify(next)) } catch {}
+  }
+  const briefingLink = (route:string,label:string) => <Link to={route} className="mt-3 block border-t border-slate-100 pt-2 text-xs font-medium text-slate-600 hover:underline">{label} →</Link>
+  const briefingFlag = (country?:string|null) => { const url=getFlagImageUrl(country); return url ? <img src={url} alt={country ?? ''} className="inline-block h-3 w-5 object-cover mr-1 align-middle"/> : null }
 
   if (premiumLoading) {
     return (
@@ -1667,17 +1680,17 @@ export default function PremiumCommandCenter(): JSX.Element {
                     </p>
                   </div>
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                    {workspace.attention_queue.length} {t('newWorkspaces.items', { defaultValue: 'items' })}
+                    {visibleIssues.length} {t('newWorkspaces.items', { defaultValue: 'items' })}
                   </span>
                 </div>
-                {workspace.attention_queue.length ? (
+                {visibleIssues.length ? (
                   <div className="mt-3 flex flex-col divide-y divide-slate-100">
-                    {workspace.attention_queue.slice().sort((a, b) => {
+                    {visibleIssues.slice().sort((a, b) => {
                       const priority = (severity: string) => severity === 'danger' ? 0 : severity === 'warning' ? 1 : 2
                       return priority(a.severity) - priority(b.severity)
                     }).map(issue => (
-                      <Link key={issue.issue_id} to={issue.route}
-                        className={'flex items-center justify-between gap-3 px-3 py-2 no-underline hover:bg-white hover:no-underline ' +
+                      <div key={issue.issue_id} className="flex items-center gap-1"><Link to={issue.route}
+                        className={'flex flex-1 items-center justify-between gap-3 px-3 py-2 no-underline hover:bg-white hover:no-underline ' +
                           (issue.severity === 'danger' ? 'border-red-200 bg-red-50 text-red-900' :
                            issue.severity === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-950' :
                            'border-slate-200 bg-slate-50 text-slate-900')}>
@@ -1686,7 +1699,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                           <div className="mt-1 text-xs opacity-75">{issue.description}</div>
                         </div>
                         <ChevronRight size={15} className="mt-0.5 shrink-0"/>
-                      </Link>
+                      </Link><button type="button" aria-label="Dismiss warning" title="Dismiss warning" onClick={() => dismissIssue(issue.issue_id)} className="px-3 py-2 text-slate-500 hover:text-red-700">×</button></div>
                     ))}
                   </div>
                 ) : (
@@ -1699,7 +1712,7 @@ export default function PremiumCommandCenter(): JSX.Element {
               {recentTeamRaces && recentTeamRaces.length > 0 ? (
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('briefing.recentRaces', {defaultValue:'Recent team races'})}</h3>
-                  {recentTeamRaces.map(race => <Link key={race.id} to={'/dashboard/races/'+race.id} className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50"><span>{race.name}</span><span>{formatGameDateShort(race.end_date)} <ChevronRight size={12} className="inline"/></span></Link>)}
+                  {recentTeamRaces.map(race => <Link key={race.id} to={'/dashboard/races/'+race.id} className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50"><span className="flex items-center gap-3"><span>{formatGameDateShort(race.start_date)}</span><span>{briefingFlag(race.country_code)}{race.name}</span><span>{humanize(race.category)}</span><span>{race.stage_count} {t("briefing.stages")} · {humanize(race.is_stage_race ? "stage_race" : "one_day")}</span></span><span>{formatGameDateShort(race.end_date)} <ChevronRight size={12} className="inline"/></span></Link>)}
                 </Card>
               ) : null}
               {dailySeasonStats ? (
@@ -1728,11 +1741,11 @@ export default function PremiumCommandCenter(): JSX.Element {
                   [t('finance.currentBalance'), formatCurrency(workspace.finance.balance)],
                   [t('summary.weeklyNet'), formatCurrency(workspace.finance.weekly_net)],
                   [t('summary.upcomingRaces'), workspace.summary.upcoming_races_60d],
-                  [t('strategy.attentionNeeded'), workspace.attention_queue.length],
+                  [t('strategy.attentionNeeded'), visibleIssues.length],
                 ].map(([label,value]) => (
                   <div key={label} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
                     <div className="text-xs text-slate-500">{label}</div>
-                    <div className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{value}</div>
+                    <div className="mt-1 text-lg font-semibold tabular-nums }>{value}</div>
                   </div>
                 ))}
               </div>
@@ -1741,10 +1754,11 @@ export default function PremiumCommandCenter(): JSX.Element {
                   <h3 className="mb-2 text-sm font-semibold">{navT('racePreparation')}</h3>
                   {workspace.season_planner.slice().sort((a,b) => a.start_date.localeCompare(b.start_date)).slice(0,5).map(race => (
                     <Link key={race.race_preparation_id} to="/dashboard/race-preparation" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50">
-                      <span>{race.race_name}<span className="block text-slate-500">{formatGameDateShort(race.start_date)}</span></span>
+                      <span>{briefingFlag(race.country_code)}{race.race_name} · {humanize(race.category)}<span className="block text-slate-500">{formatGameDateShort(race.start_date)}</span></span>
                       <span className="text-right">{humanize(race.planning_state)}<span className="block">{race.saved_stage_plans}/{race.total_stages}</span></span>
                     </Link>
                   ))}
+                {briefingLink('/dashboard/race-preparation',navT('racePreparation'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{navT('equipment')} / {navT('infrastructure')}</h3>
@@ -1755,6 +1769,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                     [t('newWorkspaces.completedUpgrades', {defaultValue:'Completed facility upgrades'}), workspace.infrastructure_command.facility_upgrades_completed],
                   ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
                   {workspace.infrastructure_command.upcoming_projects.slice(0,3).map((job,i) => <div key={i} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{humanize(job.target_key)}</span><span>{formatGameDateShort(job.complete_game_date)}</span></div>)}
+                {briefingLink('/dashboard/equipment',navT('equipment'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{navT('staff')} / {navT('squad')}</h3>
@@ -1765,6 +1780,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                     [t('newWorkspaces.unavailable', {defaultValue:'Injured or unavailable'}), workspace.staff_command.injured_or_unavailable],
                   ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
                   {workspace.staff_command.upcoming_contracts.slice(0,3).map(staff => <div key={staff.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{staff.staff_name}</span><span>{formatGameDateShort(staff.contract_expires_at)}</span></div>)}
+                {briefingLink('/dashboard/staff',navT('staff'))}
                 </Card>
               </div>
 
@@ -1773,43 +1789,51 @@ export default function PremiumCommandCenter(): JSX.Element {
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.sponsors')}</h3>
                   {workspace.sponsor_intelligence.slice().sort((a,b) => Number(a.progress_pct)-Number(b.progress_pct)).slice(0,5).map(objective => (
                     <div key={objective.objective_id} className="border-t border-slate-100 py-2">
-                      <div className="flex justify-between gap-2 text-xs"><span>{objective.sponsor_name} · {objective.objective_title}</span><strong>{formatNumber(objective.progress_pct)}%</strong></div>
+                      <div className="flex justify-between gap-2 text-xs"><span>{briefingFlag(objective.target_race_country)}{objective.sponsor_name} · {objective.objective_title} {objective.target_race_category ? " · "+humanize(objective.target_race_category):""}</span><strong>{formatNumber(objective.progress_pct)}%</strong></div>
                       <div className="mt-1 h-1 rounded bg-slate-100"><div className="h-full rounded bg-yellow-400" style={{width: Math.max(0,Math.min(100,Number(objective.progress_pct)||0))+'%'}} /></div>
                     </div>
                   ))}
+                {briefingLink('/dashboard/premium-center?tab=sponsors',navT('premiumCenter'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.finance')}</h3>
+                  <div className="grid grid-cols-4 gap-1 text-xs text-slate-500"><span>{t('briefing.date',{defaultValue:'Date'})}</span><span className="text-right">{t('briefing.income',{defaultValue:'Income'})}</span><span className="text-right">{t('briefing.expenses',{defaultValue:'Expenses'})}</span><span className="text-right">{t('briefing.net',{defaultValue:'Net'})}</span></div>
                   {workspace.finance.cashflow.slice().sort((a,b) => b.bucket_date.localeCompare(a.bucket_date)).slice(0,5).map(bucket => (
-                    <div key={bucket.bucket_date} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs">
-                      <span>{formatGameDateShort(bucket.bucket_date)}</span><span className="tabular-nums">{formatCurrency(bucket.income)} / {formatCurrency(bucket.expenses)}</span><strong className={bucket.net<0?'text-red-700':'text-emerald-700'}>{formatCurrency(bucket.net)}</strong>
+                    <div key={bucket.bucket_date} className="grid grid-cols-4 gap-1 border-t border-slate-100 py-2 text-xs">
+                      <span>{formatGameDateShort(bucket.bucket_date)}</span><span className="text-right tabular-nums">{formatCurrency(bucket.income)}</span><span className="text-right tabular-nums">{formatCurrency(bucket.expenses)}</span><strong className={"text-right "+(bucket.net<0?"text-red-700":"text-emerald-700")}>{formatCurrency(bucket.net)}</strong>
                     </div>
                   ))}
+                {briefingLink('/dashboard/finance',navT('finance'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
                   {workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(report => (
                     <div key={report.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{report.rider_name}</span><span>{humanize(report.review_status)}</span></div>
                   ))}
+                {briefingLink('/dashboard/scouting',navT('scouting'))}
                 </Card>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('development.fatigueWatch')}</h3>
+                  {!workspace.staff_command.recovery_watch.length && <p className="text-xs text-slate-500">✓ {t('briefing.noFatigue',{defaultValue:'No riders currently on fatigue watch.'})}</p>}
                   {workspace.staff_command.recovery_watch.slice().sort((a,b) => b.fatigue-a.fatigue).slice(0,5).map(rider => (
                     <Link key={rider.rider_id} to="/dashboard/squad" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700">
                       <span>{rider.rider_name}</span><span>{humanize(rider.availability_status)}</span><strong className="tabular-nums">{formatNumber(rider.fatigue)}</strong>
                     </Link>
                   ))}
+                {briefingLink('/dashboard/squad',navT('squad'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.transfers')}</h3>
+                  {!workspace.transfer_command.alerts.length && <p className="text-xs text-slate-500">✓ {t('briefing.noTransfers',{defaultValue:'No recent transfer alerts.'})}</p>}
                   {workspace.transfer_command.alerts.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(alert => (
                     <Link key={alert.id} to="/dashboard/transfers" className="block border-t border-slate-100 py-2 text-xs text-slate-700">
                       <span className={alert.is_read?'font-normal':'font-semibold'}>{alert.target_name}</span>
                       <span className="block text-slate-500">{getTransferAlertMessage(alert,t)}</span>
                     </Link>
                   ))}
+                {briefingLink('/dashboard/transfers',navT('transfers'))}
                 </Card>
               </div>
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
