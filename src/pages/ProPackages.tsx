@@ -1359,6 +1359,7 @@ function RegisteredProPackagesPage(): JSX.Element {
   }, [])
 
   async function handleStartPremiumCheckout(planCode: 'premium_monthly' | 'premium_quarterly' | 'premium_half_yearly' | 'premium_yearly' = 'premium_quarterly') {
+    if (winterLocalPreview()) { window.alert("Local preview: payment actions disabled."); return }
     setPremiumError(null)
     setPremiumNotice(null)
     setStartingPremiumCheckout(true)
@@ -1394,6 +1395,7 @@ function RegisteredProPackagesPage(): JSX.Element {
   }
 
   async function handleManageSubscription() {
+    if (winterLocalPreview()) { window.alert("Local preview: payment actions disabled."); return }
     setPremiumError(null)
     setPremiumNotice(null)
     setOpeningPremiumPortal(true)
@@ -1419,6 +1421,7 @@ function RegisteredProPackagesPage(): JSX.Element {
   }
 
   async function handleCancelPremiumSubscription() {
+    if (winterLocalPreview()) { window.alert("Local preview: payment actions disabled."); return }
     setPremiumError(null)
     setPremiumNotice(null)
     setOpeningPremiumCancelPortal(true)
@@ -1444,6 +1447,7 @@ function RegisteredProPackagesPage(): JSX.Element {
   }
 
   async function handleBuy(code: string) {
+    if (winterLocalPreview()) { window.alert("Local preview: payment actions disabled."); return }
     setError(null)
     setBuyingCode(code)
 
@@ -2698,6 +2702,8 @@ function HistoryEmpty(props: { message: string }): JSX.Element {
 }
 
 
+const winterLocalPreview = () => import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(window.location.hostname) && new URLSearchParams(window.location.search).get("winterPreview") === "1"
+
 function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void }) {
   const { i18n } = useTranslation()
   const [active, setActive] = useState(false)
@@ -2714,6 +2720,7 @@ function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void })
   }
   const [title, terms] = copy[i18n.language.split('-')[0]] ?? copy.en
   useEffect(() => {
+    if (winterLocalPreview()) { setActive(true); onActive(true); return }
     let alive = true
     let busy = false
     async function refresh() {
@@ -2735,6 +2742,7 @@ function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void })
   if (!active) return null
   return <section aria-label={title} style={{margin:'16px 0',padding:12,borderRadius:12,background:'#fff',color:'#111'}}>
     <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20main%20promotion.png" alt={title} style={{display:'block',width:'100%',maxHeight:480,objectFit:'contain',borderRadius:8}} />
+    {winterLocalPreview() && <p style={{textAlign:"center",fontWeight:600}}>LOCAL PREVIEW — payments disabled</p>}
     <p style={{fontSize:13,textAlign:'center',margin:'8px 0 0'}}>{terms}</p>
   </section>
 }
