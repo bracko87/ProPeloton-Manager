@@ -1714,7 +1714,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                           <div className="mt-1 text-xs opacity-75">{issue.description}</div>
                         </div>
                         <ChevronRight size={15} className="mt-0.5 shrink-0"/>
-                      </Link><button type="button" aria-label="Dismiss warning" title="Dismiss warning" onClick={() => dismissIssue(issue.issue_id)} className="px-3 py-2 text-slate-500 hover:text-red-700">×</button></div>
+                      </Link><button type="button" aria-label={t("briefing.dismiss",{defaultValue:"Dismiss warning"})} title={t("briefing.dismiss",{defaultValue:"Dismiss warning"})} onClick={() => dismissIssue(issue.issue_id)} className="px-3 py-2 text-slate-500 hover:text-red-700">×</button></div>
                     ))}
                   </div>
                 ) : (
@@ -1760,7 +1760,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                 ].map(([label,value]) => (
                   <div key={label} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
                     <div className="text-xs text-slate-500">{label}</div>
-                    <div className="mt-1 text-lg font-semibold tabular-nums }>{value}</div>
+                    <div className={'mt-1 text-lg font-semibold tabular-nums '+(label===t('summary.weeklyNet')?(workspace.finance.weekly_net<0?'text-red-700':workspace.finance.weekly_net>0?'text-emerald-700':'text-slate-900'):'text-slate-900')}>{value}</div>
                   </div>
                 ))}
               </div>
@@ -1784,7 +1784,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                     [t('newWorkspaces.completedUpgrades', {defaultValue:'Completed facility upgrades'}), workspace.infrastructure_command.facility_upgrades_completed],
                   ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
                   {workspace.infrastructure_command.upcoming_projects.slice(0,3).map((job,i) => <div key={i} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{humanize(job.target_key)}</span><span>{formatGameDateShort(job.complete_game_date)}</span></div>)}
-                {briefingLink('/dashboard/equipment',navT('equipment'))}
+                {briefingLink('/dashboard/equipment',navT('equipment'))}{briefingLink('/dashboard/infrastructure',navT('infrastructure'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{navT('staff')} / {navT('squad')}</h3>
@@ -1795,7 +1795,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                     [t('newWorkspaces.unavailable', {defaultValue:'Injured or unavailable'}), workspace.staff_command.injured_or_unavailable],
                   ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
                   {workspace.staff_command.upcoming_contracts.slice(0,3).map(staff => <div key={staff.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{staff.staff_name}</span><span>{formatGameDateShort(staff.contract_expires_at)}</span></div>)}
-                {briefingLink('/dashboard/staff',navT('staff'))}
+                {briefingLink('/dashboard/staff',navT('staff'))}{briefingLink('/dashboard/squad',navT('squad'))}
                 </Card>
               </div>
 
@@ -1808,7 +1808,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                       <div className="mt-1 h-1 rounded bg-slate-100"><div className="h-full rounded bg-yellow-400" style={{width: Math.max(0,Math.min(100,Number(objective.progress_pct)||0))+'%'}} /></div>
                     </div>
                   ))}
-                {briefingLink('/dashboard/premium-center?tab=sponsors',navT('premiumCenter'))}
+                {briefingLink('/dashboard/premium-center?tab=sponsors',t('tabs.sponsors'))}
                 </Card>
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.finance')}</h3>
