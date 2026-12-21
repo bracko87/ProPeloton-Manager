@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Race Plan Submitted"
   },
   "accepted": {
+    "progressRaceSaved": "Race Plan Saved",
+    "progressRaceDraft": "Race Plan Draft",
+    "progressRaceRequired": "Race Plan Required",
     "pendingTitle": "Pending applications",
     "pendingDescription": "Your applications are awaiting confirmation. Race preparation opens only after acceptance.",
     "awaitingConfirmation": "Awaiting confirmation",
