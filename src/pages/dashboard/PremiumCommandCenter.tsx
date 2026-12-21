@@ -1550,6 +1550,31 @@ export default function PremiumCommandCenter(): JSX.Element {
     return () => { active = false }
   }, [isPremium, clubId, briefingSeasonYear])
 
+  const [recentTeamRaces, setRecentTeamRaces] = useState<Array<{id:string; name:string; end_date:string}> | null>(null)
+  useEffect(() => {
+    let active = true
+    setRecentTeamRaces(null)
+    if (!isPremium || !clubId || !workspace?.game_now) return
+    const gameDay = workspace.game_now.slice(0,10)
+    void (async () => {
+      try {
+        const {data: entries,error: entryError} = await supabase.from('race_team_entries').select('race_id').eq('club_id',clubId).eq('status','accepted')
+        if (entryError) return
+        const ids = Array.from(new Set((entries ?? []).map(row => row.race_id)))
+        if (!ids.length) { if(active) setRecentTeamRaces([]); return }
+        const {data: races,error: raceError} = await supabase.from('races').select('id,name,end_date').in('id',ids).lte('end_date',gameDay).order('end_date',{ascending:false}).limit(15)
+        if (raceError) return
+        const raceIds = (races ?? []).map(row => row.id)
+        if (!raceIds.length) { if(active) setRecentTeamRaces([]); return }
+        const {data: results,error: resultError} = await supabase.from('race_stage_results').select('race_id').eq('team_id',clubId).in('race_id',raceIds)
+        if (resultError) return
+        const verified = new Set((results ?? []).map(row => row.race_id))
+        if (active) setRecentTeamRaces((races ?? []).filter(row => verified.has(row.id)).slice(0,5))
+      } catch { /* Do not display unverified results. */ }
+    })()
+    return () => { active = false }
+  }, [isPremium,clubId,workspace?.game_now])
+
   if (premiumLoading) {
     return (
       <div className="mx-auto max-w-[1700px] p-6">
@@ -1613,7 +1638,7 @@ export default function PremiumCommandCenter(): JSX.Element {
               <Card className="p-3">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-semibold text-slate-950">{t('summary.title')}</h2>
+                    <h2 className="text-lg font-semibold text-slate-950">{workspace.club?.name || navT('premiumCenter')} · {t('briefing.title', {defaultValue:'Daily team briefing'})}</h2>
                     <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-500">
                       {t('commandOverview.description')}
                     </p>
@@ -1671,18 +1696,24 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
+              {recentTeamRaces && recentTeamRaces.length > 0 ? (
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('briefing.recentRaces', {defaultValue:'Recent team races'})}</h3>
+                  {recentTeamRaces.map(race => <Link key={race.id} to={'/dashboard/races/'+race.id} className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50"><span>{race.name}</span><span>{formatGameDateShort(race.end_date)} <ChevronRight size={12} className="inline"/></span></Link>)}
+                </Card>
+              ) : null}
               {dailySeasonStats ? (
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{navT('statistics')} · {t('tabs.season')}</h3>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
                     {[
-                      ['Races', dailySeasonStats.races],
-                      ['Stages', dailySeasonStats.stages],
-                      ['International points', dailySeasonStats.internationalPoints ?? dailySeasonStats.international_points],
-                      ['Wins', dailySeasonStats.wins],
-                      ['Podiums', dailySeasonStats.podiums],
+                      [t('briefing.races',{defaultValue:'Races'}), dailySeasonStats.races],
+                      [t('briefing.stages',{defaultValue:'Stages'}), dailySeasonStats.stages],
+                      [t('briefing.points',{defaultValue:'International points'}), dailySeasonStats.internationalPoints ?? dailySeasonStats.international_points],
+                      [t('briefing.wins',{defaultValue:'Wins'}), dailySeasonStats.wins],
+                      [t('briefing.podiums',{defaultValue:'Podiums'}), dailySeasonStats.podiums],
                       ['Top 10', dailySeasonStats.top10s ?? dailySeasonStats.top10],
-                      ['Jerseys', dailySeasonStats.jerseys],
+                      [t('briefing.jerseys',{defaultValue:'Jerseys'}), dailySeasonStats.jerseys],
                     ].map(([label,value]) => (
                       <div key={String(label)} className="rounded-md bg-slate-50 px-2 py-1.5">
                         <div className="text-xs text-slate-500">{String(label)}</div>
