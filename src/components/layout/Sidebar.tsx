@@ -50,6 +50,12 @@ const GAME_LOGO_URL =
 
 const navItems: NavItem[] = [
   {
+    to: '/dashboard/premium-center',
+    labelKey: 'premiumCenter',
+    descriptionKey: 'descriptions.premiumCenter',
+    icon: Sparkles,
+  },
+  {
     to: '/dashboard/overview',
     labelKey: 'overview',
     descriptionKey: 'descriptions.overview',
@@ -134,12 +140,6 @@ const navItems: NavItem[] = [
     labelKey: 'youthAcademy',
     descriptionKey: 'descriptions.youthAcademy',
     icon: GraduationCap,
-  },
-  {
-    to: '/dashboard/premium-center',
-    labelKey: 'premiumCenter',
-    descriptionKey: 'descriptions.premiumCenter',
-    icon: Sparkles,
   },
 ]
 
