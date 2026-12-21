@@ -1530,6 +1530,26 @@ export default function PremiumCommandCenter(): JSX.Element {
     [clubId],
   )
 
+  const [dailySeasonStats, setDailySeasonStats] = useState<Record<string, unknown> | null>(null)
+  const briefingSeasonYear = workspace?.game_now ? new Date(workspace.game_now).getUTCFullYear() : null
+  useEffect(() => {
+    let active = true
+    setDailySeasonStats(null)
+    if (!isPremium || !clubId || !briefingSeasonYear) return
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_overview_season_snapshot_v1', {
+          p_club_id: clubId,
+          p_season_year: briefingSeasonYear,
+        })
+        if (active && !error && data && typeof data === 'object' && !Array.isArray(data)) setDailySeasonStats(data as Record<string, unknown>)
+      } catch {
+        // Keep unavailable statistics distinct from zero results.
+      }
+    })()
+    return () => { active = false }
+  }, [isPremium, clubId, briefingSeasonYear])
+
   if (premiumLoading) {
     return (
       <div className="mx-auto max-w-[1700px] p-6">
@@ -1651,6 +1671,27 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
+              {dailySeasonStats ? (
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('statistics')} · {t('tabs.season')}</h3>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+                    {[
+                      ['Races', dailySeasonStats.races],
+                      ['Stages', dailySeasonStats.stages],
+                      ['International points', dailySeasonStats.internationalPoints ?? dailySeasonStats.international_points],
+                      ['Wins', dailySeasonStats.wins],
+                      ['Podiums', dailySeasonStats.podiums],
+                      ['Top 10', dailySeasonStats.top10s ?? dailySeasonStats.top10],
+                      ['Jerseys', dailySeasonStats.jerseys],
+                    ].map(([label,value]) => (
+                      <div key={String(label)} className="rounded-md bg-slate-50 px-2 py-1.5">
+                        <div className="text-xs text-slate-500">{String(label)}</div>
+                        <div className="text-lg font-semibold tabular-nums">{value == null ? '—' : formatNumber(Number(value))}</div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              ) : null}
               <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
                 {[
                   [t('finance.currentBalance'), formatCurrency(workspace.finance.balance)],
