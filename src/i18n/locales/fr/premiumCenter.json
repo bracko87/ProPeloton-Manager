@@ -486,7 +486,14 @@
     "notActive": "Non activé",
     "nationalCoach": "Sélectionneur national",
     "member": "Membre de la fédération",
-    "noAssociation": "Aucune fédération"
+    "noAssociation": "Aucune fédération",
+    "lowEquipment": "Équipement en état inférieur à 50 %",
+    "lowSupplies": "Pénuries de fournitures",
+    "repairs": "Réparations en cours",
+    "completedUpgrades": "Améliorations des installations terminées",
+    "activeStaff": "Personnel actif",
+    "expiringContracts": "Contrats arrivant à échéance",
+    "unavailable": "Blessés ou indisponibles"
   },
   "briefing": {
     "title": "Bilan quotidien de l’équipe",
@@ -496,6 +503,14 @@
     "points": "Points internationaux",
     "wins": "Victoires",
     "podiums": "Podiums",
-    "jerseys": "Maillots"
+    "jerseys": "Maillots",
+    "dismiss": "Masquer l’alerte",
+    "date": "Date",
+    "income": "Recettes",
+    "expenses": "Dépenses",
+    "net": "Solde",
+    "profile": "Profil",
+    "noFatigue": "Aucun coureur sous surveillance de fatigue.",
+    "noTransfers": "Aucune alerte de transfert récente."
   }
 }
