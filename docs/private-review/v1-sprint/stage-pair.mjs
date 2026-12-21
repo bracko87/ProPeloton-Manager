@@ -22,7 +22,7 @@ export function runPair(x,n,engines,out,key){
   const seed=x.src.engine.deterministicSeed+(n?'|terrain-v1|'+n:'')
   const seedHash=hash(seed)
   const roles=new Map(Object.entries(x.roles))
-  for(const v of ['A','G']){
+  for(const v of Object.keys(engines)){
     const file=join(out,key+'-'+n+'-'+v+'.json')
     if(existsSync(file)){
       const y=read(file)
@@ -33,7 +33,7 @@ export function runPair(x,n,engines,out,key){
     const src=structuredClone(x.src)
     const calc=c.applyUniversalPhase9ModifiersToInput(src,c.buildUniversalPhase9ModifierSummary(src))
     src.engine.deterministicSeed=calc.engine.deterministicSeed=seed
-    if(v==='G')for(const s of [src,calc])for(const r of s.riders)r.terrainSpecialization=x.roles[r.riderId]
+    if(v==='G'||v==='H')for(const s of [src,calc])for(const r of s.riders)r.terrainSpecialization=x.roles[r.riderId]
     const result={id:x.id,n,v,seedHash}
     try{
       const data=simulate(c,calc,src,roles,true)

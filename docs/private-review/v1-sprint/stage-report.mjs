@@ -17,10 +17,10 @@ function group(stage){
   return 'control-'+t+'-'+f
 }
 const specialties=['Sprinter','Climber','All-rounder','Leader','Breakaway','Domestique','TT']
-export function report(entries,n,out,dir){
+export function report(entries,n,out,dir,variants=['A','G']){
   const save=(file,rows)=>writeFileSync(join(dir,file+'.csv'),'\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n')
   const header=['stage','race','number','category']
-  const audit=[[...header,'input_finish','catalog_finish','riders','official_winner_match','rank_differences','gap_differences','A_raw','G_raw','A_step9','G_step9','exact_baseline']]
+  const audit=[[...header,'input_finish','catalog_finish','riders','official_winner_match','rank_differences','gap_differences',...variants.map(v=>v+'_raw'),...variants.map(v=>v+'_step9'),'exact_baseline']]
   const summary=[[...header,'sample','engine','runs','unique_winners','most_wins','top_winners','mean_front_before_incidents','mean_zero_gap','mean_finisher_gap_sec','mean_net_energy_used','raw_pass','step9_pass',...specialties]]
   const winners=[[...header,'sample','engine','rider','role','wins','starts','mean_rank_if_ranked','rider_id']]
   const seeds=[[...header,'seed','engine','winner','role','front_before_incidents','zero_gap','mean_gap_sec','mean_net_energy_used','raw_pass','step9_pass','raw_issues','step9_issues','error']]
@@ -32,7 +32,7 @@ export function report(entries,n,out,dir){
     const pairs=[]
     for(let i=0;i<n;i++){
       const expected=hash(x.src.engine.deterministicSeed+(i?'|terrain-v1|'+i:''))
-      const pair=['A','G'].map(v=>{
+      const pair=variants.map(v=>{
         const y=read(join(out,key+'-'+i+'-'+v+'.json'))
         assert.ok(y.id===x.id && y.n===i && y.v===v && y.seedHash===expected)
         if(y.error)errors++
@@ -47,16 +47,16 @@ export function report(entries,n,out,dir){
       })
       pairs.push(pair)
     }
-    const [a,g]=pairs[0]
+    const [a]=pairs[0]
     const byId=new Map(x.official.map(r=>[r[0],r]))
     const diff=k=>a.ranks?.filter(row=>row[k]!==byId.get(row[0])[k]).length
     const exact=diff(1)===0&&diff(2)===0&&stage.finishType===x.catalog
     audit.push([...base,stage.finishType,x.catalog,names.size,a.winner===x.official.find(r=>r[1]===1)[0],
-      diff(1),diff(2),a.raw?.pass,g.raw?.pass,a.normalized?.pass,g.normalized?.pass,exact])
+      diff(1),diff(2),...pairs[0].map(y=>y.raw?.pass),...pairs[0].map(y=>y.normalized?.pass),exact])
     const matched=pairs.filter(p=>p.every(y=>y.raw?.pass))
     const sets={both_completed:pairs.filter(p=>p.every(y=>!y.error)),matched_raw:matched,
       matched_step9:pairs.filter(p=>p.every(y=>y.normalized?.pass)),exact_and_raw:exact?matched:[]}
-    for(const [sample,list] of Object.entries(sets))for(const [index,v] of ['A','G'].entries()){
+    for(const [sample,list] of Object.entries(sets))for(const [index,v] of variants.entries()){
       const runs=list.map(p=>p[index])
       const counts=new Map()
       for(const r of runs)counts.set(r.winner,(counts.get(r.winner)||0)+1)
