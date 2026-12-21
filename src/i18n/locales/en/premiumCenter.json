@@ -487,5 +487,15 @@
     "nationalCoach": "National Coach",
     "member": "Association member",
     "noAssociation": "No association"
+  },
+  "briefing": {
+    "title": "Daily team briefing",
+    "recentRaces": "Recent team races",
+    "races": "Races",
+    "stages": "Stages",
+    "points": "International points",
+    "wins": "Wins",
+    "podiums": "Podiums",
+    "jerseys": "Jerseys"
   }
 }
