@@ -487,5 +487,15 @@
     "nationalCoach": "CT nazionale",
     "member": "Membro della federazione",
     "noAssociation": "Nessuna federazione"
+  },
+  "briefing": {
+    "title": "Resoconto giornaliero della squadra",
+    "recentRaces": "Gare recenti della squadra",
+    "races": "Gare",
+    "stages": "Tappe",
+    "points": "Punti internazionali",
+    "wins": "Vittorie",
+    "podiums": "Podi",
+    "jerseys": "Maglie"
   }
 }
