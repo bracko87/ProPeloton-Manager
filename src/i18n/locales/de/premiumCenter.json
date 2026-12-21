@@ -487,5 +487,15 @@
     "nationalCoach": "Nationaltrainer",
     "member": "Verbandsmitglied",
     "noAssociation": "Kein Verband"
+  },
+  "briefing": {
+    "title": "Täglicher Teambericht",
+    "recentRaces": "Letzte Teamrennen",
+    "races": "Rennen",
+    "stages": "Etappen",
+    "points": "Internationale Punkte",
+    "wins": "Siege",
+    "podiums": "Podiumsplätze",
+    "jerseys": "Wertungstrikots"
   }
 }
