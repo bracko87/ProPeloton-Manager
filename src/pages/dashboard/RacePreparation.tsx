@@ -4543,7 +4543,22 @@ function AcceptedRacesTab({
                   </div>
                 </button>
 
-                <div className="flex flex-nowrap items-center justify-start gap-2 md:justify-end">
+                <div className="flex flex-wrap items-center justify-start gap-2 md:justify-end">
+                  {!isMissedStartlist && !raceAllWeatherCanceled && (
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <span className={row.preparation?.submitted_at && row.race_package_status !== "cancelled" ? "font-semibold text-emerald-700" : "text-slate-600"}>
+                        {row.preparation?.submitted_at && row.race_package_status !== "cancelled"
+                          ? "✓ " + t("accepted.progressRaceSaved")
+                          : row.race_package_status === "draft" && Number(row.preparation?.rider_count ?? 0) > 0
+                            ? t("accepted.progressRaceDraft")
+                            : t("accepted.progressRaceRequired")}
+                      </span>
+                      <span className={row.saved_stage_plans != null && row.saved_stage_plans >= row.stage_count ? "font-semibold text-emerald-700" : "text-slate-600"}>
+                        {row.saved_stage_plans != null && row.saved_stage_plans >= row.stage_count ? "✓ " : ""}
+                        {t("tabs.stagePlans")} {row.saved_stage_plans == null ? "—" : row.saved_stage_plans}/{row.stage_count}
+                      </span>
+                    </div>
+                  )}
                   {isMissedStartlist ? (
                     <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800">
                       <span className="whitespace-nowrap">
