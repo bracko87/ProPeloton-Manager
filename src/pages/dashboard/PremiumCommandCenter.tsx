@@ -1580,58 +1580,6 @@ export default function PremiumCommandCenter(): JSX.Element {
             </Card>
           ) : null}
 
-          <div className="flex w-full min-w-0 items-center gap-2">
-            <button
-              type="button"
-              aria-label={t('tabs.scrollLeft', { defaultValue: 'Scroll tabs left' })}
-              title={t('tabs.scrollLeft', { defaultValue: 'Scroll tabs left' })}
-              onClick={() => scrollTabs(-1)}
-              disabled={!tabScroll.left}
-              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-default disabled:opacity-30"
-            >
-              <ChevronLeft size={18} aria-hidden="true" />
-            </button>
-            <nav
-              ref={tabScrollRef}
-              onScroll={updateTabScroll}
-              aria-label={t('title')}
-              className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:thin]"
-            >
-              <div className="flex w-max min-w-full flex-nowrap items-center gap-1 rounded-lg border border-gray-100 bg-white p-1 shadow-sm">
-                {TABS.map(item => {
-                  const active = tab === item.key
-
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      aria-current={active ? 'page' : undefined}
-                      onClick={() => changeTab(item.key)}
-                      className={[
-                        'shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-600',
-                        active
-                          ? 'bg-yellow-400 text-black'
-                          : 'text-gray-600 hover:bg-gray-100 hover:text-slate-900',
-                      ].join(' ')}
-                    >
-                      {t(`tabs.${item.key}`)}
-                    </button>
-                  )
-                })}
-              </div>
-            </nav>
-            <button
-              type="button"
-              aria-label={t('tabs.scrollRight', { defaultValue: 'Scroll tabs right' })}
-              title={t('tabs.scrollRight', { defaultValue: 'Scroll tabs right' })}
-              onClick={() => scrollTabs(1)}
-              disabled={!tabScroll.right}
-              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-default disabled:opacity-30"
-            >
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-
           {loading && !workspace ? (
             <div className="grid gap-4 md:grid-cols-3">
               {[1, 2, 3].map(key => (
