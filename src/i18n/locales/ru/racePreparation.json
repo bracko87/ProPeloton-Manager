@@ -29,6 +29,9 @@
     "racePlanSubmitted": "План гонки отправлен"
   },
   "accepted": {
+    "progressRaceSaved": "План гонки сохранён",
+    "progressRaceDraft": "Черновик плана гонки",
+    "progressRaceRequired": "Требуется план гонки",
     "pendingTitle": "Заявки на рассмотрении",
     "pendingDescription": "Твои заявки ожидают подтверждения. Подготовка к гонке открывается только после принятия заявки.",
     "awaitingConfirmation": "Ожидает подтверждения",
