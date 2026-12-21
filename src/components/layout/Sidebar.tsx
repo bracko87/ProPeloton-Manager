@@ -265,7 +265,7 @@ export default function Sidebar({
             const active = isPathActive(location.pathname, item)
             const premiumLocked =
               (item.to === '/dashboard/youth-academy' && !permanentlyRegistered) ||
-              ((item.to === '/dashboard/premium-center' || item.to === '/dashboard/youth-academy') && isPremium !== true)
+              (item.to === '/dashboard/youth-academy' && isPremium !== true)
 
             if (premiumLocked) {
               return (
