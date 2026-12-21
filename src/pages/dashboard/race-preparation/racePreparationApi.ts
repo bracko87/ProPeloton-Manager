@@ -693,6 +693,26 @@ export async function loadRacePreparationEntries(
     stageCountMap.set(raceId, (stageCountMap.get(raceId) ?? 0) + 1);
   });
 
+  const preparationIds = Array.from(prepMap.values()).map(p => String(p.id ?? "")).filter(Boolean);
+  const savedStagesByPrep = new Map<string, Set<string>>();
+  const validStages = new Map(toArray<JsonRecord>(stagesResult.data).map(stage => [String(stage.id), String(stage.race_id)]));
+  let progressAvailable = true;
+  for (let offset = 0; offset < preparationIds.length; offset += 25) {
+    const result = await supabase.from("race_stage_plans")
+      .select("race_preparation_id, race_id, stage_id")
+      .in("race_preparation_id", preparationIds.slice(offset, offset + 25))
+      .not("last_saved_at", "is", null);
+    if (result.error) { progressAvailable = false; break; }
+    for (const plan of toArray<JsonRecord>(result.data)) {
+      const stageId = String(plan.stage_id);
+      if (validStages.get(stageId) !== String(plan.race_id)) continue;
+      const prepId = String(plan.race_preparation_id);
+      const saved = savedStagesByPrep.get(prepId) ?? new Set<string>();
+      saved.add(stageId);
+      savedStagesByPrep.set(prepId, saved);
+    }
+  }
+
   const rows = entries
     .map((entry) => {
       const raceId = String(entry.race_id);
@@ -718,6 +738,7 @@ export async function loadRacePreparationEntries(
         entry_rules: entryRules,
         preparation,
         stage_count: stageCount || 1,
+        saved_stage_plans: preparation ? (progressAvailable ? (savedStagesByPrep.get(String(preparation.id))?.size ?? 0) : null) : 0,
         setup_window_opens_on: setupWindow,
         rider_submission_deadline_on: deadline,
         race_package_status: preparation

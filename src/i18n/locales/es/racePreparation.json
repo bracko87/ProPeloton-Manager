@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Plan de carrera enviado"
   },
   "accepted": {
+    "progressRaceSaved": "Plan de carrera guardado",
+    "progressRaceLocked": "Plan de carrera bloqueado",
+    "progressRaceRequired": "Plan de carrera requerido",
     "pendingTitle": "Solicitudes pendientes",
     "pendingDescription": "Tus solicitudes están pendientes de confirmación. La preparación de la carrera se abre tras la aceptación.",
     "awaitingConfirmation": "Pendiente de confirmación",

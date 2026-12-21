@@ -83,6 +83,7 @@ export interface AcceptedRacePreparationRow {
   entry_rules?: JsonRecord | null;
   preparation?: JsonRecord | null;
   stage_count: number;
+  saved_stage_plans?: number | null;
   setup_window_opens_on?: string | null;
   rider_submission_deadline_on?: string | null;
   race_package_status: string;

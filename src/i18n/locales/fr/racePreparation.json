@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Plan de course envoyé"
   },
   "accepted": {
+    "progressRaceSaved": "Plan de course enregistré",
+    "progressRaceLocked": "Plan de course verrouillé",
+    "progressRaceRequired": "Plan de course requis",
     "pendingTitle": "Candidatures en attente",
     "pendingDescription": "Tes candidatures attendent une confirmation. La préparation de la course ne s’ouvre qu’après acceptation.",
     "awaitingConfirmation": "En attente de confirmation",
