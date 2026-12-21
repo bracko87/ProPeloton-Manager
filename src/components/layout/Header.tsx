@@ -172,6 +172,7 @@ const profileMenuItems: MenuItem[] = [
   { labelKey: 'myProfile', path: '/dashboard/my-profile' },
   { labelKey: 'customizeTeam', path: '/dashboard/customize-team' },
   { labelKey: 'forum', path: '/dashboard/forum' },
+  { labelKey: 'blog', path: '/dashboard/blog' },
   { labelKey: 'preferences', path: '/dashboard/preferences' },
   { labelKey: 'help', path: '/dashboard/help' },
   { labelKey: 'contactUs', path: '/dashboard/contact-us' },
@@ -313,6 +314,28 @@ export default function Header({
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
   const [inboxUnreadCount, setInboxUnreadCount] = useState(0)
+  const [blogUnreadCount, setBlogUnreadCount] = useState(0)
+  const menuUnreadCount = inboxUnreadCount + blogUnreadCount
+  useEffect(() => {
+    let alive = true
+    setBlogUnreadCount(0)
+    if (!user?.id) return
+    let busy = false
+    const refresh = async () => {
+      if (busy || document.visibilityState !== 'visible') return
+      busy = true
+      try {
+        const { data, error } = await supabase.rpc('ppm_blog_unread_count_v1')
+        if (alive && !error) setBlogUnreadCount(Math.max(0, Number(data) || 0))
+      } finally { busy = false }
+    }
+    const onRead = () => { void refresh() }
+    void refresh()
+    const timer = window.setInterval(onRead, 60000)
+    window.addEventListener('ppm-blog-read', onRead)
+    window.addEventListener('focus', onRead)
+    return () => { alive = false; window.clearInterval(timer); window.removeEventListener('ppm-blog-read', onRead); window.removeEventListener('focus', onRead) }
+  }, [user?.id])
 
   const [liveClubName, setLiveClubName] = useState(
     clubName || title || 'ProPeloton Manager',
@@ -1233,12 +1256,12 @@ export default function Header({
               {t('header.menu')}
             </span>
 
-            {inboxUnreadCount > 0 ? (
+            {menuUnreadCount > 0 ? (
               <span
                 className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center leading-none"
-                aria-label={`${inboxUnreadCount} unread inbox messages`}
+                aria-label={`${menuUnreadCount} unread inbox and blog entries`}
               >
-                {inboxUnreadCount > 99 ? '99+' : inboxUnreadCount}
+                {menuUnreadCount > 99 ? '99+' : menuUnreadCount}
               </span>
             ) : null}
           </button>
@@ -1272,6 +1295,8 @@ export default function Header({
                   const isInboxItem =
                     item.path ===
                     '/dashboard/inbox'
+                  const isBlogItem = item.path === '/dashboard/blog'
+                  const itemUnread = isInboxItem ? inboxUnreadCount : isBlogItem ? blogUnreadCount : 0
 
                   if (item.action === 'logout') {
                     return (
@@ -1301,15 +1326,11 @@ export default function Header({
                       className="w-full px-4 py-2.5 text-left text-sm text-black hover:bg-gray-100"
                     >
                       <span className="inline-flex items-center">
-                        {t(item.labelKey)}
+                        {isBlogItem ? t('blog', { defaultValue: 'Blog' }) : t(item.labelKey)}
 
-                        {isInboxItem &&
-                        inboxUnreadCount > 0 ? (
+                        {itemUnread > 0 ? (
                           <span className="ml-2 inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white">
-                            {inboxUnreadCount >
-                            99
-                              ? '99+'
-                              : inboxUnreadCount}
+                            {itemUnread > 99 ? '99+' : itemUnread}
                           </span>
                         ) : null}
                       </span>
