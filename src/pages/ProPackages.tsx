@@ -2702,7 +2702,7 @@ function HistoryEmpty(props: { message: string }): JSX.Element {
 }
 
 
-const winterLocalPreview = () => import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(window.location.hostname) && new URLSearchParams(window.location.search).get("winterPreview") === "1"
+const winterLocalPreview = () => import.meta.env.DEV && ["localhost", "127.0.0.1"].includes(window.location.hostname) && (new URLSearchParams(window.location.search).get("winterPreview") === "1" || new URLSearchParams(window.location.hash.split("?")[1] || "").get("winterPreview") === "1")
 
 function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void }) {
   const { i18n } = useTranslation()
@@ -2741,7 +2741,7 @@ function WinterShopBanner({ onActive }: { onActive: (active: boolean) => void })
   }, [])
   if (!active) return null
   return <section aria-label={title} style={{margin:'16px 0',padding:12,borderRadius:12,background:'#fff',color:'#111'}}>
-    <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20main%20promotion.png" alt={title} style={{display:'block',width:'100%',maxHeight:480,objectFit:'contain',borderRadius:8}} />
+    <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20main%20promotion.png" alt={title} style={{display:'block',width:'100%',height:'auto',borderRadius:8}} />
     {winterLocalPreview() && <p style={{textAlign:"center",fontWeight:600}}>LOCAL PREVIEW — payments disabled</p>}
     <p style={{fontSize:13,textAlign:'center',margin:'8px 0 0'}}>{terms}</p>
   </section>
