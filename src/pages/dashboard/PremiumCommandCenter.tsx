@@ -1539,7 +1539,7 @@ export default function PremiumCommandCenter(): JSX.Element {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex items-center gap-2">
@@ -1718,6 +1718,25 @@ export default function PremiumCommandCenter(): JSX.Element {
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
                   {workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(report => (
                     <div key={report.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{report.rider_name}</span><span>{humanize(report.review_status)}</span></div>
+                  ))}
+                </Card>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('development.fatigueWatch')}</h3>
+                  {workspace.staff_command.recovery_watch.slice().sort((a,b) => b.fatigue-a.fatigue).slice(0,5).map(rider => (
+                    <Link key={rider.rider_id} to="/dashboard/squad" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700">
+                      <span>{rider.rider_name}</span><span>{humanize(rider.availability_status)}</span><strong className="tabular-nums">{formatNumber(rider.fatigue)}</strong>
+                    </Link>
+                  ))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.transfers')}</h3>
+                  {workspace.transfer_command.alerts.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(alert => (
+                    <Link key={alert.id} to="/dashboard/transfers" className="block border-t border-slate-100 py-2 text-xs text-slate-700">
+                      <span className={alert.is_read?'font-normal':'font-semibold'}>{alert.target_name}</span>
+                      <span className="block text-slate-500">{getTransferAlertMessage(alert,t)}</span>
+                    </Link>
                   ))}
                 </Card>
               </div>
