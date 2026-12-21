@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Rennplan eingereicht"
   },
   "accepted": {
+    "progressRaceSaved": "Rennplan gespeichert",
+    "progressRaceDraft": "Rennplan-Entwurf",
+    "progressRaceRequired": "Rennplan erforderlich",
     "pendingTitle": "Ausstehende Bewerbungen",
     "pendingDescription": "Deine Bewerbungen warten auf Bestätigung. Die Rennvorbereitung öffnet erst nach der Annahme.",
     "awaitingConfirmation": "Wartet auf Bestätigung",
