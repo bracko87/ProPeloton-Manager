@@ -1,3 +1,4 @@
+import {variantI} from './variant-i.mjs'
 import {finishH} from './finish-h.mjs'
 import {copyFileSync,readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs'
 import {resolve,join} from 'node:path'
@@ -21,7 +22,7 @@ if(!isMainThread){
   }
 }else{
   const [folder,prepared='.v1-sprint-review',count='100',jobs='4',mode='AG']=process.argv.slice(2)
-  assert.ok(['AG','AGH'].includes(mode))
+  assert.ok(['AG','AGH','AGHI'].includes(mode))
   const variants=[...mode]
   assert.ok(folder,'Supply the directory containing manifest.json')
   const dir=resolve(folder), n=Number(count), threads=Number(jobs)
@@ -42,9 +43,13 @@ if(!isMainThread){
   const engineDir=join(dir,'engines')
   mkdirSync(engineDir,{recursive:true})
   const paths=build(resolve(prepared),engineDir,true)
-  if(mode==='AGH'){
+  if(mode.includes('H')){
     paths.H=join(engineDir,'H.ts')
     writeFileSync(paths.H,finishH(readFileSync(paths.G,'utf8')))
+  }
+  if(mode==='AGHI'){
+    paths.I=join(engineDir,'I.ts')
+    writeFileSync(paths.I,variantI(readFileSync(paths.H,'utf8')))
   }
   const codeHash=f=>hash(readFileSync(new URL('./'+f,import.meta.url),'utf8').replace(/\r\n/g,'\n'))
   const revisionFor=(vs,pairHash)=>hash(JSON.stringify([manifest,...vs.map(v=>hash(readFileSync(paths[v]))),
@@ -53,6 +58,8 @@ if(!isMainThread){
   // Reuse only results for these exact inputs, engines and original A/G driver.
   const legacy=revisionFor(['A','G'],'8090d53db6d40bfbb319058f23a29b6ba0bdc7133308d016896d0805b27e9202')
   const previous=join(dir,'runs-'+legacy.slice(0,12))
+  const priorH=paths.H?join(dir,'runs-'+revisionFor(['A','G','H'],
+    '702da7fe4305c0c8a84730e472b4046fc0bff65a8f04c71bc62ff287e20486dd').slice(0,12)):null
   const out=join(dir,'runs-'+revision.slice(0,12))
   mkdirSync(out,{recursive:true})
   const work=Array.from({length:threads},()=>[])
@@ -61,8 +68,10 @@ if(!isMainThread){
   for(let i=0;i<n;i++)for(const {key,x} of entries){
     const files=variants.map(v=>{
       const name=key+'-'+i+'-'+v+'.json'
-      const dest=join(out,name),src=join(previous,name)
-      if(v!=='H'&&!existsSync(dest)&&existsSync(src)){
+      const dest=join(out,name)
+      const src=priorH&&existsSync(join(priorH,name))?join(priorH,name)
+        :v==='H'?null:join(previous,name)
+      if(v!=='I'&&src&&!existsSync(dest)&&existsSync(src)){
         const y=read(src)
         const seed=x.src.engine.deterministicSeed+(i?'|terrain-v1|'+i:'')
         assert.ok(y.id===x.id&&y.n===i&&y.v===v&&y.seedHash===hash(seed))
@@ -89,5 +98,23 @@ if(!isMainThread){
   const errors=report(entries,n,out,reportDir,variants)
   writeFileSync(join(reportDir,'revision.txt'),revision+'\n')
   console.log('Report',reportDir)
+  if(mode==='AGHI'){
+    let checked=0
+    const differences=[]
+    for(const {key,x} of entries){
+      const stage=x.src.stage
+      if(stage.terrainType==='hilly'||(stage.terrainType==='flat'&&stage.finishType==='flat_finish'))continue
+      for(let i=0;i<n;i++){
+        const get=v=>read(join(out,key+'-'+i+'-'+v+'.json'))
+        const h=get('H'),candidate=get('I')
+        if(h.error||candidate.error)continue
+        checked++
+        if(JSON.stringify({...candidate,v:'H'})!==JSON.stringify(h))differences.push({key,seed:i})
+      }
+    }
+    writeFileSync(join(reportDir,'preservation.json'),JSON.stringify({checked,differences},null,2))
+    console.log('Mountain and control results checked',checked,'differences',differences.length)
+    if(differences.length)process.exitCode=1
+  }
   if(errors){console.error(errors,'engine errors. Rerun to retry.');process.exitCode=1}
 }

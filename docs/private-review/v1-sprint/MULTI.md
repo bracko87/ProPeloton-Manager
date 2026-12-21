@@ -91,3 +91,32 @@ may differ from the earlier two-engine report. Read the A and G columns from
 the new report for a fair comparison. Exclude controls from summit totals.
 Check exact_and_raw as a sensitivity analysis. Score changes can affect replay
 validity. Inspect the error and issue columns in seeds.csv before judging H.
+
+## Version I
+
+From the same test checkout run docs\private-review\v1-sprint\run-i.cmd.
+This selects AGHI with 100 seeds and four workers. Keep the complete original
+directory including runs-68072559c68d. The launcher checks prior A/G/H engine
+and driver revisions and matches run files by stage, variant and seed. On
+a clean first launch with all earlier results present expect 0 remaining
+for A, G and H and 2,000 for I. Missing or errored results will be recalculated.
+
+The hilly road finish experiment replaces H's final skill percentages with
+15% for all-rounders and 12% for climbers on flat or uphill finishes. Selection
+is unchanged. Hilly flat finishes use 35% sprint, 30% climbing, 20% resistance
+and 15% endurance as the sprint component. The separate uphill scoring
+formula retains its skill mix. These parameters were explored using a small
+pilot on these same stages. Test additional independent courses before release.
+
+On flat roads with flat finishes, multiple interested automatic chase teams
+and no active explicit chasers, participation rises with the square root of
+the existing activity fraction. The start and end points remain fixed. Worker
+eligibility, caps and available energy still constrain the chase. There is no
+change to flat sprint scores. Compare front group sizes and replay failures
+alongside wins. A small group at the finish alone does not establish a breakaway.
+
+Use matched_raw across all four variants. Check preservation.json for differences
+from H on mountain and control stages. The check compares all recorded simulation
+fields except the variant label. A full run should check 1,000 such results.
+Only the Safe Resume engine runs the race benchmark. The four source variants
+are tested separately for the modified scoring and participation functions.

@@ -33,7 +33,7 @@ export function runPair(x,n,engines,out,key){
     const src=structuredClone(x.src)
     const calc=c.applyUniversalPhase9ModifiersToInput(src,c.buildUniversalPhase9ModifierSummary(src))
     src.engine.deterministicSeed=calc.engine.deterministicSeed=seed
-    if(v==='G'||v==='H')for(const s of [src,calc])for(const r of s.riders)r.terrainSpecialization=x.roles[r.riderId]
+    if(v==='G'||v==='H'||v==='I')for(const s of [src,calc])for(const r of s.riders)r.terrainSpecialization=x.roles[r.riderId]
     const result={id:x.id,n,v,seedHash}
     try{
       const data=simulate(c,calc,src,roles,true)
