@@ -30,7 +30,7 @@
   },
   "accepted": {
     "progressRaceSaved": "План гонки сохранён",
-    "progressRaceDraft": "Черновик плана гонки",
+    "progressRaceLocked": "План гонки заблокирован",
     "progressRaceRequired": "Требуется план гонки",
     "pendingTitle": "Заявки на рассмотрении",
     "pendingDescription": "Твои заявки ожидают подтверждения. Подготовка к гонке открывается только после принятия заявки.",
