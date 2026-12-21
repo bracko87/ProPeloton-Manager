@@ -16920,6 +16920,45 @@ describe('Phase 11B production lifecycle cutover', () => {
       }),
     ).toThrow(/stage point\/profile mismatch/)
     expect(() => runRaceEngine(productionInput)).not.toThrow()
+
+    const inputWithModifiers = (patch: Record<string, unknown>) =>
+      buildProductionUniversalRaceEngineInput({
+        ...sources,
+        phase9Payload: {
+          riderModifiers: base.riders.map(rider => ({
+            rider_id: rider.riderId,
+            team_id: rider.teamId,
+            preparation_applied: false,
+            ...patch,
+          })),
+          preparation: { assets: {}, raceSupplies: {}, standardizedBonuses: {} },
+        },
+      })
+    const equipmentCases = [
+      [{}, null, 0],
+      [{ equipment_condition_factor: null, mechanical_time_loss_multiplier: null, mechanical_incident_risk_multiplier: '' }, null, 0],
+      [{ equipment_fatigue_reduction_pct: 5 }, 'postStageFatigueMultiplier', 0.95],
+      [{ equipment_condition_factor: 0.6 }, 'equipmentConditionPercent', 60],
+      [{ equipment_condition_factor: 0 }, 'equipmentConditionPercent', 0],
+      [{ mechanical_incident_risk_multiplier: 0.85 }, 'mechanicalIncidentRiskMultiplier', 0.85],
+      [{ mechanical_time_loss_multiplier: 0.9 }, 'mechanicalTimeLossMultiplier', 0.9],
+      [{ equipment_engine_stage_bonus_pct: 5 }, 'equipmentStagePerformancePct', 5],
+      [{ equipment_performance_bonus_points: 3 }, 'equipmentStagePerformancePct', 3],
+      [{ equipment_fatigue_reduction_pct: 25 }, 'postStageFatigueMultiplier', 0.9],
+      [{ equipment_fatigue_reduction_pct: 5, supply_stage_performance_pct: 8, in_stage_energy_cost_multiplier: 0.8 }, 'supplyStagePerformancePct', 0],
+    ] as const
+    for (const [patch, key, expected] of equipmentCases) {
+      const input = inputWithModifiers(patch)
+      expect(input.riders).toHaveLength(base.riders.length)
+      for (const rider of input.riders) {
+        if (key === null) {
+          expect(rider.preparationModifiers).toBeNull()
+        } else {
+          expect(rider.preparationModifiers?.[key]).toBeCloseTo(expected)
+          expect(rider.preparationModifiers?.inStageEnergyCostMultiplier).toBe(1)
+        }
+      }
+    }
   })
 
   it('keeps the current Phase 11B worker-only engine execution and authorized read-only replay', () => {
