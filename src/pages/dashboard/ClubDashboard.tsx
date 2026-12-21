@@ -371,7 +371,7 @@ const winterImage = 'https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/
 const winterClaims = new Map<string, Promise<any>>()
 function WinterCampaign() {
   const { user } = useAuth()
-  const preview = import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && new URLSearchParams(window.location.search).get('winterPreview') === '1'
+  const preview = import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && (new URLSearchParams(window.location.search).get('winterPreview') === '1' || new URLSearchParams(window.location.hash.split('?')[1] || '').get('winterPreview') === '1')
   const [active, setActive] = React.useState(false)
   const [popup, setPopup] = React.useState(false)
   const userId = user?.id
