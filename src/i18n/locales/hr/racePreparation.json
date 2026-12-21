@@ -30,7 +30,7 @@
   },
   "accepted": {
     "progressRaceSaved": "Plan utrke spremljen",
-    "progressRaceDraft": "Nacrt plana utrke",
+    "progressRaceLocked": "Plan utrke zaključan",
     "progressRaceRequired": "Potreban plan utrke",
     "pendingTitle": "Prijave na čekanju",
     "pendingDescription": "Tvoje prijave čekaju potvrdu. Priprema utrke otvara se tek nakon prihvaćanja.",
