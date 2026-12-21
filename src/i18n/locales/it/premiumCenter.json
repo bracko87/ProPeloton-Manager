@@ -486,7 +486,14 @@
     "notActive": "Non attivato",
     "nationalCoach": "CT nazionale",
     "member": "Membro della federazione",
-    "noAssociation": "Nessuna federazione"
+    "noAssociation": "Nessuna federazione",
+    "lowEquipment": "Attrezzatura sotto il 50% di condizione",
+    "lowSupplies": "Carenze di scorte",
+    "repairs": "Riparazioni in corso",
+    "completedUpgrades": "Miglioramenti delle strutture completati",
+    "activeStaff": "Personale attivo",
+    "expiringContracts": "Contratti in scadenza",
+    "unavailable": "Infortunati o indisponibili"
   },
   "briefing": {
     "title": "Resoconto giornaliero della squadra",
@@ -496,6 +503,14 @@
     "points": "Punti internazionali",
     "wins": "Vittorie",
     "podiums": "Podi",
-    "jerseys": "Maglie"
+    "jerseys": "Maglie",
+    "dismiss": "Nascondi avviso",
+    "date": "Data",
+    "income": "Entrate",
+    "expenses": "Uscite",
+    "net": "Saldo",
+    "profile": "Profilo",
+    "noFatigue": "Nessun corridore sotto osservazione per affaticamento.",
+    "noTransfers": "Nessun avviso di trasferimento recente."
   }
 }
