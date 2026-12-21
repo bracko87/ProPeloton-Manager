@@ -11,9 +11,10 @@ import {
   isUniversalPhase78IssueNonBlocking,
   type UniversalRaceEngineResult,
 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/runRaceEngine.ts";
-import { buildProductionUniversalRaceEngineInput as buildBaseInput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/buildProductionRaceInput.ts";
+import { buildProductionUniversalRaceEngineInput as buildBaseInput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38c7635fd9727b85aee1b1d843cd14963a2a0885/src/universal-race-engine/buildProductionRaceInput.ts";
 import { buildProductionUniversalRaceOutput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/878aa8ae0db95d97fa5385513d2c1394e3a791a2/src/universal-race-engine/buildProductionRaceOutput.ts";
 import { runRaceEngine as runFallbackRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEnginePass2FallbackPointCrossingV1.ts";
+import { restoreCompactEquipmentEffects } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38c7635fd9727b85aee1b1d843cd14963a2a0885/src/universal-race-engine/buildProductionRaceInput.ts";
 import { buildProductionUniversalRaceEngineInput as buildFallbackInput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38fec7814395d77331ae255d1b9203edba0142c7/src/universal-race-engine/buildProductionRaceInput.ts";
 import { buildProductionUniversalRaceOutput as buildFallbackOutput } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/38fec7814395d77331ae255d1b9203edba0142c7/src/universal-race-engine/buildProductionRaceOutput.ts";
 
@@ -507,7 +508,10 @@ async function executeOne(supabase: SupabaseClient): Promise<JsonObject> {
 
     if (useFallback) {
       input = buildInputWithTimeTrialRules(
-        buildFallbackInput(sources as any) as any,
+        restoreCompactEquipmentEffects(
+          buildFallbackInput(sources as any) as any,
+          sources.phase9Payload as any,
+        ) as any,
         timeTrialRules,
       );
       await heartbeat(supabase, stageId, runId, "fallback_engine_started", {
