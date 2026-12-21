@@ -486,7 +486,14 @@
     "notActive": "Nije aktivirano",
     "nationalCoach": "Izbornik reprezentacije",
     "member": "Član saveza",
-    "noAssociation": "Nema saveza"
+    "noAssociation": "Nema saveza",
+    "lowEquipment": "Oprema ispod 50 % stanja",
+    "lowSupplies": "Nedostatak zaliha",
+    "repairs": "Popravci u tijeku",
+    "completedUpgrades": "Završene nadogradnje objekata",
+    "activeStaff": "Aktivno osoblje",
+    "expiringContracts": "Ugovori pred istekom",
+    "unavailable": "Ozljede ili nedostupnost"
   },
   "briefing": {
     "title": "Dnevni izvještaj ekipe",
@@ -496,6 +503,14 @@
     "points": "Međunarodni bodovi",
     "wins": "Pobjede",
     "podiums": "Postolja",
-    "jerseys": "Majice"
+    "jerseys": "Majice",
+    "dismiss": "Odbaci upozorenje",
+    "date": "Datum",
+    "income": "Prihodi",
+    "expenses": "Rashodi",
+    "net": "Saldo",
+    "profile": "Profil",
+    "noFatigue": "Nema vozača pod nadzorom umora.",
+    "noTransfers": "Nema novih upozorenja o transferima."
   }
 }
