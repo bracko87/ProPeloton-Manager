@@ -1,3 +1,4 @@
+import {replayStability} from "./replay-stability.mjs"
 import {execFileSync} from 'node:child_process'
 import {mkdirSync,readFileSync,writeFileSync,mkdtempSync} from 'node:fs'
 import {join,resolve} from 'node:path'
@@ -25,8 +26,8 @@ const prior=variantI(finishH(readFileSync(paths.G,'utf8')))
 assert.equal(hash(prior),'540ae4adccaff4ae4b0d6967db8c68fa12bf56c72a4fc184e7de6366827dc856')
 const priorPath=join(work,'prior.ts')
 writeFileSync(priorPath,prior)
-const line=physicalBridge(lineCatch(prior))
-assert.equal(hash(line),'a4df2652bd0e2f9b39cf50ae0c0d80febc7f5df1905c4e244d63c7d13396d8eb')
+const line=replayStability(physicalBridge(lineCatch(prior)))
+assert.equal(hash(line),'413dab4db12944cbf917367c05cead906763fa36942c94efdfcdfc6ca25150d0')
 const recovery=git('show','ed919bdf870f3c8a081eba9b5e36806d284b289c:src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs')
 assert.equal(hash(recovery),'498f6f55c8db2d5eef358e4927d0e0c668301521f6dad31854748589471f2f49')
 const recoveryPath=join(work,'recovery.mjs')
