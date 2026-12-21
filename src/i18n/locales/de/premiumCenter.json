@@ -486,7 +486,14 @@
     "notActive": "Nicht aktiviert",
     "nationalCoach": "Nationaltrainer",
     "member": "Verbandsmitglied",
-    "noAssociation": "Kein Verband"
+    "noAssociation": "Kein Verband",
+    "lowEquipment": "Ausrüstung unter 50 % Zustand",
+    "lowSupplies": "Versorgungsengpässe",
+    "repairs": "Laufende Reparaturen",
+    "completedUpgrades": "Abgeschlossene Gebäudeausbauten",
+    "activeStaff": "Aktive Mitarbeiter",
+    "expiringContracts": "Auslaufende Verträge",
+    "unavailable": "Verletzt oder nicht verfügbar"
   },
   "briefing": {
     "title": "Täglicher Teambericht",
@@ -496,6 +503,14 @@
     "points": "Internationale Punkte",
     "wins": "Siege",
     "podiums": "Podiumsplätze",
-    "jerseys": "Wertungstrikots"
+    "jerseys": "Wertungstrikots",
+    "dismiss": "Warnung ausblenden",
+    "date": "Datum",
+    "income": "Einnahmen",
+    "expenses": "Ausgaben",
+    "net": "Saldo",
+    "profile": "Profil",
+    "noFatigue": "Derzeit keine Fahrer mit Ermüdungswarnung.",
+    "noTransfers": "Keine aktuellen Transfermeldungen."
   }
 }
