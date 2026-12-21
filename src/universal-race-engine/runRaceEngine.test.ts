@@ -93,6 +93,7 @@ import {
 } from './runRaceEngine.ts'
 import {
   buildProductionUniversalRaceEngineInput,
+  restoreCompactEquipmentEffects,
   type ProductionUniversalRaceSources,
 } from './buildProductionRaceInput.ts'
 import {
@@ -16949,6 +16950,19 @@ describe('Phase 11B production lifecycle cutover', () => {
     ] as const
     for (const [patch, key, expected] of equipmentCases) {
       const input = inputWithModifiers(patch)
+      const compactPayload = {
+        riderModifiers: base.riders.map(rider => ({
+          rider_id: rider.riderId,
+          team_id: rider.teamId,
+          preparation_applied: false,
+          ...patch,
+        })),
+      }
+      const restored = restoreCompactEquipmentEffects(inputWithModifiers({}), compactPayload)
+      expect(restoreCompactEquipmentEffects(restored, compactPayload)).toEqual(restored)
+      if (!('equipment_engine_stage_bonus_pct' in patch || 'equipment_performance_bonus_points' in patch)) {
+        expect(restored.riders).toEqual(input.riders)
+      }
       expect(input.riders).toHaveLength(base.riders.length)
       for (const rider of input.riders) {
         if (key === null) {
