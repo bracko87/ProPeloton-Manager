@@ -30,7 +30,7 @@
   },
   "accepted": {
     "progressRaceSaved": "Rennplan gespeichert",
-    "progressRaceDraft": "Rennplan-Entwurf",
+    "progressRaceLocked": "Rennplan gesperrt",
     "progressRaceRequired": "Rennplan erforderlich",
     "pendingTitle": "Ausstehende Bewerbungen",
     "pendingDescription": "Deine Bewerbungen warten auf Bestätigung. Die Rennvorbereitung öffnet erst nach der Annahme.",
