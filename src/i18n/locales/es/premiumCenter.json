@@ -487,5 +487,15 @@
     "nationalCoach": "Seleccionador nacional",
     "member": "Miembro de la federación",
     "noAssociation": "Sin federación"
+  },
+  "briefing": {
+    "title": "Informe diario del equipo",
+    "recentRaces": "Carreras recientes del equipo",
+    "races": "Carreras",
+    "stages": "Etapas",
+    "points": "Puntos internacionales",
+    "wins": "Victorias",
+    "podiums": "Podios",
+    "jerseys": "Maillots"
   }
 }
