@@ -772,6 +772,15 @@ export function buildProductionUniversalRaceEngineInput(
     const preparationApplied = modifier ? modifier.preparation_applied !== false : false
     const hasEquipment = modifier ? Object.keys(object(modifier.equipment_selection)).length > 0 : false
     const hasPhase9 = Boolean(modifier && (preparationApplied || hasEquipment || Math.abs(numberValue(modifier.equipment_engine_stage_bonus_pct ?? modifier.equipment_performance_bonus_points, 0)) > 0))
+    // The compact RPC omits equipment_selection and retains only scalar effects.
+    // These can apply without a saved preparation. Keep unrelated bonuses gated.
+    const equipmentFactor = (value: unknown) =>
+      value == null || (typeof value === 'string' && !value.trim()) ? 1 : numberValue(value, 1)
+    const fatigueReduction = clamp(numberValue(modifier?.equipment_fatigue_reduction_pct, 0), 0, 10)
+    const condition = clamp(equipmentFactor(modifier?.equipment_condition_factor), 0, 1)
+    const mechanicalRisk = clamp(equipmentFactor(modifier?.mechanical_incident_risk_multiplier), 0.78, 1.5)
+    const mechanicalLoss = clamp(equipmentFactor(modifier?.mechanical_time_loss_multiplier), 0.82, 1)
+    const hasEquipmentEffects = fatigueReduction > 0 || condition !== 1 || mechanicalRisk !== 1 || mechanicalLoss !== 1
     return {
       participantRiderId: text(participant.id) ?? `${raceId}:${row.rider_id}`,
       riderId: row.rider_id,
@@ -793,9 +802,9 @@ export function buildProductionUniversalRaceEngineInput(
       healthSnapshot: Object.keys(object(row.availability_snapshot_json)).length > 0 ? object(row.availability_snapshot_json) : object(row.rider_snapshot_json),
       healthCase: null,
       previousStage: null,
-      preparationModifiers: hasPhase9 && modifier ? {
+      preparationModifiers: (hasPhase9 || hasEquipmentEffects) && modifier ? {
         inStageEnergyCostMultiplier: clamp(preparationApplied ? numberValue(modifier.in_stage_energy_cost_multiplier, 1) : 1, 0.75, 1.35),
-        postStageFatigueMultiplier: clamp((preparationApplied ? numberValue(modifier.post_stage_fatigue_multiplier, 1) : 1) * (1 - clamp(numberValue(modifier.equipment_fatigue_reduction_pct, 0), 0, 10) / 100), 0.7, 1.4),
+        postStageFatigueMultiplier: clamp((preparationApplied ? numberValue(modifier.post_stage_fatigue_multiplier, 1) : 1) * (1 - fatigueReduction / 100), 0.7, 1.4),
         postStageRecoveryBonusPoints: clamp(preparationApplied ? numberValue(modifier.post_stage_recovery_bonus_points, 0) : 0, 0, 4),
         performanceBonusPoints: clamp(
           preparationApplied
@@ -836,12 +845,12 @@ export function buildProductionUniversalRaceEngineInput(
 
           return equipmentPct
         })(),
-        supplyStagePerformancePct: clamp(numberValue(modifier.supply_stage_performance_pct, 0), -20, 20),
+        supplyStagePerformancePct: hasPhase9 ? clamp(numberValue(modifier.supply_stage_performance_pct, 0), -20, 20) : 0,
         incidentRiskMultiplier: clamp(preparationApplied ? numberValue(modifier.health_incident_risk_multiplier, 1) : 1, 0.7, 1.4),
         healthIncidentRiskMultiplier: clamp(preparationApplied ? numberValue(modifier.health_incident_risk_multiplier, 1) : 1, 0.25, 1.5),
-        mechanicalIncidentRiskMultiplier: clamp(numberValue(modifier.mechanical_incident_risk_multiplier, 1), 0.78, 1.5),
-        mechanicalTimeLossMultiplier: clamp(numberValue(modifier.mechanical_time_loss_multiplier, 1), 0.82, 1),
-        equipmentConditionPercent: clamp(numberValue(modifier.equipment_condition_factor, 1) * 100, 0, 100),
+        mechanicalIncidentRiskMultiplier: mechanicalRisk,
+        mechanicalTimeLossMultiplier: mechanicalLoss,
+        equipmentConditionPercent: condition * 100,
       } : null,
       snapshot: {
         displayName: text(row.rider_name ?? participant.display_name ?? participant.rider_name_snapshot) ?? row.rider_id,
