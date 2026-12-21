@@ -29,6 +29,9 @@
     "racePlanSubmitted": "Piano gara inviato"
   },
   "accepted": {
+    "progressRaceSaved": "Piano gara salvato",
+    "progressRaceDraft": "Bozza del piano gara",
+    "progressRaceRequired": "Piano gara richiesto",
     "pendingTitle": "Candidature in sospeso",
     "pendingDescription": "Le tue candidature sono in attesa di conferma. La preparazione della gara si apre solo dopo l’accettazione.",
     "awaitingConfirmation": "In attesa di conferma",
