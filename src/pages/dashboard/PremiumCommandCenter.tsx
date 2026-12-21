@@ -1588,6 +1588,21 @@ export default function PremiumCommandCenter(): JSX.Element {
   const briefingLink = (route:string,label:string) => <Link to={route} className="mt-3 block border-t border-slate-100 pt-2 text-xs font-medium text-slate-600 hover:underline">{label} →</Link>
   const briefingFlag = (country?:string|null) => { const url=getFlagImageUrl(country); return url ? <img src={url} alt={country ?? ''} className="inline-block h-3 w-5 object-cover mr-1 align-middle"/> : null }
 
+  const [briefingRiders,setBriefingRiders] = useState<Record<string,{first_name:string|null;last_name:string|null;display_name:string|null;country_code:string|null;role:string|null}>>({})
+  const briefingRiderIds = (workspace?.scouting_command.recent_reports ?? []).slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,5).map(row=>row.rider_id).join(',')
+  useEffect(() => {
+    let active = true
+    setBriefingRiders({})
+    if (!isPremium || !clubId || !briefingRiderIds) return
+    void (async () => {
+      try {
+        const {data,error} = await supabase.from('riders').select('id,first_name,last_name,display_name,country_code,role').in('id',briefingRiderIds.split(','))
+        if (active && !error) setBriefingRiders(Object.fromEntries((data ?? []).map(row=>[row.id,row])))
+      } catch {}
+    })()
+    return () => {active=false}
+  },[isPremium,clubId,briefingRiderIds])
+
   if (premiumLoading) {
     return (
       <div className="mx-auto max-w-[1700px] p-6">
@@ -1808,7 +1823,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
                   {workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(report => (
-                    <div key={report.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{report.rider_name}</span><span>{humanize(report.review_status)}</span></div>
+                    <div key={report.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-t border-slate-100 py-2 text-xs"><span>{briefingFlag(briefingRiders[report.rider_id]?.country_code)}{[briefingRiders[report.rider_id]?.first_name,briefingRiders[report.rider_id]?.last_name].filter(Boolean).join(' ') || briefingRiders[report.rider_id]?.display_name || report.rider_name}</span><span>{humanize(briefingRiders[report.rider_id]?.role)}</span><Link className="text-slate-600 hover:underline" to={'/dashboard/riders/'+encodeURIComponent(report.rider_id)}>{t('briefing.profile',{defaultValue:'Profile'})} →</Link></div>
                   ))}
                 {briefingLink('/dashboard/scouting',navT('scouting'))}
                 </Card>
