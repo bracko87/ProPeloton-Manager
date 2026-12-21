@@ -1651,6 +1651,19 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+                {[
+                  [t('finance.currentBalance'), formatCurrency(workspace.finance.balance)],
+                  [t('summary.weeklyNet'), formatCurrency(workspace.finance.weekly_net)],
+                  [t('summary.upcomingRaces'), workspace.summary.upcoming_races_60d],
+                  [t('strategy.attentionNeeded'), workspace.attention_queue.length],
+                ].map(([label,value]) => (
+                  <div key={label} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                    <div className="text-xs text-slate-500">{label}</div>
+                    <div className="mt-1 text-lg font-semibold tabular-nums text-slate-900">{value}</div>
+                  </div>
+                ))}
+              </div>
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{navT('racePreparation')}</h3>
@@ -1683,6 +1696,31 @@ export default function PremiumCommandCenter(): JSX.Element {
                 </Card>
               </div>
 
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.sponsors')}</h3>
+                  {workspace.sponsor_intelligence.slice().sort((a,b) => Number(a.progress_pct)-Number(b.progress_pct)).slice(0,5).map(objective => (
+                    <div key={objective.objective_id} className="border-t border-slate-100 py-2">
+                      <div className="flex justify-between gap-2 text-xs"><span>{objective.sponsor_name} · {objective.objective_title}</span><strong>{formatNumber(objective.progress_pct)}%</strong></div>
+                      <div className="mt-1 h-1 rounded bg-slate-100"><div className="h-full rounded bg-yellow-400" style={{width: Math.max(0,Math.min(100,Number(objective.progress_pct)||0))+'%'}} /></div>
+                    </div>
+                  ))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.finance')}</h3>
+                  {workspace.finance.cashflow.slice().sort((a,b) => b.bucket_date.localeCompare(a.bucket_date)).slice(0,5).map(bucket => (
+                    <div key={bucket.bucket_date} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs">
+                      <span>{formatGameDateShort(bucket.bucket_date)}</span><span className="tabular-nums">{formatCurrency(bucket.income)} / {formatCurrency(bucket.expenses)}</span><strong className={bucket.net<0?'text-red-700':'text-emerald-700'}>{formatCurrency(bucket.net)}</strong>
+                    </div>
+                  ))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
+                  {workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(report => (
+                    <div key={report.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{report.rider_name}</span><span>{humanize(report.review_status)}</span></div>
+                  ))}
+                </Card>
+              </div>
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <CommandSummaryCard
                   title={t('tabs.strategy')}
