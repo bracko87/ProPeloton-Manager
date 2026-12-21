@@ -486,7 +486,14 @@
     "notActive": "Not activated",
     "nationalCoach": "National Coach",
     "member": "Association member",
-    "noAssociation": "No association"
+    "noAssociation": "No association",
+    "lowEquipment": "Equipment below 50% condition",
+    "lowSupplies": "Supply shortages",
+    "repairs": "Repairs in progress",
+    "completedUpgrades": "Completed facility upgrades",
+    "activeStaff": "Active staff",
+    "expiringContracts": "Expiring contracts",
+    "unavailable": "Injured or unavailable"
   },
   "briefing": {
     "title": "Daily team briefing",
@@ -496,6 +503,14 @@
     "points": "International points",
     "wins": "Wins",
     "podiums": "Podiums",
-    "jerseys": "Jerseys"
+    "jerseys": "Jerseys",
+    "dismiss": "Dismiss warning",
+    "date": "Date",
+    "income": "Income",
+    "expenses": "Expenses",
+    "net": "Net",
+    "profile": "Profile",
+    "noFatigue": "No riders currently on fatigue watch.",
+    "noTransfers": "No recent transfer alerts."
   }
 }
