@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthProvider'
 import { supabase } from '../lib/supabase'
 import { versionForUpdateCount, HISTORICAL_VERSION } from '../lib/releaseLedger'
 
-type Entry = { update_number: number; published_at: string; title: string; body: string }
+type Entry = { update_number: number; published_at: string; title: string; body: string; translations?: Record<string, { title: string; body: string }> }
 export default function BlogPage(): JSX.Element {
   const { i18n } = useTranslation()
   const { user } = useAuth()
@@ -32,7 +32,7 @@ export default function BlogPage(): JSX.Element {
     if (!user?.id) return
     async function load() {
       try {
-        const { data, error } = await supabase.from('ppm_blog_entries').select('update_number,published_at,title,body').order('update_number', { ascending: false })
+        const { data, error } = await supabase.from('ppm_blog_entries').select('update_number,published_at,title,body,translations').order('update_number', { ascending: false })
         if (!alive) return
         if (error) { setStatus('error'); return }
         const rows = (data ?? []) as Entry[]
@@ -70,8 +70,8 @@ export default function BlogPage(): JSX.Element {
         <span className="font-semibold">{version} {versionForUpdateCount(entry.update_number)}</span>
         <time dateTime={entry.published_at}>{date.format(new Date(entry.published_at))}</time>
       </div>
-      <h2 className="mt-2 text-base font-semibold text-slate-900">{entry.title}</h2>
-      <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{entry.body}</p>
+      <h2 className="mt-2 text-base font-semibold text-slate-900">{entry.translations?.[i18n.language.split('-')[0]]?.title ?? entry.title}</h2>
+      <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{entry.translations?.[i18n.language.split('-')[0]]?.body ?? entry.body}</p>
     </article>)}
   </section>
 }
