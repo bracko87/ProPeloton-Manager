@@ -871,6 +871,7 @@ function PremiumPreview(): JSX.Element {
 
 export default function PremiumCommandCenter(): JSX.Element {
   const { t } = useTranslation('premiumCenter')
+  const { t: navT } = useTranslation('navigation')
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -1542,7 +1543,7 @@ export default function PremiumCommandCenter(): JSX.Element {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-slate-900">{t('title')}</h1>
+            <h1 className="text-xl font-semibold text-slate-900">{navT('premiumCenter')}</h1>
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
               Premium
             </span>
@@ -1563,6 +1564,28 @@ export default function PremiumCommandCenter(): JSX.Element {
             {t('common.refresh')}
           </button>
         ) : null}
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
+        {[
+          ['overview', 'overview'],
+          ['calendar', 'calendar'],
+          ['racePreparation', 'race-preparation'],
+          ['squad', 'squad'],
+          ['training', 'training'],
+          ['equipment', 'equipment'],
+          ['transfers', 'transfers'],
+          ['finance', 'finance'],
+          ['infrastructure', 'infrastructure'],
+          ['nationalAssociation', 'national-association'],
+          ['statistics', 'statistics'],
+        ].map(([label, route]) => (
+          <Link key={route} to={`/dashboard/${route}`} className="flex items-center justify-between gap-3 px-4 py-2 hover:bg-slate-50 no-underline">
+            <span className="text-sm font-medium text-slate-900">{navT(label)}</span>
+            <span className="ml-auto text-xs text-slate-500">{navT(`descriptions.${label}`)}</span>
+            <ChevronRight size={16} className="shrink-0 text-slate-500" />
+          </Link>
+        ))}
       </div>
 
       {!isPremium ? (
