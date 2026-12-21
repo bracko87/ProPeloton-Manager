@@ -4546,11 +4546,11 @@ function AcceptedRacesTab({
                 <div className="flex flex-wrap items-center justify-start gap-2 md:justify-end">
                   {!isMissedStartlist && !raceAllWeatherCanceled && (
                     <div className="flex flex-wrap gap-2 text-xs">
-                      <span className={row.preparation?.submitted_at && row.race_package_status !== "cancelled" ? "font-semibold text-emerald-700" : "text-slate-600"}>
-                        {row.preparation?.submitted_at && row.race_package_status !== "cancelled"
-                          ? "✓ " + t("accepted.progressRaceSaved")
-                          : row.race_package_status === "draft" && Number(row.preparation?.rider_count ?? 0) > 0
-                            ? t("accepted.progressRaceDraft")
+                      <span className={prepState.racePlanEnabled && Number(row.preparation?.rider_count ?? 0) > 0 ? "font-semibold text-emerald-700" : "text-slate-600"}>
+                        {!prepState.racePlanEnabled && ["Race Active", "Race Finished", "Stage Plans Open", "All Set", "Rider Deadline Reached"].includes(prepState.label)
+                          ? t("accepted.progressRaceLocked")
+                          : prepState.racePlanEnabled && Number(row.preparation?.rider_count ?? 0) > 0
+                            ? "✓ " + t("accepted.progressRaceSaved")
                             : t("accepted.progressRaceRequired")}
                       </span>
                       <span className={row.saved_stage_plans != null && row.saved_stage_plans >= row.stage_count ? "font-semibold text-emerald-700" : "text-slate-600"}>
