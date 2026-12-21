@@ -30,7 +30,7 @@
   },
   "accepted": {
     "progressRaceSaved": "Race Plan Saved",
-    "progressRaceDraft": "Race Plan Draft",
+    "progressRaceLocked": "Race Plan Locked",
     "progressRaceRequired": "Race Plan Required",
     "pendingTitle": "Pending applications",
     "pendingDescription": "Your applications are awaiting confirmation. Race preparation opens only after acceptance.",
