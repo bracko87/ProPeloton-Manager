@@ -487,5 +487,15 @@
     "nationalCoach": "Izbornik reprezentacije",
     "member": "Član saveza",
     "noAssociation": "Nema saveza"
+  },
+  "briefing": {
+    "title": "Dnevni izvještaj ekipe",
+    "recentRaces": "Nedavne utrke ekipe",
+    "races": "Utrke",
+    "stages": "Etape",
+    "points": "Međunarodni bodovi",
+    "wins": "Pobjede",
+    "podiums": "Postolja",
+    "jerseys": "Majice"
   }
 }
