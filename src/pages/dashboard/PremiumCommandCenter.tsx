@@ -1651,6 +1651,38 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('racePreparation')}</h3>
+                  {workspace.season_planner.slice().sort((a,b) => a.start_date.localeCompare(b.start_date)).slice(0,5).map(race => (
+                    <Link key={race.race_preparation_id} to="/dashboard/race-preparation" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                      <span>{race.race_name}<span className="block text-slate-500">{formatGameDateShort(race.start_date)}</span></span>
+                      <span className="text-right">{humanize(race.planning_state)}<span className="block">{race.saved_stage_plans}/{race.total_stages}</span></span>
+                    </Link>
+                  ))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('equipment')} / {navT('infrastructure')}</h3>
+                  {[
+                    [t('newWorkspaces.lowEquipment', {defaultValue:'Equipment below 50% condition'}), workspace.infrastructure_command.equipment_under_50_condition],
+                    [t('newWorkspaces.lowSupplies', {defaultValue:'Supply shortages'}), workspace.infrastructure_command.supply_shortages],
+                    [t('newWorkspaces.repairs', {defaultValue:'Repairs in progress'}), workspace.infrastructure_command.repair_jobs_in_progress],
+                    [t('newWorkspaces.completedUpgrades', {defaultValue:'Completed facility upgrades'}), workspace.infrastructure_command.facility_upgrades_completed],
+                  ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
+                  {workspace.infrastructure_command.upcoming_projects.slice(0,3).map((job,i) => <div key={i} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{humanize(job.target_key)}</span><span>{formatGameDateShort(job.complete_game_date)}</span></div>)}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('staff')} / {navT('squad')}</h3>
+                  {[
+                    [t('newWorkspaces.activeStaff', {defaultValue:'Active staff'}), workspace.staff_command.active_staff],
+                    [t('newWorkspaces.expiringContracts', {defaultValue:'Expiring contracts'}), workspace.staff_command.expiring_contracts],
+                    [t('development.fatigueWatch'), workspace.staff_command.fatigue_watch],
+                    [t('newWorkspaces.unavailable', {defaultValue:'Injured or unavailable'}), workspace.staff_command.injured_or_unavailable],
+                  ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
+                  {workspace.staff_command.upcoming_contracts.slice(0,3).map(staff => <div key={staff.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{staff.staff_name}</span><span>{formatGameDateShort(staff.contract_expires_at)}</span></div>)}
+                </Card>
+              </div>
+
               <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <CommandSummaryCard
                   title={t('tabs.strategy')}
