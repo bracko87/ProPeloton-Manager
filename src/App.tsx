@@ -113,6 +113,7 @@ import InboxPage from './pages/Inbox'
 import MyProfilePage from './pages/MyProfile'
 import CustomizeTeamPage from './pages/CustomizeTeam'
 import ForumPage from './pages/Forum'
+import BlogPage from './pages/Blog'
 import PreferencesPage from './pages/Preferences'
 import HelpPage from './pages/Help'
 import ContactUsPage from './pages/ContactUs'
@@ -873,6 +874,8 @@ export default function App(): JSX.Element {
               path="forum"
               element={<ForumPage />}
             />
+
+            <Route path="blog" element={<BlogPage />} />
 
             <Route
               path="preferences"
