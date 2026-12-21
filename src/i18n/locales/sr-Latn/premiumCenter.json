@@ -487,5 +487,15 @@
     "nationalCoach": "Selektor reprezentacije",
     "member": "Član saveza",
     "noAssociation": "Nema saveza"
+  },
+  "briefing": {
+    "title": "Dnevni izveštaj ekipe",
+    "recentRaces": "Nedavne trke ekipe",
+    "races": "Trke",
+    "stages": "Etape",
+    "points": "Međunarodni bodovi",
+    "wins": "Pobede",
+    "podiums": "Podijumi",
+    "jerseys": "Majice"
   }
 }
