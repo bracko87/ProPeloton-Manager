@@ -53,6 +53,12 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
      setDraft(null)
    }catch(e){setError((e as Error).message||'Unable to save task')}finally{setBusy(false)}
  }
+ async function copyTask(t:Task){
+   try{
+     await navigator.clipboard.writeText(['ProPeloton Manager development task','Roadmap task ID: '+t.id,'Title: '+t.title,'Stage: '+t.stage,'Priority: '+t.priority,'Description: '+t.description,'Please help implement this task. Do not deploy without approval.'].join('\n'))
+     window.alert('Task copied. Paste it into a new ChatGPT conversation.')
+   }catch{setError('Clipboard unavailable. Please copy the task description manually.')}
+ }
  const visible=tasks.filter(t=>(admin||t.published)&& (t.title+' '+t.description).toLowerCase().includes(search.toLowerCase()))
  return <section className="space-y-4 text-slate-900">
  <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">Development Roadmap</h1>{admin&&<button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ New task</button>}</header>
@@ -62,7 +68,7 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  {loading?<p>Loading roadmap…</p>:<div className="flex gap-3 overflow-x-auto pb-4 snap-x">
  {stages.map((stage,i)=><section key={stage} className="snap-start shrink-0 rounded-lg bg-slate-100 p-3 space-y-3" style={{width:'calc((100% - 48px) / 5)',minWidth:190}}>
  <h2 className="text-sm font-semibold">{names[i]} <span className="text-slate-500">{visible.filter(t=>t.stage===stage).length}</span></h2>
- {visible.filter(t=>t.stage===stage).sort((a,b)=>a.position-b.position).map(t=><article key={t.id} className="rounded-lg border border-slate-200 bg-white p-3 space-y-2"><h3 className="text-sm font-semibold">{t.title}</h3><p className="text-xs text-slate-500">{t.priority}{admin&&!t.published?' · Private':''}</p><details className="text-sm"><summary>Details</summary><p className="whitespace-pre-wrap break-words">{t.description}</p>{t.labels.join(', ')}{t.due_at&&<p>{new Date(t.due_at).toLocaleDateString()}</p>}</details>{admin&&<button className={control} onClick={()=>setDraft({...t})}>Edit / move</button>}</article>)}
+ {visible.filter(t=>t.stage===stage).sort((a,b)=>a.position-b.position).map(t=><article key={t.id} className="rounded-lg border border-slate-200 bg-white p-3 space-y-2"><h3 className="text-sm font-semibold">{t.title}</h3><p className="text-xs text-slate-500">{t.priority}{admin&&!t.published?' · Private':''}</p><details className="text-sm"><summary>Details</summary><p className="whitespace-pre-wrap break-words">{t.description}</p>{t.labels.join(', ')}{t.due_at&&<p>{new Date(t.due_at).toLocaleDateString()}</p>}</details>{admin&&<div className="flex flex-wrap gap-2"><button className={control} onClick={()=>setDraft({...t})}>Edit / move</button><button className={control} onClick={()=>void copyTask(t)}>Copy for ChatGPT</button></div>}</article>)}
  {admin&&<button className="text-sm text-slate-600" onClick={()=>setDraft(blank(stage))}>+ Add task</button>}
  </section>)}</div>}
  {draft&&admin&&<form className="rounded-lg border bg-white p-4 space-y-3" onSubmit={e=>{e.preventDefault();void save()}}>
@@ -71,6 +77,8 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  <label className="block text-sm">Public description<textarea className={control+' block w-full'} value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label>
  <label className="block text-sm">Stage <select className={control} value={draft.stage} onChange={e=>setDraft({...draft,stage:e.target.value as Task['stage']})}>{stages.map((s,i)=><option key={s} value={s}>{names[i]}</option>)}</select></label>
  <label className="block text-sm">Priority <select className={control} value={draft.priority} onChange={e=>setDraft({...draft,priority:e.target.value})}>{['low','normal','high','urgent'].map(p=><option key={p}>{p}</option>)}</select></label>
+ <label className="block text-sm">Labels (comma separated)<input key={draft.id} className={control+' block w-full'} defaultValue={draft.labels.join(', ')} onChange={e=>setDraft({...draft,labels:e.target.value.split(',').map(x=>x.trim()).filter(Boolean)})}/></label>
+ <label className="block text-sm">Due date <input type="date" className={control} value={draft.due_at?.slice(0,10)??''} onChange={e=>setDraft({...draft,due_at:e.target.value?e.target.value+'T00:00:00Z':null})}/></label>
  <label className="block text-sm">Order <input type="number" className={control} value={draft.position} onChange={e=>setDraft({...draft,position:Number(e.target.value)})}/></label>
  <label className="block text-sm"><input type="checkbox" checked={draft.published} onChange={e=>setDraft({...draft,published:e.target.checked})}/> Publish to players</label>
  <div className="flex gap-2"><button disabled={busy} className="rounded bg-slate-800 px-4 py-2 text-white">Save</button><button type="button" disabled={busy} className={control} onClick={()=>setDraft(null)}>Cancel</button></div>
