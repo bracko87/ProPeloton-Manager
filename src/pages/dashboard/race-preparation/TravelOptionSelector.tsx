@@ -8,6 +8,9 @@ export type RaceTravelOption = {
   actual_departure_game_at: string | null;
   composition_lock_game_at: string | null;
   editable: boolean;
+  estimated_travel_fatigue?: number | null;
+  potential_extra_recovery_two?: number | null;
+  potential_extra_recovery_three?: number | null;
 };
 
 type Props = {
@@ -43,6 +46,11 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
           </label>
         ))}
       </fieldset>
+      {value.estimated_travel_fatigue != null && <div className="text-sm space-y-1">
+        <p>{t("travel.estimatedFatigue", "Estimated travel fatigue")}: +{value.estimated_travel_fatigue}</p>
+        <p>{t("travel.extraRecovery", "Potential additional recovery")}: {value.travel_days === 1 ? 0 : value.travel_days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0}</p>
+        <p className="text-slate-500">{t("travel.estimateNote", "Actual recovery depends on rider fatigue and activity. Existing travel costs are unchanged.")}</p>
+      </div>}
       <dl className="grid grid-cols-2 gap-2 text-sm">
         <dt>{t("travel.departure", "Planned departure")}</dt><dd>{format(value.departure_game_at)}</dd>
         <dt>{t("travel.lock", "Composition deadline")}</dt><dd>{format(value.composition_lock_game_at)}</dd>
