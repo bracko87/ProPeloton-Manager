@@ -176,6 +176,7 @@ const profileMenuItems: MenuItem[] = [
   { labelKey: 'blog', path: '/dashboard/blog' },
   { labelKey: 'preferences', path: '/dashboard/preferences' },
   { labelKey: 'help', path: '/dashboard/help' },
+  { labelKey: 'roadmap', path: '/dashboard/roadmap' },
   { labelKey: 'contactUs', path: '/dashboard/contact-us' },
   { labelKey: 'proPackages', path: '/dashboard/pro' },
   { labelKey: 'inviteFriends', path: '/dashboard/invite-friends' },
@@ -1325,7 +1326,7 @@ export default function Header({
                         }}
                         className="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
                       >
-                        {guestExit ? 'Leave Test Game' : t(item.labelKey)}
+                        {guestExit ? 'Leave Test Game' : t(item.labelKey, { defaultValue: item.labelKey === 'roadmap' ? 'Roadmap' : item.labelKey })}
                       </button>
                     )
                   }
