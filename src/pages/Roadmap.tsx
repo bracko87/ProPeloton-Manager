@@ -1,0 +1,79 @@
+import React, { useEffect, useState } from 'react'
+import { supabase } from '../lib/supabase'
+import { useAppAdmin } from '../hooks/useAppAdmin'
+import { useAuth } from '../context/AuthProvider'
+
+const stages = ['ideas','planned','development','testing','ready','deployment','completed','archived'] as const
+const names = ['Ideas','Planned','In development','Testing','Ready','Deployment','Completed','Archived']
+type Task = { id: string; title: string; description: string; stage: typeof stages[number]; position: number; priority: string; published: boolean; labels: string[]; due_at: string | null }
+const blank = (stage: Task['stage'] = 'ideas'): Task => ({id:'',title:'',description:'',stage,position:0,priority:'normal',published:false,labels:[],due_at:null})
+const control = 'rounded border border-slate-300 bg-white px-3 py-2 text-sm'
+export default function RoadmapPage({preview = false}: {preview?: boolean}) {
+ const {user} = useAuth()
+ const {isAdmin,loading:adminLoading} = useAppAdmin()
+ const admin = preview || (!adminLoading && isAdmin)
+ const [tasks,setTasks] = useState<Task[]>([])
+ const [draft,setDraft] = useState<Task|null>(null)
+ const [search,setSearch] = useState('')
+ const [error,setError] = useState('')
+ const [loading,setLoading] = useState(!preview)
+ const [busy,setBusy] = useState(false)
+ const [revision,setRevision] = useState(0)
+ useEffect(()=>{
+   setDraft(null)
+   if(preview) return
+   let active=true
+   setTasks([]);setLoading(true);setError('')
+   async function load(){
+     const rows: Task[]=[]
+     for(let offset=0;;offset+=500){
+       const {data,error}=await supabase.from('ppm_roadmap_tasks').select('*').order('position').order('id').range(offset,offset+499)
+       if(!active)return
+       if(error){setError(error.message);setLoading(false);return}
+       rows.push(...(data as Task[]))
+       if(data.length<500)break
+     }
+     setTasks(rows);setLoading(false)
+   }
+   void load().catch(()=>{if(active){setError('Unable to load roadmap');setLoading(false)}})
+   return ()=>{active=false}
+ },[user?.id,admin,preview,revision])
+ async function save(){
+   if(!admin||!draft||!draft.title.trim()||busy)return
+   setBusy(true);setError('')
+   const {id,...fields}=draft
+   const values={...fields,title:fields.title.trim()}
+   try{
+     if(preview){setTasks(old=>id?old.map(t=>t.id===id?{id,...values}:t):[...old,{id:crypto.randomUUID(),...values}])}
+     else {
+       const result=id?await supabase.from('ppm_roadmap_tasks').update(values).eq('id',id).select('id').single():await supabase.from('ppm_roadmap_tasks').insert(values).select('id').single()
+       if(result.error)throw result.error
+       setRevision(n=>n+1)
+     }
+     setDraft(null)
+   }catch(e){setError((e as Error).message||'Unable to save task')}finally{setBusy(false)}
+ }
+ const visible=tasks.filter(t=>(admin||t.published)&& (t.title+' '+t.description).toLowerCase().includes(search.toLowerCase()))
+ return <section className="space-y-4 text-slate-900">
+ <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">Development Roadmap</h1>{admin&&<button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ New task</button>}</header>
+ {preview&&<p className="text-sm text-amber-700">Local preview — changes are not saved to the database.</p>}
+ <input className={control} placeholder="Search tasks" aria-label="Search tasks" value={search} onChange={e=>setSearch(e.target.value)}/>
+ {error&&<p role="alert" className="text-sm text-red-700">{error} <button onClick={()=>setRevision(n=>n+1)}>Retry</button></p>}
+ {loading?<p>Loading roadmap…</p>:<div className="flex gap-3 overflow-x-auto pb-4 snap-x">
+ {stages.map((stage,i)=><section key={stage} className="snap-start shrink-0 rounded-lg bg-slate-100 p-3 space-y-3" style={{width:'calc((100% - 48px) / 5)',minWidth:190}}>
+ <h2 className="text-sm font-semibold">{names[i]} <span className="text-slate-500">{visible.filter(t=>t.stage===stage).length}</span></h2>
+ {visible.filter(t=>t.stage===stage).sort((a,b)=>a.position-b.position).map(t=><article key={t.id} className="rounded-lg border border-slate-200 bg-white p-3 space-y-2"><h3 className="text-sm font-semibold">{t.title}</h3><p className="text-xs text-slate-500">{t.priority}{admin&&!t.published?' · Private':''}</p><details className="text-sm"><summary>Details</summary><p className="whitespace-pre-wrap break-words">{t.description}</p>{t.labels.join(', ')}{t.due_at&&<p>{new Date(t.due_at).toLocaleDateString()}</p>}</details>{admin&&<button className={control} onClick={()=>setDraft({...t})}>Edit / move</button>}</article>)}
+ {admin&&<button className="text-sm text-slate-600" onClick={()=>setDraft(blank(stage))}>+ Add task</button>}
+ </section>)}</div>}
+ {draft&&admin&&<form className="rounded-lg border bg-white p-4 space-y-3" onSubmit={e=>{e.preventDefault();void save()}}>
+ <h2 className="font-semibold">{draft.id?'Edit task':'New task'}</h2>
+ <label className="block text-sm">Title<input required maxLength={300} className={control+' block w-full'} value={draft.title} onChange={e=>setDraft({...draft,title:e.target.value})}/></label>
+ <label className="block text-sm">Public description<textarea className={control+' block w-full'} value={draft.description} onChange={e=>setDraft({...draft,description:e.target.value})}/></label>
+ <label className="block text-sm">Stage <select className={control} value={draft.stage} onChange={e=>setDraft({...draft,stage:e.target.value as Task['stage']})}>{stages.map((s,i)=><option key={s} value={s}>{names[i]}</option>)}</select></label>
+ <label className="block text-sm">Priority <select className={control} value={draft.priority} onChange={e=>setDraft({...draft,priority:e.target.value})}>{['low','normal','high','urgent'].map(p=><option key={p}>{p}</option>)}</select></label>
+ <label className="block text-sm">Order <input type="number" className={control} value={draft.position} onChange={e=>setDraft({...draft,position:Number(e.target.value)})}/></label>
+ <label className="block text-sm"><input type="checkbox" checked={draft.published} onChange={e=>setDraft({...draft,published:e.target.checked})}/> Publish to players</label>
+ <div className="flex gap-2"><button disabled={busy} className="rounded bg-slate-800 px-4 py-2 text-white">Save</button><button type="button" disabled={busy} className={control} onClick={()=>setDraft(null)}>Cancel</button></div>
+ </form>}
+ </section>
+}
