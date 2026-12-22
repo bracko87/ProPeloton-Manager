@@ -1567,7 +1567,7 @@ export default function CalendarPage(): JSX.Element {
     resolvedDisplayedSeasonMonth,
   ])
 
-  const [travelCalendar, setTravelCalendar] = useState<{key:string; rows:{race_id:string;race_name:string;departure_game_at:string;composition_lock_game_at:string;actual_departure_game_at:string|null}[]}>({key:'',rows:[]})
+  const [travelCalendar, setTravelCalendar] = useState<{key:string; rows:{race_id:string;race_name:string;travel_days:2|3;departure_game_at:string;composition_lock_game_at:string;actual_departure_game_at:string|null}[]}>({key:'',rows:[]})
   const travelFrom = monthDays[0]?.canonicalDateString
   const travelTo = monthDays[monthDays.length-1]?.canonicalDateString
   const travelKey = [clubId,travelFrom,travelTo].join(':')
@@ -2278,6 +2278,12 @@ export default function CalendarPage(): JSX.Element {
                       ].filter(event => event.at?.slice(0,10) === day.canonicalDateString).map(event =>
                         <div key={plan.race_id+'-'+event.kind} className="rounded-md bg-blue-100 px-2 py-1 text-[11px] font-medium text-blue-800">{event.label}: {plan.race_name} · {event.at.slice(11,16)}</div>
                       ))}
+                      {travelRows.filter(plan => {
+                        const departure = (plan.actual_departure_game_at ?? plan.departure_game_at)?.slice(0,10)
+                        if (!departure || ![2,3].includes(plan.travel_days)) return false
+                        const elapsed = (Date.parse(day.canonicalDateString+'T00:00:00Z') - Date.parse(departure+'T00:00:00Z')) / 86400000
+                        return elapsed >= 1 && elapsed < plan.travel_days
+                      }).map(plan => <div key={plan.race_id+'-recovery'} className="rounded-md bg-blue-50 px-2 py-1 text-[11px] text-blue-800">{t('travel.recovery',{defaultValue:'Planned recovery'})}: {plan.race_name}</div>)}
                       {dayRaces.map(race => {
                         const stageWeatherCanceled = isCalendarRaceStageWeatherCanceled(
                           race,
