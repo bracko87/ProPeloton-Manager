@@ -1941,17 +1941,6 @@ function isCancelledRaceStatusForOverview(value?: string | null): boolean {
   );
 }
 
-function isSubmittedRacePreparationStatus(value?: string | null): boolean {
-  const normalized = (value ?? "").trim().toLowerCase();
-
-  return (
-    normalized === "submitted" ||
-    normalized === "finalised" ||
-    normalized === "finalized" ||
-    normalized === "locked"
-  );
-}
-
 function buildOverviewRaceFromRaceRow(
   race: Record<string, unknown>,
   squadLabel: string,
@@ -1978,7 +1967,7 @@ function buildOverviewRaceFromRaceRow(
 /**
  * loadOverviewTeamRaceHub
  * Loads race hub cards with strict timeline rules:
- * - Next Team Race = first accepted/submitted race whose race start date is after the current game date.
+ * - Next Team Race = first accepted race whose race start date is after the current game date.
  *   Current-day active races are not considered next.
  * - Last Team Race = latest finished full race whose race end date is before the current game date
  *   and where the first team or developing team has persisted results.
@@ -2065,15 +2054,9 @@ async function loadOverviewTeamRaceHub(
     if (raceIds.length === 0) return emptyHub;
 
     const [
-      { data: preparationData, error: preparationError },
       { data: raceData, error: raceError },
       { data: stageData, error: stageError },
     ] = await Promise.all([
-      supabase
-        .from("race_preparations")
-        .select("id, race_id, club_id, status, startlist_status")
-        .in("club_id", clubIds)
-        .in("race_id", raceIds),
       supabase
         .from("races")
         .select(
@@ -2085,13 +2068,6 @@ async function loadOverviewTeamRaceHub(
         .select("id, race_id, stage_number, stage_date")
         .in("race_id", raceIds),
     ]);
-
-    if (preparationError) {
-      console.warn(
-        "Could not load race preparations for overview race hub:",
-        preparationError.message,
-      );
-    }
 
     if (raceError) {
       console.warn(
@@ -2108,7 +2084,6 @@ async function loadOverviewTeamRaceHub(
       );
     }
 
-    const preparations = asArray<Record<string, unknown>>(preparationData);
     const races = asArray<Record<string, unknown>>(raceData);
     const stages = asArray<Record<string, unknown>>(stageData);
 
@@ -2127,33 +2102,8 @@ async function loadOverviewTeamRaceHub(
       stagesByRaceId.set(raceId, existing);
     }
 
-    const preparationByClubRace = new Map(
-      preparations.map((preparation) => [
-        `${asString(preparation.club_id, "")}:${asString(preparation.race_id, "")}`,
-        preparation,
-      ]),
-    );
-
-    const submittedEntries = entries.filter((entry) => {
-      const prep = preparationByClubRace.get(
-        `${asString(entry.club_id, "")}:${asString(entry.race_id, "")}`,
-      );
-
-      return Boolean(
-        prep &&
-          (isSubmittedRacePreparationStatus(asString(prep.status, "")) ||
-            isSubmittedRacePreparationStatus(
-              asString(prep.startlist_status, ""),
-            )),
-      );
-    });
-
-    /*
-     * Next Team Race rule:
-     * Keep showing the next submitted team race until the race start date arrives.
-     * Do not hide it early just because race.status changed to active/running.
-     */
-    const nextEntries = submittedEntries
+    /* Next Team Race is based on accepted participation, not preparation. */
+    const nextEntries = entries
       .map((entry) => {
         const race = raceById.get(asString(entry.race_id, ""));
         const clubId = asString(entry.club_id, "");
@@ -7219,7 +7169,7 @@ function LastTeamRaceCard({
 
 /**
  * NextTeamRaceCard
- * Shows the next submitted race plan and selected riders.
+ * Shows the next accepted team race.
  */
 function NextTeamRaceCard({
   race,
