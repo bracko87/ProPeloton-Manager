@@ -34,7 +34,7 @@ begin
  if c is distinct from '{"step8Substage":"finalize","step8FrameCursor":0,"other":42,"replayTimeline":{"checkpoints":[{"id":0,"rider":true,"team":true},{"id":1,"rider":true,"team":true}]}}'::jsonb then raise exception 'Final checkpoint mismatch: %',c; end if;
  raise notice 'PASS actual frame RPC, lease and cursor guards, rider/team transitions and checkpoint equivalence';
 end $$;
-do $
+do $$
 declare s uuid:='00000000-0000-0000-0000-000000000011'; r uuid:='00000000-0000-0000-0000-000000000012'; l uuid:='00000000-0000-0000-0000-000000000013'; frames jsonb; batch jsonb; c jsonb; started timestamptz; result jsonb;
 begin
  select jsonb_agg(jsonb_build_object('id',f,'riderStates',(select jsonb_agg(jsonb_build_object('riderId',i,'energy',90,'payload',repeat(md5(f::text||':'||i::text),20))) from generate_series(1,108) i)) order by f) into frames from generate_series(1,74) f;
