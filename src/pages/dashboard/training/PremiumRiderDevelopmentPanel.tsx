@@ -31,6 +31,7 @@ type RiderDevelopment = {
   overall_delta_8w: number
   weeks_recorded: number
   /** Real progress stored in the bank, not yet converted into attributes. */
+  closest_skill?: { attribute_code: string; progress_points: number }
   pending_progress?: number
   ready_attribute_points?: number
   ui_state?: string | null
@@ -134,9 +135,11 @@ export default function PremiumRiderDevelopmentPanel({
         const [
           { data: history, error: historyError },
           { data: pending, error: pendingError },
+          { data: bank, error: bankError },
         ] = await Promise.all([
           supabase.rpc('premium_get_rider_skill_history_v1', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_pending_progress_v1', { p_club_id: clubId }),
+          supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId }),
         ])
         if (!active) return
         if (historyError) {
@@ -160,6 +163,11 @@ export default function PremiumRiderDevelopmentPanel({
           if (pendingError) {
             console.warn('Earned rider progress bank is unavailable:', pendingError.message)
           }
+          const closest = new Map<string, { attribute_code: string; progress_points: number }>()
+          if (!bankError) for (const entry of (bank ?? []) as Array<{ rider_id: string; attribute_code: string; progress_points: number }>) {
+            const previous = closest.get(entry.rider_id)
+            if (!previous || Number(entry.progress_points) > Number(previous.progress_points)) closest.set(entry.rider_id, entry)
+          }
           setRows(sourceRows.map(row => {
             const recorded = byRider.get(row.rider_id)
             const pendingValues = pendingByRider.get(row.rider_id)
@@ -167,7 +175,7 @@ export default function PremiumRiderDevelopmentPanel({
               ...row,
               pending_progress: pendingError ? undefined : Number(pendingValues?.pending_progress ?? 0),
               ready_attribute_points: pendingError ? undefined : Number(pendingValues?.ready_attribute_points ?? 0),
-              ...row,
+              closest_skill: closest.get(row.rider_id),
               development_8w: Number(recorded?.development_8w ?? 0),
               weeks_recorded: Number(recorded?.weeks_recorded ?? 0),
               // The source snapshots contain skill values, not historical
@@ -658,6 +666,7 @@ export default function PremiumRiderDevelopmentPanel({
                     <th className="px-4 py-3">{t('development.role')}</th>
                     <th className="px-4 py-3">{t('development.overall')}</th>
                     <th className="px-4 py-3">{t('development.potential')}</th>
+                    <th className="px-4 py-3">Closest skill upgrade</th>
                     <th className="px-4 py-3">{t('development.eightWeekDevelopment')}</th>
                     <th className="px-4 py-3">{t('development.overallChange')}</th>
                     <th className="px-4 py-3">{t('development.latestWeek')}</th>
@@ -685,6 +694,7 @@ export default function PremiumRiderDevelopmentPanel({
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.role)}</td>
                           <td className="px-4 py-3 text-slate-900">{rider.overall ?? '—'}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.potential ?? '—'}</td>
+                          <td className="px-4 py-3 min-w-[140px]">{rider.closest_skill ? <><div className="flex justify-between gap-2 text-xs"><span>{humanize(rider.closest_skill.attribute_code)}</span><span>{formatNumber(Number(rider.closest_skill.progress_points)*100)}%</span></div><div className="mt-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div className={Number(rider.closest_skill.progress_points)<0 ? "h-full bg-rose-500" : "h-full bg-emerald-500"} style={{width: Math.min(100,Math.abs(Number(rider.closest_skill.progress_points)*100))+"%"}} /></div></> : "—"}</td>
                           <td className="px-4 py-3 font-medium text-slate-900">{formatDelta(rider.development_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.overall_delta_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.latest_net_change)}</td>
