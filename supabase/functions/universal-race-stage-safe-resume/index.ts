@@ -537,6 +537,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     const decrypted=await openpgp.decrypt({
       message,passwords:[`safe_checkpoint:${stageId}`],format:"utf8",
     });
+    if (!decrypted || !("data" in decrypted)) throw new Error("Missing decrypted checkpoint data");
     checkpointText=String(decrypted.data);
     console.log(JSON.stringify({event:"safe_claim_decode",phase:"after_decrypt",stageId,step,bytes:checkpointText.length}));
   }
