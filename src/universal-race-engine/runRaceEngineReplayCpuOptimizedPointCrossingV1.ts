@@ -34523,6 +34523,11 @@ export function resolveUniversalPhase10Incidents({
       null,
     )
 
+  // Preserve first-match semantics while avoiding a full classification scan per rider per frame.
+  const phase10OfficialByRiderId = new Map<string, UniversalOfficialFinishRow>()
+  for (const row of classification) {
+    if (!phase10OfficialByRiderId.has(row.riderId)) phase10OfficialByRiderId.set(row.riderId, row)
+  }
   const replayCheckpoints = phase10SourceReplayTimeline.checkpoints.map(
     (checkpoint, checkpointIndex): UniversalReplayCheckpoint => {
       const occurred = incidents.filter(
@@ -34544,7 +34549,7 @@ export function resolveUniversalPhase10Incidents({
       }))
       let gaps = checkpoint.gaps.map((gap) => ({ ...gap }))
       const riderStates = checkpoint.riderStates.map((state): UniversalReplayRiderState => {
-        const official = classification.find((row) => row.riderId === state.riderId)
+        const official = phase10OfficialByRiderId.get(state.riderId)
         const dnfIncident = dnfIncidentByRiderId.get(state.riderId)
         const dnfReached = Boolean(
           dnfIncident &&
