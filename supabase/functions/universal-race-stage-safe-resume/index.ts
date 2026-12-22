@@ -1473,7 +1473,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       if(saved.status!=="saved_chunk")throw new Error(`Output chunk ${outputChunkIndex} rejected: ${JSON.stringify(saved)}`);
       outputChunkIndex++;
     };
-    for await(const piece of serializedPieces(output)){
+    for(const piece of serializedPieces(output)){
       if(piece.length>650_000){
         if(outputBuffer){await uploadOutputChunk(outputBuffer);outputBuffer="";}
         for(let offset=0;offset<piece.length;){
@@ -1517,38 +1517,33 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   const nextStep=step===8&&next.step8Substage!==undefined?8:step===9&&Number(next.step9ReplayCursor??0)>0?9:step+1;
   // Large replay checkpoints must be serialized incrementally; JSON.stringify
   // of the entire object duplicates tens of MB in the isolate heap.
-  async function* serializedPieces(value:any):AsyncGenerator<string>{
+  function* serializedPieces(value:any):Generator<string>{
+    if(value===null||typeof value!=="object"){
+      yield JSON.stringify(value) ?? "null";
+      return;
+    }
+    if(typeof value.toJSON==="function"){
+      yield JSON.stringify(value);
+      return;
+    }
+    if(Array.isArray(value)){
+      yield "[";
+      for(let i=0;i<value.length;i++){
+        if(i)yield ",";
+        yield* serializedPieces(value[i]);
+      }
+      yield "]";
+      return;
+    }
     yield "{";
-    let firstKey=true;
-    for(const [key,field] of Object.entries(value)){
-      if(field===undefined)continue;
-      if(!firstKey)yield ",";
-      firstKey=false;
+    let first=true;
+    for(const key of Object.keys(value)){
+      const field=value[key];
+      if(field===undefined||typeof field==="function"||typeof field==="symbol")continue;
+      if(!first)yield ",";
+      first=false;
       yield JSON.stringify(key)+":";
-      if(key==="universalResult"&&field&&typeof field==="object"){
-        yield* serializedPieces(field);
-      }else if(key==="replayTimeline"&&field&&typeof field==="object"&&
-         Array.isArray((field as any).checkpoints)){
-        yield "{";
-        let firstTimeline=true;
-        for(const [tkey,tvalue] of Object.entries(field as any)){
-          if(tvalue===undefined)continue;
-          if(!firstTimeline)yield ",";
-          firstTimeline=false;
-          yield JSON.stringify(tkey)+":";
-          if(tkey==="checkpoints"){
-            yield "[";
-            let firstCheckpoint=true;
-            for(const frame of tvalue as any[]){
-              if(!firstCheckpoint)yield ",";
-              firstCheckpoint=false;
-              yield JSON.stringify(frame);
-            }
-            yield "]";
-          }else yield JSON.stringify(tvalue);
-        }
-        yield "}";
-      }else yield JSON.stringify(field);
+      yield* serializedPieces(field);
     }
     yield "}";
   }
@@ -1564,7 +1559,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       if(result.status!=="saved_chunk")throw new Error(`Checkpoint chunk ${chunkIndex} failed: ${JSON.stringify(result)}`);
       chunkIndex++;
     };
-    for await(const piece of serializedPieces(next)){
+    for(const piece of serializedPieces(next)){
       if(piece.length>650_000){
         if(buffer){await sendChunk(buffer);buffer="";}
         for(let offset=0;offset<piece.length;){
