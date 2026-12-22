@@ -91,6 +91,8 @@ const esbuildOpts = {
   define: {
     __PPM_PUBLIC_PRODUCTION__: String(isProd),
     'import.meta.env': JSON.stringify({
+      VITE_SUPABASE_URL: !isProd ? process.env.VITE_SUPABASE_URL?.trim() || '' : '',
+      VITE_SUPABASE_ANON_KEY: !isProd ? process.env.VITE_SUPABASE_ANON_KEY?.trim() || '' : '',
       VITE_SATURN_TEST_ACCOUNTS_ENABLED: process.env.VITE_SATURN_TEST_ACCOUNTS_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_PUBLIC_SIGNUP_ENABLED: process.env.VITE_SATURN_PUBLIC_SIGNUP_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_TURNSTILE_SITE_KEY: process.env.VITE_SATURN_TURNSTILE_SITE_KEY?.trim() || '',
