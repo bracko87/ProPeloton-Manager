@@ -6,6 +6,13 @@ do $$ begin
 end $$;
 -- Seed reference data inside the rollback-only fixture.
 insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
+-- Synthetic starter catalogue; normal club provisioning remains enabled.
+insert into public.sponsor_companies(name,sponsor_kind,country_code,is_test)
+select n,'technical','DE',true from unnest(array['Cannondalea','Fulcram','Spacialized','Campagnola','Skott']) n;
+insert into public.equipment_catalog(item_key,display_name,equipment_kind,equipment_category,brand_company_id)
+select 'travel_fixture_'||v.category,v.model,'durable',v.category,s.id
+from (values ('frame','Cannondalea','Meridian Core'),('wheelset','Fulcram','NeraCore F40'),('tires','Spacialized','BaseWay Road'),('groupset','Campagnola','Axiom Gearset 120'),('helmet','Skott','CityRace Comp'),('shoes','Spacialized','BaseLock Road')) v(category,brand,model)
+join public.sponsor_companies s on s.name=v.brand;
 insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path)
 values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam','fixtures/travel-test.png');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
