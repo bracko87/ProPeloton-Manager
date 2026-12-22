@@ -3237,6 +3237,40 @@ function getRiderActivitySecondaryText(activity: RiderRecentActivityDay): string
   return null
 }
 
+function RiderBankProgress({ clubId, riderId, premium, gameDate }: { clubId: string; riderId: string; premium: boolean; gameDate: unknown }) {
+  const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; rider_id?: string }[]>([])
+  const [status, setStatus] = useState('loading')
+  useEffect(() => {
+    let active = true
+    setStatus('loading')
+    setRows([])
+    const request = premium
+      ? supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId })
+      : supabase.rpc('get_rider_top_training_progress_v1', { p_club_id: clubId, p_rider_id: riderId })
+    void Promise.resolve(request).then(({ data, error }) => {
+      if (!active) return
+      if (error) { setStatus('error'); return }
+      setRows((Array.isArray(data) ? data : []).filter(row => !premium || row.rider_id === riderId))
+      setStatus('ready')
+    }).catch(() => { if (active) setStatus('error') })
+    return () => { active = false }
+  }, [clubId, riderId, premium, gameDate])
+  return <div className="rounded-xl border border-slate-200 bg-white p-5">
+    <div className="font-semibold text-slate-900">{premium ? 'Skill development progress' : 'Closest to next skill upgrade'}</div>
+    <div className="mt-1 text-xs text-slate-500">Accumulated progress · weekly settlement</div>
+    {status === 'loading' ? <div className="mt-3 text-sm text-slate-500">Loading…</div> : status === 'error' ? <div className="mt-3 text-sm text-rose-700">Progress unavailable</div> : rows.length === 0 ? <div className="mt-3 text-sm text-slate-500">No eligible skills</div> : <div className="mt-4 space-y-3">
+      {rows.map(row => {
+        const value = Number(row.progress_points)
+        const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : 0
+        return <div key={row.attribute_code}>
+          <div className="flex justify-between gap-2 text-sm"><span>{formatTrainingFocusLabel(row.attribute_code)}</span><span className={percent < 0 ? 'text-rose-700' : 'text-slate-700'}>{percent}%</span></div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{ width: Math.min(100, Math.abs(percent)) + '%' }} /></div>
+        </div>
+      })}
+    </div>}
+  </div>
+}
+
 function RiderRecentActivityList({ activities }: { activities: RiderRecentActivityDay[] }) {
   const rows = activities.slice(0, 5)
 
@@ -5889,6 +5923,7 @@ export default function RiderProfilePage({
                       {teamDefaultForFocusedRider ? <div className="mt-3 text-sm text-slate-600">{t('ownedTraining.teamDefault')}{' '}<span className="font-medium text-slate-800">{formatTrainingFocusLabel(teamDefaultForFocusedRider.focus_code)}</span>{' · '}<span className="font-medium text-slate-800">{formatTrainingIntensityLabel(teamDefaultForFocusedRider.intensity)}</span>{' · '}{teamDefaultForFocusedRider.auto_when_free ? t('ownedTraining.autoWhenFree') : t('ownedTraining.manualOnly')}</div> : null}
                     </div>
 
+                    <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} premium={false} gameDate={gameDate} />
                     <div className="grid min-w-0 items-start gap-5">
                       <div className="self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
@@ -5952,6 +5987,7 @@ export default function RiderProfilePage({
                       </Link>
                     </div>
                   </SectionCard>
+                  {focusedTrainingRider?.club_id && <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={selectedRider.id} premium={true} gameDate={gameDate} />}
                   <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} skillProgressHistory={skillProgressHistory} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
                 </>
               )}
