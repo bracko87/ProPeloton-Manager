@@ -449,6 +449,8 @@ export default function App(): JSX.Element {
             element={<ReferralCapturePage />}
           />
 
+          {/* Local-only roadmap preview; never enabled on deployed hosts. */}
+          {['localhost','127.0.0.1'].includes(window.location.hostname) && <Route path="/roadmap-preview" element={<main className="mx-auto max-w-screen-2xl p-6"><RoadmapPage preview /></main>} />}
           {/* Public information pages */}
           <Route
             path="/about"
