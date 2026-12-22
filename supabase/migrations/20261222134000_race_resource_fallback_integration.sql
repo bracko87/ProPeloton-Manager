@@ -34,7 +34,7 @@ begin
   end if;
 
 $body$;
-  v_anchor := '  select sr.stage_id,'||chr(10)||'         sr.id as simulation_run_id,'||chr(10)||'         coalesce(nullif(sr.result_summary_json->>''survival_phase'',''''),'''') as survival_phase,';
+  v_anchor := '  select sr.stage_id,'||chr(10)||'         sr.id as simulation_run_id,'||chr(10)||'         coalesce(sr.result_summary_json->>''survival_phase'','''') as survival_phase,';
   if position(v_anchor in v_source)=0 then raise exception 'Recovery insertion anchor missing'; end if;
   execute replace(v_source,v_anchor,v_insert||v_anchor);
 end;
