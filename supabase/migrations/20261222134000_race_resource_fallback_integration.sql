@@ -34,8 +34,20 @@ begin
   end if;
 
 $body$;
-  v_anchor := '  select sr.stage_id,'||chr(10)||'         sr.id as simulation_run_id,'||chr(10)||'         coalesce(sr.result_summary_json->>''survival_phase'','''') as survival_phase,';
-  if position(v_anchor in v_source)=0 then raise exception 'Recovery insertion anchor missing'; end if;
-  execute replace(v_source,v_anchor,v_insert||v_anchor);
+  -- Locate the second SELECT by its stable target variable, independent of line endings.
+  v_anchor := '  select sr.stage_id,';
+  if (length(v_source)-length(replace(v_source,v_anchor,'')))/length(v_anchor) <> 2 then
+    raise exception 'Expected exactly two controller queries';
+  end if;
+  declare v_first integer; v_second integer;
+  begin
+    v_first := strpos(v_source,v_anchor);
+    v_second := v_first + strpos(substr(v_source,v_first+1),v_anchor);
+    if strpos(substr(v_source,1,v_second-1),'single_active_calculation_guard')=0
+       or strpos(substr(v_source,v_second),'into v_recovery_pending')=0 then
+      raise exception 'Unexpected controller query order';
+    end if;
+    execute overlay(v_source placing v_insert from v_second for 0);
+  end;
 end;
 $migration$;
