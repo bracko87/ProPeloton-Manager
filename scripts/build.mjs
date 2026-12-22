@@ -8,6 +8,7 @@ import tailwindcss from 'tailwindcss'
 const args = process.argv.slice(2)
 const isProd = args[0] === '--production'
 const offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
+const blogPreview = !isProd && process.env.PPM_BLOG_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [
   'about',
   'how-to-play',
@@ -42,7 +43,7 @@ const cacheBustedIndexPlugin = {
   name: 'cache-busted-index',
   setup(build) {
     build.onEnd(async (result) => {
-      if (result.errors.length > 0) return
+      if (result.errors.length > 0 || blogPreview) return
 
       const indexPath = 'dist/index.html'
       const buildVersion = String(Date.now())
@@ -74,7 +75,7 @@ await rimraf('dist')
  */
 const esbuildOpts = {
   color: true,
-  entryPoints: offlineTutorialPreview
+  entryPoints: blogPreview ? { 'blog-preview': 'src/blogPreview.tsx' } : offlineTutorialPreview
     ? { 'offline-tutorial-preview': 'src/offlineTutorialPreview.tsx' }
     : ['src/main.tsx', 'index.html'],
   outdir: 'dist',
@@ -126,7 +127,8 @@ if (isProd) {
 } else {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
-  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
+  if (blogPreview) await cp('blog-preview.html', 'dist/blog-preview.html', { force: true })
+  else if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
   else await publishPublicSite()
   // A separate localhost port makes simultaneous worktree previews unambiguous.
   const requestedPort = process.env.PPM_DEV_PORT?.trim()
@@ -135,7 +137,7 @@ if (isProd) {
     await ctx.dispose()
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
-  const serveOptions = offlineTutorialPreview
+  const serveOptions = (offlineTutorialPreview || blogPreview)
     ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: 'dist' }
     : (devPort === undefined ? {} : { port: devPort })
   const { hosts, port } = await ctx.serve(serveOptions)
