@@ -47,5 +47,5 @@ begin
  raise notice 'Large fixture: checkpoint_bytes=%, batch_bytes=%, rpc_ms=%',octet_length(c::text),octet_length(batch::text),extract(epoch from clock_timestamp()-started)*1000;
  select checkpoint_text::jsonb into c from public.race_stage_safe_calculation_v1 where stage_id=s;
  if (c->>'step8FrameCursor')::integer is distinct from 16 or c#>'{replayTimeline,checkpoints,16}' is distinct from frames->16 then raise exception 'Large fixture cursor or untouched frame mismatch'; end if;
-end $;
+end $$;
 rollback;
