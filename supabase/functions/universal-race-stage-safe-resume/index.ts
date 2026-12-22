@@ -535,7 +535,8 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     const decrypted=await openpgp.decrypt({
       message,passwords:[`safe_checkpoint:${stageId}`],format:"utf8",
     });
-    checkpointText=String(decrypted.data);
+    if (!("data" in decrypted) || typeof decrypted.data !== "string") throw new Error("Invalid decrypted checkpoint");
+    checkpointText=decrypted.data;
     console.log(JSON.stringify({event:"safe_claim_decode",phase:"after_decrypt",stageId,step,bytes:checkpointText.length}));
   }
   let checkpoint: JsonObject;
@@ -1601,47 +1602,18 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   return {status:"step_completed",stage_id:stageId,simulation_run_id:runId,step,next_step:nextStep,elapsed_ms:performance.now()-started};
 }
 
-Deno.serve(async (request: Request) => {
-  if (request.method === "OPTIONS") return new Response(null,{status:204});
-  const supabase=createClient(env("SUPABASE_URL"),env("SUPABASE_SERVICE_ROLE_KEY"),{
-    auth:{autoRefreshToken:false,persistSession:false},
-  });
-  if(!(await authorized(supabase,request))) return jsonResponse({status:"forbidden",contract:CONTRACT},403);
-
-  const task=(async()=>{
-    const claim=object(await rpc(supabase,"universal_race_stage_claim_safe_step_v2",{p_worker_id:"supabase_edge_safe_mode_v1"}));
-    if(claim.status!=="claimed"){
-      console.log(JSON.stringify({status:"idle",contract:CONTRACT}));
-      return;
-    }
-    try{
-      const result=await executeStep(supabase,claim);
-      console.log(JSON.stringify({...result,contract:CONTRACT}));
-      if(result.status==="step_completed") await triggerNext(request);
-    }catch(error){
-      const serialized=errorPayload(error);
-      console.error(JSON.stringify({
-        status:"safe_step_failed",
-        contract:CONTRACT,
-        error:serialized,
-        claim:{
-          stage_id:claim.stage_id,
-          simulation_run_id:claim.simulation_run_id,
-          step:claim.step,
-          step_attempt_count:claim.step_attempt_count,
-          total_attempt_count:claim.total_attempt_count,
-        },
-      }));
-      try{
-        await rpc(supabase,"universal_race_stage_fail_safe_step_v1",{
-          p_stage_id:text(claim.stage_id),
-          p_simulation_run_id:text(claim.simulation_run_id),
-          p_lease_token:text(claim.lease_token),
-          p_error:text(serialized.message)||"Safe-mode step failed",
-        });
-      }catch{}
-    }
-  })();
-  EdgeRuntime.waitUntil(task);
-  return jsonResponse({status:"accepted",contract:CONTRACT,background_execution:true},202);
-});
+// Local supervised runner: no generic claim and no Edge server.
+const stageId="47a88ace-0444-4060-b00d-2610b5fe6329";
+const runId="5cd13385-c803-4570-b729-c8a0d20d6913";
+const supabase=createClient(env("SUPABASE_URL"),env("SUPABASE_SERVICE_ROLE_KEY"),{auth:{autoRefreshToken:false,persistSession:false}});
+if(Deno.args[0]!=="--execute-coastline") throw new Error("Explicit recovery argument required");
+const claim=object(await rpc(supabase,"universal_race_stage_claim_coastline_local_v1",{}));
+if(claim.status!=="claimed"||claim.stage_id!==stageId||claim.simulation_run_id!==runId) throw new Error("No matching supervised claim");
+try {
+ const result=await executeStep(supabase,claim);
+ console.log(JSON.stringify(result));
+} catch(error) {
+ const serialized=errorPayload(error);
+ await rpc(supabase,"universal_race_stage_fail_safe_step_v1",{p_stage_id:stageId,p_simulation_run_id:runId,p_lease_token:text(claim.lease_token),p_error:text(serialized.message)||"Local recovery failed"});
+ throw error;
+}
