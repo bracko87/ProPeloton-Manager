@@ -10,11 +10,11 @@ insert into public.month_definitions(month_number,month_name,days_in_month) valu
 on conflict (month_number) do nothing;
 insert into public.game_state(id,season_number,month_number,day_number,hour_number,minute_number,is_paused)
 values (true,1,2,15,8,0,true);
-do $ begin
+do $$ begin
  if public.get_current_game_date_date() is distinct from date '2000-02-15' or public._get_current_game_clock_ts() is distinct from timestamp '2000-02-15 08:00' then
  raise exception 'Fixture game clock mismatch';
  end if;
-end $;
+end $$;
 insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
 -- Synthetic starter catalogue; normal club provisioning remains enabled.
 insert into public.sponsor_companies(name,sponsor_kind,country_code,is_test)
