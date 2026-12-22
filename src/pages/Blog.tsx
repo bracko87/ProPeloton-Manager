@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../context/AuthProvider'
 import { supabase } from '../lib/supabase'
-import { versionForUpdateCount, HISTORICAL_VERSION } from '../lib/releaseLedger'
+import { versionForUpdateCount } from '../lib/releaseLedger'
 
 export type Entry = { update_number: number; published_at: string; title: string; body: string; translations?: Record<string, { title: string; body: string }> }
 export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] } = {}): JSX.Element {
@@ -23,6 +23,9 @@ export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] 
     sr: ['Blog','Verzija','Učitavanje vesti…','Nije moguće učitati vesti.','Pokušaj ponovo','Još nema vesti.','Nije moguće sačuvati status čitanja.']
   }
   const [title, version, loading, failure, retryLabel, empty, readFailure] = labels[i18n.language.split('-')[0]] ?? labels.en
+  const [expanded, setExpanded] = useState<Record<number, boolean>>({})
+  const toggleLabels: Record<string, string[]> = {en:['Read full changelog','Show less'],de:['Alle Änderungen lesen','Weniger anzeigen'],fr:['Lire toutes les modifications','Afficher moins'],es:['Leer todos los cambios','Mostrar menos'],it:['Leggi tutte le modifiche','Mostra meno'],ru:['Все изменения','Свернуть'],hr:['Pročitaj sve promjene','Prikaži manje'],sr:['Pročitaj sve promene','Prikaži manje']}
+  const [more, less] = toggleLabels[i18n.language.split('-')[0]] ?? toggleLabels.en
   const date = new Intl.DateTimeFormat(i18n.language, { dateStyle: 'long', timeZone: 'UTC' })
   useEffect(() => {
     let alive = true
@@ -58,23 +61,33 @@ export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] 
     void mark()
     return () => { alive = false }
   }, [entries, status, user?.id, previewEntries])
-  return <section className="mx-auto max-w-5xl space-y-5">
-    <header className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-      <span className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-700">{version} {entries.length && entries[0].update_number >= 63 ? versionForUpdateCount(entries[0].update_number) : HISTORICAL_VERSION}</span>
+  return <section className="space-y-4">
+    <header className="flex items-center justify-between gap-3">
+      <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
     </header>
     {status === 'loading' && <p role="status">{loading}</p>}
     {(status === 'error' || readError) && <div role="alert" className="rounded border border-red-200 p-3 text-sm text-red-700">{status === 'error' ? failure : readFailure} <button className="underline" onClick={() => setRetry(n => n+1)}>{retryLabel}</button></div>}
     {status === 'ready' && !entries.length && <p>{empty}</p>}
-    {entries.map(entry => <article key={entry.update_number} className="rounded-xl border border-slate-200 border-l-4 border-l-slate-400 bg-white p-5 shadow-sm sm:p-6">
-      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
-        <span className="rounded-md bg-slate-100 px-3 py-1 font-bold text-slate-800">{version} {versionForUpdateCount(entry.update_number)}</span>
-        <time dateTime={entry.published_at}>{date.format(new Date(entry.published_at))}</time>
-      </div>
-      <h2 className="mt-4 text-lg font-bold text-slate-900">{entry.translations?.[i18n.language.split('-')[0]]?.title ?? entry.title}</h2>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
-        {(entry.translations?.[i18n.language.split('-')[0]]?.body ?? entry.body).split(/\r?\n/).map(line => line.replace(/^\s*[-•]\s*/, '').trim()).filter(Boolean).map((line, index) => <li key={index}>{line}</li>)}
-      </ul>
-    </article>)}
+    {entries.map(entry => {
+      const localized = entry.translations?.[i18n.language.split('-')[0]]
+      const lines = (localized?.body ?? entry.body).split(/\r?\n/).map(line => line.replace(/^\s*[-•]\s*/, '').trim()).filter(Boolean)
+      const open = !!expanded[entry.update_number]
+      return <article key={entry.update_number} className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+          <span className="font-semibold">{version} {versionForUpdateCount(entry.update_number)}</span>
+          <time dateTime={entry.published_at}>{date.format(new Date(entry.published_at))}</time>
+        </div>
+        <h2 className="mt-2 text-base font-semibold text-slate-900">{localized?.title ?? entry.title}</h2>
+        {!open && <p className="mt-2 text-sm text-slate-700">{lines[0]}</p>}
+        <div id={`blog-details-${entry.update_number}`} hidden={!open}>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+            {lines.map((line, index) => <li key={index}>{line}</li>)}
+          </ul>
+        </div>
+        <button type="button" aria-expanded={open} aria-controls={`blog-details-${entry.update_number}`} onClick={() => setExpanded(prev => ({...prev, [entry.update_number]: !open}))} className="mt-3 inline-flex items-center gap-2 rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-100">
+          {open ? less : more}<span aria-hidden="true">{open ? '▴' : '▾'}</span>
+        </button>
+      </article>
+    })}
   </section>
 }
