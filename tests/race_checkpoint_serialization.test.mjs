@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {performance} from 'node:perf_hooks';
+const source=readFileSync(new URL('../supabase/functions/universal-race-stage-safe-resume/index.ts',import.meta.url),'utf8');
+const start=source.indexOf('  function* serializedPieces(');
+const end=source.indexOf('\n  let save:JsonObject;',start);
+assert.ok(start>=0&&end>start);
+const fn=source.slice(start,end).replace('value:any):Generator<string>','value)');
+const serialize=new Function(fn+'\nreturn serializedPieces;')();
+const samples=[null,[],{},[undefined,NaN,null],{a:undefined,b:NaN,c:'😀',d:true}, {nested:[{a:1,b:'x'},null]}, {long:'😀'.repeat(5000)},Object.fromEntries(Array.from({length:70},(_,i)=>['k'+i,i]))];
+for(const value of samples) assert.equal([...serialize(value)].join(''),JSON.stringify(value));
+const replay={checkpoints:Array.from({length:74},(_,frame)=>({frame,riderStates:Array.from({length:108},(_,rider)=>({riderId:'rider-'+rider,teamId:'team-'+Math.floor(rider/6),status:'racing',distance:frame*2,condition:90,readinessScore:75,displayCode:'P',finishRank:null,officialTimeSeconds:null}))}))};
+const expected=JSON.stringify(replay);
+const t=performance.now();
+let actual='';
+for(const piece of serialize(replay)) actual+=piece;
+assert.equal(actual,expected);
+console.log('PASS checkpoint serialization equivalence; bytes='+Buffer.byteLength(actual)+'; elapsed_ms='+ (performance.now()-t).toFixed(2));
