@@ -1326,7 +1326,7 @@ export default function Header({
                         }}
                         className="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
                       >
-                        {guestExit ? 'Leave Test Game' : t(item.labelKey, { defaultValue: item.labelKey === 'roadmap' ? 'Roadmap' : item.labelKey })}
+                        {guestExit ? 'Leave Test Game' : item.labelKey === 'roadmap' ? 'Roadmap' : t(item.labelKey)}
                       </button>
                     )
                   }
@@ -1343,7 +1343,7 @@ export default function Header({
                       className="w-full px-4 py-2.5 text-left text-sm text-black hover:bg-gray-100"
                     >
                       <span className="inline-flex items-center">
-                        {isBlogItem ? t('blog', { defaultValue: 'Blog' }) : t(item.labelKey)}
+                        {isBlogItem ? t('blog', { defaultValue: 'Blog' }) : item.labelKey === 'roadmap' ? 'Roadmap' : t(item.labelKey)}
 
                         {itemUnread > 0 ? (
                           <span className="ml-2 inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white">
