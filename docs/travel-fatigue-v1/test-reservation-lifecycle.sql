@@ -13,6 +13,24 @@ insert into public.equipment_catalog(item_key,display_name,equipment_kind,equipm
 select 'travel_fixture_'||v.category,v.model,'durable',v.category,s.id
 from (values ('frame','Cannondalea','Meridian Core'),('wheelset','Fulcram','NeraCore F40'),('tires','Spacialized','BaseWay Road'),('groupset','Campagnola','Axiom Gearset 120'),('helmet','Skott','CityRace Comp'),('shoes','Spacialized','BaseLock Road')) v(category,brand,model)
 join public.sponsor_companies s on s.name=v.brand;
+-- Synthetic roster reference data, not production balancing values.
+insert into public.first_names_master(country_code,first_name)
+select 'DE',n from unnest(array['Paul','Max','Felix','Jonas','Lukas','Leon','Jan','Tim','Erik','David']) n;
+insert into public.last_names_master(country_code,last_name)
+select 'DE',n from unnest(array['Weber','Fischer','Wagner','Becker','Hoffmann','Schulz','Koch','Bauer','Richter','Wolf']) n;
+insert into public.team_tier_balance_profiles(tier_key,avg_overall_min,avg_overall_target,avg_overall_max,rider_min_overall,rider_max_overall,rare_cap_overall,normal_salary_min,normal_salary_max,leader_salary_min,leader_salary_max,squad_market_value_min,squad_market_value_max)
+select k,50,60,70,40,75,80,1000,2000,2000,4000,1000000,2000000 from unnest(array['worldteam','amateur','proteam','continental']) k;
+insert into public.starting_roster_role_profiles(slot_no,role_group_key,rider_role,role_label,skill_profile,is_leader,is_young_talent) values
+(1,'leader','Leader','Leader','leader',true,false),
+(2,'sprinter','Sprinter','Sprinter','sprinter',false,false),
+(3,'climber','Climber','Climber','climber',false,false),
+(4,'rouleur','All-rounder','Rouleur','rouleur',false,false),
+(5,'rouleur','All-rounder','Rouleur','rouleur',false,false),
+(6,'young_talent','All-rounder','Young talent','young_talent',false,true),
+(7,'domestique','Domestique','Domestique','domestique',false,false),
+(8,'domestique','Domestique','Domestique','domestique',false,false),
+(9,'domestique','Domestique','Domestique','domestique',false,false),
+(10,'breakaway','Breakaway','Breakaway','breakaway',false,false);
 insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path)
 values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam','fixtures/travel-test.png');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
