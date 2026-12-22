@@ -3242,7 +3242,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="hidden grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
+      <div className="hidden grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 xl:grid">
         <div>{rp('ownedActivity.date')}</div>
         <div>{rp('ownedActivity.activity')}</div>
         <div>{rp('ownedActivity.details')}</div>
@@ -3261,10 +3261,10 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
           return (
             <div
               key={`${activity.date ?? 'unknown'}-${activity.source}-${index}`}
-              className="grid gap-3 px-4 py-3 md:grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] md:items-center"
+              className="grid gap-3 px-4 py-3 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] xl:items-center"
             >
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.date')}
                 </div>
                 <div className="text-sm font-medium text-slate-800">
@@ -3273,7 +3273,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.activity')}
                 </div>
                 <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${badge.className}`}>
@@ -3282,21 +3282,21 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div className="min-w-0">
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.details')}
                 </div>
-                <div className="truncate text-sm font-semibold text-slate-900" title={mainText}>
+                <div className="break-words text-sm font-semibold text-slate-900" title={mainText}>
                   {mainText}
                 </div>
                 {secondaryText ? (
-                  <div className="mt-0.5 truncate text-xs text-slate-500" title={secondaryText}>
+                  <div className="mt-0.5 break-words text-xs text-slate-500" title={secondaryText}>
                     {secondaryText}
                   </div>
                 ) : null}
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.intensity')}
                 </div>
                 <div className="text-sm text-slate-700">
@@ -3311,7 +3311,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.development')}
                 </div>
                 <div className="text-sm font-medium text-slate-800">
@@ -5889,7 +5889,7 @@ export default function RiderProfilePage({
                       {teamDefaultForFocusedRider ? <div className="mt-3 text-sm text-slate-600">{t('ownedTraining.teamDefault')}{' '}<span className="font-medium text-slate-800">{formatTrainingFocusLabel(teamDefaultForFocusedRider.focus_code)}</span>{' · '}<span className="font-medium text-slate-800">{formatTrainingIntensityLabel(teamDefaultForFocusedRider.intensity)}</span>{' · '}{teamDefaultForFocusedRider.auto_when_free ? t('ownedTraining.autoWhenFree') : t('ownedTraining.manualOnly')}</div> : null}
                     </div>
 
-                    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                    <div className="grid min-w-0 items-start gap-5">
                       <div className="self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
                           <div className="flex items-start justify-between gap-4">
