@@ -30,7 +30,7 @@ export interface RoadScenarioPhysicalInputV1 {
     readonly teamId?: string
     readonly metadata?: Readonly<Record<string, unknown>>
     readonly riders?: readonly {
-      readonly commands?: Readonly<Record<string, unknown>>
+      readonly commands?: object
     }[]
   }[]
 }

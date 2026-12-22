@@ -8897,7 +8897,7 @@ function calculateBreakawayExposureEnergyCost(
     0,
     1,
   )
-  const windKmh = Math.max(0, input.weather.windKmh ?? 0)
+  const windKmh = Math.max(0, input.weather?.windKmh ?? 0)
   const windPressure = clamp((windKmh - 8) / 24, 0, 1)
   const smallGroupPressure = clamp((6 - Math.min(6, groupSize)) / 5, 0, 1)
   const terrainPressure =
@@ -21371,7 +21371,7 @@ export function reconcileReplayTimelineIntermediatePointsV1(
       (entry) => [entry.pointId, entry] as const,
     ),
   )
-  const eventByCheckpointId = new Map(
+  const eventByCheckpointId = new Map<string, UniversalIntermediatePointFinalizationSummary['replayEvents'][number]>(
     finalization.replayEvents.map(
       (event) => [
         `${event.eventId.split('|point-event|')[0]}|replay|point-${event.pointId}`,
@@ -35268,7 +35268,7 @@ export function resolveUniversalPhase10Incidents({
         activeCommands,
         incidents: replayIncidents,
         commentary: [
-          ...correctedBaseCommentary.map(entry => entry.eventType === "bridge_progress" && entry.physicalLineageId && entry.riderIds.length > 0 && !groups.some(g => g.physicalLineageId === entry.physicalLineageId && entry.riderIds.some(id => g.riderIds.includes(id))) ? {...entry,eventType:"race_status",title:"Race positions updated",description:"The riders continue in their current groups.",riderIds:[],teamIds:[],physicalLineageId:null,physicalSourceDisplayCode:null,physicalLaunchKm:null,physicalMergeTargetDisplayCode:null} : entry),
+          ...correctedBaseCommentary.map(entry => entry.eventType === "bridge_progress" && entry.physicalLineageId && entry.riderIds.length > 0 && !groups.some(g => g.physicalLineageId === entry.physicalLineageId && entry.riderIds.some(id => g.riderIds.includes(id))) ? {...entry,eventType:"race_status" as const,title:"Race positions updated",description:"The riders continue in their current groups.",riderIds:[],teamIds:[],physicalLineageId:null,physicalSourceDisplayCode:null,physicalLaunchKm:null,physicalMergeTargetDisplayCode:null} : entry),
           ...incidentCommentary,
           ...incidentRejoinCommentary,
           ...autonomousMergeCommentary,
