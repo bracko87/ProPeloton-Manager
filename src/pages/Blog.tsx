@@ -4,8 +4,8 @@ import { useAuth } from '../context/AuthProvider'
 import { supabase } from '../lib/supabase'
 import { versionForUpdateCount, HISTORICAL_VERSION } from '../lib/releaseLedger'
 
-type Entry = { update_number: number; published_at: string; title: string; body: string; translations?: Record<string, { title: string; body: string }> }
-export default function BlogPage(): JSX.Element {
+export type Entry = { update_number: number; published_at: string; title: string; body: string; translations?: Record<string, { title: string; body: string }> }
+export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] } = {}): JSX.Element {
   const { i18n } = useTranslation()
   const { user } = useAuth()
   const [entries, setEntries] = useState<Entry[]>([])
@@ -29,6 +29,7 @@ export default function BlogPage(): JSX.Element {
     setEntries([])
     setStatus('loading')
     setReadError(false)
+    if (previewEntries) { setEntries(previewEntries); setStatus('ready'); return }
     if (!user?.id) return
     async function load() {
       try {
@@ -42,9 +43,9 @@ export default function BlogPage(): JSX.Element {
     }
     void load()
     return () => { alive = false }
-  }, [user?.id, retry])
+  }, [user?.id, retry, previewEntries])
   useEffect(() => {
-    if (!user?.id || status !== 'ready' || !entries.length) return
+    if (previewEntries || !user?.id || status !== 'ready' || !entries.length) return
     let alive = true
     async function mark() {
       try {
@@ -56,7 +57,7 @@ export default function BlogPage(): JSX.Element {
     }
     void mark()
     return () => { alive = false }
-  }, [entries, status, user?.id])
+  }, [entries, status, user?.id, previewEntries])
   return <section className="space-y-4">
     <header className="flex items-center justify-between gap-3">
       <h1 className="text-xl font-semibold text-slate-900">{title}</h1>
