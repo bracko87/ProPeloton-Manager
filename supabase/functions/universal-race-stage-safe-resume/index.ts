@@ -869,6 +869,10 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       if(!Array.isArray(phase10Resolution.replayTimeline?.checkpoints)||!phase10Resolution.summary||!checkpoint.finishResolution){
         throw new Error("Step 8 continuation missing incident checkpoint");
       }
+    const frames=phase10Resolution.replayTimeline.checkpoints;
+    const cursor=Number(checkpoint.step8FrameCursor??0);
+    if(!Number.isSafeInteger(cursor)||cursor<0||cursor>frames.length) throw new Error("Invalid step 8 frame cursor");
+    const batchEnd=Math.min(frames.length,cursor+16);
     const replayRiderById=new Map(
       (Array.isArray(calculationInput?.riders)?calculationInput.riders:[])
         .map((rider:any)=>[String(rider?.riderId??""),rider] as const)
@@ -910,7 +914,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       activeCommandsByPhase.set(phaseNumber,bucket);
     });
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
-      for(const replayCheckpoint of phase10Resolution.replayTimeline.checkpoints){
+      for(const replayCheckpoint of frames.slice(cursor,batchEnd)){
         const checkpointKm=finite(replayCheckpoint?.raceProgress?.kmFromStart,0);
         const dnfRiderIds=new Set(
           (Array.isArray(phase10Resolution?.summary?.incidents)?phase10Resolution.summary.incidents:[])
@@ -947,14 +951,14 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         });
       }
     }
-        next={...checkpoint,step8Substage:"teams",replayTimeline:phase10Resolution.replayTimeline};
+        next={...checkpoint,step8Substage:batchEnd<frames.length?"riders":"teams",step8FrameCursor:batchEnd<frames.length?batchEnd:0,replayTimeline:phase10Resolution.replayTimeline};
       }else{
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
       const teamIds=(Array.isArray(calculationInput?.teams)?calculationInput.teams:[])
         .map((team:any)=>String(team?.teamId??""))
         .filter(Boolean);
-      let previousReplayCheckpoint:any=null;
-      for(const replayCheckpoint of phase10Resolution.replayTimeline.checkpoints){
+      let previousReplayCheckpoint:any=cursor>0?frames[cursor-1]:null;
+      for(const replayCheckpoint of frames.slice(cursor,batchEnd)){
         if(Array.isArray(replayCheckpoint?.riderStates)){
           const teamAggregates=new Map<string,any>();
           for(const teamId of teamIds)teamAggregates.set(teamId,{
@@ -1021,7 +1025,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         previousReplayCheckpoint=replayCheckpoint;
       }
     }
-        next={...checkpoint,step8Substage:"finalize",replayTimeline:phase10Resolution.replayTimeline};
+        next={...checkpoint,step8Substage:batchEnd<frames.length?"teams":"finalize",step8FrameCursor:batchEnd<frames.length?batchEnd:0,replayTimeline:phase10Resolution.replayTimeline};
       }
     }else if(substage==="finalize"){
       const phase10Resolution={summary:checkpoint.phase10Incidents as any,finishResolution:checkpoint.finishResolution as any,replayTimeline:checkpoint.replayTimeline as any};
@@ -1058,6 +1062,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     delete next.phase2RoadRaceResolution;
     delete next.phase3RoadRaceResolution;
       delete next.step8Substage;
+    delete next.step8FrameCursor;
     }else{
       throw new Error(`Unknown Step 8 substage ${String(substage)}`);
     }
