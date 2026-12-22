@@ -93,6 +93,7 @@ type MenuItem = {
  * Minimal shape needed for preference-filtered unread count.
  */
 type NotificationItem = {
+  user_notification_id: number
   source: string
   type_code: string
   preference_group: string | null
@@ -313,6 +314,8 @@ export default function Header({
   const permanentlyRegistered = usePermanentRegistration()
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
+  const unreadIdsRef = useRef<number[]>([])
+  const notificationRevisionRef = useRef(0)
   const [inboxUnreadCount, setInboxUnreadCount] = useState(0)
   const [blogUnreadCount, setBlogUnreadCount] = useState(0)
   const menuUnreadCount = inboxUnreadCount + blogUnreadCount
@@ -905,6 +908,7 @@ export default function Header({
    * Fetch unread notifications count via RPC.
    */
   const loadUnreadCount = useCallback(async () => {
+    const revision = ++notificationRevisionRef.current
     const { data, error } = await supabase.rpc(
       'get_my_notifications',
       {
@@ -926,6 +930,8 @@ export default function Header({
     const unread = ((data ?? []) as NotificationItem[]).filter(
       shouldDisplayNotification,
     )
+    if (revision !== notificationRevisionRef.current) return
+    unreadIdsRef.current = unread.map(item => Number(item.user_notification_id))
     setUnreadCount(unread.length)
   }, [shouldDisplayNotification])
 
@@ -1037,11 +1043,21 @@ export default function Header({
     }, 60000)
 
     const handleNotificationPreferencesUpdated = (): void => { void loadUnreadCount() }
+    const handleNotificationRead = (event: Event): void => {
+      const detail = (event as CustomEvent<{ ids?: number[]; all?: boolean }>).detail
+      if (!detail) return
+      notificationRevisionRef.current += 1
+      const ids = new Set((detail.ids ?? []).map(Number))
+      unreadIdsRef.current = detail.all ? [] : unreadIdsRef.current.filter(id => !ids.has(id))
+      setUnreadCount(unreadIdsRef.current.length)
+    }
+    window.addEventListener('notification-read-local', handleNotificationRead)
     window.addEventListener('notification-preferences-updated', handleNotificationPreferencesUpdated)
 
     return () => {
       window.clearInterval(intervalId)
       window.removeEventListener('notification-preferences-updated', handleNotificationPreferencesUpdated)
+      window.removeEventListener('notification-read-local', handleNotificationRead)
     }
   }, [loadUnreadCount, loadInboxUnreadCount])
 

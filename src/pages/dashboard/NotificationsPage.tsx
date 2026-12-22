@@ -1896,7 +1896,7 @@ export default function NotificationsPage(): JSX.Element {
           return [readItem, ...withoutDuplicate]
         })
 
-        setUnreadCount(prev => Math.max(0, prev - 1))
+        setUnreadCount(prev => Math.max(0, prev - 1)); window.dispatchEvent(new CustomEvent('notification-read-local', { detail: { ids: [item.user_notification_id] } }))
 
         // dismissMatchingOverviewAttentionForNotification dispatches a same-window
         // event that normally refreshes the whole notification list. For this
@@ -1993,7 +1993,7 @@ export default function NotificationsPage(): JSX.Element {
             prev.filter(n => n.user_notification_id !== item.user_notification_id)
           )
           setReadItems(prev => [readItem, ...prev])
-          setUnreadCount(prev => Math.max(0, prev - 1))
+          setUnreadCount(prev => Math.max(0, prev - 1)); window.dispatchEvent(new CustomEvent('notification-read-local', { detail: { ids: [item.user_notification_id] } }))
         }
       }
 
@@ -2027,13 +2027,15 @@ export default function NotificationsPage(): JSX.Element {
       const advisorUnreadItems = unreadItems.filter(item => item.status === 'unread')
 
       for (const item of advisorUnreadItems) {
-        const { error } = await supabase.rpc('mark_my_notification_read', {
+        const { data, error } = await supabase.rpc('mark_my_notification_read', {
           p_user_notification_id: item.user_notification_id,
         })
 
         if (error) {
           // eslint-disable-next-line no-console
           console.error('Failed to mark advisor notification as read:', error)
+        } else if (data === true) {
+          window.dispatchEvent(new CustomEvent('notification-read-local', { detail: { ids: [item.user_notification_id] } }))
         }
       }
     } else {
@@ -2047,6 +2049,7 @@ export default function NotificationsPage(): JSX.Element {
       }
     }
 
+    if (!advisorFilter) window.dispatchEvent(new CustomEvent('notification-read-local', { detail: { all: true } }))
     await Promise.all([
       loadUnreadCount(),
       loadNotifications('unread'),
