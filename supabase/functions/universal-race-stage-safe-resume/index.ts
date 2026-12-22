@@ -1526,6 +1526,20 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       yield JSON.stringify(value);
       return;
     }
+    // Native serialization of bounded replay leaves avoids a generator
+    // invocation for every scalar rider-state field. Large containers still
+    // stream recursively; never stringify the complete checkpoint here.
+    if(!Array.isArray(value)){
+      const keys=Object.keys(value);
+      if(keys.length<=64 && keys.every(key=>{
+        const field=value[key];
+        return field===null || typeof field==="number" || typeof field==="boolean" ||
+          field===undefined || (typeof field==="string" && field.length<=4096);
+      })){
+        yield JSON.stringify(value);
+        return;
+      }
+    }
     if(Array.isArray(value)){
       yield "[";
       for(let i=0;i<value.length;i++){
