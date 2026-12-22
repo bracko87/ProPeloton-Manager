@@ -12,7 +12,7 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const {user} = useAuth()
  const {isAdmin,loading:adminLoading} = useAppAdmin()
  const admin = preview || (!adminLoading && isAdmin)
- const [tasks,setTasks] = useState<Task[]>([])
+ const [tasks,setTasks] = useState<Task[]>(()=>preview?stages.map((stage,i)=>({...blank(stage),id:'preview-'+i,title:['New sponsor options','Season calendar improvements','Rider training improvements','Race balance validation','Notification interface','Release preparation','Previous game update','Historical task'][i],description:'Fictional example for local interface testing.',published:i%2===0,position:i})):[])
  const [draft,setDraft] = useState<Task|null>(null)
  const [search,setSearch] = useState('')
  const [error,setError] = useState('')
