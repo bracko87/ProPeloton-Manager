@@ -6,8 +6,8 @@ do $$ begin
 end $$;
 -- Seed reference data inside the rollback-only fixture.
 insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
-insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier)
-values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam');
+insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path)
+values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam','fixtures/travel-test.png');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
 values ('20000000-0000-0000-0000-000000000001','DE','Fixture','Rider','Domestique',60,60,60,60,60,60,60,60,60,70,'1975-01-01');
 insert into public.club_riders(club_id,rider_id,assigned_role)
