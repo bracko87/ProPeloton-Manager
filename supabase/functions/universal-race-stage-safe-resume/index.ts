@@ -1589,17 +1589,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     yield "}";
   }
   let save:JsonObject;
-  const frameSubstage=checkpoint.step8Substage;
-  const frameCursor=Number(checkpoint.step8FrameCursor??0);
-  if(step===8&&(frameSubstage==="riders"||frameSubstage==="teams")&&
-      Array.isArray((next.replayTimeline as any)?.checkpoints)&&
-      frameCursor<(next.replayTimeline as any).checkpoints.length){
-    const frames=(next.replayTimeline as any).checkpoints.slice(frameCursor,frameCursor+16);
-    save=await rpc<JsonObject>(supabase,"universal_race_stage_save_frame_batch_v1",{
-      p_stage_id:stageId,p_simulation_run_id:runId,p_lease_token:leaseToken,
-      p_substage:frameSubstage,p_cursor:frameCursor,p_frames:frames,
-    });
-  }else if(step>=8){
+  if(step>=8){
     let chunkIndex=0;
     let buffer="";
     const sendChunk=async(piece:string)=>{
