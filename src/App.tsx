@@ -114,6 +114,7 @@ import MyProfilePage from './pages/MyProfile'
 import CustomizeTeamPage from './pages/CustomizeTeam'
 import ForumPage from './pages/Forum'
 import BlogPage from './pages/Blog'
+import RoadmapPage from './pages/Roadmap'
 import PreferencesPage from './pages/Preferences'
 import HelpPage from './pages/Help'
 import ContactUsPage from './pages/ContactUs'
@@ -876,6 +877,7 @@ export default function App(): JSX.Element {
             />
 
             <Route path="blog" element={<BlogPage />} />
+            <Route path="roadmap" element={<RoadmapPage />} />
 
             <Route
               path="preferences"
