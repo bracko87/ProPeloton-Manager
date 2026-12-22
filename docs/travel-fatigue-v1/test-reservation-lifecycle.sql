@@ -4,10 +4,8 @@ do $$ begin
  if exists(select 1 from public.clubs) or exists(select 1 from public.races) or exists(select 1 from public.riders) then raise exception 'Disposable empty database required'; end if;
  if (select enabled from private.ppm_travel_engine_config_v1 where singleton) is distinct from false then raise exception 'Expected disabled engine'; end if;
 end $$;
--- Reference country data must be present in the disposable database.
-do $$ begin
- if not exists(select 1 from public.countries where code='DE') then raise exception 'Fixture requires DE reference country'; end if;
-end $$;
+-- Seed reference data inside the rollback-only fixture.
+insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
 insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier)
 values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
