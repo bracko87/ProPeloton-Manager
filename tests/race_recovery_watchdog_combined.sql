@@ -10,7 +10,8 @@ create or replace function public.universal_race_stage_fail_calculation_v1(p_sta
 returns jsonb language plpgsql as $$
 begin
   update public.race_stage_simulation_runs
-  set status = 'failed', id=id where id=p_simulation_run_id;
+  set status = 'failed',
+      id=id where id=p_simulation_run_id;
   return jsonb_build_object('status','failed_recorded');
 end $$;
 \ir race_safe_owner_fence_candidate.sql
