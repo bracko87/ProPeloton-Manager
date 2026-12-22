@@ -5,6 +5,7 @@ import { usePermanentRegistration } from '../trial/PermanentRegistrationGate'
  */
 
 import React, { useEffect, useState } from 'react'
+import { HISTORICAL_VERSION, versionForUpdateCount } from '../../lib/releaseLedger'
 import { NavLink, useNavigate, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import {
@@ -154,6 +155,21 @@ export default function Sidebar({
 }: SidebarProps): JSX.Element {
   const { t } = useTranslation('navigation')
   const { user } = useAuth()
+  const [releaseVersion, setReleaseVersion] = useState(HISTORICAL_VERSION)
+  useEffect(() => {
+    let alive = true
+    if (!user?.id) return
+    const refresh = async () => {
+      try {
+        const { data, error } = await supabase.from('ppm_blog_entries').select('update_number').order('update_number', { ascending: false }).limit(1).maybeSingle()
+        if (alive && !error && data && data.update_number >= 63) setReleaseVersion(versionForUpdateCount(data.update_number))
+      } catch { /* retain last confirmed version */ }
+    }
+    void refresh()
+    window.addEventListener('focus', refresh)
+    window.addEventListener('ppm-blog-read', refresh)
+    return () => { alive = false; window.removeEventListener('focus', refresh); window.removeEventListener('ppm-blog-read', refresh) }
+  }, [user?.id])
   const guestExit = SATURN_GUEST_AUTH_MODE && (user?.is_anonymous === true || hasSavedGuestSession())
   const navigate = useNavigate()
   const permanentlyRegistered = usePermanentRegistration()
@@ -344,7 +360,7 @@ export default function Sidebar({
 
           {!collapsed && (
             <div className="text-xs text-white/60">
-              ProPeloton Manager • Version 1.0.3
+              ProPeloton Manager • Version {releaseVersion}
             </div>
           )}
         </div>

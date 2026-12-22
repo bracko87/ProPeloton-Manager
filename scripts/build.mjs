@@ -8,6 +8,7 @@ import tailwindcss from 'tailwindcss'
 const args = process.argv.slice(2)
 const isProd = args[0] === '--production'
 const offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
+const blogPreview = !isProd && process.env.PPM_BLOG_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [
   'about',
   'how-to-play',
@@ -42,7 +43,7 @@ const cacheBustedIndexPlugin = {
   name: 'cache-busted-index',
   setup(build) {
     build.onEnd(async (result) => {
-      if (result.errors.length > 0) return
+      if (result.errors.length > 0 || blogPreview) return
 
       const indexPath = 'dist/index.html'
       const buildVersion = String(Date.now())
@@ -74,7 +75,7 @@ await rimraf('dist')
  */
 const esbuildOpts = {
   color: true,
-  entryPoints: offlineTutorialPreview
+  entryPoints: blogPreview ? { 'blog-preview': 'src/blogPreview.tsx' } : offlineTutorialPreview
     ? { 'offline-tutorial-preview': 'src/offlineTutorialPreview.tsx' }
     : ['src/main.tsx', 'index.html'],
   outdir: 'dist',
@@ -91,6 +92,8 @@ const esbuildOpts = {
   define: {
     __PPM_PUBLIC_PRODUCTION__: String(isProd),
     'import.meta.env': JSON.stringify({
+      VITE_SUPABASE_URL: !isProd ? process.env.VITE_SUPABASE_URL?.trim() || '' : '',
+      VITE_SUPABASE_ANON_KEY: !isProd ? process.env.VITE_SUPABASE_ANON_KEY?.trim() || '' : '',
       VITE_SATURN_TEST_ACCOUNTS_ENABLED: process.env.VITE_SATURN_TEST_ACCOUNTS_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_PUBLIC_SIGNUP_ENABLED: process.env.VITE_SATURN_PUBLIC_SIGNUP_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_TURNSTILE_SITE_KEY: process.env.VITE_SATURN_TURNSTILE_SITE_KEY?.trim() || '',
@@ -124,7 +127,8 @@ if (isProd) {
 } else {
   const ctx = await esbuild.context(esbuildOpts)
   await ctx.watch()
-  if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
+  if (blogPreview) await cp('blog-preview.html', 'dist/blog-preview.html', { force: true })
+  else if (offlineTutorialPreview) await cp('offline-tutorial-preview.html', 'dist/offline-tutorial-preview.html', { force: true })
   else await publishPublicSite()
   // A separate localhost port makes simultaneous worktree previews unambiguous.
   const requestedPort = process.env.PPM_DEV_PORT?.trim()
@@ -133,7 +137,7 @@ if (isProd) {
     await ctx.dispose()
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
-  const serveOptions = offlineTutorialPreview
+  const serveOptions = (offlineTutorialPreview || blogPreview)
     ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: 'dist' }
     : (devPort === undefined ? {} : { port: devPort })
   const { hosts, port } = await ctx.serve(serveOptions)
