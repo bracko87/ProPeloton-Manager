@@ -5,6 +5,16 @@ do $$ begin
  if (select enabled from private.ppm_travel_engine_config_v1 where singleton) is distinct from false then raise exception 'Expected disabled engine'; end if;
 end $$;
 -- Seed reference data inside the rollback-only fixture.
+insert into public.month_definitions(month_number,month_name,days_in_month) values
+(1,'January',31),(2,'February',28),(3,'March',31),(4,'April',30),(5,'May',31),(6,'June',30),(7,'July',31),(8,'August',31),(9,'September',30),(10,'October',31),(11,'November',30),(12,'December',31)
+on conflict (month_number) do nothing;
+insert into public.game_state(id,season_number,month_number,day_number,hour_number,minute_number,is_paused)
+values (true,1,2,15,8,0,true);
+do $ begin
+ if public.get_current_game_date_date() is distinct from date '2000-02-15' or public._get_current_game_clock_ts() is distinct from timestamp '2000-02-15 08:00' then
+ raise exception 'Fixture game clock mismatch';
+ end if;
+end $;
 insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
 -- Synthetic starter catalogue; normal club provisioning remains enabled.
 insert into public.sponsor_companies(name,sponsor_kind,country_code,is_test)
