@@ -14,3 +14,5 @@ jobs:
         with:
           node-version: '22'
       - run: node scripts/check-race-recovery-contract.mjs
+
+      - run: node tests/race_checkpoint_serialization.test.mjs
