@@ -834,7 +834,52 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         originalEnginePhysicsSourceCommit: text(checkpoint.selectedEngineSourceCommit) || SOURCE_COMMIT,
       } : {})};
   } else if(step===8){
-    const baseReplayTimelineSource=checkpoint.baseReplayTimeline as any;
+    const substage=checkpoint.step8Substage??"incidents";
+    console.log(JSON.stringify({event:"step8_substage",stageId,substage,state:"begin"}));
+    if(substage==="incidents"){
+      const baseReplayTimelineSource=checkpoint.baseReplayTimeline as any;
+    const phase10BaseReplayTimeline=baseReplayTimelineSource;
+    if(Array.isArray(phase10BaseReplayTimeline?.checkpoints)){
+      for(const row of phase10BaseReplayTimeline.checkpoints){
+        row.intermediateResults=[];
+        row.teamStates=[];
+        // Phase 10 does not need command payloads to calculate incidents.
+        // Restore them after the incident pass to avoid duplicating thousands
+        // of command objects while the large replay is being transformed.
+        row.activeCommands=[];
+      }
+    }
+    console.log(JSON.stringify({event:"step8_phase10",state:"begin",stageId,frames:phase10BaseReplayTimeline?.checkpoints?.length}));
+    const phase10Resolution=selectedCore.resolveUniversalPhase10Incidents({
+      input:calculationInput,
+      sourceInput:input,
+      phase9:phase9Modifiers,
+      riderReadiness:checkpoint.riderReadiness as any,
+      roadCommandResolution:checkpoint.roadCommandResolution as any,
+      baseFinishResolution:checkpoint.baseFinishResolution as any,
+      baseReplayTimeline:phase10BaseReplayTimeline as any,
+    });
+    console.log(JSON.stringify({event:"step8_phase10",state:"finished",stageId,frames:phase10Resolution?.replayTimeline?.checkpoints?.length}));
+      next={...checkpoint,step8Substage:"riders",phase10Incidents:phase10Resolution.summary,
+        finishResolution:phase10Resolution.finishResolution,replayTimeline:phase10Resolution.replayTimeline};
+      delete next.baseReplayTimeline;
+      delete next.baseFinishResolution;
+    }else if(substage==="riders"||substage==="teams"){
+      const phase10Resolution={summary:checkpoint.phase10Incidents as any,replayTimeline:checkpoint.replayTimeline as any};
+      if(!Array.isArray(phase10Resolution.replayTimeline?.checkpoints)||!phase10Resolution.summary||!checkpoint.finishResolution){
+        throw new Error("Step 8 continuation missing incident checkpoint");
+      }
+    const replayRiderById=new Map(
+      (Array.isArray(calculationInput?.riders)?calculationInput.riders:[])
+        .map((rider:any)=>[String(rider?.riderId??""),rider] as const)
+        .filter(([riderId]:any)=>Boolean(riderId))
+    );
+    const replayReadinessById=new Map(
+      (Array.isArray(checkpoint.riderReadiness)?checkpoint.riderReadiness:[])
+        .map((row:any)=>[String(row?.riderId??""),row] as const)
+        .filter(([riderId]:any)=>Boolean(riderId))
+    );
+      if(substage==="riders"){
     const roadCommandResolutionForReplay=checkpoint.roadCommandResolution as any;
     const activeCommandsByPhase=new Map<number,any[]>();
     const roadCommandRiders=Array.isArray(roadCommandResolutionForReplay?.riders)
@@ -864,38 +909,6 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       bucket.sort((a:any,b:any)=>String(a.riderId).localeCompare(String(b.riderId)));
       activeCommandsByPhase.set(phaseNumber,bucket);
     });
-    const phase10BaseReplayTimeline=baseReplayTimelineSource;
-    if(Array.isArray(phase10BaseReplayTimeline?.checkpoints)){
-      for(const row of phase10BaseReplayTimeline.checkpoints){
-        row.intermediateResults=[];
-        row.teamStates=[];
-        // Phase 10 does not need command payloads to calculate incidents.
-        // Restore them after the incident pass to avoid duplicating thousands
-        // of command objects while the large replay is being transformed.
-        row.activeCommands=[];
-      }
-    }
-    console.log(JSON.stringify({event:"step8_phase10",state:"begin",stageId,frames:phase10BaseReplayTimeline?.checkpoints?.length}));
-    const phase10Resolution=selectedCore.resolveUniversalPhase10Incidents({
-      input:calculationInput,
-      sourceInput:input,
-      phase9:phase9Modifiers,
-      riderReadiness:checkpoint.riderReadiness as any,
-      roadCommandResolution:checkpoint.roadCommandResolution as any,
-      baseFinishResolution:checkpoint.baseFinishResolution as any,
-      baseReplayTimeline:phase10BaseReplayTimeline as any,
-    });
-    console.log(JSON.stringify({event:"step8_phase10",state:"finished",stageId,frames:phase10Resolution?.replayTimeline?.checkpoints?.length}));
-    const replayRiderById=new Map(
-      (Array.isArray(calculationInput?.riders)?calculationInput.riders:[])
-        .map((rider:any)=>[String(rider?.riderId??""),rider] as const)
-        .filter(([riderId]:any)=>Boolean(riderId))
-    );
-    const replayReadinessById=new Map(
-      (Array.isArray(checkpoint.riderReadiness)?checkpoint.riderReadiness:[])
-        .map((row:any)=>[String(row?.riderId??""),row] as const)
-        .filter(([riderId]:any)=>Boolean(riderId))
-    );
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
       for(const replayCheckpoint of phase10Resolution.replayTimeline.checkpoints){
         const checkpointKm=finite(replayCheckpoint?.raceProgress?.kmFromStart,0);
@@ -934,6 +947,8 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         });
       }
     }
+        next={...checkpoint,step8Substage:"teams",replayTimeline:phase10Resolution.replayTimeline};
+      }else{
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
       const teamIds=(Array.isArray(calculationInput?.teams)?calculationInput.teams:[])
         .map((team:any)=>String(team?.teamId??""))
@@ -1006,6 +1021,13 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         previousReplayCheckpoint=replayCheckpoint;
       }
     }
+        next={...checkpoint,step8Substage:"finalize",replayTimeline:phase10Resolution.replayTimeline};
+      }
+    }else if(substage==="finalize"){
+      const phase10Resolution={summary:checkpoint.phase10Incidents as any,finishResolution:checkpoint.finishResolution as any,replayTimeline:checkpoint.replayTimeline as any};
+      if(!Array.isArray(phase10Resolution.replayTimeline?.checkpoints)||!phase10Resolution.summary||!phase10Resolution.finishResolution){
+        throw new Error("Step 8 finalization missing incident checkpoint");
+      }
     const phase10Incidents=phase10Resolution.summary;
     const finishResolution=phase10Resolution.finishResolution;
     const intermediatePointBattles=selectedCore.reconcileFinishLineIntermediatePointBattlesV1(
@@ -1035,6 +1057,11 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     delete next.phase1RoadRaceResolution;
     delete next.phase2RoadRaceResolution;
     delete next.phase3RoadRaceResolution;
+      delete next.step8Substage;
+    }else{
+      throw new Error(`Unknown Step 8 substage ${String(substage)}`);
+    }
+    console.log(JSON.stringify({event:"step8_substage",stageId,substage,state:"finished"}));
   } else if(step===9){
     // Drop construction-only payloads before final validation. They are no
     // longer needed and can otherwise keep a second full replay in memory.
@@ -1487,7 +1514,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     throw new Error(`Unsupported safe-mode step ${step}`);
   }
 
-  const nextStep=step===9&&Number(next.step9ReplayCursor??0)>0?9:step+1;
+  const nextStep=step===8&&next.step8Substage!==undefined?8:step===9&&Number(next.step9ReplayCursor??0)>0?9:step+1;
   // Large replay checkpoints must be serialized incrementally; JSON.stringify
   // of the entire object duplicates tens of MB in the isolate heap.
   async function* serializedPieces(value:any):AsyncGenerator<string>{
