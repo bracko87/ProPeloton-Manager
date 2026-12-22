@@ -1490,38 +1490,35 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   const nextStep=step===9&&Number(next.step9ReplayCursor??0)>0?9:step+1;
   // Large replay checkpoints must be serialized incrementally; JSON.stringify
   // of the entire object duplicates tens of MB in the isolate heap.
-  async function* serializedPieces(value:any):AsyncGenerator<string>{
+  // Stream nested JSON containers without materializing large intermediate strings.
+  // Checkpoints are plain JSON data; preserve JSON.stringify array/object semantics.
+  function* serializedPieces(value:any):Generator<string>{
+    if(value===null||typeof value!=="object"){
+      yield JSON.stringify(value) ?? "null";
+      return;
+    }
+    if(typeof value.toJSON==="function"){
+      yield JSON.stringify(value);
+      return;
+    }
+    if(Array.isArray(value)){
+      yield "[";
+      for(let i=0;i<value.length;i++){
+        if(i)yield ",";
+        yield* serializedPieces(value[i]);
+      }
+      yield "]";
+      return;
+    }
     yield "{";
-    let firstKey=true;
-    for(const [key,field] of Object.entries(value)){
-      if(field===undefined)continue;
-      if(!firstKey)yield ",";
-      firstKey=false;
+    let first=true;
+    for(const key of Object.keys(value)){
+      const field=value[key];
+      if(field===undefined||typeof field==="function"||typeof field==="symbol")continue;
+      if(!first)yield ",";
+      first=false;
       yield JSON.stringify(key)+":";
-      if(key==="universalResult"&&field&&typeof field==="object"){
-        yield* serializedPieces(field);
-      }else if(key==="replayTimeline"&&field&&typeof field==="object"&&
-         Array.isArray((field as any).checkpoints)){
-        yield "{";
-        let firstTimeline=true;
-        for(const [tkey,tvalue] of Object.entries(field as any)){
-          if(tvalue===undefined)continue;
-          if(!firstTimeline)yield ",";
-          firstTimeline=false;
-          yield JSON.stringify(tkey)+":";
-          if(tkey==="checkpoints"){
-            yield "[";
-            let firstCheckpoint=true;
-            for(const frame of tvalue as any[]){
-              if(!firstCheckpoint)yield ",";
-              firstCheckpoint=false;
-              yield JSON.stringify(frame);
-            }
-            yield "]";
-          }else yield JSON.stringify(tvalue);
-        }
-        yield "}";
-      }else yield JSON.stringify(field);
+      yield* serializedPieces(field);
     }
     yield "}";
   }
