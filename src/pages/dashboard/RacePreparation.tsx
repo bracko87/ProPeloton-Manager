@@ -2531,11 +2531,13 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   useEffect(() => {
     if (!payload || !canEdit) return;
 
+    let cancelled = false;
     const timer = window.setTimeout(() => {
       setQuoteRefreshing(true);
 
       quoteRacePreparation(payload)
         .then((result) => {
+          if (cancelled) return;
           console.log("Race Plan live quote payload", payload);
           console.log("Race Plan live quote result", result);
           console.log(
@@ -2548,12 +2550,12 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
           console.error("Failed to refresh Race Plan quote", error);
         })
         .finally(() => {
-          setQuoteRefreshing(false);
+          if (!cancelled) setQuoteRefreshing(false);
         });
     }, 500);
 
-    return () => window.clearTimeout(timer);
-  }, [payload, canEdit]);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [payload, canEdit, travelOption?.travel_days]);
 
   useEffect(() => {
     if (!loading && activeTab === "stagePlans" && !stagePlansAvailable) {
@@ -3690,6 +3692,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
               {!exampleTab && !selectedRaceAllWeatherCanceled && <TravelOptionSelector value={travelOption} disabled={!canEdit || actionLoading} translate={(key, fallback) => t(key, {defaultValue: fallback})} onSave={async days => {
                 if (!raceId || !clubId) return;
                 const value = await saveRaceTravelOption(raceId, clubId, days);
+                setQuote(null);
                 setTravelState({raceId, clubId, value});
               }} />}
 
@@ -4183,6 +4186,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                     <div className="space-y-2 text-sm">
                       <CostLine label={t("racePlan.travelTickets")} value={travelTickets} />
                       <CostLine label={t("racePlan.accommodation")} value={accommodation} />
+                      {travelOption?.enabled && travelOption.travel_days > 1 && <p className="text-xs text-slate-500">{t("travel.lodgingNote", {defaultValue: "Accommodation includes extra nights for early travel."})} ({travelOption.travel_days - 1})</p>}
                       <CostLine
                         label={t("racePlan.assetTransport")}
                         value={assetTransport}
