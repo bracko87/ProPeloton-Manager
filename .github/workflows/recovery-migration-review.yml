@@ -183,6 +183,33 @@ jobs:
           END $test$;
           ROLLBACK;
           SQL
+      - name: Validate supervised recovery runtime expression
+        shell: bash
+        run: |
+          set -euo pipefail
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres <<'SQL'
+          DO $test$
+          DECLARE src text; expr text; t timestamptz:=clock_timestamp(); x record; age interval;
+          BEGIN
+            src:=pg_get_functiondef('public.universal_race_stage_survival_recover_v1()'::regprocedure);
+            expr:=substring(src from 'v_absolute_age := ([^;]+);');
+            IF expr IS NULL THEN RAISE EXCEPTION 'Runtime expression missing'; END IF;
+            expr:=replace(expr,'clock_timestamp()','$1');
+            FOR x IN SELECT * FROM (VALUES
+              ('no reset',t-interval '60 minutes',NULL::timestamptz,true),
+              ('recent reset',t-interval '60 minutes',t-interval '2 minutes',false),
+              ('expired reset',t-interval '60 minutes',t-interval '16 minutes',true),
+              ('future reset',t-interval '60 minutes',t+interval '1 minute',true),
+              ('pre-start reset',t-interval '60 minutes',t-interval '61 minutes',true)
+            ) AS cases(label,started_at,supervised_recovery_at,expected_expired)
+            LOOP
+              EXECUTE 'SELECT '||expr||' FROM (SELECT $2::timestamptz AS started_at,$2::timestamptz AS created_at,$3::timestamptz AS supervised_recovery_at) v_run'
+                INTO age USING t,x.started_at,x.supervised_recovery_at;
+              IF (age>=interval '15 minutes') IS DISTINCT FROM x.expected_expired THEN RAISE EXCEPTION 'Runtime test failed: % %',x.label,age; END IF;
+              RAISE NOTICE 'PASS supervised runtime: %',x.label;
+            END LOOP;
+          END $test$;
+          SQL
       - name: Replay infrastructure with strict prerequisite checks
         shell: bash
         run: |
