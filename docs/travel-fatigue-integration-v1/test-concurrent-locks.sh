@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
-db=travel_lock_test_$$
-createdb -U postgres -T postgres "$db"
-trap 'dropdb -U postgres --if-exists --force "$db"' EXIT
+# Run only in the dedicated disposable concurrency container.
+[ "$(hostname)" = 'travel-concurrency-only' ] || exit 1
+db=postgres
 psql -X -U postgres -d "$db" -v ON_ERROR_STOP=1 -f /tmp/test-lock-fixture.sql >/dev/null
 for kind in club entry preparation; do
  case "$kind" in
