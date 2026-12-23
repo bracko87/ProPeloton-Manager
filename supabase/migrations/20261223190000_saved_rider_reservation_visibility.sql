@@ -36,6 +36,14 @@ overlapping_rider_preps as(
   join public.races r on r.id=rp.race_id
   cross join target_race tr
   where rp.club_id=p_club_id
+    and r.status in ('scheduled','active')
+    and rp.status not in ('cancelled','canceled','missed_startlist')
+    and coalesce(rp.startlist_status,'') not in ('cancelled','canceled','missed_startlist')
+    and not exists (
+      select 1 from public.race_team_entries e
+      where e.id=rp.race_team_entry_id
+        and e.status in ('withdrawn','missed_startlist')
+    )
     and rp.id is distinct from p_exclude_race_preparation_id
     and rp.race_id<>p_race_id
     and(
