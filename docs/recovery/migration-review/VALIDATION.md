@@ -8,3 +8,6 @@ GitHub Actions run 51315331650: https://github.com/bracko87/ProPeloton-Manager/a
 - Missing: market-ai-hourly-by-game-clock, transfer-refresh-market-alerts-v1, race-results-summary-notifications-v2, universal-race-release-supervisor-v1, refresh-market-values-if-new-game-month, community-vote-maintenance-v1, ppm-automatic-resource-maintenance-hourly.
 - Do not fabricate cron jobs, silently skip prerequisites, or deploy these review SQL files automatically. Reconstruct scheduler inventory as a separate task; production configuration already exists.
 - Formal migrations, behavioral tests and main integration remain pending. No production changes were made by this validation.
+
+## Ownership behavior
+Run 51318237286 passed ten early-fence scenarios across both actual claim functions using rolled-back isolated fixture relations. Healthy ownership and authority precedence reach the disabled lifecycle gate; this does not prove complete race calculation or publication. Supervised recovery timing remains untested. Infrastructure still fails on missing historical cron prerequisites (issue #341).
