@@ -11,3 +11,6 @@ GitHub Actions run 51315331650: https://github.com/bracko87/ProPeloton-Manager/a
 
 ## Ownership behavior
 Run 51318237286 passed ten early-fence scenarios across both actual claim functions using rolled-back isolated fixture relations. Healthy ownership and authority precedence reach the disabled lifecycle gate; this does not prove complete race calculation or publication. Supervised recovery timing remains untested. Infrastructure still fails on missing historical cron prerequisites (issue #341).
+
+## Supervised recovery timing
+Run 51320227558 passed all ten ownership fixture tests again and five tests of the actual installed absolute-age expression: absent, recent, expired, future and pre-start reset. This validates the expression, not end-to-end watchdog behavior. Baseline smoke and double DDL replay passed. Infrastructure remains blocked by issue #341. No production changes.
