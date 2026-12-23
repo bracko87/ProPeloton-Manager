@@ -879,7 +879,7 @@ export default function App(): JSX.Element {
             />
 
             <Route path="blog" element={<BlogPage />} />
-            <Route path="roadmap" element={<RoadmapPage />} />
+            <Route path="roadmap" element={<RoadmapPage preview={['localhost','127.0.0.1'].includes(window.location.hostname)} />} />
 
             <Route
               path="preferences"
