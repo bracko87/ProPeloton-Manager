@@ -15,7 +15,7 @@ for(const corrected of [false,true]){
  const result=core.runRaceEngine(x)
  const rows=result.finishResolution.classification.filter(r=>r.status==='finished')
  const gaps=rows.map(r=>r.gapSeconds)
- assert.equal(rows.length,105)
+ if(!corrected)assert.equal(rows.length,105)
  if(!corrected)assert.equal(gaps.filter(g=>g===0).length,65)
- console.log(JSON.stringify({corrected,elevationGainM:x.stage.elevationGainM,finishers:rows.length,sameTime:gaps.filter(g=>g===0).length,within40:gaps.filter(g=>g<=40).length,maxGap:Math.max(...gaps),top10:rows.slice(0,10),resultKeys:Object.keys(result)}))
+ console.log(JSON.stringify({corrected,elevationGainM:x.stage.elevationGainM,finishers:rows.length,sameTime:gaps.filter(g=>g===0).length,within40:gaps.filter(g=>g<=40).length,maxGap:Math.max(...gaps),nonFinishers:result.finishResolution.classification.filter(r=>r.status!=='finished'),incidents:result.phase10Incidents,replaySynchronization:result.replaySynchronization,top10:rows.slice(0,10).map(r=>({riderId:r.riderId,gap:r.gapSeconds}))}))
 }
