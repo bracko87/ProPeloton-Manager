@@ -791,5 +791,14 @@
   "powerProfile": {
     "youthSummary": "Größe und Gewicht von Nachwuchsfahrern können sich mit dem Wachstum ändern; Erwachsene behalten ihre endgültigen Maße.",
     "youthTransferMeaning": "Die Körpermaße von U16-Fahrern ändern sich höchstens einmal pro Saison altersabhängig. Beim Aufstieg werden die letzten Nachwuchswerte übernommen. Die Wattwerte basieren weiterhin auf sichtbaren Fähigkeiten und Gewicht."
+  },
+  "trainingProgress": {
+    "title": "Fortschritt der Fähigkeiten",
+    "closest": "Nächste Fähigkeitssteigerung",
+    "subtitle": "Gesammelter Fortschritt · wöchentliche Abrechnung",
+    "loading": "Wird geladen…",
+    "unavailable": "Fortschritt nicht verfügbar",
+    "empty": "Keine geeigneten Fähigkeiten",
+    "maximum": "Maximale Fähigkeitsstufe"
   }
 }
