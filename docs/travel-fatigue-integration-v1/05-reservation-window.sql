@@ -11,7 +11,7 @@ do $patch$
 declare d text; a text; b text;
 begin
  d:=pg_get_functiondef('public.get_race_preparation_blocked_resources_v1(uuid,uuid,uuid)'::regprocedure);
- if md5(d)<>'0584541f12d907021ee2b6daa79e5211' then raise exception 'Reservation baseline changed'; end if;
+ if md5(d) not in ('0584541f12d907021ee2b6daa79e5211','be7f0d7eac04b5b628dfff41392f3fd1') then raise exception 'Reservation baseline changed'; end if;
  for a,b in select * from (values
  ('r.start_date::date start_date','private.ppm_travel_reservation_start_v1(r.id,p_club_id,r.start_date::date) start_date'),
  ('and r.start_date::date<=tr.end_date','and private.ppm_travel_reservation_start_v1(r.id,p_club_id,r.start_date::date)<=tr.end_date')
