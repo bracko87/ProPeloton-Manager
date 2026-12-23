@@ -15,6 +15,8 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const [tasks,setTasks] = useState<Task[]>(()=>preview?stages.map((stage,i)=>({...blank(stage),id:'preview-'+i,title:['New sponsor options','Season calendar improvements','Rider training improvements','Race balance validation','Notification interface','Release preparation','Previous game update','Historical task'][i],description:'Fictional example for local interface testing.',published:i%2===0,position:i})):[])
  const [draft,setDraft] = useState<Task|null>(null)
  const [search,setSearch] = useState('')
+ const [importOpen,setImportOpen] = useState(false)
+ const [importText,setImportText] = useState('')
  const [error,setError] = useState('')
  const [loading,setLoading] = useState(!preview)
  const [busy,setBusy] = useState(false)
@@ -59,9 +61,23 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
      window.alert('Task copied. Paste it into a new ChatGPT conversation.')
    }catch{setError('Clipboard unavailable. Please copy the task description manually.')}
  }
+ function importTask(){
+   if(!admin)return
+   try{
+     const v=JSON.parse(importText)
+     if(!v||typeof v.title!=='string'||!v.title.trim()||v.title.length>300)throw new Error('A title of 1–300 characters is required.')
+     if(v.description!==undefined&&typeof v.description!=='string')throw new Error('Description must be text.')
+     if(v.stage!==undefined&&!stages.includes(v.stage))throw new Error('Invalid stage.')
+     if(v.priority!==undefined&&!['low','normal','high','urgent'].includes(v.priority))throw new Error('Invalid priority.')
+     if(v.labels!==undefined&&(!Array.isArray(v.labels)||!v.labels.every((x:unknown)=>typeof x==='string')))throw new Error('Labels must be an array of strings.')
+     setDraft({...blank(v.stage),title:v.title.trim(),description:v.description??'',priority:v.priority??'normal',labels:v.labels??[],published:false})
+     setImportOpen(false);setImportText('');setError('')
+   }catch(e){setError((e as Error).message||'Invalid task JSON')}
+ }
  const visible=tasks.filter(t=>(admin||t.published)&& (t.title+' '+t.description).toLowerCase().includes(search.toLowerCase()))
  return <section className="space-y-4 text-slate-900">
- <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">Development Roadmap</h1>{admin&&<button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ New task</button>}</header>
+ <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">Development Roadmap</h1>{admin&&<div className="flex gap-2"><button className={control} onClick={()=>setImportOpen(v=>!v)}>Import from ChatGPT</button><button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ New task</button></div>}</header>
+ {admin&&importOpen&&<section className="rounded-lg border bg-white p-4 space-y-3"><h2 className="font-semibold">Import from ChatGPT</h2><p className="text-sm">Ask ChatGPT for a JSON object with title, description, stage, priority and labels. Paste it below to review before saving.</p><textarea className={control+' block w-full'} rows={6} value={importText} onChange={e=>setImportText(e.target.value)} placeholder={'{"title":"New task","description":"Details","stage":"ideas","priority":"normal","labels":[]}'}/><button className={control} onClick={importTask}>Review task</button></section>}
  {preview&&<p className="text-sm text-amber-700">Local preview — changes are not saved to the database.</p>}
  <input className={control} placeholder="Search tasks" aria-label="Search tasks" value={search} onChange={e=>setSearch(e.target.value)}/>
  {error&&<p role="alert" className="text-sm text-red-700">{error} <button onClick={()=>setRevision(n=>n+1)}>Retry</button></p>}
