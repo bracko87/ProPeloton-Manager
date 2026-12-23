@@ -30,6 +30,7 @@ overlapping_preps as(
 ),
 overlapping_rider_preps as(
   select rp.id race_preparation_id,rp.race_id,r.name race_name,
+         case when rp.status='draft' and coalesce(rp.startlist_status,'draft')='draft' then 'reserved' else 'locked' end rider_reservation_state,
          r.start_date::date start_date,
          coalesce(r.end_date::date,r.start_date::date) end_date
   from public.race_preparations rp
@@ -53,7 +54,8 @@ overlapping_rider_preps as(
     and r.start_date::date<=tr.end_date
     and coalesce(r.end_date::date,r.start_date::date)>=tr.start_date
 )
-select 'rider'::text,rpr.rider_id,null::text,null::text,
+-- For rider rows only, the otherwise unused asset_slot_key carries reservation state.
+select 'rider'::text,rpr.rider_id,null::text,op.rider_reservation_state,
        op.race_preparation_id,op.race_id,op.race_name,op.start_date,op.end_date
 from overlapping_rider_preps op
 join public.race_preparation_riders rpr on rpr.race_preparation_id=op.race_preparation_id
