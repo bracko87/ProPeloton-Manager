@@ -799,6 +799,7 @@
     "loading": "Caricamento…",
     "unavailable": "Progresso non disponibile",
     "empty": "Nessuna abilità idonea",
-    "maximum": "Livello massimo di abilità"
+    "maximum": "Livello massimo di abilità",
+    "decliningRiders": "Ciclisti in calo"
   }
 }
