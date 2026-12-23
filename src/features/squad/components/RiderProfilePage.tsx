@@ -3078,6 +3078,15 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { 
   const { t } = useTranslation('riderProfile')
   const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; skill_value?: number; rider_id?: string }[]>([])
   const [status, setStatus] = useState('loading')
+  const [weeklyDirection, setWeeklyDirection] = useState<Record<string, number>>({})
+  useEffect(() => {
+    let active = true
+    setWeeklyDirection({})
+    void supabase.rpc('get_rider_weekly_direction_v1', { p_club_id: clubId, p_rider_id: riderId }).then(({ data, error }) => {
+      if (active && !error && Array.isArray(data)) setWeeklyDirection(Object.fromEntries(data.map((row: { attribute_code: string; delta_value: number }) => [row.attribute_code, Number(row.delta_value)])))
+    })
+    return () => { active = false }
+  }, [clubId, riderId, gameDate])
   useEffect(() => {
     let active = true
     setStatus('loading')
@@ -3102,8 +3111,9 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { 
         const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : null
         const current = row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value
         const capped = current === 100 && (percent ?? 0) >= 0
+        const delta = weeklyDirection[row.attribute_code]
         return <div key={row.attribute_code}>
-          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent > 0 ? '+' : ''}${percent.toLocaleString()}%`}</span></div>
+          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"} <span className={delta > 0 ? 'text-emerald-700' : delta < 0 ? 'text-rose-700' : 'text-slate-400'}>{delta == null ? '—' : delta > 0 ? '↑ +' + delta : delta < 0 ? '↓ ' + delta : '· 0'}</span></span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent > 0 ? '+' : ''}${percent.toLocaleString()}%`}</span></div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={(percent ?? 0) < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{ width: (capped ? 100 : Math.min(100, Math.abs(percent ?? 0))) + '%' }} /></div>
         </div>
       })}
