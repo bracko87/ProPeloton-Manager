@@ -428,7 +428,7 @@ export default function PremiumRiderDevelopmentPanel({
                       </thead>
                       <tbody>
                         {rows.map(rider => (
-                          <tr key={rider.rider_id} className={isOpen ? "border-t-2 border-yellow-400 bg-yellow-50/50" : "border-t border-slate-200"}>
+                          <tr key={rider.rider_id} className="border-t border-slate-100">
                             <td className="px-3 py-2 font-medium text-slate-800">
                               <Link to={`/dashboard/my-riders/${rider.rider_id}`} className="hover:underline">
                                 {rider.display_name}
