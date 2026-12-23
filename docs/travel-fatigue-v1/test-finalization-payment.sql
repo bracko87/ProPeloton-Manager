@@ -80,6 +80,12 @@ insert into public.team_policy_option_catalog(policy_key,option_code,label,base_
 ('hotel_level','premium','Premium',400,'{}'),('staff_accommodation_level','shared','Shared',100,'{}')
 on conflict(policy_key,option_code) do update set base_cost=excluded.base_cost,is_active=true;
 update public.club_team_policies set hotel_level='premium',staff_accommodation_level='shared' where club_id='10000000-0000-0000-0000-000000000001';
+-- Synthetic system account matching the production reference account shape.
+insert into finance.accounts(system_code,currency,kind)
+select 'SINK','CASH','main' where not exists(select 1 from finance.accounts where system_code='SINK' and currency='CASH' and kind='main');
+insert into finance.account_balances(account_id,balance)
+select id,0 from finance.accounts where system_code='SINK' and currency='CASH' and kind='main'
+on conflict(account_id) do nothing;
 select set_config('request.jwt.claim.role','service_role',true);
 insert into public.race_team_entries(race_id,club_id,participating_club_id,status)
 values ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','accepted');
