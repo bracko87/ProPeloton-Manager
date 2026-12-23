@@ -1,0 +1,107 @@
+{
+  "captured": "2026-12-23",
+  "note": "Metadata only; full rollback source archive still required",
+  "workers": [
+    {
+      "slug": "universal-race-stage-safe-resume",
+      "version": 94,
+      "source_sha256": "9febe16a0152827591400ec86bc9a22b4d70515711c172f612468f864818a05c",
+      "verify_jwt": false,
+      "entrypoint_path": "/tmp/user_fn_okuravitxocyevkexfgi_95691cff-4149-41a4-bc1f-58842606a2b5_94/source/supabase/functions/universal-race-stage-safe-resume/index.ts",
+      "files": [
+        {
+          "name": "universal-race-stage-safe-resume/index.ts",
+          "characters": 89815
+        },
+        {
+          "name": "universal-race-stage-safe-resume/release-route.ts",
+          "characters": 2471
+        },
+        {
+          "name": "universal-race-stage-safe-resume/line.ts",
+          "characters": 1379350
+        },
+        {
+          "name": "universal-race-stage-safe-resume/pointCrossingOrderV1.ts",
+          "characters": 1847
+        },
+        {
+          "name": "universal-race-stage-safe-resume/roadStageWinningTimeV1.ts",
+          "characters": 4552
+        },
+        {
+          "name": "universal-race-stage-safe-resume/summitFinishSelectivityV1.ts",
+          "characters": 3931
+        },
+        {
+          "name": "universal-race-stage-safe-resume/summitFinishPhysicalHandoffV1.ts",
+          "characters": 1141
+        },
+        {
+          "name": "universal-race-stage-safe-resume/roadScenarioPhysicalDirectorV1.ts",
+          "characters": 36561
+        },
+        {
+          "name": "universal-race-stage-safe-resume/replayPhysicalStateV16.ts",
+          "characters": 2408
+        }
+      ]
+    },
+    {
+      "slug": "universal-race-stage-pass1-resume",
+      "version": 48,
+      "source_sha256": "117952f479c2843121c24cbecbd20348b54d3d7966502c0e9646d9be89b35b66",
+      "verify_jwt": false,
+      "entrypoint_path": "/tmp/user_fn_okuravitxocyevkexfgi_dd710d1b-4182-4795-bb66-9593c05f7534_48/source/supabase/functions/universal-race-stage-pass1-resume/index.ts",
+      "files": [
+        {
+          "name": "universal-race-stage-pass1-resume/index.ts",
+          "characters": 13008
+        },
+        {
+          "name": "universal-race-stage-pass1-resume/release-route.ts",
+          "characters": 2431
+        }
+      ]
+    },
+    {
+      "slug": "universal-race-stage-pass2-resume",
+      "version": 77,
+      "source_sha256": "a67d82296f5cec466ae6ad5042d00512bb19509f0ed8a198fab0c9a6639b069c",
+      "verify_jwt": false,
+      "entrypoint_path": "/tmp/user_fn_okuravitxocyevkexfgi_c358962f-0931-447f-a34b-2bee1462c31e_77/source/supabase/functions/universal-race-stage-pass2-resume/index.ts",
+      "files": [
+        {
+          "name": "universal-race-stage-pass2-resume/index.ts",
+          "characters": 33222
+        },
+        {
+          "name": "universal-race-stage-pass2-resume/release-route.ts",
+          "characters": 2431
+        }
+      ]
+    },
+    {
+      "slug": "universal-race-stage-runner",
+      "version": 59,
+      "source_sha256": "308d35b8e494382ef4baaf1934372d570ff76526106e3b6a7ef6c6e8d04429d3",
+      "verify_jwt": false,
+      "entrypoint_path": "/tmp/user_fn_okuravitxocyevkexfgi_59cdf0b0-a6c8-43da-9d0e-46a18b58f7ed_59/source/supabase/functions/universal-race-stage-runner/index.ts",
+      "import_map_path": "/tmp/user_fn_okuravitxocyevkexfgi_59cdf0b0-a6c8-43da-9d0e-46a18b58f7ed_59/source/supabase/functions/universal-race-stage-runner/import_map.json",
+      "files": [
+        {
+          "name": "universal-race-stage-runner/index.ts",
+          "characters": 38379
+        },
+        {
+          "name": "universal-race-stage-runner/release-route.ts",
+          "characters": 2431
+        },
+        {
+          "name": "universal-race-stage-runner/import_map.json",
+          "characters": 14
+        }
+      ]
+    }
+  ]
+}
