@@ -862,9 +862,12 @@ function formatBlockedResourceReason(
     blocked.blocking_end_date,
   );
 
+  const prefix = blocked.resource_type === "rider"
+    ? blocked.asset_slot_key === "reserved" ? "Reserved for" : blocked.asset_slot_key === "locked" ? "Locked for" : "Already assigned to"
+    : "Already assigned to";
   return range && range !== "—"
-    ? `Already assigned to ${raceName} (${range})`
-    : `Already assigned to ${raceName}`;
+    ? `${prefix} ${raceName} (${range})`
+    : `${prefix} ${raceName}`;
 }
 
 function isUuid(value: unknown): value is string {
