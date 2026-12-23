@@ -27,6 +27,8 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const [error,setError] = useState('')
  const [loading,setLoading] = useState(!preview)
  const [busy,setBusy] = useState(false)
+ const [dragId,setDragId] = useState<string|null>(null)
+ const [dropStage,setDropStage] = useState<Task['stage']|null>(null)
  const [revision,setRevision] = useState(0)
  useEffect(()=>{
    setDraft(null)
@@ -90,6 +92,23 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
      setNoteStatus('Private notes saved')
    }catch{setNoteStatus('Unable to save private notes. Retry.')}finally{setBusy(false)}
  }
+ async function moveCard(id:string,stage:Task['stage']){
+   setDragId(null);setDropStage(null)
+   if(!admin||busy)return
+   const task=tasks.find(t=>t.id===id)
+   if(!task||task.stage===stage)return
+   const position=Math.max(0,...tasks.filter(t=>t.stage===stage).map(t=>t.position))+1
+   const patch={stage,position,...(stage==='archived'?{published:false}:{})}
+   setBusy(true);setError('')
+   try{
+     if(!preview){
+       const {error}=await supabase.from('ppm_roadmap_tasks').update(patch).eq('id',id).select('id').single()
+       if(error)throw error
+     }
+     setTasks(old=>old.map(t=>t.id===id?{...t,...patch}:t))
+     setDraft(old=>old?.id===id?{...old,...patch}:old)
+   }catch(e){setError((e as Error).message||'Unable to move task')}finally{setBusy(false)}
+ }
  async function copyTask(t:Task){
    try{
      await navigator.clipboard.writeText(['ProPeloton Manager development task','Roadmap task ID: '+t.id,'Title: '+t.title,'Stage: '+t.stage,'Priority: '+t.priority,'Description: '+t.description,'Please help implement this task. Do not deploy without approval.'].join('\n'))
@@ -117,9 +136,9 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  <input className={control} placeholder={tr("Search tasks")} aria-label={tr("Search tasks")} value={search} onChange={e=>setSearch(e.target.value)}/>
  {error&&<p role="alert" className="text-sm text-red-700">{error} <button onClick={()=>setRevision(n=>n+1)}>{tr("Retry")}</button></p>}
  {loading?<p>{tr("Loading roadmap…")}</p>:<div className="flex gap-3 overflow-x-auto pb-4 snap-x">
- {stages.map((stage,i)=><section key={stage} className="snap-start shrink-0 rounded-lg bg-slate-100 p-3 space-y-3" style={{width:'calc((100% - 48px) / 5)',minWidth:190}}>
+ {stages.map((stage,i)=><section key={stage} className={"snap-start shrink-0 rounded-lg p-3 space-y-3 min-h-[220px] "+(dropStage===stage?"bg-yellow-100 ring-2 ring-yellow-500":"bg-slate-100")} onDragOver={e=>{if(admin&&dragId&&!busy){e.preventDefault();e.dataTransfer.dropEffect="move";setDropStage(stage)}}} onDragLeave={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setDropStage(null)}} onDrop={e=>{if(admin&&dragId){e.preventDefault();void moveCard(dragId,stage)}}} style={{width:'calc((100% - 48px) / 5)',minWidth:190}}>
  <h2 className="text-sm font-semibold">{tr(names[i])} <span className="text-slate-500">{visible.filter(t=>t.stage===stage).length}</span></h2>
- {visible.filter(t=>t.stage===stage).sort((a,b)=>a.position-b.position).map(t=><article key={t.id} className="rounded-lg border border-slate-200 bg-white p-3 space-y-2"><h3 className="text-sm font-semibold">{t.title}</h3><p className="text-xs text-slate-500">{t.priority}{admin&&!t.published?' · Private':''}</p><details className="text-sm"><summary>{tr("Details")}</summary><p className="whitespace-pre-wrap break-words">{t.description}</p></details>{admin&&<div className="flex flex-wrap gap-2"><button className={control} onClick={()=>setDraft({...t})}>{tr("Edit / move")}</button><button className={control} onClick={()=>void copyTask(t)}>{tr("Copy for ChatGPT")}</button></div>}</article>)}
+ {visible.filter(t=>t.stage===stage).sort((a,b)=>a.position-b.position).map(t=><article key={t.id} draggable={admin&&!busy} onDragStart={e=>{if(!admin||busy){e.preventDefault();return}e.dataTransfer.setData("text/plain",t.id);e.dataTransfer.effectAllowed="move";setDragId(t.id)}} onDragEnd={()=>{setDragId(null);setDropStage(null)}} className={"rounded-lg border border-slate-200 bg-white p-3 space-y-2 "+(admin?"cursor-grab active:cursor-grabbing ":"")+(dragId===t.id?"opacity-50":"")}><h3 className="text-sm font-semibold">{t.title}</h3><p className="text-xs text-slate-500">{t.priority}{admin&&!t.published?' · Private':''}</p><details className="text-sm"><summary>{tr("Details")}</summary><p className="whitespace-pre-wrap break-words">{t.description}</p></details>{admin&&<div className="flex flex-wrap gap-2"><button className={control} onClick={()=>setDraft({...t})}>{tr("Edit / move")}</button><button className={control} onClick={()=>void copyTask(t)}>{tr("Copy for ChatGPT")}</button></div>}</article>)}
  {admin&&<button className="text-sm text-slate-600" onClick={()=>setDraft(blank(stage))}>+ {tr('Add task')}</button>}
  </section>)}</div>}
  {draft&&admin&&<form className="rounded-lg border bg-white p-4 space-y-3" onSubmit={e=>{e.preventDefault();void save()}}>
