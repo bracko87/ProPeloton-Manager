@@ -24,8 +24,8 @@ begin
     when a.source='race' then (
       select sum((j.value #>> '{}')::numeric)
       from public.rider_race_development_events e
-      cross join lateral jsonb_each(e.progress_bank_progress_json) j
-      where e.rider_id=p_rider_id and e.team_id=p_club_id and e.stage_date=a.activity_date
+      cross join lateral jsonb_each(case when jsonb_typeof(e.progress_bank_progress_json)='object' then e.progress_bank_progress_json else '{}'::jsonb end) j
+      where e.rider_id=p_rider_id and e.stage_date=a.activity_date
       and e.applied_to_progress_bank and jsonb_typeof(j.value)='number'
       and j.key in ('sprint','climbing','time_trial','endurance','flat','recovery','resistance','race_iq','teamwork')
     ) else null end
