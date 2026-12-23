@@ -102,9 +102,9 @@ insert into public.race_team_entries(race_id,club_id,participating_club_id,statu
 values ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','accepted');
 insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001');
 update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
-do $ begin
+do $$ begin
  if not private.ppm_travel_pilot_club_v1('10000000-0000-0000-0000-000000000001') or private.ppm_travel_pilot_club_v1('10000000-0000-0000-0000-000000000002') or private.ppm_travel_pilot_club_v1(null) then raise exception 'Pilot eligibility mismatch'; end if;
-end $;
+end $$;
 update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
 select set_config('request.jwt.claim.sub','90000000-0000-0000-0000-000000000001',true);
 select set_config('request.jwt.claim.role','authenticated',true);
