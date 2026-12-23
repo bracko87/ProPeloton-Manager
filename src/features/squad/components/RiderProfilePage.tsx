@@ -1859,7 +1859,7 @@ function RichRiderPerformanceAnalysisPage({
   recentRacesUnavailable,
   monthlyPointsHistory,
   recentTrainingSessions,
-  skillProgressHistory,
+  progressClubId,
   careerHistory,
   raceSharpness,
   profileAge,
@@ -1880,13 +1880,12 @@ function RichRiderPerformanceAnalysisPage({
   recentRacesUnavailable: boolean
   monthlyPointsHistory: RiderMonthlyPointsRow[]
   recentTrainingSessions: RiderTrainingSessionPoint[]
-  skillProgressHistory: RiderSkillProgressPoint[]
+  progressClubId?: string
   careerHistory: RiderCareerHistoryRow[]
   raceSharpness: RiderRaceSharpnessUiRow | null
   profileAge: number | null
   gameDate?: string | null
 }) {
-  const [skillHistoryWeeks, setSkillHistoryWeeks] = useState<26 | 52>(52)
   const [showInternationalPoints, setShowInternationalPoints] = useState(true)
   const [showSprintPoints, setShowSprintPoints] = useState(false)
   const [showClimbPoints, setShowClimbPoints] = useState(false)
@@ -1969,67 +1968,6 @@ function RichRiderPerformanceAnalysisPage({
     1
 
   const currentGameDate = parseGameDate(gameDate)
-
-  const visibleSkillHistory = [...skillProgressHistory]
-    .filter((row) => parseGameDate(row.week_start_date).getTime() <= currentGameDate.getTime())
-    .sort(
-      (a, b) =>
-        parseGameDate(a.week_start_date).getTime() - parseGameDate(b.week_start_date).getTime(),
-    )
-    .slice(-skillHistoryWeeks)
-
-  const skillHistoryLabels = visibleSkillHistory.map((row) => {
-    if (row.week_label?.trim()) return row.week_label
-    const snapshotDate = parseGameDate(row.week_start_date)
-    return snapshotDate.toLocaleDateString(getRiderProfileLocale(), {
-      day: '2-digit',
-      month: 'short',
-      timeZone: 'UTC',
-    })
-  })
-
-  const skillHistorySeries = [
-    { name: rp('skills.sprint'), key: 'sprint', strokeClass: 'stroke-amber-500' },
-    { name: rp('skills.climbing'), key: 'climbing', strokeClass: 'stroke-emerald-500' },
-    { name: rp('skills.timeTrial'), key: 'time_trial', strokeClass: 'stroke-blue-500' },
-    { name: rp('skills.endurance'), key: 'endurance', strokeClass: 'stroke-violet-500' },
-    { name: rp('skills.flat'), key: 'flat', strokeClass: 'stroke-cyan-500' },
-    { name: rp('skills.recovery'), key: 'recovery', strokeClass: 'stroke-green-600' },
-    { name: rp('skills.resistance'), key: 'resistance', strokeClass: 'stroke-rose-500' },
-    { name: rp('skills.raceIq'), key: 'race_iq', strokeClass: 'stroke-indigo-500' },
-    { name: rp('skills.teamwork'), key: 'teamwork', strokeClass: 'stroke-pink-500' },
-  ].map((series) => ({
-    name: series.name,
-    strokeClass: series.strokeClass,
-    values: visibleSkillHistory.map((row) =>
-      normalizeNumber(row[series.key as keyof RiderSkillProgressPoint]),
-    ),
-  }))
-
-  // Display actual weekly recorded values alongside the chart, not just a
-  // graph that can look empty when very few data points are available.
-  const lastSnapshot = visibleSkillHistory.at(-1)
-  const previousSnapshot = visibleSkillHistory.length > 1 ? visibleSkillHistory.at(-2) : null
-  const firstEightWeekSnapshot = visibleSkillHistory.length > 0
-    ? visibleSkillHistory[Math.max(0, visibleSkillHistory.length - 9)]
-    : null
-  const progressionSkills = [
-    { key: 'sprint', label: rp('skills.sprint') },
-    { key: 'climbing', label: rp('skills.climbing') },
-    { key: 'time_trial', label: rp('skills.timeTrial') },
-    { key: 'endurance', label: rp('skills.endurance') },
-    { key: 'flat', label: rp('skills.flat') },
-    { key: 'recovery', label: rp('skills.recovery') },
-    { key: 'resistance', label: rp('skills.resistance') },
-    { key: 'race_iq', label: rp('skills.raceIq') },
-    { key: 'teamwork', label: rp('skills.teamwork') },
-  ] as const
-  const eightWeekTotal = lastSnapshot && firstEightWeekSnapshot
-    ? progressionSkills.reduce((sum, item) => sum +
-      (lastSnapshot[item.key] - firstEightWeekSnapshot[item.key]), 0)
-    : null
-
-  const loadedSkillSnapshotCount = visibleSkillHistory.length
 
   const monthlyCareerTrendLabels = monthlyPointsHistory.map((row) =>
     formatGameMonthSeasonLabel(row.month_start, gameDate, currentSeasonNumber),
@@ -2408,109 +2346,8 @@ function RichRiderPerformanceAnalysisPage({
       </div>
 
       <div id="training-and-skill-development" className="scroll-mt-24">
-        <AnalysisCard
-          title={rp('owned.trainingDevelopment')}
-          subtitle={rp('owned.trainingDevelopmentSubtitle')}
-        >
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-            <div>
-              <div className="text-sm font-semibold text-slate-900">{rp('skills.skillProgression')}</div>
-              <div className="mt-1 text-sm text-slate-500">
-                {rp('skills.skillProgressionDescription')}
-              </div>
-            </div>
-
-            <div className="inline-flex self-start rounded-xl border border-slate-200 bg-slate-50 p-1">
-              <button
-                type="button"
-                onClick={() => setSkillHistoryWeeks(26)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  skillHistoryWeeks === 26
-                    ? 'bg-white text-slate-950 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                {rp('skills.last26Weeks')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSkillHistoryWeeks(52)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  skillHistoryWeeks === 52
-                    ? 'bg-white text-slate-950 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                {rp('skills.last52Weeks')}
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">{rp('skills.last52Weeks')}</div>
-              <div className="mt-1 text-lg font-bold text-slate-900">{visibleSkillHistory.length} recorded weeks</div>
-              <div className="text-xs text-slate-500">{lastSnapshot?.week_start_date ?? 'No history yet'}</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">Last recorded week</div>
-              <div className="mt-1 text-lg font-bold text-slate-900">{lastSnapshot?.week_label ?? '—'}</div>
-              <div className="text-xs text-slate-500">Weekly snapshots from your actual rider development</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">Last up to 8 weeks · all nine skills</div>
-              <div className={`mt-1 text-lg font-bold ${eightWeekTotal != null && eightWeekTotal>0 ? 'text-emerald-700' : eightWeekTotal != null && eightWeekTotal<0 ? 'text-rose-700' : 'text-slate-900'}`}>
-                {eightWeekTotal == null ? '—' : `${eightWeekTotal>0?'+':''}${eightWeekTotal}`}
-              </div>
-              <div className="text-xs text-slate-500">Sum of recorded skill-point changes</div>
-            </div>
-          </div>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-            <table className="min-w-[570px] w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500"><tr>
-                <th className="px-3 py-2">Skill</th><th className="px-3 py-2 text-right">Current</th>
-                <th className="px-3 py-2 text-right">Previous week</th><th className="px-3 py-2 text-right">Change</th>
-              </tr></thead>
-              <tbody className="divide-y divide-slate-100">
-                {progressionSkills.map(item => {
-                  const last = lastSnapshot?.[item.key]
-                  const prev = previousSnapshot?.[item.key]
-                  const diff = last != null && prev != null ? last-prev : null
-                  return <tr key={item.key}>
-                    <td className="px-3 py-2 font-medium text-slate-700">{item.label}</td>
-                    <td className="px-3 py-2 text-right font-semibold">{last ?? '—'}</td>
-                    <td className="px-3 py-2 text-right">{prev ?? '—'}</td>
-                    <td className={`px-3 py-2 text-right font-semibold ${diff != null && diff>0 ? 'text-emerald-700' : diff != null && diff<0 ? 'text-rose-700' : 'text-slate-600'}`}>
-                      {diff == null ? '—' : `${diff>0?'+':''}${diff}`}
-                    </td>
-                  </tr>
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-4">
-            <MultiLineTrendChart
-              series={skillHistorySeries}
-              labels={skillHistoryLabels}
-              height={320}
-              yMin={0}
-              yMax={100}
-              yTickCount={11}
-              axisFontSize={6}
-              showVerticalGridLines
-              selectableSeries
-              lineWidth={1.5}
-              dotRadius={2.25}
-            />
-
-            {loadedSkillSnapshotCount <= 1 ? (
-              <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800">
-                {loadedSkillSnapshotCount === 1 ? rp('owned.oneSnapshot') : rp('owned.noSnapshot')}
-              </div>
-            ) : null}
-          </div>
-        </AnalysisCard>
-
+        {progressClubId && <RiderBankProgress clubId={progressClubId} riderId={rider.id} premium={true} gameDate={gameDate} skillRows={skillRows} />}
+        
         <AnalysisCard
           title={rp('owned.performanceMatrix')}
           subtitle={rp('owned.performanceMatrixSubtitle')}
@@ -3237,12 +3074,73 @@ function getRiderActivitySecondaryText(activity: RiderRecentActivityDay): string
   return null
 }
 
-function RiderRecentActivityList({ activities }: { activities: RiderRecentActivityDay[] }) {
+function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { clubId: string; riderId: string; premium: boolean; gameDate: unknown; skillRows?: Array<{ key: string; label: string; value?: number | null }> }) {
+  const { t } = useTranslation('riderProfile')
+  const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; skill_value?: number; rider_id?: string }[]>([])
+  const [status, setStatus] = useState('loading')
+  const [weeklyDirection, setWeeklyDirection] = useState<Record<string, number>>({})
+  useEffect(() => {
+    let active = true
+    setWeeklyDirection({})
+    void supabase.rpc('get_rider_weekly_direction_v1', { p_club_id: clubId, p_rider_id: riderId }).then(({ data, error }) => {
+      if (active && !error && Array.isArray(data)) setWeeklyDirection(Object.fromEntries(data.map((row: { attribute_code: string; delta_value: number }) => [row.attribute_code, Number(row.delta_value)])))
+    })
+    return () => { active = false }
+  }, [clubId, riderId, gameDate])
+  useEffect(() => {
+    let active = true
+    setStatus('loading')
+    setRows([])
+    const request = premium
+      ? supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId })
+      : supabase.rpc('get_rider_top_training_progress_v1', { p_club_id: clubId, p_rider_id: riderId })
+    void Promise.resolve(request).then(({ data, error }) => {
+      if (!active) return
+      if (error) { setStatus('error'); return }
+      setRows((Array.isArray(data) ? data : []).filter(row => !premium || row.rider_id === riderId))
+      setStatus('ready')
+    }).catch(() => { if (active) setStatus('error') })
+    return () => { active = false }
+  }, [clubId, riderId, premium, gameDate])
+  return <div className="rounded-xl border border-slate-200 bg-white p-5">
+    <div className="font-semibold text-slate-900">{premium ? t('trainingProgress.title') : t('trainingProgress.closest')}</div>
+    <div className="mt-1 text-xs text-slate-500">{t('trainingProgress.subtitle')}</div>
+    {status === 'loading' ? <div className="mt-3 text-sm text-slate-500">{t('trainingProgress.loading')}</div> : status === 'error' ? <div className="mt-3 text-sm text-rose-700">{t('trainingProgress.unavailable')}</div> : rows.length === 0 ? <div className="mt-3 text-sm text-slate-500">{t('trainingProgress.empty')}</div> : <div className="mt-4 space-y-3">
+      {rows.map(row => {
+        const value = Number(row.progress_points)
+        const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : null
+        const current = row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value
+        const capped = current === 100 && (percent ?? 0) >= 0
+        const delta = weeklyDirection[row.attribute_code]
+        return <div key={row.attribute_code}>
+          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"} <span className={delta > 0 ? 'text-emerald-700' : delta < 0 ? 'text-rose-700' : 'text-slate-400'}>{delta == null ? '—' : delta > 0 ? '↑ +' + delta : delta < 0 ? '↓ ' + delta : '· 0'}</span></span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent > 0 ? '+' : ''}${percent.toLocaleString()}%`}</span></div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={(percent ?? 0) < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{ width: (capped ? 100 : Math.min(100, Math.abs(percent ?? 0))) + '%' }} /></div>
+        </div>
+      })}
+    </div>}
+  </div>
+}
+
+function RiderRecentActivityList({ activities, clubId, riderId }: { activities: RiderRecentActivityDay[]; clubId?: string | null; riderId: string }) {
+  const [dailyPoints, setDailyPoints] = useState<Record<string, number | null>>({})
+  useEffect(() => {
+    let cancelled = false
+    setDailyPoints({})
+    if (clubId) {
+      void supabase.rpc('get_rider_daily_development_v1', { p_club_id: clubId, p_rider_id: riderId }).then(({ data, error }) => {
+        if (!cancelled && !error && Array.isArray(data)) {
+          setDailyPoints(Object.fromEntries(data.map((row: { activity_date: string; source: string; development_points: number | null }) => [row.activity_date + ':' + row.source, row.development_points == null ? null : Number(row.development_points)])))
+        }
+      })
+    }
+    return () => { cancelled = true }
+  }, [clubId, riderId, activities])
+
   const rows = activities.slice(0, 5)
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="hidden grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
+      <div className="hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 xl:grid">
         <div>{rp('ownedActivity.date')}</div>
         <div>{rp('ownedActivity.activity')}</div>
         <div>{rp('ownedActivity.details')}</div>
@@ -3252,6 +3150,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
 
       <div className="divide-y divide-slate-200">
         {rows.map((activity, index) => {
+          const points = dailyPoints[String(activity.date) + ':' + activity.source]
           const badge = getRiderActivityBadge(activity)
           const mainText = getRiderActivityMainText(activity)
           const secondaryText = getRiderActivitySecondaryText(activity)
@@ -3261,10 +3160,10 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
           return (
             <div
               key={`${activity.date ?? 'unknown'}-${activity.source}-${index}`}
-              className="grid gap-3 px-4 py-3 md:grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] md:items-center"
+              className="grid gap-3 px-4 py-3 xl:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] xl:items-center"
             >
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.date')}
                 </div>
                 <div className="text-sm font-medium text-slate-800">
@@ -3273,7 +3172,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.activity')}
                 </div>
                 <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${badge.className}`}>
@@ -3282,21 +3181,21 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div className="min-w-0">
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.details')}
                 </div>
-                <div className="truncate text-sm font-semibold text-slate-900" title={mainText}>
+                <div className="break-words text-sm font-semibold text-slate-900" title={mainText}>
                   {mainText}
                 </div>
                 {secondaryText ? (
-                  <div className="mt-0.5 truncate text-xs text-slate-500" title={secondaryText}>
+                  <div className="mt-0.5 break-words text-xs text-slate-500" title={secondaryText}>
                     {secondaryText}
                   </div>
                 ) : null}
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.intensity')}
                 </div>
                 <div className="text-sm text-slate-700">
@@ -3311,11 +3210,11 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
               </div>
 
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 md:hidden">
+                <div className="text-xs font-semibold uppercase tracking-wide text-slate-400 xl:hidden">
                   {rp('ownedActivity.development')}
                 </div>
                 <div className="text-sm font-medium text-slate-800">
-                  {isTraining ? formatChartAxisLabel(activity.developmentValue) : '—'}
+                  {points == null ? '—' : (points > 0 ? '+' : '') + points.toLocaleString(undefined, { maximumFractionDigits: 4 })}
                 </div>
                 {isTraining && activity.fatigueLoad !== 0 ? (
                   <div className="mt-0.5 text-xs text-slate-500">
@@ -5889,7 +5788,8 @@ export default function RiderProfilePage({
                       {teamDefaultForFocusedRider ? <div className="mt-3 text-sm text-slate-600">{t('ownedTraining.teamDefault')}{' '}<span className="font-medium text-slate-800">{formatTrainingFocusLabel(teamDefaultForFocusedRider.focus_code)}</span>{' · '}<span className="font-medium text-slate-800">{formatTrainingIntensityLabel(teamDefaultForFocusedRider.intensity)}</span>{' · '}{teamDefaultForFocusedRider.auto_when_free ? t('ownedTraining.autoWhenFree') : t('ownedTraining.manualOnly')}</div> : null}
                     </div>
 
-                    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+                    <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} premium={false} gameDate={gameDate} skillRows={skillRows} />
+                    <div className="grid min-w-0 items-start gap-5">
                       <div className="self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
                           <div className="flex items-start justify-between gap-4">
@@ -5913,7 +5813,7 @@ export default function RiderProfilePage({
                       <div className="rounded-lg bg-white p-5 shadow">
                         <div className="text-lg font-semibold text-slate-900">{t('ownedTraining.activityTitle')}</div>
                         <div className="mt-1 text-sm text-slate-500">{t('ownedTraining.activitySubtitle')}</div>
-                        {trainingSessionsLoading ? <div className="mt-6 text-sm text-slate-500">{t('ownedTraining.loadingActivity')}</div> : trainingActivityError ? <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{trainingActivityError}</div> : recentActivityDays.length === 0 ? <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">{t('ownedTraining.noActivity')}</div> : <div className="mt-5"><RiderRecentActivityList activities={recentActivityDays} /></div>}
+                        {trainingSessionsLoading ? <div className="mt-6 text-sm text-slate-500">{t('ownedTraining.loadingActivity')}</div> : trainingActivityError ? <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{trainingActivityError}</div> : recentActivityDays.length === 0 ? <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">{t('ownedTraining.noActivity')}</div> : <div className="mt-5"><RiderRecentActivityList activities={recentActivityDays} clubId={focusedTrainingRider?.club_id} riderId={selectedRider.id} /></div>}
                       </div>
                     </div>
 
@@ -5945,14 +5845,14 @@ export default function RiderProfilePage({
                         {t('premiumCenter:integrations.riderProfile.body')}
                       </div>
                       <Link
-                        to="/dashboard/premium-center?tab=development"
+                        to="/dashboard/training?tab=development"
                         className="shrink-0 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-black"
                       >
                         {t('premiumCenter:integrations.riderProfile.open')}
                       </Link>
                     </div>
                   </SectionCard>
-                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} skillProgressHistory={skillProgressHistory} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
+                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} progressClubId={focusedTrainingRider?.club_id} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
                 </>
               )}
             </div>
