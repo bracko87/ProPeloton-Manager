@@ -211,5 +211,11 @@
     "finish": "Termina por ahora.",
     "skip": "Saltar tutorial",
     "close": "Cerrar tutorial"
+  },
+  "travel": {
+    "title": "Calendario de viajes del equipo",
+    "lock": "Plazo de alineación",
+    "departure": "Salida prevista",
+    "actual": "Salida registrada"
   }
 }

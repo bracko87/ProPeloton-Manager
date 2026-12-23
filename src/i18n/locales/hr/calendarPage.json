@@ -211,5 +211,11 @@
     "finish": "Završi za sada",
     "skip": "Preskoči tutorijal",
     "close": "Zatvori tutorijal"
+  },
+  "travel": {
+    "title": "Raspored putovanja ekipe",
+    "lock": "Rok za sastav ekipe",
+    "departure": "Planirani polazak",
+    "actual": "Evidentirani polazak"
   }
 }

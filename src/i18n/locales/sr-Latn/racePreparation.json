@@ -727,5 +727,22 @@
       "Downhill": "Spust",
       "Cobbles": "Kaldrma"
     }
+  },
+  "travel": {
+    "title": "Priprema putovanja",
+    "normal": "Uobičajeno putovanje",
+    "two": "Putovanje 2 dana pre trke",
+    "three": "Putovanje 3 dana pre trke",
+    "estimatedFatigue": "Procenjeni umor od putovanja",
+    "extraRecovery": "Mogući dodatni oporavak",
+    "estimateNote": "Stvarni oporavak zavisi od umora i aktivnosti. Raniji dolazak povećava troškove smeštaja.",
+    "departure": "Planirani polazak",
+    "lock": "Rok za sastav ekipe",
+    "actual": "Evidentirani polazak",
+    "reservation": "Ranije putovanje pomera rok za sastav ekipe. Postojeća pravila rezervacije i dalje važe.",
+    "locked": "Izbor putovanja nije dostupan.",
+    "saving": "Čuvanje opcije putovanja…",
+    "error": "Opciju nije moguće sačuvati. Osvežite stranicu i pokušajte ponovo.",
+    "lodgingNote": "Smeštaj uključuje dodatna noćenja."
   }
 }

@@ -211,5 +211,11 @@
     "finish": "Für jetzt beenden",
     "skip": "Tutorial überspringen",
     "close": "Tutorial schließen"
+  },
+  "travel": {
+    "title": "Reiseplan des Teams",
+    "lock": "Aufstellungsfrist",
+    "departure": "Geplante Abreise",
+    "actual": "Erfasste Abreise"
   }
 }

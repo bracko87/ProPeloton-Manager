@@ -727,5 +727,22 @@
       "Downhill": "Abfahrt",
       "Cobbles": "Kopfsteinpflaster"
     }
+  },
+  "travel": {
+    "title": "Reisevorbereitung",
+    "normal": "Normale Anreise",
+    "two": "Anreise 2 Tage vor dem Rennen",
+    "three": "Anreise 3 Tage vor dem Rennen",
+    "estimatedFatigue": "Geschätzte Reisemüdigkeit",
+    "extraRecovery": "Mögliche zusätzliche Erholung",
+    "estimateNote": "Die tatsächliche Erholung hängt von Müdigkeit und Aktivität ab. Eine frühere Anreise erhöht die Unterkunftskosten.",
+    "departure": "Geplante Abreise",
+    "lock": "Aufstellungsfrist",
+    "actual": "Erfasste Abreise",
+    "reservation": "Eine frühere Anreise zieht die Aufstellungsfrist vor. Die bestehenden Reservierungsregeln gelten weiterhin.",
+    "locked": "Die Reiseoption kann nicht geändert werden.",
+    "saving": "Reiseoption wird gespeichert…",
+    "error": "Reiseoption konnte nicht gespeichert werden. Bitte aktualisieren und erneut versuchen.",
+    "lodgingNote": "Die Unterkunftskosten enthalten zusätzliche Übernachtungen."
   }
 }
