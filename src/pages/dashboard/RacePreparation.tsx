@@ -1,3 +1,4 @@
+import { RaceTerrainBadge, getRaceTerrains } from "../../components/RaceTerrainBadge";
 import { preparationGuide } from '../../lib/preparationGuide.mjs';
 import { tourName } from '../../lib/indonesiaTour.mjs';
 import { readRegistrationTimelineV2, parseRegistrationGameTime, formatRegistrationGameTime, registrationLabels } from '../../lib/raceRegistrationPresentationV2';
@@ -861,9 +862,12 @@ function formatBlockedResourceReason(
     blocked.blocking_end_date,
   );
 
+  const prefix = blocked.resource_type === "rider"
+    ? blocked.asset_slot_key === "reserved" ? "Reserved for" : blocked.asset_slot_key === "locked" ? "Locked for" : "Already assigned to"
+    : "Already assigned to";
   return range && range !== "—"
-    ? `Already assigned to ${raceName} (${range})`
-    : `Already assigned to ${raceName}`;
+    ? `${prefix} ${raceName} (${range})`
+    : `${prefix} ${raceName}`;
 }
 
 function isUuid(value: unknown): value is string {
@@ -2018,7 +2022,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
   const cleanSelectedRiderIds = useMemo(() => {
     return selectedRiderIds.filter(
-      (id) => !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+      (id) => !medicallyUnavailableRiderIds.has(id),
     );
   }, [blockedRiderIds, medicallyUnavailableRiderIds, selectedRiderIds]);
 
@@ -2370,7 +2374,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const next = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
       return next.length === current.length ? current : next;
     });
@@ -3345,6 +3349,12 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   function toggleRider(riderId: UUID) {
     if (!canEdit) return;
 
+    if (selectedRiderIds.includes(riderId)) {
+      setSelectedRiderIds(current => current.filter(id => id !== riderId));
+      setErrorMessage(null);
+      return;
+    }
+
     if (blockedRiderIds.has(riderId)) {
       setErrorMessage(
         racePrepText("errors.blockedRider"),
@@ -3362,7 +3372,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const currentClean = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
 
       if (currentClean.includes(riderId)) {
@@ -5192,6 +5202,7 @@ function RaceHeaderCard({
                 getText(race, "end_date"),
               )}
             />
+            <RaceTerrainBadge terrains={getRaceTerrains(stages.map(stage => ({ terrain_type: String(stage.terrain_type ?? "") })))} t={key => t("calendarPage:" + key)} />
             <InfoChip label={t("header.class")} value={raceClassCode || "—"} />
             <InfoChip
               label={t("header.riders")}
@@ -9395,7 +9406,7 @@ function SelectedStagePlanProfileCard({ stage }: { stage: JsonRecord }) {
             <div>
               <div className="text-xs text-slate-500">{raceDetailText("stage.terrain")}</div>
               <div className="mt-1 font-semibold text-slate-950">
-                {metricValue(terrainType ? titleFromSnake(terrainType) : null)}
+                <RaceTerrainBadge terrains={getRaceTerrains([{ terrain_type: terrainType }])} t={key => raceDetailText("calendarPage:" + key)} />
               </div>
             </div>
             <div>
@@ -13678,9 +13689,9 @@ function RiderSelectionCard({
       <button
         type="button"
         disabled={!canEdit || medicallyUnavailable}
-        aria-disabled={blocked || medicallyUnavailable}
+        aria-disabled={(blocked && !selected) || medicallyUnavailable}
         onClick={(event) => {
-          if (blocked || medicallyUnavailable) {
+          if ((blocked && !selected) || medicallyUnavailable) {
             event.preventDefault();
             return;
           }
