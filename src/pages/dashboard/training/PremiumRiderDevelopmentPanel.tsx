@@ -103,6 +103,8 @@ export default function PremiumRiderDevelopmentPanel({
   const [rows, setRows] = useState<RiderDevelopment[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [expanded, setExpanded] = useState<string[] | null>(null)
+  useEffect(() => { setExpanded(null) }, [clubId])
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
@@ -226,6 +228,9 @@ export default function PremiumRiderDevelopmentPanel({
       return true
     })
   }, [roleFilter, rows, search, statusFilter])
+
+  const sortedRows = useMemo(() => [...filteredRows].sort((a,b) => Number(b.development_8w)-Number(a.development_8w)), [filteredRows])
+  const openIds = expanded ?? (sortedRows[0] ? [sortedRows[0].rider_id] : [])
 
   useEffect(() => {
     if (rows.length === 0) {
@@ -616,12 +621,11 @@ export default function PremiumRiderDevelopmentPanel({
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredRows
-                    .slice()
-                    .sort((a, b) => Number(b.development_8w) - Number(a.development_8w))
-                    .map(rider => {
+                  {sortedRows.map(rider => {
                       const flagUrl = getFlagUrl(rider.country_code)
+                      const isOpen = openIds.includes(rider.rider_id)
                       return (
+                        <React.Fragment key={rider.rider_id}>
                         <tr key={rider.rider_id} className="border-t border-slate-100">
                           <td className="px-4 py-3">
                             <Link
@@ -635,25 +639,27 @@ export default function PremiumRiderDevelopmentPanel({
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.role)}</td>
                           <td className="px-4 py-3 text-slate-900">{rider.overall ?? '—'}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.potential ?? '—'}</td>
-                          <td className="px-4 py-3 min-w-[230px]">
-                            {rider.skill_progress?.length ? <div className="space-y-2">
-                              {[...rider.skill_progress].sort((a,b) => Number(b.progress_points)-Number(a.progress_points)).map(skill => {
-                                const percent = Number(skill.progress_points) * 100
-                                const capped = Number(skill.skill_value) === 100 && percent >= 0
-                                const skillKey = skill.attribute_code === "time_trial" ? "timeTrial" : skill.attribute_code === "race_iq" ? "raceIq" : skill.attribute_code
-                                return <div key={skill.attribute_code}>
-                                  <div className="flex justify-between gap-2 text-xs"><span>{t(`riderProfile:skills.${skillKey}`)} · {skill.skill_value ?? "—"}</span><span className="tabular-nums">{capped ? t('riderProfile:trainingProgress.maximum') : Number.isFinite(percent) ? (percent > 0 ? '+' : '') + formatNumber(percent) + '%' : '—'}</span></div>
-                                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{width: (capped ? 100 : Number.isFinite(percent) ? Math.min(100, Math.abs(percent)) : 0) + '%'}} /></div>
-                                </div>
-                              })}
-                            </div> : '—'}
-                          </td>
+                          <td className="px-4 py-3"><button type="button" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? openIds.filter(id => id !== rider.rider_id) : [...openIds, rider.rider_id])} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-100">{t('riderProfile:trainingProgress.title')} {isOpen ? '▴' : '▾'}</button></td>
                           <td className="px-4 py-3 font-medium text-slate-900">{formatDelta(rider.development_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.overall_delta_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.latest_net_change)}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.fatigue ?? 0}</td>
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.availability_status)}</td>
                         </tr>
+                        {isOpen && <tr className="bg-slate-50"><td colSpan={10} className="px-4 py-3">
+                            {rider.skill_progress?.length ? <div className="grid grid-cols-3 gap-2 lg:grid-cols-9">
+                              {[...rider.skill_progress].sort((a,b) => a.attribute_code.localeCompare(b.attribute_code)).map(skill => {
+                                const percent = Number(skill.progress_points) * 100
+                                const capped = Number(skill.skill_value) === 100 && percent >= 0
+                                const skillKey = skill.attribute_code === "time_trial" ? "timeTrial" : skill.attribute_code === "race_iq" ? "raceIq" : skill.attribute_code
+                                return <div key={skill.attribute_code} className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-center">
+                                  <div className="text-xs break-words"><div>{t(`riderProfile:skills.${skillKey}`)}</div><div className="my-1 text-lg font-semibold">{skill.skill_value ?? "—"}</div><span className={percent < 0 ? "tabular-nums text-rose-700" : "tabular-nums"}>{capped ? t('riderProfile:trainingProgress.maximum') : Number.isFinite(percent) ? (percent > 0 ? '+' : '') + formatNumber(percent) + '%' : '—'}</span></div>
+                                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{width: (capped ? 100 : Number.isFinite(percent) ? Math.min(100, Math.abs(percent)) : 0) + '%'}} /></div>
+                                </div>
+                              })}
+                            </div> : '—'}
+                          </td></tr>}
+                        </React.Fragment>
                       )
                     })}
                 </tbody>
