@@ -14,6 +14,8 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const admin = preview || (!adminLoading && isAdmin)
  const [tasks,setTasks] = useState<Task[]>(()=>preview?stages.map((stage,i)=>({...blank(stage),id:'preview-'+i,title:['New sponsor options','Season calendar improvements','Rider training improvements','Race balance validation','Notification interface','Release preparation','Previous game update','Historical task'][i],description:'Fictional example for local interface testing.',published:i%2===0,position:i})):[])
  const [draft,setDraft] = useState<Task|null>(null)
+ const [notes,setNotes] = useState<Record<string,string>>({})
+ const [noteStatus,setNoteStatus] = useState('')
  const [search,setSearch] = useState('')
  const [importOpen,setImportOpen] = useState(false)
  const [importText,setImportText] = useState('')
@@ -54,6 +56,34 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
      }
      setDraft(null)
    }catch(e){setError((e as Error).message||'Unable to save task')}finally{setBusy(false)}
+ }
+ useEffect(()=>{
+   setNoteStatus('')
+   if(!admin||!draft?.id||preview)return
+   const id=draft.id
+   let active=true
+   setNotes(old=>({...old,[id]:''}))
+   setNoteStatus('Loading private notes…')
+   void (async()=>{
+     try{
+       const {data,error}=await supabase.from('ppm_roadmap_private').select('internal_notes').eq('task_id',id).maybeSingle()
+       if(!active)return
+       if(error)throw error
+       setNotes(old=>({...old,[id]:data?.internal_notes??''}))
+       setNoteStatus('')
+     }catch{if(active)setNoteStatus('Unable to load private notes. Reopen task to retry.')}
+   })()
+   return ()=>{active=false}
+ },[admin,draft?.id,preview])
+ async function saveNotes(){
+   if(!admin||!draft?.id||busy||noteStatus.startsWith('Loading')||noteStatus.startsWith('Unable to load'))return
+   if(preview){setNoteStatus('Preview notes saved');return}
+   setBusy(true)
+   try{
+     const {error}=await supabase.from('ppm_roadmap_private').upsert({task_id:draft.id,internal_notes:notes[draft.id]??''},{onConflict:'task_id'})
+     if(error)throw error
+     setNoteStatus('Private notes saved')
+   }catch{setNoteStatus('Unable to save private notes. Retry.')}finally{setBusy(false)}
  }
  async function copyTask(t:Task){
    try{
@@ -97,7 +127,8 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  <label className="block text-sm">Due date <input type="date" className={control} value={draft.due_at?.slice(0,10)??''} onChange={e=>setDraft({...draft,due_at:e.target.value?e.target.value+'T00:00:00Z':null})}/></label>
  <label className="block text-sm">Order <input type="number" className={control} value={draft.position} onChange={e=>setDraft({...draft,position:Number(e.target.value)})}/></label>
  <label className="block text-sm"><input type="checkbox" checked={draft.published} onChange={e=>setDraft({...draft,published:e.target.checked})}/> Publish to players</label>
- <div className="flex gap-2"><button disabled={busy} className="rounded bg-slate-800 px-4 py-2 text-white">Save</button><button type="button" disabled={busy} className={control} onClick={()=>setDraft(null)}>Cancel</button></div>
+ {draft.id&&<section className="rounded border border-slate-300 p-3 space-y-2"><h3 className="font-semibold text-sm">Private administrator notes</h3><p className="text-xs text-slate-500">Never visible to players. Save separately from public task details.</p><textarea aria-label="Private administrator notes" className={control+' block w-full'} disabled={busy||noteStatus.startsWith('Loading')||noteStatus.startsWith('Unable to load')} value={notes[draft.id]??''} onChange={e=>setNotes(old=>({...old,[draft.id]:e.target.value}))}/><button type="button" className={control} disabled={busy||noteStatus.startsWith('Loading')||noteStatus.startsWith('Unable to load')} onClick={()=>void saveNotes()}>Save private notes</button><p role="status" className="text-xs">{noteStatus}</p></section>}
+ <div className="flex gap-2"><button disabled={busy} className="rounded bg-slate-800 px-4 py-2 text-white">Save</button><button type="button" disabled={busy} className={control} onClick={()=>setDraft(null)}>Cancel</button>{draft.id&&draft.stage!=='archived'&&<button type="button" className={control} onClick={()=>setDraft({...draft,stage:'archived',published:false})}>Archive task</button>}</div>
  </form>}
  </section>
 }
