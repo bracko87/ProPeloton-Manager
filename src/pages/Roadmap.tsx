@@ -135,11 +135,25 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
      setImportOpen(false);setImportText('');setError('')
    }catch(e){setError((e as Error).message||'Invalid task JSON')}
  }
+ async function loadPreview(file:File){
+   if(!preview)return
+   try{
+     const rows=JSON.parse(await file.text())
+     if(!Array.isArray(rows)||rows.length>10000)throw new Error('Expected a local task array.')
+     const ids=new Set<string>()
+     const validated:Task[]=rows.map(v=>{
+       if(!v||typeof v.id!=='string'||!v.id||ids.has(v.id)||typeof v.title!=='string'||!v.title.trim()||v.title.length>300||typeof v.description!=='string'||!stages.includes(v.stage)||!Number.isFinite(v.position)||!['low','normal','high','urgent'].includes(v.priority)||!Array.isArray(v.labels)||!v.labels.every((x:unknown)=>typeof x==='string'))throw new Error('Invalid or duplicate preview task.')
+       ids.add(v.id)
+       return {id:v.id,title:v.title,description:v.description,stage:v.stage,position:v.position,priority:v.priority,labels:v.labels,published:false,due_at:null}
+     })
+     setTasks(validated);setDraft(null);setNotes({});setSearch('');setError('')
+   }catch(e){setError((e as Error).message||'Unable to load preview')}
+ }
  const visible=tasks.filter(t=>(admin||t.published)&& (t.title+' '+t.description).toLowerCase().includes(search.toLowerCase()))
  return <section className="space-y-4 text-slate-900">
  <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">{tr("Development Roadmap")}</h1>{admin&&<div className="flex gap-2"><button className={control} onClick={()=>setImportOpen(v=>!v)}>{tr("Import from ChatGPT")}</button><button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ {tr('New task')}</button></div>}</header>
  {admin&&importOpen&&<section className="rounded-lg border bg-white p-4 space-y-3"><h2 className="font-semibold">{tr("Import from ChatGPT")}</h2><p className="text-sm">Ask ChatGPT for a JSON object with title, description, stage and priority. Paste it below to review before saving.</p><textarea className={control+' block w-full'} rows={6} value={importText} onChange={e=>setImportText(e.target.value)} placeholder={'{"title":"New task","description":"Details","stage":"ideas","priority":"normal"}'}/><button className={control} onClick={importTask}>{tr("Review task")}</button></section>}
- {preview&&<p className="text-sm text-amber-700">Local preview — changes are not saved to the database.</p>}
+ {preview&&<div className="space-y-2"><p className="text-sm text-amber-700">Local preview — changes are not saved to the database.</p><label className="text-xs text-slate-600">Load local roadmap JSON <input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void loadPreview(file);e.target.value=''}} /></label></div>}
  <input className={control} placeholder={tr("Search tasks")} aria-label={tr("Search tasks")} value={search} onChange={e=>setSearch(e.target.value)}/>
  {error&&<p role="alert" className="text-sm text-red-700">{error} <button onClick={()=>setRevision(n=>n+1)}>{tr("Retry")}</button></p>}
  {loading?<p>{tr("Loading roadmap…")}</p>:<div className="flex gap-3 overflow-x-auto pb-4 snap-x">
