@@ -7,7 +7,7 @@ begin
   or not exists(select 1 from public.club_riders cr where cr.club_id=p_club_id and cr.rider_id=p_rider_id) then
     raise exception 'Access denied' using errcode='42501';
   end if;
-  v_week := date_trunc('week',public.get_current_game_date()::timestamp)::date - 7;
+  v_week := date_trunc('week',public.get_current_game_date_date()::timestamp)::date - 7;
   if not exists(select 1 from public.rider_weekly_skill_changes w where w.rider_id=p_rider_id and w.week_start_date=v_week and w.attribute_code='__summary__') then
     return;
   end if;
