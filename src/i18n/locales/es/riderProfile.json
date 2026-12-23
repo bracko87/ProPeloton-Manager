@@ -791,5 +791,15 @@
   "powerProfile": {
     "youthSummary": "La altura y el peso de los jóvenes pueden cambiar mientras crecen; los adultos conservan sus medidas finales.",
     "youthTransferMeaning": "Las medidas U16 cambian como máximo una vez por temporada según la edad. Al ascender se transfieren las últimas medidas juveniles. Los vatios siguen reflejando las habilidades visibles y el peso."
+  },
+  "trainingProgress": {
+    "title": "Progreso de habilidades",
+    "closest": "Próxima mejora de habilidad",
+    "subtitle": "Progreso acumulado · actualización semanal",
+    "loading": "Cargando…",
+    "unavailable": "Progreso no disponible",
+    "empty": "No hay habilidades elegibles",
+    "maximum": "Nivel máximo de habilidad",
+    "decliningRiders": "Ciclistas en declive"
   }
 }

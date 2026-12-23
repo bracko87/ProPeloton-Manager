@@ -125,6 +125,7 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
     let inFlight = false
     let timer: number | null = null
     let failures = 0
+    let activeRequest: AbortController | null = null
     function schedule(delay: number) {
       if (!live) return
       if (timer !== null) window.clearTimeout(timer)
@@ -135,8 +136,18 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
       if (timer !== null) window.clearTimeout(timer)
       timer = null
       inFlight = true
+      const controller = new AbortController()
+      activeRequest = controller
+      let deadline: number | undefined
       try {
-        const { data, error } = await supabase.rpc('get_cycling_public_season_window_v1')
+        const request = supabase.rpc('get_cycling_public_season_window_v1').abortSignal(controller.signal)
+        const timeout = new Promise<never>((_, reject) => {
+          deadline = window.setTimeout(() => {
+            reject(new Error('Availability request timed out'))
+            controller.abort()
+          }, 8000)
+        })
+        const { data, error } = await Promise.race([request, timeout])
         if (!live) return
         if (error || !data || typeof data.locked !== 'boolean' || typeof data.restart_locked !== 'boolean') {
           throw new Error('Availability not verified')
@@ -149,6 +160,8 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
         failures += 1
         setFetchFailed(true)
       } finally {
+        if (deadline !== undefined) window.clearTimeout(deadline)
+        if (activeRequest === controller) activeRequest = null
         inFlight = false
         if (live) schedule(failures ? Math.min(30000, 2000 * 2 ** Math.min(failures - 1, 4)) : 15000)
       }
@@ -159,6 +172,7 @@ export function CyclingSeasonWindowBoundary({ children }: { children: React.Reac
     window.addEventListener('online', focus)
     return () => {
       live = false
+      activeRequest?.abort()
       if (timer !== null) window.clearTimeout(timer)
       window.removeEventListener('focus', focus)
       window.removeEventListener('online', focus)

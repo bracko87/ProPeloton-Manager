@@ -13,7 +13,6 @@ import {
 } from 'recharts'
 import appI18n from '../../../i18n'
 import { supabase } from '../../../lib/supabase'
-import { estimateRiderPower, type RiderPowerEstimate, type RiderPowerSkills } from '../../../lib/riderPower'
 
 type RiderDevelopment = {
   rider_id: string
@@ -31,6 +30,8 @@ type RiderDevelopment = {
   overall_delta_8w: number
   weeks_recorded: number
   /** Real progress stored in the bank, not yet converted into attributes. */
+  closest_skill?: { attribute_code: string; progress_points: number; skill_value: number }
+  skill_progress?: Array<{ attribute_code: string; progress_points: number; skill_value: number }>
   pending_progress?: number
   ready_attribute_points?: number
   ui_state?: string | null
@@ -98,17 +99,17 @@ export default function PremiumRiderDevelopmentPanel({
 }: {
   clubId: string
 }): JSX.Element {
-  const { t } = useTranslation('premiumCenter')
+  const { t } = useTranslation(['premiumCenter', 'riderProfile'])
   const [rows, setRows] = useState<RiderDevelopment[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [expanded, setExpanded] = useState<string[] | null>(null)
+  useEffect(() => { setExpanded(null) }, [clubId])
   const [search, setSearch] = useState('')
   const [roleFilter, setRoleFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
   const [potentialRiderIds, setPotentialRiderIds] = useState<string[]>([])
   const [showPotentialRiderEditor, setShowPotentialRiderEditor] = useState(false)
-  const [powerSummaries, setPowerSummaries] = useState<Array<{ id: string; name: string; power: RiderPowerEstimate }>>([])
-  const [selectedPowerRiderId, setSelectedPowerRiderId] = useState('')
 
   useEffect(() => {
     let active = true
@@ -134,9 +135,11 @@ export default function PremiumRiderDevelopmentPanel({
         const [
           { data: history, error: historyError },
           { data: pending, error: pendingError },
+          { data: bank, error: bankError },
         ] = await Promise.all([
           supabase.rpc('premium_get_rider_skill_history_v1', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_pending_progress_v1', { p_club_id: clubId }),
+          supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId }),
         ])
         if (!active) return
         if (historyError) {
@@ -160,6 +163,15 @@ export default function PremiumRiderDevelopmentPanel({
           if (pendingError) {
             console.warn('Earned rider progress bank is unavailable:', pendingError.message)
           }
+          const allProgress = new Map<string, Array<{ attribute_code: string; progress_points: number; skill_value: number }>>()
+          const closest = new Map<string, { attribute_code: string; progress_points: number; skill_value: number }>()
+          if (!bankError) for (const entry of (bank ?? []) as Array<{ rider_id: string; attribute_code: string; progress_points: number; skill_value: number }>) {
+            const entries = allProgress.get(entry.rider_id) ?? []
+            entries.push(entry)
+            allProgress.set(entry.rider_id, entries)
+            const previous = closest.get(entry.rider_id)
+            if (Number(entry.skill_value) < 100 && (!previous || Number(entry.progress_points) > Number(previous.progress_points))) closest.set(entry.rider_id, entry)
+          }
           setRows(sourceRows.map(row => {
             const recorded = byRider.get(row.rider_id)
             const pendingValues = pendingByRider.get(row.rider_id)
@@ -167,7 +179,8 @@ export default function PremiumRiderDevelopmentPanel({
               ...row,
               pending_progress: pendingError ? undefined : Number(pendingValues?.pending_progress ?? 0),
               ready_attribute_points: pendingError ? undefined : Number(pendingValues?.ready_attribute_points ?? 0),
-              ...row,
+              closest_skill: closest.get(row.rider_id),
+              skill_progress: allProgress.get(row.rider_id),
               development_8w: Number(recorded?.development_8w ?? 0),
               weeks_recorded: Number(recorded?.weeks_recorded ?? 0),
               // The source snapshots contain skill values, not historical
@@ -187,35 +200,6 @@ export default function PremiumRiderDevelopmentPanel({
       active = false
     }
   }, [clubId])
-
-  // Premium power profiles reuse real rider skills; never invent historical watts.
-  useEffect(() => {
-    let active = true
-    const ids = rows.map(row => row.rider_id).slice(0, 50)
-    if (!ids.length) { setPowerSummaries([]); return () => { active = false } }
-    void Promise.all([
-      supabase.from('riders').select('id,sprint,climbing,time_trial,endurance,flat,resistance').in('id',ids),
-      supabase.rpc('get_rider_physiques_v1',{ p_rider_ids: ids }),
-    ]).then(([skillsResult, physiqueResult]) => {
-      if (!active) return
-      if (skillsResult.error || physiqueResult.error) { setPowerSummaries([]); return }
-      const physiques = new Map(
-        ((physiqueResult.data ?? []) as Array<{rider_id:string;weight_kg:number}>)
-          .map(row => [row.rider_id,row.weight_kg])
-      )
-      const names = new Map(rows.map(row => [row.rider_id,row.display_name]))
-      const summaries = ((skillsResult.data ?? []) as Array<RiderPowerSkills & {id:string}>)
-        .flatMap(rider => {
-          const estimate=estimateRiderPower(rider,physiques.get(rider.id))
-          return estimate ? [{id:rider.id,name:names.get(rider.id) || rider.id,power:estimate}] : []
-        })
-        .sort((a,b) => b.power.wPerKg-a.power.wPerKg)
-      setPowerSummaries(summaries)
-    })
-    return () => { active = false }
-  }, [rows])
-
-  const displayedPowerRider = powerSummaries.find(row => row.id===selectedPowerRiderId) ?? powerSummaries[0]
 
   const roles = useMemo(
     () => Array.from(new Set(rows.map(row => row.role).filter((value): value is string => Boolean(value)))).sort(),
@@ -244,6 +228,9 @@ export default function PremiumRiderDevelopmentPanel({
       return true
     })
   }, [roleFilter, rows, search, statusFilter])
+
+  const sortedRows = useMemo(() => [...filteredRows].sort((a,b) => Number(b.development_8w)-Number(a.development_8w)), [filteredRows])
+  const openIds = expanded ?? (sortedRows[0] ? [sortedRows[0].rider_id] : [])
 
   useEffect(() => {
     if (rows.length === 0) {
@@ -302,7 +289,7 @@ export default function PremiumRiderDevelopmentPanel({
     () =>
       rows
         .slice()
-        .sort((a, b) => Number(b.development_8w) - Number(a.development_8w))
+        .sort((a, b) => Number(b.development_8w) - Number(a.development_8w) || Number(b.closest_skill?.progress_points ?? -Infinity) - Number(a.closest_skill?.progress_points ?? -Infinity))
         .slice(0, 8)
         .map(row => ({
           name: row.display_name,
@@ -392,51 +379,7 @@ export default function PremiumRiderDevelopmentPanel({
         </div>
       ) : (
         <>
-          <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <div className="text-base font-semibold text-slate-900">{t('power.title')}</div>
-            <p className="mt-1 text-xs leading-5 text-slate-600">{t('power.explanation')}</p>
-            {displayedPowerRider ? (
-              <>
-                <label className="mt-3 block text-xs font-semibold text-slate-600" htmlFor="premium-power-rider">{t('power.selectRider')}</label>
-                <select id="premium-power-rider" value={displayedPowerRider.id}
-                  onChange={event => setSelectedPowerRiderId(event.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white p-2 text-sm sm:max-w-md">
-                  {powerSummaries.map(row => <option key={row.id} value={row.id}>{row.name}</option>)}
-                </select>
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  {([
-                    [t('power.ftp'), `${displayedPowerRider.power.ftp} W`],
-                    [t('power.wkg'), `${displayedPowerRider.power.wPerKg.toFixed(2)} W/kg`],
-                    [t('power.peak'), `${displayedPowerRider.power.fiveSeconds} W`],
-                    [t('power.fiveMin'), `${displayedPowerRider.power.fiveMinutes} W`],
-                  ] as [string,string][]).map(([label,value]) =>
-                    <div key={label} className="rounded-lg bg-slate-50 p-3">
-                      <div className="text-xs text-slate-500">{label}</div>
-                      <div className="mt-1 font-semibold text-slate-900">{value}</div>
-                    </div>
-                  )}
-                </div>
-                <div className="mt-4 h-[260px] w-full">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={[
-                      {duration:t('power.fiveSec'),watts:displayedPowerRider.power.fiveSeconds},
-                      {duration:t('power.oneMin'),watts:displayedPowerRider.power.oneMinute},
-                      {duration:t('power.fiveMin'),watts:displayedPowerRider.power.fiveMinutes},
-                      {duration:t('power.ftp'),watts:displayedPowerRider.power.ftp},
-                    ]}>
-                      <CartesianGrid strokeDasharray="3 3" />
-                      <XAxis dataKey="duration" tick={{fontSize:11}} />
-                      <YAxis tick={{fontSize:11}} />
-                      <Tooltip formatter={(value) => [`${value} W`,t('power.estimated')]} />
-                      <Bar dataKey="watts" fill="#0f766e" />
-                    </BarChart>
-                  </ResponsiveContainer>
-                </div>
-              </>
-            ) : <p className="mt-3 text-sm text-slate-500">{t('power.unavailable')}</p>}
-            <p className="mt-2 text-xs leading-5 text-slate-500">{t('power.noEngineChange')}</p>
-          </section>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
+          <div className="grid gap-3 grid-cols-2 md:grid-cols-4 xl:grid-cols-7">
             <StatCard label={t('development.avgOverall')} value={formatNumber(metrics.averageOverall)} />
             <StatCard label={t('development.avgPotential')} value={formatNumber(metrics.averagePotential)} />
             <StatCard label={t('development.totalEightWeek')} value={formatDelta(metrics.totalDevelopment)} />
@@ -446,6 +389,17 @@ export default function PremiumRiderDevelopmentPanel({
             <StatCard label={t('development.pendingProgress')} value={metrics.pendingProgress.toLocaleString(undefined, { maximumFractionDigits: 2 })} helper={t('development.pendingProgressHint')} />
           </div>
 
+          <div className="grid gap-3 md:grid-cols-2">
+            {[1, -1].map(direction => {
+              const matching = rows.filter(rider => rider.weeks_recorded > 0 && Number(rider.development_8w) * direction > 0)
+                .sort((a, b) => direction * (Number(b.development_8w) - Number(a.development_8w)))
+              return <section key={direction} className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className={direction > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700'}>{direction > 0 ? '↑' : '↓'} {t(direction > 0 ? 'development.improvingRiders' : 'riderProfile:trainingProgress.decliningRiders')} · {matching.length}</div>
+                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="mt-2 flex justify-between gap-2 text-sm"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="hover:underline">{rider.display_name}</Link><span className={direction > 0 ? 'text-emerald-700' : 'text-rose-700'}>{formatDelta(rider.development_8w)}</span></div>)}
+                <div className="mt-2 text-xs text-slate-500">{t('development.eightWeekDevelopment')}</div>
+              </section>
+            })}
+          </div>
           <div className="grid gap-5 xl:grid-cols-2">
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="text-base font-semibold text-slate-900">{t('development.leaders')}</div>
@@ -663,16 +617,16 @@ export default function PremiumRiderDevelopmentPanel({
                     <th className="px-4 py-3">{t('development.latestWeek')}</th>
                     <th className="px-4 py-3">{t('development.fatigue')}</th>
                     <th className="px-4 py-3">{t('development.availability')}</th>
+                    <th className="px-4 py-3"><span className="sr-only">{t('riderProfile:trainingProgress.title')}</span></th>
                   </tr>
                 </thead>
                 <tbody>
-                  {filteredRows
-                    .slice()
-                    .sort((a, b) => Number(b.development_8w) - Number(a.development_8w))
-                    .map(rider => {
+                  {sortedRows.map(rider => {
                       const flagUrl = getFlagUrl(rider.country_code)
+                      const isOpen = openIds.includes(rider.rider_id)
                       return (
-                        <tr key={rider.rider_id} className="border-t border-slate-100">
+                        <React.Fragment key={rider.rider_id}>
+                        <tr className={isOpen ? "border-t-2 border-yellow-400 bg-yellow-50/50" : "border-t border-slate-200"}>
                           <td className="px-4 py-3">
                             <Link
                               to={`/dashboard/my-riders/${rider.rider_id}`}
@@ -685,12 +639,28 @@ export default function PremiumRiderDevelopmentPanel({
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.role)}</td>
                           <td className="px-4 py-3 text-slate-900">{rider.overall ?? '—'}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.potential ?? '—'}</td>
+                          
                           <td className="px-4 py-3 font-medium text-slate-900">{formatDelta(rider.development_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.overall_delta_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.latest_net_change)}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.fatigue ?? 0}</td>
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.availability_status)}</td>
+                          <td className="px-4 py-3 text-right"><button type="button" aria-expanded={isOpen} aria-label={t('riderProfile:trainingProgress.title')} title={t('riderProfile:trainingProgress.title')} onClick={() => setExpanded(isOpen ? openIds.filter(id => id !== rider.rider_id) : [...openIds, rider.rider_id])} className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-yellow-50"><span aria-hidden="true">{isOpen ? '▴' : '▾'}</span></button></td>
                         </tr>
+                        {isOpen && <tr className="border-b-2 border-yellow-400 bg-yellow-50/50"><td colSpan={10} className="px-4 pb-4 pt-2">
+                            {rider.skill_progress?.length ? <div className="grid grid-cols-3 gap-2 lg:grid-cols-9">
+                              {[...rider.skill_progress].sort((a,b) => a.attribute_code.localeCompare(b.attribute_code)).map(skill => {
+                                const percent = Number(skill.progress_points) * 100
+                                const capped = Number(skill.skill_value) === 100 && percent >= 0
+                                const skillKey = skill.attribute_code === "time_trial" ? "timeTrial" : skill.attribute_code === "race_iq" ? "raceIq" : skill.attribute_code
+                                return <div key={skill.attribute_code} className="min-w-0 rounded-lg border border-slate-200 bg-white p-2 text-center">
+                                  <div className="text-xs break-words"><div>{t(`riderProfile:skills.${skillKey}`)}</div><div className="my-1 text-lg font-semibold">{skill.skill_value ?? "—"}</div><span className={percent < 0 ? "tabular-nums text-rose-700" : "tabular-nums"}>{capped ? t('riderProfile:trainingProgress.maximum') : Number.isFinite(percent) ? (percent > 0 ? '+' : '') + formatNumber(percent) + '%' : '—'}</span></div>
+                                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{width: (capped ? 100 : Number.isFinite(percent) ? Math.min(100, Math.abs(percent)) : 0) + '%'}} /></div>
+                                </div>
+                              })}
+                            </div> : '—'}
+                          </td></tr>}
+                        </React.Fragment>
                       )
                     })}
                 </tbody>
