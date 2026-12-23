@@ -165,7 +165,7 @@ jobs:
               IF result->>'reason' IS DISTINCT FROM 'protected_checkpoint_recovery_required' THEN RAISE EXCEPTION 'Conflicting owner fence failed: % %',f,result; END IF;
               -- A healthy matching owner must pass the early fence.
               -- Disable execution locally so the next gate returns without race work.
-              UPDATE public.race_engine_runtime_control_v1 SET typescript_execution_enabled=false;
+              UPDATE public.race_engine_runtime_control_v1 SET typescript_lifecycle_enabled=false;
               UPDATE public.race_stage_automation_state SET simulation_run_id=r;
               EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
               IF result->>'reason' IS DISTINCT FROM 'phase11b_lifecycle_not_enabled' THEN RAISE EXCEPTION 'Healthy owner fence failed: % %',f,result; END IF;
