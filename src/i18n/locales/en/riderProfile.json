@@ -799,6 +799,7 @@
     "loading": "Loading…",
     "unavailable": "Progress unavailable",
     "empty": "No eligible skills",
-    "maximum": "Maximum skill level"
+    "maximum": "Maximum skill level",
+    "decliningRiders": "Declining riders"
   }
 }
