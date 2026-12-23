@@ -799,6 +799,7 @@
     "loading": "Chargement…",
     "unavailable": "Progression indisponible",
     "empty": "Aucune compétence admissible",
-    "maximum": "Niveau maximal de compétence"
+    "maximum": "Niveau maximal de compétence",
+    "decliningRiders": "Coureurs en déclin"
   }
 }
