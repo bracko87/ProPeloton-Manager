@@ -626,7 +626,7 @@ export default function PremiumRiderDevelopmentPanel({
                       const isOpen = openIds.includes(rider.rider_id)
                       return (
                         <React.Fragment key={rider.rider_id}>
-                        <tr key={rider.rider_id} className="border-t border-slate-100">
+                        <tr className={isOpen ? "border-t-2 border-yellow-400 bg-yellow-50/50" : "border-t border-slate-200"}>
                           <td className="px-4 py-3">
                             <Link
                               to={`/dashboard/my-riders/${rider.rider_id}`}
