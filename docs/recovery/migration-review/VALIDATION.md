@@ -14,3 +14,6 @@ Run 51318237286 passed ten early-fence scenarios across both actual claim functi
 
 ## Supervised recovery timing
 Run 51320227558 passed all ten ownership fixture tests again and five tests of the actual installed absolute-age expression: absent, recent, expired, future and pre-start reset. This validates the expression, not end-to-end watchdog behavior. Baseline smoke and double DDL replay passed. Infrastructure remains blocked by issue #341. No production changes.
+
+## Infrastructure fixture replay
+Run 51330457269 passed all 15 targeted recovery tests and two infrastructure replays using inert cron fixtures in a rolled-back transaction. Eight schedules and supervisor/monitor deactivation verified. Strict historical replay correctly failed because independent controllers are missing. Issue #341 remains a prerequisite for full migration integration. Fixtures are not historical scheduler reconstruction. No production changes.
