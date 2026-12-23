@@ -5845,7 +5845,7 @@ export default function RiderProfilePage({
                         {t('premiumCenter:integrations.riderProfile.body')}
                       </div>
                       <Link
-                        to="/dashboard/premium-center?tab=development"
+                        to="/dashboard/training?tab=development"
                         className="shrink-0 rounded-lg bg-slate-950 px-4 py-2 text-sm font-semibold text-white hover:bg-black"
                       >
                         {t('premiumCenter:integrations.riderProfile.open')}
