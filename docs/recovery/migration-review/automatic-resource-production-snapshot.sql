@@ -605,3 +605,12 @@ BEGIN
     RETURN v_result;
 END;
 $function$;
+
+-- Match production owner-only execute privileges.
+REVOKE ALL ON FUNCTION private.ppm_automatic_resources_eligible_v1(uuid) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_maintain_automatic_resources_v1(boolean) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_provision_automatic_assets_v1(uuid,boolean) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_provision_automatic_resources_v1(uuid,boolean) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_provision_equipment_presets_v1(uuid) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_provision_specialized_equipment_v1(uuid,boolean) FROM PUBLIC,anon,authenticated,service_role;
+REVOKE ALL ON FUNCTION private.ppm_run_automatic_resource_maintenance_v1() FROM PUBLIC,anon,authenticated,service_role;
