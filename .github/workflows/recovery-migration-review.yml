@@ -89,7 +89,7 @@ jobs:
             fi
           done
           timeout 25m supabase start --debug
-          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT md5(prosrc), pg_get_functiondef(oid) FROM pg_proc WHERE oid=to_regprocedure('public.universal_race_stage_finalize_core_survival_v1(uuid)');"
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT md5(prosrc) FROM pg_proc WHERE oid=to_regprocedure('public.universal_race_stage_finalize_core_survival_v1(uuid)');"
           # Replay the existing tracked operational writer only on this disposable DB.
           # The original historical migration fingerprint must still pass unchanged.
           PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f scripts/operations/universal_breakaway_recovery_rider_state_writer_v2.sql
