@@ -24,4 +24,11 @@ for(const revision of [null,originalRevision,corrected]){
 assert.throws(()=>selectRevision(route('unknown'),stage,run,corrected))
 assert.throws(()=>selectRevision(route(corrected),'other',run,corrected))
 assert.throws(()=>selectRevision(route(corrected),stage,'other',corrected))
+for(const revision of [null,originalRevision,corrected]){
+ const selected=selectRevision(route(revision),stage,run,corrected)
+ for(const pinned of [originalRevision,corrected]){
+  assert.throws(()=>verifyCheckpoint(selected,0,run,{selectedEngineSourceCommit:pinned}))
+  if(revision===null)for(let step=1;step<=10;step++)assert.throws(()=>verifyCheckpoint(selected,step,run,{selectedEngineSourceCommit:pinned}))
+ }
+}
 console.log('PASS: routing, bound lookup and checkpoint contract (mock RPC only)')
