@@ -11,7 +11,7 @@ assert.equal(source.split(marker).length,2)
 const temp=join(dir,'private-complete-test.ts')
 writeFileSync(temp,source.split(marker)[0]+'\nexport {executeStep};\n',{flag:'wx'})
 try{
- const {executeStep}=await load('private-positive-test.ts')
+ const {executeStep}=await load('private-complete-test.ts')
  const core=await load('line.ts')
  const {correctedRevision:revision}=await load('candidate-revision.mjs')
  const {prepareVersionIMountainInput}=await load('prepare-version-i-mountain.mjs')
