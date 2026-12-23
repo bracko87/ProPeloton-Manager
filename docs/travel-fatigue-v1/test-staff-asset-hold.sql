@@ -78,6 +78,11 @@ select '40000000-0000-0000-0000-000000000001',cr.rider_id
 from public.club_riders cr where cr.club_id='10000000-0000-0000-0000-000000000001'
 and cr.rider_id<>'20000000-0000-0000-0000-000000000001'
 order by cr.rider_id limit 5;
+insert into public.staff_role_catalog(role_type,display_name,role_group,max_absolute,facility_key,requires_developing_team,gameplay_status,is_market_role,description)
+values ('mechanic','Mechanic','technical',5,'mechanics_workshop_level',false,'live_gameplay',true,'Fixture mechanic') on conflict(role_type) do nothing;
+insert into public.club_infrastructure(club_id,hq_level,mechanics_workshop_level)
+values ('10000000-0000-0000-0000-000000000001',1,1)
+on conflict(club_id) do update set hq_level=greatest(public.club_infrastructure.hq_level,1),mechanics_workshop_level=greatest(public.club_infrastructure.mechanics_workshop_level,1);
 insert into public.club_staff(id,club_id,role_type,staff_name)
 values ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','mechanic','Fixture Mechanic'),
 ('50000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','mechanic','Unassigned Mechanic');
