@@ -1,4 +1,4 @@
--- Saved draft riders reserve overlapping dates; staff and assets retain prior rules.
+-- Saved draft riders, staff and physical assets reserve overlapping dates.
 CREATE OR REPLACE FUNCTION public.get_race_preparation_blocked_resources_v1(p_club_id uuid, p_race_id uuid, p_exclude_race_preparation_id uuid DEFAULT NULL::uuid)
  RETURNS TABLE(resource_type text, resource_id uuid, asset_key text, asset_slot_key text, blocking_race_preparation_id uuid, blocking_race_id uuid, blocking_race_name text, blocking_start_date date, blocking_end_date date)
  LANGUAGE sql
@@ -10,23 +10,6 @@ with target_race as(
          coalesce(r.end_date::date,r.start_date::date) end_date
   from public.races r
   where r.id=p_race_id
-),
-overlapping_preps as(
-  select rp.id race_preparation_id,rp.race_id,r.name race_name,
-         r.start_date::date start_date,
-         coalesce(r.end_date::date,r.start_date::date) end_date
-  from public.race_preparations rp
-  join public.races r on r.id=rp.race_id
-  cross join target_race tr
-  where rp.club_id=p_club_id
-    and rp.id is distinct from p_exclude_race_preparation_id
-    and rp.race_id<>p_race_id
-    and(
-      coalesce(rp.status,'') in ('submitted','locked','sent_to_engine')
-      or coalesce(rp.startlist_status,'') in ('submitted','locked','sent_to_engine')
-    )
-    and r.start_date::date<=tr.end_date
-    and coalesce(r.end_date::date,r.start_date::date)>=tr.start_date
 ),
 overlapping_rider_preps as(
   select rp.id race_preparation_id,rp.race_id,r.name race_name,
@@ -54,7 +37,7 @@ overlapping_rider_preps as(
     and r.start_date::date<=tr.end_date
     and coalesce(r.end_date::date,r.start_date::date)>=tr.start_date
 )
--- For rider rows only, the otherwise unused asset_slot_key carries reservation state.
+-- For rider and staff rows only, the otherwise unused asset_slot_key carries reservation state.
 select 'rider'::text,rpr.rider_id,null::text,op.rider_reservation_state,
        op.race_preparation_id,op.race_id,op.race_name,op.start_date,op.end_date
 from overlapping_rider_preps op
@@ -69,7 +52,7 @@ join public.race_preparation_staff rps on rps.race_preparation_id=op.race_prepar
 
 union all
 
-select 'asset'::text,rpa.asset_id,rpa.asset_key,op.rider_reservation_state,
+select 'asset'::text,rpa.asset_id,rpa.asset_key,rpa.asset_slot_key,
        op.race_preparation_id,op.race_id,op.race_name,op.start_date,op.end_date
 from overlapping_rider_preps op
 join public.race_preparation_assets rpa on rpa.race_preparation_id=op.race_preparation_id
@@ -119,4 +102,4 @@ where wd.status='confirmed'
       is distinct from p_race_id;
 $function$;
 
-DO $migration$ DECLARE d text; a text := 'where b.resource_type=''rider'' and b.resource_id=any(v_rider_ids)'; BEGIN SELECT pg_get_functiondef('public.save_race_preparation_draft_v1(uuid,uuid,uuid[],uuid[],jsonb,jsonb,uuid)'::regprocedure) INTO d; IF strpos(d,a)=0 THEN RAISE EXCEPTION 'Reservation guard anchor missing'; END IF; EXECUTE replace(d,a,$guard$where (b.resource_type='rider' and b.resource_id=any(v_rider_ids)) OR (b.resource_type='staff' and b.resource_id=any(v_staff_ids)) OR (b.resource_type='asset' and exists (select 1 from jsonb_array_elements(v_asset_assignments) x where x->>'asset_id'=b.resource_id::text))$guard$); END $migration$;
+DO $migration$ DECLARE d text; a text := 'where b.resource_type=''rider'' and b.resource_id=any(v_rider_ids)'; BEGIN SELECT pg_get_functiondef('public.save_race_preparation_draft_v1(uuid,uuid,uuid[],uuid[],jsonb,jsonb,uuid)'::regprocedure) INTO d; IF strpos(d,a)=0 THEN RAISE EXCEPTION 'Reservation guard anchor missing'; END IF; EXECUTE replace(replace(d,'One or more selected riders are reserved for an overlapping race','One or more selected riders, staff or assets are reserved for an overlapping race'),a,$guard$where (b.resource_type='rider' and b.resource_id=any(v_rider_ids)) OR (b.resource_type='staff' and b.resource_id=any(v_staff_ids)) OR (b.resource_type='asset' and exists (select 1 from jsonb_array_elements(v_asset_assignments) x where x->>'asset_id'=b.resource_id::text))$guard$); END $migration$;
