@@ -17,6 +17,10 @@ begin
       then (a.metadata->>'development_value_base')::numeric
         *coalesce((a.metadata->>'weather_modifier')::numeric,1)
         *coalesce((a.metadata->>'availability_modifier')::numeric,1)
+    when a.source='training_camp' and a.metadata->>'development_eligible'='true'
+      then case when a.metadata->>'missed_day'='true' then 0::numeric
+        else (a.metadata->>'development_value_base')::numeric
+          *coalesce((a.metadata->>'training_modifier')::numeric,1) end
     when a.source='race' then (
       select sum((j.value #>> '{}')::numeric)
       from public.rider_race_development_events e
