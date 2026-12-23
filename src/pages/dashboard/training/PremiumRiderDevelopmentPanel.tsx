@@ -428,7 +428,7 @@ export default function PremiumRiderDevelopmentPanel({
                       </thead>
                       <tbody>
                         {rows.map(rider => (
-                          <tr key={rider.rider_id} className="border-t border-slate-100">
+                          <tr key={rider.rider_id} className={isOpen ? "border-t-2 border-yellow-400 bg-yellow-50/50" : "border-t border-slate-200"}>
                             <td className="px-3 py-2 font-medium text-slate-800">
                               <Link to={`/dashboard/my-riders/${rider.rider_id}`} className="hover:underline">
                                 {rider.display_name}
@@ -612,12 +612,12 @@ export default function PremiumRiderDevelopmentPanel({
                     <th className="px-4 py-3">{t('development.role')}</th>
                     <th className="px-4 py-3">{t('development.overall')}</th>
                     <th className="px-4 py-3">{t('development.potential')}</th>
-                    <th className="px-4 py-3">{t('riderProfile:trainingProgress.title')}</th>
                     <th className="px-4 py-3">{t('development.eightWeekDevelopment')}</th>
                     <th className="px-4 py-3">{t('development.overallChange')}</th>
                     <th className="px-4 py-3">{t('development.latestWeek')}</th>
                     <th className="px-4 py-3">{t('development.fatigue')}</th>
                     <th className="px-4 py-3">{t('development.availability')}</th>
+                    <th className="px-4 py-3"><span className="sr-only">{t('riderProfile:trainingProgress.title')}</span></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -639,14 +639,15 @@ export default function PremiumRiderDevelopmentPanel({
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.role)}</td>
                           <td className="px-4 py-3 text-slate-900">{rider.overall ?? '—'}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.potential ?? '—'}</td>
-                          <td className="px-4 py-3"><button type="button" aria-expanded={isOpen} onClick={() => setExpanded(isOpen ? openIds.filter(id => id !== rider.rider_id) : [...openIds, rider.rider_id])} className="rounded-md border border-slate-200 px-3 py-1.5 text-xs hover:bg-slate-100">{t('riderProfile:trainingProgress.title')} {isOpen ? '▴' : '▾'}</button></td>
+                          
                           <td className="px-4 py-3 font-medium text-slate-900">{formatDelta(rider.development_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.overall_delta_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.latest_net_change)}</td>
                           <td className="px-4 py-3 text-slate-700">{rider.fatigue ?? 0}</td>
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.availability_status)}</td>
+                          <td className="px-4 py-3 text-right"><button type="button" aria-expanded={isOpen} aria-label={t('riderProfile:trainingProgress.title')} title={t('riderProfile:trainingProgress.title')} onClick={() => setExpanded(isOpen ? openIds.filter(id => id !== rider.rider_id) : [...openIds, rider.rider_id])} className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-yellow-50"><span aria-hidden="true">{isOpen ? '▴' : '▾'}</span></button></td>
                         </tr>
-                        {isOpen && <tr className="bg-slate-50"><td colSpan={10} className="px-4 py-3">
+                        {isOpen && <tr className="border-b-2 border-yellow-400 bg-yellow-50/50"><td colSpan={10} className="px-4 pb-4 pt-2">
                             {rider.skill_progress?.length ? <div className="grid grid-cols-3 gap-2 lg:grid-cols-9">
                               {[...rider.skill_progress].sort((a,b) => a.attribute_code.localeCompare(b.attribute_code)).map(skill => {
                                 const percent = Number(skill.progress_points) * 100
