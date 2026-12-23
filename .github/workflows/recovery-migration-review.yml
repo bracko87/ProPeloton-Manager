@@ -117,12 +117,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          # Inspect infrastructure prerequisites separately from function replay.
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT jobname, schedule, active FROM cron.job ORDER BY jobname;"
           for pass in 1 2; do
-            for file in race-recovery youth-processing infrastructure; do
+            for file in race-recovery youth-processing; do
               PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -1 \
                 -h 127.0.0.1 -p 54322 -U postgres -d postgres \
                 -f "docs/recovery/migration-review/$file.sql"
             done
+          done
+      - name: Replay infrastructure with strict prerequisite checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pass in 1 2; do
+            PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f docs/recovery/migration-review/infrastructure.sql
           done
       - name: Stop and remove disposable Docker services
         if: always()
