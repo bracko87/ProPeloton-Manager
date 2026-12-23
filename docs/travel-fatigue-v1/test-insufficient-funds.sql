@@ -42,6 +42,7 @@ insert into public.starting_roster_role_profiles(slot_no,role_group_key,rider_ro
 (9,'domestique','Domestique','Domestique','domestique',false,false),
 (10,'breakaway','Breakaway','Breakaway','breakaway',false,false);
 insert into auth.users(id,email) values ('90000000-0000-0000-0000-000000000001','travel-fixture@example.invalid');
+insert into public.profiles(id,username,email) values ('90000000-0000-0000-0000-000000000001','travel_fixture_owner','travel-fixture@example.invalid') on conflict(id) do nothing;
 insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path,owner_user_id)
 values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',false,'worldteam','fixtures/travel-test.png','90000000-0000-0000-0000-000000000001');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
