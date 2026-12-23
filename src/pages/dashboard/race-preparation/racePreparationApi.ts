@@ -654,7 +654,7 @@ export async function loadRacePreparationEntries(
         .in("race_id", acceptedRaceIds) : Promise.resolve({ data: [], error: null }),
       supabase
         .from("race_stages")
-        .select("id, race_id, stage_number, stage_date")
+        .select("id, race_id, stage_number, stage_date, terrain_type")
         .in("race_id", raceIds),
     ]);
 
@@ -737,6 +737,7 @@ export async function loadRacePreparationEntries(
         race,
         entry_rules: entryRules,
         preparation,
+        stage_terrains: toArray<JsonRecord>(stagesResult.data).filter(stage => String(stage.race_id) === raceId).map(stage => ({ terrain_type: String(stage.terrain_type ?? "") })),
         stage_count: stageCount || 1,
         saved_stage_plans: preparation ? (progressAvailable ? (savedStagesByPrep.get(String(preparation.id))?.size ?? 0) : null) : 0,
         setup_window_opens_on: setupWindow,

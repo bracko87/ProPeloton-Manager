@@ -75,6 +75,7 @@ export interface RacePreparationTarget {
 }
 
 export interface AcceptedRacePreparationRow {
+  stage_terrains?: { terrain_type: string }[];
   race_team_entry_id: UUID;
   race_id: UUID;
   club_id: UUID;
