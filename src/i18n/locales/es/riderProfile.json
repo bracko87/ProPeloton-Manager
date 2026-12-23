@@ -799,6 +799,7 @@
     "loading": "Cargando…",
     "unavailable": "Progreso no disponible",
     "empty": "No hay habilidades elegibles",
-    "maximum": "Nivel máximo de habilidad"
+    "maximum": "Nivel máximo de habilidad",
+    "decliningRiders": "Ciclistas en declive"
   }
 }
