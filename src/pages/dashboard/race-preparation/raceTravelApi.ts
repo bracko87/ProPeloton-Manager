@@ -12,8 +12,8 @@ export async function loadRaceTravelOption(raceId: string, clubId: string): Prom
 }
 
 export async function saveRaceTravelOption(raceId: string, clubId: string, days: 1 | 2 | 3): Promise<RaceTravelOption> {
-  const { data, error } = await supabase.functions.invoke("race-travel-option", {
-    body: { race_id: raceId, club_id: clubId, travel_days: days },
+  const { data, error } = await supabase.rpc("set_race_travel_option_v1", {
+    p_race_id: raceId, p_club_id: clubId, p_days: days,
   });
   if (error || !data || data.error) throw error ?? new Error("Travel selection rejected");
   return data as RaceTravelOption;
