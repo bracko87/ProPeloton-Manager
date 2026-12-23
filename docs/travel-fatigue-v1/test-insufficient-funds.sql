@@ -41,8 +41,9 @@ insert into public.starting_roster_role_profiles(slot_no,role_group_key,rider_ro
 (8,'domestique','Domestique','Domestique','domestique',false,false),
 (9,'domestique','Domestique','Domestique','domestique',false,false),
 (10,'breakaway','Breakaway','Breakaway','breakaway',false,false);
-insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path)
-values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',true,'worldteam','fixtures/travel-test.png');
+insert into auth.users(id,email) values ('90000000-0000-0000-0000-000000000001','travel-fixture@example.invalid');
+insert into public.clubs(id,name,country_code,primary_color,secondary_color,is_ai,club_tier,logo_path,owner_user_id)
+values ('10000000-0000-0000-0000-000000000001','Travel Fixture Club','DE','#112233','#FFFFFF',false,'worldteam','fixtures/travel-test.png','90000000-0000-0000-0000-000000000001');
 insert into public.riders(id,country_code,first_name,last_name,role,sprint,climbing,time_trial,endurance,flat,recovery,resistance,race_iq,teamwork,potential,birth_date)
 values ('20000000-0000-0000-0000-000000000001','DE','Fixture','Rider','Domestique',60,60,60,60,60,60,60,60,60,70,'1975-01-01');
 insert into public.club_riders(club_id,rider_id,assigned_role)
@@ -93,9 +94,7 @@ update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
 update public.game_state set day_number=16,hour_number=12 where id=true;
--- Use a synthetic human owner, without changing production finance logic.
-insert into auth.users(id,email) values ('90000000-0000-0000-0000-000000000001','travel-fixture@example.invalid');
-update public.clubs set is_ai=false,owner_user_id='90000000-0000-0000-0000-000000000001' where id='10000000-0000-0000-0000-000000000001';
+-- Human ownership established at club creation; no AI conversion.
 do $test$
 declare c uuid:='10000000-0000-0000-0000-000000000001'; r uuid:='30000000-0000-0000-0000-000000000001'; p uuid:='40000000-0000-0000-0000-000000000001'; k text:='auto-deadline-finalise-'||p; a uuid; rejected boolean:=false; result jsonb;
 begin
