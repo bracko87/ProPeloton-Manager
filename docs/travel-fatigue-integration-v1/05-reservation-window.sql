@@ -16,7 +16,7 @@ begin
  ('r.start_date::date start_date','private.ppm_travel_reservation_start_v1(r.id,p_club_id,r.start_date::date) start_date'),
  ('and r.start_date::date<=tr.end_date','and private.ppm_travel_reservation_start_v1(r.id,p_club_id,r.start_date::date)<=tr.end_date')
  ) x(a,b) loop
- if (length(d)-length(replace(d,a,'')))/length(a) <> case when a='r.start_date::date start_date' then 2 else 1 end then raise exception 'Reservation anchor changed: %',a; end if;
+ if (length(d)-length(replace(d,a,'')))/length(a) <> (case when a='r.start_date::date start_date' then 2 else 1 end) then raise exception 'Reservation anchor changed: %',a; end if;
  d:=replace(d,a,b);
  end loop;
  execute d;
