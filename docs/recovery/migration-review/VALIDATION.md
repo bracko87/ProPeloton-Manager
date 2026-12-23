@@ -1,0 +1,10 @@
+# Recovery integration validation
+
+GitHub Actions run 51315331650: https://github.com/bracko87/ProPeloton-Manager/actions/runs/51315331650
+
+- Historical migrations and baseline smoke passed after replaying the tracked breakaway writer prerequisite with the original fingerprint guard intact.
+- All eight candidate function definitions installed twice on the disposable database. This establishes DDL replay, not behavioral recovery or sporting equivalence.
+- Infrastructure replay failed closed: only 24 cron jobs exist in the reconstructed database. Of nine required names, only game-control-center-incident-telemetry-5m and propeloton_checkpoint_transfer_cleanup_15m exist.
+- Missing: market-ai-hourly-by-game-clock, transfer-refresh-market-alerts-v1, race-results-summary-notifications-v2, universal-race-release-supervisor-v1, refresh-market-values-if-new-game-month, community-vote-maintenance-v1, ppm-automatic-resource-maintenance-hourly.
+- Do not fabricate cron jobs, silently skip prerequisites, or deploy these review SQL files automatically. Reconstruct scheduler inventory as a separate task; production configuration already exists.
+- Formal migrations, behavioral tests and main integration remain pending. No production changes were made by this validation.
