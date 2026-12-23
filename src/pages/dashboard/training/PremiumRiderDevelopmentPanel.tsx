@@ -31,8 +31,8 @@ type RiderDevelopment = {
   overall_delta_8w: number
   weeks_recorded: number
   /** Real progress stored in the bank, not yet converted into attributes. */
-  closest_skill?: { attribute_code: string; progress_points: number }
-  skill_progress?: Array<{ attribute_code: string; progress_points: number }>
+  closest_skill?: { attribute_code: string; progress_points: number; skill_value: number }
+  skill_progress?: Array<{ attribute_code: string; progress_points: number; skill_value: number }>
   pending_progress?: number
   ready_attribute_points?: number
   ui_state?: string | null
@@ -100,7 +100,7 @@ export default function PremiumRiderDevelopmentPanel({
 }: {
   clubId: string
 }): JSX.Element {
-  const { t } = useTranslation('premiumCenter')
+  const { t } = useTranslation(['premiumCenter', 'riderProfile'])
   const [rows, setRows] = useState<RiderDevelopment[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -164,14 +164,14 @@ export default function PremiumRiderDevelopmentPanel({
           if (pendingError) {
             console.warn('Earned rider progress bank is unavailable:', pendingError.message)
           }
-          const allProgress = new Map<string, Array<{ attribute_code: string; progress_points: number }>>()
-          const closest = new Map<string, { attribute_code: string; progress_points: number }>()
-          if (!bankError) for (const entry of (bank ?? []) as Array<{ rider_id: string; attribute_code: string; progress_points: number }>) {
+          const allProgress = new Map<string, Array<{ attribute_code: string; progress_points: number; skill_value: number }>>()
+          const closest = new Map<string, { attribute_code: string; progress_points: number; skill_value: number }>()
+          if (!bankError) for (const entry of (bank ?? []) as Array<{ rider_id: string; attribute_code: string; progress_points: number; skill_value: number }>) {
             const entries = allProgress.get(entry.rider_id) ?? []
             entries.push(entry)
             allProgress.set(entry.rider_id, entries)
             const previous = closest.get(entry.rider_id)
-            if (!previous || Number(entry.progress_points) > Number(previous.progress_points)) closest.set(entry.rider_id, entry)
+            if (Number(entry.skill_value) < 100 && (!previous || Number(entry.progress_points) > Number(previous.progress_points))) closest.set(entry.rider_id, entry)
           }
           setRows(sourceRows.map(row => {
             const recorded = byRider.get(row.rider_id)
@@ -672,7 +672,7 @@ export default function PremiumRiderDevelopmentPanel({
                     <th className="px-4 py-3">{t('development.role')}</th>
                     <th className="px-4 py-3">{t('development.overall')}</th>
                     <th className="px-4 py-3">{t('development.potential')}</th>
-                    <th className="px-4 py-3">{t('development.pendingProgress')}</th>
+                    <th className="px-4 py-3">{t('riderProfile:trainingProgress.title')}</th>
                     <th className="px-4 py-3">{t('development.eightWeekDevelopment')}</th>
                     <th className="px-4 py-3">{t('development.overallChange')}</th>
                     <th className="px-4 py-3">{t('development.latestWeek')}</th>
@@ -704,9 +704,11 @@ export default function PremiumRiderDevelopmentPanel({
                             {rider.skill_progress?.length ? <div className="space-y-2">
                               {[...rider.skill_progress].sort((a,b) => Number(b.progress_points)-Number(a.progress_points)).map(skill => {
                                 const percent = Number(skill.progress_points) * 100
+                                const capped = Number(skill.skill_value) === 100 && percent >= 0
+                                const skillKey = skill.attribute_code === "time_trial" ? "timeTrial" : skill.attribute_code === "race_iq" ? "raceIq" : skill.attribute_code
                                 return <div key={skill.attribute_code}>
-                                  <div className="flex justify-between gap-2 text-xs"><span>{humanize(skill.attribute_code)}</span><span className="tabular-nums">{Number.isFinite(percent) ? formatNumber(percent) + '%' : '—'}</span></div>
-                                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{width: (Number.isFinite(percent) ? Math.min(100, Math.abs(percent)) : 0) + '%'}} /></div>
+                                  <div className="flex justify-between gap-2 text-xs"><span>{t(`riderProfile:skills.${skillKey}`)} · {skill.skill_value ?? "—"}</span><span className="tabular-nums">{capped ? t('riderProfile:trainingProgress.maximum') : Number.isFinite(percent) ? formatNumber(percent) + '%' : '—'}</span></div>
+                                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{width: (capped ? 100 : Number.isFinite(percent) ? Math.min(100, Math.abs(percent)) : 0) + '%'}} /></div>
                                 </div>
                               })}
                             </div> : '—'}
