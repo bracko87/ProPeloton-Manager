@@ -313,6 +313,22 @@ jobs:
           END $test$;
           ROLLBACK;
           SQL
+      - name: Generate formal stabilization migration with Supabase CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          supabase migration new recovery_stabilization_v1
+          file=$(find supabase/migrations -name '*_recovery_stabilization_v1.sql' -print)
+          test -f "$file"
+          cat docs/recovery/migration-review/race-recovery.sql docs/recovery/migration-review/youth-processing.sql docs/recovery/migration-review/infrastructure.sql > "$file"
+          mkdir -p /tmp/recovery-migration-package
+          cp "$file" /tmp/recovery-migration-package/
+          sha256sum "$file"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recovery-stabilization-migration
+          path: /tmp/recovery-migration-package/*.sql
+          if-no-files-found: error
       - name: Stop and remove disposable Docker services
         if: always()
         shell: bash
