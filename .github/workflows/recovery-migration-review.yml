@@ -284,6 +284,14 @@ jobs:
           export PGPASSWORD=postgres
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT name,to_regclass(name) IS NOT NULL AS installed FROM unnest(ARRAY['private.ppm_six_auto_teams_v1','private.ppm_automatic_equipment_catalog_v1','public.national_team_equipment_options','public.equipment_catalog','public.club_equipment_inventory','public.club_equipment_setup_presets','public.infrastructure_asset_config','public.clubs']) name;"
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT name,to_regprocedure(name) IS NOT NULL AS installed FROM unnest(ARRAY['public.is_national_team_club_v1(uuid)','public.get_current_game_date_date()']) name;"
+      - name: Reconstruct automatic resources on disposable database
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PGPASSWORD=postgres
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f docs/recovery/migration-review/automatic-resource-schema.sql
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -1 -f docs/recovery/migration-review/automatic-resource-production-snapshot.sql
+          psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "BEGIN; SELECT private.ppm_automatic_resources_eligible_v1(NULL::uuid) AS null_club_eligible; SELECT private.ppm_provision_automatic_resources_v1(NULL::uuid,true) AS rejected_club; ROLLBACK;"
       - name: Replay infrastructure with strict prerequisite checks
         shell: bash
         run: |
