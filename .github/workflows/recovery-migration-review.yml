@@ -257,6 +257,11 @@ jobs:
           END $test$;
           ROLLBACK;
           SQL
+      - name: Diagnose actual scheduler function prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT name, to_regprocedure(name) IS NOT NULL AS installed FROM unnest(ARRAY['public.community_vote_maintenance_v1(integer)','control_center_private.send_incident_telemetry_v1()','public.run_hourly_market_ai_jobs_guarded_v1()','private.ppm_run_automatic_resource_maintenance_v1()','control_center_private.cleanup_completed_race_transfer_chunks_v1(integer)','public.race_engine_due_stage_watchdog_run_v1()','public.process_due_race_results_summary_notifications_v1()','public.refresh_market_values_if_new_game_month()','public.transfer_refresh_market_alerts_v1()','public.universal_race_calculation_guard_v1()','public.universal_race_stage_survival_recover_v1()','public.universal_race_stage_retry_due_publications_v1(integer)','public.universal_race_release_supervisor_v1()']) name;"
       - name: Replay infrastructure with strict prerequisite checks
         shell: bash
         run: |
