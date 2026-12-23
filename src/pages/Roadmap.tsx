@@ -40,7 +40,7 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
    if(user?.id){const id=user.id;void Promise.resolve(supabase.rpc('can_manage_ppm_roadmap_v1')).then(({data,error})=>{if(active&&!error&&data===true)setAuthorizedUser(id)}).catch(()=>{})}
    return ()=>{active=false}
  },[user?.id])
- const [tasks,setTasks] = useState<Task[]>(()=>preview?stages.map((stage,i)=>({...blank(stage),id:'preview-'+i,title:['New sponsor options','Season calendar improvements','Rider training improvements','Race balance validation','Notification interface','Release preparation','Previous game update','Historical task'][i],description:'Fictional example for local interface testing.',published:i%2===0,position:i})):[])
+ const [tasks,setTasks] = useState<Task[]>([])
  const boardRef=useRef<HTMLDivElement>(null)
  const [detailId,setDetailId]=useState<string|null>(null)
  const detail=tasks.find(t=>t.id===detailId&&(admin||t.published))
@@ -54,14 +54,13 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const [importOpen,setImportOpen] = useState(false)
  const [importText,setImportText] = useState('')
  const [error,setError] = useState('')
- const [loading,setLoading] = useState(!preview)
+ const [loading,setLoading] = useState(true)
  const [busy,setBusy] = useState(false)
  const [dragId,setDragId] = useState<string|null>(null)
  const [dropStage,setDropStage] = useState<Task['stage']|null>(null)
  const [revision,setRevision] = useState(0)
  useEffect(()=>{
-   setDraft(null)
-   if(preview) return
+   setDraft(null);setDetailId(null);setNotes({});setImportOpen(false);setImportText('')
    let active=true
    setTasks([]);setLoading(true);setError('')
    async function load(){
@@ -175,7 +174,7 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  return <section className="space-y-4 text-slate-900">
  <header className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-xl font-semibold">{tr("Development Roadmap")}</h1>{admin&&<div className="flex gap-2"><button className={control} onClick={()=>setImportOpen(v=>!v)}>{tr("Import from ChatGPT")}</button><button className="rounded bg-slate-800 px-4 py-2 text-sm text-white" onClick={()=>setDraft(blank())}>+ {tr('New task')}</button></div>}</header>
  {admin&&importOpen&&<section className="rounded-lg border bg-white p-4 space-y-3"><h2 className="font-semibold">{tr("Import from ChatGPT")}</h2><p className="text-sm">Ask ChatGPT for a JSON object with title, description, stage and priority. Paste it below to review before saving.</p><textarea className={control+' block w-full'} rows={6} value={importText} onChange={e=>setImportText(e.target.value)} placeholder={'{"title":"New task","description":"Details","stage":"ideas","priority":"normal"}'}/><button className={control} onClick={importTask}>{tr("Review task")}</button></section>}
- {preview&&<div className="space-y-2"><p className="text-sm text-amber-700">Local preview — changes are not saved to the database.</p>{admin&&<label className="text-xs text-slate-600">Load local roadmap JSON <input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void loadPreview(file);e.target.value=''}} /></label>}</div>}
+ {preview&&<div className="space-y-2"><p className="text-sm text-amber-700">Local preview — actual roadmap loaded from Supabase; changes are not saved to the database.</p>{admin&&<label className="text-xs text-slate-600">Load local roadmap JSON <input type="file" accept=".json,application/json" onChange={e=>{const file=e.target.files?.[0];if(file)void loadPreview(file);e.target.value=''}} /></label>}</div>}
  <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-white p-3"><input className={control} placeholder={tr("Search tasks")} aria-label={tr("Search tasks")} value={search} onChange={e=>setSearch(e.target.value)}/><select aria-label="Category" className={control} value={categoryFilter} onChange={e=>setCategoryFilter(e.target.value)}><option value="">All categories</option>{categories.map(c=><option key={c[0]}>{c[0]}</option>)}</select><select aria-label="Priority" className={control} value={priorityFilter} onChange={e=>setPriorityFilter(e.target.value)}><option value="">All priorities</option>{["low","normal","high","urgent"].map(p=><option key={p}>{p}</option>)}</select><select aria-label="Stage" className={control} value={stageFilter} onChange={e=>setStageFilter(e.target.value)}><option value="">All stages</option>{stages.map((s,i)=><option key={s} value={s}>{tr(names[i])}</option>)}</select><button className="text-xs font-medium text-slate-600 hover:underline" onClick={()=>{setSearch("");setCategoryFilter("");setPriorityFilter("");setStageFilter("")}}>Clear filters</button></div>
  {error&&<p role="alert" className="text-sm text-red-700">{error} <button onClick={()=>setRevision(n=>n+1)}>{tr("Retry")}</button></p>}
  <div className="flex flex-wrap items-center gap-2 rounded-lg border bg-slate-800 p-2 text-xs text-white"><strong className="px-2">{visible.length} tickets</strong><button className="rounded-md bg-slate-700 px-3 py-2 text-lg font-bold text-white hover:bg-slate-600" aria-label="Previous columns" onClick={()=>boardRef.current?.scrollBy({left:-Math.max(190,boardRef.current.clientWidth/5),behavior:'smooth'})}>←</button>{stages.map((s,i)=><button key={s} className="rounded-md bg-slate-700 px-3 py-2 font-semibold text-white hover:bg-slate-600" onClick={()=>{const el=boardRef.current?.children[i] as HTMLElement|undefined;if(el&&boardRef.current)boardRef.current.scrollTo({left:el.offsetLeft-boardRef.current.offsetLeft,behavior:'smooth'})}}>{tr(names[i])} {visible.filter(t=>t.stage===s).length}</button>)}<button className="rounded-md bg-slate-700 px-3 py-2 text-lg font-bold text-white hover:bg-slate-600" aria-label="Next columns" onClick={()=>boardRef.current?.scrollBy({left:Math.max(190,boardRef.current.clientWidth/5),behavior:'smooth'})}>→</button></div>
