@@ -13,7 +13,6 @@ import {
 } from 'recharts'
 import appI18n from '../../../i18n'
 import { supabase } from '../../../lib/supabase'
-import { estimateRiderPower, type RiderPowerEstimate, type RiderPowerSkills } from '../../../lib/riderPower'
 
 type RiderDevelopment = {
   rider_id: string
@@ -109,8 +108,6 @@ export default function PremiumRiderDevelopmentPanel({
   const [statusFilter, setStatusFilter] = useState('all')
   const [potentialRiderIds, setPotentialRiderIds] = useState<string[]>([])
   const [showPotentialRiderEditor, setShowPotentialRiderEditor] = useState(false)
-  const [powerSummaries, setPowerSummaries] = useState<Array<{ id: string; name: string; power: RiderPowerEstimate }>>([])
-  const [selectedPowerRiderId, setSelectedPowerRiderId] = useState('')
 
   useEffect(() => {
     let active = true
@@ -201,35 +198,6 @@ export default function PremiumRiderDevelopmentPanel({
       active = false
     }
   }, [clubId])
-
-  // Premium power profiles reuse real rider skills; never invent historical watts.
-  useEffect(() => {
-    let active = true
-    const ids = rows.map(row => row.rider_id).slice(0, 50)
-    if (!ids.length) { setPowerSummaries([]); return () => { active = false } }
-    void Promise.all([
-      supabase.from('riders').select('id,sprint,climbing,time_trial,endurance,flat,resistance').in('id',ids),
-      supabase.rpc('get_rider_physiques_v1',{ p_rider_ids: ids }),
-    ]).then(([skillsResult, physiqueResult]) => {
-      if (!active) return
-      if (skillsResult.error || physiqueResult.error) { setPowerSummaries([]); return }
-      const physiques = new Map(
-        ((physiqueResult.data ?? []) as Array<{rider_id:string;weight_kg:number}>)
-          .map(row => [row.rider_id,row.weight_kg])
-      )
-      const names = new Map(rows.map(row => [row.rider_id,row.display_name]))
-      const summaries = ((skillsResult.data ?? []) as Array<RiderPowerSkills & {id:string}>)
-        .flatMap(rider => {
-          const estimate=estimateRiderPower(rider,physiques.get(rider.id))
-          return estimate ? [{id:rider.id,name:names.get(rider.id) || rider.id,power:estimate}] : []
-        })
-        .sort((a,b) => b.power.wPerKg-a.power.wPerKg)
-      setPowerSummaries(summaries)
-    })
-    return () => { active = false }
-  }, [rows])
-
-  const displayedPowerRider = powerSummaries.find(row => row.id===selectedPowerRiderId) ?? powerSummaries[0]
 
   const roles = useMemo(
     () => Array.from(new Set(rows.map(row => row.role).filter((value): value is string => Boolean(value)))).sort(),
@@ -416,6 +384,17 @@ export default function PremiumRiderDevelopmentPanel({
             <StatCard label={t('development.pendingProgress')} value={metrics.pendingProgress.toLocaleString(undefined, { maximumFractionDigits: 2 })} helper={t('development.pendingProgressHint')} />
           </div>
 
+          <div className="grid gap-3 md:grid-cols-2">
+            {[1, -1].map(direction => {
+              const matching = rows.filter(rider => rider.weeks_recorded > 0 && Number(rider.development_8w) * direction > 0)
+                .sort((a, b) => direction * (Number(b.development_8w) - Number(a.development_8w)))
+              return <section key={direction} className="rounded-xl border border-slate-200 bg-white p-4">
+                <div className={direction > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700'}>{direction > 0 ? '↑' : '↓'} {t(direction > 0 ? 'development.improvingRiders' : 'riderProfile:trainingProgress.decliningRiders')} · {matching.length}</div>
+                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="mt-2 flex justify-between gap-2 text-sm"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="hover:underline">{rider.display_name}</Link><span className={direction > 0 ? 'text-emerald-700' : 'text-rose-700'}>{formatDelta(rider.development_8w)}</span></div>)}
+                <div className="mt-2 text-xs text-slate-500">{t('development.eightWeekDevelopment')}</div>
+              </section>
+            })}
+          </div>
           <div className="grid gap-5 xl:grid-cols-2">
             <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="text-base font-semibold text-slate-900">{t('development.leaders')}</div>
