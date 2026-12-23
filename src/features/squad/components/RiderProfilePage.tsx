@@ -3111,7 +3111,21 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { 
   </div>
 }
 
-function RiderRecentActivityList({ activities }: { activities: RiderRecentActivityDay[] }) {
+function RiderRecentActivityList({ activities, clubId, riderId }: { activities: RiderRecentActivityDay[]; clubId?: string | null; riderId: string }) {
+  const [dailyPoints, setDailyPoints] = useState<Record<string, number | null>>({})
+  useEffect(() => {
+    let cancelled = false
+    setDailyPoints({})
+    if (clubId) {
+      void supabase.rpc('get_rider_daily_development_v1', { p_club_id: clubId, p_rider_id: riderId }).then(({ data, error }) => {
+        if (!cancelled && !error && Array.isArray(data)) {
+          setDailyPoints(Object.fromEntries(data.map((row: { activity_date: string; source: string; development_points: number | null }) => [row.activity_date + ':' + row.source, row.development_points == null ? null : Number(row.development_points)])))
+        }
+      })
+    }
+    return () => { cancelled = true }
+  }, [clubId, riderId, activities])
+
   const rows = activities.slice(0, 5)
 
   return (
@@ -3126,6 +3140,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
 
       <div className="divide-y divide-slate-200">
         {rows.map((activity, index) => {
+          const points = dailyPoints[String(activity.date) + ':' + activity.source]
           const badge = getRiderActivityBadge(activity)
           const mainText = getRiderActivityMainText(activity)
           const secondaryText = getRiderActivitySecondaryText(activity)
@@ -3189,7 +3204,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
                   {rp('ownedActivity.development')}
                 </div>
                 <div className="text-sm font-medium text-slate-800">
-                  {isTraining ? formatChartAxisLabel(activity.developmentValue) : '—'}
+                  {points == null ? '—' : (points > 0 ? '+' : '') + points.toLocaleString(undefined, { maximumFractionDigits: 4 })}
                 </div>
                 {isTraining && activity.fatigueLoad !== 0 ? (
                   <div className="mt-0.5 text-xs text-slate-500">
@@ -5788,7 +5803,7 @@ export default function RiderProfilePage({
                       <div className="rounded-lg bg-white p-5 shadow">
                         <div className="text-lg font-semibold text-slate-900">{t('ownedTraining.activityTitle')}</div>
                         <div className="mt-1 text-sm text-slate-500">{t('ownedTraining.activitySubtitle')}</div>
-                        {trainingSessionsLoading ? <div className="mt-6 text-sm text-slate-500">{t('ownedTraining.loadingActivity')}</div> : trainingActivityError ? <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{trainingActivityError}</div> : recentActivityDays.length === 0 ? <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">{t('ownedTraining.noActivity')}</div> : <div className="mt-5"><RiderRecentActivityList activities={recentActivityDays} /></div>}
+                        {trainingSessionsLoading ? <div className="mt-6 text-sm text-slate-500">{t('ownedTraining.loadingActivity')}</div> : trainingActivityError ? <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{trainingActivityError}</div> : recentActivityDays.length === 0 ? <div className="mt-6 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">{t('ownedTraining.noActivity')}</div> : <div className="mt-5"><RiderRecentActivityList activities={recentActivityDays} clubId={focusedTrainingRider?.club_id} riderId={selectedRider.id} /></div>}
                       </div>
                     </div>
 
