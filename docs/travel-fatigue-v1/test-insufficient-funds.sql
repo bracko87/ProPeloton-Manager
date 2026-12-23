@@ -23,6 +23,11 @@ insert into public.equipment_catalog(item_key,display_name,equipment_kind,equipm
 select 'travel_fixture_'||v.category,v.model,'durable',v.category,s.id
 from (values ('frame','Cannondalea','Meridian Core'),('wheelset','Fulcram','NeraCore F40'),('tires','Spacialized','BaseWay Road'),('groupset','Campagnola','Axiom Gearset 120'),('helmet','Skott','CityRace Comp'),('shoes','Spacialized','BaseLock Road')) v(category,brand,model)
 join public.sponsor_companies s on s.name=v.brand;
+-- All five required starter supply categories, using a synthetic catalogue.
+insert into public.equipment_catalog(item_key,display_name,equipment_kind,equipment_category,brand_company_id)
+select 'travel_fixture_'||v.category,v.label,'race_supply',v.category,s.id
+from (values ('bidons_water_bottles','Water bottles'),('energy_gels','Energy gels'),('nutrition_packs','Nutrition packs'),('race_jersey_complete','Race jerseys'),('rain_jackets','Rain jackets')) v(category,label)
+cross join public.sponsor_companies s where s.name='Spacialized';
 -- Synthetic roster reference data, not production balancing values.
 insert into public.first_names_master(country_code,first_name)
 select 'DE',n from unnest(array['Paul','Max','Felix','Jonas','Lukas','Leon','Jan','Tim','Erik','David']) n;
