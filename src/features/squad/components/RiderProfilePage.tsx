@@ -1859,7 +1859,7 @@ function RichRiderPerformanceAnalysisPage({
   recentRacesUnavailable,
   monthlyPointsHistory,
   recentTrainingSessions,
-  skillProgressHistory,
+  progressClubId,
   careerHistory,
   raceSharpness,
   profileAge,
@@ -1880,13 +1880,12 @@ function RichRiderPerformanceAnalysisPage({
   recentRacesUnavailable: boolean
   monthlyPointsHistory: RiderMonthlyPointsRow[]
   recentTrainingSessions: RiderTrainingSessionPoint[]
-  skillProgressHistory: RiderSkillProgressPoint[]
+  progressClubId?: string
   careerHistory: RiderCareerHistoryRow[]
   raceSharpness: RiderRaceSharpnessUiRow | null
   profileAge: number | null
   gameDate?: string | null
 }) {
-  const [skillHistoryWeeks, setSkillHistoryWeeks] = useState<26 | 52>(52)
   const [showInternationalPoints, setShowInternationalPoints] = useState(true)
   const [showSprintPoints, setShowSprintPoints] = useState(false)
   const [showClimbPoints, setShowClimbPoints] = useState(false)
@@ -1969,67 +1968,6 @@ function RichRiderPerformanceAnalysisPage({
     1
 
   const currentGameDate = parseGameDate(gameDate)
-
-  const visibleSkillHistory = [...skillProgressHistory]
-    .filter((row) => parseGameDate(row.week_start_date).getTime() <= currentGameDate.getTime())
-    .sort(
-      (a, b) =>
-        parseGameDate(a.week_start_date).getTime() - parseGameDate(b.week_start_date).getTime(),
-    )
-    .slice(-skillHistoryWeeks)
-
-  const skillHistoryLabels = visibleSkillHistory.map((row) => {
-    if (row.week_label?.trim()) return row.week_label
-    const snapshotDate = parseGameDate(row.week_start_date)
-    return snapshotDate.toLocaleDateString(getRiderProfileLocale(), {
-      day: '2-digit',
-      month: 'short',
-      timeZone: 'UTC',
-    })
-  })
-
-  const skillHistorySeries = [
-    { name: rp('skills.sprint'), key: 'sprint', strokeClass: 'stroke-amber-500' },
-    { name: rp('skills.climbing'), key: 'climbing', strokeClass: 'stroke-emerald-500' },
-    { name: rp('skills.timeTrial'), key: 'time_trial', strokeClass: 'stroke-blue-500' },
-    { name: rp('skills.endurance'), key: 'endurance', strokeClass: 'stroke-violet-500' },
-    { name: rp('skills.flat'), key: 'flat', strokeClass: 'stroke-cyan-500' },
-    { name: rp('skills.recovery'), key: 'recovery', strokeClass: 'stroke-green-600' },
-    { name: rp('skills.resistance'), key: 'resistance', strokeClass: 'stroke-rose-500' },
-    { name: rp('skills.raceIq'), key: 'race_iq', strokeClass: 'stroke-indigo-500' },
-    { name: rp('skills.teamwork'), key: 'teamwork', strokeClass: 'stroke-pink-500' },
-  ].map((series) => ({
-    name: series.name,
-    strokeClass: series.strokeClass,
-    values: visibleSkillHistory.map((row) =>
-      normalizeNumber(row[series.key as keyof RiderSkillProgressPoint]),
-    ),
-  }))
-
-  // Display actual weekly recorded values alongside the chart, not just a
-  // graph that can look empty when very few data points are available.
-  const lastSnapshot = visibleSkillHistory.at(-1)
-  const previousSnapshot = visibleSkillHistory.length > 1 ? visibleSkillHistory.at(-2) : null
-  const firstEightWeekSnapshot = visibleSkillHistory.length > 0
-    ? visibleSkillHistory[Math.max(0, visibleSkillHistory.length - 9)]
-    : null
-  const progressionSkills = [
-    { key: 'sprint', label: rp('skills.sprint') },
-    { key: 'climbing', label: rp('skills.climbing') },
-    { key: 'time_trial', label: rp('skills.timeTrial') },
-    { key: 'endurance', label: rp('skills.endurance') },
-    { key: 'flat', label: rp('skills.flat') },
-    { key: 'recovery', label: rp('skills.recovery') },
-    { key: 'resistance', label: rp('skills.resistance') },
-    { key: 'race_iq', label: rp('skills.raceIq') },
-    { key: 'teamwork', label: rp('skills.teamwork') },
-  ] as const
-  const eightWeekTotal = lastSnapshot && firstEightWeekSnapshot
-    ? progressionSkills.reduce((sum, item) => sum +
-      (lastSnapshot[item.key] - firstEightWeekSnapshot[item.key]), 0)
-    : null
-
-  const loadedSkillSnapshotCount = visibleSkillHistory.length
 
   const monthlyCareerTrendLabels = monthlyPointsHistory.map((row) =>
     formatGameMonthSeasonLabel(row.month_start, gameDate, currentSeasonNumber),
@@ -2408,109 +2346,8 @@ function RichRiderPerformanceAnalysisPage({
       </div>
 
       <div id="training-and-skill-development" className="scroll-mt-24">
-        <AnalysisCard
-          title={rp('owned.trainingDevelopment')}
-          subtitle={rp('owned.trainingDevelopmentSubtitle')}
-        >
-          <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
-            <div>
-              <div className="text-sm font-semibold text-slate-900">{rp('skills.skillProgression')}</div>
-              <div className="mt-1 text-sm text-slate-500">
-                {rp('skills.skillProgressionDescription')}
-              </div>
-            </div>
-
-            <div className="inline-flex self-start rounded-xl border border-slate-200 bg-slate-50 p-1">
-              <button
-                type="button"
-                onClick={() => setSkillHistoryWeeks(26)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  skillHistoryWeeks === 26
-                    ? 'bg-white text-slate-950 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                {rp('skills.last26Weeks')}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSkillHistoryWeeks(52)}
-                className={`rounded-lg px-3 py-2 text-xs font-semibold transition ${
-                  skillHistoryWeeks === 52
-                    ? 'bg-white text-slate-950 shadow-sm'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
-              >
-                {rp('skills.last52Weeks')}
-              </button>
-            </div>
-          </div>
-
-          <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">{rp('skills.last52Weeks')}</div>
-              <div className="mt-1 text-lg font-bold text-slate-900">{visibleSkillHistory.length} recorded weeks</div>
-              <div className="text-xs text-slate-500">{lastSnapshot?.week_start_date ?? 'No history yet'}</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">Last recorded week</div>
-              <div className="mt-1 text-lg font-bold text-slate-900">{lastSnapshot?.week_label ?? '—'}</div>
-              <div className="text-xs text-slate-500">Weekly snapshots from your actual rider development</div>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-3">
-              <div className="text-xs text-slate-500">Last up to 8 weeks · all nine skills</div>
-              <div className={`mt-1 text-lg font-bold ${eightWeekTotal != null && eightWeekTotal>0 ? 'text-emerald-700' : eightWeekTotal != null && eightWeekTotal<0 ? 'text-rose-700' : 'text-slate-900'}`}>
-                {eightWeekTotal == null ? '—' : `${eightWeekTotal>0?'+':''}${eightWeekTotal}`}
-              </div>
-              <div className="text-xs text-slate-500">Sum of recorded skill-point changes</div>
-            </div>
-          </div>
-          <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-            <table className="min-w-[570px] w-full text-left text-xs">
-              <thead className="bg-slate-50 text-slate-500"><tr>
-                <th className="px-3 py-2">Skill</th><th className="px-3 py-2 text-right">Current</th>
-                <th className="px-3 py-2 text-right">Previous week</th><th className="px-3 py-2 text-right">Change</th>
-              </tr></thead>
-              <tbody className="divide-y divide-slate-100">
-                {progressionSkills.map(item => {
-                  const last = lastSnapshot?.[item.key]
-                  const prev = previousSnapshot?.[item.key]
-                  const diff = last != null && prev != null ? last-prev : null
-                  return <tr key={item.key}>
-                    <td className="px-3 py-2 font-medium text-slate-700">{item.label}</td>
-                    <td className="px-3 py-2 text-right font-semibold">{last ?? '—'}</td>
-                    <td className="px-3 py-2 text-right">{prev ?? '—'}</td>
-                    <td className={`px-3 py-2 text-right font-semibold ${diff != null && diff>0 ? 'text-emerald-700' : diff != null && diff<0 ? 'text-rose-700' : 'text-slate-600'}`}>
-                      {diff == null ? '—' : `${diff>0?'+':''}${diff}`}
-                    </td>
-                  </tr>
-                })}
-              </tbody>
-            </table>
-          </div>
-          <div className="mt-4">
-            <MultiLineTrendChart
-              series={skillHistorySeries}
-              labels={skillHistoryLabels}
-              height={320}
-              yMin={0}
-              yMax={100}
-              yTickCount={11}
-              axisFontSize={6}
-              showVerticalGridLines
-              selectableSeries
-              lineWidth={1.5}
-              dotRadius={2.25}
-            />
-
-            {loadedSkillSnapshotCount <= 1 ? (
-              <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-xs leading-5 text-blue-800">
-                {loadedSkillSnapshotCount === 1 ? rp('owned.oneSnapshot') : rp('owned.noSnapshot')}
-              </div>
-            ) : null}
-          </div>
-        </AnalysisCard>
-
+        {progressClubId && <RiderBankProgress clubId={progressClubId} riderId={rider.id} premium={true} gameDate={gameDate} skillRows={skillRows} />}
+        
         <AnalysisCard
           title={rp('owned.performanceMatrix')}
           subtitle={rp('owned.performanceMatrixSubtitle')}
@@ -3237,8 +3074,8 @@ function getRiderActivitySecondaryText(activity: RiderRecentActivityDay): string
   return null
 }
 
-function RiderBankProgress({ clubId, riderId, premium, gameDate }: { clubId: string; riderId: string; premium: boolean; gameDate: unknown }) {
-  const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; rider_id?: string }[]>([])
+function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { clubId: string; riderId: string; premium: boolean; gameDate: unknown; skillRows?: Array<{ key: string; label: string; value?: number | null }> }) {
+  const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; skill_value?: number; rider_id?: string }[]>([])
   const [status, setStatus] = useState('loading')
   useEffect(() => {
     let active = true
@@ -3263,7 +3100,7 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate }: { clubId: str
         const value = Number(row.progress_points)
         const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : 0
         return <div key={row.attribute_code}>
-          <div className="flex justify-between gap-2 text-sm"><span>{formatTrainingFocusLabel(row.attribute_code)}</span><span className={percent < 0 ? 'text-rose-700' : 'text-slate-700'}>{percent}%</span></div>
+          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={percent < 0 ? 'text-rose-700' : 'text-slate-700'}>{percent}%</span></div>
           <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{ width: Math.min(100, Math.abs(percent)) + '%' }} /></div>
         </div>
       })}
@@ -5923,7 +5760,7 @@ export default function RiderProfilePage({
                       {teamDefaultForFocusedRider ? <div className="mt-3 text-sm text-slate-600">{t('ownedTraining.teamDefault')}{' '}<span className="font-medium text-slate-800">{formatTrainingFocusLabel(teamDefaultForFocusedRider.focus_code)}</span>{' · '}<span className="font-medium text-slate-800">{formatTrainingIntensityLabel(teamDefaultForFocusedRider.intensity)}</span>{' · '}{teamDefaultForFocusedRider.auto_when_free ? t('ownedTraining.autoWhenFree') : t('ownedTraining.manualOnly')}</div> : null}
                     </div>
 
-                    <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} premium={false} gameDate={gameDate} />
+                    <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} premium={false} gameDate={gameDate} skillRows={skillRows} />
                     <div className="grid min-w-0 items-start gap-5">
                       <div className="self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
@@ -5987,8 +5824,7 @@ export default function RiderProfilePage({
                       </Link>
                     </div>
                   </SectionCard>
-                  {focusedTrainingRider?.club_id && <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={selectedRider.id} premium={true} gameDate={gameDate} />}
-                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} skillProgressHistory={skillProgressHistory} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
+                  <RichRiderPerformanceAnalysisPage rider={selectedRider} analysis={performanceAnalysis} analysisLoading={performanceAnalysisLoading} analysisError={performanceAnalysisError} skillRows={skillRows} seasonOverview={seasonOverview} seasonStats={seasonStats} recentRaces={recentRaces} recentRacesUnavailable={recentRacesUnavailable} monthlyPointsHistory={monthlyPointsHistory} recentTrainingSessions={recentTrainingSessions} progressClubId={focusedTrainingRider?.club_id} careerHistory={displayHistoryRows} raceSharpness={raceSharpness} profileAge={profileAge} gameDate={gameDate} />
                 </>
               )}
             </div>
