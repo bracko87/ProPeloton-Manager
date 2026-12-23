@@ -3103,8 +3103,8 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { 
         const current = row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value
         const capped = current === 100 && (percent ?? 0) >= 0
         return <div key={row.attribute_code}>
-          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent.toLocaleString()}%`}</span></div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{ width: (capped ? 100 : Math.min(100, Math.abs(percent ?? 0))) + '%' }} /></div>
+          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent > 0 ? '+' : ''}${percent.toLocaleString()}%`}</span></div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={(percent ?? 0) < 0 ? 'h-full bg-rose-500' : 'h-full bg-yellow-400'} style={{ width: (capped ? 100 : Math.min(100, Math.abs(percent ?? 0))) + '%' }} /></div>
         </div>
       })}
     </div>}
@@ -3116,7 +3116,7 @@ function RiderRecentActivityList({ activities }: { activities: RiderRecentActivi
 
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
-      <div className="hidden grid-cols-[100px_130px_minmax(220px,1fr)_120px_130px] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 xl:grid">
+      <div className="hidden grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1.5fr)_minmax(0,0.8fr)_minmax(0,0.9fr)] gap-3 border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500 xl:grid">
         <div>{rp('ownedActivity.date')}</div>
         <div>{rp('ownedActivity.activity')}</div>
         <div>{rp('ownedActivity.details')}</div>
