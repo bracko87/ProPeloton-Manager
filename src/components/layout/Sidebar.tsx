@@ -12,7 +12,7 @@ import {
   Home,
   Users,
   Calendar,
-  List,
+  Dumbbell,
   Grid,
   Bike,
   ShoppingCart,
@@ -66,7 +66,7 @@ const navItems: NavItem[] = [
     to: '/dashboard/training',
     labelKey: 'training',
     descriptionKey: 'descriptions.training',
-    icon: List,
+    icon: Dumbbell,
   },
   {
     to: '/dashboard/calendar',
