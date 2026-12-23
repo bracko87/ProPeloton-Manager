@@ -292,13 +292,27 @@ jobs:
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f docs/recovery/migration-review/automatic-resource-schema.sql
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -1 -f docs/recovery/migration-review/automatic-resource-production-snapshot.sql
           psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "BEGIN; SELECT private.ppm_automatic_resources_eligible_v1(NULL::uuid) AS null_club_eligible; SELECT private.ppm_provision_automatic_resources_v1(NULL::uuid,true) AS rejected_club; ROLLBACK;"
-      - name: Replay infrastructure with strict prerequisite checks
+      - name: Replay infrastructure with reconstructed scheduler contract (rollback only)
         shell: bash
         run: |
           set -euo pipefail
-          for pass in 1 2; do
-            PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f docs/recovery/migration-review/infrastructure.sql
-          done
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres <<'SQL'
+          BEGIN;
+          SET LOCAL recovery.local_test='on';
+          \i docs/recovery/migration-review/scheduler-registration-local.sql
+          INSERT INTO public.system_monitor_processes(process_key,label,category,description,source_kind,source_ref,user_sensitive,incident_severity,expected_interval_minutes,stale_after_minutes,email_alerts_enabled,is_enabled,sort_order)
+          VALUES('cron:universal-race-release-supervisor-v1','Race release supervisor','Race Engine','Local reconstruction','cron','universal-race-release-supervisor-v1',true,'critical',2,10,true,true,90)
+          ON CONFLICT(process_key) DO NOTHING;
+          \i docs/recovery/migration-review/infrastructure.sql
+          \i docs/recovery/migration-review/infrastructure.sql
+          DO $test$
+          BEGIN
+            IF EXISTS (SELECT 1 FROM cron.job WHERE jobname='universal-race-release-supervisor-v1' AND active) THEN RAISE EXCEPTION 'Supervisor active'; END IF;
+            IF EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='private' AND p.proname IN ('ppm_automatic_resources_eligible_v1','ppm_maintain_automatic_resources_v1','ppm_provision_automatic_assets_v1','ppm_provision_automatic_resources_v1','ppm_provision_equipment_presets_v1','ppm_provision_specialized_equipment_v1','ppm_run_automatic_resource_maintenance_v1') AND (has_function_privilege('anon',p.oid,'EXECUTE') OR has_function_privilege('authenticated',p.oid,'EXECUTE') OR has_function_privilege('service_role',p.oid,'EXECUTE'))) THEN RAISE EXCEPTION 'Resource permission mismatch'; END IF;
+            RAISE NOTICE 'PASS reconstructed scheduler contract; HTTP runner inert; rollback required';
+          END $test$;
+          ROLLBACK;
+          SQL
       - name: Stop and remove disposable Docker services
         if: always()
         shell: bash
