@@ -49,6 +49,14 @@ insert into public.club_riders(club_id,rider_id,assigned_role)
 values ('10000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001','Domestique');
 insert into public.races(id,name,country_code,category,race_type,status,start_date,end_date,planned_start_hour_number,planned_start_minute)
 values ('30000000-0000-0000-0000-000000000001','Travel Fixture Race','DE','1.2','one_day','scheduled','2000-02-20','2000-02-20',12,0);
+-- Seed the already-finalized Registration V2 timeline for this synthetic race.
+insert into public.race_entry_rules(race_id,applications_open_game_date,applications_close_game_date,applications_status,metadata)
+values ('30000000-0000-0000-0000-000000000001','2000-01-21','2000-02-06','closed',
+'{"registration_v2":{"version":2,"early_january":false,"application_open_game_at":"2000-01-21T00:00:00","application_close_game_at":"2000-02-06T00:00:00","preliminary_game_at":"2000-01-30T00:00:00","final_team_list_game_at":"2000-02-06T00:00:00","rider_lock_game_at":"2000-02-19T12:00:00","stage1_start_game_at":"2000-02-20T12:00:00","grandfathered_final":false}}'::jsonb)
+on conflict (race_id) do update set metadata=excluded.metadata,applications_status=excluded.applications_status;
+do $test$ begin
+ if public.get_exact_rider_submission_deadline_game_at_v1('30000000-0000-0000-0000-000000000001') is distinct from timestamp '2000-02-19 12:00' then raise exception 'Fixture Registration V2 deadline mismatch'; end if;
+end $test$;
 insert into public.race_preparations(id,race_id,club_id,participating_club_id,status,startlist_status)
 values ('40000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','draft','draft');
 insert into public.race_preparation_riders(race_preparation_id,rider_id)
@@ -56,6 +64,10 @@ values ('40000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-00000000
 update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
+do $test$ begin
+ if private.ppm_effective_composition_deadline_v1('40000000-0000-0000-0000-000000000001',timestamp '2000-02-19 12:00') is distinct from timestamp '2000-02-16 12:00' then raise exception 'Early lock mismatch'; end if;
+end $test$;
+update public.game_state set day_number=16,hour_number=12 where id=true;
 -- Exercise the real status transition and deferred reservation trigger.
 -- Use the generated roster as well as the designated fixture rider.
 insert into public.race_preparation_riders(race_preparation_id,rider_id)
