@@ -80,7 +80,23 @@ jobs:
         run: |
           set -euo pipefail
           # Local Docker only. No Supabase access token or live project link.
+          # Inspect the exact pre-migration finalizer on a disposable runner.
+          # Stop at the known historical compatibility boundary, never skip it silently.
+          mkdir -p /tmp/recovery-later-migrations
+          for file in supabase/migrations/*.sql; do
+            if [[ "$(basename "$file")" > "20261216192013" ]]; then
+              mv "$file" /tmp/recovery-later-migrations/
+            fi
+          done
           timeout 25m supabase start --debug
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -c "SELECT md5(prosrc), pg_get_functiondef(oid) FROM pg_proc WHERE oid=to_regprocedure('public.universal_race_stage_finalize_core_survival_v1(uuid)');"
+          # Restore files and explicitly replay the remaining historical chain.
+          mv /tmp/recovery-later-migrations/*.sql supabase/migrations/
+          for file in supabase/migrations/*.sql; do
+            if [[ "$(basename "$file")" > "20261216192013" ]]; then
+              PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -1 -h 127.0.0.1 -p 54322 -U postgres -d postgres -f "$file"
+            fi
+          done
       - name: Verify complete local game baseline
         shell: bash
         run: |
