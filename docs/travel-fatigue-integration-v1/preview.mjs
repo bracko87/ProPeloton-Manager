@@ -1,0 +1,12 @@
+import * as esbuild from 'esbuild';
+import {mkdir,writeFile} from 'node:fs/promises';
+import stylePlugin from 'esbuild-style-plugin';
+import autoprefixer from 'autoprefixer';
+import tailwindcss from 'tailwindcss';
+const outdir='travel-preview-local';
+await mkdir(outdir,{recursive:true});
+await writeFile(outdir+'/index.html','<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Travel fixture</title><link rel="stylesheet" href="preview.css"></head><body><div id="root"></div><script src="preview.js"></script></body></html>');
+const ctx=await esbuild.context({entryPoints:{preview:'docs/travel-fatigue-integration-v1/preview.tsx'},outdir,bundle:true,jsx:'automatic',plugins:[stylePlugin({postcss:{plugins:[tailwindcss,autoprefixer]}})]});
+await ctx.watch();
+await ctx.serve({host:'127.0.0.1',port:8017,servedir:outdir});
+console.log('Travel fixture: http://127.0.0.1:8017');
