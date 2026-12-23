@@ -791,5 +791,14 @@
   "powerProfile": {
     "youthSummary": "Altezza e peso dei giovani corridori possono cambiare con la crescita; gli adulti mantengono le misure definitive.",
     "youthTransferMeaning": "Le misure U16 cambiano al massimo una volta per stagione in base all'età. Al passaggio ai senior vengono trasferite le ultime misure giovanili. I watt dipendono ancora dalle abilità visibili e dal peso."
+  },
+  "trainingProgress": {
+    "title": "Progresso delle abilità",
+    "closest": "Prossimo aumento di abilità",
+    "subtitle": "Progresso accumulato · aggiornamento settimanale",
+    "loading": "Caricamento…",
+    "unavailable": "Progresso non disponibile",
+    "empty": "Nessuna abilità idonea",
+    "maximum": "Livello massimo di abilità"
   }
 }
