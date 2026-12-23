@@ -10,6 +10,7 @@ begin
  if p_days is null or p_days not in (1,2,3) then raise exception 'Invalid travel option'; end if;
  if not coalesce((select enabled from private.ppm_travel_engine_config_v1 where singleton),false) then raise exception 'Early travel disabled'; end if;
  select * into strict p from public.race_preparations where id=p_preparation_id;
+ perform pg_advisory_xact_lock(hashtextextended('regular-auto-lineup:' || p.club_id::text,0));
  perform 1 from public.race_team_entries where id=p.race_team_entry_id and status='accepted' for update;
  if not found then raise exception 'Accepted entry required'; end if;
  select * into strict p from public.race_preparations where id=p_preparation_id for update;
@@ -28,6 +29,14 @@ begin
  else insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at) values(p.id,p_days,v_start)
  on conflict(preparation_id) do update set travel_days=excluded.travel_days,race_start_game_at=excluded.race_start_game_at;
  end if;
+ -- The existing reservation checker sees the proposed plan within this transaction.
+ -- An exception rolls back the plan change together with any conflicting selection.
+ if exists (
+   select 1 from public.get_race_preparation_blocked_resources_v1(p.club_id,p.race_id,p.id) b
+   where (b.resource_type='rider' and exists(select 1 from public.race_preparation_riders x where x.race_preparation_id=p.id and x.rider_id=b.resource_id))
+      or (b.resource_type='staff' and exists(select 1 from public.race_preparation_staff x where x.race_preparation_id=p.id and x.staff_id=b.resource_id))
+      or (b.resource_type='asset' and exists(select 1 from public.race_preparation_assets x where x.race_preparation_id=p.id and x.asset_id=b.resource_id))
+ ) then raise exception 'Travel option conflicts with resources reserved for another race'; end if;
 end $$;
 revoke all on function private.ppm_set_travel_option_v1(uuid,integer) from public,anon,authenticated;
 
