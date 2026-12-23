@@ -210,6 +210,53 @@ jobs:
             END LOOP;
           END $test$;
           SQL
+      - name: Test infrastructure guards using inert local cron fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres <<'SQL'
+          BEGIN;
+          -- All fixture jobs use SELECT 1 and remain invisible to cron until rollback.
+          DO $fixture$
+          DECLARE n text;
+          BEGIN
+            FOREACH n IN ARRAY ARRAY['universal-race-stage-runner-supabase-v1','race-engine-due-stage-watchdog-v1','universal-race-calculation-survival-v1','universal-race-publication-retry-v1','universal-race-calculation-guard-v1','universal-race-release-supervisor-v1'] LOOP
+              PERFORM cron.schedule(n,'* * * * *','SELECT 1');
+            END LOOP;
+          END $fixture$;
+          SELECT cron.schedule(name,schedule,'SELECT 1') FROM (VALUES
+            ('market-ai-hourly-by-game-clock','*/15 * * * *'),
+            ('transfer-refresh-market-alerts-v1','15 * * * *'),
+            ('race-results-summary-notifications-v2','*/5 * * * *'),
+            ('refresh-market-values-if-new-game-month','*/5 * * * *'),
+            ('game-control-center-incident-telemetry-5m','*/5 * * * *'),
+            ('propeloton_checkpoint_transfer_cleanup_15m','*/15 * * * *'),
+            ('community-vote-maintenance-v1','*/15 * * * *'),
+            ('ppm-automatic-resource-maintenance-hourly','45 * * * *')
+          ) AS f(name,schedule);
+          INSERT INTO public.system_monitor_processes(process_key,label,category,description,source_kind,source_ref,user_sensitive,incident_severity,expected_interval_minutes,stale_after_minutes,email_alerts_enabled,is_enabled,sort_order)
+          VALUES('cron:universal-race-release-supervisor-v1','Race release supervisor','Race Engine','Fixture','cron','universal-race-release-supervisor-v1',true,'critical',2,10,true,true,90)
+          ON CONFLICT(process_key) DO UPDATE SET is_enabled=true;
+          \i docs/recovery/migration-review/infrastructure.sql
+          \i docs/recovery/migration-review/infrastructure.sql
+          DO $test$
+          BEGIN
+            IF EXISTS (SELECT 1 FROM cron.job WHERE jobname='universal-race-release-supervisor-v1' AND active) THEN RAISE EXCEPTION 'Supervisor still active'; END IF;
+            IF EXISTS (SELECT 1 FROM public.system_monitor_processes WHERE process_key='cron:universal-race-release-supervisor-v1' AND is_enabled) THEN RAISE EXCEPTION 'Monitor still active'; END IF;
+            IF (SELECT count(*) FROM cron.job j JOIN (VALUES
+              ('market-ai-hourly-by-game-clock','8-59/15 * * * *'),
+              ('transfer-refresh-market-alerts-v1','19 * * * *'),
+              ('race-results-summary-notifications-v2','1-59/5 * * * *'),
+              ('refresh-market-values-if-new-game-month','2-59/5 * * * *'),
+              ('game-control-center-incident-telemetry-5m','3-59/5 * * * *'),
+              ('propeloton_checkpoint_transfer_cleanup_15m','11-59/15 * * * *'),
+              ('community-vote-maintenance-v1','4-59/15 * * * *'),
+              ('ppm-automatic-resource-maintenance-hourly','49 * * * *')
+            ) f(name,schedule) ON j.jobname=f.name AND j.schedule=f.schedule WHERE j.active)<>8 THEN RAISE EXCEPTION 'Schedule verification failed'; END IF;
+            RAISE NOTICE 'PASS infrastructure fixture double replay';
+          END $test$;
+          ROLLBACK;
+          SQL
       - name: Replay infrastructure with strict prerequisite checks
         shell: bash
         run: |
