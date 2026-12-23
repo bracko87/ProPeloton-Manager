@@ -15,7 +15,7 @@ do $$ begin
  raise exception 'Fixture game clock mismatch';
  end if;
 end $$;
-insert into public.countries(code,name) values ('DE','Germany') on conflict (code) do nothing;
+insert into public.countries(code,name) values ('DE','Germany'),('AU','Australia') on conflict (code) do nothing;
 -- Synthetic starter catalogue; normal club provisioning remains enabled.
 insert into public.sponsor_companies(name,sponsor_kind,country_code,is_test)
 select n,'technical','DE',true from unnest(array['Cannondalea','Fulcram','Spacialized','Campagnola','Skott']) n;
