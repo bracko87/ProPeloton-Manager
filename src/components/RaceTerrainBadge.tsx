@@ -24,9 +24,16 @@ export function RaceTerrainBadge({ terrains, t }: { terrains: RaceTerrain[]; t: 
   const label = t('terrain.' + type)
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700" title={terrains.map(item => t('terrain.' + item)).join(' · ')}>
+      {type === 'timeTrial' ? (
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-emerald-700" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <circle cx="12" cy="14" r="8" />
+          <path d="M9 2h6M12 2v4M18 7l2-2M12 10v4l3 2" />
+        </svg>
+      ) : (
       <svg aria-hidden="true" viewBox="0 0 32 20" className="h-4 w-7 shrink-0 text-emerald-700">
         <polyline points={TERRAIN_ICON_PATHS[type]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
+      )}
       {label}
     </span>
   )
