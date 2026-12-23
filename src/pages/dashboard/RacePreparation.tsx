@@ -2019,7 +2019,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
   const cleanSelectedRiderIds = useMemo(() => {
     return selectedRiderIds.filter(
-      (id) => !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+      (id) => !medicallyUnavailableRiderIds.has(id),
     );
   }, [blockedRiderIds, medicallyUnavailableRiderIds, selectedRiderIds]);
 
@@ -2371,7 +2371,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const next = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
       return next.length === current.length ? current : next;
     });
@@ -3346,6 +3346,12 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   function toggleRider(riderId: UUID) {
     if (!canEdit) return;
 
+    if (selectedRiderIds.includes(riderId)) {
+      setSelectedRiderIds(current => current.filter(id => id !== riderId));
+      setErrorMessage(null);
+      return;
+    }
+
     if (blockedRiderIds.has(riderId)) {
       setErrorMessage(
         racePrepText("errors.blockedRider"),
@@ -3363,7 +3369,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const currentClean = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
 
       if (currentClean.includes(riderId)) {
@@ -13680,9 +13686,9 @@ function RiderSelectionCard({
       <button
         type="button"
         disabled={!canEdit || medicallyUnavailable}
-        aria-disabled={blocked || medicallyUnavailable}
+        aria-disabled={(blocked && !selected) || medicallyUnavailable}
         onClick={(event) => {
-          if (blocked || medicallyUnavailable) {
+          if ((blocked && !selected) || medicallyUnavailable) {
             event.preventDefault();
             return;
           }
