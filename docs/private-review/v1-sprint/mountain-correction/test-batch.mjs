@@ -11,6 +11,7 @@ for(const c of cases){
  const input=c.input
  let baseline
  for(const [label,core] of [['legacy',old],['original',next],['corrected',next]]){
+  try {
   const x=structuredClone(input)
   const eligible=x.stage.stageFormat==='road_race'&&x.stage.terrainType==='mountain'&&x.stage.summitFinish===true
   if(label==='corrected'&&eligible){
@@ -24,7 +25,8 @@ for(const c of cases){
   const gaps=rows.map(v=>v.gapSeconds)
   const signature=JSON.stringify(all)
   if(label==='original')baseline=signature
-  if(label==='corrected'&&!eligible)assert.equal(signature,baseline,'Non-summit control changed')
+  if(label==='corrected'&&!eligible&&baseline!==undefined)assert.equal(signature,baseline,'Non-summit control changed')
   console.log(JSON.stringify({name:c.name,stage:c.stage_number,label,eligible,finishers:rows.length,sameTime:gaps.filter(v=>v===0).length,within40:gaps.filter(v=>v<=40).length,maxGap:Math.max(...gaps),validation:r.validationPassed,replay:r.replaySynchronization?.synchronized,issues:r.replaySynchronization?.issues,unchanged:label==='corrected'?signature===baseline:undefined}))
+  } catch(e) { console.log(JSON.stringify({name:c.name,stage:c.stage_number,label,error:String(e),validation:false})); process.exitCode=1 }
  }
 }
