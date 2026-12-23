@@ -1536,7 +1536,7 @@ export default function CalendarPage(): JSX.Element {
     resolvedDisplayedSeasonMonth,
   ])
 
-  const [travelCalendar, setTravelCalendar] = useState<{key:string; rows:{race_id:string;race_name:string;travel_days:2|3;departure_game_at:string;composition_lock_game_at:string;actual_departure_game_at:string|null}[]}>({key:'',rows:[]})
+  const [travelCalendar, setTravelCalendar] = useState<{key:string; rows:{race_id:string;race_name:string;travel_days:1|2|3;departure_game_at:string;composition_lock_game_at:string;actual_departure_game_at:string|null}[]}>({key:'',rows:[]})
   const travelFrom = monthDays[0]?.canonicalDateString
   const travelTo = monthDays[monthDays.length-1]?.canonicalDateString
   const travelKey = [clubId,travelFrom,travelTo].join(':')
@@ -2082,7 +2082,7 @@ export default function CalendarPage(): JSX.Element {
 
       </div>
 
-      {activeView === 'season' && travelRows.length > 0 && (
+      {travelRows.length > 0 && (
         <section className="mb-5 rounded-lg border border-gray-200 bg-white p-4">
           <h3 className="font-semibold text-gray-900">{t('travel.title',{defaultValue:'Team travel schedule'})}</h3>
           <div className="mt-2 space-y-2 text-sm">
@@ -2274,6 +2274,17 @@ export default function CalendarPage(): JSX.Element {
                         )
                       })}
 
+                      {seasonFilters.races && travelRows.flatMap(plan => {
+                        const events = [
+                          { key: 'lock', date: plan.composition_lock_game_at, label: t('travel.lock', { defaultValue: 'Composition lock' }) },
+                          { key: 'departure', date: plan.actual_departure_game_at ?? plan.departure_game_at, label: plan.actual_departure_game_at ? t('travel.actual', { defaultValue: 'Recorded departure' }) : t('travel.departure', { defaultValue: 'Planned departure' }) },
+                        ]
+                        return events.filter(event => event.date?.slice(0,10) === day.canonicalDateString).map(event => (
+                          <div key={plan.race_id + '-' + event.key} className="rounded-md bg-sky-50 px-2 py-1 text-[11px] text-sky-900">
+                            <strong>{event.label}</strong> · {plan.race_name}
+                          </div>
+                        ))
+                      })}
                       {dayBookings.map(booking => (
                         <div
                           key={`${booking.id}-${day.canonicalDateString}-camp`}
