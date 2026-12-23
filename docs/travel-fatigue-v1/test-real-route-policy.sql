@@ -103,6 +103,9 @@ begin
  if private.ppm_accommodation_recovery_v1(3,8,1,actual)<>2+expected then raise exception 'Policy recovery mismatch'; end if;
  end loop;
 end $test$;
+insert into public.travel_country_geography_v1(country_code,latitude,longitude,source_label)
+values ('DE',51,9,'country_reference_centroid_v1'),('ES',40,-4,'country_reference_centroid_v1'),('QA',25.5,51.25,'country_reference_centroid_v1'),('AU',-27,133,'country_reference_centroid_v1')
+on conflict(country_code) do update set latitude=excluded.latitude,longitude=excluded.longitude;
 -- Exercise actual route and policy calculation; no mocked fatigue function.
 create temporary table route_results(destination text,hotel text,distance_km numeric,base_fatigue integer,net_fatigue integer,two_day_bonus integer,three_day_bonus integer);
 do $test$
@@ -113,6 +116,7 @@ begin
  update public.club_team_policies set hotel_level=h where club_id=c;
  select * into strict f from public.get_team_travel_fatigue_profile_v1(c,dest);
  bonus:=private.ppm_hotel_recovery_bonus_v1(c,dest);
+ if f.distance_km is distinct from (case dest when 'DE' then 0 when 'ES' then 1583 when 'QA' then 4556 when 'AU' then 14654 end)::numeric then raise exception 'Distance mismatch for %: %',dest,f.distance_km; end if;
  if f.net_travel_fatigue is null or f.net_travel_fatigue not between 0 and 10 then raise exception 'Invalid route fatigue'; end if;
  if dest='DE' and f.net_travel_fatigue<>0 then raise exception 'Domestic fatigue changed'; end if;
  insert into route_results values(dest,h,f.distance_km,f.base_travel_fatigue,f.net_travel_fatigue,
