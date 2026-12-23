@@ -126,6 +126,51 @@ jobs:
                 -f "docs/recovery/migration-review/$file.sql"
             done
           done
+      - name: Execute claim ownership fences with isolated fixtures
+        shell: bash
+        run: |
+          set -euo pipefail
+          PGPASSWORD=postgres psql -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 54322 -U postgres -d postgres <<'SQL'
+          BEGIN;
+          -- Replace only fixture relations in this rolled-back local transaction.
+          ALTER TABLE public.race_stage_calculation_quarantine_v1 RENAME TO recovery_original_quarantine;
+          ALTER TABLE public.race_stage_safe_calculation_v1 RENAME TO recovery_original_safe;
+          ALTER TABLE public.race_stage_simulation_runs RENAME TO recovery_original_runs;
+          ALTER TABLE public.race_stage_automation_state RENAME TO recovery_original_state;
+          ALTER TABLE public.race_stage_authoritative_runs RENAME TO recovery_original_authority;
+          CREATE TABLE public.race_stage_calculation_quarantine_v1(stage_id uuid);
+          CREATE TABLE public.race_stage_safe_calculation_v1(stage_id uuid,simulation_run_id uuid,step integer,status text);
+          CREATE TABLE public.race_stage_simulation_runs(id uuid,status text);
+          CREATE TABLE public.race_stage_automation_state(stage_id uuid,simulation_run_id uuid);
+          CREATE TABLE public.race_stage_authoritative_runs(stage_id uuid);
+          -- Recreate functions after renaming so rowtype declarations bind to fixtures.
+          \i docs/recovery/migration-review/race-recovery.sql
+          DO $test$
+          DECLARE s uuid:=gen_random_uuid(); r uuid:=gen_random_uuid(); f text; result jsonb;
+          BEGIN
+            FOREACH f IN ARRAY ARRAY['universal_race_stage_claim_calculation_v1','universal_race_stage_claim_calculation_v2_impl'] LOOP
+              INSERT INTO public.race_stage_calculation_quarantine_v1 VALUES(s);
+              EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
+              IF result->>'reason' IS DISTINCT FROM 'stage_quarantined' THEN RAISE EXCEPTION 'Quarantine fence failed: % %',f,result; END IF;
+              DELETE FROM public.race_stage_calculation_quarantine_v1;
+              INSERT INTO public.race_stage_safe_calculation_v1 VALUES(s,r,8,'failed');
+              INSERT INTO public.race_stage_simulation_runs VALUES(r,'failed');
+              INSERT INTO public.race_stage_automation_state VALUES(s,r);
+              EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
+              IF result->>'reason' IS DISTINCT FROM 'protected_checkpoint_recovery_required' THEN RAISE EXCEPTION 'Failed owner fence failed: % %',f,result; END IF;
+              UPDATE public.race_stage_safe_calculation_v1 SET status='running';
+              UPDATE public.race_stage_simulation_runs SET status='running';
+              UPDATE public.race_stage_automation_state SET simulation_run_id=gen_random_uuid();
+              EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
+              IF result->>'reason' IS DISTINCT FROM 'protected_checkpoint_recovery_required' THEN RAISE EXCEPTION 'Conflicting owner fence failed: % %',f,result; END IF;
+              DELETE FROM public.race_stage_safe_calculation_v1;
+              DELETE FROM public.race_stage_simulation_runs;
+              DELETE FROM public.race_stage_automation_state;
+              RAISE NOTICE 'PASS three early ownership fences: %',f;
+            END LOOP;
+          END $test$;
+          ROLLBACK;
+          SQL
       - name: Replay infrastructure with strict prerequisite checks
         shell: bash
         run: |
