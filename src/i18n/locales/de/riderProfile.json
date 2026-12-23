@@ -799,6 +799,7 @@
     "loading": "Wird geladen…",
     "unavailable": "Fortschritt nicht verfügbar",
     "empty": "Keine geeigneten Fähigkeiten",
-    "maximum": "Maximale Fähigkeitsstufe"
+    "maximum": "Maximale Fähigkeitsstufe",
+    "decliningRiders": "Fahrer mit Leistungsrückgang"
   }
 }
