@@ -2,7 +2,7 @@
 DO $migration$
 DECLARE j record; p record;
 BEGIN
-  IF (SELECT count(*) FROM cron.job WHERE jobid IN (59,60,61,95,133) AND active) <> 5 THEN
+  IF (SELECT count(*) FROM cron.job WHERE jobname IN ('universal-race-stage-runner-supabase-v1','race-engine-due-stage-watchdog-v1','universal-race-calculation-survival-v1','universal-race-publication-retry-v1','universal-race-calculation-guard-v1') AND active) <> 5 THEN
     RAISE EXCEPTION 'Independent production recovery controllers not verified';
   END IF;
   FOR p IN SELECT * FROM (VALUES
