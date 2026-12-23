@@ -1,3 +1,5 @@
+import TravelOptionSelector, { type RaceTravelOption } from "./race-preparation/TravelOptionSelector";
+import { loadRaceTravelOption, saveRaceTravelOption } from "./race-preparation/raceTravelApi";
 import { RaceTerrainBadge, getRaceTerrains } from "../../components/RaceTerrainBadge";
 import { preparationGuide } from '../../lib/preparationGuide.mjs';
 import { tourName } from '../../lib/indonesiaTour.mjs';
@@ -2329,7 +2331,19 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
   const currentGameDateTime = registrationTimeline ? parseRegistrationGameTime(target?.current_game_timestamp) : parseGameDateTime(target?.current_game_date);
   const packageOpensTime = registrationTimeline ? currentGameDateTime : parseGameDateTime(target?.setup_window_opens_on);
-  const riderDeadlineTime = registrationTimeline ? parseRegistrationGameTime(registrationTimeline.rider_lock_game_at) : parseGameDateTime(target?.rider_submission_deadline_on);
+  const [travelState, setTravelState] = useState<{raceId: string; clubId: string; value: RaceTravelOption | null} | null>(null);
+  const travelOption = travelState && travelState.raceId === raceId && travelState.clubId === clubId && !nationalSpecialSelection ? travelState.value : null;
+  const travelPreparationId = target?.preparation?.id;
+  useEffect(() => {
+    if (exampleTab || nationalSpecialSelection || !raceId || !clubId || !travelPreparationId) return;
+    let cancelled = false;
+    void loadRaceTravelOption(raceId, clubId).then(value => {
+      if (!cancelled) setTravelState({raceId, clubId, value});
+    }).catch(() => { if (!cancelled) setTravelState({raceId, clubId, value:null}); });
+    return () => { cancelled = true; };
+  }, [raceId, clubId, travelPreparationId, exampleTab, nationalSpecialSelection]);
+  const effectiveRiderLock = travelOption?.enabled && travelOption.composition_lock_game_at ? travelOption.composition_lock_game_at : registrationTimeline?.rider_lock_game_at;
+  const riderDeadlineTime = registrationTimeline ? parseRegistrationGameTime(effectiveRiderLock) : parseGameDateTime(target?.rider_submission_deadline_on);
 
   const isPackageWindowOpen =
     currentGameDateTime !== null &&
@@ -3662,7 +3676,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                 raceStatus={racePlanUiStatus}
                 currentGameDate={target.current_game_date}
                 packageOpensOn={target.setup_window_opens_on}
-                riderDeadlineOn={registrationTimeline ? String(registrationTimeline.rider_lock_game_at ?? '') : target.rider_submission_deadline_on}
+                riderDeadlineOn={registrationTimeline ? String(effectiveRiderLock ?? '') : target.rider_submission_deadline_on}
                 stageCount={target.stages?.length ?? 1}
                 stages={target.stages ?? []}
                 squadOptions={squadOptions}
@@ -3673,9 +3687,15 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                 onOpenRacePreview={(id) => setRacePreviewId(id)}
               />
 
+              {!exampleTab && !selectedRaceAllWeatherCanceled && <TravelOptionSelector value={travelOption} disabled={!canEdit || actionLoading} translate={(key, fallback) => t(key, {defaultValue: fallback})} onSave={async days => {
+                if (!raceId || !clubId) return;
+                const value = await saveRaceTravelOption(raceId, clubId, days);
+                setTravelState({raceId, clubId, value});
+              }} />}
+
               {registrationTimeline && !selectedRaceAllWeatherCanceled && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-slate-800">
-                  {isPackageDeadlinePassed ? registrationText.locked : registrationText.editableUntil}: {formatRegistrationGameTime(registrationTimeline.rider_lock_game_at, registrationLanguage)} ({registrationText.gameTime})
+                  {isPackageDeadlinePassed ? registrationText.locked : registrationText.editableUntil}: {formatRegistrationGameTime(effectiveRiderLock ?? null, registrationLanguage)} ({registrationText.gameTime})
                 </div>
               )}
               {selectedRaceAllWeatherCanceled ? (
