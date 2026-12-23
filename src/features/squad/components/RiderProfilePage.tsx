@@ -3075,6 +3075,7 @@ function getRiderActivitySecondaryText(activity: RiderRecentActivityDay): string
 }
 
 function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { clubId: string; riderId: string; premium: boolean; gameDate: unknown; skillRows?: Array<{ key: string; label: string; value?: number | null }> }) {
+  const { t } = useTranslation('riderProfile')
   const [rows, setRows] = useState<{ attribute_code: string; progress_points: number; skill_value?: number; rider_id?: string }[]>([])
   const [status, setStatus] = useState('loading')
   useEffect(() => {
@@ -3093,15 +3094,17 @@ function RiderBankProgress({ clubId, riderId, premium, gameDate, skillRows }: { 
     return () => { active = false }
   }, [clubId, riderId, premium, gameDate])
   return <div className="rounded-xl border border-slate-200 bg-white p-5">
-    <div className="font-semibold text-slate-900">{premium ? 'Skill development progress' : 'Closest to next skill upgrade'}</div>
-    <div className="mt-1 text-xs text-slate-500">Accumulated progress · weekly settlement</div>
-    {status === 'loading' ? <div className="mt-3 text-sm text-slate-500">Loading…</div> : status === 'error' ? <div className="mt-3 text-sm text-rose-700">Progress unavailable</div> : rows.length === 0 ? <div className="mt-3 text-sm text-slate-500">No eligible skills</div> : <div className="mt-4 space-y-3">
+    <div className="font-semibold text-slate-900">{premium ? t('trainingProgress.title') : t('trainingProgress.closest')}</div>
+    <div className="mt-1 text-xs text-slate-500">{t('trainingProgress.subtitle')}</div>
+    {status === 'loading' ? <div className="mt-3 text-sm text-slate-500">{t('trainingProgress.loading')}</div> : status === 'error' ? <div className="mt-3 text-sm text-rose-700">{t('trainingProgress.unavailable')}</div> : rows.length === 0 ? <div className="mt-3 text-sm text-slate-500">{t('trainingProgress.empty')}</div> : <div className="mt-4 space-y-3">
       {rows.map(row => {
         const value = Number(row.progress_points)
-        const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : 0
+        const percent = Number.isFinite(value) ? Math.round(value * 1000) / 10 : null
+        const current = row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value
+        const capped = current === 100 && (percent ?? 0) >= 0
         return <div key={row.attribute_code}>
-          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={percent < 0 ? 'text-rose-700' : 'text-slate-700'}>{percent}%</span></div>
-          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{ width: Math.min(100, Math.abs(percent)) + '%' }} /></div>
+          <div className="flex justify-between gap-2 text-sm"><span>{skillRows?.find(skill => skill.key === row.attribute_code)?.label ?? formatTrainingFocusLabel(row.attribute_code)} · {row.skill_value ?? skillRows?.find(skill => skill.key === row.attribute_code)?.value ?? "—"}</span><span className={(percent ?? 0) < 0 ? 'text-rose-700' : 'text-slate-700'}>{capped ? t('trainingProgress.maximum') : percent === null ? "—" : `${percent.toLocaleString()}%`}</span></div>
+          <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100"><div className={percent < 0 ? 'h-full bg-rose-500' : 'h-full bg-emerald-500'} style={{ width: (capped ? 100 : Math.min(100, Math.abs(percent ?? 0))) + '%' }} /></div>
         </div>
       })}
     </div>}
