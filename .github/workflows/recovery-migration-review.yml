@@ -163,10 +163,22 @@ jobs:
               UPDATE public.race_stage_automation_state SET simulation_run_id=gen_random_uuid();
               EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
               IF result->>'reason' IS DISTINCT FROM 'protected_checkpoint_recovery_required' THEN RAISE EXCEPTION 'Conflicting owner fence failed: % %',f,result; END IF;
+              -- A healthy matching owner must pass the early fence.
+              -- Disable execution locally so the next gate returns without race work.
+              UPDATE public.race_engine_runtime_control_v1 SET typescript_execution_enabled=false;
+              UPDATE public.race_stage_automation_state SET simulation_run_id=r;
+              EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
+              IF result->>'reason' IS DISTINCT FROM 'phase11b_lifecycle_not_enabled' THEN RAISE EXCEPTION 'Healthy owner fence failed: % %',f,result; END IF;
+              INSERT INTO public.race_stage_authoritative_runs VALUES(s);
+              INSERT INTO public.race_stage_calculation_quarantine_v1 VALUES(s);
+              EXECUTE format('SELECT public.%I($1)',f) INTO result USING s;
+              IF result->>'reason' IS DISTINCT FROM 'phase11b_lifecycle_not_enabled' THEN RAISE EXCEPTION 'Authority precedence failed: % %',f,result; END IF;
+              DELETE FROM public.race_stage_authoritative_runs;
+              DELETE FROM public.race_stage_calculation_quarantine_v1;
               DELETE FROM public.race_stage_safe_calculation_v1;
               DELETE FROM public.race_stage_simulation_runs;
               DELETE FROM public.race_stage_automation_state;
-              RAISE NOTICE 'PASS three early ownership fences: %',f;
+              RAISE NOTICE 'PASS five early ownership fence scenarios: %',f;
             END LOOP;
           END $test$;
           ROLLBACK;
