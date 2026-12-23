@@ -4546,6 +4546,7 @@ function AcceptedRacesTab({
                     >
                       {raceTypeLabel}
                     </span>
+                    <RaceTerrainBadge terrains={getRaceTerrains(row.stage_terrains ?? [])} t={key => t('calendarPage:' + key)} />
                   </div>
 
                   <div className="mt-1 truncate text-xs text-slate-500">
