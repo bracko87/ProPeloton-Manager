@@ -1,0 +1,18 @@
+name: Race recovery source contract
+on:
+  pull_request:
+  push:
+    branches: [main, review/permanent-race-recovery-v1]
+permissions:
+  contents: read
+jobs:
+  recovery-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-race-recovery-contract.mjs
+
+      - run: node tests/race_checkpoint_serialization.test.mjs

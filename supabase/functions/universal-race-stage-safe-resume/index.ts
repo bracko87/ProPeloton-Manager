@@ -1,5 +1,7 @@
-
 /// <reference lib="deno.ns" />
+import {pilotLane,checkPilotResume,bindRoles,pilotEnabled,pilotRevision} from "./release-route.ts";
+import * as terrainCore from "./line.ts";
+
 // Prospective-only winner clock. Historical source pins remain for in-flight races.
 import { BREAKAWAY_RECOVERY_POLICY_V2, applyUniversalBreakawayRecoveryV2 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/ed919bdf870f3c8a081eba9b5e36806d284b289c/src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs";
 import * as pointCrossingBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/10aa4634882d0c8619a65c03595b960bde1c3996/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts";
@@ -535,6 +537,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     const decrypted=await openpgp.decrypt({
       message,passwords:[`safe_checkpoint:${stageId}`],format:"utf8",
     });
+    if (!decrypted || !("data" in decrypted)) throw new Error("Missing decrypted checkpoint data");
     checkpointText=String(decrypted.data);
     console.log(JSON.stringify({event:"safe_claim_decode",phase:"after_decrypt",stageId,step,bytes:checkpointText.length}));
   }
@@ -607,12 +610,17 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   const started=performance.now();
   await heartbeat(supabase,stageId,runId,`safe_step_${step}_started`,{step});
 
+  const lookupI=(ids:string[]|null)=>rpc<any>(supabase,"version_i_run_route",{
+    p_stage:stageId,p_run:runId,p_revision:pilotRevision,p_ids:ids
+  });
+  const useI=await pilotEnabled(stageId,runId,lookupI);
+  checkPilotResume(useI,step,runId,checkpoint);
   let input: any;
   let phase9Modifiers: any;
   let calculationInput: any;
   let scenarioPreserved = false;
   let selectedCore: typeof acceptedCore = acceptedCore;
-  let engineLaneV1: "baseline_universal" | "experimental_mountain_v1" | "experimental_breakaway_v1" = "baseline_universal";
+  let engineLaneV1: "v1_terrain_i" | "baseline_universal" | "experimental_mountain_v1" | "experimental_breakaway_v1" = "baseline_universal";
 
   if(step===0){
     const built=await buildInput(supabase,stageId,runId);
@@ -625,8 +633,14 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     selectedCore=engineLaneV1 === "experimental_breakaway_v1"
       ? pointCrossingBreakawayCore : engineLaneV1 === "experimental_mountain_v1"
       ? pointCrossingMountainCore : pointCrossingBaselineCore;
+    if(useI){
+      if(engineLaneV1!=="baseline_universal")throw Error("Conflicting pilot lane");
+      engineLaneV1=pilotLane;
+      selectedCore=terrainCore;
+    }
     phase9Modifiers=selectedCore.buildUniversalPhase9ModifierSummary(input);
     calculationInput=selectedCore.applyUniversalPhase9ModifiersToInput(input,phase9Modifiers);
+    if(useI)await bindRoles(input,calculationInput,runId,step,lookupI);
   } else {
     input=checkpoint.sourceInput as any;
     phase9Modifiers=checkpoint.phase9Modifiers as any;
@@ -637,6 +651,11 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     }
     // Resume only the original lane, never switch an in-flight baseline
     // checkpoint to experimental mountain code after a production release.
+    if(useI){
+      await bindRoles(input,calculationInput,runId,step,lookupI);
+      engineLaneV1=pilotLane;
+      selectedCore=terrainCore;
+    }else{
     const savedLane=text(checkpoint.selectedEngineLaneV1);
     engineLaneV1=savedLane === "experimental_breakaway_v1"
       ? "experimental_breakaway_v1"
@@ -673,6 +692,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
   }
 
   // Preserve October mountain pilot lane and original physical source across resumes.
+  }
   if (MANDATORY_OCTOBER_MOUNTAIN_PILOT_IDS.has(stageId) &&
       (engineLaneV1 !== "experimental_mountain_v1" ||
        !isMountainEnginePilotStageV1(calculationInput.stage) ||
@@ -688,7 +708,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
        (step > 0 && !["e00c4e694c0629efa5b06497dd514b505b166934", CALIBRATED_ROAD_SOURCE_COMMIT, PROSPECTIVE_CLOCK_SOURCE_COMMIT, PILOT_POINT_CROSSING_SOURCE_COMMIT].includes(text(checkpoint.selectedEngineSourceCommit))))) {
     throw new Error("Breakaway V1 checkpoint stage/source mismatch.");
   }
-  const effectiveSourceCommit = step === 0
+  const effectiveSourceCommit = useI ? pilotRevision : step === 0
     ? engineLaneV1 === "baseline_universal" ? POINT_CROSSING_SOURCE_COMMIT : PILOT_POINT_CROSSING_SOURCE_COMMIT
     : text(checkpoint.selectedEngineSourceCommit) || PREVIOUS_SOURCE_COMMIT;
   let next: JsonObject={...checkpoint};
@@ -715,6 +735,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       // receive this flag. Pre-deployment resumed checkpoints stay frozen.
       breakawayRecoveryPolicyVersion:BREAKAWAY_RECOVERY_POLICY_V2,
       selectedEngineLaneV1:engineLaneV1,
+      ...(useI?{terrainPilotRunId:runId}:{}),
       selectedEngineSourceCommit:effectiveSourceCommit,
       stageClassification,
       terrain,
@@ -763,7 +784,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     let correctedPointPlan=checkpoint.intermediatePointPlan;
     let correctedPointBattles=checkpoint.provisionalIntermediatePointBattles;
     let correctedPointFinalization=checkpoint.provisionalIntermediatePointFinalization;
-    const usePhysicalPointCrossings=effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT || effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT;
+    const usePhysicalPointCrossings=useI || effectiveSourceCommit===POINT_CROSSING_SOURCE_COMMIT || effectiveSourceCommit===PILOT_POINT_CROSSING_SOURCE_COMMIT;
     const replayArgs=[
       calculationInput,
       checkpoint.riderReadiness as any,
@@ -869,6 +890,10 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       if(!Array.isArray(phase10Resolution.replayTimeline?.checkpoints)||!phase10Resolution.summary||!checkpoint.finishResolution){
         throw new Error("Step 8 continuation missing incident checkpoint");
       }
+    const frames=phase10Resolution.replayTimeline.checkpoints;
+    const cursor=Number(checkpoint.step8FrameCursor??0);
+    if(!Number.isSafeInteger(cursor)||cursor<0||cursor>frames.length) throw new Error("Invalid step 8 frame cursor");
+    const batchEnd=Math.min(frames.length,cursor+16);
     const replayRiderById=new Map(
       (Array.isArray(calculationInput?.riders)?calculationInput.riders:[])
         .map((rider:any)=>[String(rider?.riderId??""),rider] as const)
@@ -910,7 +935,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       activeCommandsByPhase.set(phaseNumber,bucket);
     });
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
-      for(const replayCheckpoint of phase10Resolution.replayTimeline.checkpoints){
+      for(const replayCheckpoint of frames.slice(cursor,batchEnd)){
         const checkpointKm=finite(replayCheckpoint?.raceProgress?.kmFromStart,0);
         const dnfRiderIds=new Set(
           (Array.isArray(phase10Resolution?.summary?.incidents)?phase10Resolution.summary.incidents:[])
@@ -947,14 +972,14 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         });
       }
     }
-        next={...checkpoint,step8Substage:"teams",replayTimeline:phase10Resolution.replayTimeline};
+        next={...checkpoint,step8Substage:batchEnd<frames.length?"riders":"teams",step8FrameCursor:batchEnd<frames.length?batchEnd:0,replayTimeline:phase10Resolution.replayTimeline};
       }else{
     if(Array.isArray(phase10Resolution?.replayTimeline?.checkpoints)){
       const teamIds=(Array.isArray(calculationInput?.teams)?calculationInput.teams:[])
         .map((team:any)=>String(team?.teamId??""))
         .filter(Boolean);
-      let previousReplayCheckpoint:any=null;
-      for(const replayCheckpoint of phase10Resolution.replayTimeline.checkpoints){
+      let previousReplayCheckpoint:any=cursor>0?frames[cursor-1]:null;
+      for(const replayCheckpoint of frames.slice(cursor,batchEnd)){
         if(Array.isArray(replayCheckpoint?.riderStates)){
           const teamAggregates=new Map<string,any>();
           for(const teamId of teamIds)teamAggregates.set(teamId,{
@@ -1021,7 +1046,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         previousReplayCheckpoint=replayCheckpoint;
       }
     }
-        next={...checkpoint,step8Substage:"finalize",replayTimeline:phase10Resolution.replayTimeline};
+        next={...checkpoint,step8Substage:batchEnd<frames.length?"teams":"finalize",step8FrameCursor:batchEnd<frames.length?batchEnd:0,replayTimeline:phase10Resolution.replayTimeline};
       }
     }else if(substage==="finalize"){
       const phase10Resolution={summary:checkpoint.phase10Incidents as any,finishResolution:checkpoint.finishResolution as any,replayTimeline:checkpoint.replayTimeline as any};
@@ -1058,6 +1083,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     delete next.phase2RoadRaceResolution;
     delete next.phase3RoadRaceResolution;
       delete next.step8Substage;
+    delete next.step8FrameCursor;
     }else{
       throw new Error(`Unknown Step 8 substage ${String(substage)}`);
     }
@@ -1403,9 +1429,9 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
       phase78Acceptance,
       calibrationSummary,
     };
-    if (engineLaneV1 === "experimental_breakaway_v1" &&
+    if ((useI || engineLaneV1 === "experimental_breakaway_v1") &&
         (!result.replaySynchronization.synchronized || !result.phase78Acceptance.passed)) {
-      throw new Error("Breakaway V1 replay synchronization failed: refusing degraded official publication.");
+      throw new Error("Pilot replay synchronization failed: refusing degraded official publication.");
     }
     try { result=applyAtomicIntermediatePointReplayPublication(input,result); } catch {}
     await heartbeat(supabase,stageId,runId,"step10_preparing_output",{});
@@ -1438,13 +1464,14 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
         safeMode:true,
         safeModeContract:CONTRACT,
         primarySourceCommit:effectiveSourceCommit,
+        ...(useI?{terrainPilotRunId:runId,terrainPilotSynchronized:replaySynchronization.synchronized}:{}),
         engineLaneV1,
         recoveryPolicy:"checkpointed_safe_mode_v2",
         scenarioPreserved:scenarioPreserved,
         ...(universalBreakawayRecoveryEnabled ? {
           breakawayRecoveryTierPolicy:BREAKAWAY_RECOVERY_POLICY_V2,
           breakawayRecoveryHelperSourceCommit:BREAKAWAY_RECOVERY_V2_HELPER_COMMIT,
-          originalSportingPhysicsSourceCommit:PROSPECTIVE_CLOCK_SOURCE_COMMIT,
+          originalSportingPhysicsSourceCommit:useI?pilotRevision:PROSPECTIVE_CLOCK_SOURCE_COMMIT,
         } : {}),
       },
       calculationSurvival:{
@@ -1525,6 +1552,20 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     if(typeof value.toJSON==="function"){
       yield JSON.stringify(value);
       return;
+    }
+    // Native serialization of bounded replay leaves avoids a generator
+    // invocation for every scalar rider-state field. Large containers still
+    // stream recursively; never stringify the complete checkpoint here.
+    if(!Array.isArray(value)){
+      const keys=Object.keys(value);
+      if(keys.length<=64 && keys.every(key=>{
+        const field=value[key];
+        return field===null || typeof field==="number" || typeof field==="boolean" ||
+          field===undefined || (typeof field==="string" && field.length<=4096);
+      })){
+        yield JSON.stringify(value);
+        return;
+      }
     }
     if(Array.isArray(value)){
       yield "[";

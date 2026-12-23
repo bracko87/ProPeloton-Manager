@@ -1,0 +1,13 @@
+import { createExpandedFieldInput } from '../src/universal-race-engine/pointCrossingLaneFixture.ts';
+import { runRaceEngine } from '../src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts';
+const path=Deno.args[0];
+if(!path) throw new Error('Provide output JSON path');
+const count=Number(Deno.args[1]??108);
+if(!Number.isSafeInteger(count)||count<4||count>200) throw new Error('Invalid rider count');
+const input=createExpandedFieldInput(count);
+const started=performance.now();
+const result=runRaceEngine(input);
+const elapsed=performance.now()-started;
+const output={summary:result.phase10Incidents,finishResolution:result.finishResolution,replayTimeline:result.replayTimeline};
+await Deno.writeTextFile(path,JSON.stringify(output));
+console.log(JSON.stringify({riders:count,teams:input.teams.length,elapsed_ms:elapsed,frames:result.replayTimeline.checkpoints.length,output:path}));
