@@ -1,7 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../lib/supabase'
-import { useAppAdmin } from '../hooks/useAppAdmin'
 import { useAuth } from '../context/AuthProvider'
 
 const stages = ['ideas','planned','development','testing','ready','deployment','completed','archived'] as const
@@ -33,8 +32,14 @@ export default function RoadmapPage({preview = false}: {preview?: boolean}) {
  const {i18n} = useTranslation()
  const tr = (key:string) => roadmapLabels[i18n.language.split('-')[0]]?.[roadmapKeys.indexOf(key)] ?? key
  const {user} = useAuth()
- const {isAdmin,loading:adminLoading} = useAppAdmin()
- const admin = !adminLoading && isAdmin
+ const [authorizedUser,setAuthorizedUser]=useState<string|null>(null)
+ const admin = !!user?.id && authorizedUser===user.id
+ useEffect(()=>{
+   let active=true
+   setAuthorizedUser(null)
+   if(user?.id){const id=user.id;void Promise.resolve(supabase.rpc('can_manage_ppm_roadmap_v1')).then(({data,error})=>{if(active&&!error&&data===true)setAuthorizedUser(id)}).catch(()=>{})}
+   return ()=>{active=false}
+ },[user?.id])
  const [tasks,setTasks] = useState<Task[]>(()=>preview?stages.map((stage,i)=>({...blank(stage),id:'preview-'+i,title:['New sponsor options','Season calendar improvements','Rider training improvements','Race balance validation','Notification interface','Release preparation','Previous game update','Historical task'][i],description:'Fictional example for local interface testing.',published:i%2===0,position:i})):[])
  const boardRef=useRef<HTMLDivElement>(null)
  const [detailId,setDetailId]=useState<string|null>(null)
