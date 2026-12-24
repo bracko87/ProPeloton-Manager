@@ -1,0 +1,144 @@
+--- a/src/universal-race-engine/runMountainRebalanceDirectV1.ts
++++ b/src/universal-race-engine/runMountainRebalanceDirectV1.ts
+@@ -15566,6 +15566,26 @@
+     droppedRiderIds,
+     physicalGapByRiderId,
+   }
++}
++
++// Phase 3 estimates a gap from position scores. It cannot prove a split.
++// Reconsider only that provisional exclusion after resolving physical contact.
++function canContestMountainFinish(
++  stage: UniversalRaceEngineInput['stage'],
++  selection: UniversalRoadDecisiveRiderState | undefined,
++  state: UniversalRoadPhase4RiderState | undefined,
++): boolean {
++  if (stage.stageFormat !== 'road_race' || stage.terrainType !== 'mountain' ||
++      stage.finishType !== 'flat_finish' || stage.summitFinish !== false ||
++      selection?.finishEligibilityReason !== 'too_far_behind_after_selection' ||
++      !state || state.riderId !== selection.riderId ||
++      state.finalGroupCode !== 'winning_group' ||
++      !(state.finalGapSeconds >= 0 && state.finalGapSeconds <= 0.5) ||
++      !(state.energyAtFinish >= 5)) return false
++  if (state.contactLossKm === null) return true
++  return state.contactLossRejoinKm !== null &&
++    state.contactLossRejoinKm >= state.contactLossKm &&
++    state.contactLossRejoinKm <= stage.distanceKm
+ }
+ 
+ export function resolveRoadPhase4Finish(
+@@ -19689,8 +19709,12 @@
+     })
+ 
+   const winningGroup = finalGroups.find((group) => group.groupCode === 'winning_group')!
++  const finishStateById = new Map(
++    provisionalRiderStates.map((state) => [state.riderId, state] as const),
++  )
+   const contenderRiderIds = winningGroup.riderIds
+-    .filter((riderId) => phase3.finishEligibleRiderIds.includes(riderId))
++    .filter((riderId) => phase3.finishEligibleRiderIds.includes(riderId) ||
++      canContestMountainFinish(input.stage, phase3StateByRiderId.get(riderId), finishStateById.get(riderId)))
+     .sort()
+   const actualContenderIds =
+     contenderRiderIds.length > 0
+@@ -23145,14 +23169,15 @@
+     ]),
+   )
+ 
+-  const frontGroupSize =
++  const physicalFront =
+     groupAndTimeResolution.finalGroups
+       .slice()
+       .sort(
+         (left, right) =>
+           left.groupOrder - right.groupOrder ||
+           left.gapSeconds - right.gapSeconds,
+-      )[0]?.riderIds.length ?? 0
++      )[0]
++  const frontGroupSize = physicalFront?.riderIds.length ?? 0
+ 
+   const riderContexts: UniversalFinishRiderContext[] = input.riders.map(
+     (rider) => {
+@@ -23196,7 +23221,9 @@
+         startFreshness: readiness?.components.startFreshness ?? 0,
+         fatigueBeforeStage: rider.fatigueBeforeStage,
+         finishContestEligible:
+-          phase3State?.finishContestEligible ?? eligibleToStart,
++          (phase3State?.finishContestEligible ?? eligibleToStart) ||
++          (eligibleToStart && !!finalGroup && finalGroup === physicalFront &&
++            canContestMountainFinish(input.stage, phase3State, phase4State)),
+         physicalGroupCode: finalGroup?.groupCode ?? null,
+         physicalGroupOrder: finalGroup?.groupOrder ?? null,
+         physicalGapSeconds: finalGroup?.gapSeconds ?? null,
+--- a/src/universal-race-engine/runMountainRebalanceSafeResumeV1.ts
++++ b/src/universal-race-engine/runMountainRebalanceSafeResumeV1.ts
+@@ -15577,6 +15577,26 @@
+     droppedRiderIds,
+     physicalGapByRiderId,
+   }
++}
++
++// Phase 3 estimates a gap from position scores. It cannot prove a split.
++// Reconsider only that provisional exclusion after resolving physical contact.
++function canContestMountainFinish(
++  stage: UniversalRaceEngineInput['stage'],
++  selection: UniversalRoadDecisiveRiderState | undefined,
++  state: UniversalRoadPhase4RiderState | undefined,
++): boolean {
++  if (stage.stageFormat !== 'road_race' || stage.terrainType !== 'mountain' ||
++      stage.finishType !== 'flat_finish' || stage.summitFinish !== false ||
++      selection?.finishEligibilityReason !== 'too_far_behind_after_selection' ||
++      !state || state.riderId !== selection.riderId ||
++      state.finalGroupCode !== 'winning_group' ||
++      !(state.finalGapSeconds >= 0 && state.finalGapSeconds <= 0.5) ||
++      !(state.energyAtFinish >= 5)) return false
++  if (state.contactLossKm === null) return true
++  return state.contactLossRejoinKm !== null &&
++    state.contactLossRejoinKm >= state.contactLossKm &&
++    state.contactLossRejoinKm <= stage.distanceKm
+ }
+ 
+ export function resolveRoadPhase4Finish(
+@@ -19700,8 +19720,12 @@
+     })
+ 
+   const winningGroup = finalGroups.find((group) => group.groupCode === 'winning_group')!
++  const finishStateById = new Map(
++    provisionalRiderStates.map((state) => [state.riderId, state] as const),
++  )
+   const contenderRiderIds = winningGroup.riderIds
+-    .filter((riderId) => phase3.finishEligibleRiderIds.includes(riderId))
++    .filter((riderId) => phase3.finishEligibleRiderIds.includes(riderId) ||
++      canContestMountainFinish(input.stage, phase3StateByRiderId.get(riderId), finishStateById.get(riderId)))
+     .sort()
+   const actualContenderIds =
+     contenderRiderIds.length > 0
+@@ -23156,14 +23180,15 @@
+     ]),
+   )
+ 
+-  const frontGroupSize =
++  const physicalFront =
+     groupAndTimeResolution.finalGroups
+       .slice()
+       .sort(
+         (left, right) =>
+           left.groupOrder - right.groupOrder ||
+           left.gapSeconds - right.gapSeconds,
+-      )[0]?.riderIds.length ?? 0
++      )[0]
++  const frontGroupSize = physicalFront?.riderIds.length ?? 0
+ 
+   const riderContexts: UniversalFinishRiderContext[] = input.riders.map(
+     (rider) => {
+@@ -23207,7 +23232,9 @@
+         startFreshness: readiness?.components.startFreshness ?? 0,
+         fatigueBeforeStage: rider.fatigueBeforeStage,
+         finishContestEligible:
+-          phase3State?.finishContestEligible ?? eligibleToStart,
++          (phase3State?.finishContestEligible ?? eligibleToStart) ||
++          (eligibleToStart && !!finalGroup && finalGroup === physicalFront &&
++            canContestMountainFinish(input.stage, phase3State, phase4State)),
+         physicalGroupCode: finalGroup?.groupCode ?? null,
+         physicalGroupOrder: finalGroup?.groupOrder ?? null,
+         physicalGapSeconds: finalGroup?.gapSeconds ?? null,
