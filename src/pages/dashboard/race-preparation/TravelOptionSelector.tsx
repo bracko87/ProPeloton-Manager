@@ -8,6 +8,7 @@ export type RaceTravelOption = {
   actual_departure_game_at: string | null;
   composition_lock_game_at: string | null;
   editable: boolean;
+  available_travel_days?: number[];
   estimated_travel_fatigue?: number | null;
   potential_extra_recovery_two?: number | null;
   potential_extra_recovery_three?: number | null;
@@ -27,7 +28,7 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
   const locked = disabled || busy || !value.editable;
   const format = (date: string | null) => date ? date.replace("T", " ").slice(0, 16) : "—";
   async function save(days: 1 | 2 | 3) {
-    if (locked || days === value?.travel_days) return;
+    if (locked || days === value?.travel_days || (value?.available_travel_days && !value.available_travel_days.includes(days))) return;
     setBusy(true);
     setFailed(false);
     try { await onSave(days); }
@@ -35,30 +36,31 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
     finally { setBusy(false); }
   }
   return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-4">
-      <h3 className="text-lg font-semibold text-slate-900">{t("travel.title", "Travel preparation")}</h3>
-      <fieldset disabled={locked} className="grid grid-cols-1 gap-3 md:grid-cols-3">
+    <section className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm space-y-2">
+      <h3 className="text-base font-semibold text-slate-900">{t("travel.title", "Travel preparation")}</h3>
+      <fieldset disabled={locked} className="grid grid-cols-1 gap-2 md:grid-cols-3">
         <legend className="sr-only">{t("travel.title", "Travel preparation")}</legend>
         {([1, 2, 3] as const).map(days => (
-          <label key={days} className={`flex flex-col gap-2 rounded-lg border p-4 ${value.travel_days === days ? "border-yellow-500 bg-yellow-50" : "border-slate-200 bg-slate-50"} ${locked ? "cursor-default" : "cursor-pointer hover:border-yellow-400"}`}>
-            <div className="flex items-center gap-2 font-semibold text-slate-900"><input type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => void save(days)} />
+          <label key={days} className={`flex flex-col gap-1 rounded-lg border p-2 ${value.travel_days === days ? "border-yellow-500 bg-yellow-50" : "border-slate-200 bg-slate-50"} ${(locked || (value.available_travel_days && !value.available_travel_days.includes(days))) ? "cursor-default opacity-60" : "cursor-pointer hover:border-yellow-400"}`}>
+            <div className="flex items-center gap-2 font-semibold text-slate-900"><input disabled={!!value.available_travel_days && !value.available_travel_days.includes(days)} type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => void save(days)} />
             <span>{days === 1 ? t("travel.normal", "Normal travel") : days === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</span></div>
             <div className="text-sm text-slate-600">{t("travel.extraRecovery", "Potential additional recovery")}</div>
-            <div className="text-xl font-bold text-emerald-700">{days === 1 ? 0 : days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</div>
+            <div className="text-sm font-bold text-emerald-700">{days === 1 ? 0 : days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</div>
+            {value.available_travel_days && !value.available_travel_days.includes(days) && <span className="text-xs text-slate-500">{t("travel.optionClosed", "Booking deadline passed")}</span>}
           </label>
         ))}
       </fieldset>
-      {value.estimated_travel_fatigue != null && <div className="rounded-md bg-slate-50 p-3 text-sm space-y-1">
+      {value.estimated_travel_fatigue != null && <div className="rounded-md bg-slate-50 px-2 py-1 text-xs">
         <p>{t("travel.estimatedFatigue", "Estimated travel fatigue")}: +{value.estimated_travel_fatigue} pts</p>
         <p className="text-slate-500">{t("travel.estimateNote", "Actual recovery depends on rider fatigue and activity. Early arrival adds accommodation costs.")}</p>
       </div>}
-      <dl className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 text-sm">
+      <dl className="grid grid-cols-2 gap-1 border-t border-slate-200 pt-2 text-xs">
         <dt>{t("travel.departure", "Planned departure")}</dt><dd className="font-semibold text-slate-900">{format(value.departure_game_at)}</dd>
         <dt>{t("travel.lock", "Composition deadline")}</dt><dd>{format(value.composition_lock_game_at)}</dd>
         {value.actual_departure_game_at && <><dt>{t("travel.actual", "Recorded departure")}</dt><dd>{format(value.actual_departure_game_at)}</dd></>}
       </dl>
       {value.travel_days !== 1 && <p className="text-sm">{t("travel.reservation", "Early travel moves the composition deadline forward. Existing resource reservation rules still apply.")}</p>}
-      {!value.editable && <p className="text-sm">{t("travel.locked", "Travel selection is unavailable.")}</p>}
+      {!value.editable && <p className="text-xs text-slate-600">{!value.preparation_id ? t("travel.saveDraftFirst", "Save your Race Plan draft to select travel.") : t("travel.locked", "Travel selection is unavailable.")}</p>}
       {busy && <p role="status">{t("travel.saving", "Saving travel option…")}</p>}
       {failed && <p role="alert">{t("travel.error", "Travel option could not be saved. Please refresh and try again.")}</p>}
     </section>
