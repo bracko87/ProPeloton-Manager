@@ -1,0 +1,27 @@
+# Local candidate fingerprints
+User CMD output Dec 24, 2026. Directory C:\PrivateRaceTests\V1-Multi\corrected-version-i-production-candidate. Top-level files only. Reported hashes, not independently reproduced. Verify whether final Pass2 fix is in this directory or corrected-version-i-production-final.
+| Worker index.ts | Bytes | SHA256 |
+|---|---:|---|
+| pass1 | 13026 | 12c6e0ff7261c9b1ee1ebc552a4086a6d1ee1b8d30b7e1cebbb31fc5dd83cd4e |
+| pass2 | 33240 | 8481a1ff00a74e7e7964b3924aec47c9d3dc7e3046f79c076c300c84fbbfbf02 |
+| runner | 38412 | b35db7e8cb30b345bdad121b4dcbc0ec52d40bd05e6e637f7116ce32cac9d49c |
+| safe-resume | 90649 | 6f27b69efe8f705e6e24aff6ef394409555125e50a3d2bdb29cc9d2a0e14bf43 |
+Safe-resume core line.ts 1340808 bytes SHA256 61dba8fc59fe5bc9857f0ef920888a3811de4b6aeace7cf2b4b9e862f5891dce.
+Original core line.original.ts 1379361 bytes SHA256 19ee940d030ad493a9ca7c6424d5c0bc4087e729dc0a065f1f1a5cfb7bb67d51.
+Mountain adapter 3732 bytes SHA256 08794aa9557f4ef6356d9c189a6b4c8ca249774defaa855de607cc691389940a.
+Shared across all four:
+candidate-revision.mjs 74 e55574dc9e095695e582863eb760e47a80b80bbca0c6c7eaf32bb7d0060ba440
+revision-routing.mjs 1608 7ce33c0b7898ff848d2beffc8fb80e98890394f5abdbba1eff6eaa2620fe3a18
+worker-route-adapter.mjs 566 411f99317da55b5ea367c74f65711f27e550c8aeaf2e3007906bc35a11f3db94
+Safe-resume release-route.ts 2512 6e64e7b9bb256e8124c1f391f1a30c6c267158791c868d4cfadcf1a42b67c155
+Other three release-route.ts 2431 000c66a849e28a65f8bd7acfbbed5e52154608ff7cfed1e1cbfa94fa4cd1a48f
+Runner import_map.json 14 511ad3cbe225fcdcf4947a23554c76ef9856a805a191217456c1db50ce3fe87c
+Safe-resume additional files:
+pointCrossingOrderV1.ts 1847 3c5dd2aa948a01afe67a6b832b1206ddbf9fee1bd7d3208f260b279958abef7b
+private-candidate-manifest.json 588 218607abd5b328cb8316615cd37f0ac43da2055b6b87f15488b4f06b75b8abad
+replayPhysicalStateV16.ts 2408 f068bc0e577913fe84b3e36fca6ca67ec5b9791793393ceb3e37bdfdb721314c
+roadScenarioPhysicalDirectorV1.ts 36561 df463003b238d9bb9ef60eb305ecc3d42739d5145cc17164c86858c7abe13b36
+roadStageWinningTimeV1.ts 4552 ced14d229e2982f7c08a71ae0a412ba9a10db3bce61263527b895a60768786d7
+summitFinishPhysicalHandoffV1.ts 1141 0621b5a804201a074666bb4c881de4811cd835120d725b28e637689836be945e
+summitFinishSelectivityV1.ts 3931 e09b89dd55062f8ebd43acdf0021e4a6f05e5a7aa7bc07e69b0bd544a5fe01f6
+No deployment authorization. Compare generated manifest and final package before implementation.
