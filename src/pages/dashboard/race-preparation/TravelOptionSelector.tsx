@@ -35,24 +35,25 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
     finally { setBusy(false); }
   }
   return (
-    <section className="rounded-lg border border-slate-200 p-4 space-y-3">
-      <h3 className="font-semibold">{t("travel.title", "Travel preparation")}</h3>
-      <fieldset disabled={locked} className="space-y-2">
+    <section className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+      <h3 className="text-lg font-semibold text-slate-900">{t("travel.title", "Travel preparation")}</h3>
+      <fieldset disabled={locked} className="grid grid-cols-1 gap-3 md:grid-cols-3">
         <legend className="sr-only">{t("travel.title", "Travel preparation")}</legend>
         {([1, 2, 3] as const).map(days => (
-          <label key={days} className="flex items-center gap-2">
-            <input type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => void save(days)} />
-            <span>{days === 1 ? t("travel.normal", "Normal travel") : days === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</span>
+          <label key={days} className={`flex flex-col gap-2 rounded-lg border p-4 ${value.travel_days === days ? "border-yellow-500 bg-yellow-50" : "border-slate-200 bg-slate-50"} ${locked ? "cursor-default" : "cursor-pointer hover:border-yellow-400"}`}>
+            <div className="flex items-center gap-2 font-semibold text-slate-900"><input type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => void save(days)} />
+            <span>{days === 1 ? t("travel.normal", "Normal travel") : days === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</span></div>
+            <div className="text-sm text-slate-600">{t("travel.extraRecovery", "Potential additional recovery")}</div>
+            <div className="text-xl font-bold text-emerald-700">{days === 1 ? 0 : days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</div>
           </label>
         ))}
       </fieldset>
-      {value.estimated_travel_fatigue != null && <div className="text-sm space-y-1">
-        <p>{t("travel.estimatedFatigue", "Estimated travel fatigue")}: +{value.estimated_travel_fatigue}</p>
-        <p>{t("travel.extraRecovery", "Potential additional recovery")}: {value.travel_days === 1 ? 0 : value.travel_days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0}</p>
+      {value.estimated_travel_fatigue != null && <div className="rounded-md bg-slate-50 p-3 text-sm space-y-1">
+        <p>{t("travel.estimatedFatigue", "Estimated travel fatigue")}: +{value.estimated_travel_fatigue} pts</p>
         <p className="text-slate-500">{t("travel.estimateNote", "Actual recovery depends on rider fatigue and activity. Early arrival adds accommodation costs.")}</p>
       </div>}
-      <dl className="grid grid-cols-2 gap-2 text-sm">
-        <dt>{t("travel.departure", "Planned departure")}</dt><dd>{format(value.departure_game_at)}</dd>
+      <dl className="grid grid-cols-2 gap-2 border-t border-slate-200 pt-3 text-sm">
+        <dt>{t("travel.departure", "Planned departure")}</dt><dd className="font-semibold text-slate-900">{format(value.departure_game_at)}</dd>
         <dt>{t("travel.lock", "Composition deadline")}</dt><dd>{format(value.composition_lock_game_at)}</dd>
         {value.actual_departure_game_at && <><dt>{t("travel.actual", "Recorded departure")}</dt><dd>{format(value.actual_departure_game_at)}</dd></>}
       </dl>
