@@ -23,21 +23,22 @@ type Props = {
 
 export default function TravelOptionSelector({ value, onSave, disabled, translate: t }: Props) {
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
   if (!value?.enabled) return null;
   const locked = disabled || busy || !value.editable;
   const format = (date: string | null) => date ? date.replace("T", " ").slice(0, 16) : "—";
   async function save(days: 1 | 2 | 3) {
     if (locked || days === value?.travel_days || (value?.available_travel_days && !value.available_travel_days.includes(days))) return;
     setBusy(true);
-    setFailed(false);
+    setFailed(null);
     try { await onSave(days); }
-    catch { setFailed(true); }
+    catch (error) { setFailed(error instanceof Error ? error.message : typeof error === 'object' && error !== null && 'message' in error ? String(error.message) : t("travel.error", "Travel option could not be saved.")); }
     finally { setBusy(false); }
   }
   return (
     <section className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm space-y-2">
       <h3 className="text-base font-semibold text-slate-900">{t("travel.title", "Travel preparation")}</h3>
+      <p className="text-xs text-slate-600">{t("travel.saveDraftFirst", "Save your Race Plan first to unlock travel options.")}</p>
       <fieldset disabled={locked} className="grid grid-cols-1 gap-2 md:grid-cols-3">
         <legend className="sr-only">{t("travel.title", "Travel preparation")}</legend>
         {([1, 2, 3] as const).map(days => (
@@ -60,9 +61,9 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
         {value.actual_departure_game_at && <><dt>{t("travel.actual", "Recorded departure")}</dt><dd>{format(value.actual_departure_game_at)}</dd></>}
       </dl>
       {value.travel_days !== 1 && <p className="text-sm">{t("travel.reservation", "Early travel moves the composition deadline forward. Existing resource reservation rules still apply.")}</p>}
-      {!value.editable && <p className="text-xs text-slate-600">{!value.preparation_id ? t("travel.saveDraftFirst", "Save your Race Plan draft to select travel.") : t("travel.locked", "Travel selection is unavailable.")}</p>}
+      {!value.editable && value.preparation_id && <p className="text-xs text-slate-600">{!value.preparation_id ? t("travel.saveDraftFirst", "Save your Race Plan draft to select travel.") : t("travel.locked", "Travel selection is unavailable.")}</p>}
       {busy && <p role="status">{t("travel.saving", "Saving travel option…")}</p>}
-      {failed && <p role="alert">{t("travel.error", "Travel option could not be saved. Please refresh and try again.")}</p>}
+      {failed && <p role="alert">{failed}</p>}
     </section>
   );
 }
