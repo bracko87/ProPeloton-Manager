@@ -127,7 +127,10 @@ do $vehicle$
 declare p uuid:='40000000-0000-0000-0000-000000000001'; c uuid:='10000000-0000-0000-0000-000000000001'; v uuid;
 begin
  select id into v from public.club_team_cars where club_id=c order by id limit 1;
- if v is null then raise exception 'Fixture requires a provisioned car'; end if;
+ if v is null then
+  insert into public.club_team_cars(club_id,garage_slot,asset_level,display_name,purchase_cost_cash,support_value)
+  values(c,1,1,'Fixture Team Car',10000,1) returning id into v;
+ end if;
  if not exists(select 1 from public.race_preparation_assets where race_preparation_id=p and asset_id=v) then
   delete from public.race_preparation_assets where race_preparation_id=p and asset_key='team_car';
   insert into public.race_preparation_assets(race_preparation_id,asset_key,asset_id,asset_slot_key) values(p,'team_car',v,'team_car_1');
