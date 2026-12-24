@@ -1,7 +1,7 @@
 -- Local review only; apply after 18 and 19.
 begin;
 set local lock_timeout='3s';
-do $guard$ begin if strpos(pg_get_functiondef('private.ppm_record_departure_v1(uuid,timestamp without time zone)'::regprocedure),'Departure vehicle unavailable:')=0 then raise exception 'Unexpected departure baseline'; end if; end $guard$;
+do $guard$ begin if strpos(pg_get_functiondef('private.ppm_record_departure_v1(uuid,timestamp without time zone)'::regprocedure),'Stage-level vehicle assignment requires reconciliation')=0 then raise exception 'Unexpected departure baseline'; end if; end $guard$;
 create or replace function private.ppm_record_departure_v1(p_preparation uuid,p_at timestamp without time zone)
 returns boolean language plpgsql set search_path to 'pg_catalog' as $fn$
 declare v_club uuid; a record; v_removed boolean:=false; v_lineup jsonb;
