@@ -100,10 +100,10 @@ on conflict(account_id) do nothing;
 select set_config('request.jwt.claim.role','service_role',true);
 insert into public.race_team_entries(race_id,club_id,participating_club_id,status)
 values ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','accepted');
-update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
+insert into public.notification_types(code,name,source,is_active) values ('RACE_PLAN_FINALISED','Race plan finalised','admin',true),('RACE_PLAN_DEADLINE_REMINDER','Race plan deadline reminder','admin',true),('RACE_PLAN_NEEDS_ATTENTION','Race plan needs attention','admin',true) on conflict(code) do update set is_active=true; update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
-update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
+update public.race_entry_rules set rider_submission_deadline_game_at=timestamp '2000-02-19 12:00'; update public.race_team_entries set entry_source='user',is_ai_filler=false; update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
 do $test$
 declare c uuid:='10000000-0000-0000-0000-000000000001'; p uuid:='40000000-0000-0000-0000-000000000001'; k text:='auto-deadline-finalise-'||p; a uuid; paid bigint;
 begin
@@ -111,16 +111,19 @@ begin
  select id into strict a from finance.accounts where club_id=c and currency='CASH' and kind='main';
  insert into finance.account_balances(account_id,balance) values(a,1000000) on conflict(account_id) do update set balance=excluded.balance;
  update public.game_state set day_number=16,hour_number=11,minute_number=59 where id=true;
- perform public.process_due_race_startlist_deadlines_v1();
+ raise notice 'Scheduler result: %',public.process_due_race_startlist_deadlines_v1();
  if not exists(select 1 from public.race_preparations where id=p and status='draft' and finance_transaction_id is null) then raise exception 'Premature finalization'; end if;
  update public.game_state set hour_number=12,minute_number=0 where id=true;
- perform public.process_due_race_startlist_deadlines_v1();
+ raise notice 'Scheduler result: %',public.process_due_race_startlist_deadlines_v1();
  if not exists(select 1 from public.race_preparations where id=p and status in ('submitted','locked','sent_to_engine') and finance_transaction_id is not null) then raise exception 'Scheduler did not finalize: %',(select row_to_json(x) from public.race_preparations x where id=p); end if;
  select balance into paid from finance.account_balances where account_id=a;
  if paid>=1000000 or (select count(*) from finance.transactions where idempotency_key=k)<>1 then raise exception 'Scheduler payment missing'; end if;
- perform public.process_due_race_startlist_deadlines_v1();
+ raise notice 'Scheduler result: %',public.process_due_race_startlist_deadlines_v1();
  if (select balance from finance.account_balances where account_id=a) is distinct from paid or (select count(*) from finance.transactions where idempotency_key=k)<>1 then raise exception 'Scheduler duplicate payment'; end if;
 end $test$;
 set constraints all immediate;
 rollback;
 select 'EARLY TRAVEL AUTOMATIC SCHEDULER PASSED; ROLLED BACK' as result;
+
+
+
