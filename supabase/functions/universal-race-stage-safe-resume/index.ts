@@ -1,4 +1,3 @@
-
 /// <reference lib="deno.ns" />
 // Prospective-only winner clock. Historical source pins remain for in-flight races.
 import { BREAKAWAY_RECOVERY_POLICY_V2, applyUniversalBreakawayRecoveryV2 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/ed919bdf870f3c8a081eba9b5e36806d284b289c/src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs";
@@ -535,7 +534,7 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     const decrypted=await openpgp.decrypt({
       message,passwords:[`safe_checkpoint:${stageId}`],format:"utf8",
     });
-    checkpointText=String(decrypted.data);
+    checkpointText=String((decrypted as { data: unknown }).data);
     console.log(JSON.stringify({event:"safe_claim_decode",phase:"after_decrypt",stageId,step,bytes:checkpointText.length}));
   }
   let checkpoint: JsonObject;
