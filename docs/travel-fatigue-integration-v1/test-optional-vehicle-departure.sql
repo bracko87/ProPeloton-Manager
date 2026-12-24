@@ -123,6 +123,7 @@ begin
  if (select balance from finance.account_balances where account_id=a) is distinct from paid or (select count(*) from finance.transactions where idempotency_key=k)<>1 then raise exception 'Scheduler duplicate payment'; end if;
 end $test$;
 -- Exercise a real provisioned team car, deliberately made unavailable after submission.
+insert into public.notification_types(code,name,source,is_active) values ('INFRASTRUCTURE_ASSET_CONDITION_LOW','Low asset condition','admin',true) on conflict(code) do update set is_active=true;
 do $vehicle$
 declare p uuid:='40000000-0000-0000-0000-000000000001'; c uuid:='10000000-0000-0000-0000-000000000001'; v uuid;
 begin
