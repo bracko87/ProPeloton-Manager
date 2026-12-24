@@ -100,7 +100,8 @@ on conflict(account_id) do nothing;
 select set_config('request.jwt.claim.role','service_role',true);
 insert into public.race_team_entries(race_id,club_id,participating_club_id,status)
 values ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','accepted');
-insert into public.notification_types(code,name,source,is_active) values ('RACE_PLAN_FINALISED','Race plan finalised','admin',true),('RACE_PLAN_DEADLINE_REMINDER','Race plan deadline reminder','admin',true),('RACE_PLAN_NEEDS_ATTENTION','Race plan needs attention','admin',true) on conflict(code) do update set is_active=true; update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
+insert into public.notification_types(code,name,source,is_active) values ('RACE_PLAN_FINALISED','Race plan finalised','admin',true),('RACE_PLAN_DEADLINE_REMINDER','Race plan deadline reminder','admin',true),('RACE_PLAN_NEEDS_ATTENTION','Race plan needs attention','admin',true) on conflict(code) do update set is_active=true; insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001') on conflict do nothing;
+update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
 update public.race_entry_rules set rider_submission_deadline_game_at=timestamp '2000-02-19 12:00'; update public.race_team_entries set entry_source='user',is_ai_filler=false; update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
