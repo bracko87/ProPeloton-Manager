@@ -1,0 +1,7 @@
+# Automatic race checkpoint recovery
+
+Deployed alongside safe-resume v95. The primary worker continues handling the first attempt, validation and publication. After a lost lease or failed attempt, the SQL claim sends supported step 8 incident and step 9 retries to universal-race-checkpoint-recovery. Deploy that worker with --no-verify-jwt. It validates the existing internal worker secret before reading any job. Apply the migration after the worker passes its authenticated health check. The migration checks the original production function definition.
+
+The incident modules contain the Phase 10 dependency closure from baseline 10aa4634882d0c8619a65c03595b960bde1c3996 and the deployed Version I line.ts (3668d217266411773650bb36b0411d6e082e0520). Each batch persists the next race second, incident list, eligibility maps, exhaustion state, cooldowns and frame cursor. Keep ordered JSON in text. The replay check uses the v95 normalization rules and transfers only changed frames. New engine pins require a matching source review.
+
+Run the SQL regression in an isolated session. All test tables are temporary and network operations are stubbed. Inspect race_engine_calculation_survival_audit_v1 for dispatch_checkpoint_recovery and auto_checkpoint_recovery. Existing retry limits and quarantine remain active. To disable new handoffs, run rollback.sql in a transaction when the queue is empty. Keep the existing worker secret private.
