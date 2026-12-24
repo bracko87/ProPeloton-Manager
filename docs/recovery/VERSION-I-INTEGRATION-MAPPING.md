@@ -1,0 +1,12 @@
+# Targeted integration mapping
+Preparation only; no code implementation.
+Reviewed source snapshot f81b7a6ce4dcab0d60ffe298bd650e4c8a10758d, sporting revision 78e661b17cff41577eebfe83228ef23e9f9587ab.
+## Sporting changes
+prepare-version-i-mountain.mjs: mountain road races only; reconcile registered climb gain where deficit exceeds 10m per km; interpolate profile and reject proposed reconstruction exceeding declared ascent budget; summit candidate within 0.25km of finish, length >=6km, gradient >=5%; wrapper adjusts summit flags and finish type. Note wrapper adjusts summit metadata even when reconstruction rejected; explicitly review this behavior. Missing climbs return unchanged input with warning; invalid/overlapping climbs throw. Assess whether invalid metadata should quarantine or use unchanged profile under current policy. Apply only at step 0, never on resume.
+assemble-dual-worker-normalized.mjs: filter front-group rider IDs when phase4 contactLossKm <= current km, positive gap penalty and no rejoin yet. Preserve original core for original pinned revision. IMPORTANT expected SHA256 6a429e441ed5237d91369f40aa4cd4b6b1cf04a7ee26e798c62c0875ce2117bc is normalized INPUT core hash, not corrected output hash. Obtain corrected output hash from generated manifest and verify actual artifacts.
+## Worker boundaries
+safe-resume: select core by immutable route; apply mountain adapter at step 0 only; preserve checkpoint lane/source/run and frozen roles. Port changes into current worker, not old full template. Preserve encryption, shards, lease, retry, chunk submission and recovery.
+pass1-resume/pass2-resume/runner: patch-delegating-workers.mjs replaces old pilotEnabled lookup with discoverWorkerRoute and delegates when revision nonnull. Review current delegation paths and fail closed for unknown revisions. Pass2 duplicate metadata fix only if duplicate exists; do not remove current recovery metadata blindly.
+review-route-discovery.sql: service-role-only RPC; validate current routing and ACL. Preserve existing assignments.
+## Mandatory gates
+Verify exact assembled hashes and source mapping; inspect actual current worker diffs and recent emergency fixes; test all lanes, checkpoint resumes, malformed metadata, legacy execution, real input loading, official publication and rollback. No broad branch merge. Advanced model implements and deploys only with approval; separate activation approval. This mapping is based on reviewed assembly scripts, not a completed current-worker line-by-line integration review.
