@@ -89,7 +89,8 @@ values ('50000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-00000000
 ('50000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','mechanic','Unassigned Mechanic');
 insert into public.race_preparation_staff(race_preparation_id,staff_id,role_type)
 values ('40000000-0000-0000-0000-000000000001','50000000-0000-0000-0000-000000000001','mechanic');
--- Synthetic assignment identity; tests reservation layer, not vehicle purchasing.
+select set_config('request.jwt.claim.role','service_role',true);
+insert into public.club_team_cars(id,club_id,garage_slot,asset_level,display_name,purchase_cost_cash,support_value,condition_percent) values ('60000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001',99,1,'Fixture Car',10000,1,100);
 insert into public.race_preparation_assets(race_preparation_id,asset_key,asset_id,asset_slot_key)
 values ('40000000-0000-0000-0000-000000000001','team_car','60000000-0000-0000-0000-000000000001','team_car_1');
 -- Simulate a finalized early departure without changing official race dates.
