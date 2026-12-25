@@ -727,5 +727,22 @@
       "Downhill": "Downhill",
       "Cobbles": "Cobbles"
     }
+  },
+  "travel": {
+    "title": "Travel preparation",
+    "normal": "Normal travel",
+    "two": "Travel 2 days before the race",
+    "three": "Travel 3 days before the race",
+    "estimatedFatigue": "Estimated travel fatigue",
+    "extraRecovery": "Potential additional recovery",
+    "estimateNote": "Actual recovery depends on rider fatigue and activity. Early arrival adds accommodation costs.",
+    "departure": "Planned departure",
+    "lock": "Composition deadline",
+    "actual": "Recorded departure",
+    "reservation": "Early travel moves the composition deadline forward. Existing resource reservation rules still apply.",
+    "locked": "Travel selection is unavailable.",
+    "saving": "Saving travel option…",
+    "error": "Travel option could not be saved. Please refresh and try again.",
+    "lodgingNote": "Accommodation includes extra nights for early travel."
   }
 }

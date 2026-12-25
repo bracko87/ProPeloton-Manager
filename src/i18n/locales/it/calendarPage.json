@@ -214,5 +214,11 @@
     "finish": "Finisci per ora",
     "skip": "Salta tutorial",
     "close": "Chiudi tutorial"
+  },
+  "travel": {
+    "title": "Calendario dei viaggi della squadra",
+    "lock": "Scadenza della formazione",
+    "departure": "Partenza prevista",
+    "actual": "Partenza registrata"
   }
 }

@@ -1,0 +1,19 @@
+-- Local review only. Caller holds club and preparation locks.
+begin;
+create or replace function private.ppm_reconcile_departure_bonuses_v1(p_preparation uuid)
+returns void language plpgsql set search_path to 'pg_catalog' as $fn$
+declare p record; staff uuid[]; assets jsonb; q jsonb;
+begin
+ select * into strict p from public.race_preparations where id=p_preparation for update;
+ if not private.ppm_travel_pilot_preparation_v1(p_preparation) then raise exception 'Not a pilot preparation'; end if;
+ perform 1 from public.race_stage_plans where race_preparation_id=p_preparation order by id for update nowait;
+ if exists(select 1 from public.race_stage_plans where race_preparation_id=p_preparation and (status is distinct from 'draft' or coalesce(engine_stage_payload_json,'{}'::jsonb)<>'{}'::jsonb)) then
+ raise exception 'Cannot reconcile finalized stage snapshots';
+ end if;
+ select coalesce(array_agg(staff_id order by role_type),'{}'::uuid[]) into staff from public.race_preparation_staff where race_preparation_id=p_preparation;
+ select coalesce(jsonb_agg(jsonb_build_object('asset_key',asset_key,'asset_slot_key',coalesce(nullif(asset_slot_key,''),asset_key),'asset_id',asset_id) order by asset_slot_key,asset_id),'[]'::jsonb) into assets from public.race_preparation_assets where race_preparation_id=p_preparation;
+ q:=public.race_quote_attach_standardized_bonus_v1(jsonb_build_object('bonus_preview',public.get_race_plan_bonus_preview_v2(p.club_id,staff,assets)));
+ update public.race_preparations set validation_snapshot_json=coalesce(validation_snapshot_json,'{}'::jsonb)||jsonb_build_object('bonus_preview',q->'bonus_preview','standardized_bonus',q->'standardized_bonus','standardized_bonus_totals',q->'standardized_bonus_totals'),updated_at=now() where id=p_preparation;
+end $fn$;
+revoke all on function private.ppm_reconcile_departure_bonuses_v1(uuid) from public,anon,authenticated;
+commit;

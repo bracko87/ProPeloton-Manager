@@ -214,5 +214,11 @@
     "finish": "Terminez pour l'instant",
     "skip": "Sauter le tutoriel",
     "close": "Fermer le tutoriel"
+  },
+  "travel": {
+    "title": "Calendrier des déplacements",
+    "lock": "Date limite de composition",
+    "departure": "Départ prévu",
+    "actual": "Départ enregistré"
   }
 }

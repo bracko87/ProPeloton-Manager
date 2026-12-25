@@ -727,5 +727,22 @@
       "Downhill": "Descente",
       "Cobbles": "Pavés"
     }
+  },
+  "travel": {
+    "title": "Préparation du déplacement",
+    "normal": "Déplacement normal",
+    "two": "Départ 2 jours avant la course",
+    "three": "Départ 3 jours avant la course",
+    "estimatedFatigue": "Fatigue de déplacement estimée",
+    "extraRecovery": "Récupération supplémentaire possible",
+    "estimateNote": "La récupération réelle dépend de la fatigue et de l’activité. Une arrivée anticipée augmente les frais d’hébergement.",
+    "departure": "Départ prévu",
+    "lock": "Date limite de composition",
+    "actual": "Départ enregistré",
+    "reservation": "Un départ anticipé avance la date limite de composition. Les règles de réservation existantes restent applicables.",
+    "locked": "Le choix du déplacement est indisponible.",
+    "saving": "Enregistrement du déplacement…",
+    "error": "Impossible d’enregistrer le déplacement. Actualisez et réessayez.",
+    "lodgingNote": "L’hébergement comprend des nuits supplémentaires."
   }
 }

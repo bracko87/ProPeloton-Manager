@@ -214,5 +214,11 @@
     "finish": "Finish for now",
     "skip": "Skip tutorial",
     "close": "Close tutorial"
+  },
+  "travel": {
+    "title": "Team travel schedule",
+    "lock": "Composition deadline",
+    "departure": "Planned departure",
+    "actual": "Recorded departure"
   }
 }

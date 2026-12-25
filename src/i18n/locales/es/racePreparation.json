@@ -727,5 +727,22 @@
       "Downhill": "Descenso",
       "Cobbles": "Adoquines"
     }
+  },
+  "travel": {
+    "title": "Preparación del viaje",
+    "normal": "Viaje normal",
+    "two": "Viajar 2 días antes de la carrera",
+    "three": "Viajar 3 días antes de la carrera",
+    "estimatedFatigue": "Fatiga de viaje estimada",
+    "extraRecovery": "Recuperación adicional posible",
+    "estimateNote": "La recuperación real depende de la fatiga y la actividad. Llegar antes aumenta los gastos de alojamiento.",
+    "departure": "Salida prevista",
+    "lock": "Plazo de alineación",
+    "actual": "Salida registrada",
+    "reservation": "Viajar antes adelanta el plazo de alineación. Las reglas de reserva vigentes siguen aplicándose.",
+    "locked": "La opción de viaje no está disponible.",
+    "saving": "Guardando opción de viaje…",
+    "error": "No se pudo guardar la opción. Actualiza e inténtalo de nuevo.",
+    "lodgingNote": "El alojamiento incluye noches adicionales."
   }
 }
