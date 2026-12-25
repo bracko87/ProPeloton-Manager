@@ -92,6 +92,7 @@
     "stageRace": "Course par étapes"
   },
   "filters": {
+    "continents": {"142":"Asie","150":"Europe","019":"Amériques","002":"Afrique","009":"Océanie"},
     "continent": "Continent",
     "allContinents": "Tous les continents",
     "races": "Courses",
