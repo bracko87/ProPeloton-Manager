@@ -105,9 +105,14 @@ update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
 update public.race_entry_rules set rider_submission_deadline_game_at=timestamp '2000-02-19 12:00'; update public.race_team_entries set entry_source='user',is_ai_filler=false; update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
+insert into public.staff_role_catalog(role_type,display_name,role_group,max_absolute,facility_key,is_market_role,requires_developing_team,gameplay_status,description) values
+('mechanic','Mechanic','technical',5,'mechanics_workshop_level',true,false,'live_gameplay','Fixture mechanic'),
+('team_doctor','Team Doctor','medical',2,'medical_center_level',true,false,'live','Fixture doctor')
+on conflict(role_type) do nothing;
+update public.club_infrastructure set hq_level=greatest(hq_level,1),mechanics_workshop_level=greatest(mechanics_workshop_level,1),medical_center_level=greatest(medical_center_level,3) where club_id='10000000-0000-0000-0000-000000000001';
 insert into public.club_staff(id,club_id,role_type,staff_name,expertise) values
 ('60000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','mechanic','Fixture Mechanic',80),
-('60000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','doctor','Fixture Doctor',80);
+('60000000-0000-0000-0000-000000000002','10000000-0000-0000-0000-000000000001','team_doctor','Fixture Doctor',80);
 insert into public.race_preparation_staff(race_preparation_id,staff_id,role_type)
 select '40000000-0000-0000-0000-000000000001',id,role_type from public.club_staff where id in ('60000000-0000-0000-0000-000000000001','60000000-0000-0000-0000-000000000002');
 do $test$
