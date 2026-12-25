@@ -15,12 +15,12 @@ $$;
 revoke all on function private.training_bank_accumulate_v1(jsonb,jsonb,jsonb) from public,anon,authenticated;
 
 create or replace function private.training_report_rank_v1(p_total jsonb)
-returns jsonb language sql immutable set search_path = '' as $
+returns jsonb language sql immutable set search_path = '' as $rank$
  select coalesce(jsonb_agg(k order by points desc,k),'[]'::jsonb)
  from (select key as k,(value #>> '{}')::numeric as points from jsonb_each(p_total)
  where key in ('sprint','climbing','time_trial','endurance','flat','recovery','resistance','race_iq','teamwork')
  and jsonb_typeof(value)='number' and (value #>> '{}')::numeric>0 order by points desc,k limit 4) ranked
-$;
+$rank$;
 revoke all on function private.training_report_rank_v1(jsonb) from public,anon,authenticated;
 
 do $patch$
