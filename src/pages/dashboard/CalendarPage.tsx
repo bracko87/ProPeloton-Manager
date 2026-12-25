@@ -650,7 +650,7 @@ const CONTINENT_REGIONS = [
 
 function matchesCalendarContinent(race: RaceCalendarItem, continent: string): boolean {
   if (continent === 'all') return true
-  if (/^(?:[12]\\.uwt|worldtour)$/i.test(race.category?.trim() ?? '')) return true
+  if (/^(?:[12]\.uwt|worldtour)$/i.test(race.category?.trim() ?? '')) return true
   const country = normalizeCountryCode(race.country_code)
   return Boolean(country && CONTINENT_REGIONS.find(region => region.code === continent)?.countries.split(' ').includes(country))
 }
