@@ -92,6 +92,8 @@
     "stageRace": "Stage Race"
   },
   "filters": {
+    "continent": "Continent",
+    "allContinents": "All continents",
     "races": "Races",
     "trainingCamps": "Training Camps",
     "events": "Events",
