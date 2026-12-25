@@ -47,7 +47,7 @@ begin
  s:=replace(s,'FUNCTION public.process_weekly_rider_development_for_window(','FUNCTION public.bench_weekly_original(');
  s:=regexp_replace(s,'v_training_delta := private.training_apply_focus_v3\(r.id, (rt|cp)\.focus_code, (rt|cp)\.total_value\);','perform public.apply_focus_progress(r.id, \1.focus_code, \2.total_value);','g');
  s:=regexp_replace(s,'for v_training_i in 1\.\.9 loop\s+v_training_total\[v_training_i\] := v_training_total\[v_training_i\]\+greatest\(0,v_training_delta\[v_training_i\]\);\s+end loop;','','g');
- s:=replace(s,', ''training_only_progress_v1'', private.training_rank_array_v2(v_training_total)','');
+ s:=regexp_replace(s,',\s*''training_only_progress_v1''\s*,\s*private\.training_rank_array_v2\(v_training_total\)','','g');
  if strpos(s,'private.training_apply_focus_v3')>0 or strpos(s,'private.training_rank_array_v2')>0 then raise exception 'Baseline cleanup failed'; end if;
  execute s;
 end $baseline$;
