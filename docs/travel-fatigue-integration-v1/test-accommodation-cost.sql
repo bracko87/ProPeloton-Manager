@@ -84,7 +84,8 @@ create temporary table cost_comparison as select 0::integer as travel_days,e.* f
 do $test$
 declare d integer; extra integer; c uuid:='10000000-0000-0000-0000-000000000001'; r uuid:='30000000-0000-0000-0000-000000000001'; p uuid:='40000000-0000-0000-0000-000000000001';
 begin
- update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
+ insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001') on conflict do nothing;
+update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
  for d in 1..3 loop
  if d>1 then
  insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at) values(p,d,'2000-02-20 12:00') on conflict(preparation_id) do update set travel_days=excluded.travel_days;
