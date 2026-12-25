@@ -6,7 +6,7 @@ do $role$ begin if not exists(select 1 from pg_roles where rolname='anon') then 
 do $role$ begin if not exists(select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if; end $role$;
 create table public.riders(id uuid primary key,birth_date date,sprint int,climbing int,time_trial int,endurance int,flat int,recovery int,resistance int,race_iq int,teamwork int,overall int);
 create table public.rider_daily_activity(rider_id uuid,activity_date date,source text,activity_type text,metadata jsonb,intensity text);
-create table public.rider_attribute_progress_bank(rider_id uuid,attribute_code text,progress_points numeric,primary key(rider_id,attribute_code));
+create table public.rider_attribute_progress_bank(rider_id uuid,attribute_code text,progress_points numeric(10,3),primary key(rider_id,attribute_code));
 create table public.weekly_rider_development_log(week_start_date date,week_end_date date,processed_at timestamptz,primary key(week_start_date,week_end_date));
 create table public.season_transition_timeline_history_v1(timeline_id uuid,opened_at timestamptz,closed_at timestamptz);
 create table public.rider_weekly_skill_changes(week_end_date date,week_start_date date,rider_id uuid,attribute_code text,old_value int,new_value int,delta_value int,processed_at timestamptz,primary_source text,source_summary jsonb,changed_attributes jsonb,positive_changes int,negative_changes int,total_net_change int,overall_delta int);
