@@ -2529,7 +2529,7 @@ export default function CalendarPage(): JSX.Element {
                         >
                           <option value="all">{t('filters.allContinents', { defaultValue: 'All continents' })}</option>
                           {CONTINENT_REGIONS.map(region => (
-                            <option key={region.code} value={region.code}>{new Intl.DisplayNames([locale || 'en'], { type: 'region' }).of(region.code)}</option>
+                            <option key={region.code} value={region.code}>{t('filters.continents.' + region.code)}</option>
                           ))}
                         </select>
                       </label>
