@@ -92,6 +92,8 @@
     "stageRace": "Course par étapes"
   },
   "filters": {
+    "continent": "Continent",
+    "allContinents": "Tous les continents",
     "races": "Courses",
     "trainingCamps": "Stages d’entraînement",
     "events": "Événements",
