@@ -39,7 +39,7 @@ begin
 end;
 $decay$;
 -- Signed training-only extension; requires tested V4 installer.
-begin;
+
 do $build$
 declare s text; n text; matches int;
 begin
@@ -86,9 +86,9 @@ begin
  execute s;
 end
 $patch$;
-commit;
+
 -- Local review candidate; install after backend candidate.
-begin;
+
 create or replace function public.get_rider_weekly_training_report_v1(p_club_id uuid,p_rider_id uuid)
 returns jsonb language plpgsql stable security definer set search_path=pg_catalog,public as $$
 declare
@@ -114,7 +114,7 @@ begin
 end $$;
 revoke all on function public.get_rider_weekly_training_report_v1(uuid,uuid) from public,anon;
 grant execute on function public.get_rider_weekly_training_report_v1(uuid,uuid) to authenticated;
-commit;
+
 -- Signed training-only values rounded to three decimals.
 
 insert into public.riders(id,overall,potential) values('00000000-0000-0000-0000-000000000001',80,65);
