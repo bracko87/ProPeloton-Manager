@@ -1,3 +1,4 @@
+import WeeklyTrainingReport from './WeeklyTrainingReport'
 import { CurrentClubName } from '@/components/shared/CurrentClubName'
 /**
  * RiderProfilePage.tsx
@@ -5789,6 +5790,7 @@ export default function RiderProfilePage({
                     </div>
 
                     <RiderBankProgress clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} premium={false} gameDate={gameDate} skillRows={skillRows} />
+                    <WeeklyTrainingReport clubId={focusedTrainingRider.club_id} riderId={focusedTrainingRider.rider_id} gameDate={gameDate} />
                     <div className="grid min-w-0 items-start gap-5">
                       <div className="self-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                         <div className="border-b border-slate-200 bg-slate-50 px-5 py-4">
