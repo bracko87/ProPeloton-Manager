@@ -64,6 +64,7 @@ insert into public.race_preparations(id,race_id,club_id,participating_club_id,st
 values ('40000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','draft','draft');
 insert into public.race_preparation_riders(race_preparation_id,rider_id)
 values ('40000000-0000-0000-0000-000000000001','20000000-0000-0000-0000-000000000001');
+insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001') on conflict do nothing;
 update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
