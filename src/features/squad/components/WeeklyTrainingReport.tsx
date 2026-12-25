@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../../lib/supabase'
 
-type Report = { week_start: string; week_end: string; regular_training_days: number; camp_days: number; skills: string[] }
+type Report = { week_start: string; week_end: string; regular_training_days: number; camp_days: number; skills: {skill:string; change:number}[] }
 export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:string; riderId:string; gameDate?:unknown}) {
   const {t}=useTranslation('riderProfile')
   const [state,setState]=useState<{key:string; report:Report|null; error:boolean}|null>(null)
@@ -11,7 +11,7 @@ export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:
     let active=true
     // Temporary review-only preview; remove before merging.
     if (['localhost','127.0.0.1'].includes(window.location.hostname)) {
-      setState({key,error:false,report:{week_start:'2000-01-24',week_end:'2000-01-30',regular_training_days:5,camp_days:2,skills:['endurance','climbing','resistance','teamwork']}})
+      setState({key,error:false,report:{week_start:'2000-01-24',week_end:'2000-01-30',regular_training_days:5,camp_days:2,skills:[{skill:'climbing',change:0.855},{skill:'endurance',change:0.624},{skill:'resistance',change:0.312},{skill:'teamwork',change:0.245},{skill:'recovery',change:0.083},{skill:'sprint',change:-0.176},{skill:'time_trial',change:-0.092}]}})
       return
     }
     void (async()=>{
@@ -33,8 +33,8 @@ export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:
         <div>{t('weeklyTrainingReport.regular',{defaultValue:'Regular training days'})}: <strong>{report.regular_training_days}</strong></div>
         <div>{t('weeklyTrainingReport.camp',{defaultValue:'Training camp days'})}: <strong>{report.camp_days}</strong></div>
       </div>
-      <h4 className="mt-3 text-sm font-semibold">{t('weeklyTrainingReport.areas',{defaultValue:'Main development areas'})}</h4>
-      {report.skills.length?report.skills.map(k=><div key={k} className="flex justify-between border-b border-slate-100 py-1 text-sm"><span>{label(k)}</span><span className="text-emerald-700">{t('weeklyTrainingReport.progress',{defaultValue:'Progress'})}</span></div>):<p className="text-sm text-slate-500">{t('weeklyTrainingReport.noProgress',{defaultValue:'No credited training progress this week.'})}</p>}
+      <h4 className="mt-3 text-sm font-semibold">{t('weeklyTrainingReport.areas',{defaultValue:'Weekly skill changes'})}</h4>
+      {report.skills.length?report.skills.filter(s=>Math.round(Math.abs(s.change)*1000)>0).map(s=><div key={s.skill} className="flex justify-between border-b border-slate-100 py-1 text-sm"><span>{label(s.skill)}</span><span className={s.change>0?'font-semibold tabular-nums text-emerald-700':'font-semibold tabular-nums text-red-600'}>{s.change>0?'+':''}{s.change.toFixed(3)}</span></div>):<p className="text-sm text-slate-500">{t('weeklyTrainingReport.noProgress',{defaultValue:'No credited training progress this week.'})}</p>}
     </>}
     <p className="mt-3 text-xs text-slate-500">{t('weeklyTrainingReport.note',{defaultValue:'Training contributions only. Updated after weekly processing each in-game Monday.'})}</p>
   </section>
