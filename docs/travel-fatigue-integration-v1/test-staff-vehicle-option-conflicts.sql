@@ -123,7 +123,7 @@ begin
  begin
  perform private.ppm_set_travel_option_v1(p,3);
  exception when others then
- if sqlerrm <> 'Travel option conflicts with resources reserved for another race' then raise; end if;
+ if sqlerrm not like 'Travel option conflicts: Earlier Fixture Race (2000-02-17 to 2000-02-17): ' || k || '%' then raise; end if;
  rejected:=true;
  end;
  if not rejected or exists(select 1 from private.ppm_race_travel_plans_v1 where preparation_id=p) then raise exception 'Conflict rejection failed for %',k; end if;
