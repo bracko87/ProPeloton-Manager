@@ -1,0 +1,35 @@
+import React, { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { supabase } from '../../../lib/supabase'
+
+type Report = { week_start: string; week_end: string; regular_training_days: number; camp_days: number; skills: string[] }
+export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:string; riderId:string; gameDate?:unknown}) {
+  const {t}=useTranslation('riderProfile')
+  const [state,setState]=useState<{key:string; report:Report|null; error:boolean}|null>(null)
+  const key=clubId+':'+riderId+':'+String(gameDate)
+  useEffect(()=>{
+    let active=true
+    void (async()=>{
+      try {
+        const {data,error}=await supabase.rpc('get_rider_weekly_training_report_v1',{p_club_id:clubId,p_rider_id:riderId})
+        if(active) setState({key,report:error?null:data as Report|null,error:!!error})
+      } catch { if(active) setState({key,report:null,error:true}) }
+    })()
+    return ()=>{active=false}
+  },[clubId,riderId,key])
+  const report=state?.key===key?state.report:null
+  const label=(k:string)=>t('weeklyTrainingReport.skill.'+k,{defaultValue:k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())})
+  return <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    <h3 className="font-semibold text-slate-900">{t('weeklyTrainingReport.title',{defaultValue:'Weekly Training Report'})}</h3>
+    {state?.key!==key?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.loading',{defaultValue:'Loading report…'})}</p>:state.error?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.error',{defaultValue:'Report temporarily unavailable.'})}</p>:!report?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.empty',{defaultValue:'No completed weekly report yet.'})}</p>:<>
+      <p className="text-xs text-slate-500">{report.week_start} – {report.week_end}</p>
+      <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+        <div>{t('weeklyTrainingReport.regular',{defaultValue:'Regular training days'})}: <strong>{report.regular_training_days}</strong></div>
+        <div>{t('weeklyTrainingReport.camp',{defaultValue:'Training camp days'})}: <strong>{report.camp_days}</strong></div>
+      </div>
+      <h4 className="mt-3 text-sm font-semibold">{t('weeklyTrainingReport.areas',{defaultValue:'Main development areas'})}</h4>
+      {report.skills.length?report.skills.map(k=><div key={k} className="flex justify-between border-b border-slate-100 py-1 text-sm"><span>{label(k)}</span><span className="text-emerald-700">{t('weeklyTrainingReport.progress',{defaultValue:'Progress'})}</span></div>):<p className="text-sm text-slate-500">{t('weeklyTrainingReport.noProgress',{defaultValue:'No credited training progress this week.'})}</p>}
+    </>}
+    <p className="mt-3 text-xs text-slate-500">{t('weeklyTrainingReport.note',{defaultValue:'Training contributions only. Updated after weekly processing each in-game Monday.'})}</p>
+  </section>
+}
