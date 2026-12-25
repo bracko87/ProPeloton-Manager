@@ -89,6 +89,7 @@ on conflict(account_id) do nothing;
 select set_config('request.jwt.claim.role','service_role',true);
 insert into public.race_team_entries(race_id,club_id,participating_club_id,status)
 values ('30000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','10000000-0000-0000-0000-000000000001','accepted');
+insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001') on conflict do nothing;
 update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
 insert into public.races(id,name,country_code,category,race_type,status,start_date,end_date,planned_start_hour_number,planned_start_minute)
