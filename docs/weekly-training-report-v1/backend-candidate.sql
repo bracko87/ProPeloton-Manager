@@ -14,6 +14,15 @@ returns jsonb language sql immutable set search_path = '' as $$
 $$;
 revoke all on function private.training_bank_accumulate_v1(jsonb,jsonb,jsonb) from public,anon,authenticated;
 
+create or replace function private.training_report_rank_v1(p_total jsonb)
+returns jsonb language sql immutable set search_path = '' as $
+ select coalesce(jsonb_agg(k order by points desc,k),'[]'::jsonb)
+ from (select key as k,(value #>> '{}')::numeric as points from jsonb_each(p_total)
+ where key in ('sprint','climbing','time_trial','endurance','flat','recovery','resistance','race_iq','teamwork')
+ and jsonb_typeof(value)='number' and (value #>> '{}')::numeric>0 order by points desc,k limit 4) ranked
+$;
+revoke all on function private.training_report_rank_v1(jsonb) from public,anon,authenticated;
+
 do $patch$
 declare
  src text;
@@ -38,7 +47,7 @@ declare
  '      v_training_before := private.training_bank_snapshot_v1(r.id);
       perform public.apply_focus_progress(r.id, cp.focus_code, cp.total_value);
       v_training_total := private.training_bank_accumulate_v1(v_training_total,v_training_before,private.training_bank_snapshot_v1(r.id));',
- '''training_only_progress_v1'', v_training_total,
+ '''training_only_progress_v1'', private.training_report_rank_v1(v_training_total),
         ''regular_training_days'', v_regular_days,'
  ];
 begin
@@ -58,4 +67,4 @@ begin
 end
 $patch$;
 commit;
--- Exact fractions remain internal. Owner RPC and exposure audit required before release.
+-- Only ranked skill codes are persisted; exact fractions are transient.
