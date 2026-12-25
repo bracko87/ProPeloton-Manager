@@ -34,7 +34,7 @@ export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:
         <div>{t('weeklyTrainingReport.camp',{defaultValue:'Training camp days'})}: <strong>{report.camp_days}</strong></div>
       </div>
       <h4 className="mt-3 text-sm font-semibold">{t('weeklyTrainingReport.areas',{defaultValue:'Weekly skill changes'})}</h4>
-      {report.skills.length?report.skills.filter(s=>Math.round(Math.abs(s.change)*1000)>0).map(s=><div key={s.skill} className="flex justify-between border-b border-slate-100 py-1 text-sm"><span>{label(s.skill)}</span><span className={s.change>0?'font-semibold tabular-nums text-emerald-700':'font-semibold tabular-nums text-red-600'}>{s.change>0?'+':''}{s.change.toFixed(3)}</span></div>):<p className="text-sm text-slate-500">{t('weeklyTrainingReport.noProgress',{defaultValue:'No credited training progress this week.'})}</p>}
+      {report.skills.length?<div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">{report.skills.filter(s=>Math.round(Math.abs(s.change)*1000)>0).map(s=><div key={s.skill} className="flex justify-between border-b border-slate-100 py-1 text-sm"><span>{label(s.skill)}</span><span className={s.change>0?'font-semibold tabular-nums text-emerald-700':'font-semibold tabular-nums text-red-600'}>{s.change>0?'+':''}{s.change.toFixed(3)}</span></div>)}</div>:<p className="text-sm text-slate-500">{t('weeklyTrainingReport.noProgress',{defaultValue:'No credited training progress this week.'})}</p>}
     </>}
     <p className="mt-3 text-xs text-slate-500">{t('weeklyTrainingReport.note',{defaultValue:'Training contributions only. Updated after weekly processing each in-game Monday.'})}</p>
   </section>
