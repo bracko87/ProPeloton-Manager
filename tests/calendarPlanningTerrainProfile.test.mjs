@@ -6,7 +6,8 @@ import { transformSync } from 'esbuild'
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const calendar = read('src/pages/dashboard/CalendarPage.tsx')
 const rider = read('src/features/squad/components/RiderProfilePage.tsx')
-const helper = calendar.slice(calendar.indexOf('function isRacePlannedForUser'), calendar.indexOf('const TERRAIN_ICON_PATHS'))
+const terrain = read('src/components/RaceTerrainBadge.tsx')
+const helper = calendar.slice(calendar.indexOf('function isRacePlannedForUser'), calendar.indexOf('function cleanRouteCity')) + '\n' + terrain.slice(terrain.indexOf('const RACE_TERRAIN_TYPES'), terrain.indexOf('const TERRAIN_ICON_PATHS')).replace('export function getRaceTerrains', 'function getRaceTerrains')
 const compiled = transformSync(helper + '\nexport {isRacePlannedForUser, getRaceTerrains}', {loader:'ts',format:'esm'}).code
 const {isRacePlannedForUser, getRaceTerrains} = await import('data:text/javascript;base64,' + Buffer.from(compiled).toString('base64'))
 

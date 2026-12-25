@@ -1,6 +1,6 @@
 import React from 'react'
 
-const RACE_TERRAIN_TYPES = ['flat', 'hilly', 'mountain', 'timeTrial', 'cobbled'] as const
+export const RACE_TERRAIN_TYPES = ['flat', 'hilly', 'mountain', 'timeTrial', 'cobbled'] as const
 export type RaceTerrain = typeof RACE_TERRAIN_TYPES[number]
 export function getRaceTerrains(stages: { terrain_type?: string | null }[]): RaceTerrain[] {
   return Array.from(new Set(stages.flatMap(stage => {

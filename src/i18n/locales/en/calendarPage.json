@@ -92,6 +92,9 @@
     "stageRace": "Stage Race"
   },
   "filters": {
+    "continents": {"142":"Asia","150":"Europe","019":"Americas","002":"Africa","009":"Oceania"},
+    "continent": "Continent",
+    "allContinents": "All continents",
     "races": "Races",
     "trainingCamps": "Training Camps",
     "events": "Events",
