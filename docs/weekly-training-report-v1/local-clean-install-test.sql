@@ -2,8 +2,8 @@
 do $$ begin if current_database() <> 'ppm_weekly_training_clean' or inet_server_port() is distinct from 55432 then raise exception 'Isolated database required'; end if; end $$;
 begin;
 create schema private;
-do $ begin if not exists(select 1 from pg_roles where rolname='anon') then create role anon nologin; end if; end $;
-do $ begin if not exists(select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if; end $;
+do $role$ begin if not exists(select 1 from pg_roles where rolname='anon') then create role anon nologin; end if; end $role$;
+do $role$ begin if not exists(select 1 from pg_roles where rolname='authenticated') then create role authenticated nologin; end if; end $role$;
 create table public.riders(id uuid primary key,birth_date date,sprint int,climbing int,time_trial int,endurance int,flat int,recovery int,resistance int,race_iq int,teamwork int,overall int);
 create table public.rider_daily_activity(rider_id uuid,activity_date date,source text,activity_type text,metadata jsonb,intensity text);
 create table public.rider_attribute_progress_bank(rider_id uuid,attribute_code text,progress_points numeric,primary key(rider_id,attribute_code));
