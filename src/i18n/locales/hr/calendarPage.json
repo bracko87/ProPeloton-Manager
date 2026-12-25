@@ -92,6 +92,7 @@
     "stageRace": "Etapna utrka"
   },
   "filters": {
+    "continents": {"142":"Azija","150":"Europa","019":"Amerike","002":"Afrika","009":"Oceanija"},
     "continent": "Kontinent",
     "allContinents": "Svi kontinenti",
     "races": "Utrke",
