@@ -5,6 +5,26 @@ import { supabase } from '../lib/supabase'
 import { versionForUpdateCount } from '../lib/releaseLedger'
 
 export type Entry = { update_number: number; published_at: string; title: string; body: string; translations?: Record<string, { title: string; body: string }> }
+function linkedText(line: string) {
+  return line.split(/(https?:\/\/[^\s]+)/g).map((part, i) => /^https?:\/\//.test(part) ? <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="text-blue-700 underline break-all">{part}</a> : <React.Fragment key={i}>{part}</React.Fragment>)
+}
+function BlogBody({ body }: { body: string }) {
+  const blocks: { kind: 'heading'|'paragraph'|'list'; lines: string[] }[] = []
+  let separated = true
+  for (const raw of body.split(/\r?\n/)) {
+    const line = raw.trim()
+    if (!line) { separated = true; continue }
+    const heading = /^#{1,3}\s+/.test(line) || /^\*\*.+\*\*$/.test(line)
+    const kind = heading ? 'heading' : /^[-•]\s+/.test(line) ? 'list' : 'paragraph'
+    const value = heading ? line.replace(/^#{1,3}\s+/, '').replace(/^\*\*|\*\*$/g, '') : line.replace(/^[-•]\s+/, '')
+    const last = blocks[blocks.length - 1]
+    if (!separated && kind !== 'heading' && last?.kind === kind) last.lines.push(value)
+    else blocks.push({ kind, lines: [value] })
+    separated = false
+  }
+  return <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-700">{blocks.map((block, i) => block.kind === 'heading' ? <h3 key={i} className="pt-3 text-base font-semibold text-slate-900">{block.lines[0]}</h3> : block.kind === 'list' ? <ul key={i} className="list-disc space-y-1 pl-5">{block.lines.map((line, j) => <li key={j}>{linkedText(line)}</li>)}</ul> : <p key={i}>{linkedText(block.lines.join(' '))}</p>)}</div>
+}
+
 export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] } = {}): JSX.Element {
   const { i18n } = useTranslation()
   const { user } = useAuth()
@@ -80,9 +100,7 @@ export default function BlogPage({ previewEntries }: { previewEntries?: Entry[] 
         <h2 className="mt-2 text-base font-semibold text-slate-900">{localized?.title ?? entry.title}</h2>
         {!open && <p className="mt-2 text-sm text-slate-700">{lines[0]}</p>}
         <div id={`blog-details-${entry.update_number}`} hidden={!open}>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
-            {lines.map((line, index) => <li key={index}>{line}</li>)}
-          </ul>
+          <BlogBody body={localized?.body ?? entry.body} />
         </div>
         <button type="button" aria-expanded={open} aria-controls={`blog-details-${entry.update_number}`} onClick={() => setExpanded(prev => ({...prev, [entry.update_number]: !open}))} className="mt-3 inline-flex items-center gap-2 rounded border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-100">
           {open ? less : more}<span aria-hidden="true">{open ? '▴' : '▾'}</span>
