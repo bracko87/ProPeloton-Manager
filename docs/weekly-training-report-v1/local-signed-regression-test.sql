@@ -151,4 +151,19 @@ begin
  if j is null or not exists(select 1 from jsonb_array_elements(j) x where (x->>'change')::numeric<0) or not exists(select 1 from jsonb_array_elements(j) x where (x->>'change')::numeric>0) then raise exception 'Expected signed report: %',j; end if;
  raise notice 'PASS: weekly signed report %',j;
 end $test$;
+set local role authenticated;
+do $api$
+declare j jsonb;
+begin
+ perform set_config('test.uid','00000000-0000-0000-0000-000000000003',true);
+ j:=public.get_rider_weekly_training_report_v1('00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000001');
+ if j->'skills' is distinct from '[{"skill":"sprint","change":0.001},{"skill":"time_trial","change":-0.002},{"skill":"climbing","change":-0.004}]'::jsonb or j->>'regular_training_days' is distinct from '5' then raise exception 'Signed API mismatch %',j; end if;
+ perform set_config('test.uid','00000000-0000-0000-0000-000000000004',true);
+ begin
+ perform public.get_rider_weekly_training_report_v1('00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000001');
+ raise exception 'Non-owner accepted';
+ exception when insufficient_privilege then null; end;
+ raise notice 'PASS: signed owner API and non-owner denial';
+end $api$;
+reset role;
 rollback;
