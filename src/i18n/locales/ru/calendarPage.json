@@ -92,6 +92,8 @@
     "stageRace": "Многодневная гонка"
   },
   "filters": {
+    "continent": "Континент",
+    "allContinents": "Все континенты",
     "races": "Гонки",
     "trainingCamps": "Тренировочные сборы",
     "events": "Мероприятия",
