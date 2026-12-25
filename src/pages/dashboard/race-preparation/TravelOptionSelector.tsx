@@ -22,6 +22,7 @@ type Props = {
 };
 
 export default function TravelOptionSelector({ value, onSave, disabled, translate: t }: Props) {
+  const [pending, setPending] = useState<1 | 2 | 3 | null>(null);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   if (!value?.enabled) return null;
@@ -31,7 +32,7 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
     if (locked || days === value?.travel_days || (value?.available_travel_days && !value.available_travel_days.includes(days))) return;
     setBusy(true);
     setFailed(null);
-    try { await onSave(days); }
+    try { await onSave(days); setPending(null); }
     catch (error) { setFailed(error instanceof Error ? error.message : typeof error === 'object' && error !== null && 'message' in error ? String(error.message) : t("travel.error", "Travel option could not be saved.")); }
     finally { setBusy(false); }
   }
@@ -43,7 +44,7 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
         <legend className="sr-only">{t("travel.title", "Travel preparation")}</legend>
         {([1, 2, 3] as const).map(days => (
           <label key={days} className={`flex flex-col gap-1 rounded-lg border p-2 ${value.travel_days === days ? "border-yellow-500 bg-yellow-50" : "border-slate-200 bg-slate-50"} ${(locked || (value.available_travel_days && !value.available_travel_days.includes(days))) ? "cursor-default opacity-60" : "cursor-pointer hover:border-yellow-400"}`}>
-            <div className="flex items-center gap-2 font-semibold text-slate-900"><input disabled={!!value.available_travel_days && !value.available_travel_days.includes(days)} type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => void save(days)} />
+            <div className="flex items-center gap-2 font-semibold text-slate-900"><input disabled={!!value.available_travel_days && !value.available_travel_days.includes(days)} type="radio" name={`travel-${value.preparation_id}`} checked={value.travel_days === days} onChange={() => { setFailed(null); setPending(days); }} />
             <span>{days === 1 ? t("travel.normal", "Normal travel") : days === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</span></div>
             <div className="text-sm text-slate-600">{t("travel.extraRecovery", "Potential additional recovery")}</div>
             <div className="text-sm font-bold text-emerald-700">{days === 1 ? 0 : days === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</div>
@@ -62,6 +63,13 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
       </dl>
       {value.travel_days !== 1 && <p className="text-sm">{t("travel.reservation", "Early travel moves the composition deadline forward. Existing resource reservation rules still apply.")}</p>}
       {!value.editable && value.preparation_id && <p className="text-xs text-slate-600">{!value.preparation_id ? t("travel.saveDraftFirst", "Save your Race Plan draft to select travel.") : t("travel.locked", "Travel selection is unavailable.")}</p>}
+      {pending !== null && <div role="group" aria-label={t("travel.confirmTitle", "Confirm travel change")} className="rounded-lg border border-yellow-400 bg-yellow-50 p-3 space-y-2">
+        <h4 className="font-semibold">{t("travel.confirmTitle", "Confirm travel change")}</h4>
+        <p className="text-sm">{pending === 1 ? t("travel.normal", "Normal travel") : pending === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</p>
+        <p className="text-xs">{t("travel.extraRecovery", "Potential additional recovery")}: {pending === 1 ? 0 : pending === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</p>
+        <p className="text-xs">{t("travel.confirmNotice", "Early departure moves your composition deadline and adds accommodation costs. Resource availability will be checked before saving.")}</p>
+        <div className="flex gap-2"><button type="button" disabled={locked} onClick={() => void save(pending)} className="rounded bg-yellow-500 px-3 py-1 font-semibold disabled:opacity-50">{t("travel.confirm", "Confirm")}</button><button type="button" disabled={busy} onClick={() => {setPending(null);setFailed(null);}} className="rounded border px-3 py-1">{t("travel.cancel", "Cancel")}</button></div>
+      </div>}
       {busy && <p role="status">{t("travel.saving", "Saving travel option…")}</p>}
       {failed && <p role="alert">{failed}</p>}
     </section>
