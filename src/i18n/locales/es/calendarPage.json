@@ -92,6 +92,8 @@
     "stageRace": "Carrera de etapa"
   },
   "filters": {
+    "continent": "Continente",
+    "allContinents": "Todos los continentes",
     "races": "Carreras",
     "trainingCamps": "Concentraciones de entrenamiento",
     "events": "Acontecimientos",
