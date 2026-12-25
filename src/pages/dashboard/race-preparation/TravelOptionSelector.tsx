@@ -28,6 +28,13 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
   if (!value?.enabled) return null;
   const locked = disabled || busy || !value.editable;
   const format = (date: string | null) => date ? date.replace("T", " ").slice(0, 16) : "—";
+  const proposedDate = (days: 1 | 2 | 3, lock: boolean) => {
+    if (!value.departure_game_at || days === 1) return null;
+    const raw = value.departure_game_at.replace(" ", "T");
+    const current = new Date(raw.endsWith("Z") || /[+-]\d\d:\d\d$/.test(raw) ? raw : raw + "Z");
+    if (!Number.isFinite(current.getTime())) return null;
+    return new Date(current.getTime() + (value.travel_days - days - (lock ? 1 : 0)) * 86400000).toISOString();
+  };
   async function save(days: 1 | 2 | 3) {
     if (locked || days === value?.travel_days || (value?.available_travel_days && !value.available_travel_days.includes(days))) return;
     setBusy(true);
@@ -67,6 +74,7 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
         <h4 className="font-semibold">{t("travel.confirmTitle", "Confirm travel change")}</h4>
         <p className="text-sm">{pending === 1 ? t("travel.normal", "Normal travel") : pending === 2 ? t("travel.two", "Travel 2 days before the race") : t("travel.three", "Travel 3 days before the race")}</p>
         <p className="text-xs">{t("travel.extraRecovery", "Potential additional recovery")}: {pending === 1 ? 0 : pending === 2 ? value.potential_extra_recovery_two ?? 0 : value.potential_extra_recovery_three ?? 0} pts</p>
+        {pending !== 1 && <dl className="grid grid-cols-2 gap-1 text-xs"><dt>{t("travel.departure", "Planned departure")}</dt><dd>{format(proposedDate(pending, false))}</dd><dt>{t("travel.lock", "Composition deadline")}</dt><dd>{format(proposedDate(pending, true))}</dd></dl>}
         <p className="text-xs">{t("travel.confirmNotice", "Early departure moves your composition deadline and adds accommodation costs. Resource availability will be checked before saving.")}</p>
         <div className="flex gap-2"><button type="button" disabled={locked} onClick={() => void save(pending)} className="rounded bg-yellow-500 px-3 py-1 font-semibold disabled:opacity-50">{t("travel.confirm", "Confirm")}</button><button type="button" disabled={busy} onClick={() => {setPending(null);setFailed(null);}} className="rounded border px-3 py-1">{t("travel.cancel", "Cancel")}</button></div>
       </div>}
