@@ -92,6 +92,8 @@
     "stageRace": "Corsa a tappe"
   },
   "filters": {
+    "continent": "Continente",
+    "allContinents": "Tutti i continenti",
     "races": "Gare",
     "trainingCamps": "Ritiri di allenamento",
     "events": "Manifestazioni",
