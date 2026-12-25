@@ -9,6 +9,11 @@ export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:
   const key=clubId+':'+riderId+':'+String(gameDate)
   useEffect(()=>{
     let active=true
+    // Temporary review-only preview; remove before merging.
+    if (['localhost','127.0.0.1'].includes(window.location.hostname)) {
+      setState({key,error:false,report:{week_start:'2000-01-24',week_end:'2000-01-30',regular_training_days:5,camp_days:2,skills:['endurance','climbing','resistance','teamwork']}})
+      return
+    }
     void (async()=>{
       try {
         const {data,error}=await supabase.rpc('get_rider_weekly_training_report_v1',{p_club_id:clubId,p_rider_id:riderId})
@@ -20,6 +25,7 @@ export default function WeeklyTrainingReport({clubId,riderId,gameDate}: {clubId:
   const report=state?.key===key?state.report:null
   const label=(k:string)=>t('weeklyTrainingReport.skill.'+k,{defaultValue:k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase())})
   return <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+    {['localhost','127.0.0.1'].includes(window.location.hostname)&&<p className="text-xs text-amber-700">Local preview — sample data</p>}
     <h3 className="font-semibold text-slate-900">{t('weeklyTrainingReport.title',{defaultValue:'Weekly Training Report'})}</h3>
     {state?.key!==key?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.loading',{defaultValue:'Loading report…'})}</p>:state.error?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.error',{defaultValue:'Report temporarily unavailable.'})}</p>:!report?<p className="mt-2 text-sm text-slate-500">{t('weeklyTrainingReport.empty',{defaultValue:'No completed weekly report yet.'})}</p>:<>
       <p className="text-xs text-slate-500">{report.week_start} – {report.week_end}</p>
