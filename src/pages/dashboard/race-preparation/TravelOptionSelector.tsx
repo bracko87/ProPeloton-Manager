@@ -46,7 +46,7 @@ export default function TravelOptionSelector({ value, onSave, disabled, translat
   return (
     <section className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm space-y-2">
       <h3 className="text-base font-semibold text-slate-900">{t("travel.title", "Travel preparation")}</h3>
-      <p className="text-xs text-slate-600">{t("travel.saveDraftFirst", "Save your Race Plan first to unlock travel options.")}</p>
+      {!value.preparation_id && <p className="text-xs text-slate-600">{t("travel.saveDraftFirst", "Save your Race Plan first to unlock travel options.")}</p>}
       <fieldset disabled={locked} className="grid grid-cols-1 gap-2 md:grid-cols-3">
         <legend className="sr-only">{t("travel.title", "Travel preparation")}</legend>
         {([1, 2, 3] as const).map(days => (
