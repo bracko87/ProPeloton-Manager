@@ -48,7 +48,8 @@ begin
  s:=regexp_replace(s,'v_training_delta := private.training_apply_focus_v3\(r.id, (rt|cp)\.focus_code, (rt|cp)\.total_value\);','perform public.apply_focus_progress(r.id, \1.focus_code, \2.total_value);','g');
  s:=regexp_replace(s,'for v_training_i in 1\.\.9 loop\s+v_training_total\[v_training_i\] := v_training_total\[v_training_i\]\+greatest\(0,v_training_delta\[v_training_i\]\);\s+end loop;','','g');
  s:=regexp_replace(s,',\s*''training_only_progress_v1''\s*,\s*private\.training_rank_array_v2\(v_training_total\)','','g');
- if strpos(s,'private.training_apply_focus_v3')>0 or strpos(s,'private.training_rank_array_v2')>0 then raise exception 'Baseline cleanup failed'; end if;
+ s:=regexp_replace(s,'''training_only_progress_v1''\s*,\s*private\.training_rank_array_v2\(v_training_total\)\s*,','','g');
+ if strpos(s,'private.training_apply_focus_v3')>0 or strpos(s,'private.training_rank_array_v2')>0 then raise exception 'Baseline cleanup failed: %', substring(s from '.{0,100}private\.training_(apply_focus_v3|rank_array_v2).{0,100}'); end if;
  execute s;
 end $baseline$;
 do $build$
