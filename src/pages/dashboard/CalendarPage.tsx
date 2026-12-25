@@ -144,6 +144,7 @@ type SeasonCalendarFilters = {
 }
 
 type PremiumRaceFilters = {
+  continent: string
   countryCode: string
   category: string
   raceType: string
@@ -154,6 +155,7 @@ type PremiumRaceFilters = {
 }
 
 const DEFAULT_PREMIUM_RACE_FILTERS: PremiumRaceFilters = {
+  continent: 'all',
   countryCode: 'all',
   category: 'all',
   raceType: 'all',
@@ -636,6 +638,21 @@ function normalizeCountryCode(code: string | null | undefined): string | null {
   if (!/^[A-Z]{2}$/.test(normalized)) return null
 
   return normalized
+}
+
+const CONTINENT_REGIONS = [
+  { code: '150', countries: 'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK' },
+  { code: '019', countries: 'AG AI AR AW BB BL BM BO BQ BR BS BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GT GY HN HT JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT US UY VC VE VG VI' },
+  { code: '142', countries: 'AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE' },
+  { code: '002', countries: 'AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TG TN TZ UG YT ZA ZM ZW' },
+  { code: '009', countries: 'AS AU CK FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS' },
+] as const
+
+function matchesCalendarContinent(race: RaceCalendarItem, continent: string): boolean {
+  if (continent === 'all') return true
+  if (/^(?:[12]\\.uwt|worldtour)$/i.test(race.category?.trim() ?? '')) return true
+  const country = normalizeCountryCode(race.country_code)
+  return Boolean(country && CONTINENT_REGIONS.find(region => region.code === continent)?.countries.split(' ').includes(country))
 }
 
 function getCountryDisplayName(
@@ -1639,6 +1656,7 @@ export default function CalendarPage(): JSX.Element {
 
   const activePremiumFilterCount = useMemo(() => {
     return [
+      premiumRaceFilters.continent !== 'all',
       premiumRaceFilters.countryCode !== 'all',
       premiumRaceFilters.category !== 'all',
       premiumRaceFilters.raceType !== 'all',
@@ -1693,6 +1711,7 @@ export default function CalendarPage(): JSX.Element {
   const filteredActiveMonthRaces = useMemo(() => {
     return activeMonthRaces.filter(race => {
       if (guideActive && race.id === guideRace?.id) return true
+      if (!matchesCalendarContinent(race, premiumRaceFilters.continent)) return false
       if (
         premiumRaceFilters.countryCode !== 'all' &&
         normalizeCountryCode(race.country_code) !== premiumRaceFilters.countryCode
@@ -2500,6 +2519,20 @@ export default function CalendarPage(): JSX.Element {
                           </div>
                         ) : null}
                       </div>
+
+                      <label className="text-xs font-medium text-gray-600">
+                        {t('filters.continent', { defaultValue: 'Continent' })}
+                        <select
+                          value={premiumRaceFilters.continent}
+                          onChange={event => updatePremiumRaceFilter('continent', event.target.value)}
+                          className="mt-1 w-full rounded-md border border-gray-200 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-yellow-400 focus:outline-none focus:ring-1 focus:ring-yellow-400"
+                        >
+                          <option value="all">{t('filters.allContinents', { defaultValue: 'All continents' })}</option>
+                          {CONTINENT_REGIONS.map(region => (
+                            <option key={region.code} value={region.code}>{new Intl.DisplayNames([locale || 'en'], { type: 'region' }).of(region.code)}</option>
+                          ))}
+                        </select>
+                      </label>
 
                       <label className="text-xs font-medium text-gray-600">
                         {t('filters.category')}
