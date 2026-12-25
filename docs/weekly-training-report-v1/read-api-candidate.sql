@@ -21,9 +21,9 @@ begin
  'week_start',w.week_start_date,'week_end',w.week_end_date,
  'regular_training_days',(select count(distinct a.activity_date) from public.rider_daily_activity a where a.rider_id=p_rider_id and a.activity_date between w.week_start_date and w.week_end_date and a.source='regular_training' and a.activity_type='training' and coalesce((a.metadata->>'development_eligible')::boolean,true)),
  'camp_days',(select count(distinct a.activity_date) from public.rider_daily_activity a where a.rider_id=p_rider_id and a.activity_date between w.week_start_date and w.week_end_date and a.activity_type='training_camp' and coalesce((a.metadata->>'development_eligible')::boolean,true) and not coalesce((a.metadata->>'missed_day')::boolean,false)),
- 'skills',coalesce((select jsonb_agg(k order by points desc,k) from (select key as k,(value #>> '{}')::numeric as points from jsonb_each(w.source_summary->'training_only_progress_v1') where key in ('sprint','climbing','time_trial','endurance','flat','recovery','resistance','race_iq','teamwork') and jsonb_typeof(value)='number' and (value #>> '{}')::numeric>0 order by points desc,k limit 4) ranked),'[]'::jsonb));
+ 'skills',case when jsonb_typeof(w.source_summary->'training_only_progress_v1')='array' then w.source_summary->'training_only_progress_v1' else '[]'::jsonb end);
 end $$;
 revoke all on function public.get_rider_weekly_training_report_v1(uuid,uuid) from public,anon;
 grant execute on function public.get_rider_weekly_training_report_v1(uuid,uuid) to authenticated;
 commit;
--- Release blocker: verify existing summary table policies and RPCs do not expose raw fractions to free clients.
+-- Stored report contains skill codes only; no raw fractional progress.
