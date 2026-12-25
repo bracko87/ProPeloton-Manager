@@ -68,22 +68,7 @@ insert into public.race_entry_rules(race_id,race_class_code,min_teams,target_tea
 values ('30000000-0000-0000-0000-000000000001','1.2',8,14,18,4,6,30000,'2000-01-21','2000-02-06','closed',
 '{"registration_v2":{"version":2,"early_january":false,"application_open_game_at":"2000-01-21T00:00:00","application_close_game_at":"2000-02-06T00:00:00","preliminary_game_at":"2000-01-30T00:00:00","final_team_list_game_at":"2000-02-06T00:00:00","rider_lock_game_at":"2000-02-19T12:00:00","stage1_start_game_at":"2000-02-20T12:00:00","grandfathered_final":false}}'::jsonb)
 on conflict (race_id) do update set metadata=excluded.metadata,applications_status=excluded.applications_status;
--- Exercise a real provisioned team car, available at departure.
-insert into public.notification_types(code,name,source,is_active) values ('INFRASTRUCTURE_ASSET_CONDITION_LOW','Low asset condition','admin',true) on conflict(code) do update set is_active=true;
-do $vehicle$
-declare p uuid:='40000000-0000-0000-0000-000000000001'; c uuid:='10000000-0000-0000-0000-000000000001'; v uuid;
-begin
- select id into v from public.club_team_cars where club_id=c order by id limit 1;
- if v is null then
-  insert into public.club_team_cars(club_id,garage_slot,asset_level,display_name,purchase_cost_cash,support_value)
-  values(c,1,1,'Fixture Team Car',10000,1) returning id into v;
- end if;
- if not exists(select 1 from public.race_preparation_assets where race_preparation_id=p and asset_id=v) then
-  delete from public.race_preparation_assets where race_preparation_id=p and asset_key='team_car';
-  insert into public.race_preparation_assets(race_preparation_id,asset_key,asset_id,asset_slot_key) values(p,'team_car',v,'team_car_1');
- end if;
- update public.club_team_cars set condition_percent=100 where id=v;
-end $vehicle$;
+
 do $test$ begin
  if public.get_exact_rider_submission_deadline_game_at_v1('30000000-0000-0000-0000-000000000001') is distinct from timestamp '2000-02-19 12:00' then raise exception 'Fixture Registration V2 deadline mismatch'; end if;
 end $test$;
@@ -121,6 +106,22 @@ update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 insert into private.ppm_race_travel_plans_v1(preparation_id,travel_days,race_start_game_at)
 values ('40000000-0000-0000-0000-000000000001',3,'2000-02-20 12:00');
 update public.race_entry_rules set rider_submission_deadline_game_at=timestamp '2000-02-19 12:00'; update public.race_team_entries set entry_source='user',is_ai_filler=false; update public.race_preparations p set race_team_entry_id=e.id from public.race_team_entries e where e.race_id=p.race_id and e.club_id=p.club_id;
+-- Exercise a real provisioned team car, available at departure.
+insert into public.notification_types(code,name,source,is_active) values ('INFRASTRUCTURE_ASSET_CONDITION_LOW','Low asset condition','admin',true) on conflict(code) do update set is_active=true;
+do $vehicle$
+declare p uuid:='40000000-0000-0000-0000-000000000001'; c uuid:='10000000-0000-0000-0000-000000000001'; v uuid;
+begin
+ select id into v from public.club_team_cars where club_id=c order by id limit 1;
+ if v is null then
+  insert into public.club_team_cars(club_id,garage_slot,asset_level,display_name,purchase_cost_cash,support_value)
+  values(c,1,1,'Fixture Team Car',10000,1) returning id into v;
+ end if;
+ if not exists(select 1 from public.race_preparation_assets where race_preparation_id=p and asset_id=v) then
+  delete from public.race_preparation_assets where race_preparation_id=p and asset_key='team_car';
+  insert into public.race_preparation_assets(race_preparation_id,asset_key,asset_id,asset_slot_key) values(p,'team_car',v,'team_car_1');
+ end if;
+ update public.club_team_cars set condition_percent=100 where id=v;
+end $vehicle$;
 do $test$
 declare c uuid:='10000000-0000-0000-0000-000000000001'; p uuid:='40000000-0000-0000-0000-000000000001'; k text:='auto-deadline-finalise-'||p; a uuid; paid bigint;
 begin
