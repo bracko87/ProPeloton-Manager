@@ -92,6 +92,8 @@
     "stageRace": "Etappenrennen"
   },
   "filters": {
+    "continent": "Kontinent",
+    "allContinents": "Alle Kontinente",
     "races": "Rennen",
     "trainingCamps": "Trainingslager",
     "events": "Ereignisse",
