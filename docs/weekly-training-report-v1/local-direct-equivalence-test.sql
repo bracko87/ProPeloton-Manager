@@ -82,9 +82,9 @@ begin
  s:=replace(s,'FUNCTION public.add_rider_attribute_progress_delta(','FUNCTION private.training_apply_delta_v3(');
  s:=replace(s,'RETURNS void','RETURNS numeric');
  s:=replace(s,'return;','return 0;');
- n:='end;';
+ n:=chr(10)||'end;'||chr(10);
  if (length(s)-length(replace(s,n,'')))/length(n)<>1 then raise exception 'Unexpected writer end'; end if;
- s:=replace(s,n,'return v_delta;'||chr(10)||'end;');
+ s:=replace(s,n,chr(10)||'return v_delta;'||chr(10)||'end;'||chr(10));
  execute s;
  select replace(pg_get_functiondef('public.apply_focus_progress(uuid,text,numeric)'::regprocedure),chr(13),'') into s;
  s:=replace(s,'FUNCTION public.apply_focus_progress(','FUNCTION private.training_apply_focus_v3(');
