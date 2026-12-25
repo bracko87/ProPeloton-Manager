@@ -1,6 +1,6 @@
 'use client'
 
-import { RaceTerrainBadge, getRaceTerrains, type RaceTerrain } from '../../components/RaceTerrainBadge'
+import { RaceTerrainBadge, getRaceTerrains, RACE_TERRAIN_TYPES, type RaceTerrain } from '../../components/RaceTerrainBadge'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
