@@ -92,6 +92,7 @@
     "stageRace": "Corsa a tappe"
   },
   "filters": {
+    "continents": {"142":"Asia","150":"Europa","019":"Americhe","002":"Africa","009":"Oceania"},
     "continent": "Continente",
     "allContinents": "Tutti i continenti",
     "races": "Gare",
