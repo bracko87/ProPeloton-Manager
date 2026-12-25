@@ -81,6 +81,7 @@ insert into public.team_policy_option_catalog(policy_key,option_code,label,effec
 update public.club_team_policies set flight_class='economy',hotel_level='budget' where club_id='10000000-0000-0000-0000-000000000001';
 update public.riders set fatigue=60 where id='20000000-0000-0000-0000-000000000001';
 savepoint scenario;
+insert into private.ppm_travel_pilot_clubs_v1(club_id) values ('10000000-0000-0000-0000-000000000001') on conflict do nothing;
 update private.ppm_travel_engine_config_v1 set enabled=true where singleton;
 
 update public.race_preparations set status='submitted',startlist_status='submitted' where id='40000000-0000-0000-0000-000000000001';
