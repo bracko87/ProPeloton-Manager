@@ -92,6 +92,8 @@
     "stageRace": "Etapna utrka"
   },
   "filters": {
+    "continent": "Kontinent",
+    "allContinents": "Svi kontinenti",
     "races": "Utrke",
     "trainingCamps": "Trening kampovi",
     "events": "Događaji",
