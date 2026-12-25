@@ -80,12 +80,10 @@ jobs:
         shell: bash
         run: |
           grep -F "const PRO_PREMIUM_PRICE_EUR = 3.29" src/pages/ProPackages.tsx
-          grep -F "coins_70: 2.99" src/pages/ProPackages.tsx
-          grep -F "coins_130: 4.99" src/pages/ProPackages.tsx
-          grep -F "coins_270: 9.99" src/pages/ProPackages.tsx
-          grep -F "coins_390: 13.99" src/pages/ProPackages.tsx
-          grep -F "coins_570: 19.99" src/pages/ProPackages.tsx
-          grep -F "coins_900: 29.99" src/pages/ProPackages.tsx
+          grep -F ".from('coin_packages')" src/pages/ProPackages.tsx
+          grep -F ".select('code, coins, price_cents, currency, active')" src/pages/ProPackages.tsx
+          grep -F ".eq('active', true)" src/pages/ProPackages.tsx
+          grep -F "Number(row.price_cents) / 100" src/pages/ProPackages.tsx
           grep -F 'return `€${safeValue.toFixed(2)}`' src/pages/ProPackages.tsx
           grep -F "hashPath === '/dashboard/pro'" src/components/i18n/LocaleDateFormattingBridge.tsx
           grep -F "hashPath === '/dashboard/pro-packages'" src/components/i18n/LocaleDateFormattingBridge.tsx
