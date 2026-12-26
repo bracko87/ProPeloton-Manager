@@ -511,6 +511,8 @@
     "net": "Saldo",
     "profile": "Profilo",
     "noFatigue": "Nessun corridore sotto osservazione per affaticamento.",
-    "noTransfers": "Nessun avviso di trasferimento recente."
+    "noTransfers": "Nessun avviso di trasferimento recente.",
+    "showMore": "Mostra altro",
+    "showLess": "Mostra meno"
   }
 }
