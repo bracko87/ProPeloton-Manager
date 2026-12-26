@@ -727,5 +727,22 @@
       "Downhill": "Discesa",
       "Cobbles": "Pavé"
     }
+  },
+  "travel": {
+    "title": "Preparazione del viaggio",
+    "normal": "Viaggio normale",
+    "two": "Partenza 2 giorni prima della gara",
+    "three": "Partenza 3 giorni prima della gara",
+    "estimatedFatigue": "Fatica da viaggio stimata",
+    "extraRecovery": "Recupero aggiuntivo possibile",
+    "estimateNote": "Il recupero effettivo dipende dalla fatica e dall’attività. Arrivare prima aumenta i costi di alloggio.",
+    "departure": "Partenza prevista",
+    "lock": "Scadenza della formazione",
+    "actual": "Partenza registrata",
+    "reservation": "La partenza anticipata anticipa la scadenza della formazione. Le regole di prenotazione restano valide.",
+    "locked": "La scelta del viaggio non è disponibile.",
+    "saving": "Salvataggio del viaggio…",
+    "error": "Impossibile salvare la scelta. Aggiorna e riprova.",
+    "lodgingNote": "L’alloggio comprende notti aggiuntive."
   }
 }

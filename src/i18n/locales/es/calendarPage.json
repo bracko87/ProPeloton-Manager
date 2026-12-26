@@ -92,6 +92,9 @@
     "stageRace": "Carrera de etapa"
   },
   "filters": {
+    "continents": {"142":"Asia","150":"Europa","019":"América","002":"África","009":"Oceanía"},
+    "continent": "Continente",
+    "allContinents": "Todos los continentes",
     "races": "Carreras",
     "trainingCamps": "Concentraciones de entrenamiento",
     "events": "Acontecimientos",
@@ -211,5 +214,11 @@
     "finish": "Termina por ahora.",
     "skip": "Saltar tutorial",
     "close": "Cerrar tutorial"
+  },
+  "travel": {
+    "title": "Calendario de viajes del equipo",
+    "lock": "Plazo de alineación",
+    "departure": "Salida prevista",
+    "actual": "Salida registrada"
   }
 }

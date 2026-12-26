@@ -92,6 +92,9 @@
     "stageRace": "Etappenrennen"
   },
   "filters": {
+    "continents": {"142":"Asien","150":"Europa","019":"Amerika","002":"Afrika","009":"Ozeanien"},
+    "continent": "Kontinent",
+    "allContinents": "Alle Kontinente",
     "races": "Rennen",
     "trainingCamps": "Trainingslager",
     "events": "Ereignisse",
@@ -211,5 +214,11 @@
     "finish": "Für jetzt beenden",
     "skip": "Tutorial überspringen",
     "close": "Tutorial schließen"
+  },
+  "travel": {
+    "title": "Reiseplan des Teams",
+    "lock": "Aufstellungsfrist",
+    "departure": "Geplante Abreise",
+    "actual": "Erfasste Abreise"
   }
 }

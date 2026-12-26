@@ -791,5 +791,15 @@
   "powerProfile": {
     "youthSummary": "Youth height and weight can change as riders grow; adults keep their final measurements.",
     "youthTransferMeaning": "U16 physiques change at most once per season based on age. At graduation, the last youth measurements carry into the senior profile. Watts continue to reflect visible skills and weight."
+  },
+  "trainingProgress": {
+    "title": "Skill development progress",
+    "closest": "Closest to next skill upgrade",
+    "subtitle": "Accumulated progress · weekly settlement",
+    "loading": "Loading…",
+    "unavailable": "Progress unavailable",
+    "empty": "No eligible skills",
+    "maximum": "Maximum skill level",
+    "decliningRiders": "Declining riders"
   }
 }

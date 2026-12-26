@@ -93,6 +93,7 @@ type MenuItem = {
  * Minimal shape needed for preference-filtered unread count.
  */
 type NotificationItem = {
+  user_notification_id: number
   source: string
   type_code: string
   preference_group: string | null
@@ -172,8 +173,10 @@ const profileMenuItems: MenuItem[] = [
   { labelKey: 'myProfile', path: '/dashboard/my-profile' },
   { labelKey: 'customizeTeam', path: '/dashboard/customize-team' },
   { labelKey: 'forum', path: '/dashboard/forum' },
+  { labelKey: 'blog', path: '/dashboard/blog' },
   { labelKey: 'preferences', path: '/dashboard/preferences' },
   { labelKey: 'help', path: '/dashboard/help' },
+  { labelKey: 'roadmap', path: '/dashboard/roadmap' },
   { labelKey: 'contactUs', path: '/dashboard/contact-us' },
   { labelKey: 'proPackages', path: '/dashboard/pro' },
   { labelKey: 'inviteFriends', path: '/dashboard/invite-friends' },
@@ -312,7 +315,31 @@ export default function Header({
   const permanentlyRegistered = usePermanentRegistration()
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false)
   const [unreadCount, setUnreadCount] = useState(0)
+  const unreadIdsRef = useRef<number[]>([])
+  const notificationRevisionRef = useRef(0)
   const [inboxUnreadCount, setInboxUnreadCount] = useState(0)
+  const [blogUnreadCount, setBlogUnreadCount] = useState(0)
+  const menuUnreadCount = inboxUnreadCount + blogUnreadCount
+  useEffect(() => {
+    let alive = true
+    setBlogUnreadCount(0)
+    if (!user?.id) return
+    let busy = false
+    const refresh = async () => {
+      if (busy || document.visibilityState !== 'visible') return
+      busy = true
+      try {
+        const { data, error } = await supabase.rpc('ppm_blog_unread_count_v1')
+        if (alive && !error) setBlogUnreadCount(Math.max(0, Number(data) || 0))
+      } finally { busy = false }
+    }
+    const onRead = () => { void refresh() }
+    void refresh()
+    const timer = window.setInterval(onRead, 60000)
+    window.addEventListener('ppm-blog-read', onRead)
+    window.addEventListener('focus', onRead)
+    return () => { alive = false; window.clearInterval(timer); window.removeEventListener('ppm-blog-read', onRead); window.removeEventListener('focus', onRead) }
+  }, [user?.id])
 
   const [liveClubName, setLiveClubName] = useState(
     clubName || title || 'ProPeloton Manager',
@@ -882,6 +909,7 @@ export default function Header({
    * Fetch unread notifications count via RPC.
    */
   const loadUnreadCount = useCallback(async () => {
+    const revision = ++notificationRevisionRef.current
     const { data, error } = await supabase.rpc(
       'get_my_notifications',
       {
@@ -903,6 +931,8 @@ export default function Header({
     const unread = ((data ?? []) as NotificationItem[]).filter(
       shouldDisplayNotification,
     )
+    if (revision !== notificationRevisionRef.current) return
+    unreadIdsRef.current = unread.map(item => Number(item.user_notification_id))
     setUnreadCount(unread.length)
   }, [shouldDisplayNotification])
 
@@ -1014,11 +1044,21 @@ export default function Header({
     }, 60000)
 
     const handleNotificationPreferencesUpdated = (): void => { void loadUnreadCount() }
+    const handleNotificationRead = (event: Event): void => {
+      const detail = (event as CustomEvent<{ ids?: number[]; all?: boolean }>).detail
+      if (!detail) return
+      notificationRevisionRef.current += 1
+      const ids = new Set((detail.ids ?? []).map(Number))
+      unreadIdsRef.current = detail.all ? [] : unreadIdsRef.current.filter(id => !ids.has(id))
+      setUnreadCount(unreadIdsRef.current.length)
+    }
+    window.addEventListener('notification-read-local', handleNotificationRead)
     window.addEventListener('notification-preferences-updated', handleNotificationPreferencesUpdated)
 
     return () => {
       window.clearInterval(intervalId)
       window.removeEventListener('notification-preferences-updated', handleNotificationPreferencesUpdated)
+      window.removeEventListener('notification-read-local', handleNotificationRead)
     }
   }, [loadUnreadCount, loadInboxUnreadCount])
 
@@ -1233,12 +1273,12 @@ export default function Header({
               {t('header.menu')}
             </span>
 
-            {inboxUnreadCount > 0 ? (
+            {menuUnreadCount > 0 ? (
               <span
                 className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center leading-none"
-                aria-label={`${inboxUnreadCount} unread inbox messages`}
+                aria-label={`${menuUnreadCount} unread inbox and blog entries`}
               >
-                {inboxUnreadCount > 99 ? '99+' : inboxUnreadCount}
+                {menuUnreadCount > 99 ? '99+' : menuUnreadCount}
               </span>
             ) : null}
           </button>
@@ -1272,6 +1312,8 @@ export default function Header({
                   const isInboxItem =
                     item.path ===
                     '/dashboard/inbox'
+                  const isBlogItem = item.path === '/dashboard/blog'
+                  const itemUnread = isInboxItem ? inboxUnreadCount : isBlogItem ? blogUnreadCount : 0
 
                   if (item.action === 'logout') {
                     return (
@@ -1284,7 +1326,7 @@ export default function Header({
                         }}
                         className="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
                       >
-                        {guestExit ? 'Leave Test Game' : t(item.labelKey)}
+                        {guestExit ? 'Leave Test Game' : item.labelKey === 'roadmap' ? 'Roadmap' : t(item.labelKey)}
                       </button>
                     )
                   }
@@ -1301,15 +1343,11 @@ export default function Header({
                       className="w-full px-4 py-2.5 text-left text-sm text-black hover:bg-gray-100"
                     >
                       <span className="inline-flex items-center">
-                        {t(item.labelKey)}
+                        {isBlogItem ? t('blog', { defaultValue: 'Blog' }) : item.labelKey === 'roadmap' ? 'Roadmap' : t(item.labelKey)}
 
-                        {isInboxItem &&
-                        inboxUnreadCount > 0 ? (
+                        {itemUnread > 0 ? (
                           <span className="ml-2 inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold leading-none text-white">
-                            {inboxUnreadCount >
-                            99
-                              ? '99+'
-                              : inboxUnreadCount}
+                            {itemUnread > 99 ? '99+' : itemUnread}
                           </span>
                         ) : null}
                       </span>

@@ -92,6 +92,9 @@
     "stageRace": "Corsa a tappe"
   },
   "filters": {
+    "continents": {"142":"Asia","150":"Europa","019":"Americhe","002":"Africa","009":"Oceania"},
+    "continent": "Continente",
+    "allContinents": "Tutti i continenti",
     "races": "Gare",
     "trainingCamps": "Ritiri di allenamento",
     "events": "Manifestazioni",
@@ -211,5 +214,11 @@
     "finish": "Finisci per ora",
     "skip": "Salta tutorial",
     "close": "Chiudi tutorial"
+  },
+  "travel": {
+    "title": "Calendario dei viaggi della squadra",
+    "lock": "Scadenza della formazione",
+    "departure": "Partenza prevista",
+    "actual": "Partenza registrata"
   }
 }

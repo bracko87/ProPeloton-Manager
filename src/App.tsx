@@ -113,6 +113,8 @@ import InboxPage from './pages/Inbox'
 import MyProfilePage from './pages/MyProfile'
 import CustomizeTeamPage from './pages/CustomizeTeam'
 import ForumPage from './pages/Forum'
+import BlogPage from './pages/Blog'
+import RoadmapPage from './pages/Roadmap'
 import PreferencesPage from './pages/Preferences'
 import HelpPage from './pages/Help'
 import ContactUsPage from './pages/ContactUs'
@@ -447,6 +449,8 @@ export default function App(): JSX.Element {
             element={<ReferralCapturePage />}
           />
 
+          {/* Local-only roadmap preview; never enabled on deployed hosts. */}
+          {['localhost','127.0.0.1'].includes(window.location.hostname) && <Route path="/roadmap-preview" element={<main className="mx-auto max-w-screen-2xl p-6"><RoadmapPage preview /></main>} />}
           {/* Public information pages */}
           <Route
             path="/about"
@@ -873,6 +877,9 @@ export default function App(): JSX.Element {
               path="forum"
               element={<ForumPage />}
             />
+
+            <Route path="blog" element={<BlogPage />} />
+            <Route path="roadmap" element={<RoadmapPage preview={['localhost','127.0.0.1'].includes(window.location.hostname)} />} />
 
             <Route
               path="preferences"

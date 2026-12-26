@@ -92,6 +92,9 @@
     "stageRace": "Etapna trka"
   },
   "filters": {
+    "continents": {"142":"Azija","150":"Evropa","019":"Amerike","002":"Afrika","009":"Okeanija"},
+    "continent": "Kontinent",
+    "allContinents": "Svi kontinenti",
     "races": "Trke",
     "trainingCamps": "Trening kampovi",
     "events": "Događaji",
@@ -211,5 +214,11 @@
     "finish": "Završi za sada",
     "skip": "Preskoči tutorijal",
     "close": "Zatvori tutorijal"
+  },
+  "travel": {
+    "title": "Raspored putovanja ekipe",
+    "lock": "Rok za sastav ekipe",
+    "departure": "Planirani polazak",
+    "actual": "Evidentirani polazak"
   }
 }

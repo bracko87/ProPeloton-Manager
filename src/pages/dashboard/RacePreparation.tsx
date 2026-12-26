@@ -1,3 +1,6 @@
+import TravelOptionSelector, { type RaceTravelOption } from "./race-preparation/TravelOptionSelector";
+import { loadRaceTravelOption, saveRaceTravelOption } from "./race-preparation/raceTravelApi";
+import { RaceTerrainBadge, getRaceTerrains } from "../../components/RaceTerrainBadge";
 import { preparationGuide } from '../../lib/preparationGuide.mjs';
 import { tourName } from '../../lib/indonesiaTour.mjs';
 import { readRegistrationTimelineV2, parseRegistrationGameTime, formatRegistrationGameTime, registrationLabels } from '../../lib/raceRegistrationPresentationV2';
@@ -861,9 +864,12 @@ function formatBlockedResourceReason(
     blocked.blocking_end_date,
   );
 
+  const prefix = blocked.resource_type === "rider"
+    ? blocked.asset_slot_key === "reserved" ? "Reserved for" : blocked.asset_slot_key === "locked" ? "Locked for" : "Already assigned to"
+    : "Already assigned to";
   return range && range !== "—"
-    ? `Already assigned to ${raceName} (${range})`
-    : `Already assigned to ${raceName}`;
+    ? `${prefix} ${raceName} (${range})`
+    : `${prefix} ${raceName}`;
 }
 
 function isUuid(value: unknown): value is string {
@@ -2018,7 +2024,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
   const cleanSelectedRiderIds = useMemo(() => {
     return selectedRiderIds.filter(
-      (id) => !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+      (id) => !medicallyUnavailableRiderIds.has(id),
     );
   }, [blockedRiderIds, medicallyUnavailableRiderIds, selectedRiderIds]);
 
@@ -2325,7 +2331,19 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
 
   const currentGameDateTime = registrationTimeline ? parseRegistrationGameTime(target?.current_game_timestamp) : parseGameDateTime(target?.current_game_date);
   const packageOpensTime = registrationTimeline ? currentGameDateTime : parseGameDateTime(target?.setup_window_opens_on);
-  const riderDeadlineTime = registrationTimeline ? parseRegistrationGameTime(registrationTimeline.rider_lock_game_at) : parseGameDateTime(target?.rider_submission_deadline_on);
+  const [travelState, setTravelState] = useState<{raceId: string; clubId: string; value: RaceTravelOption | null} | null>(null);
+  const travelOption = travelState && travelState.raceId === raceId && travelState.clubId === clubId && !nationalSpecialSelection ? travelState.value : null;
+  const travelPreparationId = target?.preparation?.id;
+  useEffect(() => {
+    if (exampleTab || nationalSpecialSelection || !raceId || !clubId || !travelPreparationId) return;
+    let cancelled = false;
+    void loadRaceTravelOption(raceId, clubId).then(value => {
+      if (!cancelled) setTravelState({raceId, clubId, value});
+    }).catch(() => { if (!cancelled) setTravelState({raceId, clubId, value:null}); });
+    return () => { cancelled = true; };
+  }, [raceId, clubId, travelPreparationId, exampleTab, nationalSpecialSelection]);
+  const effectiveRiderLock = travelOption?.enabled && travelOption.composition_lock_game_at ? travelOption.composition_lock_game_at : registrationTimeline?.rider_lock_game_at;
+  const riderDeadlineTime = registrationTimeline ? parseRegistrationGameTime(effectiveRiderLock) : parseGameDateTime(target?.rider_submission_deadline_on);
 
   const isPackageWindowOpen =
     currentGameDateTime !== null &&
@@ -2370,7 +2388,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const next = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
       return next.length === current.length ? current : next;
     });
@@ -2513,11 +2531,13 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   useEffect(() => {
     if (!payload || !canEdit) return;
 
+    let cancelled = false;
     const timer = window.setTimeout(() => {
       setQuoteRefreshing(true);
 
       quoteRacePreparation(payload)
         .then((result) => {
+          if (cancelled) return;
           console.log("Race Plan live quote payload", payload);
           console.log("Race Plan live quote result", result);
           console.log(
@@ -2530,12 +2550,12 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
           console.error("Failed to refresh Race Plan quote", error);
         })
         .finally(() => {
-          setQuoteRefreshing(false);
+          if (!cancelled) setQuoteRefreshing(false);
         });
     }, 500);
 
-    return () => window.clearTimeout(timer);
-  }, [payload, canEdit]);
+    return () => { cancelled = true; window.clearTimeout(timer); };
+  }, [payload, canEdit, travelOption?.travel_days]);
 
   useEffect(() => {
     if (!loading && activeTab === "stagePlans" && !stagePlansAvailable) {
@@ -3345,6 +3365,12 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
   function toggleRider(riderId: UUID) {
     if (!canEdit) return;
 
+    if (selectedRiderIds.includes(riderId)) {
+      setSelectedRiderIds(current => current.filter(id => id !== riderId));
+      setErrorMessage(null);
+      return;
+    }
+
     if (blockedRiderIds.has(riderId)) {
       setErrorMessage(
         racePrepText("errors.blockedRider"),
@@ -3362,7 +3388,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
     setSelectedRiderIds((current) => {
       const currentClean = current.filter(
         (id) =>
-          !blockedRiderIds.has(id) && !medicallyUnavailableRiderIds.has(id),
+          !medicallyUnavailableRiderIds.has(id),
       );
 
       if (currentClean.includes(riderId)) {
@@ -3652,7 +3678,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                 raceStatus={racePlanUiStatus}
                 currentGameDate={target.current_game_date}
                 packageOpensOn={target.setup_window_opens_on}
-                riderDeadlineOn={registrationTimeline ? String(registrationTimeline.rider_lock_game_at ?? '') : target.rider_submission_deadline_on}
+                riderDeadlineOn={registrationTimeline ? String(effectiveRiderLock ?? '') : target.rider_submission_deadline_on}
                 stageCount={target.stages?.length ?? 1}
                 stages={target.stages ?? []}
                 squadOptions={squadOptions}
@@ -3663,9 +3689,16 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                 onOpenRacePreview={(id) => setRacePreviewId(id)}
               />
 
+              {!exampleTab && !selectedRaceAllWeatherCanceled && <TravelOptionSelector value={travelOption} disabled={!canEdit || actionLoading} translate={(key, fallback) => t(key, {defaultValue: fallback})} onSave={async days => {
+                if (!raceId || !clubId) return;
+                const value = await saveRaceTravelOption(raceId, clubId, days);
+                setQuote(null);
+                setTravelState({raceId, clubId, value});
+              }} />}
+
               {registrationTimeline && !selectedRaceAllWeatherCanceled && (
                 <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-medium text-slate-800">
-                  {isPackageDeadlinePassed ? registrationText.locked : registrationText.editableUntil}: {formatRegistrationGameTime(registrationTimeline.rider_lock_game_at, registrationLanguage)} ({registrationText.gameTime})
+                  {isPackageDeadlinePassed ? registrationText.locked : registrationText.editableUntil}: {formatRegistrationGameTime(effectiveRiderLock ?? null, registrationLanguage)} ({registrationText.gameTime})
                 </div>
               )}
               {selectedRaceAllWeatherCanceled ? (
@@ -4153,6 +4186,7 @@ function PreparationWorkspace({exampleTab}: {exampleTab?: RacePreparationTab}): 
                     <div className="space-y-2 text-sm">
                       <CostLine label={t("racePlan.travelTickets")} value={travelTickets} />
                       <CostLine label={t("racePlan.accommodation")} value={accommodation} />
+                      {travelOption?.enabled && travelOption.travel_days > 1 && <p className="text-xs text-slate-500">{t("travel.lodgingNote", {defaultValue: "Accommodation includes extra nights for early travel."})} ({travelOption.travel_days - 1})</p>}
                       <CostLine
                         label={t("racePlan.assetTransport")}
                         value={assetTransport}
@@ -4536,6 +4570,8 @@ function AcceptedRacesTab({
                     >
                       {raceTypeLabel}
                     </span>
+                    <RaceTerrainBadge terrains={getRaceTerrains(row.stage_terrains ?? [])} t={key => t('calendarPage:' + key)} />
+                    {getRaceTerrains(row.stage_terrains ?? []).length > 1 && getRaceTerrains(row.stage_terrains ?? []).includes('timeTrial') && <RaceTerrainBadge terrains={['timeTrial']} t={key => t('calendarPage:' + key)} />}
                   </div>
 
                   <div className="mt-1 truncate text-xs text-slate-500">
@@ -5192,6 +5228,7 @@ function RaceHeaderCard({
                 getText(race, "end_date"),
               )}
             />
+            <RaceTerrainBadge terrains={getRaceTerrains(stages.map(stage => ({ terrain_type: String(stage.terrain_type ?? "") })))} t={key => t("calendarPage:" + key)} />
             <InfoChip label={t("header.class")} value={raceClassCode || "—"} />
             <InfoChip
               label={t("header.riders")}
@@ -9395,7 +9432,7 @@ function SelectedStagePlanProfileCard({ stage }: { stage: JsonRecord }) {
             <div>
               <div className="text-xs text-slate-500">{raceDetailText("stage.terrain")}</div>
               <div className="mt-1 font-semibold text-slate-950">
-                {metricValue(terrainType ? titleFromSnake(terrainType) : null)}
+                <RaceTerrainBadge terrains={getRaceTerrains([{ terrain_type: terrainType }])} t={key => raceDetailText("calendarPage:" + key)} />
               </div>
             </div>
             <div>
@@ -13678,9 +13715,9 @@ function RiderSelectionCard({
       <button
         type="button"
         disabled={!canEdit || medicallyUnavailable}
-        aria-disabled={blocked || medicallyUnavailable}
+        aria-disabled={(blocked && !selected) || medicallyUnavailable}
         onClick={(event) => {
-          if (blocked || medicallyUnavailable) {
+          if ((blocked && !selected) || medicallyUnavailable) {
             event.preventDefault();
             return;
           }

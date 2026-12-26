@@ -744,9 +744,6 @@ function WinterPromotion() {
   const goToShop = () => { setOpen(false); navigate('/dashboard/pro') }
   if (!active) return null
   return <>
-    <button type="button" onClick={goToShop} title={title} aria-label={title} style={{border:0,background:'transparent',padding:0,cursor:'pointer',flexShrink:0}}>
-      <img src="https://okuravitxocyevkexfgi.supabase.co/storage/v1/object/public/Admin%20Staff/Others/ProPeloton%20Manager%20dashboard%20icon.png" alt={title} style={{width:56,height:56,objectFit:'contain',display:'block'}} />
-    </button>
     <dialog ref={dialog} aria-label={title} onCancel={() => setOpen(false)} onClose={() => setOpen(false)}
       style={{width:'min(94vw,1100px)',maxWidth:'94vw',maxHeight:'94dvh',padding:16,border:0,borderRadius:12,background:'#fff',color:'#111',overflow:'auto'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:8}}>

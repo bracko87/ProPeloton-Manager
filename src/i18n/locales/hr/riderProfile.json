@@ -791,5 +791,15 @@
   "powerProfile": {
     "youthSummary": "Visina i težina mladih vozača mogu se mijenjati tijekom rasta; odrasli zadržavaju konačne mjere.",
     "youthTransferMeaning": "Mjere U16 vozača mijenjaju se najviše jednom po sezoni prema dobi. Pri prelasku u seniore prenose se posljednje juniorske mjere. Vati i dalje ovise o vidljivim sposobnostima i težini."
+  },
+  "trainingProgress": {
+    "title": "Napredak vještina",
+    "closest": "Najbliže sljedećem povećanju vještine",
+    "subtitle": "Akumulirani napredak · tjedni obračun",
+    "loading": "Učitavanje…",
+    "unavailable": "Napredak nije dostupan",
+    "empty": "Nema dostupnih vještina",
+    "maximum": "Maksimalna razina vještine",
+    "decliningRiders": "Biciklisti u padu"
   }
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { RaceTerrainBadge, getRaceTerrains, RACE_TERRAIN_TYPES, type RaceTerrain } from '../../components/RaceTerrainBadge'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
@@ -143,6 +144,7 @@ type SeasonCalendarFilters = {
 }
 
 type PremiumRaceFilters = {
+  continent: string
   countryCode: string
   category: string
   raceType: string
@@ -153,6 +155,7 @@ type PremiumRaceFilters = {
 }
 
 const DEFAULT_PREMIUM_RACE_FILTERS: PremiumRaceFilters = {
+  continent: 'all',
   countryCode: 'all',
   category: 'all',
   raceType: 'all',
@@ -637,6 +640,20 @@ function normalizeCountryCode(code: string | null | undefined): string | null {
   return normalized
 }
 
+const CONTINENT_REGIONS = [
+  { code: '150', countries: 'AD AL AT AX BA BE BG BY CH CY CZ DE DK EE ES FI FO FR GB GG GI GR HR HU IE IM IS IT JE LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SJ SK SM UA VA XK' },
+  { code: '019', countries: 'AG AI AR AW BB BL BM BO BQ BR BS BZ CA CL CO CR CU CW DM DO EC FK GD GF GL GP GT GY HN HT JM KN KY LC MF MQ MS MX NI PA PE PM PR PY SR SV SX TC TT US UY VC VE VG VI' },
+  { code: '142', countries: 'AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE' },
+  { code: '002', countries: 'AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG EH ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RE RW SC SD SH SL SN SO SS ST SZ TD TG TN TZ UG YT ZA ZM ZW' },
+  { code: '009', countries: 'AS AU CK FJ FM GU KI MH MP NC NF NR NU NZ PF PG PN PW SB TK TO TV UM VU WF WS' },
+] as const
+
+function matchesCalendarContinent(race: RaceCalendarItem, continent: string): boolean {
+  if (continent === 'all') return true
+  const country = normalizeCountryCode(race.country_code)
+  return Boolean(country && CONTINENT_REGIONS.find(region => region.code === continent)?.countries.split(' ').includes(country))
+}
+
 function getCountryDisplayName(
   code: string | null | undefined,
   locale: string,
@@ -834,38 +851,6 @@ function resolvePremiumStatus(data: unknown): boolean {
 function isRacePlannedForUser(race: RaceCalendarItem): boolean {
   const status = race.existing_application_status?.toLowerCase()
   return status === 'accepted' || status === 'applied'
-}
-
-const RACE_TERRAIN_TYPES = ['flat', 'hilly', 'mountain', 'timeTrial', 'cobbled'] as const
-type RaceTerrain = typeof RACE_TERRAIN_TYPES[number]
-function getRaceTerrains(stages: RaceStageCalendarRow[]): RaceTerrain[] {
-  return Array.from(new Set(stages.flatMap(stage => {
-    const raw = stage.terrain_type?.trim().toLowerCase()
-    if (raw === 'individual_time_trial' || raw === 'team_time_trial' || raw === 'time_trial' || raw === 'prologue') return ['timeTrial' as const]
-    return RACE_TERRAIN_TYPES.includes(raw as RaceTerrain) ? [raw as RaceTerrain] : []
-  })))
-}
-
-const TERRAIN_ICON_PATHS: Record<RaceTerrain | 'mixed', string> = {
-  flat: '1,17 8,16 16,17 24,16 31,16',
-  hilly: '1,18 8,9 15,17 23,8 31,16',
-  mountain: '1,18 10,3 17,17 25,1 31,13',
-  timeTrial: '1,17 10,15 20,16 31,14',
-  cobbled: '1,17 6,12 11,17 16,12 21,17 26,12 31,17',
-  mixed: '1,18 8,17 14,6 20,17 26,3 31,15',
-}
-function RaceTerrainBadge({ terrains, t }: { terrains: RaceTerrain[]; t: CalendarT }) {
-  if (!terrains.length) return null
-  const type = terrains.length > 1 ? 'mixed' : terrains[0]
-  const label = t('terrain.' + type)
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-1 text-xs text-slate-700" title={terrains.map(item => t('terrain.' + item)).join(' · ')}>
-      <svg aria-hidden="true" viewBox="0 0 32 20" className="h-4 w-7 shrink-0 text-emerald-700">
-        <polyline points={TERRAIN_ICON_PATHS[type]} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-      {label}
-    </span>
-  )
 }
 
 function cleanRouteCity(value: string | null | undefined): string | null {
@@ -1567,6 +1552,23 @@ export default function CalendarPage(): JSX.Element {
     resolvedDisplayedSeasonMonth,
   ])
 
+  const [travelCalendar, setTravelCalendar] = useState<{key:string; rows:{race_id:string;race_name:string;travel_days:1|2|3;departure_game_at:string;composition_lock_game_at:string;actual_departure_game_at:string|null}[]}>({key:'',rows:[]})
+  const travelFrom = monthDays[0]?.canonicalDateString
+  const travelTo = monthDays[monthDays.length-1]?.canonicalDateString
+  const travelKey = [clubId,travelFrom,travelTo].join(':')
+  useEffect(() => {
+    if (!clubId || !travelFrom || !travelTo) return
+    let cancelled = false
+    void (async () => {
+      try {
+        const {data,error} = await supabase.rpc('get_club_travel_calendar_v1',{p_club_id:clubId,p_from:travelFrom,p_to:travelTo})
+        if (!cancelled) setTravelCalendar({key:travelKey,rows:!error && Array.isArray(data) ? data : []})
+      } catch { if (!cancelled) setTravelCalendar({key:travelKey,rows:[]}) }
+    })()
+    return () => { cancelled = true }
+  },[clubId,travelFrom,travelTo,travelKey])
+  const travelRows = travelCalendar.key === travelKey ? travelCalendar.rows : []
+
   const seasonRaceEntries = useMemo(() => {
     if (!gameDateParts) return []
 
@@ -1670,6 +1672,7 @@ export default function CalendarPage(): JSX.Element {
 
   const activePremiumFilterCount = useMemo(() => {
     return [
+      premiumRaceFilters.continent !== 'all',
       premiumRaceFilters.countryCode !== 'all',
       premiumRaceFilters.category !== 'all',
       premiumRaceFilters.raceType !== 'all',
@@ -1724,6 +1727,7 @@ export default function CalendarPage(): JSX.Element {
   const filteredActiveMonthRaces = useMemo(() => {
     return activeMonthRaces.filter(race => {
       if (guideActive && race.id === guideRace?.id) return true
+      if (!matchesCalendarContinent(race, premiumRaceFilters.continent)) return false
       if (
         premiumRaceFilters.countryCode !== 'all' &&
         normalizeCountryCode(race.country_code) !== premiumRaceFilters.countryCode
@@ -2096,6 +2100,18 @@ export default function CalendarPage(): JSX.Element {
 
       </div>
 
+      {travelRows.length > 0 && (
+        <section className="mb-5 rounded-lg border border-gray-200 bg-white p-4">
+          <h3 className="font-semibold text-gray-900">{t('travel.title',{defaultValue:'Team travel schedule'})}</h3>
+          <div className="mt-2 space-y-2 text-sm">
+            {travelRows.map(plan => <div key={plan.race_id} className="rounded border border-gray-100 p-2">
+              <strong>{plan.race_name}</strong>
+              <div>{t('travel.lock',{defaultValue:'Composition lock'})}: {plan.composition_lock_game_at?.replace('T',' ').slice(0,16)}</div>
+              <div>{t('travel.departure',{defaultValue:'Departure'})}: {(plan.actual_departure_game_at ?? plan.departure_game_at)?.replace('T',' ').slice(0,16)}</div>
+            </div>)}
+          </div>
+        </section>
+      )}
       {activeView === 'season' ? (
         premiumStatusLoading ? (
           <PremiumFeatureLoading className="mb-5" />
@@ -2276,6 +2292,17 @@ export default function CalendarPage(): JSX.Element {
                         )
                       })}
 
+                      {seasonFilters.races && travelRows.flatMap(plan => {
+                        const events = [
+                          { key: 'lock', date: plan.composition_lock_game_at, label: t('travel.lock', { defaultValue: 'Composition lock' }) },
+                          { key: 'departure', date: plan.actual_departure_game_at ?? plan.departure_game_at, label: plan.actual_departure_game_at ? t('travel.actual', { defaultValue: 'Recorded departure' }) : t('travel.departure', { defaultValue: 'Planned departure' }) },
+                        ]
+                        return events.filter(event => event.date?.slice(0,10) === day.canonicalDateString).map(event => (
+                          <div key={plan.race_id + '-' + event.key} className="rounded-md bg-sky-50 px-2 py-1 text-[11px] text-sky-900">
+                            <strong>{event.label}</strong> · {plan.race_name}
+                          </div>
+                        ))
+                      })}
                       {dayBookings.map(booking => (
                         <div
                           key={`${booking.id}-${day.canonicalDateString}-camp`}
@@ -2531,6 +2558,20 @@ export default function CalendarPage(): JSX.Element {
                           </div>
                         ) : null}
                       </div>
+
+                      <label className="text-xs font-medium text-gray-600">
+                        {t('filters.continent', { defaultValue: 'Continent' })}
+                        <select
+                          value={premiumRaceFilters.continent}
+                          onChange={event => updatePremiumRaceFilter('continent', event.target.value)}
+                          className="mt-1 w-full rounded-md border border-gray-200 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-yellow-400 focus:outline-none focus:ring-1 focus:ring-yellow-400"
+                        >
+                          <option value="all">{t('filters.allContinents', { defaultValue: 'All continents' })}</option>
+                          {CONTINENT_REGIONS.map(region => (
+                            <option key={region.code} value={region.code}>{t('filters.continents.' + region.code)}</option>
+                          ))}
+                        </select>
+                      </label>
 
                       <label className="text-xs font-medium text-gray-600">
                         {t('filters.category')}

@@ -92,6 +92,9 @@
     "stageRace": "Course par étapes"
   },
   "filters": {
+    "continents": {"142":"Asie","150":"Europe","019":"Amériques","002":"Afrique","009":"Océanie"},
+    "continent": "Continent",
+    "allContinents": "Tous les continents",
     "races": "Courses",
     "trainingCamps": "Stages d’entraînement",
     "events": "Événements",
@@ -211,5 +214,11 @@
     "finish": "Terminez pour l'instant",
     "skip": "Sauter le tutoriel",
     "close": "Fermer le tutoriel"
+  },
+  "travel": {
+    "title": "Calendrier des déplacements",
+    "lock": "Date limite de composition",
+    "departure": "Départ prévu",
+    "actual": "Départ enregistré"
   }
 }
