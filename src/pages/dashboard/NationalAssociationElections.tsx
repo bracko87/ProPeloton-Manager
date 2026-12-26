@@ -110,7 +110,7 @@ export default function NationalAssociationElectionsPage(): JSX.Element {
     try {
       const [associationResponse, coachResponse] = await Promise.all([
         supabase.rpc('get_my_national_association_v1'),
-        supabase.rpc('get_national_coach_dashboard_v1'),
+        supabase.rpc('get_national_coach_access_v1'),
       ])
       if (associationResponse.error) throw associationResponse.error
 
