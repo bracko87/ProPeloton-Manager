@@ -61,43 +61,12 @@ async function isContextuallyEligible(
   }
 
   if (module.contextualEligibility === 'national-coach') {
-    const cycleResponse = await supabase.rpc('get_my_current_nations_cycle_v1')
-
-    if (cycleResponse.error) {
-      console.warn(
-        'Could not resolve National Coach tutorial cycle:',
-        cycleResponse.error.message,
-      )
+    const { data, error } = await supabase.rpc('get_national_coach_access_v1')
+    if (error) {
+      console.warn('Could not resolve National Coach tutorial eligibility:', error.message)
       return false
     }
-
-    const cycle = (cycleResponse.data ?? null) as {
-      state?: string
-      cycle_key?: string | null
-    } | null
-    const cycleKey =
-      cycle?.state === 'active_cycle' && cycle.cycle_key
-        ? cycle.cycle_key
-        : 'season_main'
-
-    const workspaceResponse = await supabase.rpc(
-      'get_my_national_team_squad_workspace_v1',
-      { p_cycle_key: cycleKey },
-    )
-
-    if (workspaceResponse.error) {
-      console.warn(
-        'Could not resolve National Coach tutorial eligibility:',
-        workspaceResponse.error.message,
-      )
-      return false
-    }
-
-    const workspace = (workspaceResponse.data ?? null) as {
-      allowed?: boolean
-    } | null
-
-    return workspace?.allowed === true
+    return (data as { allowed?: boolean } | null)?.allowed === true
   }
 
   return true

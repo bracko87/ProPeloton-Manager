@@ -222,6 +222,7 @@ export default function NationalAssociationSquadPage(): JSX.Element {
   }, [location.search])
 
   const [association, setAssociation] = useState<AssociationData | null>(null)
+  const [coachAccess, setCoachAccess] = useState(false)
   const [workspace, setWorkspace] = useState<Workspace | null>(null)
   const [cycle, setCycle] = useState<NationsCycle | null>(null)
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -247,13 +248,19 @@ export default function NationalAssociationSquadPage(): JSX.Element {
   const load = async (): Promise<void> => {
     setLoading(true)
     setError(null)
+    setWorkspace(null)
+    setCoachAccess(false)
 
     try {
-      const [associationResponse, cycleResponse] = await Promise.all([
+      const [associationResponse, cycleResponse, accessResponse] = await Promise.all([
         supabase.rpc('get_my_national_association_v1'),
         supabase.rpc('get_my_current_nations_cycle_v1'),
+        supabase.rpc('get_national_coach_access_v1'),
       ])
 
+      if (accessResponse.error) throw accessResponse.error
+      const allowed = (accessResponse.data as { allowed?: boolean } | null)?.allowed === true
+      setCoachAccess(allowed)
       if (associationResponse.error) throw associationResponse.error
       if (cycleResponse.error) throw cycleResponse.error
 
@@ -267,6 +274,8 @@ export default function NationalAssociationSquadPage(): JSX.Element {
 
       setAssociation(nextAssociation)
       setCycle(nextCycle)
+
+      if (!allowed) return
 
       const workspaceResponse = await supabase.rpc(
         'get_my_national_team_squad_workspace_v1',
@@ -506,7 +515,7 @@ export default function NationalAssociationSquadPage(): JSX.Element {
     )
   }
 
-  const isCoach = workspace?.allowed === true
+  const isCoach = coachAccess && workspace?.allowed !== false
 
   return (
     <div data-tutorial-target="national-coach-page" className="w-full space-y-6">
@@ -517,7 +526,7 @@ export default function NationalAssociationSquadPage(): JSX.Element {
         onRefresh={() => void load()}
       />
 
-      {error && !isCoach ? (
+      {error && !workspace ? (
         <section className='rounded border border-red-200 bg-red-50 p-5 text-sm text-red-700'>
           {error}
         </section>
