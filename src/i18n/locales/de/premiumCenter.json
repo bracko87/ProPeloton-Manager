@@ -511,6 +511,8 @@
     "net": "Saldo",
     "profile": "Profil",
     "noFatigue": "Derzeit keine Fahrer mit Ermüdungswarnung.",
-    "noTransfers": "Keine aktuellen Transfermeldungen."
+    "noTransfers": "Keine aktuellen Transfermeldungen.",
+    "showMore": "Mehr anzeigen",
+    "showLess": "Weniger anzeigen"
   }
 }
