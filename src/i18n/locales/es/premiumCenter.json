@@ -486,6 +486,33 @@
     "notActive": "Sin activar",
     "nationalCoach": "Seleccionador nacional",
     "member": "Miembro de la federación",
-    "noAssociation": "Sin federación"
+    "noAssociation": "Sin federación",
+    "lowEquipment": "Equipamiento por debajo del 50 % de estado",
+    "lowSupplies": "Escasez de suministros",
+    "repairs": "Reparaciones en curso",
+    "completedUpgrades": "Mejoras de instalaciones completadas",
+    "activeStaff": "Personal activo",
+    "expiringContracts": "Contratos próximos a vencer",
+    "unavailable": "Lesionados o no disponibles"
+  },
+  "briefing": {
+    "title": "Informe diario del equipo",
+    "recentRaces": "Carreras recientes del equipo",
+    "races": "Carreras",
+    "stages": "Etapas",
+    "points": "Puntos internacionales",
+    "wins": "Victorias",
+    "podiums": "Podios",
+    "jerseys": "Maillots",
+    "dismiss": "Descartar aviso",
+    "date": "Fecha",
+    "income": "Ingresos",
+    "expenses": "Gastos",
+    "net": "Saldo",
+    "profile": "Perfil",
+    "noFatigue": "Ningún corredor bajo vigilancia por fatiga.",
+    "noTransfers": "No hay alertas recientes de fichajes.",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos"
   }
 }

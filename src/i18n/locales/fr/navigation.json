@@ -40,7 +40,7 @@
     "finance": "Budget, recettes et coûts",
     "transfers": "Acheter, vendre et négocier",
     "statistics": "Performance et analyse",
-    "premiumCenter": "Planification, simulation et automatisation avancées",
+    "premiumCenter": "Activités et planification du club",
     "nationalAssociation": "Gestion de l'équipe nationale et de World Nations",
     "youthAcademy": "Programme Premium de développement U16",
     "hiddenRaces": "Parcours de réserve pour compétitions spéciales"
@@ -158,7 +158,7 @@
   "premiumFeature": {
     "unlock": "Déverrouiller avec Premium"
   },
-  "premiumCenter": "Centre Premium",
+  "premiumCenter": "Tableau de bord du manager",
   "nationalAssociation": "Association nationale",
   "youthAcademy": "Académie Jeunes",
   "hiddenRaces": "Courses cachées",

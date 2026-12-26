@@ -40,7 +40,7 @@
     "finance": "Budžet, prihodi i troškovi",
     "transfers": "Kupovina, prodaja i pregovori",
     "statistics": "Učinak i analitika",
-    "premiumCenter": "Napredno planiranje, simulacije i automatizacija",
+    "premiumCenter": "Aktivnosti i planiranje kluba",
     "nationalAssociation": "Upravljanje reprezentacijom i World Nations",
     "youthAcademy": "Premium U16 razvojni program",
     "hiddenRaces": "Rezervne rute za posebna natjecanja"
@@ -158,7 +158,7 @@
   "premiumFeature": {
     "unlock": "Otključaj uz Premium"
   },
-  "premiumCenter": "Premium centar",
+  "premiumCenter": "Upravljačka ploča",
   "nationalAssociation": "Nacionalni savez",
   "youthAcademy": "Omladinska akademija",
   "hiddenRaces": "Skrivene utrke",

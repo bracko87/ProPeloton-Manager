@@ -51,6 +51,12 @@ const GAME_LOGO_URL =
 
 const navItems: NavItem[] = [
   {
+    to: '/dashboard/premium-center',
+    labelKey: 'premiumCenter',
+    descriptionKey: 'descriptions.premiumCenter',
+    icon: Sparkles,
+  },
+  {
     to: '/dashboard/overview',
     labelKey: 'overview',
     descriptionKey: 'descriptions.overview',
@@ -135,12 +141,6 @@ const navItems: NavItem[] = [
     labelKey: 'youthAcademy',
     descriptionKey: 'descriptions.youthAcademy',
     icon: GraduationCap,
-  },
-  {
-    to: '/dashboard/premium-center',
-    labelKey: 'premiumCenter',
-    descriptionKey: 'descriptions.premiumCenter',
-    icon: Sparkles,
   },
 ]
 
@@ -281,7 +281,7 @@ export default function Sidebar({
             const active = isPathActive(location.pathname, item)
             const premiumLocked =
               (item.to === '/dashboard/youth-academy' && !permanentlyRegistered) ||
-              ((item.to === '/dashboard/premium-center' || item.to === '/dashboard/youth-academy') && isPremium !== true)
+              (item.to === '/dashboard/youth-academy' && isPremium !== true)
 
             if (premiumLocked) {
               return (

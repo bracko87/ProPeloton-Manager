@@ -595,92 +595,37 @@ function StatCard({
   )
 }
 
-function MiniSparkline({
-  values,
-}: {
-  values: number[]
-}): JSX.Element {
-  const width = 220
-  const height = 58
-  const safeValues = values.length > 1 ? values : [0, 0]
-  const min = Math.min(...safeValues)
-  const max = Math.max(...safeValues)
-  const range = max - min || 1
-  const points = safeValues
-    .map((value, index) => {
-      const x = (index / Math.max(1, safeValues.length - 1)) * width
-      const y = height - 6 - ((value - min) / range) * (height - 12)
-      return `${x},${y}`
-    })
-    .join(' ')
-
-  return (
-    <svg viewBox={`0 0 ${width} ${height}`} className="h-14 w-full overflow-visible" aria-hidden="true">
-      <line x1="0" y1={height - 6} x2={width} y2={height - 6} stroke="currentColor" className="text-slate-200" strokeWidth="1" />
-      <polyline
-        points={points}
-        fill="none"
-        stroke="currentColor"
-        className="text-yellow-500"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {safeValues.map((value, index) => {
-        const x = (index / Math.max(1, safeValues.length - 1)) * width
-        const y = height - 6 - ((value - min) / range) * (height - 12)
-        return <circle key={`${index}:${value}`} cx={x} cy={y} r="3" fill="currentColor" className="text-yellow-500" />
-      })}
-    </svg>
-  )
+function MiniSparkline({values}:{values:number[]}): JSX.Element {
+  const v=values.filter(Number.isFinite), w=240,h=76;
+  const min=Math.min(0,...v),max=Math.max(0,...v),range=max-min||1;
+  const y=(n:number)=>8+(max-n)/range*60;
+  const pts=v.map((n,i)=>[8+i*224/Math.max(1,v.length-1),y(n)]);
+  return <svg viewBox="0 0 240 76" className="h-20 w-full" aria-hidden="true">
+    {[8,28,48,68].map(n=><line key={n} x1="8" x2="232" y1={n} y2={n} stroke="#e2e8f0" strokeDasharray="3 4"/>)}
+    <line x1="8" x2="232" y1={y(0)} y2={y(0)} stroke="#94a3b8"/>
+    {pts.length>1 && <><polygon points={`8,${y(0)} ${pts.map(p=>p.join(',')).join(' ')} 232,${y(0)}`} fill="#eab308" opacity=".12"/><polyline points={pts.map(p=>p.join(',')).join(' ')} fill="none" stroke="#ca8a04" strokeWidth="2.5" strokeLinejoin="round"/></>}
+    {pts.map(([x,yy],i)=><circle key={i} cx={x} cy={yy} r="3" fill={v[i]<0?'#dc2626':'#059669'} stroke="white" strokeWidth="1.5"/>)}
+  </svg>
 }
-
-function MiniBars({
-  values,
-}: {
-  values: number[]
-}): JSX.Element {
-  const max = Math.max(1, ...values.map(value => Math.abs(Number(value) || 0)))
-
-  return (
-    <div className="flex h-14 items-end gap-2" aria-hidden="true">
-      {values.map((value, index) => {
-        const magnitude = Math.abs(Number(value) || 0)
-        const height = magnitude === 0 ? 8 : Math.max(12, Math.round((magnitude / max) * 54))
-
-        return (
-          <div
-            key={`${index}:${value}`}
-            className="min-w-0 flex-1 rounded-t-md bg-slate-300"
-            style={{ height: `${height}px` }}
-          />
-        )
-      })}
-    </div>
-  )
+function MiniBars({values}:{values:number[]}): JSX.Element {
+  const max=Math.max(1,...values.map(v=>Math.abs(v)||0));
+  return <div className="relative flex h-20 items-end gap-3 border-b border-slate-300 px-2 pb-1" aria-hidden="true">
+    <div className="absolute inset-x-0 top-1/3 border-t border-dashed border-slate-200"/><div className="absolute inset-x-0 top-2/3 border-t border-dashed border-slate-200"/>
+    {values.map((v,i)=><div key={i} className="relative flex h-full flex-1 flex-col items-center justify-end"><span className="mb-1 text-[10px] font-semibold tabular-nums text-slate-600">{v}</span><div className={'w-full max-w-12 rounded-t-sm '+(v<0?'bg-red-500':'bg-slate-600')} style={{height:Math.abs(v)/max*52}}/></div>)}
+  </div>
 }
-
-function SegmentedBar({
-  segments,
-}: {
-  segments: Array<{ value: number; className: string }>
-}): JSX.Element {
-  const total = Math.max(1, segments.reduce((sum, segment) => sum + Math.max(0, segment.value), 0))
-
-  return (
-    <div className="flex h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-      {segments.map((segment, index) => {
-        const width = (Math.max(0, segment.value) / total) * 100
-        return (
-          <div
-            key={index}
-            className={segment.className}
-            style={{ width: `${width}%` }}
-          />
-        )
-      })}
-    </div>
-  )
+function SegmentedBar({segments}:{segments:Array<{value:number;className:string}>}): JSX.Element {
+  const total=segments.reduce((sum,s)=>sum+Math.max(0,s.value),0);
+  return <div className="flex h-20 flex-col justify-center gap-2" aria-hidden="true">
+    <div className="flex h-4 overflow-hidden rounded-md bg-slate-200">{segments.map((s,i)=><div key={i} className={s.className} style={{width:total?Math.max(0,s.value)/total*100+'%':'0%'}}/>)}</div>
+    <div className="flex flex-wrap gap-3">{segments.map((s,i)=><span key={i} className="flex items-center gap-1 text-xs tabular-nums text-slate-600"><span className={'h-2 w-2 rounded-sm '+s.className}/>{s.value}</span>)}</div>
+  </div>
+}
+function BriefingRows({children}:{children:React.ReactNode}): JSX.Element {
+  const [expanded,setExpanded]=useState(false);
+  const rows=[children].flat(Infinity).filter(Boolean) as React.ReactNode[];
+  const {t}=useTranslation('premiumCenter');
+  return <>{expanded?rows:rows.slice(0,7)}{rows.length>7&&<button type="button" className="mt-2 text-xs font-semibold text-yellow-700 hover:underline" onClick={()=>setExpanded(v=>!v)}>{expanded?t('briefing.showLess'):t('briefing.showMore',{count:rows.length-7})}</button>}</>
 }
 
 function CommandSummaryCard({
@@ -717,17 +662,17 @@ function CommandSummaryCard({
     <button
       type="button"
       onClick={onClick}
-      className={`group flex min-h-[245px] w-full flex-col rounded-2xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${toneClass}`}
+      className={`group flex w-full flex-col rounded-xl border bg-white p-3 text-left shadow-sm transition hover:border-yellow-400 hover:shadow-md ${toneClass}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="text-sm font-medium text-slate-700">{title}</div>
         <ChevronRight size={17} className="shrink-0 text-slate-400 transition group-hover:translate-x-0.5" />
       </div>
 
-      <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">{metric}</div>
-      <p className="mt-2 min-h-[44px] text-sm leading-5 text-slate-600">{body}</p>
+      <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">{metric}</div>
+      <p className="mt-1 text-xs leading-4 text-slate-600">{body}</p>
 
-      <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50/80 p-3">
+      <div className="mt-3 rounded-lg border border-slate-100 bg-slate-50 p-3">
         {visual}
         <div className="mt-2 flex items-center justify-between gap-3 text-[11px] text-slate-500">
           <span className="min-w-0 truncate">{detailLeft}</span>
@@ -735,7 +680,7 @@ function CommandSummaryCard({
         </div>
       </div>
 
-      <div className="mt-auto pt-4 text-xs font-medium text-yellow-700">
+      <div className="mt-auto pt-3 text-xs font-semibold text-yellow-700">
         {actionLabel}
       </div>
     </button>
@@ -753,22 +698,22 @@ function CommandWorkspaceDetail({
   children?: React.ReactNode
 }): JSX.Element {
   return (
-    <div className="space-y-5">
-      <Card className="p-5">
+    <div className="space-y-3">
+      <Card className="p-3">
         <h2 className="text-lg font-semibold text-slate-950">{title}</h2>
         <p className="mt-1 text-sm leading-6 text-slate-500">{description}</p>
       </Card>
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
         {metrics.map(item => (
-          <Card key={item.label} className="p-5">
+          <Card key={item.label} className="p-3">
             <div className="text-sm font-medium text-slate-600">{item.label}</div>
-            <div className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">{item.value}</div>
+            <div className="mt-1 text-xl font-semibold tracking-tight text-slate-950">{item.value}</div>
             {item.note ? <div className="mt-2 text-xs text-slate-500">{item.note}</div> : null}
           </Card>
         ))}
       </div>
       {children}
-      <Card className="p-5">
+      <Card className="p-3">
         <div className="mb-3 text-sm font-semibold text-slate-900">Open management pages</div>
         <div className="flex flex-wrap gap-3">
           {links.map(link => (
@@ -871,6 +816,7 @@ function PremiumPreview(): JSX.Element {
 
 export default function PremiumCommandCenter(): JSX.Element {
   const { t } = useTranslation('premiumCenter')
+  const { t: navT } = useTranslation('navigation')
   const location = useLocation()
   const navigate = useNavigate()
 
@@ -1529,6 +1475,83 @@ export default function PremiumCommandCenter(): JSX.Element {
     [clubId],
   )
 
+  const [dailySeasonStats, setDailySeasonStats] = useState<Record<string, unknown> | null>(null)
+  const briefingSeasonYear = workspace?.game_now ? new Date(workspace.game_now).getUTCFullYear() : null
+  useEffect(() => {
+    let active = true
+    setDailySeasonStats(null)
+    if (!isPremium || !clubId || !briefingSeasonYear) return
+    void (async () => {
+      try {
+        const { data, error } = await supabase.rpc('get_overview_season_snapshot_v1', {
+          p_club_id: clubId,
+          p_season_year: briefingSeasonYear,
+        })
+        if (active && !error && data && typeof data === 'object' && !Array.isArray(data)) setDailySeasonStats(data as Record<string, unknown>)
+      } catch {
+        // Keep unavailable statistics distinct from zero results.
+      }
+    })()
+    return () => { active = false }
+  }, [isPremium, clubId, briefingSeasonYear])
+
+  const [recentTeamRaces, setRecentTeamRaces] = useState<Array<{id:string; name:string; end_date:string; start_date:string; country_code:string|null; category:string|null; stage_count:number; is_stage_race:boolean}> | null>(null)
+  useEffect(() => {
+    let active = true
+    setRecentTeamRaces(null)
+    if (!isPremium || !clubId || !workspace?.game_now) return
+    const gameDay = workspace.game_now.slice(0,10)
+    void (async () => {
+      try {
+        const {data: entries,error: entryError} = await supabase.from('race_team_entries').select('race_id').eq('club_id',clubId).eq('status','accepted')
+        if (entryError) return
+        const ids = Array.from(new Set((entries ?? []).map(row => row.race_id)))
+        if (!ids.length) { if(active) setRecentTeamRaces([]); return }
+        const {data: races,error: raceError} = await supabase.from('races').select('id,name,end_date,start_date,country_code,category,stage_count,is_stage_race').in('id',ids).lte('end_date',gameDay).order('end_date',{ascending:false}).limit(15)
+        if (raceError) return
+        const raceIds = (races ?? []).map(row => row.id)
+        if (!raceIds.length) { if(active) setRecentTeamRaces([]); return }
+        const {data: results,error: resultError} = await supabase.from('race_stage_results').select('race_id').eq('team_id',clubId).in('race_id',raceIds)
+        if (resultError) return
+        const verified = new Set((results ?? []).map(row => row.race_id))
+        if (active) setRecentTeamRaces((races ?? []).filter(row => verified.has(row.id)).slice(0,5))
+      } catch { /* Do not display unverified results. */ }
+    })()
+    return () => { active = false }
+  }, [isPremium,clubId,workspace?.game_now])
+
+  const [dismissedIssues,setDismissedIssues] = useState<string[]>([])
+  useEffect(() => {
+    try { setDismissedIssues(JSON.parse(localStorage.getItem('ppm-briefing-dismissed:'+clubId) || '[]')) } catch { setDismissedIssues([]) }
+  },[clubId])
+  const visibleIssues = (workspace?.attention_queue ?? []).filter(issue => !dismissedIssues.includes(issue.issue_id))
+  function dismissIssue(id:string) {
+    const next = Array.from(new Set([...dismissedIssues,id]))
+    setDismissedIssues(next)
+    try { localStorage.setItem('ppm-briefing-dismissed:'+clubId,JSON.stringify(next)) } catch {}
+  }
+  const briefingLink = (route:string,label:string) => <Link to={route} className="mt-3 block border-t border-slate-100 pt-2 text-xs font-medium text-slate-600 hover:underline">{label} →</Link>
+  const briefingFlag = (country?:string|null) => { const url=getFlagImageUrl(country); return url ? <img src={url} alt={country ?? ''} className="inline-block h-3 w-5 object-cover mr-1 align-middle"/> : null }
+
+  const [briefingRiders,setBriefingRiders] = useState<Record<string,{display_name:string;country_code:string|null;role:string;age:number|null;club_id:string|null}>>({})
+  const briefingRiderIds = (workspace?.scouting_command.recent_reports ?? []).slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)).map(row=>row.rider_id).filter(Boolean).join(',')
+  const briefingGameDate = workspace?.game_now?.slice(0,10)
+  useEffect(() => {
+    let active = true
+    setBriefingRiders({})
+    if (!isPremium || !clubId || !briefingRiderIds || !briefingGameDate) return
+    void (async () => {
+      const {data,error} = await supabase.from('rider_statistics_page_international_v1').select('*').eq('season_year',Number(briefingGameDate.slice(0,4))).in('rider_id',briefingRiderIds.split(','))
+      if (!active || error) return
+      setBriefingRiders(Object.fromEntries((data ?? []).map(row=>{
+        const birth = String(row.birth_date ?? row.dob ?? row.date_of_birth ?? '').slice(0,10)
+        const age = /^\d{4}-\d{2}-\d{2}$/.test(birth) ? Number(briefingGameDate.slice(0,4))-Number(birth.slice(0,4))-(briefingGameDate.slice(5)<birth.slice(5)?1:0) : null
+        return [row.rider_id,{display_name:[row.first_name,row.last_name].filter(Boolean).join(' ') || row.display_name || row.name || '',country_code:row.country_code ?? row.nationality_code ?? null,role:row.role ?? '',age,club_id:row.club_id ?? null}]
+      })))
+    })().catch(console.warn)
+    return () => {active=false}
+  },[isPremium,clubId,briefingRiderIds,briefingGameDate])
+
   if (premiumLoading) {
     return (
       <div className="mx-auto max-w-[1700px] p-6">
@@ -1538,11 +1561,11 @@ export default function PremiumCommandCenter(): JSX.Element {
   }
 
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-3">
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-slate-900">{t('title')}</h1>
+            <h1 className="text-xl font-semibold text-slate-900">{navT('premiumCenter')}</h1>
             <span className="rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-600">
               Premium
             </span>
@@ -1579,58 +1602,6 @@ export default function PremiumCommandCenter(): JSX.Element {
             </Card>
           ) : null}
 
-          <div className="flex w-full min-w-0 items-center gap-2">
-            <button
-              type="button"
-              aria-label={t('tabs.scrollLeft', { defaultValue: 'Scroll tabs left' })}
-              title={t('tabs.scrollLeft', { defaultValue: 'Scroll tabs left' })}
-              onClick={() => scrollTabs(-1)}
-              disabled={!tabScroll.left}
-              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-default disabled:opacity-30"
-            >
-              <ChevronLeft size={18} aria-hidden="true" />
-            </button>
-            <nav
-              ref={tabScrollRef}
-              onScroll={updateTabScroll}
-              aria-label={t('title')}
-              className="min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-width:thin]"
-            >
-              <div className="flex w-max min-w-full flex-nowrap items-center gap-1 rounded-lg border border-gray-100 bg-white p-1 shadow-sm">
-                {TABS.map(item => {
-                  const active = tab === item.key
-
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      aria-current={active ? 'page' : undefined}
-                      onClick={() => changeTab(item.key)}
-                      className={[
-                        'shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-600',
-                        active
-                          ? 'bg-yellow-400 text-black'
-                          : 'text-gray-600 hover:bg-gray-100 hover:text-slate-900',
-                      ].join(' ')}
-                    >
-                      {t(`tabs.${item.key}`)}
-                    </button>
-                  )
-                })}
-              </div>
-            </nav>
-            <button
-              type="button"
-              aria-label={t('tabs.scrollRight', { defaultValue: 'Scroll tabs right' })}
-              title={t('tabs.scrollRight', { defaultValue: 'Scroll tabs right' })}
-              onClick={() => scrollTabs(1)}
-              disabled={!tabScroll.right}
-              className="flex h-10 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 disabled:cursor-default disabled:opacity-30"
-            >
-              <ChevronRight size={18} aria-hidden="true" />
-            </button>
-          </div>
-
           {loading && !workspace ? (
             <div className="grid gap-4 md:grid-cols-3">
               {[1, 2, 3].map(key => (
@@ -1640,11 +1611,11 @@ export default function PremiumCommandCenter(): JSX.Element {
           ) : null}
 
           {workspace && tab === 'summary' ? (
-            <div className="space-y-5">
-              <Card className="p-5">
+            <div className="space-y-3">
+              <Card className="p-3">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-semibold text-slate-950">{t('summary.title')}</h2>
+                    <h2 className="text-lg font-semibold text-slate-950">{workspace.club?.name || navT('premiumCenter')} · {t('briefing.title', {defaultValue:'Daily team briefing'})}</h2>
                     <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-500">
                       {t('commandOverview.description')}
                     </p>
@@ -1661,7 +1632,7 @@ export default function PremiumCommandCenter(): JSX.Element {
               </Card>
 
 
-              <Card className="p-5">
+              <Card className="p-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="flex items-center gap-2 font-semibold text-slate-950">
@@ -1673,14 +1644,17 @@ export default function PremiumCommandCenter(): JSX.Element {
                     </p>
                   </div>
                   <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-                    {workspace.attention_queue.length} {t('newWorkspaces.items', { defaultValue: 'items' })}
+                    {visibleIssues.length} {t('newWorkspaces.items', { defaultValue: 'items' })}
                   </span>
                 </div>
-                {workspace.attention_queue.length ? (
-                  <div className="mt-4 grid gap-2 lg:grid-cols-2 xl:grid-cols-3">
-                    {workspace.attention_queue.map(issue => (
-                      <Link key={issue.issue_id} to={issue.route}
-                        className={'flex items-start justify-between gap-3 rounded-xl border p-3 no-underline hover:bg-white hover:no-underline ' +
+                {visibleIssues.length ? (
+                  <div className="mt-3 flex flex-col divide-y divide-slate-100">
+                    {visibleIssues.slice().sort((a, b) => {
+                      const priority = (severity: string) => severity === 'danger' ? 0 : severity === 'warning' ? 1 : 2
+                      return priority(a.severity) - priority(b.severity)
+                    }).map(issue => (
+                      <div key={issue.issue_id} className="flex items-center gap-1"><Link to={issue.route}
+                        className={'flex flex-1 items-center justify-between gap-3 px-3 py-2 no-underline hover:bg-white hover:no-underline ' +
                           (issue.severity === 'danger' ? 'border-red-200 bg-red-50 text-red-900' :
                            issue.severity === 'warning' ? 'border-amber-200 bg-amber-50 text-amber-950' :
                            'border-slate-200 bg-slate-50 text-slate-900')}>
@@ -1689,7 +1663,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                           <div className="mt-1 text-xs opacity-75">{issue.description}</div>
                         </div>
                         <ChevronRight size={15} className="mt-0.5 shrink-0"/>
-                      </Link>
+                      </Link><button type="button" aria-label={t("briefing.dismiss",{defaultValue:"Dismiss warning"})} title={t("briefing.dismiss",{defaultValue:"Dismiss warning"})} onClick={() => dismissIssue(issue.issue_id)} className="px-3 py-2 text-slate-500 hover:text-red-700">×</button></div>
                     ))}
                   </div>
                 ) : (
@@ -1699,7 +1673,134 @@ export default function PremiumCommandCenter(): JSX.Element {
                 )}
               </Card>
 
-              <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {recentTeamRaces && recentTeamRaces.length > 0 ? (
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('briefing.recentRaces', {defaultValue:'Recent team races'})}</h3>
+                  {recentTeamRaces.map(race => <Link key={race.id} to={'/dashboard/races/'+race.id} className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50"><span className="flex items-center gap-3"><span>{formatGameDateShort(race.start_date)}</span><span>{briefingFlag(race.country_code)}{race.name}</span><span>{humanize(race.category)}</span><span>{race.stage_count} {t("briefing.stages")} · {humanize(race.is_stage_race ? "stage_race" : "one_day")}</span></span><span>{formatGameDateShort(race.end_date)} <ChevronRight size={12} className="inline"/></span></Link>)}
+                </Card>
+              ) : null}
+              {dailySeasonStats ? (
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('statistics')} · {t('tabs.season')}</h3>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
+                    {[
+                      [t('briefing.races',{defaultValue:'Races'}), dailySeasonStats.races],
+                      [t('briefing.stages',{defaultValue:'Stages'}), dailySeasonStats.stages],
+                      [t('briefing.points',{defaultValue:'International points'}), dailySeasonStats.internationalPoints ?? dailySeasonStats.international_points],
+                      [t('briefing.wins',{defaultValue:'Wins'}), dailySeasonStats.wins],
+                      [t('briefing.podiums',{defaultValue:'Podiums'}), dailySeasonStats.podiums],
+                      ['Top 10', dailySeasonStats.top10s ?? dailySeasonStats.top10],
+                      [t('briefing.jerseys',{defaultValue:'Jerseys'}), dailySeasonStats.jerseys],
+                    ].map(([label,value]) => (
+                      <div key={String(label)} className="rounded-md bg-slate-50 px-2 py-1.5">
+                        <div className="text-xs text-slate-500">{String(label)}</div>
+                        <div className="text-lg font-semibold tabular-nums">{value == null ? '—' : formatNumber(Number(value))}</div>
+                      </div>
+                    ))}
+                  </div>
+                </Card>
+              ) : null}
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+                {[
+                  [t('finance.currentBalance'), formatCurrency(workspace.finance.balance)],
+                  [t('summary.weeklyNet'), formatCurrency(workspace.finance.weekly_net)],
+                  [t('summary.upcomingRaces'), workspace.summary.upcoming_races_60d],
+                  [t('strategy.attentionNeeded'), visibleIssues.length],
+                ].map(([label,value]) => (
+                  <div key={label} className="rounded-lg border border-slate-200 bg-white px-3 py-2">
+                    <div className="text-xs text-slate-500">{label}</div>
+                    <div className={'mt-1 text-lg font-semibold tabular-nums '+(label===t('summary.weeklyNet')?(workspace.finance.weekly_net<0?'text-red-700':workspace.finance.weekly_net>0?'text-emerald-700':'text-slate-900'):'text-slate-900')}>{value}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('racePreparation')}</h3>
+                  <BriefingRows>{workspace.season_planner.slice().sort((a,b) => a.start_date.localeCompare(b.start_date)).map(race => (
+                    <Link key={race.race_preparation_id} to="/dashboard/race-preparation" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700 hover:bg-slate-50">
+                      <span>{briefingFlag(race.country_code)}{race.race_name} · {humanize(race.category)}<span className="block text-slate-500">{formatGameDateShort(race.start_date)}</span></span>
+                      <span className="text-right">{humanize(race.planning_state)}<span className="block">{race.saved_stage_plans}/{race.total_stages}</span></span>
+                    </Link>
+                  ))}</BriefingRows>
+                {briefingLink('/dashboard/race-preparation',navT('racePreparation'))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('equipment')} / {navT('infrastructure')}</h3>
+                  <BriefingRows>{[
+                    [t('newWorkspaces.lowEquipment', {defaultValue:'Equipment below 50% condition'}), workspace.infrastructure_command.equipment_under_50_condition],
+                    [t('newWorkspaces.lowSupplies', {defaultValue:'Supply shortages'}), workspace.infrastructure_command.supply_shortages],
+                    [t('newWorkspaces.repairs', {defaultValue:'Repairs in progress'}), workspace.infrastructure_command.repair_jobs_in_progress],
+                    [t('newWorkspaces.completedUpgrades', {defaultValue:'Completed facility upgrades'}), workspace.infrastructure_command.facility_upgrades_completed],
+                  ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
+                  {workspace.infrastructure_command.upcoming_projects.map((job,i) => <div key={i} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{humanize(job.target_key)}</span><span>{formatGameDateShort(job.complete_game_date)}</span></div>)}</BriefingRows>
+                {briefingLink('/dashboard/equipment',navT('equipment'))}{briefingLink('/dashboard/infrastructure',navT('infrastructure'))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{navT('staff')} / {navT('squad')}</h3>
+                  <BriefingRows>{[
+                    [t('newWorkspaces.activeStaff', {defaultValue:'Active staff'}), workspace.staff_command.active_staff],
+                    [t('newWorkspaces.expiringContracts', {defaultValue:'Expiring contracts'}), workspace.staff_command.expiring_contracts],
+                    [t('development.fatigueWatch'), workspace.staff_command.fatigue_watch],
+                    [t('newWorkspaces.unavailable', {defaultValue:'Injured or unavailable'}), workspace.staff_command.injured_or_unavailable],
+                  ].map(([label,value]) => <div key={label} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{label}</span><strong>{value}</strong></div>)}
+                  {workspace.staff_command.upcoming_contracts.map(staff => <div key={staff.id} className="flex justify-between gap-2 border-t border-slate-100 py-2 text-xs"><span>{staff.staff_name}</span><span>{formatGameDateShort(staff.contract_expires_at)}</span></div>)}</BriefingRows>
+                {briefingLink('/dashboard/staff',navT('staff'))}{briefingLink('/dashboard/squad',navT('squad'))}
+                </Card>
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.sponsors')}</h3>
+                  <BriefingRows>{workspace.sponsor_intelligence.slice().sort((a,b) => Number(a.progress_pct)-Number(b.progress_pct)).map(objective => (
+                    <div key={objective.objective_id} className="border-t border-slate-100 py-2">
+                      <div className="flex justify-between gap-2 text-xs"><span>{briefingFlag(objective.target_race_country)}{objective.sponsor_name} · {objective.objective_title} {objective.target_race_category ? " · "+humanize(objective.target_race_category):""}</span><strong>{formatNumber(objective.progress_pct)}%</strong></div>
+                      <div className="mt-1 h-1 rounded bg-slate-100"><div className="h-full rounded bg-yellow-400" style={{width: Math.max(0,Math.min(100,Number(objective.progress_pct)||0))+'%'}} /></div>
+                    </div>
+                  ))}
+                </BriefingRows>{briefingLink('/dashboard/premium-center?tab=sponsors',t('tabs.sponsors'))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.finance')}</h3>
+                  <div className="grid grid-cols-4 gap-1 text-xs text-slate-500"><span>{t('briefing.date',{defaultValue:'Date'})}</span><span className="text-right">{t('briefing.income',{defaultValue:'Income'})}</span><span className="text-right">{t('briefing.expenses',{defaultValue:'Expenses'})}</span><span className="text-right">{t('briefing.net',{defaultValue:'Net'})}</span></div>
+                  <BriefingRows>{workspace.finance.cashflow.slice().sort((a,b) => b.bucket_date.localeCompare(a.bucket_date)).map(bucket => (
+                    <div key={bucket.bucket_date} className="grid grid-cols-4 gap-1 border-t border-slate-100 py-2 text-xs">
+                      <span>{formatGameDateShort(bucket.bucket_date)}</span><span className="text-right tabular-nums">{formatCurrency(bucket.income)}</span><span className="text-right tabular-nums">{formatCurrency(bucket.expenses)}</span><strong className={"text-right "+(bucket.net<0?"text-red-700":"text-emerald-700")}>{formatCurrency(bucket.net)}</strong>
+                    </div>
+                  ))}
+                </BriefingRows>{briefingLink('/dashboard/finance',navT('finance'))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
+                  <BriefingRows>{workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).map(report => (
+                    <div key={report.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-t border-slate-100 py-2 text-xs"><span>{briefingFlag(briefingRiders[report.rider_id]?.country_code)}{briefingRiders[report.rider_id]?.display_name || report.rider_name}</span><span>{briefingRiders[report.rider_id]?.age ?? '—'} · {humanize(briefingRiders[report.rider_id]?.role)}</span><Link className="text-slate-600 hover:underline" to={(briefingRiders[report.rider_id]?.club_id===clubId?'/dashboard/my-riders/':'/dashboard/external-riders/')+encodeURIComponent(report.rider_id)}>{t('briefing.profile',{defaultValue:'Profile'})} →</Link></div>
+                  ))}
+                </BriefingRows>{briefingLink('/dashboard/scouting',navT('scouting'))}
+                </Card>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2">
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('development.fatigueWatch')}</h3>
+                  {!workspace.staff_command.recovery_watch.length && <p className="text-xs text-slate-500">✓ {t('briefing.noFatigue',{defaultValue:'No riders currently on fatigue watch.'})}</p>}
+                  <BriefingRows>{workspace.staff_command.recovery_watch.slice().sort((a,b) => b.fatigue-a.fatigue).map(rider => (
+                    <Link key={rider.rider_id} to="/dashboard/squad" className="flex items-center justify-between gap-2 border-t border-slate-100 py-2 text-xs text-slate-700">
+                      <span>{rider.rider_name}</span><span>{humanize(rider.availability_status)}</span><strong className="tabular-nums">{formatNumber(rider.fatigue)}</strong>
+                    </Link>
+                  ))}
+                </BriefingRows>{briefingLink('/dashboard/squad',navT('squad'))}
+                </Card>
+                <Card className="p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{t('tabs.transfers')}</h3>
+                  {!workspace.transfer_command.alerts.length && <p className="text-xs text-slate-500">✓ {t('briefing.noTransfers',{defaultValue:'No recent transfer alerts.'})}</p>}
+                  <BriefingRows>{workspace.transfer_command.alerts.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).map(alert => (
+                    <Link key={alert.id} to="/dashboard/transfers" className="block border-t border-slate-100 py-2 text-xs text-slate-700">
+                      <span className={alert.is_read?'font-normal':'font-semibold'}>{alert.target_name}</span>
+                      <span className="block text-slate-500">{getTransferAlertMessage(alert,t)}</span>
+                    </Link>
+                  ))}
+                </BriefingRows>{briefingLink('/dashboard/transfers',navT('transfers'))}
+                </Card>
+              </div>
+              <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
                 <CommandSummaryCard
                   title={t('tabs.strategy')}
                   metric={t('commandOverview.racesValue', {
