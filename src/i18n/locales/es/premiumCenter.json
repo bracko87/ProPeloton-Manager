@@ -511,6 +511,8 @@
     "net": "Saldo",
     "profile": "Perfil",
     "noFatigue": "Ningún corredor bajo vigilancia por fatiga.",
-    "noTransfers": "No hay alertas recientes de fichajes."
+    "noTransfers": "No hay alertas recientes de fichajes.",
+    "showMore": "Mostrar más",
+    "showLess": "Mostrar menos"
   }
 }
