@@ -511,6 +511,8 @@
     "net": "Net",
     "profile": "Profile",
     "noFatigue": "No riders currently on fatigue watch.",
-    "noTransfers": "No recent transfer alerts."
+    "noTransfers": "No recent transfer alerts.",
+    "showMore": "Show more",
+    "showLess": "Show less"
   }
 }
