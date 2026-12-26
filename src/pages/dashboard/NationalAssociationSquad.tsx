@@ -265,6 +265,9 @@ export default function NationalAssociationSquadPage(): JSX.Element {
           ? nextCycle.cycle_key
           : 'season_main')
 
+      setAssociation(nextAssociation)
+      setCycle(nextCycle)
+
       const workspaceResponse = await supabase.rpc(
         'get_my_national_team_squad_workspace_v1',
         { p_cycle_key: resolvedCycle },
@@ -273,8 +276,6 @@ export default function NationalAssociationSquadPage(): JSX.Element {
 
       const nextWorkspace = (workspaceResponse.data ?? null) as Workspace | null
 
-      setAssociation(nextAssociation)
-      setCycle(nextCycle)
       setWorkspace(nextWorkspace)
       setSelectedIds(nextWorkspace?.selection?.selected_rider_ids ?? [])
     } catch (caught: any) {
@@ -516,7 +517,11 @@ export default function NationalAssociationSquadPage(): JSX.Element {
         onRefresh={() => void load()}
       />
 
-      {!isCoach ? (
+      {error && !isCoach ? (
+        <section className='rounded border border-red-200 bg-red-50 p-5 text-sm text-red-700'>
+          {error}
+        </section>
+      ) : !isCoach ? (
         <section className="rounded border border-amber-200 bg-amber-50 p-5 shadow-sm">
           <h3 className="font-semibold text-amber-950">
             {t('association.squad.coachOnlyTitle')}

@@ -341,10 +341,16 @@ export default function NationalAssociationPage(): JSX.Element {
         await Promise.all([
           supabase.rpc('get_my_national_association_v1'),
           supabase.rpc('get_my_national_association_overview_v2'),
-          supabase.rpc('get_national_coach_dashboard_v1'),
+          supabase.rpc('get_national_coach_access_v1'),
           supabase.rpc('get_my_national_team_callups_v1'),
           supabase.rpc('get_my_current_nations_cycle_v1'),
         ])
+
+      if (!associationResponse.error) setAssociation((associationResponse.data ?? null) as AssociationData | null)
+      if (!overviewResponse.error) setOverview((overviewResponse.data ?? null) as OverviewData | null)
+      if (!dashboardResponse.error) setDashboard((dashboardResponse.data ?? null) as CoachDashboard | null)
+      if (!myCallupsResponse.error) setMyCallups((myCallupsResponse.data ?? []) as Callup[])
+      if (!cycleResponse.error) setNationsCycle((cycleResponse.data ?? null) as NationsCycle | null)
 
       if (associationResponse.error) throw associationResponse.error
       if (overviewResponse.error) throw overviewResponse.error

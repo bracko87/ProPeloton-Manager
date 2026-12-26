@@ -62,7 +62,7 @@ export default function NationalAssociationHistoryPage(): JSX.Element {
       const [associationResponse, historyResponse, coachResponse] = await Promise.all([
         supabase.rpc('get_my_national_association_v1'),
         supabase.rpc('get_my_national_association_history_v1', { p_limit: 250 }),
-        supabase.rpc('get_national_coach_dashboard_v1'),
+        supabase.rpc('get_national_coach_access_v1'),
       ])
 
       if (associationResponse.error) throw associationResponse.error

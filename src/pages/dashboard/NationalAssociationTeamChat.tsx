@@ -109,7 +109,7 @@ export default function NationalAssociationTeamChatPage(): JSX.Element {
         supabase.rpc('get_my_national_association_v1'),
         supabase.rpc('get_my_national_association_chat_v1', { p_limit: 150 }),
         supabase.rpc('get_my_national_association_chat_presence_v1'),
-        supabase.rpc('get_national_coach_dashboard_v1'),
+        supabase.rpc('get_national_coach_access_v1'),
       ])
 
       if (associationResponse.error) throw associationResponse.error
