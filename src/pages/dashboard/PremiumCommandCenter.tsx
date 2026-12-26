@@ -1588,20 +1588,24 @@ export default function PremiumCommandCenter(): JSX.Element {
   const briefingLink = (route:string,label:string) => <Link to={route} className="mt-3 block border-t border-slate-100 pt-2 text-xs font-medium text-slate-600 hover:underline">{label} →</Link>
   const briefingFlag = (country?:string|null) => { const url=getFlagImageUrl(country); return url ? <img src={url} alt={country ?? ''} className="inline-block h-3 w-5 object-cover mr-1 align-middle"/> : null }
 
-  const [briefingRiders,setBriefingRiders] = useState<Record<string,{first_name:string|null;last_name:string|null;display_name:string|null;country_code:string|null;role:string|null}>>({})
-  const briefingRiderIds = (workspace?.scouting_command.recent_reports ?? []).slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,5).map(row=>row.rider_id).join(',')
+  const [briefingRiders,setBriefingRiders] = useState<Record<string,{display_name:string;country_code:string|null;role:string;age:number|null;club_id:string|null}>>({})
+  const briefingRiderIds = (workspace?.scouting_command.recent_reports ?? []).slice().sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,5).map(row=>row.rider_id).filter(Boolean).join(',')
+  const briefingGameDate = workspace?.game_now?.slice(0,10)
   useEffect(() => {
     let active = true
     setBriefingRiders({})
-    if (!isPremium || !clubId || !briefingRiderIds) return
+    if (!isPremium || !clubId || !briefingRiderIds || !briefingGameDate) return
     void (async () => {
-      try {
-        const {data,error} = await supabase.from('riders').select('id,first_name,last_name,display_name,country_code,role').in('id',briefingRiderIds.split(','))
-        if (active && !error) setBriefingRiders(Object.fromEntries((data ?? []).map(row=>[row.id,row])))
-      } catch {}
-    })()
+      const {data,error} = await supabase.from('rider_statistics_page_international_v1').select('*').eq('season_year',Number(briefingGameDate.slice(0,4))).in('rider_id',briefingRiderIds.split(','))
+      if (!active || error) return
+      setBriefingRiders(Object.fromEntries((data ?? []).map(row=>{
+        const birth = String(row.birth_date ?? row.dob ?? row.date_of_birth ?? '').slice(0,10)
+        const age = /^\d{4}-\d{2}-\d{2}$/.test(birth) ? Number(briefingGameDate.slice(0,4))-Number(birth.slice(0,4))-(briefingGameDate.slice(5)<birth.slice(5)?1:0) : null
+        return [row.rider_id,{display_name:[row.first_name,row.last_name].filter(Boolean).join(' ') || row.display_name || row.name || '',country_code:row.country_code ?? row.nationality_code ?? null,role:row.role ?? '',age,club_id:row.club_id ?? null}]
+      })))
+    })().catch(console.warn)
     return () => {active=false}
-  },[isPremium,clubId,briefingRiderIds])
+  },[isPremium,clubId,briefingRiderIds,briefingGameDate])
 
   if (premiumLoading) {
     return (
@@ -1823,7 +1827,7 @@ export default function PremiumCommandCenter(): JSX.Element {
                 <Card className="p-3">
                   <h3 className="mb-2 text-sm font-semibold">{t('tabs.scouting')}</h3>
                   {workspace.scouting_command.recent_reports.slice().sort((a,b) => b.created_at.localeCompare(a.created_at)).slice(0,5).map(report => (
-                    <div key={report.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-t border-slate-100 py-2 text-xs"><span>{briefingFlag(briefingRiders[report.rider_id]?.country_code)}{[briefingRiders[report.rider_id]?.first_name,briefingRiders[report.rider_id]?.last_name].filter(Boolean).join(' ') || briefingRiders[report.rider_id]?.display_name || report.rider_name}</span><span>{humanize(briefingRiders[report.rider_id]?.role)}</span><Link className="text-slate-600 hover:underline" to={'/dashboard/riders/'+encodeURIComponent(report.rider_id)}>{t('briefing.profile',{defaultValue:'Profile'})} →</Link></div>
+                    <div key={report.id} className="grid grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 border-t border-slate-100 py-2 text-xs"><span>{briefingFlag(briefingRiders[report.rider_id]?.country_code)}{briefingRiders[report.rider_id]?.display_name || report.rider_name}</span><span>{briefingRiders[report.rider_id]?.age ?? '—'} · {humanize(briefingRiders[report.rider_id]?.role)}</span><Link className="text-slate-600 hover:underline" to={(briefingRiders[report.rider_id]?.club_id===clubId?'/dashboard/my-riders/':'/dashboard/external-riders/')+encodeURIComponent(report.rider_id)}>{t('briefing.profile',{defaultValue:'Profile'})} →</Link></div>
                   ))}
                 {briefingLink('/dashboard/scouting',navT('scouting'))}
                 </Card>
