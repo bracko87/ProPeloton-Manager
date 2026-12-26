@@ -511,6 +511,8 @@
     "net": "Saldo",
     "profile": "Profil",
     "noFatigue": "Nema vozača pod nadzorom zbog umora.",
-    "noTransfers": "Nema nedavnih upozorenja o transferima."
+    "noTransfers": "Nema nedavnih upozorenja o transferima.",
+    "showMore": "Prikaži više",
+    "showLess": "Prikaži manje"
   }
 }
