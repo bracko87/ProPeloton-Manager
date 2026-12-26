@@ -511,6 +511,8 @@
     "net": "Solde",
     "profile": "Profil",
     "noFatigue": "Aucun coureur sous surveillance de fatigue.",
-    "noTransfers": "Aucune alerte de transfert récente."
+    "noTransfers": "Aucune alerte de transfert récente.",
+    "showMore": "Afficher plus",
+    "showLess": "Afficher moins"
   }
 }
