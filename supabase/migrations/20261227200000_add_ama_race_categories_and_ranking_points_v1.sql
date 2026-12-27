@@ -24,7 +24,7 @@ values
   ('1.AMA', 'AMA – Amateur', 'one_day',
    14, 8, 18, 4, 6, 90, 3, 20000, 50000, true),
   ('2.AMA', 'AMA – Amateur', 'stage_race',
-   12, 8, 16, 4, 6, 90, 3, 20000, 50000, true)
+   14, 8, 18, 4, 6, 90, 3, 20000, 50000, true)
 on conflict (race_class_code) do nothing;
 
 -- One-day AMA: 5 / 3 / 2 / 1 / 1 for places 1–5.
