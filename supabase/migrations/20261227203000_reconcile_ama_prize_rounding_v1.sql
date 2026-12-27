@@ -15,6 +15,7 @@ declare
   v_inserted integer := 0;
   v_rows integer := 0;
   v_total_awarded bigint := 0;
+  v_award_count integer := 0;
   v_balance_delta bigint := 0;
   v_balance_award_id uuid;
 begin
@@ -130,7 +131,8 @@ begin
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot,
-      metadata = excluded.metadata;
+      metadata = excluded.metadata
+      where public.race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -185,7 +187,8 @@ begin
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot,
-      metadata = excluded.metadata;
+      metadata = excluded.metadata
+      where public.race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -230,7 +233,8 @@ begin
     on conflict on constraint race_prize_awards_unique_source do update set
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
-      team_name_snapshot = excluded.team_name_snapshot;
+      team_name_snapshot = excluded.team_name_snapshot
+      where public.race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -281,7 +285,8 @@ begin
     on conflict on constraint race_prize_awards_unique_source do update set
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
-      team_name_snapshot = excluded.team_name_snapshot;
+      team_name_snapshot = excluded.team_name_snapshot
+      where public.race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -323,7 +328,8 @@ begin
     on conflict on constraint race_prize_awards_unique_source do update set
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
-      team_name_snapshot = excluded.team_name_snapshot;
+      team_name_snapshot = excluded.team_name_snapshot
+      where public.race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -339,7 +345,20 @@ begin
     from public.race_prize_awards
     where race_id=p_race_id and status <> 'cancelled';
 
+    select count(*)::integer
+      into v_award_count
+    from public.race_prize_awards
+    where race_id=p_race_id and status <> 'cancelled';
+
     v_balance_delta := v_rules.prize_fund_cash - v_total_awarded;
+
+    -- Reconciliation is for integer-rounding noise only. A larger residual
+    -- signals missing classification results or an unallocated prize bucket;
+    -- never silently award that missing money to an arbitrary final-place rider.
+    if abs(v_balance_delta) > greatest(1, ceil(v_award_count / 2.0)::bigint + 1) then
+      raise exception 'AMA prize fund cannot be reconciled: residual % exceeds rounding tolerance for % award rows',
+        v_balance_delta, v_award_count;
+    end if;
 
     if v_balance_delta <> 0 then
       select id into v_balance_award_id
