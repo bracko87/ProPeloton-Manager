@@ -44,10 +44,10 @@ INSERT INTO public.first_names_master(country_code,first_name)
 SELECT code, n FROM qa_countries CROSS JOIN unnest(ARRAY['Alex','Daniel','Martin','Lucas','Thomas','David']) n ON CONFLICT DO NOTHING;
 INSERT INTO public.last_names_master(country_code,last_name)
 SELECT code, 'Fixture'||code||i FROM qa_countries CROSS JOIN generate_series(1,30) i ON CONFLICT DO NOTHING;
-DO $$ DECLARE c record; i integer; BEGIN
- FOR c IN SELECT id FROM public.clubs WHERE name LIKE 'Annual QA Team %' ORDER BY name LOOP
+DO $$ DECLARE fixture_club record; i integer; BEGIN
+ FOR fixture_club IN SELECT id FROM public.clubs WHERE name LIKE 'Annual QA Team %' ORDER BY name LOOP
  FOR i IN 1..12 LOOP
- PERFORM public.generate_ai_roster_depth_rider_v1(c.id,(CASE i WHEN 1 THEN 'Leader' WHEN 2 THEN 'Sprinter' WHEN 3 THEN 'Climber' WHEN 4 THEN 'Breakaway' ELSE 'Domestique' END)::public.rider_role);
+ PERFORM public.generate_ai_roster_depth_rider_v1(fixture_club.id,(CASE i WHEN 1 THEN 'Leader' WHEN 2 THEN 'Sprinter' WHEN 3 THEN 'Climber' WHEN 4 THEN 'Breakaway' ELSE 'Domestique' END)::public.rider_role);
  END LOOP;
  END LOOP;
  IF (SELECT count(*) FROM public.club_riders)<>1200 THEN RAISE EXCEPTION 'Roster count mismatch'; END IF;
