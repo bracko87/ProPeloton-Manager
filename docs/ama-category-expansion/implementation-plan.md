@@ -310,3 +310,11 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Kigali (Rwanda): 8 × 15.1 km = 119.3 km, 2,435 m; repeated Kigali Golf and Kimihurura climbs.
 - Colonia (Uruguay): 125 km / 900 m; Rio San Juan climb near km 36.
 - These remain route candidates; no dates or calendar records were created.
+
+
+## Route research batch 09 — Southern Africa and China
+- Added `route-research-batch-09.md`.
+- Cape Peninsula (South Africa): 109 km traditional Cape Town Cycle Tour route; exact elevation/checkpoints pending GPX.
+- Wellington–Du Toitskloof (South Africa): five-stage Tour du Cap template, 464 km / 5,245 m; Stage 4 is 132 km / 1,983 m to Du Toitskloof Pass; includes a hill-climb ITT, so requires AMA TT engine/prize validation before classification.
+- Emeishan–Leshan (China): 100 km / 1,060 m, exact city/corridor sequence confirmed by official event regulations; GPX profile/checkpoints pending.
+- No race dates or calendar records were created.
