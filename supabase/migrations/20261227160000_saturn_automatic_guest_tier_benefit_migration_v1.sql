@@ -313,33 +313,26 @@ begin
   -- alignment, backed by its own idempotency receipt and finance helper.
   v_alignment := private.saturn_align_converted_team_v1(p_club_id);
 
-  -- Reprice retained rider contracts using the official destination-tier
-  -- salary bounds and the canonical salary calculation. Rider IDs, roles,
-  -- contract expiry and roster membership remain unchanged.
-  perform public.rebalance_active_rider_contract_salaries(p_club_id);
-  perform set_config('finance.internal',v_previous_finance_internal,true);
+  -- The alignment receipt records the original pre-placement snapshot.
+  select a.riders_updated,a.overall_before,a.overall_after,a.cash_before,a.cash_after
+    into strict v_rider_count,v_overall_before,v_overall_after,v_cash_before,v_cash_after
+  from private.saturn_converted_promotion_alignment_v1 a
+  where a.club_id=p_club_id and a.user_id=p_user_id;
 
-  -- Market value is recalculated only after salary and skill alignment.
-  -- Respect manually fixed asking prices.
-  update public.riders r
-  set market_value=public.calculate_rider_market_value_v1(r.id),
-      asking_price=case
-        when coalesce(r.asking_price_manual,false) then r.asking_price
-        else public.calculate_rider_market_value_v1(r.id)
-      end
-  where r.id in (
-    select cr.rider_id from public.club_riders cr where cr.club_id=p_club_id
-  )
-  and r.availability_status is distinct from 'retired';
-
-  select avg(r.overall)::numeric into v_overall_after
-  from public.club_riders cr
-  join public.riders r on r.id=cr.rider_id
-  where cr.club_id=p_club_id
-    and r.availability_status is distinct from 'retired';
-
-  select c.cash_balance into v_cash_after
-  from public.clubs c where c.id=p_club_id;
+  -- A pending sponsor receipt means rider repricing already committed.
+  if not exists (
+    select 1 from private.saturn_converted_team_benefit_receipts_v1 r
+    where r.user_id=p_user_id and r.club_id=p_club_id
+  ) then
+    perform public.rebalance_active_rider_contract_salaries(p_club_id);
+    perform set_config('finance.internal',v_previous_finance_internal,true);
+    update public.riders r
+    set market_value=public.calculate_rider_market_value_v1(r.id),
+        asking_price=case when coalesce(r.asking_price_manual,false) then r.asking_price
+          else public.calculate_rider_market_value_v1(r.id) end
+    where r.id in (select cr.rider_id from public.club_riders cr where cr.club_id=p_club_id)
+      and r.availability_status is distinct from 'retired';
+  end if;
 
   -- Keep current signed sponsor contracts untouched during the season.
   -- The current-season offer cycle uses the canonical tier-aware generator; it
