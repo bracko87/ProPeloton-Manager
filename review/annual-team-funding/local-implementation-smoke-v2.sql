@@ -270,7 +270,7 @@ begin
     raise exception 'Live mode disabled in this preview version. Use p_dry_run = true.';
   end if;
 end;
-$function$
+$function$;
 
 -- ===== reward-transition-check-v2.sql =====
 CREATE OR REPLACE FUNCTION public.run_finances_rewards_season_transition_v1(p_transition_run_id uuid, p_source_season integer, p_target_season integer)
