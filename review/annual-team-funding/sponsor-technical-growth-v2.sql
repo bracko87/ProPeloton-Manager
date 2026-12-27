@@ -8,17 +8,17 @@ declare
   v_tier text;
   v_min bigint;
   v_max bigint;
+  v_growth_factor numeric;
   v_factor numeric;
   v_coverage integer;
+  v_raw_base bigint;
 begin
   if new.sponsor_kind <> 'technical' or new.status <> 'offered' then
     return new;
   end if;
 
   select c.club_tier::text into v_tier
-  from public.clubs c
-  where c.id=new.club_id;
-
+  from public.clubs c where c.id=new.club_id;
   if v_tier is null then return new; end if;
 
   case v_tier
@@ -28,18 +28,31 @@ begin
     else return new;
   end case;
 
-  v_factor:=power(1.05::numeric,greatest(0,new.season_number-1));
-  v_min:=round(v_min::numeric*v_factor)::bigint;
-  v_max:=round(v_max::numeric*v_factor)::bigint;
-
-  -- Values already inside the season-adjusted band are preserved, making
-  -- repeated refreshes/finalization idempotent. Raw rerolls are normalized.
-  if new.full_season_guaranteed_amount is null
-     or new.full_season_guaranteed_amount<v_min
-     or new.full_season_guaranteed_amount>v_max then
-    new.full_season_guaranteed_amount:=floor(random()*(v_max-v_min+1)+v_min)::bigint;
+  v_growth_factor:=power(1.05::numeric,greatest(0,new.season_number-1));
+  if tg_op='INSERT' then
+    v_raw_base:=greatest(0,coalesce(new.full_season_guaranteed_amount,new.guaranteed_amount,0));
+  elsif new.full_season_guaranteed_amount is distinct from old.full_season_guaranteed_amount
+     or new.last_refreshed_game_month is distinct from old.last_refreshed_game_month
+     or new.last_refreshed_game_day is distinct from old.last_refreshed_game_day then
+    v_raw_base:=greatest(0,coalesce(new.full_season_guaranteed_amount,new.guaranteed_amount,0));
+  elsif coalesce(new.metadata->>'technical_annual_growth_base_amount','') ~ '^[0-9]+$' then
+    v_raw_base:=(new.metadata->>'technical_annual_growth_base_amount')::bigint;
+  else
+    v_raw_base:=greatest(0,coalesce(new.full_season_guaranteed_amount,new.guaranteed_amount,0));
   end if;
 
+  v_min:=round(v_min::numeric*v_growth_factor)::bigint;
+  v_max:=round(v_max::numeric*v_growth_factor)::bigint;
+  if v_raw_base<v_min or v_raw_base>v_max then
+    v_raw_base:=floor(random()*(180000-75000+1)+75000)::bigint;
+    case v_tier
+      when 'continental' then v_raw_base:=floor(random()*(30000-12000+1)+12000)::bigint;
+      when 'proteam' then v_raw_base:=floor(random()*(75000-30000+1)+30000)::bigint;
+      when 'worldteam' then v_raw_base:=floor(random()*(180000-75000+1)+75000)::bigint;
+    end case;
+  end if;
+
+  new.full_season_guaranteed_amount:=round(v_raw_base::numeric*v_growth_factor)::bigint;
   v_factor:=greatest(0.01,least(1.0,coalesce(new.proration_factor,1.0)));
   v_coverage:=greatest(1,coalesce(new.coverage_months,12));
   new.full_season_bonus_pool_amount:=0;
@@ -47,11 +60,12 @@ begin
   new.bonus_pool_amount:=0;
   new.monthly_amount:=round(new.guaranteed_amount::numeric/v_coverage)::bigint;
   new.metadata:=coalesce(new.metadata,'{}'::jsonb)||jsonb_build_object(
-    'technical_economic_model_version','v1_annual_growth_5pct',
+    'technical_economic_model_version','v2_annual_growth_5pct_raw_base',
+    'technical_annual_growth_base_amount',v_raw_base,
     'technical_full_season_min',v_min,
     'technical_full_season_max',v_max,
     'annual_growth_rate_pct',5,
-    'annual_growth_factor',power(1.05::numeric,greatest(0,new.season_number-1)),
+    'annual_growth_factor',v_growth_factor,
     'technical_growth_guard_applied_at',now()
   );
   return new;
@@ -62,7 +76,8 @@ DROP TRIGGER IF EXISTS trg_sponsor_technical_annual_growth_guard_v1 ON public.cl
 CREATE TRIGGER trg_sponsor_technical_annual_growth_guard_v1
 BEFORE INSERT OR UPDATE OF sponsor_kind,status,full_season_guaranteed_amount,
   proration_factor,coverage_months,guaranteed_amount,monthly_amount,
-  bonus_pool_amount,full_season_bonus_pool_amount
+  bonus_pool_amount,full_season_bonus_pool_amount,last_refreshed_game_month,
+  last_refreshed_game_day
 ON public.club_sponsor_offers
 FOR EACH ROW EXECUTE FUNCTION public.sponsor_technical_offer_annual_growth_guard_v1();
 
