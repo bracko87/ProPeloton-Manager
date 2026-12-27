@@ -8,7 +8,7 @@ insert into public.race_prize_bucket_rules
  (race_class_code,bucket_key,display_name,bucket_share_percent,top_n,rank_distribution_percent)
 values
  ('1.AMA','oneday_finish','AMA One-Day Finish (Top 20)',85,20,
-  '[23.52941176,18.82352941,16.47058824,5.88235294,4.70588235,3.52941176,3.52941176,2.35294118,2.35294118,2.35294118,2.35294118,2.35294118,2.35294118,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059]'::jsonb),
+  '[23.52941176,18.82352941,16.47058824,7.05882353,4.70588235,3.52941176,3.52941176,2.35294118,2.35294118,2.35294118,2.35294118,2.35294118,2.35294118,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059,1.17647059]'::jsonb),
  ('1.AMA','final_mountain','AMA Best Climber',10,1,'[100]'::jsonb),
  ('1.AMA','final_points','AMA Points Classification',5,1,'[100]'::jsonb),
  ('2.AMA','final_gc','AMA Stage Race General Classification',45,10,'[30,20,14,10,8,6,4,3,3,2]'::jsonb),
