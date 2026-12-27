@@ -51,5 +51,17 @@ begin
   if position($needle$status = 'pending'$needle$ in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
     then raise exception 'AMA prize upserts must not modify paid awards'; end if;
 
+  if position('classification_type::text = ''mountain''' in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
+    then raise exception 'AMA one-day prize generator must detect missing mountain classification'; end if;
+
+  if position('then 10 else 0 end' in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
+    then raise exception 'AMA one-day prize generator must reallocate absent mountain bucket to finishers'; end if;
+
+  if position('classification_type::text = ''points''' in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
+    then raise exception 'AMA one-day prize generator must detect missing points classification'; end if;
+
+  if position('then 5 else 0 end' in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
+    then raise exception 'AMA one-day prize generator must reallocate absent points bucket to finishers'; end if;
+
   raise notice 'PASS: AMA prize buckets, top-20 split, classification shares and final rounding guard';
 end $$;
