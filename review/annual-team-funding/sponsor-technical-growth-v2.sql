@@ -1,3 +1,71 @@
+CREATE OR REPLACE FUNCTION public.sponsor_technical_offer_annual_growth_guard_v1()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+declare
+  v_tier text;
+  v_min bigint;
+  v_max bigint;
+  v_factor numeric;
+  v_coverage integer;
+begin
+  if new.sponsor_kind <> 'technical' or new.status <> 'offered' then
+    return new;
+  end if;
+
+  select c.club_tier::text into v_tier
+  from public.clubs c
+  where c.id=new.club_id;
+
+  if v_tier is null then return new; end if;
+
+  case v_tier
+    when 'continental' then v_min:=12000; v_max:=30000;
+    when 'proteam' then v_min:=30000; v_max:=75000;
+    when 'worldteam' then v_min:=75000; v_max:=180000;
+    else return new;
+  end case;
+
+  v_factor:=power(1.05::numeric,greatest(0,new.season_number-1));
+  v_min:=round(v_min::numeric*v_factor)::bigint;
+  v_max:=round(v_max::numeric*v_factor)::bigint;
+
+  -- Values already inside the season-adjusted band are preserved, making
+  -- repeated refreshes/finalization idempotent. Raw rerolls are normalized.
+  if new.full_season_guaranteed_amount is null
+     or new.full_season_guaranteed_amount<v_min
+     or new.full_season_guaranteed_amount>v_max then
+    new.full_season_guaranteed_amount:=floor(random()*(v_max-v_min+1)+v_min)::bigint;
+  end if;
+
+  v_factor:=greatest(0.01,least(1.0,coalesce(new.proration_factor,1.0)));
+  v_coverage:=greatest(1,coalesce(new.coverage_months,12));
+  new.full_season_bonus_pool_amount:=0;
+  new.guaranteed_amount:=round(new.full_season_guaranteed_amount::numeric*v_factor)::bigint;
+  new.bonus_pool_amount:=0;
+  new.monthly_amount:=round(new.guaranteed_amount::numeric/v_coverage)::bigint;
+  new.metadata:=coalesce(new.metadata,'{}'::jsonb)||jsonb_build_object(
+    'technical_economic_model_version','v1_annual_growth_5pct',
+    'technical_full_season_min',v_min,
+    'technical_full_season_max',v_max,
+    'annual_growth_rate_pct',5,
+    'annual_growth_factor',power(1.05::numeric,greatest(0,new.season_number-1)),
+    'technical_growth_guard_applied_at',now()
+  );
+  return new;
+end;
+$function$;
+
+DROP TRIGGER IF EXISTS trg_sponsor_technical_annual_growth_guard_v1 ON public.club_sponsor_offers;
+CREATE TRIGGER trg_sponsor_technical_annual_growth_guard_v1
+BEFORE INSERT OR UPDATE OF sponsor_kind,status,full_season_guaranteed_amount,
+  proration_factor,coverage_months,guaranteed_amount,monthly_amount,
+  bonus_pool_amount,full_season_bonus_pool_amount
+ON public.club_sponsor_offers
+FOR EACH ROW EXECUTE FUNCTION public.sponsor_technical_offer_annual_growth_guard_v1();
+
 CREATE OR REPLACE FUNCTION public.sponsor_generate_offers_core_v1(p_club_id uuid, p_force boolean DEFAULT false)
  RETURNS TABLE(season_number integer, game_month integer, coverage_months integer, proration_factor numeric, inserted_count integer, main_offers integer, secondary_offers integer, technical_offers integer)
  LANGUAGE plpgsql
@@ -363,13 +431,13 @@ begin
     -- UPDATED SECONDARY RANGES
     case v_club_tier
       when 'amateur' then
-        v_full_guaranteed := round((floor(random() * (36000 - 15000 + 1) + 15000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (36000 - 15000 + 1) + 15000)::bigint;
       when 'continental' then
-        v_full_guaranteed := round((floor(random() * (60000 - 24000 + 1) + 24000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (60000 - 24000 + 1) + 24000)::bigint;
       when 'proteam' then
-        v_full_guaranteed := round((floor(random() * (135000 - 60000 + 1) + 60000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (135000 - 60000 + 1) + 60000)::bigint;
       when 'worldteam' then
-        v_full_guaranteed := round((floor(random() * (360000 - 150000 + 1) + 150000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (360000 - 150000 + 1) + 150000)::bigint;
       else
         v_full_guaranteed := 0;
     end case;
@@ -465,13 +533,13 @@ begin
     -- UPDATED TECHNICAL RANGES
     case v_club_tier
       when 'continental' then
-        v_full_guaranteed := round((floor(random() * (30000 - 12000 + 1) + 12000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (30000 - 12000 + 1) + 12000)::bigint;
         v_discount := round((5 + random() * 3)::numeric, 2);
       when 'proteam' then
-        v_full_guaranteed := round((floor(random() * (75000 - 30000 + 1) + 30000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (75000 - 30000 + 1) + 30000)::bigint;
         v_discount := round((8 + random() * 4)::numeric, 2);
       when 'worldteam' then
-        v_full_guaranteed := round((floor(random() * (180000 - 75000 + 1) + 75000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (180000 - 75000 + 1) + 75000)::bigint;
         v_discount := round((10 + random() * 5)::numeric, 2);
       else
         v_full_guaranteed := 0;
