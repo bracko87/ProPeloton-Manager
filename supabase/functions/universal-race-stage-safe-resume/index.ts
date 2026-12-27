@@ -501,19 +501,35 @@ async function submitWithRetry<T>(supabase: SupabaseClient, args: JsonObject): P
   }
   throw lastError instanceof Error ? lastError : new Error(String(lastError));
 }
-async function triggerNext(request: Request): Promise<void> {
-  const secret = request.headers.get("x-universal-race-worker-secret")?.trim() ?? "";
-  if (!secret) return;
+async function triggerNext(secret: string): Promise<void> {
+  const workerSecret = secret.trim();
+  if (!workerSecret) return;
+
+  // This runs inside EdgeRuntime.waitUntil, after the inbound Request may
+  // already be closed. Never derive the self-invocation URL from request.url.
+  const endpoint = `${env("SUPABASE_URL").replace(/\\/+$/, "")}/functions/v1/universal-race-stage-safe-resume`;
+
   try {
-    await fetch(new URL(request.url).toString(), {
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-universal-race-worker-secret": secret,
+        "x-universal-race-worker-secret": workerSecret,
       },
       body: JSON.stringify({ action: "tick", chained: true }),
     });
-  } catch {}
+    if (!response.ok) {
+      console.error(JSON.stringify({
+        event: "safe_worker_chain_trigger_failed",
+        status: response.status,
+      }));
+    }
+  } catch (error) {
+    console.error(JSON.stringify({
+      event: "safe_worker_chain_trigger_error",
+      error: errorPayload(error),
+    }));
+  }
 }
 
 async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise<JsonObject> {
@@ -1617,7 +1633,7 @@ Deno.serve(async (request: Request) => {
     try{
       const result=await executeStep(supabase,claim);
       console.log(JSON.stringify({...result,contract:CONTRACT}));
-      if(result.status==="step_completed") await triggerNext(request);
+      if(result.status==="step_completed") await triggerNext(request.headers.get("x-universal-race-worker-secret") ?? "");
     }catch(error){
       const serialized=errorPayload(error);
       console.error(JSON.stringify({
