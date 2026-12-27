@@ -107,3 +107,22 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Supabase development branch creation requires explicit cost confirmation. Current quoted compute charge is **$0.01344/hour** (approximately $0.32/day if left running continuously). No branch was created and no charge incurred.
 - No migration has been applied to production. The branch-only migration/test files are ready for isolated validation once an approved test database is available.
 - GitHub Actions returned no workflow runs for this feature branch; repository CI is not currently providing automated validation for these commits.
+
+
+## Temporary Supabase branch created and first isolated checks (2026-12-27)
+- User explicitly approved the temporary branch at $0.01344/hour.
+- Created branch `ama-category-isolated-test`, ref `jsddacajoadjiggtlbdx`, EU Central 2, PostgreSQL 17.12. It is non-persistent and has no production data.
+- Important environment discovery: this Supabase branch was provisioned with an empty schema and no migration history; it did not automatically receive the production schema/migrations. Production remains untouched.
+- To validate the new DDL safely, created a minimal isolated schema harness on the branch matching the relevant category/ranking/race/team-entry/club structures and seeded synthetic baseline 1.2/2.2 points plus 70 synthetic unpublished reserve rows. This is a focused SQL harness, not a full clone of the production schema.
+- Applied AMA category/ranking migration successfully to the isolated harness.
+- First guard test exposed a trigger-name mismatch: the migration dropped `zz_ama_amateur_team_eligibility_v1` but initially created `trg_ama_amateur_team_eligibility_v1`. Fixed the migration to create the `zz_` trigger so it runs after participating-club normalization, then reapplied the corrected migration to the test branch.
+- The committed SQL verification test now passes against the harness.
+- Additional behavioral checks passed:
+  - Amateur team successfully inserted into both 1.AMA and 2.AMA.
+  - Continental team rejected from 1.AMA.
+  - WorldTeam rejected from 2.AMA.
+  - Continental team remains eligible for a non-AMA 1.2 race.
+  - Updating an existing AMA entry to a non-amateur participating club is rejected.
+  - Final verification: 2 AMA category rows, 5 one-day points rows, 15 stage points rows, 3 successful synthetic race entries, 0 invalid non-amateur AMA entries.
+- This validates the category/ranking DDL and trigger behavior within the minimal harness only. It does not yet validate the migration against the complete production schema, actual application RPCs, UI, race award generator, or real reserve records.
+- The isolated branch is still running and accruing $0.01344/hour. Delete it after the remaining isolated checks are complete to stop the charge.
