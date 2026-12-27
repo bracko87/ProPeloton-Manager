@@ -251,4 +251,4 @@ begin
     'preview_policy_version','v3_scaled_exact_races',
     'offers_previewed',v_previewed);
 end;
-$function$
+$function$;
