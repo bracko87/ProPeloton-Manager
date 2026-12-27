@@ -225,7 +225,7 @@ begin
         v_full_guaranteed := floor(random() * (105000 - 45000 + 1) + 45000)::bigint;
         v_full_bonus := floor(random() * (36000 - 15000 + 1) + 15000)::bigint;
       when 'continental' then
-        v_full_guaranteed := round((floor(random() * (180000 - 75000 + 1) + 75000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
+        v_full_guaranteed := floor(random() * (180000 - 75000 + 1) + 75000)::bigint;
         v_full_bonus := floor(random() * (120000 - 45000 + 1) + 45000)::bigint;
       when 'proteam' then
         v_full_guaranteed := floor(random() * (540000 - 270000 + 1) + 270000)::bigint;
