@@ -6,12 +6,16 @@ on:
       - feature/race-registration-24h-lock-20261215
     paths:
       - 'docs/race-registration-24h/**'
+      - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
+      - 'docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql'
       - '.github/workflows/registration-v2-disposable.yml'
   pull_request:
     paths:
       - 'docs/race-registration-24h/**'
       - 'src/lib/raceRegistrationPolicyV2.mjs'
       - 'tests/raceRegistrationPolicyV2.test.mjs'
+      - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
+      - 'docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql'
       - '.github/workflows/registration-v2-disposable.yml'
   workflow_dispatch:
 
@@ -40,6 +44,11 @@ jobs:
           "$bin/initdb" -D "$RUNNER_TEMP/registration-db" -U "$PGUSER" --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/fixture-password"
           "$bin/pg_ctl" -D "$RUNNER_TEMP/registration-db" -l "$RUNNER_TEMP/registration.log" -o "-h 127.0.0.1 -p $PGPORT -k $RUNNER_TEMP" -w start
           createdb "$PGDATABASE"
+      - name: Smoke-test guarded automatic-lineup migration on separate disposable database
+        run: |
+          set -euo pipefail
+          createdb registration_patch_fixture
+          psql -X -v ON_ERROR_STOP=1 -d registration_patch_fixture -f docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql
       - name: Require disposable loopback database
         run: |
           test "$PGHOST" = 127.0.0.1
