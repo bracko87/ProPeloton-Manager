@@ -170,7 +170,23 @@ begin
       round(
         (
           v_rules.prize_fund_cash
-          * (rpbr.bucket_share_percent / 100.0)
+          * (
+              rpbr.bucket_share_percent
+              + case when v_rules.race_class_code = '1.AMA' and not exists (
+                  select 1 from public.race_classification_standings cs
+                  where cs.race_id = p_race_id
+                    and cs.after_stage_id = v_stage_id
+                    and cs.classification_type::text = 'mountain'
+                    and cs.entity_type::text = 'rider'
+                ) then 10 else 0 end
+              + case when v_rules.race_class_code = '1.AMA' and not exists (
+                  select 1 from public.race_classification_standings cs
+                  where cs.race_id = p_race_id
+                    and cs.after_stage_id = v_stage_id
+                    and cs.classification_type::text = 'points'
+                    and cs.entity_type::text = 'rider'
+                ) then 5 else 0 end
+            ) / 100.0
           * (((rpbr.rank_distribution_percent ->> ((rsr.rank - 1)::integer))::numeric) / 100.0)
         )
       )::bigint,
