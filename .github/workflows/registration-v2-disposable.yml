@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/race-registration-24h-lock-20261215
+      - fix/registration-v2-auto-lineup-variable
     paths:
       - 'docs/race-registration-24h/**'
       - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
