@@ -49,6 +49,7 @@ test('starting-capital gap is calculated from original finance ledger, never cur
   assert.match(sql, /t\.type='new_club_bonus'/)
   assert.match(sql, /t\.metadata->>'source'='team_tier_balance_profiles'/)
   assert.match(sql, /t\.metadata->>'reason'='new_club_starting_cash_delta'/)
+  assert.match(sql, /t\.metadata->>'reason'='saturn_converted_starting_cash_v2'/)
   assert.match(sql, /finance\.transaction_voids tv[\s\S]*tv\.source_transaction_id=t\.id/)
   assert.match(sql, /v_delta:=greatest\(0,v_target-v_prior_funding\)/)
   assert.match(sql, /finance_credit_to_club\([\s\S]*'saturn_converted_starting_cash_v2:'/)
