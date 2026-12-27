@@ -25,6 +25,7 @@ DO $$
  END LOOP;
  END $$;
 SELECT private.assert_fixture((SELECT count(*)=6 AND bool_and(legacy->'cost_breakdown'=v2->'cost_breakdown') FROM price_comparisons),'all six destination price breakdowns equal legacy');
+SELECT country, v2->>'is_valid' AS is_valid, v2->'errors' AS errors, v2->'warnings' AS warnings FROM price_comparisons ORDER BY country;
 SELECT private.assert_fixture((SELECT bool_and((v2->>'is_valid')::boolean) FROM price_comparisons),'actual quote validates before lock in all destinations');
 SELECT private.assert_fixture((SELECT (v2#>>'{cost_breakdown,total_cost_cash}')::int=2735 FROM price_comparisons WHERE country='DE'),'domestic actual price equals independent expected component sum');
 SELECT private.assert_fixture((SELECT (v2#>>'{cost_breakdown,total_cost_cash}')::int>(SELECT (v2#>>'{cost_breakdown,total_cost_cash}')::int FROM price_comparisons WHERE country='DE') FROM price_comparisons WHERE country='AU'),'long distance costs more than domestic');
