@@ -50,7 +50,7 @@ The table contains 53 weekly rows for most countries. ISO week 53 and week-to-mo
 ## Calendar implications
 
 - The 70 reserve templates must not be assigned dates solely from this screen.
-- The 51 one-day reserve-to-AMA proposal and 19 professional stage-tour proposal remain unchanged.
+- The 50/20 format-based proposal is 43 ordinary one-day road races + 7 suitable short stage tours to AMA, with 8 one-day ITT/TTT + 12 professional stage tours retained professionally. ER and VU are AMA candidates but must not be dated until route/city-level climate evidence is obtained; AS is professional reserve and also lacks country weather data.
 - The 130 new AMA routes must use route/city-level climate review, not just country code.
 - A race must satisfy the 15–40°C target at relevant route elevations and avoid meaningful snow risk. For multi-stage events, every stage date and route segment must be checked.
 - The dataset is read-only. No reserve source row, race, stage or calendar entry was modified.
