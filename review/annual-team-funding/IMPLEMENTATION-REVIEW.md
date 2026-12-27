@@ -1,49 +1,48 @@
-# Annual funding implementation review — do not deploy yet
+# Annual funding implementation review — test gate
 
-## Current gate
+## Progress in this revision
 
-The policy calculator passed the local rollback-only test (100 ranking positions, six movement examples, Season 1 protection). This does **not** validate the payment function, transition integration, or sponsorship changes.
+The implementation has been corrected against read-only production schema/function inspection. No production writes or deployments have been performed.
 
-Local PostgreSQL authentication failed on the latest inspection attempts. No database changes were made by those failed connections.
+### Confirmed by read-only Supabase inspection
+- Production current season is 1.
+- `public.get_current_season_number()` exists.
+- Tier enum values are exactly `worldteam`, `proteam`, `continental`, `amateur`.
+- Treasury account exists as `system_code='TREASURY', currency='CASH', kind='main'`.
+- Team cash accounts have a unique key on `(club_id,currency,kind)`.
+- `finance.transactions` supports `type`, `metadata`, `idempotency_key`, with generated UUID primary key.
+- `finance.entries` supports `transaction_id,account_id,amount,memo`.
+- `finance.event_locks` has unique primary key `(event_type,club_id,ref_id)`.
+- Ledger entry triggers update `account_balances` and mirror team balances to `clubs.cash_balance`.
+- Current production has 616 non-deleted main clubs but no season ranking snapshots or transition runs yet.
 
-## Confirmed blockers
+### Corrected draft files
+- `ledger-v2.sql`: uses verified treasury/account/transaction/entry/event-lock schema and generated transaction IDs; still requires isolated execution and fixture tests.
+- `season-transition-wrapper-v2.sql`: invokes annual funding after the existing trusted post-transition competition reward application.
+- `reward-preview-v2.sql`: removes legacy playoff promotion cash amounts so they are not paid in addition to the new promotion funding.
+- `reward-transition-check-v2.sql`: updates the integrity check to require zero legacy playoff cash rows.
+- `sponsor-main-growth-v2.sql`: applies compound 5% growth to main sponsor deal totals after the existing naming-rights premium, preserving the unscaled base amount so refreshes do not compound.
+- `sponsor-technical-growth-v2.sql`: applies compound 5% growth to secondary and technical monetary offer generation; equipment discount percentages remain unchanged.
+- `sponsor-secondary-growth-v2.sql`: season-scales the secondary guarantee bounds and preserves already-valid values on refresh.
+- `policy-test.sql`: checks all 80 exact position bonuses, six promotion/relegation examples and Season 1 no-op.
+- `annual-growth-regression.sql`: checks compound 5% growth values for Seasons 1–10.
+- `local-implementation-smoke-v2.sql`: consolidated rollback-only SQL installation/test package for the local isolated DB.
 
-1. `ledger.sql` is not safe to execute yet:
-   - It assumes a treasury row with `system_code='TREASURY'`, `currency='CASH'`, `kind='main'`; this account convention has not been verified.
-   - It assumes account insert columns and an `ON CONFLICT(club_id,currency,kind)` constraint which have not been verified against the actual schema.
-   - It assumes `finance.transactions` supports the supplied `type`, `metadata`, and `idempotency_key` insert shape.
-   - It assumes `finance.entries` supports `account_id, amount, memo`.
-   - It assumes event-lock columns and semantics.
-   - It queries transition table columns/status values that have not been verified.
-   - It selects teams using `clubs.is_active` and `clubs.club_type`; verify these columns and the intended eligibility rule.
-   - The idempotency reference currently uses one hash for every payment category; event_type separation may make this unique, but must be confirmed against the real constraints.
-   - The source snapshot tier and current club tier are not yet proven to be normalized to the exact calculator values.
+The earlier unsafe draft files were deleted from the branch, including the draft that accidentally applied a 30% reduction.
 
-2. `integration-draft.sql` must not be applied:
-   - Its main-sponsor override applies an extra 0.70 factor, which is not part of the approved policy and risks an unintended 30% reduction.
-   - Its transition wrapper calls the annual ledger helper, but the helper's schema and transition prerequisites are unverified.
-   - Disabling old playoff promotion cash must be reconciled with the actual reward grant lifecycle, previews, history, and coin rewards before replacement.
+## Remaining verification gates
 
-3. Sponsorship drafts need redesign:
-   - The approved change is a 5% compound increase in sponsor monetary deal values per season, not a 30% reduction or a change to the sponsor economic model.
-   - The main sponsor finalization function already has a v5 total-split model. Do not layer another 0.70 reduction on top.
-   - The actual offer generator contains hard-coded random monetary ranges for main, secondary, and technical offers. These are the correct candidate inputs for a season multiplier, subject to tracing downstream guards/finalizers.
-   - Technical equipment discount percentages must remain unchanged.
-   - Secondary sponsor guard currently delegates to its existing range helper. Any season-adjusted bounds must preserve that helper's behavior and must not randomly re-roll already valid offers on unrelated updates.
+1. Run `local-implementation-smoke-v2.sql` on local `ppm_v29_full_integration_test`. The previous local password attempt failed authentication; no changes occurred.
+2. If DDL installation passes, seed a minimal fixture inside a rollback-only transaction and test actual ledger credits, promotion/relegation, repeat invocation, event locks, balances and financial history.
+3. Test sponsor offer generation/finalization and repeated refresh for main, secondary and technical offers. Verify exactly one 5% compound increase per season and unchanged technical discount percentages.
+4. Verify transition failure/retry behavior and that old playoff cash rewards are not duplicated.
+5. Review the full migration diff, then open a PR for review.
 
-## Correct next steps
+## Safety status
 
-1. Obtain a successful read-only connection to the populated isolated PostgreSQL 17 database, then inspect exact DDL, indexes, triggers, ledger helper functions, transition run statuses, and the real treasury/account rows.
-2. Correct the annual payment implementation to use the verified ledger API and verified event-lock/idempotency mechanism. Do not manually insert ledger entries until its exact contract is known.
-3. Build fixtures in a transaction on the isolated DB only; test one team per tier, promoted/relegated/mid-table cases, exact balances, transaction history, retries, rollback, and season 1 no-op.
-4. Redesign sponsorship multiplier at the canonical offer-generation/finalization point so it is applied exactly once: `base_amount * 1.05^(season_number - 1)`. Keep technical discounts unchanged and test refresh/repricing idempotency.
-5. Update season-transition preview/integrity checks and financial history labels; then run the full transition simulation.
-6. Only after all checks pass, open a PR for review. Do not merge, deploy, or activate without separate approval.
-
-## Status
-
-- Policy calculator: draft committed; local rollback smoke test passed.
-- Ledger payment helper: unverified draft; **not executable**.
-- Transition integration: unverified draft; **not executable**.
-- Sponsorship changes: draft needs redesign; **not executable**.
+- Policy arithmetic: previous rollback smoke test passed, but exact-value expanded test has not yet been executed.
+- Corrected DDL bundle: committed, not yet executed.
+- Payment ledger runtime: not yet tested.
+- Sponsor generation runtime: not yet tested.
 - Production: unchanged.
+- No merge, deployment, or activation authorized/performed.
