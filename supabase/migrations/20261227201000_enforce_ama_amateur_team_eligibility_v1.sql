@@ -27,7 +27,7 @@ begin
   select c.club_tier::text
     into v_club_tier
   from public.clubs c
-  where c.id = new.club_id;
+  where c.id = coalesce(new.participating_club_id, new.club_id);
 
   if v_club_tier is distinct from 'amateur' then
     raise exception using
@@ -35,7 +35,7 @@ begin
       message = 'AMA_ELIGIBILITY_REQUIRES_AMATEUR_TIER',
       detail = format(
         'AMA race %s accepts amateur-tier clubs only; club %s has tier %s.',
-        new.race_id, new.club_id, coalesce(v_club_tier, 'unknown')
+        new.race_id, coalesce(new.participating_club_id, new.club_id), coalesce(v_club_tier, 'unknown')
       );
   end if;
 
@@ -43,11 +43,11 @@ begin
 end;
 $$;
 
-drop trigger if exists trg_ama_amateur_team_eligibility_v1
+drop trigger if exists zz_ama_amateur_team_eligibility_v1
   on public.race_team_entries;
 
 create trigger trg_ama_amateur_team_eligibility_v1
-before insert or update of race_id, club_id
+before insert or update of race_id, club_id, participating_club_id
 on public.race_team_entries
 for each row
 execute function public.enforce_ama_amateur_team_eligibility_v1();
