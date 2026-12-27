@@ -225,3 +225,20 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Taiwan Romantic Route 3 is a further strong corridor candidate: 154.3 km, 2 sprints and 2 categorized climbs, but exact endpoints and marker kilometre points require official map/profile extraction.
 - Route research batches 01–03 are now committed. These contain candidate routes, not race seeds. No dates, race rows, reserve changes, financial entries or exact sprint/KOM markers have been added to the application.
 - CI on commit `f798d87` was passing for AMA category regression and related checks; a new run is in progress for the route documentation changes. The separate race-engine summit pin check remains a known failure in unchanged worker code.
+
+
+## Fourth route research batch
+- Added `docs/ama-category-expansion/route-research-batch-04.md`.
+- Seven Malaysia route candidates extracted from the official 2025 Le Tour de Langkawi race manual, with city endpoints, competitive distances and source sprint/KOM kilometre markers:
+  - Kuah Island Loop: 96.7 km, three sprints, Cat.4 climb at Bukit Malut.
+  - Padang Besar–Kepala Batas: 166.1 km, three sprints, no KOM listed.
+  - Gerik–Pasir Puteh: 198.2 km, three KOM and three sprint markers; flagged as a very long amateur one-day candidate.
+  - Kuala Terengganu–Kemaman: 141.5 km, three sprints and a Cat.4 rise.
+  - Temerloh–Fraser's Hill: 123.1 km, three sprints and two climbs including a summit finish.
+  - Shah Alam–Port Dickson: 123.5 km, three sprints, no KOM listed.
+  - Tangkak–Kuala Lumpur: 180.2 km, three sprints and three KOM markers.
+- Four Colombia corridor leads added from the Colombian Cycling Federation's 2025 Vuelta a Colombia announcement; their elevation and intermediate points remain unverified, so they are not yet approved.
+- Route totals/elevation gain still need GPX extraction; source stage profiles and intermediate points are not a substitute for a complete GPX-derived ascent figure.
+- The live reserve audit found 24 one-day reserve templates without KOM markers (not the 16 previously noted). The 24 include TTs and flat road races; no artificial climbs should be added. Updated reserve audit document.
+- The 70-row inventory table in the reserve audit currently transcribes 50 of the 51 one-day reserve names due a truncated connector response; one name is explicitly flagged for direct export reconciliation rather than guessed.
+- Latest route batch commit `8c9cc328`; no production race records or reserve source rows were modified.
