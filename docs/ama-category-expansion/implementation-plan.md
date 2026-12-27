@@ -7,7 +7,7 @@
 - 200 additional annual calendar competitions.
 - 70 existing hidden reserve race templates are included by creating scheduled calendar copies; do not expose or mutate the reserve templates themselves.
 - 130 entirely new race concepts.
-- Target split: 180 AMA competitions (50 reserve-derived + 130 new) and 20 professional competitions derived from reserves.
+- Current format-based reserve proposal: 181 AMA competitions (51 one-day reserve-derived + 130 new) and 19 professional stage-tour competitions (4 existing 2.1 + 15 existing 2.2). This supersedes the earlier unverified 50/20 estimate; see reserve-classification-proposal.md.
 - AMA is visible to every player but application is restricted to Tier 4 teams.
 - No new race dates January 1–5.
 - Each AMA prize fund is individually assigned within $20,000–$50,000.
@@ -30,7 +30,7 @@
 - Existing reserve race category summary migration is `supabase/migrations/20261007141500_hidden_races_category_summary_v3.sql`.
 
 ## Important correction to earlier draft allocations
-The earlier 50/15/5 reserve classification is a planning target only, not a verified classification. All 70 actual reserve rows have overlapping national competition uses. Before assigning any reserve-derived copy to AMA or a professional class, audit every race's stages, route profile, current category, actual use, country climate and race-format suitability. A race being used as a national route template is not evidence that the source template can safely be made public.
+The earlier 50/15/5 reserve classification was only a planning target, not a verified classification. The current proposed split is 51 one-day AMA and 19 existing stage-tour 2.1/2.2 copies, subject to individual route and climate checks. All 70 actual reserve rows have overlapping national competition uses. Before assigning any reserve-derived copy to AMA or a professional class, audit every race's stages, route profile, current category, actual use, country climate and race-format suitability. A race being used as a national route template is not evidence that the source template can safely be made public.
 
 ## Implementation sequence
 1. Complete read-only audit of all reserve rows, race stages, route profile details, race entry rules, existing season calendar conflicts, and weekly weather.
@@ -240,7 +240,7 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Four Colombia corridor leads added from the Colombian Cycling Federation's 2025 Vuelta a Colombia announcement; their elevation and intermediate points remain unverified, so they are not yet approved.
 - Route totals/elevation gain still need GPX extraction; source stage profiles and intermediate points are not a substitute for a complete GPX-derived ascent figure.
 - The live reserve audit found 24 one-day reserve templates without KOM markers (not the 16 previously noted). The 24 include TTs and flat road races; no artificial climbs should be added. Updated reserve audit document.
-- The 70-row inventory table in the reserve audit currently transcribes 50 of the 51 one-day reserve names due a truncated connector response; one name is explicitly flagged for direct export reconciliation rather than guessed.
+- The reserve audit name table contains a partial transcription of the 51 one-day reserve names due a truncated connector response; the complete 51-row export must be reconciled before per-race classification.
 - Latest route batch commit `8c9cc328`; no production race records or reserve source rows were modified.
 
 
@@ -252,3 +252,10 @@ The 70 active unpublished reserve templates are not interchangeable:
   - Rubavu–Karongi, Rwanda: 95.1 km, 3 KOMs and 2 sprint points; GPX total ascent still to extract. Several fast/curvy descent warnings.
 - Canada and Colombia corridor leads documented but held until their official GPX/profile and climb/sprint marker data are obtained.
 - No race dates or calendar records were added.
+
+
+## Updated reserve split proposal (2026-12-27)
+- The first-pass 50 AMA / 20 professional split was not based on the verified reserve formats and is superseded.
+- Proposed split from the live structural audit: 51 one-day 1.2 reserves become 1.AMA scheduled copies; 19 existing stage-race reserves remain in 2.1/2.2 (4 × 2.1, 15 × 2.2). Total 51 AMA reserve-derived + 130 new AMA + 19 professional stage tours = 200.
+- In the half-year schedule, Season 1 receives 25 AMA reserve copies + 10 professional reserve copies + 65 new AMA; Season 2 receives 26 + 9 + 65 respectively, preserving 100 races in each half-year.
+- This is a proposal only. Confirm TT support, route quality, climate, calendar conflicts and national competition uses before seeding copies.
