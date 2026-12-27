@@ -1812,6 +1812,7 @@ export default function CalendarPage(): JSX.Element {
   const premiumCalendarInsights = useMemo(() => {
     const sponsorTargetRaces = activeMonthRaces.filter(
       race => !isClubApplicationRestrictedRace(race) &&
+        isRaceEligibleForClubTier(race.category, clubTier) &&
         (sponsorObjectiveTargetsByRaceId[race.id]?.length ?? 0) > 0
     )
     const acceptedRaces = activeMonthRaces.filter(
