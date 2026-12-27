@@ -89,8 +89,8 @@ The 70 active unpublished reserve templates are not interchangeable:
 - 51 are one-day `1.2` races.
 - 4 are `2.1` stage races.
 - 15 are `2.2` stage races.
-- Four stage templates exceed the requested AMA maximum of five stages: two `2.1` templates with 6 and 7 stages, and two `2.2` templates with 7 stages. They must not be assigned to AMA without a separately validated route redesign. Keep their source templates untouched.
-- The other 66 reserve templates have 1–5 stages and are structurally eligible for further AMA/professional suitability review, not automatically approved.
+- Three stage templates exceed the requested AMA maximum of five stages: two `2.1` templates with 6 and 7 stages, and one `2.2` template with 7 stages. They must not be assigned to AMA without a separately validated route redesign. Keep their source templates untouched.
+- The other 67 reserve templates have 1–5 stages and are structurally eligible for further AMA/professional suitability review, not automatically approved.
 - This confirms the 50/20 reserve-derived allocation is not yet a safe final split. Classify each reserve individually by category, route, weather, competition use and suitability; retain the user's requirement that some remain 2.1/2.2 and most become AMA.
 
 ## Remaining integration gates before migration deployment
