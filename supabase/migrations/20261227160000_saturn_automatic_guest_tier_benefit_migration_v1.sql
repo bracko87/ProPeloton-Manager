@@ -342,21 +342,11 @@ begin
   from public.clubs c where c.id=p_club_id;
 
   -- Keep current signed sponsor contracts untouched during the season.
-  -- The next-season offer cycle uses the canonical tier-aware generator; it
+  -- The current-season offer cycle uses the canonical tier-aware generator; it
   -- creates offers only, never signs a sponsor on the manager's behalf.
   v_current_season := public.season_from_game_timestamp(public.get_current_game_timestamp());
-  select r.sponsor_target_season into v_sponsor_target_season
-  from private.saturn_converted_team_benefit_receipts_v1 r
-  where r.user_id=p_user_id and r.club_id=p_club_id;
-  v_sponsor_target_season := coalesce(v_sponsor_target_season,v_current_season+1);
+  v_sponsor_target_season := v_current_season;
 
-  if v_current_season < v_sponsor_target_season then
-    v_sponsor_error := 'deferred_until_next_season';
-    v_sponsor_result := jsonb_build_object(
-      'status','deferred_until_next_season',
-      'target_season',v_sponsor_target_season
-    );
-  else
     begin
       select
         count(*) filter (where o.status='offered'),
@@ -374,11 +364,11 @@ begin
         select to_jsonb(o) into v_sponsor_result
         from public.sponsor_generate_offers_core_v1(p_club_id,true) o;
         if v_sponsor_result is null then
-          raise exception 'Canonical next-season sponsor generator returned no result';
+          raise exception 'Canonical current-season sponsor generator returned no result';
         end if;
       else
         v_sponsor_result := jsonb_build_object(
-          'status','next_season_offers_already_match_destination_tier',
+          'status','current_season_offers_already_match_destination_tier',
           'season_number',v_current_season,
           'existing_offer_count',v_existing_offer_count
         );
@@ -387,7 +377,6 @@ begin
       v_sponsor_error := sqlerrm;
       v_sponsor_result := jsonb_build_object('status','retry_required');
     end;
-  end if;
 
   insert into private.saturn_converted_team_benefit_receipts_v1(
     user_id,club_id,destination_tier,status,rider_count,
@@ -407,7 +396,7 @@ begin
       cash_before=excluded.cash_before,
       cash_after=excluded.cash_after,
       sponsor_result=excluded.sponsor_result,
-      sponsor_target_season=coalesce(private.saturn_converted_team_benefit_receipts_v1.sponsor_target_season,excluded.sponsor_target_season),
+      sponsor_target_season=excluded.sponsor_target_season,
       last_error=excluded.last_error,
       updated_at=now();
 
