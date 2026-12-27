@@ -4,7 +4,7 @@ SET TIME ZONE 'Pacific/Honolulu';
 SELECT set_config('request.jwt.claim.role','service_role',false),set_config('fixture.uid','',false),set_config('app.race_prep_participating_club_id','',false);
 UPDATE private.fixture_clock SET now_game='2000-04-06 00:01+00';
 INSERT INTO public.club_team_policies VALUES(md5('schedclub2')::uuid,'economy','standard','standard_vans','basic','shared');
-INSERT INTO public.club_staff VALUES(md5('price-staff')::uuid,md5('schedclub2')::uuid,true,'sport_director','Synthetic Director',1000);
+INSERT INTO public.club_staff(id,club_id,is_active,role_type,staff_name,salary_weekly) VALUES(md5('price-staff')::uuid,md5('schedclub2')::uuid,true,'sport_director','Synthetic Director',1000);
 INSERT INTO public.club_team_buses(id,club_id) VALUES(md5('price-bus')::uuid,md5('schedclub2')::uuid);
 CREATE FUNCTION private.fixture_price(p_legacy boolean DEFAULT false) RETURNS jsonb LANGUAGE plpgsql AS $$
  DECLARE rid uuid:='00000000-0000-0000-0000-000000000008'; cid uuid:=md5('schedclub2')::uuid;
