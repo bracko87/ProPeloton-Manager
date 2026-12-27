@@ -29,7 +29,8 @@ test('successful conversion placement has one permanent audit row and cannot be 
   'from_club_tier,from_world_tier',
   'to_club_tier,to_world_tier,to_region'
  ]) assert.ok(sql.includes(phrase), phrase)
- assert.ok(ui.includes("case 'already_placed':"))
+ assert.match(ui,/migration\.status === 'completed'/)
+ assert.match(ui,/placement\.club_tier \?\? benefits\.destination_tier/)
  const writePos=sql.indexOf('update public.clubs set')
  const auditPos=sql.indexOf('insert into private.saturn_converted_team_placements_v1(')
  const successPos=sql.indexOf("'placed',true,'status','moved_to_approved_vacancy'")
