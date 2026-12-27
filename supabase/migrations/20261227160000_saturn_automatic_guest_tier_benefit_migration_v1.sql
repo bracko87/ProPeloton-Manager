@@ -137,6 +137,7 @@ begin
     and (
       t.metadata->>'source'='team_tier_balance_profiles'
       or t.metadata->>'reason'='new_club_starting_cash_delta'
+      or t.metadata->>'reason'='saturn_converted_starting_cash_v2'
     )
     and not exists(
       select 1 from finance.transaction_voids tv
