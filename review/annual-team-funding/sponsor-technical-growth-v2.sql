@@ -363,13 +363,13 @@ begin
     -- UPDATED SECONDARY RANGES
     case v_club_tier
       when 'amateur' then
-        v_full_guaranteed := floor(random() * (36000 - 15000 + 1) + 15000)::bigint;
+        v_full_guaranteed := round((floor(random() * (36000 - 15000 + 1) + 15000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
       when 'continental' then
-        v_full_guaranteed := floor(random() * (60000 - 24000 + 1) + 24000)::bigint;
+        v_full_guaranteed := round((floor(random() * (60000 - 24000 + 1) + 24000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
       when 'proteam' then
-        v_full_guaranteed := floor(random() * (135000 - 60000 + 1) + 60000)::bigint;
+        v_full_guaranteed := round((floor(random() * (135000 - 60000 + 1) + 60000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
       when 'worldteam' then
-        v_full_guaranteed := floor(random() * (360000 - 150000 + 1) + 150000)::bigint;
+        v_full_guaranteed := round((floor(random() * (360000 - 150000 + 1) + 150000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
       else
         v_full_guaranteed := 0;
     end case;
