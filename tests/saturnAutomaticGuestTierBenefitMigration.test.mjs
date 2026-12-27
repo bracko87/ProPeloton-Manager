@@ -43,18 +43,31 @@ test('rider skill alignment, destination salaries and market values are applied 
   assert.match(sql, /status='applied'/)
 })
 
-test('funding uses the existing idempotent tier-alignment ledger helper', () => {
+test('starting-capital gap is calculated from original finance ledger, never current cash', () => {
   assert.match(sql, /private\.saturn_align_converted_team_v1\(p_club_id\)/)
-  assert.match(sql, /cash_before/)
-  assert.match(sql, /cash_after/)
-  assert.doesNotMatch(sql, /update public\.clubs set cash_balance\s*=/i)
+  assert.match(sql, /finance\.accounts a[\s\S]*finance\.entries e[\s\S]*finance\.transactions t/)
+  assert.match(sql, /t\.type='new_club_bonus'/)
+  assert.match(sql, /t\.metadata->>'source'='team_tier_balance_profiles'/)
+  assert.match(sql, /t\.metadata->>'reason'='new_club_starting_cash_delta'/)
+  assert.match(sql, /finance\.transaction_voids tv[\s\S]*tv\.source_transaction_id=t\.id/)
+  assert.match(sql, /v_delta:=greatest\(0,v_target-v_prior_funding\)/)
+  assert.match(sql, /finance_credit_to_club\([\s\S]*'saturn_converted_starting_cash_v2:'/)
+  assert.match(sql, /starting_cash_credited_before/)
+  assert.doesNotMatch(sql, /_apply_new_club_starting_cash_v1/)
+  assert.doesNotMatch(sql, /v_delta:=greatest\(0,v_target-floor\(v_club\.cash_balance\)\)/)
 })
 
-test('sponsor processing uses canonical tier offer generator and preserves signed contracts', () => {
+test('sponsor offers are deferred until next season without changing signed contracts', () => {
+  assert.match(sql, /sponsor_target_season integer/)
+  assert.match(sql, /v_sponsor_target_season:=coalesce\(v_sponsor_target_season,v_current_season\+1\)/)
+  assert.match(sql, /if v_current_season < v_sponsor_target_season then/)
   assert.match(sql, /sponsor_generate_offers_core_v1\(p_club_id,false\)/)
-  assert.match(sql, /preserves active signed contracts/)
+  assert.match(sql, /next_season_offers_already_generated/)
   assert.match(sql, /sponsor_pending/)
   assert.match(sql, /v_benefits->>'status'='sponsor_pending'/)
+  assert.doesNotMatch(sql, /update public\.club_sponsors/i)
+  assert.doesNotMatch(sql, /delete from public\.club_sponsors/i)
+  assert.doesNotMatch(sql, /update public\.club_technical_sponsor_benefits/i)
 })
 
 test('pending placement and sponsor work is durable and retried with a private scheduled worker', () => {
