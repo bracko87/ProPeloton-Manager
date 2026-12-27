@@ -373,7 +373,6 @@ begin
     'affected_rows', v_inserted
   );
 end;
-$function$
-
+$function$;
 
 commit;
