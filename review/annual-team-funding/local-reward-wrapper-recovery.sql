@@ -341,7 +341,7 @@ BEGIN
     RAISE EXCEPTION 'Ordinary reward guard survived rollback';
   END IF;
   PERFORM public.admin_apply_competition_rewards_after_transition_v1(1);
-  UPDATE annual_funding_fixture f SET initial_cash=c.cash_balance FROM public.clubs c WHERE c.id=f.club_id;
+  UPDATE annual_funding_fixture AS fixture SET initial_cash=c.cash_balance FROM public.clubs c WHERE c.id=fixture.club_id;
   r:=public.season_transition_engine_apply_rewards_trusted_v2(1);
   IF (r#>>'{annual_funding,new_cash}')::bigint IS DISTINCT FROM 6200000::bigint THEN
     RAISE EXCEPTION 'Unexpected integrated annual payment: %',r;
