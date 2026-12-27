@@ -20,7 +20,7 @@ begin
   left join public.race_entry_rules rer on rer.race_id = r.id
   where r.id = new.race_id;
 
-  if v_race_class_code not in ('1.AMA', '2.AMA') then
+  if coalesce(v_race_class_code, '') not in ('1.AMA', '2.AMA') then
     return new;
   end if;
 
