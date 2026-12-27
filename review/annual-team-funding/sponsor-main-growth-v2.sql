@@ -142,7 +142,7 @@ begin
     if v_rotation_stamp=':' then v_rotation_stamp:='none'; end if;
     v_stored_rotation_stamp:=coalesce(v_offer.metadata->>'economic_model_v5_rotation_stamp','none');
 
-    if coalesce(v_offer.metadata->>'economic_model_version','')='v6_annual_growth_5pct'
+    if coalesce(v_offer.metadata->>'economic_model_version','')='v5_one_total_split'
        and v_rotation_stamp<>'none'
        and v_rotation_stamp is distinct from v_stored_rotation_stamp then
       v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0));
