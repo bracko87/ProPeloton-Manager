@@ -4,14 +4,19 @@ on:
   push:
     branches:
       - feature/race-registration-24h-lock-20261215
+      - fix/registration-v2-auto-lineup-variable
     paths:
       - 'docs/race-registration-24h/**'
+      - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
+      - 'docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql'
       - '.github/workflows/registration-v2-disposable.yml'
   pull_request:
     paths:
       - 'docs/race-registration-24h/**'
       - 'src/lib/raceRegistrationPolicyV2.mjs'
       - 'tests/raceRegistrationPolicyV2.test.mjs'
+      - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
+      - 'docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql'
       - '.github/workflows/registration-v2-disposable.yml'
   workflow_dispatch:
 
@@ -40,6 +45,11 @@ jobs:
           "$bin/initdb" -D "$RUNNER_TEMP/registration-db" -U "$PGUSER" --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/fixture-password"
           "$bin/pg_ctl" -D "$RUNNER_TEMP/registration-db" -l "$RUNNER_TEMP/registration.log" -o "-h 127.0.0.1 -p $PGPORT -k $RUNNER_TEMP" -w start
           createdb "$PGDATABASE"
+      - name: Smoke-test guarded automatic-lineup migration on separate disposable database
+        run: |
+          set -euo pipefail
+          createdb registration_patch_fixture
+          psql -X -v ON_ERROR_STOP=1 -d registration_patch_fixture -f docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql
       - name: Require disposable loopback database
         run: |
           test "$PGHOST" = 127.0.0.1
@@ -85,15 +95,29 @@ jobs:
       - name: Verify actual ledger, supply and vehicle atomicity and participant synchronization
         working-directory: docs/race-registration-24h
         run: psql -X -v ON_ERROR_STOP=1 -f fixture-finalization.sql
-      - name: Install scheduler fixture and actual scheduler candidate
+      - name: Install scheduler fixture and production bounded-retry helper source
         working-directory: docs/race-registration-24h
         run: |
           psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler-schema.sql
           python3 - <<'PY'
           import re
           from pathlib import Path
+          source = Path("../../supabase/migrations/20261223220300_automatic_startlist_bounded_retry.sql").read_text()
+          name = "private.complete_regular_race_lineup_v1"
+          pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
+          matches = list(re.finditer(pattern, source, re.M | re.S))
+          assert len(matches) == 1, (name, len(matches))
+          Path("/tmp/registration-production-lineup-helper.sql").write_text(matches[0].group(0))
+          PY
+          # Install the full bounded-retry helper body, not the older candidate copy.
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-production-lineup-helper.sql
+          # Apply the guarded declaration patch to this full function before exercising it.
+          psql -X -v ON_ERROR_STOP=1 -f ../../supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
           source = Path("runtime-finalizer-candidate.sql").read_text()
-          names = ["private.complete_regular_race_lineup_v1", "public.process_due_race_startlist_deadlines_v1"]
+          names = ["public.process_due_race_startlist_deadlines_v1"]
           selected = []
           for name in names:
               pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"

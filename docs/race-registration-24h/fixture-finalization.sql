@@ -13,7 +13,7 @@ INSERT INTO public.club_riders SELECT md5('club'||n)::uuid,md5('rider'||n||'-'||
 INSERT INTO public.race_preparation_riders(race_preparation_id,rider_id,start_number,race_role)
  SELECT md5('prep'||n)::uuid,md5('rider'||n||'-'||k)::uuid,k,CASE WHEN k=1 THEN 'team_leader' ELSE 'selected' END FROM generate_series(1,4) n CROSS JOIN generate_series(1,2) k;
 INSERT INTO public.club_team_buses(id,club_id) SELECT md5('bus'||n)::uuid,md5('club'||n)::uuid FROM generate_series(1,4) n;
-INSERT INTO public.race_preparation_assets SELECT md5('prep'||n)::uuid,'team_bus','team_bus',md5('bus'||n)::uuid FROM generate_series(1,4) n;
+INSERT INTO public.race_preparation_assets(race_preparation_id,asset_key,asset_slot_key,asset_id) SELECT md5('prep'||n)::uuid,'team_bus','team_bus',md5('bus'||n)::uuid FROM generate_series(1,4) n;
 INSERT INTO public.club_race_supplies(club_id,supply_key,quantity_available) SELECT md5('club'||n)::uuid,'water',10 FROM generate_series(1,4) n;
 INSERT INTO public.race_preparation_supplies SELECT md5('prep'||n)::uuid,'water',3 FROM generate_series(1,4) n;
 SELECT public.finance_get_or_create_club_account(md5('club'||n)::uuid,'CASH','main') FROM generate_series(1,4) n;
