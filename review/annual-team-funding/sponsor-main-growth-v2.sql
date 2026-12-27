@@ -142,7 +142,13 @@ begin
     if v_rotation_stamp=':' then v_rotation_stamp:='none'; end if;
     v_stored_rotation_stamp:=coalesce(v_offer.metadata->>'economic_model_v5_rotation_stamp','none');
 
-    if coalesce(v_offer.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+
+    if v_rotation_stamp<>'none'
+       and v_rotation_stamp is distinct from v_stored_rotation_stamp then
+      -- A genuinely rotated offer has a new raw guarantee + bonus base.
+      v_base_total:=greatest(0,
+        coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0)
+        +coalesce(v_offer.full_season_bonus_pool_amount,v_offer.bonus_pool_amount,0));
+    elsif coalesce(v_offer.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+
 
     if coalesce(v_offer.main_sponsor_deal_type,'standard')='naming_rights' then
       v_uplift:=coalesce(v_offer.naming_rights_uplift_pct,0);
@@ -245,8 +251,8 @@ begin
 end;
 $function$;
  then
-      -- Always reuse the raw, unscaled contract total. Rotation changes only the
-      -- guarantee/bonus split; annual growth is applied once below for this season.
+      -- Reuse the persisted raw base for an unchanged offer; never grow an
+      -- already-grown full-season amount again on repeated finalization.
       v_base_total:=(v_offer.metadata->>'economic_model_v5_base_contract_total')::bigint;
     else
       v_base_total:=greatest(0,
