@@ -110,7 +110,7 @@ VALUES('QX','Annual Funding QA Fixture',false);
 -- This is a finance-only fixture: skip automatic starter equipment seeding,
 -- which depends on a populated equipment catalog not present in this test DB.
 -- Keep all other club triggers (including finance account creation) enabled.
-ALTER TABLE public.clubs DISABLE TRIGGER _clubs_after_insert_seed_starter_equipment_v1;
+ALTER TABLE public.clubs DISABLE TRIGGER trg_clubs_after_insert_seed_starter_equipment_v1;
 
 CREATE TEMP TABLE annual_funding_fixture (
  club_id uuid PRIMARY KEY,
@@ -143,7 +143,7 @@ INSERT INTO annual_funding_fixture(club_id,source_tier,target_tier,final_positio
 SELECT i.id,s.source_tier,s.target_tier,s.final_position,s.division,s.expected_credit,0::numeric
 FROM inserted i JOIN seed s ON s.name=i.name;
 
-ALTER TABLE public.clubs ENABLE TRIGGER _clubs_after_insert_seed_starter_equipment_v1;
+ALTER TABLE public.clubs ENABLE TRIGGER trg_clubs_after_insert_seed_starter_equipment_v1;
 
 UPDATE annual_funding_fixture f SET initial_cash=c.cash_balance
 FROM public.clubs c WHERE c.id=f.club_id;
