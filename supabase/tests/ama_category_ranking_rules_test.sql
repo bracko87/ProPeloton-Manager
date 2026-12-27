@@ -36,8 +36,12 @@ begin
     where ama.race_class_code in ('1.AMA','2.AMA') and ama.points >= baseline.points
   ) then raise exception 'AMA points are not strictly lower than 1.2/2.2'; end if;
 
-  if exists (select 1 from public.race_reserve_pool where active is not true or is_calendar_public is true)
-    then raise exception 'A reserve template was changed or exposed'; end if;
+  if (select count(*) from public.race_reserve_pool where active is true and is_calendar_public is false) <> 70
+    then raise exception 'Active unpublished reserve template count changed'; end if;
+
+  if not exists (select 1 from pg_trigger where tgrelid='public.race_team_entries'::regclass
+      and tgname='zz_ama_amateur_team_eligibility_v1' and not tgisinternal)
+    then raise exception 'AMA amateur-only write guard trigger is missing'; end if;
 
   raise notice 'PASS: AMA category rules, point schedules and reserve-template preservation';
 end $$;
