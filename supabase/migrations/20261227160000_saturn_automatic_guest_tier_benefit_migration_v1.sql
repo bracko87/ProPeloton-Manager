@@ -88,7 +88,7 @@ begin
     and c.club_type='main' and c.is_active and not c.is_ai and c.deleted_at is null
     for update;
   if not found or
-    not exists(select 1 from private.saturn_test_accounts_v1 s join auth.users u on u.id=s.user_id
+    not exists(select 1 from public.saturn_test_accounts_v1 s join auth.users u on u.id=s.user_id
       where s.club_id=p_club_id and s.user_id=v_place.user_id and s.converted_at is not null
         and u.is_anonymous is false and u.deleted_at is null) or
     not exists(select 1 from public.club_memberships m where m.club_id=p_club_id
