@@ -47,19 +47,29 @@ DECLARE
      false
    );$replacement$;
   v_definition_new text;
+  v_guard_pattern text;
+  v_guard_matches int;
 BEGIN
   SELECT pg_get_functiondef('private.ppm_eight_auto_equipment_readiness_v1(boolean)'::regprocedure)
     INTO v_definition;
 
-  IF position(v_expected in v_definition)=0 THEN
-    RAISE EXCEPTION 'Equipment readiness definition differs from reviewed version; refusing patch';
-  END IF;
   IF position('skipped_registrations' in v_definition)>0 THEN
     RAISE NOTICE 'Equipment readiness skip reporting already installed; no change';
     RETURN;
   END IF;
 
-  v_definition_new := replace(v_definition, v_expected, v_replacement);
+  -- Match the reviewed SQL tokens, allowing only whitespace differences.
+  v_guard_pattern := $pattern$[[:space:]]+SELECT[[:space:]]+count\(\*\)[[:space:]]+INTO[[:space:]]+v_scope[[:space:]]+FROM[[:space:]]+private\.ppm_six_auto_teams_v1[[:space:]]+cfg[[:space:]]+JOIN[[:space:]]+public\.clubs[[:space:]]+c[[:space:]]+ON[[:space:]]+c\.id=cfg\.club_id[[:space:]]+WHERE[[:space:]]+cfg\.enabled[[:space:]]+AND[[:space:]]+c\.is_active[[:space:]]+AND[[:space:]]+c\.deleted_at[[:space:]]+IS[[:space:]]+NULL[[:space:]]+AND[[:space:]]+c\.is_ai=false[[:space:]]+AND[[:space:]]+c\.club_type='main'[[:space:]]+AND[[:space:]]+c\.parent_club_id[[:space:]]+IS[[:space:]]+NULL[[:space:]]+AND[[:space:]]+c\.owner_user_id=cfg\.owner_user_id;[[:space:]]+IF[[:space:]]+v_scope<>\(SELECT[[:space:]]+count\(\*\)[[:space:]]+FROM[[:space:]]+private\.ppm_six_auto_teams_v1[[:space:]]+WHERE[[:space:]]+enabled\)[[:space:]]+THEN[[:space:]]+RAISE[[:space:]]+EXCEPTION[[:space:]]+'Equipment readiness scope contains invalid or ineligible teams';[[:space:]]+END[[:space:]]+IF;$pattern$;
+  SELECT count(*) INTO v_guard_matches FROM regexp_matches(v_definition,v_guard_pattern,'g');
+  IF v_guard_matches<>1 THEN
+    RAISE EXCEPTION 'Equipment readiness guard differs from reviewed version (matches: %); refusing patch',v_guard_matches;
+  END IF;
+  IF position(' v_scope int;' in v_definition)=0
+     OR position($check_paused$RETURN jsonb_build_object('ok',true,'status','paused','purchases',0,'durable_purchases',0,'supply_purchases',0);$check_paused$ in v_definition)=0
+     OR position($check_final$'spent_cash',v_total_cost,'events',v_events);$check_final$ in v_definition)=0 THEN
+    RAISE EXCEPTION 'Equipment readiness return or declaration anchor differs; refusing patch';
+  END IF;
+  v_definition_new := regexp_replace(v_definition,v_guard_pattern,E'\n'||v_replacement);
   v_definition_new := replace(v_definition_new,
     ' v_scope int;',
     ' v_scope int;' || E'\n v_skipped_count int:=0;' || E'\n v_skipped jsonb:=''[]''::jsonb;');
