@@ -239,6 +239,7 @@ declare
   v_current_season integer;
   v_sponsor_target_season integer;
   v_existing_offer_count integer := 0;
+  v_mismatched_offer_count integer := 0;
   v_rider_count integer;
   v_overall_before numeric;
   v_overall_after numeric;
@@ -372,21 +373,30 @@ begin
     );
   else
     begin
-      select count(*) into v_existing_offer_count
+      select
+        count(*) filter (where o.status='offered'),
+        count(*) filter (
+          where o.status='offered'
+            and o.metadata->>'club_tier' is distinct from v_club.club_tier::text
+        )
+      into v_existing_offer_count,v_mismatched_offer_count
       from public.club_sponsor_offers o
       where o.club_id=p_club_id and o.season_number=v_current_season;
-      if v_existing_offer_count>0 then
-        v_sponsor_result := jsonb_build_object(
-          'status','next_season_offers_already_generated',
-          'season_number',v_current_season,
-          'existing_offer_count',v_existing_offer_count
-        );
-      else
+
+      if v_existing_offer_count=0 or v_mismatched_offer_count>0 then
+        -- p_force replaces only unsigned offers. Accepted offers and signed
+        -- club_sponsors remain intact; replacement offers use the new tier.
         select to_jsonb(o) into v_sponsor_result
-        from public.sponsor_generate_offers_core_v1(p_club_id,false) o;
+        from public.sponsor_generate_offers_core_v1(p_club_id,true) o;
         if v_sponsor_result is null then
           raise exception 'Canonical next-season sponsor generator returned no result';
         end if;
+      else
+        v_sponsor_result := jsonb_build_object(
+          'status','next_season_offers_already_match_destination_tier',
+          'season_number',v_current_season,
+          'existing_offer_count',v_existing_offer_count
+        );
       end if;
     exception when others then
       v_sponsor_error := sqlerrm;
