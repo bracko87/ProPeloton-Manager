@@ -507,7 +507,7 @@ async function triggerNext(secret: string): Promise<void> {
 
   // This runs inside EdgeRuntime.waitUntil, after the inbound Request may
   // already be closed. Never derive the self-invocation URL from request.url.
-  const endpoint = `${env("SUPABASE_URL").replace(/\\/+$/, "")}/functions/v1/universal-race-stage-safe-resume`;
+  const endpoint = `${env("SUPABASE_URL").replace(/\/+$/, "")}/functions/v1/universal-race-stage-safe-resume`;
 
   try {
     const response = await fetch(endpoint, {
