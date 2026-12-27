@@ -228,11 +228,7 @@ begin
         when s.club_tier='proteam' and s.final_position=1 then 30
         when s.club_tier='continental' and s.final_position=1 then 20
         else 0 end::integer as base_coins,
-      case
-        -- Legacy playoff promotion cash removed; annual funding helper pays the approved reward.
-        -- Legacy playoff promotion cash removed; annual funding helper pays the approved reward.
-        -- Legacy playoff promotion cash removed; annual funding helper pays the approved reward.
-        else 0 end::bigint as promo_cash,
+      0::bigint as promo_cash,
       case
         when s.division='WORLD' and s.final_position between 1 and 10 then 'WORLD_'||s.final_position::text
         when s.club_tier='proteam' and s.final_position=1 then 'PRO_WINNER'
@@ -274,8 +270,7 @@ begin
     raise exception 'Live mode disabled in this preview version. Use p_dry_run = true.';
   end if;
 end;
-$function$;
-
+$function$
 
 -- ===== reward-transition-check-v2.sql =====
 CREATE OR REPLACE FUNCTION public.run_finances_rewards_season_transition_v1(p_transition_run_id uuid, p_source_season integer, p_target_season integer)
