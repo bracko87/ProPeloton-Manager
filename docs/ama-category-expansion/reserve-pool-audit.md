@@ -87,7 +87,7 @@ The following 1.2 reserve templates were returned by the live audit. Country cod
 | VU | Vanuatu Island Classic | moderate |
 | WS | Samoa Island Classic | hard |
 
-The live query confirms 51 one-day templates; the compact name inventory above is a working subset of the returned rows. Before any final classification, rerun and reconcile the complete 51-row export against the reserve table, including any omitted rows.
+The live query confirms 51 one-day templates. The names shown above are a 50-row partial transcription of the live query output; one row is intentionally not inferred from a truncated tool response. Before final classification, export and reconcile the complete 51-row list directly from the reserve table.
 
 ## Stage-race reserve templates
 
