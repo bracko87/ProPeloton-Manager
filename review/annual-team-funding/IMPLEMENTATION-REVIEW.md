@@ -46,3 +46,24 @@ The earlier unsafe draft files were deleted from the branch, including the draft
 - Sponsor generation runtime: not yet tested.
 - Production: unchanged.
 - No merge, deployment, or activation authorized/performed.
+
+## Latest local verification
+
+The user successfully executed `local-implementation-smoke-v2.sql` on PostgreSQL 17 in `ppm_v29_full_integration_test`. Results:
+- 100 exact ranking checks, six movement checks and Season 1 no-op passed.
+- Ten-season compound 5% sponsor growth passed.
+- Funding policy, reward replacement and sponsor functions installed successfully in the transaction.
+- Entire script ended with ROLLBACK; no local changes persisted.
+
+## Next verification package
+
+`local-ledger-payment-simulation.sql` (commit 699a8996) creates five synthetic teams in a rollback-only transaction, advances only the test database's game_state to Season 2, creates a fake completed transition on a temporary timeline, seeds the treasury account if absent, invokes the funding helper twice, and asserts:
+- five exact team cash credits: $2,000,000; $1,800,000; $1,000,000; $900,000; $500,000;
+- nine balanced ledger transactions and nine event locks;
+- total treasury debit of $6,200,000;
+- second invocation creates zero additional transactions or credits;
+- final ROLLBACK removes all fixtures and transactions.
+
+This simulation has been prepared but not yet executed. It is local-only and guarded to `ppm_v29_full_integration_test` on `127.0.0.1:55432`.
+
+The production read-only inspection also confirmed the atomic season-transition persistence guard rejects finance writes only while the atomic guard is active. The annual funding helper is intended to run after the completed transition via the trusted post-transition wrapper; the local simulation tests this post-transition path with a completed fake run.
