@@ -132,7 +132,7 @@ begin
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot,
       metadata = excluded.metadata
-      where public.race_prize_awards.status = 'pending';
+      where race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -188,7 +188,7 @@ begin
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot,
       metadata = excluded.metadata
-      where public.race_prize_awards.status = 'pending';
+      where race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -234,7 +234,7 @@ begin
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot
-      where public.race_prize_awards.status = 'pending';
+      where race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -286,7 +286,7 @@ begin
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot
-      where public.race_prize_awards.status = 'pending';
+      where race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
@@ -329,7 +329,7 @@ begin
       amount_cash = excluded.amount_cash,
       display_name_snapshot = excluded.display_name_snapshot,
       team_name_snapshot = excluded.team_name_snapshot
-      where public.race_prize_awards.status = 'pending';
+      where race_prize_awards.status = 'pending';
 
     get diagnostics v_rows = row_count;
     v_inserted := v_inserted + v_rows;
