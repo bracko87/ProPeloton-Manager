@@ -31,6 +31,7 @@
     "allTeamCostsCovered": "Tutte le spese delle squadre coperte"
   },
   "status": {
+    "underReview": "In valutazione",
     "applicationsNotOpen": "Applicazioni non aperte",
     "openApplications": "Aperto per le domande",
     "applicationsClosed": "Applicazioni chiuse",
