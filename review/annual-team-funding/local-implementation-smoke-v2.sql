@@ -488,7 +488,7 @@ begin
     if coalesce(v_offer.metadata->>'economic_model_version','')='v5_one_total_split'
        and v_rotation_stamp<>'none'
        and v_rotation_stamp is distinct from v_stored_rotation_stamp then
-      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0));
+      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,0)+coalesce(v_offer.full_season_bonus_pool_amount,0));
     elsif coalesce(v_offer.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$' then
       v_base_total:=(v_offer.metadata->>'economic_model_v5_base_contract_total')::bigint;
     else
@@ -594,9 +594,7 @@ begin
     'preview_policy_version','v3_scaled_exact_races',
     'offers_previewed',v_previewed);
 end;
-$function$;
-
-
+$function$
 -- ===== sponsor-technical-growth-v2.sql =====
 CREATE OR REPLACE FUNCTION public.sponsor_generate_offers_core_v1(p_club_id uuid, p_force boolean DEFAULT false)
  RETURNS TABLE(season_number integer, game_month integer, coverage_months integer, proration_factor numeric, inserted_count integer, main_offers integer, secondary_offers integer, technical_offers integer)
@@ -1071,7 +1069,7 @@ begin
         v_full_guaranteed := round((floor(random() * (75000 - 30000 + 1) + 30000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
         v_discount := round((8 + random() * 4)::numeric, 2);
       when 'worldteam' then
-        v_full_guaranteed := floor(random() * (180000 - 75000 + 1) + 75000)::bigint;
+        v_full_guaranteed := round((floor(random() * (180000 - 75000 + 1) + 75000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
         v_discount := round((10 + random() * 5)::numeric, 2);
       else
         v_full_guaranteed := 0;
@@ -1129,7 +1127,9 @@ begin
         'generated_game_month', v_game_month,
         'coverage_months', v_coverage_months,
         'proration_factor', v_proration_factor,
-        'pool_model', 'worldwide_technical_pool'
+        'pool_model', 'worldwide_technical_pool',
+        'annual_growth_rate_pct', 5,
+        'annual_growth_factor', power(1.05::numeric,greatest(0,v_season-1))
       )
     );
 
@@ -1171,9 +1171,7 @@ begin
     v_secondary_offers,
     v_technical_offers;
 end;
-$function$;
-
-
+$function$
 -- ===== sponsor-secondary-growth-v2.sql =====
 CREATE OR REPLACE FUNCTION public.sponsor_secondary_offer_balance_guard_v2()
  RETURNS trigger
@@ -1214,7 +1212,7 @@ begin
   if new.full_season_guaranteed_amount is null
      or new.full_season_guaranteed_amount < v_min
      or new.full_season_guaranteed_amount > v_max then
-    new.full_season_guaranteed_amount := public.sponsor_roll_secondary_full_guaranteed(v_tier);
+    new.full_season_guaranteed_amount := round(public.sponsor_roll_secondary_full_guaranteed(v_tier)::numeric * power(1.05::numeric,greatest(0,new.season_number-1)))::bigint;
   end if;
 
   v_factor := greatest(0.01,least(1.0,coalesce(new.proration_factor,1.0)));
@@ -1235,9 +1233,7 @@ begin
 
   return new;
 end;
-$function$;
-
-
+$function$
 -- ===== season-transition-wrapper-v2.sql =====
 CREATE OR REPLACE FUNCTION public.season_transition_engine_apply_rewards_trusted_v2(p_source_season integer)
  RETURNS jsonb
