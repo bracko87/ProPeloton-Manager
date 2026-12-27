@@ -259,3 +259,14 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Proposed split from the live structural audit: 51 one-day 1.2 reserves become 1.AMA scheduled copies; 19 existing stage-race reserves remain in 2.1/2.2 (4 × 2.1, 15 × 2.2). Total 51 AMA reserve-derived + 130 new AMA + 19 professional stage tours = 200.
 - In the half-year schedule, Season 1 receives 25 AMA reserve copies + 10 professional reserve copies + 65 new AMA; Season 2 receives 26 + 9 + 65 respectively, preserving 100 races in each half-year.
 - This is a proposal only. Confirm TT support, route quality, climate, calendar conflicts and national competition uses before seeding copies.
+
+
+## Live climate-screen work (2026-12-27)
+- Added `reserve-climate-screen.md` from read-only production queries against `country_weather_weekly_normals`.
+- 70 reserve templates span 56 country codes. 36 countries pass the coarse country-level 15–40°C / zero-snow test in all 12 months; 5 have only 1–5 passing months.
+- Four country codes have no usable month under the coarse screen: AS, ER, TJ, VU. AS/ER/VU have no weather-normal rows; TJ has weekly normals but only two individual weeks pass and no complete month meets the four-week test.
+- This is not route/date approval. Rain, wind, altitude, local microclimate, storm season and exact date forecast must be checked for each route.
+- The weather table contains 53 weekly rows for most countries; week 53/month boundary handling must be reconciled before exact scheduling.
+- The live structural audit confirms 56 unique reserve countries (70 templates); earlier country-level summaries should not be mistaken for 70 distinct countries.
+- Corrected annual calendar totals in the allocation plan: 181 AMA (51 one-day reserve copies + 130 new) and 19 professional stage-tour reserve copies = 200.
+- Corrected Rwanda route batch 05: Rubavu–Karongi has 2,148 m D+ in the official stage summary. Rusizi–Huye has a conflicting 3,348 m detailed-stage figure vs 3,742 m summary figure; leave unresolved until GPX/organizer confirmation.
