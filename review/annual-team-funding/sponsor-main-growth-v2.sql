@@ -78,7 +78,7 @@ begin
     select o.id, sc.name as company_name,
       case when coalesce(o.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$'
         then (o.metadata->>'economic_model_v5_base_contract_total')::bigint
-        else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)) end as base_total
+        else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)+coalesce(o.full_season_bonus_pool_amount,o.bonus_pool_amount,0)) end as base_total
     from public.club_sponsor_offers o
     join public.sponsor_companies sc on sc.id=o.company_id
     where o.club_id=p_club_id and o.season_number=p_season
@@ -88,7 +88,7 @@ begin
     order by
       case when coalesce(o.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$'
         then (o.metadata->>'economic_model_v5_base_contract_total')::bigint
-        else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)) end desc,
+        else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)+coalesce(o.full_season_bonus_pool_amount,o.bonus_pool_amount,0)) end desc,
       md5(o.id::text||'|naming-slot-v5|'||p_season::text)
     limit v_missing_naming
   loop
@@ -115,7 +115,7 @@ begin
   select coalesce(max(case
     when coalesce(o.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$'
       then (o.metadata->>'economic_model_v5_base_contract_total')::bigint
-    else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)) end),0)::bigint
+    else greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)+coalesce(o.full_season_bonus_pool_amount,o.bonus_pool_amount,0)) end),0)::bigint
   into v_standard_reference_total
   from public.club_sponsor_offers o
   where o.club_id=p_club_id and o.season_number=p_season
@@ -123,7 +123,7 @@ begin
     and coalesce(o.main_sponsor_deal_type,'standard')='standard';
 
   if v_standard_reference_total<=0 then
-    select coalesce(max(greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0))),0)::bigint
+    select coalesce(max(greatest(0,coalesce(o.full_season_guaranteed_amount,o.guaranteed_amount,0)+coalesce(o.full_season_bonus_pool_amount,o.bonus_pool_amount,0))),0)::bigint
     into v_standard_reference_total
     from public.club_sponsor_offers o
     where o.club_id=p_club_id and o.season_number=p_season
@@ -142,14 +142,20 @@ begin
     if v_rotation_stamp=':' then v_rotation_stamp:='none'; end if;
     v_stored_rotation_stamp:=coalesce(v_offer.metadata->>'economic_model_v5_rotation_stamp','none');
 
-    if coalesce(v_offer.metadata->>'economic_model_version','')='v5_one_total_split'
-       and v_rotation_stamp<>'none'
+    if v_rotation_stamp<>'none'
        and v_rotation_stamp is distinct from v_stored_rotation_stamp then
-      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,0)+coalesce(v_offer.full_season_bonus_pool_amount,0));
+      -- A genuinely rotated offer has a new raw guarantee + bonus base.
+      v_base_total:=greatest(0,
+        coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0)
+        +coalesce(v_offer.full_season_bonus_pool_amount,v_offer.bonus_pool_amount,0));
     elsif coalesce(v_offer.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$' then
+      -- Reuse the persisted raw base for an unchanged offer; never grow an
+      -- already-grown full-season amount again on repeated finalization.
       v_base_total:=(v_offer.metadata->>'economic_model_v5_base_contract_total')::bigint;
     else
-      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0));
+      v_base_total:=greatest(0,
+        coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0)
+        +coalesce(v_offer.full_season_bonus_pool_amount,v_offer.bonus_pool_amount,0));
     end if;
 
     if coalesce(v_offer.main_sponsor_deal_type,'standard')='naming_rights' then
