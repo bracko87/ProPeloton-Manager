@@ -147,3 +147,17 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Read-only production trigger audit confirms the AMA guard trigger name sorts after the existing participating-club normalization trigger and national-race guard, so it checks the normalized participating club. No production writes were performed.
 - These tests use synthetic data in the minimal isolated schema harness. They do not prove compatibility with the complete production schema or full real race settlement lifecycle.
 - Current AMA prize implementation remains on the feature branch only. Do not merge or deploy without the user's separate approval.
+
+
+## Application eligibility integration slice (branch-only, 2026-12-27)
+- Production read-only audit found the existing shared race eligibility helper `club_race_application_allowed_v1(race_id)` has no club argument and therefore cannot enforce AMA team-tier eligibility by itself.
+- Added `supabase/migrations/20261227204000_enforce_ama_application_preview_eligibility_v1.sql`.
+  - Adds `club_race_application_allowed_for_club_v1(race_id,club_id)`, preserving all existing national-race restrictions while requiring `clubs.club_tier='amateur'` for 1.AMA/2.AMA.
+  - Updates both application submit RPCs (`apply_for_race_v1`, `submit_race_application_pre_uwt_policy_v1`) to reject ineligible teams before attempting the write.
+  - Updates the registration quote RPC to return `can_apply=false` and a clear Tier 4-only explanation for non-amateur teams.
+  - Adds explicit `team_tier_eligible` and `eligibility_message` fields to the legacy application preview payload.
+  - The database write-boundary trigger remains the final defense if another or future write path is introduced.
+- Isolated helper behavior test passed using synthetic rows: amateur team allowed in AMA; continental team rejected from AMA; continental team remains eligible for ordinary 1.2.
+- Production trigger ordering audit: `trg_race_team_entries_participating_club` sorts before `zz_ama_amateur_team_eligibility_v1`, so the AMA guard reads the normalized participating-club identity. Existing national-race and other BEFORE triggers remain in place.
+- Limitation: the full application-RPC replacement migration has been committed but not applied to the minimal harness because it lacks the full production schema and dependencies. Its full PL/pgSQL compilation, ownership/security behavior, frontend integration and end-to-end UI test remain release gates. Production was only queried read-only during this work; no production function or table was modified.
+- Roadmap ticket `Amateur Racing Category & 200-Race Calendar Expansion` already existed. Updated it to **Development / High priority** and added implementation progress notes. No duplicate ticket created.
