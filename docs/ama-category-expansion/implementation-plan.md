@@ -161,3 +161,21 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Production trigger ordering audit: `trg_race_team_entries_participating_club` sorts before `zz_ama_amateur_team_eligibility_v1`, so the AMA guard reads the normalized participating-club identity. Existing national-race and other BEFORE triggers remain in place.
 - Limitation: the full application-RPC replacement migration has been committed but not applied to the minimal harness because it lacks the full production schema and dependencies. Its full PL/pgSQL compilation, ownership/security behavior, frontend integration and end-to-end UI test remain release gates. Production was only queried read-only during this work; no production function or table was modified.
 - Roadmap ticket `Amateur Racing Category & 200-Race Calendar Expansion` already existed. Updated it to **Development / High priority** and added implementation progress notes. No duplicate ticket created.
+
+
+## Reserve pool audit completed (2026-12-27)
+- Added `docs/ama-category-expansion/reserve-audit.md` with all 70 current active, unpublished reserve races and a provisional category assignment.
+- The proposed split is 50 reserve-derived AMA races and 20 professional reserve races:
+  - AMA: 43 ordinary one-day road races (1.AMA) + 7 short stage tours (2.AMA).
+  - Professional: 8 one-day TT/TTT races (remain 1.2) + 5 TT/TTT stage tours + 7 other stage tours (remain/review as 2.1/2.2).
+- Selected AMA reserve stage tours: Vuelta de Bolivia, Bahamas Islands Tour, Tour of Botswana, Tour of Madagascar, Pakistani Tour, Tour of Turkmenistan, Tour of Zimbabwe. Each is 2–4 stages.
+- All 70 reserve templates have been inventoried. 62 are marked for national-championship use, 25 national-association use, and all 70 general reserve. The plan preserves these source records and uses calendar copies; no reserve source has been modified or published.
+- The 43 ordinary one-day AMA candidates include 16 without KOM points and 3 without intermediate sprints. These require a route-specific review; add a realistic KOM only where elevation/road geometry supports it. A finish-based points classification can remain available without an intermediate sprint.
+- Country weather normals cover all reserve countries (53 weekly records each). A preliminary screen found December unsuitable for several colder/high-altitude countries; the exact candidate-month screen and restrictions are documented in the reserve audit.
+- This remains a provisional category split pending stage-by-stage route validation, climate-at-route/elevation review, and final calendar spacing across continents/months.
+
+## Supabase branch status and cost
+- The temporary branch's preview project is active and accepts SQL, but its branch status later reported `MIGRATIONS_FAILED`. Logs show the branch initially started without `supabase_migrations.schema_migrations` and without the production schema. The branch was therefore not a full clone of production.
+- Focused tests were run on a minimal synthetic schema harness. This is valid for isolated logic checks but not sufficient for full production-schema validation.
+- The application-RPC integration migration (`20261227204000_enforce_ama_application_preview_eligibility_v1.sql`) has been committed but not applied to the branch because the harness lacks the full production schema and dependencies.
+- No production schema or application function has been changed. The roadmap ticket is in Development / High priority.
