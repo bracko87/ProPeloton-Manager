@@ -126,3 +126,24 @@ The 70 active unpublished reserve templates are not interchangeable:
   - Final verification: 2 AMA category rows, 5 one-day points rows, 15 stage points rows, 3 successful synthetic race entries, 0 invalid non-amateur AMA entries.
 - This validates the category/ranking DDL and trigger behavior within the minimal harness only. It does not yet validate the migration against the complete production schema, actual application RPCs, UI, race award generator, or real reserve records.
 - The isolated branch is still running and accruing $0.01344/hour. Delete it after the remaining isolated checks are complete to stop the charge.
+
+
+## AMA prize-distribution implementation (branch-only, 2026-12-27)
+- Added `supabase/migrations/20261227202000_add_ama_prize_distribution_v1.sql`.
+  - Seeds 1.AMA one-day buckets: 85% one-day finish top 20, 10% mountain, 5% points. The rank vector allocates 50% of the total race fund to places 1–3 and 35% to places 4–20.
+  - Seeds 2.AMA stage buckets using the existing 2.2 architecture: 45% final GC, 8% mountain, 10% points, 8% team, 4% young rider, 25% stage finishes. Bucket shares total 100%.
+  - Extends the existing prize award generator only for 1.AMA so final one-day mountain and points classifications are paid. Existing professional one-day categories retain their current behavior.
+- The first isolated award test exposed a rank-vector shortfall (the one-day finish vector summed to 98.8235%, leaving $300 unpaid on a $30,000 race). Corrected the rank-4 allocation so places 4–20 receive exactly 35% of the total fund.
+- The next isolated test exposed normal per-award rounding drift in stage-race payouts (+$2 on a $30,000 fixture). Added `supabase/migrations/20261227203000_reconcile_ama_prize_rounding_v1.sql`:
+  - On final AMA generation only, compares all non-cancelled awards with the configured prize fund.
+  - Applies any small residual to the lowest pending award (prefers last-place finish awards); never edits paid awards.
+  - Fails closed if no pending award can safely absorb the residual or if the adjustment would make an award negative.
+- Added `supabase/tests/ama_prize_distribution_rules_test.sql` for bucket shares, 50%/35% top-20 split, mountain/points shares, stage bucket totals and rounding guard.
+- Isolated Supabase branch test results:
+  - One-day AMA $30,000 fixture: total awarded $30,000; top three $15,000; places 4–20 $10,500; mountain $3,000; points $1,500.
+  - Two-stage AMA $30,000 fixture: total awarded exactly $30,000 after rounding reconciliation.
+  - The first incomplete stage fixture intentionally had missing rank rows and underpaid; after adding complete classification rows for all configured prize ranks, the final test passed. This is expected because the generator only pays actual ranked finishers.
+  - The read-only AMA prize configuration regression test passed.
+- Read-only production trigger audit confirms the AMA guard trigger name sorts after the existing participating-club normalization trigger and national-race guard, so it checks the normalized participating club. No production writes were performed.
+- These tests use synthetic data in the minimal isolated schema harness. They do not prove compatibility with the complete production schema or full real race settlement lifecycle.
+- Current AMA prize implementation remains on the feature branch only. Do not merge or deploy without the user's separate approval.
