@@ -346,3 +346,10 @@ The 70 active unpublished reserve templates are not interchangeable:
 ## AMA stage-race field cap correction
 - Aligned `2.AMA` with the user's 12–18 team target: target 14, minimum 8, maximum 18. Previously it was capped at 16.
 - Updated the category migration and SQL regression test to assert the stage AMA maximum is 18.
+
+
+## Prize settlement safety review — 2026-12-27
+A source review of the proposed AMA prize generator found two correctness risks; both are corrected in the feature migration and covered by the SQL regression test:
+1. Conflict upserts could previously update an already-paid award. All five upsert branches now update only rows whose existing award status is `pending`; paid awards remain immutable.
+2. The rounding reconciler could absorb a missing classification bucket or incomplete results into an arbitrary last-place award. It now permits only a bounded integer-rounding residual (based on award-row count) and raises an exception for larger gaps. In particular, if a one-day route has no mountain classification, the missing 10% cannot be silently redistributed: a route-level prize policy must explicitly allocate it before that race can settle.
+The isolated Supabase branch `ama-isolated-validation` reached `MIGRATIONS_FAILED` during provisioning. Its project reference is not yet accessible through the project lookup, so no migration has been applied to it. Do not retry on production. Diagnose the branch provisioning/migration replay separately before isolated execution.
