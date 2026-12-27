@@ -121,7 +121,7 @@ WITH seed(name,source_tier,target_tier,final_position,expected_credit,division) 
  ('Annual Funding QA Amateur','amateur','amateur',1,500000::bigint,'annual-funding-qa-amateur')
 ), inserted AS (
  INSERT INTO public.clubs(name,country_code,primary_color,secondary_color,logo_path,club_tier,tier2_division,tier3_division,amateur_division,is_ai,is_active,club_type)
- SELECT name,'DE','#123456','#654321','annual-funding-qa/fixture.svg',target_tier::public.club_tier,
+ SELECT name,'AL','#123456','#654321','annual-funding-qa/fixture.svg',target_tier::public.club_tier,
    CASE WHEN target_tier='proteam' THEN 'PRO_EAST' END,
    CASE WHEN target_tier='continental' THEN 'CONTINENTAL_EUROPE' END,
    CASE WHEN target_tier='amateur' THEN 'CENTRAL_EUROPE' END,
