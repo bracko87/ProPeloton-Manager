@@ -94,10 +94,24 @@ jobs:
       - name: Verify actual ledger, supply and vehicle atomicity and participant synchronization
         working-directory: docs/race-registration-24h
         run: psql -X -v ON_ERROR_STOP=1 -f fixture-finalization.sql
-      - name: Install scheduler fixture and actual scheduler candidate
+      - name: Install scheduler fixture and production bounded-retry helper source
         working-directory: docs/race-registration-24h
         run: |
           psql -X -v ON_ERROR_STOP=1 -f fixture-scheduler-schema.sql
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          source = Path("../../supabase/migrations/20261223220300_automatic_startlist_bounded_retry.sql").read_text()
+          name = "private.complete_regular_race_lineup_v1"
+          pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\\(.*?\\bAS (\\$[a-zA-Z_]*\\$).*?\\1;"
+          matches = list(re.finditer(pattern, source, re.M | re.S))
+          assert len(matches) == 1, (name, len(matches))
+          Path("/tmp/registration-production-lineup-helper.sql").write_text(matches[0].group(0))
+          PY
+          # Install the full bounded-retry helper body, not the older candidate copy.
+          psql -X -v ON_ERROR_STOP=1 -f /tmp/registration-production-lineup-helper.sql
+          # Apply the guarded declaration patch to this full function before exercising it.
+          psql -X -v ON_ERROR_STOP=1 -f ../../supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql
           python3 - <<'PY'
           import re
           from pathlib import Path
