@@ -341,3 +341,8 @@ The 70 active unpublished reserve templates are not interchangeable:
 - The assertion reports `universal-race-stage-runner: missing pinned primary module buildProductionRaceInputScenarioV1.ts`.
 - Repository inspection shows the module exists at `src/universal-race-engine/buildProductionRaceInputScenarioV1.ts`. The failure is a **worker URL pin mismatch**, not a missing module: the runner imports this module from commit `38c7635fd9727b85aee1b1d843cd14963a2a0885`, while the verifier expects the `RELEASE_SHA` `878aa8ae0db95d97fa5385513d2c1394e3a791a2` for that module.
 - The worker and verifier were not changed because this is unrelated to AMA and requires a separate race-engine provenance review. Do not weaken or bypass the pin assertion.
+
+
+## AMA stage-race field cap correction
+- Aligned `2.AMA` with the user's 12–18 team target: target 14, minimum 8, maximum 18. Previously it was capped at 16.
+- Updated the category migration and SQL regression test to assert the stage AMA maximum is 18.
