@@ -81,7 +81,7 @@ Every stage must have:
 ## Release gates
 
 1. Finalize reserve category assignments and preserve the source pool.
-2. Complete route-level audit for the 50 AMA reserve copies, including the 16 one-day road reserves currently missing KOM markers.
+2. Complete route-level audit for the 50 AMA reserve copies, including 24 one-day reserve templates without KOM markers; distinguish flat road races from time trials and do not invent climbs.
 3. Research and author 130 new AMA race proposals, 65 for each half-year.
 4. Verify every monthly continent balance, temperature window, race overlap, team count, prize fund, points and stage limit.
 5. Seed the 200 calendar copies on the feature branch only.
