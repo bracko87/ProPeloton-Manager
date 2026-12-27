@@ -67,3 +67,22 @@ The user successfully executed `local-implementation-smoke-v2.sql` on PostgreSQL
 This simulation has been prepared but not yet executed. It is local-only and guarded to `ppm_v29_full_integration_test` on `127.0.0.1:55432`.
 
 The production read-only inspection also confirmed the atomic season-transition persistence guard rejects finance writes only while the atomic guard is active. The annual funding helper is intended to run after the completed transition via the trusted post-transition wrapper; the local simulation tests this post-transition path with a completed fake run.
+
+## Latest ledger runtime verification — PASS
+
+User executed `local-ledger-payment-simulation.sql` successfully against local PostgreSQL 17 database `ppm_v29_full_integration_test`.
+- First invocation: `new_transactions=9`, `new_cash=6200000`, target season 2.
+- Five synthetic team balances matched exact expected credits.
+- Nine balanced transactions and nine event locks were verified.
+- Treasury debit matched $6,200,000.
+- Second invocation: `new_transactions=0`, `new_cash=0`; no duplicate payments.
+- Full fixture and ledger transaction rolled back successfully.
+
+## Sponsor growth review corrections
+
+Further source review found and corrected three issues before sponsor runtime testing:
+- Main sponsor rotation now rebuilds the raw contract total from full-season guarantee plus full-season bonus, instead of treating the guarantee component alone as the contract total before 5% growth.
+- World Tier technical sponsor guarantees now also receive the 5% annual factor; previously Continental and Pro technical ranges were scaled but World Tier was not.
+- Secondary sponsor fallback values are now scaled by the annual factor as well as the generated normal-range values.
+
+The consolidated rollback smoke package was refreshed with these corrected sponsor sources (commit 290fd06c). Sponsor runtime generation/refresh testing is still outstanding. Production remains unchanged.
