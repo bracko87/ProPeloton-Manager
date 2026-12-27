@@ -300,6 +300,25 @@ begin
       return jsonb_build_object(
         'status','completed','placement',v_placement,'benefits',v_benefits
       );
+    elsif v_benefits->>'status'='sponsor_pending' then
+      insert into private.saturn_converted_team_migration_jobs_v1(
+        user_id,club_id,status,last_result,attempts,last_error,
+        next_attempt_at,updated_at
+      ) values (
+        p_user_id,v_club.id,'pending',
+        jsonb_build_object('placement',v_placement,'benefits',v_benefits),
+        1,v_benefits->>'sponsor_error',now()+interval '30 minutes',now()
+      )
+      on conflict (user_id) do update
+      set status='pending',last_result=excluded.last_result,
+          attempts=private.saturn_converted_team_migration_jobs_v1.attempts+1,
+          last_error=excluded.last_error,
+          next_attempt_at=excluded.next_attempt_at,
+          updated_at=now(),completed_at=null;
+      return jsonb_build_object(
+        'status','pending','reason','sponsor_pending',
+        'placement',v_placement,'benefits',v_benefits
+      );
     end if;
   end if;
 
