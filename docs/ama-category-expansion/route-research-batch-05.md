@@ -20,12 +20,12 @@ This batch prioritizes North America and Africa to improve geographic diversity.
 - Proposed class: `1.AMA`, one-day.
 - Start/finish: Rusizi → Huye.
 - Competitive distance: 144.0 km.
-- Grounded elevation gain: 3,348 m (official Tour du Rwanda 2025 roadbook stage profile).
+- Grounded elevation gain: **conflicting official figures** — the detailed Stage 5 roadbook page shows D+ 3,348 m, while the roadbook's stage summary/map page lists D+ 3,742 m. Do not select either figure for the game until the organizer's GPX or corrected stage profile resolves the discrepancy.
 - Grounded KOM points: Giheke 10.5 km; Gisakura 32.2 km; Nyungwe National Park 52.0 km.
 - Grounded sprint point: Nyamagabe 116.3 km.
 - Terrain: mountainous, repeated long climbs and descents through the Nyungwe region.
 - Proposed field/fund: 12–16 teams; $30,000.
-- Status: **strong route candidate, safety review required**. The roadbook flags multiple fast/curvy descents, including a 3 km descent near Giheke and a 6 km descent near Nyamagabe. The exact race route, profile and checkpoint positions are published. Confirm current road condition and race convoy controls before adoption.
+- Status: **strong route candidate, elevation discrepancy and safety review required**. The roadbook flags multiple fast/curvy descents, including a 3 km descent near Giheke and a 6 km descent near Nyamagabe. Route and checkpoint positions are published, but official D+ differs between the detailed stage page (3,348 m) and the summary page (3,742 m). Resolve against GPX before adoption.
 - Source: Tour du Rwanda 2025 official roadbook, Stage 5 Rusizi–Huye (route schedule and profile): https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf
 
 ## 3. Rubavu–Karongi Kivu Lakeside Classic — Rwanda
@@ -33,12 +33,12 @@ This batch prioritizes North America and Africa to improve geographic diversity.
 - Proposed class: `1.AMA`, one-day.
 - Start/finish: Rubavu → Karongi.
 - Competitive distance: 95.1 km.
-- Grounded elevation profile: start 1,543 m, finish 1,504 m; full profile published in the official roadbook. Total ascent figure should be extracted from the GPX before seeding.
+- Grounded elevation gain: 2,148 m in the official Tour du Rwanda stage summary. Start 1,543 m, finish 1,504 m; full profile published in the official roadbook.
 - Grounded KOM points: Gashwati Mukura National Park 30.8 km; Rutsiro 62.6 km; Foyer Kayenzi 84.2 km.
 - Grounded sprint points: Gacaca 41.8 km; Rubengera 78.0 km.
 - Terrain: hilly/mountainous, repeated climbing on the Lake Kivu corridor.
 - Proposed field/fund: 12–16 teams; $25,000.
-- Status: **strong route candidate, GPX ascent and safety review required**. The roadbook flags a long fast/curvy descent around 52.8–64.0 km and a further descent near 84.2–88.5 km. This is a compact but climbing-intensive one-day race.
+- Status: **strong route candidate, safety review required**. The official stage summary reports 2,148 m ascent. The roadbook flags a long fast/curvy descent around 52.8–64.0 km and a further descent near 84.2–88.5 km. This is a compact but climbing-intensive one-day race.
 - Source: Tour du Rwanda 2025 official roadbook, Stage 4 Rubavu–Karongi: https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf
 
 ## 4. Saint-Georges Urban Circuit Classic — Canada (Quebec)
