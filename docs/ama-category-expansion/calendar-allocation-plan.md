@@ -14,7 +14,7 @@ Treat the requested 200 races as the complete 12-month expansion window:
 |---|---:|---:|---:|
 | Existing reserve pool (proposed format-based classification) | 51 | 19 | 70 |
 | New race creation | 130 | 0 | 130 |
-| **Total** | **180** | **20** | **200** |
+| **Total** | **181** | **19** | **200** |
 
 The 130 newly created races are all AMA. Current proposal: schedule the 51 one-day reserve templates as AMA copies and retain the 19 existing stage-race reserve templates in their current 2.1/2.2 classes. The reserve source records remain unchanged and unpublished; calendar instances are copied only after route and date validation. See reserve-classification-proposal.md.
 
