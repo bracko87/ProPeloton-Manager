@@ -192,3 +192,13 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Opened draft PR #365: https://github.com/bracko87/ProPeloton-Manager/pull/365. It is intentionally draft and must not be merged or deployed.
 - GitHub Actions checks have started for PR #365; final results are pending.
 - The temporary Supabase branch was deleted after the focused SQL checks to stop the $0.01344/hour charge. No branch remains and no further hourly charge should accrue. Full production-schema validation is still outstanding; do not infer it from the synthetic harness tests.
+
+
+## First new-route research batch
+- Added `docs/ama-category-expansion/route-research-batch-01.md`.
+- Three route candidates have source-backed distances/elevation: Kigali–Musanze (112.8 km / 2,198 m), Atherton–Port Douglas via the Tablelands (123 km / 1,250 m option; 204 km / 2,000 m longer option), and Ambato–Latacunga (139 km / 1,738 m).
+- Belgrade–Novi Sad and Issyk-Kul remain provisional because the available route evidence needs a paved-road extension or GPX/stage split before seeding.
+- No race dates, sprint/KOM kilometre markers or production race rows were created from this research batch.
+- GitHub CI passed for the UI/category branch at commit `061ec226`: AMA category regression, unit tests, production build and i18n; existing club application eligibility, premium localization, infrastructure/finance/premium UI, Youth Academy, race connection recovery and transfer market alert checks also passed.
+- The separate Race engine validation workflow failed at its unrelated summit source-pin check: unchanged `universal-race-stage-runner` did not contain the expected pinned `buildProductionRaceInputScenarioV1.ts` source. This PR does not modify race-engine worker files. Keep this failure visible and do not suppress it.
+- A new run is queued for the latest route-document commit; the latest confirmed passing AMA workflow is commit `061ec226`.
