@@ -214,3 +214,14 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Taoyuan–North Coast is a research lead only because indexed official evidence does not expose a complete route/distance/profile. Qinghai Lake 8-stage, 1,323.3 km is explicitly excluded from AMA as-is because it exceeds the 2–5 stage limit and is high-altitude.
 - Across route batches 01–02, five routes are sufficiently grounded to proceed to detailed GPX/roadbook extraction (three from batch 01 and three from batch 02 are listed as strong; one route candidate overlaps a one-day route concept and route variants remain pending). None is yet approved for race seeding.
 - Latest CI on commit `8d95d85`: AMA category regression, club eligibility, production build/i18n and other relevant build checks passed; race-engine validation separately failed in unchanged summit source-pin validation. Route batch 02 is documentation-only; its AMA workflow is queued.
+
+
+## Third route research batch
+- Added `docs/ama-category-expansion/route-research-batch-03.md`.
+- Three additional strong Japan candidates, all from the official Tour of Japan 2025 organizer roadbook:
+  - Keihanna Hills Circuit: 103.6 km / 2,181 m; 2 sprint points and 2 Cat.2 KOM points.
+  - Inabe Bairin Park: 127.0 km / 2,176 m; 2 sprint points and 2 Cat.2 KOM points.
+  - Mino Paper Valley: 137.3 km / 1,471 m; 3 sprint points and 2 Cat.2 KOM points.
+- Taiwan Romantic Route 3 is a further strong corridor candidate: 154.3 km, 2 sprints and 2 categorized climbs, but exact endpoints and marker kilometre points require official map/profile extraction.
+- Route research batches 01–03 are now committed. These contain candidate routes, not race seeds. No dates, race rows, reserve changes, financial entries or exact sprint/KOM markers have been added to the application.
+- CI on commit `f798d87` was passing for AMA category regression and related checks; a new run is in progress for the route documentation changes. The separate race-engine summit pin check remains a known failure in unchanged worker code.
