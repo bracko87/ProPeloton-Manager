@@ -471,7 +471,7 @@ begin
         v_full_guaranteed := round((floor(random() * (75000 - 30000 + 1) + 30000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
         v_discount := round((8 + random() * 4)::numeric, 2);
       when 'worldteam' then
-        v_full_guaranteed := floor(random() * (180000 - 75000 + 1) + 75000)::bigint;
+        v_full_guaranteed := round((floor(random() * (180000 - 75000 + 1) + 75000)::bigint)::numeric*power(1.05::numeric,greatest(0,v_season-1)))::bigint;
         v_discount := round((10 + random() * 5)::numeric, 2);
       else
         v_full_guaranteed := 0;
@@ -529,7 +529,9 @@ begin
         'generated_game_month', v_game_month,
         'coverage_months', v_coverage_months,
         'proration_factor', v_proration_factor,
-        'pool_model', 'worldwide_technical_pool'
+        'pool_model', 'worldwide_technical_pool',
+        'annual_growth_rate_pct', 5,
+        'annual_growth_factor', power(1.05::numeric,greatest(0,v_season-1))
       )
     );
 
