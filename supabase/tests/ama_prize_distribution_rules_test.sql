@@ -48,7 +48,7 @@ begin
   if position('rounding tolerance' in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
     then raise exception 'AMA prize generator must reject non-rounding prize gaps'; end if;
 
-  if position("status = 'pending'" in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
+  if position($needle$status = 'pending'$needle$ in pg_get_functiondef('public.generate_race_prize_awards_v1(uuid,uuid,boolean)'::regprocedure))=0
     then raise exception 'AMA prize upserts must not modify paid awards'; end if;
 
   raise notice 'PASS: AMA prize buckets, top-20 split, classification shares and final rounding guard';
