@@ -12,21 +12,21 @@ Treat the requested 200 races as the complete 12-month expansion window:
 
 | Source | AMA | Professional | Total |
 |---|---:|---:|---:|
-| Existing reserve pool (provisional classification) | 50 | 20 | 70 |
+| Existing reserve pool (proposed format-based classification) | 51 | 19 | 70 |
 | New race creation | 130 | 0 | 130 |
 | **Total** | **180** | **20** | **200** |
 
-The 130 newly created races are all AMA. The reserve source records remain unchanged and unpublished; calendar instances are to be copied from reserve templates only after route and date validation.
+The 130 newly created races are all AMA. Current proposal: schedule the 51 one-day reserve templates as AMA copies and retain the 19 existing stage-race reserve templates in their current 2.1/2.2 classes. The reserve source records remain unchanged and unpublished; calendar instances are copied only after route and date validation. See reserve-classification-proposal.md.
 
 ## Half-year allocation
 
 | Period | AMA reserve copies | Pro reserve copies | New AMA races | Total |
 |---|---:|---:|---:|---:|
 | Season 1 Jul–Dec | 25 | 10 | 65 | 100 |
-| Season 2 Jan 5–Jun | 25 | 10 | 65 | 100 |
-| **Total** | **50** | **20** | **130** | **200** |
+| Season 2 Jan 5–Jun | 26 | 9 | 65 | 100 |
+| **Total** | **51** | **19** | **130** | **200** |
 
-This produces 90 AMA races and 10 professional reserve races in each half-year.
+This produces 90 AMA races and 10 professional reserve races in Season 1, and 91 AMA races and 9 professional reserve races in Season 2.
 
 ## Monthly capacity targets
 
@@ -50,7 +50,7 @@ Use 16–17 races per month. These are capacity targets, not final dates:
 ## Geographic balance
 
 - Every month must contain at least one AMA race in each represented continent: Africa, Asia, Americas, Europe, and Oceania.
-- The calendar should not become Europe-heavy. The reserve pool is already concentrated in Africa (36), Asia (16), Americas (10), Oceania (5), and Europe (3); new races should correct any monthly gaps rather than add more European volume.
+- The calendar should not become Europe-heavy. The reserve pool is concentrated outside Europe; the live country distribution should be used for monthly balancing rather than assuming every reserve race is suitable for the month in which its country is climatically viable.
 - A team's local-region options should be available every month. Avoid a design where teams from one continent have no nearby AMA race for multiple consecutive months.
 - Overlap dates deliberately only where that gives local teams alternatives. Avoid forcing amateur teams into expensive intercontinental travel.
 
@@ -81,7 +81,7 @@ Every stage must have:
 ## Release gates
 
 1. Finalize reserve category assignments and preserve the source pool.
-2. Complete route-level audit for the 50 AMA reserve copies, including 24 one-day reserve templates without KOM markers; distinguish flat road races from time trials and do not invent climbs.
+2. Complete route-level audit for the 51 proposed AMA reserve copies, including 24 one-day reserve templates without KOM markers; distinguish flat road races from time trials and do not invent climbs.
 3. Research and author 130 new AMA race proposals, 65 for each half-year.
 4. Verify every monthly continent balance, temperature window, race overlap, team count, prize fund, points and stage limit.
 5. Seed the 200 calendar copies on the feature branch only.
@@ -89,3 +89,7 @@ Every stage must have:
 7. Only then request separate approval for production migration/deployment.
 
 No production calendar rows have been inserted or modified by this planning document.
+
+
+## Updated reserve classification proposal (2026-12-27)
+The format-based proposal is 51 AMA reserve-derived one-day races and 19 professional reserve-derived stage races (4 existing 2.1 + 15 existing 2.2), rather than the earlier provisional 50/20 estimate. See `reserve-classification-proposal.md`. This remains subject to TT scoring, climate, route and intended-use validation; no source rows or calendar rows have been changed.
