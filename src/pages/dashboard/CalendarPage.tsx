@@ -87,6 +87,7 @@ type RaceCalendarItem = RaceCalendarEntry & {
 }
 
 type RaceEntryRules = {
+  metadata?: JsonRecord | null
   race_id: string
   applications_status: RaceApplicationStatus | null
   target_teams: number | null
@@ -731,6 +732,11 @@ function getRaceTypeBadgeClass(raceType: string | null | undefined): string {
   return 'bg-gray-100 text-gray-700'
 }
 
+function normalizeCalendarV2Status(status: string | null, metadata: unknown): string | null {
+  const marker = asRecord(asRecord(metadata)?.registration_v2)
+  return String(marker?.version) === '2' && ['applied', 'provisionally_accepted'].includes(status?.toLowerCase() ?? '') ? 'under_review' : status
+}
+
 function getRaceApplicationBadgeClass(status?: string | null): string {
   switch (status?.toLowerCase()) {
     case 'open':
@@ -1104,6 +1110,7 @@ export default function CalendarPage(): JSX.Element {
               .in('status', [
                 'applied',
                 'under_review',
+                'provisionally_accepted',
                 'accepted',
                 'declined',
                 'withdrawn',
@@ -1130,7 +1137,7 @@ export default function CalendarPage(): JSX.Element {
                   supabase
                     .from('race_entry_rules')
                     .select(
-                      'race_id, applications_status, target_teams, max_teams, min_riders_per_team, max_riders_per_team'
+                      'race_id, applications_status, target_teams, max_teams, min_riders_per_team, max_riders_per_team, metadata'
                     )
                     .in('race_id', chunk)
                 )
@@ -1226,7 +1233,7 @@ export default function CalendarPage(): JSX.Element {
               ),
               accepted_teams: toCount(row.accepted_teams),
               existing_application_status:
-                toNullableString(row.existing_application_status) ?? userEntry?.status ?? null
+                normalizeCalendarV2Status(toNullableString(row.existing_application_status) ?? userEntry?.status ?? null, entryRules?.metadata)
             } as RaceCalendarItem
           })
 
