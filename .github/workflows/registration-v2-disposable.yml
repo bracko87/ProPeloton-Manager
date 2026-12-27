@@ -103,7 +103,7 @@ jobs:
           from pathlib import Path
           source = Path("../../supabase/migrations/20261223220300_automatic_startlist_bounded_retry.sql").read_text()
           name = "private.complete_regular_race_lineup_v1"
-          pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\\(.*?\\bAS (\\$[a-zA-Z_]*\\$).*?\\1;"
+          pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
           matches = list(re.finditer(pattern, source, re.M | re.S))
           assert len(matches) == 1, (name, len(matches))
           Path("/tmp/registration-production-lineup-helper.sql").write_text(matches[0].group(0))
