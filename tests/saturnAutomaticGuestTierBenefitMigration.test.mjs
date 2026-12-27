@@ -60,12 +60,12 @@ test('starting-capital gap is calculated from original finance ledger, never cur
 
 test('sponsor offers are deferred until next season without changing signed contracts', () => {
   assert.match(sql, /sponsor_target_season integer/)
-  assert.match(sql, /v_sponsor_target_season:=coalesce\(v_sponsor_target_season,v_current_season\+1\)/)
+  assert.match(sql, /v_sponsor_target_season\s*:=\s*coalesce\(v_sponsor_target_season,v_current_season\+1\)/)
   assert.match(sql, /if v_current_season < v_sponsor_target_season then/)
   assert.match(sql, /sponsor_generate_offers_core_v1\(p_club_id,true\)/)
   assert.match(sql, /o\.metadata->>'club_tier' is distinct from v_club\.club_tier::text/)
   assert.match(sql, /status='offered'/)
-  assert.match(sql, /next_season_offers_already_generated/)
+  assert.match(sql, /next_season_offers_already_match_destination_tier/)
   assert.match(sql, /sponsor_pending/)
   assert.match(sql, /v_benefits->>'status'='sponsor_pending'/)
   assert.doesNotMatch(sql, /update public\.club_sponsors/i)
