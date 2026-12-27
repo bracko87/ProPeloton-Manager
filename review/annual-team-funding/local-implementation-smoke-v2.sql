@@ -594,7 +594,7 @@ begin
     'preview_policy_version','v3_scaled_exact_races',
     'offers_previewed',v_previewed);
 end;
-$function$
+$function$;
 -- ===== sponsor-technical-growth-v2.sql =====
 CREATE OR REPLACE FUNCTION public.sponsor_generate_offers_core_v1(p_club_id uuid, p_force boolean DEFAULT false)
  RETURNS TABLE(season_number integer, game_month integer, coverage_months integer, proration_factor numeric, inserted_count integer, main_offers integer, secondary_offers integer, technical_offers integer)
@@ -1171,7 +1171,7 @@ begin
     v_secondary_offers,
     v_technical_offers;
 end;
-$function$
+$function$;
 -- ===== sponsor-secondary-growth-v2.sql =====
 CREATE OR REPLACE FUNCTION public.sponsor_secondary_offer_balance_guard_v2()
  RETURNS trigger
@@ -1233,7 +1233,7 @@ begin
 
   return new;
 end;
-$function$
+$function$;
 -- ===== season-transition-wrapper-v2.sql =====
 CREATE OR REPLACE FUNCTION public.season_transition_engine_apply_rewards_trusted_v2(p_source_season integer)
  RETURNS jsonb
