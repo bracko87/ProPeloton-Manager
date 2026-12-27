@@ -48,3 +48,23 @@ The earlier 50/15/5 reserve classification is a planning target only, not a veri
 - Which 20 reserve-derived competitions are suitable to retain as 1.2/2.2/2.1 after route and date audit.
 - Which 50 reserve-derived competitions are suitable for AMA; preserve all source reserve rows regardless.
 - City/route-level weather validation is stronger than country averages; use city/route evidence where available.
+
+
+## Further verified integration findings
+- The authoritative club tier enum is `public.club_tier` with values `worldteam`, `proteam`, `continental`, `amateur`. AMA eligibility must check `clubs.club_tier = 'amateur'`; do not infer eligibility from the legacy `world_tier` integer or division text.
+- The current shared application eligibility helper `public.club_race_application_allowed_v1(uuid)` only excludes national/world championship race metadata and category codes. It does not enforce category-specific team tier eligibility.
+- At least two application write paths exist: `public.apply_for_race_v1(uuid,uuid)` and `public.submit_race_application_pre_uwt_policy_v1(uuid,uuid)`. The preview path `public.quote_race_application_pre_uwt_policy_v1(uuid,uuid)` also reports `can_apply`. All three must agree on AMA eligibility. Do not rely on a frontend-only disabled button.
+- `public.get_race_application_preview_v1(uuid,uuid)` is another preview path and also needs consistent eligibility messaging.
+- The ranking award generator `public.generate_race_ranking_point_awards_v1(uuid,uuid,boolean)` already resolves the class from `race_entry_rules.race_class_code` / `races.category` and joins `race_ranking_point_rules` by class and source_type. It can support AMA only when complete class/source/rank rows exist.
+- The prize award generator `public.generate_race_prize_awards_v1(uuid,uuid,boolean)` resolves the class through `race_entry_rules` and joins `race_prize_bucket_rules`. It supports stage finish, final GC, final mountain, final points, final young and team buckets for stage races; for one-day races it currently generates the oneday_finish bucket (plus a team bucket). The requested one-day top-3 / places 4–20 / mountain / points split is not fully represented by existing one-day logic and requires a deliberate tested extension. Do not seed AMA prize buckets before that code path is ready.
+- The prize bucket generator allocates percentages from the configured class bucket rules; all AMA bucket shares and rank distributions must sum to 100% and must never exceed the race fund after rounding.
+- The current application submit paths are security-definer functions and must validate the authenticated user's ownership of the supplied club before trusting its tier. Preserve existing Saturn guards, national-race guards, registration V2 deadlines, and application status behaviour.
+
+## Risk reclassification
+This is **HIGH RISK** for production because it changes eligibility enforcement, rankings and financial award calculations, plus creates many future race records. The work must use an isolated database for migration and award tests. GitHub branch work can proceed directly; no live Supabase DDL/DML should be executed during this implementation phase.
+
+## Current execution status
+- GitHub branch created and initial audit document committed.
+- Supabase investigation performed read-only.
+- No production database changes, race clones, new race records, merges or deployments performed.
+- Next implementation slice: write migration and focused SQL tests for category rules and AMA ranking points only; keep prize bucket and application-policy changes separate until their integration tests are ready.
