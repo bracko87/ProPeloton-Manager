@@ -158,9 +158,13 @@ FROM annual_funding_fixture f JOIN public.clubs c ON c.id=f.club_id;
 
 -- Isolate this fake completed transition from any existing test history.
 UPDATE public.game_state SET season_number=2 WHERE id=true;
-UPDATE public.season_transition_control_v1
-SET timeline_id=gen_random_uuid(),is_armed=false,armed_source_season=NULL,armed_target_season=NULL,armed_at=NULL,armed_note='rollback-only annual funding fixture'
-WHERE id=true;
+INSERT INTO public.season_transition_control_v1(
+ id,timeline_id,is_armed,armed_source_season,armed_target_season,armed_at,armed_note
+)
+VALUES(true,gen_random_uuid(),false,NULL,NULL,NULL,'rollback-only annual funding fixture')
+ON CONFLICT(id) DO UPDATE SET
+ timeline_id=excluded.timeline_id,is_armed=false,armed_source_season=NULL,
+ armed_target_season=NULL,armed_at=NULL,armed_note=excluded.armed_note;
 
 INSERT INTO public.season_transition_runs_v1(timeline_id,source_season,target_season,status,finished_at)
 SELECT timeline_id,1,2,'completed',now()
