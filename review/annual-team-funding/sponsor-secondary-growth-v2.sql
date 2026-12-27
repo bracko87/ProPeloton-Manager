@@ -37,7 +37,7 @@ begin
   if new.full_season_guaranteed_amount is null
      or new.full_season_guaranteed_amount < v_min
      or new.full_season_guaranteed_amount > v_max then
-    new.full_season_guaranteed_amount := public.sponsor_roll_secondary_full_guaranteed(v_tier);
+    new.full_season_guaranteed_amount := round(public.sponsor_roll_secondary_full_guaranteed(v_tier)::numeric * power(1.05::numeric,greatest(0,new.season_number-1)))::bigint;
   end if;
 
   v_factor := greatest(0.01,least(1.0,coalesce(new.proration_factor,1.0)));
