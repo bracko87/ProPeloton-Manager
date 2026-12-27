@@ -92,3 +92,19 @@ The consolidated rollback smoke package was refreshed with these corrected spons
 The first user execution of the refreshed smoke bundle passed the 100 ranking checks, 6 movement checks, Season 1 no-op, and 10-season 5% sponsor growth regression, then stopped at the second sponsor function definition. Root cause: source function files ended with the dollar-quote terminator but omitted the SQL statement semicolon. This was a packaging/syntax defect, not a financial assertion failure.
 
 Corrected all four source SQL files (main sponsor, technical sponsor, secondary sponsor, season-transition wrapper) to end each CREATE FUNCTION statement with a semicolon, then rebuilt the consolidated smoke bundle. New bundle commit: 6cf2ae10407a87e1225e0ce9e04a8f15e7521405. No production writes/deployment.
+
+## Final consolidated smoke rerun — PASS (27 Dec 2026)
+
+The user reran the corrected immutable bundle commit `6cf2ae10407a87e1225e0ce9e04a8f15e7521405` on PostgreSQL 17 / `ppm_v29_full_integration_test`.
+- 100 exact ranking checks, 6 movement cases and Season 1 no-op passed.
+- Ten-season compound 5% sponsor growth regression passed.
+- All annual funding, reward replacement, sponsor growth and season-transition SQL function definitions installed successfully in one transaction.
+- Script emitted final PASS and ROLLBACK; no local changes persisted.
+
+## Production integration inspection
+
+Read-only Supabase inspection found the current post-transition reward path:
+`season_transition_engine_apply_rewards_v2` -> `season_transition_engine_apply_rewards_trusted_v2` -> `admin_apply_competition_rewards_after_transition_v1` -> `apply_competition_rewards_v1`.
+The current admin wrapper returns early when a source-season reward guard already exists. Annual funding must be integrated into this path with its own atomic idempotency key and retry-safe semantics, including the already-applied reward branch, so a partially migrated/previously rewarded season cannot silently skip annual funding. The annual funding call must execute only after a completed transition and after destination season state is active.
+
+The review branch currently contains review/test SQL artifacts only; it is 58 commits ahead of main but contains no production migration for this feature. Production schema/functions remain unchanged. Do not merge or deploy this branch as-is. Next work is to create an ordered migration from the reviewed definitions, add annual funding to the trusted post-transition wrapper with correct retry handling, and add sponsor runtime + transition integration tests before PR review.
