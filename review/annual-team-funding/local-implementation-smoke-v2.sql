@@ -274,7 +274,7 @@ begin
     raise exception 'Live mode disabled in this preview version. Use p_dry_run = true.';
   end if;
 end;
-$function$
+$function$;
 
 
 -- ===== reward-transition-check-v2.sql =====
@@ -346,7 +346,7 @@ begin
     'preview_user_coin_total',v_user_coins,'sporting_playoff_promotions_all',v_all_sporting_playoff,
     'sporting_playoff_promotions_payable',v_expected_playoff,'sporting_playoff_promotions_removed_inactive',v_removed_playoff);
 end;
-$function$
+$function$;
 
 
 -- ===== sponsor-main-growth-v2.sql =====
@@ -603,7 +603,7 @@ begin
     'preview_policy_version','v3_scaled_exact_races',
     'offers_previewed',v_previewed);
 end;
-$function$
+$function$;
 
 
 -- ===== sponsor-technical-growth-v2.sql =====
@@ -1180,7 +1180,7 @@ begin
     v_secondary_offers,
     v_technical_offers;
 end;
-$function$
+$function$;
 
 
 -- ===== sponsor-secondary-growth-v2.sql =====
@@ -1244,7 +1244,7 @@ begin
 
   return new;
 end;
-$function$
+$function$;
 
 
 -- ===== season-transition-wrapper-v2.sql =====
@@ -1286,7 +1286,7 @@ begin
 
   return v_result;
 end;
-$function$
+$function$;
 
 SELECT 'PASS: annual funding, reward replacement and sponsor growth SQL installed; all changes rolled back' AS result;
 ROLLBACK;
