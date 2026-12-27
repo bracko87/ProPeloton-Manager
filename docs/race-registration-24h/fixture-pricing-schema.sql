@@ -27,7 +27,7 @@ INSERT INTO public.travel_country_geography_v1 VALUES
 ('FR',46.000000,2.000000),
 ('RS',44.016500,21.005900),
 ('US',38.000000,-97.000000);
-CREATE TABLE public.club_staff(id uuid PRIMARY KEY,club_id uuid,is_active boolean,role_type text,staff_name text,salary_weekly bigint);
+ALTER TABLE public.club_staff ADD COLUMN IF NOT EXISTS staff_name text, ADD COLUMN IF NOT EXISTS salary_weekly bigint;
 CREATE TABLE public.club_equipment_setup_presets(id uuid PRIMARY KEY,club_id uuid);
 ALTER TABLE public.race_entry_rules ADD COLUMN participation_fee_cash bigint DEFAULT 1000;
 CREATE FUNCTION public.get_race_travel_fatigue_preview_v1(uuid,uuid) RETURNS jsonb LANGUAGE sql AS $$ SELECT '{"available":false}'::jsonb $$;
