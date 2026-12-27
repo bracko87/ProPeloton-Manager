@@ -326,3 +326,18 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Taiwan Romantic Route 3 Road Classic: 154.3 km, two sprints, two categorized climbs; Cat.1 KOM at 84.1 km. Exact start/finish and second climb position pending.
 - Taipei City Eight-Lap Circuit Classic: 83.2 km, 8 × 10.4 km, sprints at 20.8, 41.6 and 62.4 km; minimum-distance and circuit verification pending.
 - These add Asian candidates but are not seed-ready; no dates or calendar records were created.
+
+
+## Monthly six-continent allocation baseline
+- Added `monthly-continental-allocation.md`.
+- The 130 new AMA races are split 65 in Jul–Dec (Season 1) and 65 in Jan 5–Jun (Season 2); 10–11 new races per month.
+- Every month contains at least one new race on each continent (Africa, Asia, South America, North America, Europe, Oceania).
+- Annual continent targets: Africa 30, Asia 26, South America 20, North America 18, Europe 18, Oceania 18.
+- The full annual structure is 50 AMA reserve copies + 130 new AMA + 20 professional reserve copies = 200. Each half-year is 25 AMA reserve + 65 new AMA + 10 professional reserve = 100.
+- This is a monthly allocation baseline only, not a dated calendar. Exact race/date selection still requires real route and climate validation. January 1–4 remain empty; December route average must be 15–40°C.
+
+## Race-engine validation failure — exact diagnosis (not changed)
+- Latest race-engine workflow job failed at `scripts/verify-summit-worker-pins.mjs`, before all later race-engine checks ran.
+- The assertion reports `universal-race-stage-runner: missing pinned primary module buildProductionRaceInputScenarioV1.ts`.
+- Repository inspection shows the module exists at `src/universal-race-engine/buildProductionRaceInputScenarioV1.ts`. The failure is a **worker URL pin mismatch**, not a missing module: the runner imports this module from commit `38c7635fd9727b85aee1b1d843cd14963a2a0885`, while the verifier expects the `RELEASE_SHA` `878aa8ae0db95d97fa5385513d2c1394e3a791a2` for that module.
+- The worker and verifier were not changed because this is unrelated to AMA and requires a separate race-engine provenance review. Do not weaken or bypass the pin assertion.
