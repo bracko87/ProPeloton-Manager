@@ -66,6 +66,7 @@ declare
   v_cash_after numeric;
   v_reserved integer;
   v_funding_tx uuid;
+  v_old_finance_internal text := coalesce(current_setting('finance.internal',true),'');
 begin
   if p_club_id is null then raise exception 'Club ID required'; end if;
   perform pg_advisory_xact_lock(hashtextextended('saturn-align:'||p_club_id::text,81));
@@ -189,6 +190,7 @@ begin
         'credit_amount',v_delta
       )
     ) into v_funding_tx;
+    perform set_config('finance.internal',v_old_finance_internal,true);
   end if;
 
   select avg(r.overall)::numeric into v_after
