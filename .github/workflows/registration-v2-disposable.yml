@@ -116,7 +116,7 @@ jobs:
           import re
           from pathlib import Path
           source = Path("runtime-finalizer-candidate.sql").read_text()
-          names = ["private.complete_regular_race_lineup_v1", "public.process_due_race_startlist_deadlines_v1"]
+          names = ["public.process_due_race_startlist_deadlines_v1"]
           selected = []
           for name in names:
               pattern = r"^CREATE OR REPLACE FUNCTION " + re.escape(name) + r"\(.*?\bAS (\$[a-zA-Z_]*\$).*?\1;"
