@@ -242,3 +242,13 @@ The 70 active unpublished reserve templates are not interchangeable:
 - The live reserve audit found 24 one-day reserve templates without KOM markers (not the 16 previously noted). The 24 include TTs and flat road races; no artificial climbs should be added. Updated reserve audit document.
 - The 70-row inventory table in the reserve audit currently transcribes 50 of the 51 one-day reserve names due a truncated connector response; one name is explicitly flagged for direct export reconciliation rather than guessed.
 - Latest route batch commit `8c9cc328`; no production race records or reserve source rows were modified.
+
+
+## Fifth route research batch
+- Added `docs/ama-category-expansion/route-research-batch-05.md`, focusing on North America and Africa.
+- Strong route candidates with organizer-published distance, climb and sprint data:
+  - Silver City Inner Loop, New Mexico: 122.6 km, 1,762 m ascent, 3 Cat.3 KOMs and 2 sprint points. Safety review required for narrow roads, technical descent and railroad crossing.
+  - Rusizi–Huye, Rwanda: 144 km, 3,348 m ascent, 3 KOMs and 1 sprint point. Roadbook warns of multiple fast/curvy descents.
+  - Rubavu–Karongi, Rwanda: 95.1 km, 3 KOMs and 2 sprint points; GPX total ascent still to extract. Several fast/curvy descent warnings.
+- Canada and Colombia corridor leads documented but held until their official GPX/profile and climb/sprint marker data are obtained.
+- No race dates or calendar records were added.
