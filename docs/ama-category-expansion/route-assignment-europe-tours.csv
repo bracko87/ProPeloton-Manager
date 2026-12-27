@@ -1,0 +1,7 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source_url,status
+NEW-042,1,2001-04-04,Gallipoli,Otranto,104,919,https://www.pugliacycletours.com/en/self-guided-tour/puglia-road-tour-from-stones-to-sea-self-guided-8-days/,TOUR_REFERENCE_GPX_PENDING
+NEW-042,2,2001-04-05,Otranto,Lecce,84,470,https://www.pugliacycletours.com/en/self-guided-tour/puglia-road-tour-from-stones-to-sea-self-guided-8-days/,TOUR_REFERENCE_GPX_PENDING
+NEW-042,3,2001-04-06,Lecce,Brindisi,88,348,https://www.pugliacycletours.com/en/self-guided-tour/puglia-road-tour-from-stones-to-sea-self-guided-8-days/,TOUR_REFERENCE_GPX_PENDING
+NEW-119,1,2000-11-04,Kalavryta,Ancient Olympia,100.6,1362,https://cscycling.gr/peloponnese-stage-1/,TOUR_REFERENCE_GPX_CLIMATE_PENDING
+NEW-119,2,2000-11-05,Ancient Olympia,Kalamata,,,https://cscycling.gr/peloponnese-stage-2/,UNVERIFIED_ROUTE_HOLD
+NEW-119,3,2000-11-06,Kalamata,Gythio,108,1909,https://cscycling.gr/peloponnese-stage-3/,TOUR_REFERENCE_GPX_CLIMATE_PENDING
