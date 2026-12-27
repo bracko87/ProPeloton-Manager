@@ -106,4 +106,4 @@ begin
     raise exception 'Live mode disabled in this preview version. Use p_dry_run = true.';
   end if;
 end;
-$function$
+$function$;
