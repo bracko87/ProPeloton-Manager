@@ -202,3 +202,15 @@ The 70 active unpublished reserve templates are not interchangeable:
 - GitHub CI passed for the UI/category branch at commit `061ec226`: AMA category regression, unit tests, production build and i18n; existing club application eligibility, premium localization, infrastructure/finance/premium UI, Youth Academy, race connection recovery and transfer market alert checks also passed.
 - The separate Race engine validation workflow failed at its unrelated summit source-pin check: unchanged `universal-race-stage-runner` did not contain the expected pinned `buildProductionRaceInputScenarioV1.ts` source. This PR does not modify race-engine worker files. Keep this failure visible and do not suppress it.
 - A new run is queued for the latest route-document commit; the latest confirmed passing AMA workflow is commit `061ec226`.
+
+
+## Second route research batch
+- Added `docs/ama-category-expansion/route-research-batch-02.md`.
+- Three strong route candidates with organizer-published distance/elevation/points:
+  - Kaohsiung–Meinong Hakka Road Classic, Taiwan: 146.4 km, 3 KOM, 3 sprints (official Tour de Taiwan route summary).
+  - Iida Highlands Circuit Classic, Japan: 120.9 km, 2,981 m ascent, 3 sprint points and 3 Cat.1 KOM markers (official Tour of Japan organizer).
+  - Sagamihara–Toriibara Hills Classic, Japan: 107.5 km, 1,922 m ascent, 3 sprint points and 3 Cat.2 KOM markers (official Tour of Japan organizer).
+- Flat circuit leads: Taipei Riverside 83.2 km (official source: 8 × 10.4 km, three sprint points; short for AMA unless extended safely) and Tokyo Oi Wharf 104 km / 73 m with three sprint points and no KOM.
+- Taoyuan–North Coast is a research lead only because indexed official evidence does not expose a complete route/distance/profile. Qinghai Lake 8-stage, 1,323.3 km is explicitly excluded from AMA as-is because it exceeds the 2–5 stage limit and is high-altitude.
+- Across route batches 01–02, five routes are sufficiently grounded to proceed to detailed GPX/roadbook extraction (three from batch 01 and three from batch 02 are listed as strong; one route candidate overlaps a one-day route concept and route variants remain pending). None is yet approved for race seeding.
+- Latest CI on commit `8d95d85`: AMA category regression, club eligibility, production build/i18n and other relevant build checks passed; race-engine validation separately failed in unchanged summit source-pin validation. Route batch 02 is documentation-only; its AMA workflow is queued.
