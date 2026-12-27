@@ -65,7 +65,7 @@ export default function TestAccountRegister(): JSX.Element {
       return tierName
         ? 'Your team was automatically placed in ' + tierName +
           ' · World Tier ' + String(placement.world_tier ?? '') +
-          '. Rider skills, tier funding and market values were aligned, and tier-level sponsor offers were processed.'
+          '. Rider skills, ledger-based starting capital and market values were aligned. Next-season sponsor offers are available for manager selection; existing signed contracts were preserved.'
         : 'Your team-tier migration and benefits have been completed automatically.'
     }
     if (migration.status === 'pending') {
@@ -74,8 +74,13 @@ export default function TestAccountRegister(): JSX.Element {
           return 'Your registration is complete. Your team will move to the highest available tier after its active race commitments finish. Automatic retry is enabled.'
         case 'season_transition_pending':
           return 'Your registration is complete. Your team will move after the season transition is finished. Automatic retry is enabled.'
-        case 'sponsor_pending':
-          return 'Your tier placement and rider/funding adjustments are complete. Sponsor-offer processing is being retried automatically.'
+        case 'sponsor_pending': {
+          const targetSeason = migration.benefits?.sponsor_target_season
+          const sponsorError = migration.benefits?.sponsor_error
+          return sponsorError === 'deferred_until_next_season'
+            ? 'Your tier placement and rider/funding adjustments are complete. Existing signed sponsors remain unchanged; tier-specific offers will be prepared for Season ' + String(targetSeason ?? 'next') + '.'
+            : 'Your tier placement and rider/funding adjustments are complete. Next-season sponsor offers are being prepared and will be retried automatically.'
+        }
         default:
           return 'Your registration is complete. Your team remains in Amateur temporarily because no competition-safe higher-tier place is currently available. The system will retry automatically when a place opens.'
       }
