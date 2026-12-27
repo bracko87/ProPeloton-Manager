@@ -102,7 +102,7 @@ There are 19 stage-race reserves in total: 4 currently 2.1 and 15 currently 2.2.
 
 ## Provisional allocation rule
 
-The previously proposed 50 AMA / 20 professional split is not yet a final per-race classification. It is only a target. The 51 one-day templates include short TTs and road races; the 19 stage templates include three outside AMA stage limits. Final classification requires the full 70-row inventory plus route profile, weather window, current category, actual national use and proposed calendar slot.
+The earlier 50 AMA / 20 professional estimate is superseded. The format-based proposal is 51 AMA one-day copies + 19 professional stage-tour copies (4 existing 2.1 and 15 existing 2.2). This preserves all 19 existing stage-race categories and avoids arbitrarily selecting one of the 51 one-day races to remain professional. Final classification still requires route profile, weather window, TT scoring, actual national use and proposed calendar slot review. See reserve-classification-proposal.md.
 
 ## No production changes
 
