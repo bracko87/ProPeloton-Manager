@@ -63,8 +63,6 @@ declare
   v_overall_after numeric;
   v_cash_before numeric;
   v_cash_after numeric;
-  v_salary_min integer;
-  v_salary_max integer;
 begin
   if p_user_id is null or p_club_id is null then
     raise exception 'User and club IDs are required';
@@ -278,6 +276,18 @@ begin
 
   if coalesce((v_placement->>'placed')::boolean,false)
      or v_status in ('moved_to_ai_slot','moved_to_approved_vacancy','already_placed') then
+    -- Placement updates the club row. Refresh the record before downstream
+    -- salary/funding work so all calculations use the destination tier.
+    select c.id,c.club_tier,c.world_tier into v_club
+    from public.clubs c
+    where c.id=v_trial.club_id and c.owner_user_id=p_user_id
+      and c.club_type='main' and c.is_ai is false
+      and c.is_active and c.deleted_at is null
+    for update;
+    if not found then
+      raise exception 'Converted team disappeared after tier placement';
+    end if;
+
     v_benefits := private.saturn_apply_converted_team_benefits_v1(
       p_user_id,v_club.id
     );
