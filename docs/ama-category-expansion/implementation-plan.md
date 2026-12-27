@@ -100,3 +100,10 @@ The 70 active unpublished reserve templates are not interchangeable:
 4. Audit all 70 reserve templates' stage routes, current category, route climate, and existing national/national-association use before assigning calendar copies.
 5. Produce and validate the 200-row manifest (70 reserve-derived + 130 new) against the monthly continental coverage, seasonal split, Jan 1–5 exclusion, weather, stage-count and per-race prize constraints.
 6. Isolated PostgreSQL migration/trigger/award tests and application-path tests; then frontend build/tests. No production deployment until separate approval.
+
+
+## Isolated test environment availability
+- Supabase project listing currently exposes only the production ProPeloton Manager project; no existing development branch is available.
+- Supabase development branch creation requires explicit cost confirmation. Current quoted compute charge is **$0.01344/hour** (approximately $0.32/day if left running continuously). No branch was created and no charge incurred.
+- No migration has been applied to production. The branch-only migration/test files are ready for isolated validation once an approved test database is available.
+- GitHub Actions returned no workflow runs for this feature branch; repository CI is not currently providing automated validation for these commits.
