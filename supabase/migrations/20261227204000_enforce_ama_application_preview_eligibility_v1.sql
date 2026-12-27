@@ -653,7 +653,7 @@ begin
     'min_riders_per_team', rer.min_riders_per_team,
     'max_riders_per_team', rer.max_riders_per_team,
     'existing_application_status', v_existing_status,
-    'team_tier_eligible', public.club_race_application_allowed_for_club_v1(p_race_id,p_club_id),
+    'team_tier_eligible', case when upper(trim(coalesce(r.category::text,''))) in ('1.AMA','2.AMA') then exists(select 1 from public.clubs c where c.id=p_club_id and c.club_tier::text='amateur') else true end,
     'eligibility_message', case when upper(coalesce(r.category,'')) in ('1.AMA','2.AMA') and not public.club_race_application_allowed_for_club_v1(p_race_id,p_club_id) then 'AMA races are reserved for Tier 4 amateur teams.' else null end,
     'race_commitment_score', v_score,
     'estimated_acceptance_chance',
