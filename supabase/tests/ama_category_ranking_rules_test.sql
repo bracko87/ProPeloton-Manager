@@ -22,6 +22,11 @@ begin
       and prize_fund_min_cash=20000 and prize_fund_max_cash=50000)
     then raise exception '2.AMA category configuration missing'; end if;
 
+  if not exists (select 1 from public.race_category_rules
+    where race_class_code='2.AMA' and race_format='stage_race'
+      and max_teams=18 and target_teams between 12 and 18)
+    then raise exception '2.AMA team cap must support up to 18 teams'; end if;
+
   select count(*) into v_ama_count from public.race_ranking_point_rules where race_class_code='1.AMA';
   if v_ama_count <> 5 then raise exception 'Expected 5 one-day AMA ranking rows; found %', v_ama_count; end if;
 
