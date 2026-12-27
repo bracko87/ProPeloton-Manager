@@ -102,6 +102,11 @@ $$;
 REVOKE ALL ON FUNCTION private.apply_team_annual_funding_v1(integer) FROM PUBLIC,anon,authenticated;
 
 
+-- The isolated integration DB has no country seed data; add one fixture country.
+-- The enclosing transaction rolls this row back with the test clubs.
+INSERT INTO public.countries(code,name,is_selectable)
+VALUES('QX','Annual Funding QA Fixture',false);
+
 CREATE TEMP TABLE annual_funding_fixture (
  club_id uuid PRIMARY KEY,
  source_tier text NOT NULL,
@@ -121,7 +126,7 @@ WITH seed(name,source_tier,target_tier,final_position,expected_credit,division) 
  ('Annual Funding QA Amateur','amateur','amateur',1,500000::bigint,'annual-funding-qa-amateur')
 ), inserted AS (
  INSERT INTO public.clubs(name,country_code,primary_color,secondary_color,logo_path,club_tier,tier2_division,tier3_division,amateur_division,is_ai,is_active,club_type)
- SELECT name,'AL','#123456','#654321','annual-funding-qa/fixture.svg',target_tier::public.club_tier,
+ SELECT name,'QX','#123456','#654321','annual-funding-qa/fixture.svg',target_tier::public.club_tier,
    CASE WHEN target_tier='proteam' THEN 'PRO_EAST' END,
    CASE WHEN target_tier='continental' THEN 'CONTINENTAL_EUROPE' END,
    CASE WHEN target_tier='amateur' THEN 'CENTRAL_EUROPE' END,
@@ -139,7 +144,7 @@ FROM public.clubs c WHERE c.id=f.club_id;
 INSERT INTO public.team_ranking_season_snapshots(
  season_number,division,club_id,club_name,country_code,club_tier,points,final_position,is_ai,is_active
 )
-SELECT 1,f.division,f.club_id,c.name,'DE',f.source_tier,1000,f.final_position,true,true
+SELECT 1,f.division,f.club_id,c.name,'QX',f.source_tier,1000,f.final_position,true,true
 FROM annual_funding_fixture f JOIN public.clubs c ON c.id=f.club_id;
 
 -- Isolate this fake completed transition from any existing test history.
