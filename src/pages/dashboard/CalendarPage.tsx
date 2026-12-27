@@ -739,6 +739,8 @@ function getRaceApplicationBadgeClass(status?: string | null): string {
       return 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
     case 'applied':
       return 'bg-sky-100 text-sky-700'
+    case 'under_review':
+      return 'bg-amber-100 text-amber-800 ring-1 ring-amber-200'
     case 'accepted':
       return 'bg-green-100 text-green-700'
     case 'declined':
@@ -777,6 +779,8 @@ function getRaceApplicationBadgeLabel(
       return t('races.applicationsClosed')
     case 'applied':
       return t('races.applied')
+    case 'under_review':
+      return t('races.underReview', { defaultValue: 'Under review' })
     case 'accepted':
       return t('races.accepted')
     case 'declined':
@@ -850,7 +854,7 @@ function resolvePremiumStatus(data: unknown): boolean {
 
 function isRacePlannedForUser(race: RaceCalendarItem): boolean {
   const status = race.existing_application_status?.toLowerCase()
-  return status === 'accepted' || status === 'applied'
+  return status === 'accepted' || status === 'applied' || status === 'under_review'
 }
 
 function cleanRouteCity(value: string | null | undefined): string | null {
@@ -1099,6 +1103,7 @@ export default function CalendarPage(): JSX.Element {
               .eq('club_id', resolvedClubId)
               .in('status', [
                 'applied',
+                'under_review',
                 'accepted',
                 'declined',
                 'withdrawn',
@@ -2275,7 +2280,7 @@ export default function CalendarPage(): JSX.Element {
                               'rounded-md px-2 py-1 text-[11px] font-medium',
                               stageWeatherCanceled || raceAllWeatherCanceled
                                 ? 'bg-red-100 text-red-800 ring-1 ring-red-200'
-                                : race.existing_application_status?.toLowerCase() === 'applied'
+                                : ['applied', 'under_review'].includes(race.existing_application_status?.toLowerCase() ?? '')
                                   ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-200'
                                   : 'bg-green-100 text-green-700',
                             ].join(' ')}
@@ -2286,7 +2291,7 @@ export default function CalendarPage(): JSX.Element {
                               className="text-left hover:underline"
                             >
                               {formatRaceBadgeLabel(race, day.canonicalDateString, raceStagesByRaceId, t)}
-                              {race.existing_application_status?.toLowerCase() === 'applied' ? <span className="block text-[10px]">{t('races.applied')}</span> : null}
+                              {race.existing_application_status?.toLowerCase() === 'applied' ? <span className="block text-[10px]">{t('races.applied')}</span> : race.existing_application_status?.toLowerCase() === 'under_review' ? <span className="block text-[10px]">{t('races.underReview', { defaultValue: 'Under review' })}</span> : null}
                             </button>
                           </div>
                         )
@@ -2623,6 +2628,7 @@ export default function CalendarPage(): JSX.Element {
                           <option value="all">{t('filters.allRaces')}</option>
                           <option value="not_entered">{t('filters.notEntered')}</option>
                           <option value="applied">{t('races.applied')}</option>
+                          <option value="under_review">{t('races.underReview', { defaultValue: 'Under review' })}</option>
                           <option value="accepted">{t('races.accepted')}</option>
                           <option value="declined">{t('races.declined')}</option>
                           <option value="withdrawn">{t('races.withdrawn')}</option>
