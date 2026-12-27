@@ -46,7 +46,7 @@ $$;
 drop trigger if exists zz_ama_amateur_team_eligibility_v1
   on public.race_team_entries;
 
-create trigger trg_ama_amateur_team_eligibility_v1
+create trigger zz_ama_amateur_team_eligibility_v1
 before insert or update of race_id, club_id, participating_club_id
 on public.race_team_entries
 for each row
