@@ -279,3 +279,11 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Professional reserve proposal: 8 ITT/TTT + 12 stage tours = 20.
 - Annual total with 130 new AMA races: 180 AMA + 20 professional = 200. Each half-year: 25 AMA reserve + 10 professional reserve + 65 new AMA = 100.
 - The earlier 51/19 split is withdrawn. No production reserve or calendar data was changed.
+
+
+## Colombia route research batch 06
+- Added `route-research-batch-06.md`.
+- Yopal–Alto del Porvenir: official federation route, 152.7 km, mountain finish; D+ and sprint/KOM markers pending official planimetry/GPX.
+- Armenia–Cali: official federation corridor, 185.2 km, with altimetry endpoints around 1,522 m and 1,020 m; long one-day alternative, full ascent and sprint schedule pending.
+- Sopó–Bogotá: upgraded from a corridor-only lead to official planimetry evidence for 137 km, three intermediate sprints (16.7, 47.8, 107 km) and three KOM points (31.5 Cat.3, 59.5 Cat.4, 126.9 Cat.3). High-altitude weather validation required.
+- No dates or production calendar entries were created.
