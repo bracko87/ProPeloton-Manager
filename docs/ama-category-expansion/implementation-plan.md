@@ -179,3 +179,16 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Focused tests were run on a minimal synthetic schema harness. This is valid for isolated logic checks but not sufficient for full production-schema validation.
 - The application-RPC integration migration (`20261227204000_enforce_ama_application_preview_eligibility_v1.sql`) has been committed but not applied to the branch because the harness lacks the full production schema and dependencies.
 - No production schema or application function has been changed. The roadmap ticket is in Development / High priority.
+
+
+## Calendar and race-detail UI integration (branch-only, 2026-12-27)
+- Added shared `src/lib/raceCategoryLabel.ts`:
+  - `1.AMA` and `2.AMA` both display as `AMA – Amateur`.
+  - A club is eligible for AMA only when its club tier is `amateur`; ordinary categories remain unaffected.
+- Added unit tests for display labels and Tier 4 eligibility.
+- Updated CalendarPage to load the current club's `club_tier`; non-amateur teams see AMA races as watch-only, while Tier 4 amateur teams retain the ordinary application status. Category filters and race badges show the shared AMA label.
+- Updated RaceDetailPage to show the shared AMA label and include AMA in the existing registration-timeline note.
+- Updated the GitHub eligibility workflow and added `.github/workflows/ama-category-ci.yml` to run the AMA policy tests and production build on this feature branch/PR.
+- Opened draft PR #365: https://github.com/bracko87/ProPeloton-Manager/pull/365. It is intentionally draft and must not be merged or deployed.
+- GitHub Actions checks have started for PR #365; final results are pending.
+- The temporary Supabase branch was deleted after the focused SQL checks to stop the $0.01344/hour charge. No branch remains and no further hourly charge should accrue. Full production-schema validation is still outstanding; do not infer it from the synthetic harness tests.
