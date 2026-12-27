@@ -41,16 +41,15 @@ begin
     v_raw_base:=greatest(0,coalesce(new.full_season_guaranteed_amount,new.guaranteed_amount,0));
   end if;
 
-  v_min:=round(v_min::numeric*v_growth_factor)::bigint;
-  v_max:=round(v_max::numeric*v_growth_factor)::bigint;
   if v_raw_base<v_min or v_raw_base>v_max then
-    v_raw_base:=floor(random()*(180000-75000+1)+75000)::bigint;
     case v_tier
       when 'continental' then v_raw_base:=floor(random()*(30000-12000+1)+12000)::bigint;
       when 'proteam' then v_raw_base:=floor(random()*(75000-30000+1)+30000)::bigint;
       when 'worldteam' then v_raw_base:=floor(random()*(180000-75000+1)+75000)::bigint;
     end case;
   end if;
+  v_min:=round(v_min::numeric*v_growth_factor)::bigint;
+  v_max:=round(v_max::numeric*v_growth_factor)::bigint;
 
   new.full_season_guaranteed_amount:=round(v_raw_base::numeric*v_growth_factor)::bigint;
   v_factor:=greatest(0.01,least(1.0,coalesce(new.proration_factor,1.0)));
