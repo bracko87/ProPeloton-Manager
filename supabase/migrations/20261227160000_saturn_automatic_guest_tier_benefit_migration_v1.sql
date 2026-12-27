@@ -535,7 +535,7 @@ begin
       set attempts=attempts+1,
           last_error=sqlerrm,
           next_attempt_at=now()+least(interval '24 hours',
-            interval '30 minutes' * power(2,least(attempts,5))),
+            interval '30 minutes' * power(2,least(attempts,5))::double precision),
           updated_at=now()
       where user_id=v_job.user_id;
       v_processed := v_processed+1;
@@ -549,21 +549,21 @@ revoke all on function private.saturn_retry_pending_guest_tier_migrations_v1(int
   from public,anon,authenticated;
 
 -- One retry job; migration deployment is still separately gated by release approval.
+-- Keep disposable fixtures without pg_cron installable; production already has it.
 do $schedule$
 declare
   v_jobid bigint;
 begin
-  select jobid into v_jobid
-  from cron.job
-  where jobname='saturn_guest_tier_migration_retry_v1'
-  limit 1;
-  if v_jobid is not null then
-    perform cron.unschedule(v_jobid);
+  if to_regclass('cron.job') is not null then
+    execute 'select jobid from cron.job where jobname=$1 limit 1'
+      into v_jobid using 'saturn_guest_tier_migration_retry_v1';
+    if v_jobid is not null then
+      execute 'select cron.unschedule($1)' using v_jobid;
+    end if;
+    execute 'select cron.schedule($1,$2,$3)'
+      using 'saturn_guest_tier_migration_retry_v1',
+            '*/30 * * * *',
+            'select private.saturn_retry_pending_guest_tier_migrations_v1(50);';
   end if;
-  perform cron.schedule(
-    'saturn_guest_tier_migration_retry_v1',
-    '*/30 * * * *',
-    'select private.saturn_retry_pending_guest_tier_migrations_v1(50);'
-  );
 end;
 $schedule$;
