@@ -32,11 +32,11 @@ SELECT jsonb_pretty(public.season_transition_extended_modules_preflight_v1(1,2))
 SELECT public.snapshot_team_rankings_for_season_v1(1);
 SELECT public.sync_team_ranking_past_winners_from_snapshot_v1(1);
 SELECT division,count(*),min(final_position),max(final_position) FROM public.team_ranking_season_snapshots WHERE season_number=1 GROUP BY division;
-DO $ BEGIN
+DO $$ BEGIN
  IF (SELECT count(*) FROM public.team_ranking_season_snapshots WHERE season_number=1)<>100 THEN RAISE EXCEPTION 'Incomplete snapshot'; END IF;
  IF EXISTS(SELECT 1 FROM public.team_ranking_season_snapshots WHERE season_number=1 GROUP BY division HAVING count(*)<>count(DISTINCT final_position) OR min(final_position)<>1 OR max(final_position)<>count(*)) THEN RAISE EXCEPTION 'Invalid ranking positions'; END IF;
  IF (SELECT count(*) FROM public.team_ranking_past_winners WHERE season_number=1)<>(SELECT count(DISTINCT division) FROM public.team_ranking_season_snapshots WHERE season_number=1) THEN RAISE EXCEPTION 'Incomplete winners'; END IF;
  IF public.snapshot_team_rankings_for_season_v1(1)<>100 THEN RAISE EXCEPTION 'Snapshot retry failed'; END IF;
  RAISE NOTICE 'PASS: canonical ranking snapshot, division winners and repeated snapshot';
-END $;
+END $$;
 ROLLBACK;
