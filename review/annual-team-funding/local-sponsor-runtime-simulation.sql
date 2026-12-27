@@ -1382,7 +1382,10 @@ BEGIN
      OR to_regprocedure('public.sponsor_refresh_daily_offers(uuid)') IS NULL
      OR to_regprocedure('public.sponsor_finalize_main_offer_portfolio_v6(uuid,integer)') IS NULL
      OR to_regprocedure('public.sponsor_secondary_offer_balance_guard_v2()') IS NULL
-     OR to_regprocedure('public.sponsor_technical_offer_annual_growth_guard_v1()') IS NULL THEN
+     OR to_regprocedure('public.sponsor_technical_offer_annual_growth_guard_v1()') IS NULL
+     OR to_regprocedure('public.sponsor_set_main_offer_total_value_headlines_v1(uuid,integer)') IS NULL
+     OR to_regprocedure('public.sponsor_secondary_full_guaranteed_bounds_v2(text)') IS NULL
+     OR to_regprocedure('public.sponsor_roll_secondary_full_guaranteed(text)') IS NULL THEN
     RAISE EXCEPTION 'Sponsor runtime test requires current sponsor generation, refresh and V6 finalizer functions.';
   END IF;
 END
@@ -1542,6 +1545,18 @@ BEGIN
             round((metadata->>'technical_annual_growth_base_amount')::numeric*v_factor)::bigint;
         IF v_bad>0 THEN
           RAISE EXCEPTION 'Technical sponsor growth mismatch for % season % (% rows)',
+            v_club.club_tier,v_season,v_bad;
+        END IF;
+        SELECT count(*) INTO v_bad
+        FROM public.club_sponsor_offers
+        WHERE club_id=v_club.club_id AND season_number=v_season AND status='offered'
+          AND sponsor_kind='technical'
+          AND (technical_discount_pct IS NULL OR
+            (v_club.club_tier='continental' AND technical_discount_pct NOT BETWEEN 5 AND 8) OR
+            (v_club.club_tier='proteam' AND technical_discount_pct NOT BETWEEN 8 AND 12) OR
+            (v_club.club_tier='worldteam' AND technical_discount_pct NOT BETWEEN 10 AND 15));
+        IF v_bad>0 THEN
+          RAISE EXCEPTION 'Technical discounts were not preserved for % season % (% rows)',
             v_club.club_tier,v_season,v_bad;
         END IF;
       END IF;
