@@ -1,0 +1,3 @@
+race_id,game_date,category,prize_usd,distance_km,published_ascent_m,profile,source_url,status
+NEW-041,2001-04-01,1.AMA,22532,155,2300,climber,https://gfprovenceoccitane.com/en/parcours/155-km/,GEOMETRY_AND_CHECKPOINTS_PENDING
+NEW-053,2001-05-01,1.AMA,23078,108,1384,hilly,https://www.lakegardacyclingfestival.com/en/granfondo-colnago-medium-course/,GPX_TOTAL_DISCREPANCY_PENDING
