@@ -516,8 +516,8 @@ begin
     from private.saturn_converted_team_migration_jobs_v1 j
     where j.status='pending' and j.next_attempt_at<=now()
     order by j.next_attempt_at,j.created_at
-    for update skip locked
     limit p_limit
+    for update skip locked
   loop
     v_old_sub := coalesce(current_setting('request.jwt.claim.sub',true),'');
     v_old_role := coalesce(current_setting('request.jwt.claim.role',true),'');
