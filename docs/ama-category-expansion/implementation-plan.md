@@ -318,3 +318,11 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Wellington–Du Toitskloof (South Africa): five-stage Tour du Cap template, 464 km / 5,245 m; Stage 4 is 132 km / 1,983 m to Du Toitskloof Pass; includes a hill-climb ITT, so requires AMA TT engine/prize validation before classification.
 - Emeishan–Leshan (China): 100 km / 1,060 m, exact city/corridor sequence confirmed by official event regulations; GPX profile/checkpoints pending.
 - No race dates or calendar records were created.
+
+
+## Route research batch 10 — Taiwan
+- Added `route-research-batch-10.md`.
+- Southern Taiwan Hakka Heritage Tour: two-stage proposal, 146.4 km Fo Guang Shan Buddha Museum → Kaohsiung National Stadium (3 climbs, 3 sprints) and 121.4 km Meinong Hakka Cultural Museum → Liudui Hakka Cultural Park (2 sprints); combined 267.8 km. Total ascent and exact checkpoint kilometres pending organizer profiles/GPX.
+- Taiwan Romantic Route 3 Road Classic: 154.3 km, two sprints, two categorized climbs; Cat.1 KOM at 84.1 km. Exact start/finish and second climb position pending.
+- Taipei City Eight-Lap Circuit Classic: 83.2 km, 8 × 10.4 km, sprints at 20.8, 41.6 and 62.4 km; minimum-distance and circuit verification pending.
+- These add Asian candidates but are not seed-ready; no dates or calendar records were created.
