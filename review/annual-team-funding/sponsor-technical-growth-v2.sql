@@ -573,4 +573,4 @@ begin
     v_secondary_offers,
     v_technical_offers;
 end;
-$function$
+$function$;
