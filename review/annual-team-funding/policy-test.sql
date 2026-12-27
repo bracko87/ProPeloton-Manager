@@ -1,6 +1,6 @@
 -- Exact annual funding regression: 80 position values, 6 movement cases, Season 1 no-op.
 DO $$
-DECLARE r record; t text; i integer; expected_bonus bigint; expected_base bigint; expected_promo bigint;
+DECLARE r record; movement record; t text; i integer; expected_bonus bigint; expected_base bigint;
  bonuses bigint[];
 BEGIN
 FOR t IN SELECT unnest(ARRAY['worldteam','proteam','continental','amateur']) LOOP
@@ -27,9 +27,9 @@ FOR r IN SELECT * FROM (VALUES
  ('continental','amateur',400000::bigint)
 ) x(source_tier,target_tier,expected_total)
 LOOP
- SELECT * INTO STRICT bonuses FROM public.calculate_team_annual_funding_v1(2,r.source_tier,r.target_tier,1);
- IF bonuses.base_funding+bonuses.position_bonus+bonuses.promotion_reward<>r.expected_total THEN
-   RAISE EXCEPTION 'Movement mismatch: % -> % got %, expected %',r.source_tier,r.target_tier,bonuses.base_funding+bonuses.position_bonus+bonuses.promotion_reward,r.expected_total;
+ SELECT * INTO STRICT movement FROM public.calculate_team_annual_funding_v1(2,r.source_tier,r.target_tier,1);
+ IF movement.base_funding+movement.position_bonus+movement.promotion_reward<>r.expected_total THEN
+   RAISE EXCEPTION 'Movement mismatch: % -> % got %, expected %',r.source_tier,r.target_tier,movement.base_funding+movement.position_bonus+movement.promotion_reward,r.expected_total;
  END IF;
 END LOOP;
 SELECT * INTO STRICT r FROM public.calculate_team_annual_funding_v1(1,'worldteam','worldteam',1);
