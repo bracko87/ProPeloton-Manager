@@ -12,21 +12,21 @@ Treat the requested 200 races as the complete 12-month expansion window:
 
 | Source | AMA | Professional | Total |
 |---|---:|---:|---:|
-| Existing reserve pool (proposed format-based classification) | 51 | 19 | 70 |
+| Existing reserve pool (format-based classification proposal) | 50 | 20 | 70 |
 | New race creation | 130 | 0 | 130 |
-| **Total** | **181** | **19** | **200** |
+| **Total** | **180** | **20** | **200** |
 
-The 130 newly created races are all AMA. Current proposal: schedule the 51 one-day reserve templates as AMA copies and retain the 19 existing stage-race reserve templates in their current 2.1/2.2 classes. The reserve source records remain unchanged and unpublished; calendar instances are copied only after route and date validation. See reserve-classification-proposal.md.
+The 130 newly created races are all AMA. Current proposal: schedule 43 ordinary one-day road races and 7 suitable short stage tours as AMA copies; retain 8 one-day ITT/TTT races in 1.2 and 12 professional stage tours in their current 2.1/2.2 classes. The reserve source records remain unchanged and unpublished; calendar instances are copied only after route and date validation. See reserve-classification-proposal.md.
 
 ## Half-year allocation
 
 | Period | AMA reserve copies | Pro reserve copies | New AMA races | Total |
 |---|---:|---:|---:|---:|
 | Season 1 Jul–Dec | 25 | 10 | 65 | 100 |
-| Season 2 Jan 5–Jun | 26 | 9 | 65 | 100 |
-| **Total** | **51** | **19** | **130** | **200** |
+| Season 2 Jan 5–Jun | 25 | 10 | 65 | 100 |
+| **Total** | **50** | **20** | **130** | **200** |
 
-This produces 90 AMA races and 10 professional reserve races in Season 1, and 91 AMA races and 9 professional reserve races in Season 2.
+This produces 90 AMA races and 10 professional reserve races in each half-year.
 
 ## Monthly capacity targets
 
@@ -81,7 +81,7 @@ Every stage must have:
 ## Release gates
 
 1. Finalize reserve category assignments and preserve the source pool.
-2. Complete route-level audit for the 51 proposed AMA reserve copies, including 24 one-day reserve templates without KOM markers; distinguish flat road races from time trials and do not invent climbs.
+2. Complete route-level audit for the 50 proposed AMA reserve copies (43 ordinary one-day road races + 7 suitable stage tours); retain 8 one-day TT/TTT reserves professionally and do not invent climbs on flat road races.
 3. Research and author 130 new AMA race proposals, 65 for each half-year.
 4. Verify every monthly continent balance, temperature window, race overlap, team count, prize fund, points and stage limit.
 5. Seed the 200 calendar copies on the feature branch only.
@@ -92,4 +92,4 @@ No production calendar rows have been inserted or modified by this planning docu
 
 
 ## Updated reserve classification proposal (2026-12-27)
-The format-based proposal is 51 AMA reserve-derived one-day races and 19 professional reserve-derived stage races (4 existing 2.1 + 15 existing 2.2), rather than the earlier provisional 50/20 estimate. See `reserve-classification-proposal.md`. This remains subject to TT scoring, climate, route and intended-use validation; no source rows or calendar rows have been changed.
+The verified format-based proposal is 50 AMA reserve-derived races (43 ordinary one-day road races + 7 suitable short stage tours) and 20 professional reserve-derived races (8 ITT/TTT + 12 stage tours). See `reserve-classification-proposal.md`. This remains subject to climate, route and intended-use validation; no source rows or calendar rows have been changed.
