@@ -287,3 +287,13 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Armenia–Cali: official federation corridor, 185.2 km, with altimetry endpoints around 1,522 m and 1,020 m; long one-day alternative, full ascent and sprint schedule pending.
 - Sopó–Bogotá: upgraded from a corridor-only lead to official planimetry evidence for 137 km, three intermediate sprints (16.7, 47.8, 107 km) and three KOM points (31.5 Cat.3, 59.5 Cat.4, 126.9 Cat.3). High-altitude weather validation required.
 - No dates or production calendar entries were created.
+
+
+## Route research batch 07 — Greece, China and Brazil
+- Added `route-research-batch-07.md`.
+- Patras–Agrinio (Greece): 140.39 km, 1,243 m ascent; intermediate sprints at 39.1 and 86.78 km; KOM at 113.13 km.
+- Delphi–Chalkida (Greece): 151.78 km, 1,619 m ascent; source checkpoint discrepancy for Petra sprint needs GPX reconciliation.
+- Huangshan three-stage tour (China): 140 + 120 + 101 km = 361 km; stage 2 includes sourced KOM/sprint points, stages 2–3 still need full GPX/point extraction.
+- Cunha (Brazil): 110 km / 2,400 m, source event reports fully closed roads; exact GPX and sprint/KOM markers pending.
+- Taiwan KOM Pacific Coast Classic: 203 km / 2,300 m, held pending one-day distance ceiling.
+- These remain research candidates; no dates or calendar records were created.
