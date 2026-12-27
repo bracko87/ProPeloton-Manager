@@ -24,14 +24,14 @@ UPDATE auth.users SET is_anonymous=false,email_confirmed_at=now(),encrypted_pass
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
 CREATE TEMP TABLE saturn_snapshot ON COMMIT DROP AS SELECT r.id,r.salary,r.market_value,r.overall FROM public.riders r JOIN public.club_riders cr ON cr.rider_id=r.id JOIN public.clubs c ON c.id=cr.club_id WHERE c.owner_user_id=auth.uid();
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
-DO $ DECLARE cid uuid; BEGIN
+DO $assert$ DECLARE cid uuid; BEGIN
 SELECT id INTO STRICT cid FROM public.clubs WHERE owner_user_id=auth.uid() AND club_tier='worldteam' AND cash_balance=2500000;
 IF NOT EXISTS(SELECT 1 FROM private.saturn_converted_team_benefit_receipts_v1 WHERE club_id=cid AND status='applied' AND cash_before=500000 AND cash_after=2500000 AND overall_after BETWEEN 72 AND 75) THEN RAISE EXCEPTION 'Audit mismatch'; END IF;
 IF (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='main')<>15 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='secondary')<>7 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='technical')<>6 THEN RAISE EXCEPTION 'Sponsor count mismatch'; END IF;
 IF EXISTS(SELECT 1 FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND metadata->>'club_tier' IS DISTINCT FROM 'worldteam') THEN RAISE EXCEPTION 'Stale sponsor offer'; END IF;
 IF EXISTS(SELECT 1 FROM saturn_snapshot s JOIN public.riders r ON r.id=s.id WHERE (s.salary,s.market_value,s.overall) IS DISTINCT FROM (r.salary,r.market_value,r.overall)) THEN RAISE EXCEPTION 'Repeated conversion changed riders'; END IF;
 RAISE NOTICE 'PASS: worldteam audit, sponsor replacement and repeat conversion';
-END $;
+END $assert$;
 SELECT count(*) AS riders,min(salary),max(salary),sum(market_value) AS squad_value FROM saturn_snapshot;
 ROLLBACK;
 
@@ -60,14 +60,14 @@ UPDATE auth.users SET is_anonymous=false,email_confirmed_at=now(),encrypted_pass
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
 CREATE TEMP TABLE saturn_snapshot ON COMMIT DROP AS SELECT r.id,r.salary,r.market_value,r.overall FROM public.riders r JOIN public.club_riders cr ON cr.rider_id=r.id JOIN public.clubs c ON c.id=cr.club_id WHERE c.owner_user_id=auth.uid();
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
-DO $ DECLARE cid uuid; BEGIN
+DO $assert$ DECLARE cid uuid; BEGIN
 SELECT id INTO STRICT cid FROM public.clubs WHERE owner_user_id=auth.uid() AND club_tier='proteam' AND cash_balance=1600000;
 IF NOT EXISTS(SELECT 1 FROM private.saturn_converted_team_benefit_receipts_v1 WHERE club_id=cid AND status='applied' AND cash_before=500000 AND cash_after=1600000 AND overall_after BETWEEN 64 AND 68) THEN RAISE EXCEPTION 'Audit mismatch'; END IF;
 IF (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='main')<>10 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='secondary')<>7 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='technical')<>4 THEN RAISE EXCEPTION 'Sponsor count mismatch'; END IF;
 IF EXISTS(SELECT 1 FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND metadata->>'club_tier' IS DISTINCT FROM 'proteam') THEN RAISE EXCEPTION 'Stale sponsor offer'; END IF;
 IF EXISTS(SELECT 1 FROM saturn_snapshot s JOIN public.riders r ON r.id=s.id WHERE (s.salary,s.market_value,s.overall) IS DISTINCT FROM (r.salary,r.market_value,r.overall)) THEN RAISE EXCEPTION 'Repeated conversion changed riders'; END IF;
 RAISE NOTICE 'PASS: proteam audit, sponsor replacement and repeat conversion';
-END $;
+END $assert$;
 SELECT count(*) AS riders,min(salary),max(salary),sum(market_value) AS squad_value FROM saturn_snapshot;
 ROLLBACK;
 
@@ -96,14 +96,14 @@ UPDATE auth.users SET is_anonymous=false,email_confirmed_at=now(),encrypted_pass
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
 CREATE TEMP TABLE saturn_snapshot ON COMMIT DROP AS SELECT r.id,r.salary,r.market_value,r.overall FROM public.riders r JOIN public.club_riders cr ON cr.rider_id=r.id JOIN public.clubs c ON c.id=cr.club_id WHERE c.owner_user_id=auth.uid();
 SELECT public.saturn_finalize_test_account_email_conversion_v1();
-DO $ DECLARE cid uuid; BEGIN
+DO $assert$ DECLARE cid uuid; BEGIN
 SELECT id INTO STRICT cid FROM public.clubs WHERE owner_user_id=auth.uid() AND club_tier='continental' AND cash_balance=1000000;
 IF NOT EXISTS(SELECT 1 FROM private.saturn_converted_team_benefit_receipts_v1 WHERE club_id=cid AND status='applied' AND cash_before=500000 AND cash_after=1000000 AND overall_after BETWEEN 57 AND 61) THEN RAISE EXCEPTION 'Audit mismatch'; END IF;
 IF (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='main')<>6 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='secondary')<>7 OR (SELECT count(*) FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND sponsor_kind='technical')<>2 THEN RAISE EXCEPTION 'Sponsor count mismatch'; END IF;
 IF EXISTS(SELECT 1 FROM public.club_sponsor_offers WHERE club_id=cid AND status='offered' AND metadata->>'club_tier' IS DISTINCT FROM 'continental') THEN RAISE EXCEPTION 'Stale sponsor offer'; END IF;
 IF EXISTS(SELECT 1 FROM saturn_snapshot s JOIN public.riders r ON r.id=s.id WHERE (s.salary,s.market_value,s.overall) IS DISTINCT FROM (r.salary,r.market_value,r.overall)) THEN RAISE EXCEPTION 'Repeated conversion changed riders'; END IF;
 RAISE NOTICE 'PASS: continental audit, sponsor replacement and repeat conversion';
-END $;
+END $assert$;
 SELECT count(*) AS riders,min(salary),max(salary),sum(market_value) AS squad_value FROM saturn_snapshot;
 ROLLBACK;
 
