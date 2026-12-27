@@ -86,3 +86,9 @@ Further source review found and corrected three issues before sponsor runtime te
 - Secondary sponsor fallback values are now scaled by the annual factor as well as the generated normal-range values.
 
 The consolidated rollback smoke package was refreshed with these corrected sponsor sources (commit 290fd06c). Sponsor runtime generation/refresh testing is still outstanding. Production remains unchanged.
+
+## Consolidated SQL packaging correction
+
+The first user execution of the refreshed smoke bundle passed the 100 ranking checks, 6 movement checks, Season 1 no-op, and 10-season 5% sponsor growth regression, then stopped at the second sponsor function definition. Root cause: source function files ended with the dollar-quote terminator but omitted the SQL statement semicolon. This was a packaging/syntax defect, not a financial assertion failure.
+
+Corrected all four source SQL files (main sponsor, technical sponsor, secondary sponsor, season-transition wrapper) to end each CREATE FUNCTION statement with a semicolon, then rebuilt the consolidated smoke bundle. New bundle commit: 6cf2ae10407a87e1225e0ce9e04a8f15e7521405. No production writes/deployment.
