@@ -123,11 +123,14 @@ WITH seed(name,source_tier,target_tier,final_position,expected_credit,division) 
  INSERT INTO public.clubs(name,country_code,primary_color,secondary_color,club_tier,is_ai,is_active,club_type)
  SELECT name,'DE','#123456','#654321',target_tier::public.club_tier,true,true,'main'
  FROM seed
- RETURNING id,name,cash_balance
+ RETURNING id,name
 )
 INSERT INTO annual_funding_fixture(club_id,source_tier,target_tier,final_position,division,expected_credit,initial_cash)
-SELECT i.id,s.source_tier,s.target_tier,s.final_position,s.division,s.expected_credit,i.cash_balance
+SELECT i.id,s.source_tier,s.target_tier,s.final_position,s.division,s.expected_credit,0::numeric
 FROM inserted i JOIN seed s ON s.name=i.name;
+
+UPDATE annual_funding_fixture f SET initial_cash=c.cash_balance
+FROM public.clubs c WHERE c.id=f.club_id;
 
 INSERT INTO public.team_ranking_season_snapshots(
  season_number,division,club_id,club_name,country_code,club_tier,points,final_position,is_ai,is_active
