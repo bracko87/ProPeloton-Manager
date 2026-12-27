@@ -68,3 +68,35 @@ This is **HIGH RISK** for production because it changes eligibility enforcement,
 - Supabase investigation performed read-only.
 - No production database changes, race clones, new race records, merges or deployments performed.
 - Next implementation slice: write migration and focused SQL tests for category rules and AMA ranking points only; keep prize bucket and application-policy changes separate until their integration tests are ready.
+
+
+## Implementation progress (branch-only, 2026-12-27)
+- Added `supabase/migrations/20261227200000_add_ama_race_categories_and_ranking_points_v1.sql`.
+  - Adds internal classes `1.AMA` and `2.AMA` with display label AMA – Amateur, one-day/stage formats, $20,000–$50,000 variable prize range, 4–6 riders/team, and provisional field sizes based on the closest existing low-category settings.
+  - Adds the agreed AMA points schedule: one-day 5/3/2/1/1; stage GC 10/6/4/3/2/1/1/1/1/1; stage win 1; daily leader 0; final mountain 2; final points 2; final young 1.
+  - Migration asserts that every comparable AMA point is strictly lower than the corresponding 1.2/2.2 point.
+  - It deliberately does not seed prize buckets yet. Current one-day cash-award generation does not support the requested one-day top-20 + best-climber + points distributions. Do not apply this migration until prize support is completed.
+- Added `supabase/migrations/20261227201000_enforce_ama_amateur_team_eligibility_v1.sql`.
+  - Adds a database write-boundary trigger on `race_team_entries`.
+  - Checks the actual participating club (`coalesce(participating_club_id, club_id)`) after the existing participating-club normalization trigger.
+  - Rejects every non-`amateur` club attempting to enter `1.AMA` or `2.AMA`, regardless of application RPC path.
+  - Uses the database's authoritative `club_tier` enum; Continental teams are excluded.
+- Added `supabase/tests/ama_category_ranking_rules_test.sql` with isolated-database assertions for categories, exact point-row counts, lower-than-1.2/2.2 points, the AMA write guard and reserve-pool preservation.
+- All changes are committed only to `feature/ama-category-200-race-expansion`. No Supabase migration was applied and no live rows were changed.
+
+## Reserve-pool structural audit
+The 70 active unpublished reserve templates are not interchangeable:
+- 51 are one-day `1.2` races.
+- 4 are `2.1` stage races.
+- 15 are `2.2` stage races.
+- Four stage templates exceed the requested AMA maximum of five stages: two `2.1` templates with 6 and 7 stages, and two `2.2` templates with 7 stages. They must not be assigned to AMA without a separately validated route redesign. Keep their source templates untouched.
+- The other 66 reserve templates have 1–5 stages and are structurally eligible for further AMA/professional suitability review, not automatically approved.
+- This confirms the 50/20 reserve-derived allocation is not yet a safe final split. Classify each reserve individually by category, route, weather, competition use and suitability; retain the user's requirement that some remain 2.1/2.2 and most become AMA.
+
+## Remaining integration gates before migration deployment
+1. Add race-detail preview/UI messaging so non-amateur teams see AMA races but cannot submit applications; retain the database trigger as the final enforcement boundary.
+2. Extend the one-day cash-prize generator to distribute funds across the top 20, with approximately 50% to the top three, a larger best-climber award and a smaller points award; prove the total equals the individual race fund after rounding.
+3. Add and verify AMA stage-race prize buckets and ensure the generator handles 1–5 stages without duplicate or missing payouts.
+4. Audit all 70 reserve templates' stage routes, current category, route climate, and existing national/national-association use before assigning calendar copies.
+5. Produce and validate the 200-row manifest (70 reserve-derived + 130 new) against the monthly continental coverage, seasonal split, Jan 1–5 exclusion, weather, stage-count and per-race prize constraints.
+6. Isolated PostgreSQL migration/trigger/award tests and application-path tests; then frontend build/tests. No production deployment until separate approval.
