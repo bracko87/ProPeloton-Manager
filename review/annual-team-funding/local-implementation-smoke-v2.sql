@@ -241,11 +241,7 @@ begin
         when s.club_tier='amateur' and s.division='OCEANIA' and s.final_position=2 then 'AMATEUR_OCEANIA_DIRECT_2'
         when s.club_tier='amateur' and s.division='OCEANIA' and s.final_position=3 then 'AMATEUR_OCEANIA_DIRECT_3'
         else null end::text as base_code,
-      case
-        -- Legacy playoff promotion code removed; see annual funding transaction.
-        -- Legacy playoff promotion code removed; see annual funding transaction.
-        -- Legacy playoff promotion code removed; see annual funding transaction.
-        else null end::text as promo_code
+      null::text as promo_code
     from snap s left join sporting sp on sp.club_id=s.club_id
   ), rewards as (
     select c.club_id,c.club_name,c.division,c.club_tier as snapshot_tier,c.final_position,c.owner_user_id,
