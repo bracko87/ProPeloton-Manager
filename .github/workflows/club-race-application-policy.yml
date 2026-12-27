@@ -6,9 +6,16 @@ on:
     paths:
       - 'src/lib/raceClubApplicationPolicy.ts'
       - 'src/lib/raceClubApplicationPolicy.test.ts'
+      - 'src/lib/raceCategoryLabel.ts'
+      - 'src/lib/raceCategoryLabel.test.ts'
       - 'src/pages/dashboard/RaceDetailPage.tsx'
       - 'src/pages/dashboard/CalendarPage.tsx'
       - 'scripts/sql/club_application_national_event_guard_v1.sql'
+      - 'supabase/migrations/20261227200000_add_ama_race_categories_and_ranking_points_v1.sql'
+      - 'supabase/migrations/20261227201000_enforce_ama_amateur_team_eligibility_v1.sql'
+      - 'supabase/migrations/20261227202000_add_ama_prize_distribution_v1.sql'
+      - 'supabase/migrations/20261227203000_reconcile_ama_prize_rounding_v1.sql'
+      - 'supabase/migrations/20261227204000_enforce_ama_application_preview_eligibility_v1.sql'
       - '.github/workflows/club-race-application-policy.yml'
 
 permissions:
@@ -26,6 +33,6 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Verify national/event category eligibility policy
-        run: npx --yes vitest@3.2.4 run src/lib/raceClubApplicationPolicy.test.ts --reporter=dot
+        run: npx --yes vitest@3.2.4 run src/lib/raceClubApplicationPolicy.test.ts src/lib/raceCategoryLabel.test.ts --reporter=dot
       - name: Verify client production compilation
         run: node scripts/build.mjs --production
