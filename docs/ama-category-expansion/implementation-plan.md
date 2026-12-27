@@ -297,3 +297,16 @@ The 70 active unpublished reserve templates are not interchangeable:
 - Cunha (Brazil): 110 km / 2,400 m, source event reports fully closed roads; exact GPX and sprint/KOM markers pending.
 - Taiwan KOM Pacific Coast Classic: 203 km / 2,300 m, held pending one-day distance ceiling.
 - These remain research candidates; no dates or calendar records were created.
+
+
+## Route research batch 08 — Oceania, South America, Asia and Africa
+- Added `route-research-batch-08.md`.
+- Geelong (Australia): 142.4 km circuit; profile locates two Challambra QOM points at 111.9 and 132.9 km; full ascent/sprints pending.
+- Punta del Este (Uruguay): 123.4 km / 1,038 m; windy mixed coastal course.
+- Paracas (Peru): 116 km; reported ascent differs (653 vs 662 m); desert wind exposure.
+- Manta (Ecuador): 115.3 km / 1,632 m; El Aromo climb around km 66, exact marker pending.
+- Bali (Indonesia): 137.4 km / 2,230 m; Kintamani climb, endpoint/checkpoints pending.
+- Tokyo Tama (Japan): 133.8 km Musashino-no-mori Park to JR Ome Station; elevation pending.
+- Kigali (Rwanda): 8 × 15.1 km = 119.3 km, 2,435 m; repeated Kigali Golf and Kimihurura climbs.
+- Colonia (Uruguay): 125 km / 900 m; Rio San Juan climb near km 36.
+- These remain route candidates; no dates or calendar records were created.
