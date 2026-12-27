@@ -1,0 +1,5 @@
+race_id,game_date,route,distance_km,source_ascent_m,prize_usd,gps_reference,source_url,status
+"NEW-082","2000-08-01","Manta","115.3","1632","23064","https://ridewithgps.com/routes/52307526","https://manta.gfny.com/wp-content/uploads/sites/43/2025/09/GFNY-Manta-Race-Guide-2025.pdf#page=15","SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING"
+"NEW-083","2000-08-04","Paracas","116","662","24443","https://ridewithgps.com/routes/45043711","https://paracas.gfny.com/wp-content/uploads/sites/101/2024/06/GFNY-Paracas-Race-Guide-ES-EN.pdf#page=15","SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING"
+"NEW-103","2000-10-01","Punta del Este","123.4","1038","28020","https://ridewithgps.com/routes/48884992","https://puntadeleste.gfny.com/wp-content/uploads/sites/13/2025/02/GFNY-PDE-Race-Guide-2025.pdf#page=16","SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING"
+"NEW-124","2000-12-04","Bali","137.4","2230","24975","","https://gfny.com/bali-opened-the-2025-gfny-season/","SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING"
