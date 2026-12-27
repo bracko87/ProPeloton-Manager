@@ -31,6 +31,7 @@
     "allTeamCostsCovered": "Tous les frais d'équipe couverts"
   },
   "status": {
+    "underReview": "En cours d’examen",
     "applicationsNotOpen": "Demandes non ouvertes",
     "openApplications": "Ouvert aux applications",
     "applicationsClosed": "Demandes classées",
