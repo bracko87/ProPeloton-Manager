@@ -145,7 +145,7 @@ begin
     if coalesce(v_offer.metadata->>'economic_model_version','')='v5_one_total_split'
        and v_rotation_stamp<>'none'
        and v_rotation_stamp is distinct from v_stored_rotation_stamp then
-      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,v_offer.guaranteed_amount,0));
+      v_base_total:=greatest(0,coalesce(v_offer.full_season_guaranteed_amount,0)+coalesce(v_offer.full_season_bonus_pool_amount,0));
     elsif coalesce(v_offer.metadata->>'economic_model_v5_base_contract_total','') ~ '^[0-9]+$' then
       v_base_total:=(v_offer.metadata->>'economic_model_v5_base_contract_total')::bigint;
     else
