@@ -1,0 +1,26 @@
+race_id,stage,race_name,game_date,distance_km,status,reference,date_review
+NEW-011,1,Adelaide Hills Amateur Tour,2001-01-06,136.2,GPX_PENDING_ASCENT_SECONDARY_2027,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-011,2,Adelaide Hills Amateur Tour,2001-01-07,169.8,GPX_PENDING_2026_EDITION,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-022,1,Hawke’s Bay Amateur Tour,2001-02-01,85,ORGANIZER_DISTANCE_GPX_ASCENT_SURFACE_CHECKPOINTS_PENDING,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-022,2,Hawke’s Bay Amateur Tour,2001-02-02,75,ORGANIZER_DISTANCE_GPX_ASCENT_SURFACE_CHECKPOINTS_PENDING,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-033,1,Great Ocean Road Amateur Tour,2001-03-01,144.7,TRAINING_ROUTE_GPX_SAFETY_PENDING,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-033,2,Great Ocean Road Amateur Tour,2001-03-02,129.9,LORNE_APOLLO_BAY_OTWAYS_CANDIDATE_ENDPOINTS_TRANSFER_PENDING,route-assignment-oceania-01.csv,YEAR_ROLLOVER_REVIEW
+NEW-043,1,Coral Coast Amateur Classic,2001-04-01,78,GPX_ASCENT_CHECKPOINTS_PENDING,route-assignment-oceania-04.csv,YEAR_ROLLOVER_REVIEW
+NEW-044,1,Nouméa Amateur Tour,,,RESEARCH_PENDING,,
+NEW-044,2,Nouméa Amateur Tour,,,RESEARCH_PENDING,,
+NEW-055,1,Tahiti Amateur Tour,2001-05-01,135,2019_EDITION_GPX_ASCENT_PENDING,route-assignment-oceania-04.csv,YEAR_ROLLOVER_REVIEW
+NEW-055,2,Tahiti Amateur Tour,2001-05-02,120,2019_EDITION_GPX_ASCENT_TRANSFER_PENDING,route-assignment-oceania-04.csv,YEAR_ROLLOVER_REVIEW
+NEW-064,1,Viti Levu Amateur Classic,2001-06-01,96,APPROX_DISTANCE_GPX_ASCENT_PENDING,route-assignment-oceania-04.csv,YEAR_ROLLOVER_REVIEW
+NEW-065,1,Port Vila Amateur Classic,2001-06-04,130,RING_ROAD_DISTANCE_APPROX_SAFETY_GPX_ASCENT_PENDING,route-assignment-oceania-04.csv,YEAR_ROLLOVER_REVIEW
+NEW-075,1,Darwin Amateur Classic,2000-07-01,135,ORGANIZER_DISTANCE_GPX_PENDING,route-assignment-oceania-02.csv,
+NEW-076,1,Savai'i Amateur Classic,2000-07-04,176,TOURING_LOOP_CANDIDATE_SURFACE_GPX_ASCENT_PENDING,route-assignment-oceania-04.csv,
+NEW-087,1,Townsville Amateur Classic,2000-08-01,112,CHARITY_ROUTE_HIGHWAY_SAFETY_HOLD,route-assignment-oceania-02.csv,
+NEW-097,1,Sunshine Coast Amateur Classic,2000-09-01,110,ROAD_RACE_REFERENCE_GPX_PENDING,route-assignment-oceania-02.csv,
+NEW-098,1,Rarotonga Amateur Tour,2000-09-04,62.4,DERIVED_GAME_STAGE_GPX_MIN_DISTANCE_PENDING,route-assignment-rarotonga.csv,
+NEW-098,2,Rarotonga Amateur Tour,2000-09-05,93.6,DERIVED_GAME_STAGE_GPX_DISTANCE_PENDING,route-assignment-rarotonga.csv,
+NEW-098,3,Rarotonga Amateur Tour,2000-09-06,93.6,DERIVED_GAME_STAGE_GPX_CHECKPOINTS_PENDING,route-assignment-rarotonga.csv,
+NEW-108,1,Perth Amateur Classic,2000-10-01,81.6,GPX_CHECKPOINTS_PENDING,route-assignment-oceania-03.csv,
+NEW-109,1,Canterbury Amateur Classic,2000-10-04,100,GPX_DISTANCE_CLIMATE_CHECKPOINTS_PENDING,route-assignment-oceania-03.csv,
+NEW-120,1,Geelong Amateur Classic,,,RESEARCH_PENDING,,
+NEW-129,1,Brisbane Amateur Classic,2000-12-01,110,GPX_CHECKPOINTS_PENDING,route-assignment-oceania-03.csv,
+NEW-130,1,Lautoka Amateur Classic,2000-12-04,96,APPROX_DISTANCE_GPX_ASCENT_PENDING,route-assignment-oceania-04.csv,
