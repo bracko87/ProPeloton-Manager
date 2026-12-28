@@ -1,0 +1,44 @@
+{
+  "race_id": "NEW-045",
+  "test_commit": "0533cb9c96aa032196ef6e168fc2628d7b2af8d9",
+  "evidence": "User supplied local CMD output",
+  "synthetic_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "results": [
+    {
+      "spacing_m": 1000,
+      "legacy": 4.224576236459166,
+      "window": 4.224576236459188,
+      "window_start_km": 15.5
+    },
+    {
+      "spacing_m": 250,
+      "legacy": 0,
+      "window": 4.8990065384033645,
+      "window_start_km": 15
+    },
+    {
+      "spacing_m": 100,
+      "legacy": 0,
+      "window": 4.9649062739310015,
+      "window_start_km": 15.1
+    },
+    {
+      "spacing_m": 50,
+      "legacy": 0,
+      "window": 4.9649062739310015,
+      "window_start_km": 15.1
+    },
+    {
+      "spacing_m": 25,
+      "legacy": 0,
+      "window": 4.9649062739310015,
+      "window_start_km": 15.1
+    }
+  ],
+  "historical_regression": "PENDING",
+  "engine_integration": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
