@@ -1,0 +1,27 @@
+race_id,stage,race_name,distance_km,status,reference
+NEW-010,1,Limassol Amateur Classic,70,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-02.csv
+NEW-021,1,Algarve Amateur Tour,192.2,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-02.csv
+NEW-021,2,Algarve Amateur Tour,177.6,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-02.csv
+NEW-021,3,Algarve Amateur Tour,183.5,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-02.csv
+NEW-032,1,Costa Blanca Amateur Classic,132,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-02.csv
+NEW-041,1,Provence Amateur Classic,155,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-01.csv
+NEW-042,1,Puglia Amateur Tour,104,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-042,2,Puglia Amateur Tour,84,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-042,3,Puglia Amateur Tour,88,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-053,1,Garda Amateur Classic,108,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-01.csv
+NEW-054,1,Ardennes Amateur Classic,115,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-ardennes.md
+NEW-063,1,Harz Amateur Tour,106.88,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-03.csv
+NEW-063,2,Harz Amateur Tour,67.78,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-03.csv
+NEW-063,3,Harz Amateur Tour,115.32,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-03.csv
+NEW-073,1,Holstein Lakes Amateur Classic,103.2,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-03.csv
+NEW-074,1,Jutland Amateur Classic,125,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-03.csv
+NEW-086,1,Telemark Amateur Classic,130,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-telemark.md
+NEW-095,1,Lake Vänern Amateur Classic,108.6,CANDIDATE_GPX_CLIMATE_PENDING,https://scf.se/landsvag/anmalan-har-oppnat-till-swe-cup-premiarhelgen-i-landsvag/
+NEW-096,1,Fruška Gora Amateur Classic,100,CANDIDATE_GPX_CLIMATE_PENDING,https://granfondons.com/race/
+NEW-106,1,Soča Amateur Classic,100,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-04.csv
+NEW-107,1,Istria Amateur Classic,104.9,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-05.csv
+NEW-118,1,Alentejo Amateur Classic,111,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-05.csv
+NEW-119,1,Peloponnese Amateur Tour,100.6,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-119,2,Peloponnese Amateur Tour,159,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-119,3,Peloponnese Amateur Tour,108,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-128,1,Paphos Amateur Classic,103,CANDIDATE_GPX_CLIMATE_PENDING,route-assignment-europe-05.csv
