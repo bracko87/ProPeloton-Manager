@@ -52,27 +52,40 @@ export default function TestAccountRegister(): JSX.Element {
     setBusy(false)
   }
 
-  async function requestApprovedPlacement(): Promise<string> {
-    // Registration uses the highest competition-safe AI slot and keeps progress.
-    const { data: placement, error } = await supabase
-      .rpc('saturn_place_converted_test_team_v1')
-    if (error) return 'Your team is registered. Division placement can be reviewed later.'
-    switch (placement?.status) {
-      case 'moved_to_ai_slot':
-      case 'moved_to_approved_vacancy':
-        return 'Your team has been placed in ' +
-          (placement.club_tier === 'worldteam' ? 'WorldTeam' : placement.club_tier === 'proteam' ? 'ProTeam' : 'Continental') +
-          ' · World Tier ' + String(placement.world_tier) +
-          '. Your riders, finances and results remain unchanged.'
-      case 'already_placed':
-        return 'Your previously approved division placement is already complete. Your team remains in that division.'
-      case 'race_commitment_pending':
-        return 'Your team remains in its current division until its ongoing race commitments finish.'
-      case 'season_transition_pending':
-        return 'Your team remains in its current division during the season transition.'
-      default:
-        return 'No competition-safe higher AI slot or regional reserve is available yet. Your registered team remains in its current division.'
+  function tierMigrationMessage(migration: any): string {
+    if (!migration) {
+      return 'Your account is registered. Automatic team-tier processing will be checked again by the migration worker.'
     }
+    if (migration.status === 'completed') {
+      const placement = migration.placement ?? {}
+      const benefits = migration.benefits ?? {}
+      const tier = placement.club_tier ?? benefits.destination_tier
+      const tierName = tier === 'worldteam' ? 'World Class' :
+        tier === 'proteam' ? 'Pro' : tier === 'continental' ? 'Continental' : null
+      return tierName
+        ? 'Your team was automatically placed in ' + tierName +
+          ' · World Tier ' + String(placement.world_tier ?? '') +
+          '. Rider skills, ledger-based starting capital and market values were aligned. Current-season sponsor offers are available for manager selection; existing signed contracts were preserved.'
+        : 'Your team-tier migration and benefits have been completed automatically.'
+    }
+    if (migration.status === 'pending') {
+      switch (migration.reason) {
+        case 'race_commitment_pending':
+          return 'Your registration is complete. Your team will move to the highest available tier after its active race commitments finish. Automatic retry is enabled.'
+        case 'season_transition_pending':
+          return 'Your registration is complete. Your team will move after the season transition is finished. Automatic retry is enabled.'
+        case 'sponsor_pending': {
+          const targetSeason = migration.benefits?.sponsor_target_season
+          const sponsorError = migration.benefits?.sponsor_error
+          return sponsorError === 'deferred_until_next_season'
+            ? 'Your tier placement and rider/funding adjustments are complete. Existing signed sponsors remain unchanged; tier-specific offers will be prepared for Season ' + String(targetSeason ?? 'next') + '.'
+            : 'Your tier placement and rider/funding adjustments are complete. Current-season sponsor offers are being prepared and will be retried automatically.'
+        }
+        default:
+          return 'Your registration is complete. Your team remains in Amateur temporarily because no competition-safe higher-tier place is currently available. The system will retry automatically when a place opens.'
+      }
+    }
+    return 'Your account is registered, but the team-tier migration needs review. Your existing team and assets remain intact.'
   }
 
   async function linkGoogle() {
@@ -146,7 +159,7 @@ export default function TestAccountRegister(): JSX.Element {
       window.localStorage.removeItem(ORIGINAL_ID_KEY)
       await refreshUser()
       window.dispatchEvent(new Event('saturn-registration-completed'))
-      const placementMessage = await requestApprovedPlacement()
+      const placementMessage = tierMigrationMessage(result?.tier_migration)
       setSuccess('Google registration completed on your original account. ' + placementMessage)
     } catch {
       setStatus('Could not confirm Google registration; do not create another team.')
@@ -203,7 +216,7 @@ export default function TestAccountRegister(): JSX.Element {
         finishTestSessionPersistence(originId)
         window.localStorage.removeItem(ORIGINAL_ID_KEY)
         window.dispatchEvent(new Event('saturn-registration-completed'))
-        const placementMessage = await requestApprovedPlacement()
+        const placementMessage = tierMigrationMessage(result?.tier_migration)
         setSuccess('Registration completed on your original account. ' + placementMessage)
       } else {
         setStatus('Your email and password are linked, but the server could not complete team registration. Keep this session and contact support; do not create a second account.')

@@ -58,12 +58,12 @@ assert.match(resume,/savedEngineSourceCommit === PROSPECTIVE_CLOCK_SOURCE_COMMIT
 assert.match(resume,/!input \|\| !calculationInput \|\| !phase9Modifiers/)
 console.log('PASS safe-resume stage-scoped source + historical checkpoint continuity')
 
-// Don't accidentally change race input generation while repinning stage execution.
+// Freeze the reviewed compact equipment adapter baseline; all other input generation remains unchanged.
 const builder = readFileSync('src/universal-race-engine/buildProductionRaceInput.ts')
 const blobHash = createHash('sha1')
   .update(Buffer.concat([Buffer.from(`blob ${builder.byteLength}\0`),builder]))
   .digest('hex')
-assert.equal(blobHash, 'f520ab08d05dc406918d34295d02ca6ef1f53cb2')
+assert.equal(blobHash, '2b46fa9e476e6940f42f5f14ad81a33264626537')
 
 const mountainAllowlist = readFileSync('src/universal-race-engine/mountainEnginePilotV1.ts','utf8')
 for(const id of ['62c7ca62-b6aa-470f-bf32-0822f64849c0','9c329adc-ccbf-45cf-8b5f-5b07604b341a','0885f370-5082-4bbe-994f-3938f00b7b11']) {
@@ -79,4 +79,4 @@ for(const id of ['5523cf76-8fd4-4a12-ab28-7f285c9829ff','335708f7-d56a-4816-9068
 }
 assert.doesNotMatch(approvedBreakaway,/f5af8665-91c1-4585-937e-11fb94f65819/)
 assert.match(safe, /Mandatory Breakaway V1 pilot engine mismatch: safe resume refused baseline/)
-console.log('PASS approved pilot routing and unchanged baseline input builder')
+console.log('PASS approved pilot routing and reviewed equipment input builder')

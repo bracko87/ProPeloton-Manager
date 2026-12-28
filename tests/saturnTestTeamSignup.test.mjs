@@ -39,7 +39,9 @@ test('anonymous Auth only started on user submit, uses one scoped persistent ses
   assert.match(storage, /key.includes\('-code-verifier'\)/)
   assert.match(storage, /window.sessionStorage/)
   assert.doesNotMatch(storage, /window.localStorage/)
-  assert.match(storage, /if \(verifierKey\(key\)\)/)
+  assert.match(storage, /function verifierKey\(key: string\): boolean/)
+  assert.match(storage, /return key\.includes\('-code-verifier'\)/)
+  assert.match(storage, /return verifierKey\(key\) \|\|/)
 })
 test('real club is only created by a dedicated server endpoint, not direct inserts', () => {
   assert.match(form, /testClient\.rpc\('saturn_create_test_club_v1'/)
