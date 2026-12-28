@@ -1,0 +1,5 @@
+race_id,stage,route,distance_km,source,status
+NEW-060,1,GFNY Cusco Sacred Valley,129,https://www.granfondoguide.com/Events/Index/5111/gfny-peru,UNCONFIRMED_EVENT_GPX_SURFACE_ASCENT_CLIMATE_PENDING
+NEW-126,1,Marcia Prado corridor,,https://www.bikepass.com.br/eventos/rota-marcia-prado-staffs-do-cbc,HOLD_MIXED_SURFACE_40_PERCENT_DIRT
+NEW-126,2,Estrada Velha de Santos,,https://www.mediciassessoria.com.br/estrada-velha-de-santos-foi-local-de-disputa-da-1-etapa-da-copa-mazza-ciclismo-2023,HOLD_8KM_RACE_CORRIDOR_FULL_STAGE_UNMEASURED
+NEW-126,3,Via Anchieta competition corridor,,https://www.ecoviasimigrantes.com.br/noticias/releases-institucionais/ecovias-prepara-operacao-especial-para-receber-etapa-de-ciclismo-do-32o-triathlon-internacional-de-santos-227806,HOLD_TRIATHLON_CLOSURE_REFERENCE_FULL_STAGE_UNVERIFIED
