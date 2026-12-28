@@ -1,0 +1,8 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status
+NEW-023,1,2001-03-01,Hammamet,Nabeul,154,,https://www.fichier-pdf.fr/2016/05/17/guide-technique/,FEDERATION_2016_GUIDE_GPX_ASCENT_PENDING_SUPERSEDES_UNASSIGNED
+NEW-034,1,2001-04-01,Ambositra,Antsirabe,91,,https://mvermeulen.org/wp-content/uploads/2025/07/Madagascar-Bicycle-Tour-Planning-Guide.pdf#page=1,TOURING_RN7_ESTIMATE_90_TO_92_GPX_SAFETY_PENDING
+NEW-035,1,2001-04-04,Cascavelle,Cascavelle,108.8,,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,ROAD_RACE_GPX_ASCENT_PENDING
+NEW-035,2,2001-04-05,Cascavelle,Bois Cheri,125.1,,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,ROAD_RACE_GPX_ASCENT_PENDING
+NEW-035,3,2001-04-06,Moka,Moka,120.3,,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,ROAD_RACE_GPX_ASCENT_TRANSFER_PENDING
+NEW-045,1,2001-05-01,Namibia Cricket Grounds Olympia,Namibia Cricket Grounds Olympia,100,800,https://hollardheartscyclingfestival.com/index.php/routes/,ORGANIZER_ROUTE_FILE_AVAILABLE_NOT_DOWNLOADED
+NEW-046,1,2001-05-04,Mulanje,Zomba,112.7,685,https://www.bikemap.net/en/r/3774417/,USER_TRACE_SURFACE_UNVERIFIED_POSSIBLE_DIRT_ROADS_HOLD
