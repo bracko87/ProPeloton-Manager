@@ -1,0 +1,14 @@
+race_id,stage,checkpoint,km_from_start,latitude,longitude,status,source
+NEW-001,1,Hugenote Primary School,0,-33.646692,19.015559,LATITUDE_SIGN_INFERRED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Hermon turnoff,26,-33.443567,18.968724,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Hermon Porceleinberg,28,-33.432465,18.95108,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Bothmanskloof summit,40,-33.40262,18.86728,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Boesmansfontein,64,-33.53168,18.85138,CONFLICT_WITH_CUTOFF_COORDINATES,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Uitkyk,70,-33.57446,18.87603,SOURCE_112KM_LABEL_TYPO_REVIEW,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Vryguns,88,-33.6706,18.88058,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,R44 layby,96,-33.65427,18.95372,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-001,1,Piet Retief finish,102,-33.645705,19.002136,PUBLISHED,https://winelandscyclerace.co.za/race-info/
+NEW-003,1,Ho to Fume via Dzolo and Biakpa,,,,DISTANCE_80KM_CORRIDOR_CONFIRMED_GPX_PENDING,https://www.gbcghanaonline.com/sports/ho-tour-du-ghana/2025/3/
+NEW-005,1,Ngong to Naivasha,,,,DISTANCE_100KM_ASCENT_1050_CONFIRMED_MIXED_SURFACE_ACCESS_HOLD,https://www.sotheycan.org/get-involved/as-an-individual/kokoto-cycling-tour-in-africa/
+NEW-002,1,Garden Route,,,,SOURCE_NOT_RECONFIRMED_GPX_PENDING,
+NEW-004,1,Dakar,,,,SOURCE_NOT_RECONFIRMED_GPX_PENDING,
