@@ -1,0 +1,32 @@
+name: Transfer startlist verification disposable fixture
+on:
+  pull_request:
+    paths:
+      - 'docs/race-registration-24h/runtime-prelock-transfer-startlist-candidate.sql'
+      - 'docs/race-registration-24h/fixture-prelock-transfer-startlist.sql'
+      - '.github/workflows/prelock-transfer-startlist-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer-startlist-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: fixture
+      PGPASSWORD: fixture-only-local
+      PGDATABASE: transfer_startlist_fixture
+      PGPORT: 55432
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start disposable PostgreSQL
+        run: |
+          set -euo pipefail
+          bin="$(dirname "$(find /usr/lib/postgresql -name initdb | sort -V | tail -1)")"
+          printf '%s\n' "$PGPASSWORD" > "$RUNNER_TEMP/fixture-password"
+          "$bin/initdb" -D "$RUNNER_TEMP/transfer-db" -U "$PGUSER" --auth=scram-sha-256 --pwfile="$RUNNER_TEMP/fixture-password"
+          "$bin/pg_ctl" -D "$RUNNER_TEMP/transfer-db" -l "$RUNNER_TEMP/transfer-db.log" -o "-h 127.0.0.1 -p $PGPORT -k $RUNNER_TEMP" -w start
+          createdb
+      - name: Assert pre-lock and seller roster outcomes
+        run: psql -X -v ON_ERROR_STOP=1 -f docs/race-registration-24h/fixture-prelock-transfer-startlist.sql
