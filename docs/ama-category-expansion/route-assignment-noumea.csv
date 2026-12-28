@@ -1,0 +1,3 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status,notes
+NEW-044,1,2001-04-04,Mont-Dore town hall,Mont-Dore town hall,118.3,,https://www.francetvpro.fr/contenu-de-presse/183834,GPX_ASCENT_SURFACE_CHECKPOINTS_PENDING,Via Mouirange Netcha Prony Col de Plum
+NEW-044,2,2001-04-05,Magenta,Magenta velodrome,99,,https://www.francetvpro.fr/contenu-de-presse/183834,GPX_ASCENT_SURFACE_TRANSFER_CHECKPOINTS_PENDING,Via Mont-Dore La Coulee Col de Plum
