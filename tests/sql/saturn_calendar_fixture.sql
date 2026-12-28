@@ -1,0 +1,6 @@
+\set ON_ERROR_STOP on
+BEGIN;
+DO $$ BEGIN IF current_database() <> 'guest_tier_migration_test' THEN RAISE EXCEPTION 'Wrong database'; END IF; END $$;
+INSERT INTO public.month_definitions OVERRIDING SYSTEM VALUE SELECT * FROM jsonb_populate_recordset(NULL::public.month_definitions,$seed$[{"month_name":"Janu","month_number":1,"days_in_month":31},{"month_name":"Feb","month_number":2,"days_in_month":29},{"month_name":"March","month_number":3,"days_in_month":31},{"month_name":"April","month_number":4,"days_in_month":30},{"month_name":"May","month_number":5,"days_in_month":31},{"month_name":"June","month_number":6,"days_in_month":30},{"month_name":"July","month_number":7,"days_in_month":31},{"month_name":"August","month_number":8,"days_in_month":31},{"month_name":"September","month_number":9,"days_in_month":30},{"month_name":"October","month_number":10,"days_in_month":31},{"month_name":"November","month_number":11,"days_in_month":30},{"month_name":"December","month_number":12,"days_in_month":31}]$seed$) ON CONFLICT DO NOTHING;
+INSERT INTO public.game_state (id,is_paused,season_number,month_number,day_number,hour_number,minute_number,tick_version,last_advanced_at) VALUES (true,true,1,2,5,9,16,356,now()) ON CONFLICT (id) DO NOTHING;
+COMMIT;

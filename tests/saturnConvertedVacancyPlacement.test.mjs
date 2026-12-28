@@ -29,7 +29,8 @@ test('successful conversion placement has one permanent audit row and cannot be 
   'from_club_tier,from_world_tier',
   'to_club_tier,to_world_tier,to_region'
  ]) assert.ok(sql.includes(phrase), phrase)
- assert.ok(ui.includes("case 'already_placed':"))
+ assert.match(ui,/migration\.status === 'completed'/)
+ assert.match(ui,/placement\.club_tier \?\? benefits\.destination_tier/)
  const writePos=sql.indexOf('update public.clubs set')
  const auditPos=sql.indexOf('insert into private.saturn_converted_team_placements_v1(')
  const successPos=sql.indexOf("'placed',true,'status','moved_to_approved_vacancy'")
@@ -112,14 +113,13 @@ test('club move changes only tier and region, never identity, points, assets or 
  assert.match(sql,/where id=v_club\.id and owner_user_id=v_uid/)
  assert.doesNotMatch(sql,/set\s+(?:season_points|cash_balance|owner_user_id|is_ai)=/)
 })
-test('email and Google conversion request optional server-assigned vacancy without false promises',()=>{
- assert.match(ui,/async function requestApprovedPlacement\(\)/)
- assert.match(ui,/\.rpc\('saturn_place_converted_test_team_v1'\)/)
- assert.match(ui,/'moved_to_approved_vacancy'/)
- assert.match(ui,/'race_commitment_pending'/)
- assert.match(ui,/'season_transition_pending'/)
- assert.match(ui,/No competition-safe higher AI slot or regional reserve is available/)
- assert.ok((ui.match(/await requestApprovedPlacement\(\)/g)||[]).length===2)
+test('email and Google conversion use the server migration orchestrator, not a second client placement call',()=>{
+ assert.match(ui,/function tierMigrationMessage\(migration: any\)/)
+ assert.doesNotMatch(ui,/\.rpc\('saturn_place_converted_test_team_v1'\)/)
+ assert.doesNotMatch(ui,/requestApprovedPlacement/)
+ assert.ok((ui.match(/tierMigrationMessage\(result\?\.tier_migration\)/g)||[]).length===2)
+ assert.match(ui,/Automatic retry is enabled/)
+ assert.match(ui,/remains in Amateur temporarily/)
 })
 test('capacity occupancy review is read-only and counts ALL human and AI teams',()=>{
  assert.ok(audit.includes('from public.clubs c'))
