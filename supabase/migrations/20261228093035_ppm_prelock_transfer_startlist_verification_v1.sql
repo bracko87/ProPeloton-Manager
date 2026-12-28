@@ -1,4 +1,5 @@
 -- Production migration 20261228093035 applied after rollback-only live-schema rehearsal on Tour de Langkawi and Muscat Road Classic.
+SET LOCAL lock_timeout='5s'; SET LOCAL statement_timeout='55s';
 -- REVIEW CANDIDATE. Run only on a disposable DB until the complete integration suite passes.
 -- Reconcile an established regular startlist before its composition lock, with a
 -- second invocation at engine handoff. No historical or already-calculated mutation.
