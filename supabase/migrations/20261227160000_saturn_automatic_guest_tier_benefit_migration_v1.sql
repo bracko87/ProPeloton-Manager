@@ -324,14 +324,35 @@ begin
     select 1 from private.saturn_converted_team_benefit_receipts_v1 r
     where r.user_id=p_user_id and r.club_id=p_club_id
   ) then
-    perform public.rebalance_active_rider_contract_salaries(p_club_id);
-    perform set_config('finance.internal',v_previous_finance_internal,true);
-    update public.riders r
-    set market_value=public.calculate_rider_market_value_v1(r.id),
-        asking_price=case when coalesce(r.asking_price_manual,false) then r.asking_price
-          else public.calculate_rider_market_value_v1(r.id) end
-    where r.id in (select cr.rider_id from public.club_riders cr where cr.club_id=p_club_id)
+    -- Initialize missing contracts using the canonical payroll initializer.
+    perform public.initialize_club_rider_contracts(p_club_id);
+    update public.rider_contracts rc
+    set salary_weekly = case when r.role::text='Leader' then
+      greatest(v_profile.leader_salary_min,least(v_profile.leader_salary_max,
+        public.calculate_initial_rider_weekly_salary(v_club.club_tier,r.overall,public.get_age_years_on_game_date(r.birth_date),r.potential)))
+      else greatest(v_profile.normal_salary_min,least(v_profile.normal_salary_max,
+        public.calculate_initial_rider_weekly_salary(v_club.club_tier,r.overall,public.get_age_years_on_game_date(r.birth_date),r.potential))) end
+    from public.riders r join public.club_riders cr on cr.rider_id=r.id
+    where rc.rider_id=r.id and rc.club_id=p_club_id and cr.club_id=p_club_id
+      and rc.status='active' and r.availability_status is distinct from 'retired';
+    update public.riders r set salary=rc.salary_weekly
+    from public.rider_contracts rc
+    where rc.rider_id=r.id and rc.club_id=p_club_id and rc.status='active'
       and r.availability_status is distinct from 'retired';
+    perform set_config('finance.internal','1',true);
+    perform public.recompute_club_wage_total(p_club_id);
+    perform set_config('finance.internal',v_previous_finance_internal,true);
+    if exists (
+      select 1 from public.club_riders cr join public.riders r on r.id=cr.rider_id
+      where cr.club_id=p_club_id and r.availability_status is distinct from 'retired'
+        and not exists(select 1 from public.rider_contracts rc where rc.rider_id=r.id and rc.club_id=p_club_id and rc.status='active' and rc.salary_weekly=r.salary)
+    ) then raise exception 'Converted rider contract synchronization failed'; end if;
+    if not coalesce((public.rebalance_new_club_starter_market_values_v1(p_club_id)->>'market_value_ok')::boolean,false)
+    then raise exception 'Converted squad market value outside official tier range'; end if;
+    update public.riders r set asking_price=r.market_value
+    where r.id in (select cr.rider_id from public.club_riders cr where cr.club_id=p_club_id)
+      and r.availability_status is distinct from 'retired'
+      and not coalesce(r.asking_price_manual,false);
   end if;
 
   -- Keep current signed sponsor contracts untouched during the season.
