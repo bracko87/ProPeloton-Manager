@@ -72,10 +72,16 @@ INSERT INTO public.race_preparations SELECT private.rid('prep'||n),private.rid('
 INSERT INTO public.race_preparation_riders SELECT p.id,pr.rider_id FROM public.race_preparations p JOIN public.race_participant_riders pr ON pr.race_id=p.race_id AND pr.team_id=p.club_id;
 INSERT INTO public.race_stage_plans SELECT p.id,'{}',jsonb_object_agg(pr.rider_id::text,'saved'),jsonb_object_agg(pr.rider_id::text,'saved'),jsonb_object_agg(pr.rider_id::text,'saved'),jsonb_object_agg(pr.rider_id::text,'saved'),now() FROM public.race_preparations p JOIN public.race_preparation_riders pr ON pr.race_preparation_id=p.id GROUP BY p.id;
 INSERT INTO public.club_team_cars SELECT private.rid('car'||n),private.rid('club'||n),'assigned','race_preparation',private.rid('prep'||n),'race',true,'2000-02-04','2000-02-05',now() FROM generate_series(1,2) n;
+-- Released rider without a completed transfer must also be excluded.
+INSERT INTO public.clubs VALUES(private.rid('club4'),NULL,NULL);
+INSERT INTO public.race_team_entries VALUES(private.rid('entry4'),private.rid('race'),private.rid('club4'),private.rid('club4'),'accepted',NULL,NULL,NULL);
+INSERT INTO public.race_participant_teams VALUES(private.rid('race'),private.rid('club4'));
+INSERT INTO public.race_participant_riders SELECT private.rid('race'),private.rid('club4'),private.rid('rider4-'||k),'2026-12-23' FROM generate_series(1,7) k;
+INSERT INTO public.club_riders SELECT private.rid('club4'),private.rid('rider4-'||k) FROM generate_series(2,7) k;
 INSERT INTO public.rider_transfer_events VALUES(private.rid('rider1-1'),'transfer_completed',private.rid('club1'),private.rid('club3'),'2026-12-26'),(private.rid('rider2-1'),'transfer_completed',private.rid('club2'),private.rid('club3'),'2026-12-26');
 DO $$ DECLARE result jsonb; BEGIN
  result:=private.ppm_process_prelock_transfer_checks_v1();
- IF (SELECT count(*) FROM public.race_participant_riders)<>13 OR (SELECT count(*) FROM public.race_team_entries WHERE status='accepted')<>2 THEN RAISE EXCEPTION 'Pre-lock preview mutated roster'; END IF;
+ IF (SELECT count(*) FROM public.race_participant_riders)<>20 OR (SELECT count(*) FROM public.race_team_entries WHERE status='accepted')<>3 THEN RAISE EXCEPTION 'Pre-lock preview mutated roster'; END IF;
  IF result::text NOT LIKE '%prelock_preview%' THEN RAISE EXCEPTION 'Prelock preview missing: %',result; END IF;
  RAISE NOTICE 'PASS: five-minute preview preserves lineups';
 END $$;
@@ -84,6 +90,7 @@ DO $$ BEGIN
  IF (public.race_startlist_engine_readiness_v1(private.rid('race'))->>'ready')::boolean THEN RAISE EXCEPTION 'Unresolved stale roster not gated'; END IF;
  PERFORM private.ppm_process_prelock_transfer_checks_v1();
  IF (SELECT count(*) FROM public.race_participant_riders WHERE team_id=private.rid('club1'))<>6 THEN RAISE EXCEPTION '7-to-6 seller not preserved'; END IF;
+ IF (SELECT count(*) FROM public.race_participant_riders WHERE team_id=private.rid('club4'))<>6 OR (SELECT status FROM public.race_team_entries WHERE id=private.rid('entry4'))<>'accepted' THEN RAISE EXCEPTION 'Released rider still registered or valid seller removed'; END IF;
  IF (SELECT status FROM public.race_team_entries WHERE id=private.rid('entry1'))<>'accepted' THEN RAISE EXCEPTION 'Valid seller withdrawn'; END IF;
  IF (SELECT status FROM public.race_team_entries WHERE id=private.rid('entry2'))<>'missed_startlist' OR EXISTS(SELECT 1 FROM public.race_participant_riders WHERE team_id=private.rid('club2')) THEN RAISE EXCEPTION '6-to-5 seller remains'; END IF;
  IF (SELECT rider_count FROM public.race_preparations WHERE id=private.rid('prep1'))<>6 OR EXISTS(SELECT 1 FROM public.race_preparation_riders WHERE race_preparation_id=private.rid('prep1') AND rider_id=private.rid('rider1-1')) THEN RAISE EXCEPTION 'Stale submitted preparation roster'; END IF;
@@ -91,7 +98,7 @@ DO $$ BEGIN
  IF (SELECT status FROM public.race_preparations WHERE id=private.rid('prep2'))<>'missed_startlist' OR (SELECT status FROM public.club_team_cars WHERE id=private.rid('car2'))<>'available' OR (SELECT status FROM public.club_team_cars WHERE id=private.rid('car1'))<>'assigned' THEN RAISE EXCEPTION 'Missed seller resource cleanup wrong'; END IF;
  IF NOT (public.race_startlist_engine_readiness_v1(private.rid('race'))->>'ready')::boolean THEN RAISE EXCEPTION 'Readiness not restored'; END IF;
  PERFORM private.ppm_process_prelock_transfer_checks_v1();
- IF (SELECT count(*) FROM public.race_participant_riders)<>6 THEN RAISE EXCEPTION 'Not idempotent'; END IF;
+ IF (SELECT count(*) FROM public.race_participant_riders)<>12 THEN RAISE EXCEPTION 'Not idempotent'; END IF;
  RAISE NOTICE 'PASS: seller 7-to-6 retained, 6-to-5 missed, repeat idempotent, readiness restored';
 END $$;
 -- Completed/running history cannot be changed even if a stale snapshot appears.
