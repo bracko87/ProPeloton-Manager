@@ -1,0 +1,30 @@
+{
+  "race_id": "NEW-045",
+  "calendar": {
+    "month": 5,
+    "day": 1,
+    "next_african_candidate": "NEW-046",
+    "next_day": 4,
+    "intervening_days": 2,
+    "may_africa_candidate_overlap": false,
+    "travel_feasibility": "PENDING"
+  },
+  "engine_contract": {
+    "source": "src/universal-race-engine/buildProductionRaceInput.ts",
+    "test_reference": "src/universal-race-engine/runRaceEngine.test.ts",
+    "raceType": "one_day",
+    "stageFormat": "road_race",
+    "terrainType": "hilly",
+    "terrain_mapping_reason": "rolling is not recognized by adapter and falls back to flat; hilly is provisional",
+    "distanceKm": 100,
+    "elevationGainM": 755,
+    "finishType": "flat_finish",
+    "finish_type_status": "CANDIDATE",
+    "summitFinish": false,
+    "profilePoints": "PENDING_NORMALIZATION",
+    "terrainPercentages": "PENDING",
+    "points": "PENDING_CATEGORY_AND_SCHEME",
+    "simulation": "NOT_RUN"
+  },
+  "production_status": "NOT_APPROVED"
+}
