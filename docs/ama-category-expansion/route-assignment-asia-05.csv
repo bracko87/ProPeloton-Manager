@@ -1,0 +1,8 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-080,1,2000-08-01,,,,,RESEARCH_PENDING
+NEW-101,1,2000-10-01,Nevsehir,Cappadocia,167.3,https://www.tourofturkey.org.tr/content/files/zamancizelgesi-2021/tour2021-presentation.pdf#page=24,DISTANCE_CONFLICT_156_VS_167_3_GPX_PENDING
+NEW-102,1,2000-10-04,,,,,RESEARCH_PENDING
+NEW-112,1,2000-11-01,Al Sawadi Beach,Sohar,146.8,https://www.tour-of-oman.com/en/stage-4,OFFICIAL_ROADBOOK_GPX_ASCENT_PENDING
+NEW-112,2,2000-11-02,,,,,RESEARCH_PENDING
+NEW-112,3,2000-11-03,,,,,RESEARCH_PENDING
+NEW-113,1,2000-11-06,Bait Mohammed Bin Khalifa,Jebel Hafeet,161,https://www.theuaetour.com/stages/stage-7-international-holding-company-stage/,OFFICIAL_GPX_AVAILABLE_NOT_DOWNLOADED
