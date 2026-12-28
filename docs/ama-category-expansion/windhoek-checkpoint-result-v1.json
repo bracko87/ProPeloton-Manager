@@ -1,0 +1,34 @@
+{
+  "race_id": "NEW-045",
+  "evidence": "User supplied local CMD output after test correction",
+  "riders": 60,
+  "teams": 10,
+  "validationPassed": true,
+  "intermediatePoints": 74,
+  "intermediateBonus": 6,
+  "finishAwards": [
+    {
+      "riderId": "expanded-rider-26",
+      "rank": 1,
+      "pointsAwarded": 50,
+      "bonusSecondsAwarded": 10
+    },
+    {
+      "riderId": "expanded-rider-20",
+      "rank": 2,
+      "pointsAwarded": 35,
+      "bonusSecondsAwarded": 6
+    },
+    {
+      "riderId": "expanded-rider-56",
+      "rank": 3,
+      "pointsAwarded": 30,
+      "bonusSecondsAwarded": 4
+    }
+  ],
+  "deterministic": true,
+  "synchronized": true,
+  "checkpoint_categories": "PROVISIONAL_TEST_FIXTURES",
+  "geographical_suitability": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
