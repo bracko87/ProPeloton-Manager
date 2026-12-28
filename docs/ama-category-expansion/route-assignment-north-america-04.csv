@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-094,1,2000-09-01,Mount Ellen,Appalachian Gap,104.5,https://gmsr.info/wp-content/uploads/2025/08/8-18-25_Final-V1_Technical_Guide.pdf#page=23,2025_TECH_GUIDE_GPX_ASCENT_CLIMATE_PENDING
+NEW-104,1,2000-10-01,Oaxaca,Oaxaca via Mitla and Ixtepeji,140.7,https://www.oaxaca.gob.mx/comunicacion/presentan-el-gran-fondo-de-nueva-york-que-se-realizara-en-oaxaca-este-fin-de-semana/,2022_GFNY_LONG_ROUTE_GPX_ASCENT_CLIMATE_PENDING
+NEW-105,1,2000-10-04,Mayaguez,Mayaguez via Rincon,65.6,https://www.uprm.edu/bike/fotos/rincon-8-faro/,RECREATIONAL_ROUTE_GPX_SURFACE_ASCENT_CLIMATE_PENDING
+NEW-105,2,2000-10-05,Mayaguez,Mayaguez via Cabo Rojo,82.7,https://www.uprm.edu/bike/fotos/vuelta-mayaguez-las-salinas-cabo-rojo/,RECREATIONAL_ROUTE_GPX_SURFACE_ASCENT_CLIMATE_PENDING
+NEW-105,3,2000-10-06,Mayaguez,Mayaguez via Aguada,,https://www.uprm.edu/bike/fotos/vuelta-mayaguez-pico-de-piedra-en-aguada/,DISTANCE_CONFLICT_73.85_VS_75.85_GPX_PENDING_NOT_COUNTED
