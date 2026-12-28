@@ -297,10 +297,10 @@ DO $$ DECLARE r jsonb; BEGIN
  IF (SELECT count(*) FROM finance.transactions WHERE metadata->>'funding_policy_version'='annual_funding_v1')<>8 OR EXISTS(SELECT 1 FROM annual_funding_fixture f JOIN public.clubs c ON c.id=f.club_id WHERE c.cash_balance<>f.initial_cash+f.expected_credit) THEN RAISE EXCEPTION 'Replay changed financial state'; END IF;
  RAISE NOTICE 'PASS: subsequent tier change cannot generate additional annual payments';
 END $$;
-DO $ BEGIN
+DO $$ BEGIN
 IF (SELECT count(*) FROM qa_loan_before)<>5 OR (SELECT count(*) FROM qa_sponsor_before)<>5 THEN RAISE EXCEPTION 'Missing obligation fixtures'; END IF;
 IF EXISTS((SELECT * FROM finance.emergency_loans EXCEPT SELECT * FROM qa_loan_before) UNION ALL (SELECT * FROM qa_loan_before EXCEPT SELECT * FROM finance.emergency_loans)) THEN RAISE EXCEPTION 'Loan state changed'; END IF;
 IF EXISTS((SELECT * FROM public.club_sponsors EXCEPT SELECT * FROM qa_sponsor_before) UNION ALL (SELECT * FROM qa_sponsor_before EXCEPT SELECT * FROM public.club_sponsors)) THEN RAISE EXCEPTION 'Sponsor contract state changed'; END IF;
 RAISE NOTICE 'PASS: five existing loan and sponsor contract rows preserved exactly by annual funding and replay';
-END $;
+END $$;
 ROLLBACK;
