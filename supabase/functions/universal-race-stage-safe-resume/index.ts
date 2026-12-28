@@ -1,5 +1,6 @@
 
 /// <reference lib="deno.ns" />
+import { reconcileOpening } from "./reconcileOpening.ts";
 // Prospective-only winner clock. Historical source pins remain for in-flight races.
 import { BREAKAWAY_RECOVERY_POLICY_V2, applyUniversalBreakawayRecoveryV2 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/ed919bdf870f3c8a081eba9b5e36806d284b289c/src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs";
 import * as pointCrossingBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/10aa4634882d0c8619a65c03595b960bde1c3996/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts";
@@ -1291,6 +1292,11 @@ async function executeStep(supabase: SupabaseClient, claim: JsonObject): Promise
     next={...checkpoint};
   } else if(step===10){
     const replayTimeline=checkpoint.replayTimeline as any;
+    if (engineLaneV1 === "baseline_universal" &&
+        checkpoint.selectedEngineSourceCommit === POINT_CROSSING_SOURCE_COMMIT &&
+        reconcileOpening(replayTimeline, checkpoint.phase10Incidents as any)) {
+      console.log(JSON.stringify({event:"opening_incident_commentary_reconciled",stageId,step}));
+    }
     console.log(JSON.stringify({event:"safe_step10_profile",phase:"begin_sync",stageId,step}));
     const replaySynchronization=selectedCore.buildUniversalReplaySynchronizationSummary(
       calculationInput,
