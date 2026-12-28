@@ -1,0 +1,4 @@
+race_id,stage,month_day,route,distance_km,published_ascent_m,source,status
+NEW-095,1,09-01,Vänersborg to Åmål,,,https://www.vastsverige.com/globalassets/trollhattan-vanersborg/dokument/visit-guide-2026_swe_webb.pdf#page=11,MIXED_SURFACE_143KM_REFERENCE_NOT_COUNTED_ROAD_ALTERNATIVE_REQUIRED
+NEW-096,1,09-04,Novi Sad Fruška Gora loop,,,https://ucigranfondoworldseries.com/en/novisad/;https://granfondons.com/race/,UCI_110KM_1900M_VS_ORGANIZER_100KM_1500M_CONFLICT_NOT_COUNTED_GPX_CLIMATE_PENDING
+NEW-106,1,10-01,Tolmin Cerkno Most na Soči,100,1650,https://www.socavalley.com/road-cycling-self-guided-soca-valley-slovenia/,TOUR_REFERENCE_GPX_ENDPOINT_SURFACE_CLIMATE_PENDING
