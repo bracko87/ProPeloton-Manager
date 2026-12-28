@@ -1,0 +1,37 @@
+{
+  "batch": 115,
+  "audit": {
+    "total": 1762,
+    "coarse": 1730,
+    "short": 25,
+    "invalid": 8,
+    "distinctFlagged": 32
+  },
+  "localRegression": {
+    "profiles": 32,
+    "simulations": 96,
+    "passed": 32,
+    "failed": 0,
+    "identical": 30,
+    "changed": 2,
+    "candidateDeterministic": 32,
+    "difficultyUnchanged": 32,
+    "changes": [
+      {
+        "stage": "Panazol – La Courtine",
+        "gradientBefore": 5.813,
+        "gradientAfter": 5.85,
+        "difficulty": 58.75
+      },
+      {
+        "stage": "Veenendaal Road Classic",
+        "gradientBefore": 0.022,
+        "gradientAfter": 0.202,
+        "difficulty": 20
+      }
+    ]
+  },
+  "scope": "Controlled riders and mirrored normalization, not historical replay or full production adapter verification. Other output differences for two changed profiles not isolated.",
+  "decision": "Controlled regression passed; production approval withheld pending remaining integration checks.",
+  "production_status": "NOT_APPROVED"
+}
