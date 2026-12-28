@@ -1,0 +1,38 @@
+{
+  "race_id": "NEW-045",
+  "candidate_generator_commit": "49676b6fa1543ed2f904519d0c693e6653fb9dbf",
+  "evidence": "User supplied local CMD output",
+  "validationPassed": true,
+  "stageClassification": "hilly_road_stage",
+  "terrain": {
+    "flatShare": 0.396,
+    "rollingShare": 0.41,
+    "climbingShare": 0.048,
+    "descentShare": 0.146,
+    "totalAscentM": 749.858,
+    "ascentPer100Km": 749.858,
+    "longestClimbKm": 1.2,
+    "maximumImportantGradient": 4.965,
+    "summitFinish": false
+  },
+  "difficulty": {
+    "category": 3,
+    "label": "hard",
+    "score": 36.25,
+    "components": {
+      "distance": 0,
+      "totalAscent": 2,
+      "ascentDensity": 3,
+      "longestClimb": 1,
+      "importantGradient": 3,
+      "finishProfile": 0,
+      "weatherSeverity": 0
+    }
+  },
+  "durationMs": 96.56739999999996,
+  "baselineDurationMs": 78.09860000000003,
+  "baselineDifficulty": "NOT_CAPTURED",
+  "historicalRegression": "PENDING",
+  "performanceBenchmark": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
