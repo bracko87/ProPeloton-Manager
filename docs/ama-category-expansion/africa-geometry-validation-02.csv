@@ -1,0 +1,9 @@
+race_id,stage,checkpoint,km_from_start,km_remaining,status,source
+NEW-078,1,Kivu Peace View Hotel,0,95.1,OFFICIAL_REAL_START,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32
+NEW-078,1,Nyundo,4.5,90.6,ROADBOOK_CHAINAGE,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32
+NEW-078,1,NR2 NR11 junction,7.4,87.7,ROADBOOK_CHAINAGE,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32
+NEW-078,1,Sebeya bridge,7.8,87.3,ROADBOOK_CHAINAGE,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32
+NEW-078,1,Pfunda,9,86.1,ROADBOOK_CHAINAGE,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32
+NEW-078,1,Karongi,95.1,0,FINISH_ASCENT_CONFLICT_1861_VS_2148_GPX_PENDING,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=29
+NEW-012,1,Kigali Convention Center,0,74,PLANNED_COURSE_CANCELLED_WEATHER_GPX_PENDING,https://www.velowire.com/UCIcyclingcalendar/race/6644/tour-du-rwanda.html
+NEW-012,1,Kigali Convention Center,74,0,PLANNED_FINISH_ASCENT_1661,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=41
