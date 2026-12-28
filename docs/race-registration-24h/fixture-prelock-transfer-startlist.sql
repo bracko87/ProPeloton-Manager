@@ -33,9 +33,13 @@ BEGIN
   -- Dedicated once-per-entry reminder in the 24 game hours before the deadline.
   RETURN '{}'::jsonb;
 END;$$;
+CREATE TABLE public.blocked(resource_id uuid);
 CREATE FUNCTION private.complete_regular_race_lineup_v1(uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
 DECLARE e record; r record; BEGIN
-  -- AND NOT EXISTS (SELECT 1 FROM blocked b WHERE b.resource_id=r.id)
+  SELECT NULL::uuid AS race_id,NULL::uuid AS participating_club_id INTO e;
+  SELECT NULL::uuid AS id INTO r;
+  PERFORM 1 FROM (SELECT 1) dummy WHERE true
+    AND NOT EXISTS (SELECT 1 FROM blocked b WHERE b.resource_id=r.id);
   RETURN '{}'::jsonb;
 END;$$;
 CREATE FUNCTION public.race_startlist_engine_readiness_v1(p_race_id uuid) RETURNS jsonb LANGUAGE plpgsql AS $$
