@@ -1,0 +1,49 @@
+{
+  "race_id": "NEW-045",
+  "evidence": "User supplied successful local execution of gpx_engine_profile_v2.py at 6677816",
+  "reference_ascent_m": 754.87,
+  "measured_km": 100.00971153193801,
+  "target_km": 100,
+  "results": [
+    {
+      "spacing_m": 1000,
+      "point_count": 101,
+      "ascent_m": 644.1655962842601,
+      "retention_pct": 85.33463990942276
+    },
+    {
+      "spacing_m": 250,
+      "point_count": 401,
+      "ascent_m": 738.551698850187,
+      "retention_pct": 97.83826338974742
+    },
+    {
+      "spacing_m": 100,
+      "point_count": 1001,
+      "ascent_m": 749.8575666150443,
+      "retention_pct": 99.33598720508746
+    },
+    {
+      "spacing_m": 50,
+      "point_count": 2001,
+      "ascent_m": 753.4434722446222,
+      "retention_pct": 99.81102338742058
+    },
+    {
+      "spacing_m": 25,
+      "point_count": 4001,
+      "ascent_m": 754.2259478156889,
+      "retention_pct": 99.91468038413082
+    }
+  ],
+  "selected_spacing_m": 100,
+  "selection_rule": "Coarsest tested spacing retaining at least 98% of smoothed ascent; provisional quality target",
+  "gradient_bands_pct": {
+    "flat": 71.5,
+    "hilly": 28.3,
+    "mountain": 0.2
+  },
+  "official_terrain_percentages": null,
+  "engine_compatibility": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
