@@ -1,0 +1,46 @@
+{
+  "race_id": "NEW-045",
+  "evidence": "User supplied local CMD output",
+  "runner_commit": "3eb06ab290ac071641c69de079320e380714269b",
+  "gradient": 4.965,
+  "scenarios": [
+    {
+      "riders": 60,
+      "teams": 10,
+      "durationMs": [
+        3104.1559,
+        2782.6555,
+        3023.9005
+      ],
+      "medianMs": 3023.9005,
+      "resultHash": "5258c77c61cc82e67b28e0589248b558a5a100e7c893e6a7bf3af1ccf3318457"
+    },
+    {
+      "riders": 120,
+      "teams": 20,
+      "durationMs": [
+        9728.7812,
+        9788.4275,
+        8438.3708
+      ],
+      "medianMs": 9728.7812,
+      "resultHash": "cf21349c585781a0594bbb8b969476df11da0644bda8c5d1592fa29c8887a3da"
+    },
+    {
+      "riders": 180,
+      "teams": 30,
+      "durationMs": [
+        18411.2968,
+        21347.0107,
+        21657.0466
+      ],
+      "medianMs": 21347.0107,
+      "resultHash": "7c6c5bf067be8397089eba4d6477cb1af428bc831803aa20597766d8b4725cdf"
+    }
+  ],
+  "validationPassed": true,
+  "deterministic": true,
+  "original_large_field_benchmark": "PENDING",
+  "checkpoint_scoring": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
