@@ -1,0 +1,4 @@
+race_id,date,distance_km,ascent_m,source,status,notes
+NEW-075,2000-07-01,135,,https://www.topendgranfondo.au/,ORGANIZER_DISTANCE_GPX_PENDING,Darwin Waterfront loop; verify edition and guide surface warnings
+NEW-087,2000-08-01,112,,https://www.tcbr.org.au/the-course,CHARITY_ROUTE_HIGHWAY_SAFETY_HOLD,Townsville to Ingham; no competitive closure established
+NEW-097,2000-09-01,110,,https://auscycling.org.au/news/preview-cycle-sunshine-coast,ROAD_RACE_REFERENCE_GPX_PENDING,2022 Peachester six laps of nominal 18.3 km; 160 m climb per lap not verified total ascent
