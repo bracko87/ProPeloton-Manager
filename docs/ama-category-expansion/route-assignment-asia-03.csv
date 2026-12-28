@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-018,1,2001-02-04,,,,,RESEARCH_PENDING
+NEW-026,1,2001-03-01,,,,,RESEARCH_PENDING
+NEW-036,1,2001-04-01,Marmaris,Fethiye,128,https://www.tourofturkey.org.tr/en/about-tour,OFFICIAL_STAGE_DISTANCE_GPX_ASCENT_PENDING
+NEW-037,1,2001-04-04,Nha Trang,Da Lat,140,https://news.baokhanhhoa.vn/sports/202604/national-cycling-race-ho-chi-minh-city-television-cup-2026-stage-16-from-nha-trang-to-da-lat-kicks-off-cc33ed4/,ROAD_RACE_KHANH_LE_GIANG_LY_PASSES_GPX_ASCENT_PENDING
+NEW-047,1,2001-05-01,,,,,RESEARCH_PENDING
