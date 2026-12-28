@@ -1,5 +1,8 @@
 name: Transfer startlist verification disposable fixture
 on:
+  push:
+    branches:
+      - review/prelock-transfer-startlist-verification
   pull_request:
     paths:
       - 'docs/race-registration-24h/runtime-prelock-transfer-startlist-candidate.sql'
