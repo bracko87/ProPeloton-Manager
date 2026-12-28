@@ -10,7 +10,7 @@ const cases=[
   ['hilly','road_race',[10,300,20]],
   ['mountain','road_race',[10,1800,400]],
   ['cobbled','road_race',[10,30,10]],
-  ['flat','individual_time_trial',[10,20,10]],
+  ['individual_time_trial','individual_time_trial',[10,20,10]],
 ] as const
 for(const [terrainType,stageFormat,z] of cases){
   const input={...base,stage:{...base.stage,terrainType,stageFormat,profileType:null,profilePoints:z.map((elevationM,i)=>({km:i*60,elevationM}))}}
