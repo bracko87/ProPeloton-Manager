@@ -1,0 +1,45 @@
+{
+  "batch": 116,
+  "synthetic_checks_passed": 11,
+  "candidates": [
+    {
+      "start_km": 3.3,
+      "checkpoint_km": 4.2,
+      "length_km": 0.9,
+      "gain_m": 27.91,
+      "gradient_pct": 3.102,
+      "category": "4"
+    },
+    {
+      "start_km": 10.4,
+      "checkpoint_km": 11.6,
+      "length_km": 1.2,
+      "gain_m": 40.36,
+      "gradient_pct": 3.363,
+      "category": "4"
+    },
+    {
+      "start_km": 14.6,
+      "checkpoint_km": 16.1,
+      "length_km": 1.5,
+      "gain_m": 56.76,
+      "gradient_pct": 3.784,
+      "category": "4"
+    },
+    {
+      "start_km": 74.8,
+      "checkpoint_km": 76.4,
+      "length_km": 1.6,
+      "gain_m": 55.86,
+      "gradient_pct": 3.491,
+      "category": "4"
+    }
+  ],
+  "recommended_checkpoints_km": [
+    16.1,
+    76.4
+  ],
+  "policy_status": "PROPOSED",
+  "limitations": "Rolling window candidates are not verified summits; interrupted climbs and resolution stability require further testing.",
+  "production_status": "NOT_APPROVED"
+}
