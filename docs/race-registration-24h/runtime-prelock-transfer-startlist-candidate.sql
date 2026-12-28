@@ -126,8 +126,9 @@ DECLARE x record; result jsonb:='[]'; v_now timestamp:=public.get_current_game_t
 BEGIN
  IF NOT pg_try_advisory_xact_lock(hashtextextended('automatic-race-lineup-deadline-processor',0)) THEN RETURN jsonb_build_object('status','already_running'); END IF;
  FOR x IN SELECT DISTINCT r.id FROM public.races r JOIN public.race_entry_rules rr ON rr.race_id=r.id
-  WHERE r.status='scheduled' AND r.start_date>=v_now::date AND rr.rider_submission_deadline_game_at<=v_now+interval '5 minutes'
+  WHERE r.status='scheduled' AND r.start_date>=v_now::date
   AND private.registration_v2_enabled(r.id)
+  AND EXISTS(SELECT 1 FROM public.race_participant_riders pr WHERE pr.race_id=r.id AND NOT EXISTS(SELECT 1 FROM public.club_riders cr WHERE cr.club_id=pr.team_id AND cr.rider_id=pr.rider_id))
   AND EXISTS(SELECT 1 FROM private.ppm_transfer_startlist_conflicts_v1(r.id) c WHERE c.lock_at<=v_now+interval '5 minutes')
  LOOP
    BEGIN
