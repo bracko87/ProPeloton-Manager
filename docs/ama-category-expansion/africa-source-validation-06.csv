@@ -1,0 +1,6 @@
+race_id,stage,distance_km,status,source,gpx_check
+NEW-100,1,104.1,NOT_RECONFIRMED,,PENDING
+NEW-110,1,140.5,HISTORICAL_ABOMEY_COME_DISTANCE_CORROBORATED,https://www.domestiquecycling.com/en/cycling-races/tour-du-benin/2023/stage-3/,PENDING
+NEW-110,2,104.93,FEDERATION_TOFFO_COTONOU_DISTANCE_CONFIRMED_TRANSFER_PENDING,https://fbc.bj/20eme-tour-cycliste-international-du-benin-detail-sur-les-innovations-et-particularites/,PENDING
+NEW-111,1,163,NOT_RECONFIRMED,,PENDING
+NEW-122,1,112,NOT_RECONFIRMED_ALTERNATIVE_113_38KM_NOT_ADOPTED,https://ride.bluecrocodile.co.nz/2018/11/13/visiting-st-louis-stage-23/,PENDING
