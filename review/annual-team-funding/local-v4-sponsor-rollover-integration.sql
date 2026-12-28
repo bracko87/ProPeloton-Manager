@@ -418,6 +418,10 @@ WITH seed(club_name,club_tier,tier2_division,tier3_division,amateur_division) AS
 )
 INSERT INTO qa_sponsor_runtime_clubs(club_id,club_tier,club_name)
 SELECT id,club_tier,name FROM inserted;
+INSERT INTO auth.users(id,email,is_anonymous)
+SELECT c.owner_user_id,'rollover-'||c.owner_user_id||'@example.invalid',false FROM public.clubs c JOIN qa_sponsor_runtime_clubs q ON q.club_id=c.id;
+INSERT INTO public.profiles(id,username,email,has_created_club)
+SELECT c.owner_user_id,'qa-rollover-'||left(c.owner_user_id::text,8),'rollover-'||c.owner_user_id||'@example.invalid',true FROM public.clubs c JOIN qa_sponsor_runtime_clubs q ON q.club_id=c.id;
 SET LOCAL session_replication_role=origin;
 
 INSERT INTO public.game_state(id,season_number,month_number,day_number,hour_number,minute_number,tick_version,is_paused)
