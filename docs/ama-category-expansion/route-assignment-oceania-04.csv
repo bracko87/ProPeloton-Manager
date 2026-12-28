@@ -1,0 +1,8 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status
+NEW-043,1,2001-04-01,Sigatoka,Pacific Harbour,78,,https://www.fasanoc.org.fj/nf/cycling,GPX_ASCENT_CHECKPOINTS_PENDING
+NEW-055,1,2001-05-01,Punaauia,Punaauia,135,,https://www.ftc.pf/file/si695292/PROGRAMME%20TTN%202019-fi18400901.pdf#page=1,2019_EDITION_GPX_ASCENT_PENDING
+NEW-055,2,2001-05-02,Papeete,Pirae,120,,https://www.ftc.pf/file/si695292/PROGRAMME%20TTN%202019-fi18400901.pdf#page=1,2019_EDITION_GPX_ASCENT_TRANSFER_PENDING
+NEW-064,1,2001-06-01,Korovou,Rakiraki,96,,https://www.fasanoc.org.fj/nf/cycling,APPROX_DISTANCE_GPX_ASCENT_PENDING
+NEW-130,1,2000-12-04,Rakiraki,Lautoka,96,,https://www.fasanoc.org.fj/nf/cycling,APPROX_DISTANCE_GPX_ASCENT_PENDING
+NEW-065,1,2001-06-04,,,,,,ROUTE_RESEARCH_PENDING
+NEW-076,1,2000-07-04,,,,,,ROUTE_RESEARCH_PENDING
