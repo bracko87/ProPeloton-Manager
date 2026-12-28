@@ -21,12 +21,13 @@ LANGUAGE sql STABLE SET search_path TO pg_catalog, public, private AS $fn$
  ), roster AS (
   SELECT e.*,pr.rider_id,
    NOT EXISTS(SELECT 1 FROM public.club_riders cr WHERE cr.club_id=e.squad_id AND cr.rider_id=pr.rider_id)
-   AND EXISTS(SELECT 1 FROM public.rider_transfer_events te WHERE te.rider_id=pr.rider_id
+   AND (NOT EXISTS(SELECT 1 FROM public.club_riders cr_any WHERE cr_any.rider_id=pr.rider_id)
+   OR (EXISTS(SELECT 1 FROM public.rider_transfer_events te WHERE te.rider_id=pr.rider_id
       AND te.event_type='transfer_completed' AND te.seller_club_id IN (e.club_id,e.squad_id)
       AND te.buyer_club_id<>e.club_id)
    AND EXISTS(SELECT 1 FROM public.club_riders cr JOIN public.clubs actual ON actual.id=cr.club_id
        WHERE cr.rider_id=pr.rider_id AND cr.club_id NOT IN (e.squad_id,e.club_id)
-         AND coalesce(actual.parent_club_id,actual.id)<>e.club_id)
+         AND coalesce(actual.parent_club_id,actual.id)<>e.club_id)))
    AS sold
   FROM eligible e JOIN public.race_participant_riders pr ON pr.race_id=p_race_id AND pr.team_id=e.squad_id
  )
@@ -94,7 +95,7 @@ BEGIN
       -- policy decision. Already-booked normal preparation costs stay intact.
       UPDATE public.race_team_entries SET status='missed_startlist',
         missed_startlist_at=coalesce(missed_startlist_at,now()),
-        decision_reason='Transferred rider removed at final startlist verification; below required rider count.',updated_at=now()
+        decision_reason='Rider no longer belongs to the team at final startlist verification; below required rider count.',updated_at=now()
         WHERE id=x.entry_id;
       FOR p IN SELECT id FROM public.race_preparations WHERE race_id=p_race_id AND club_id=x.club_id FOR UPDATE LOOP
         UPDATE public.race_preparations SET status='missed_startlist',startlist_status='missed_startlist',
@@ -108,7 +109,7 @@ BEGIN
       v_out:=v_out||jsonb_build_array(to_jsonb(x)||jsonb_build_object('mode','missed_startlist','remaining_count',v_count));
       SELECT owner_user_id INTO v_owner FROM public.clubs WHERE id=x.club_id;
       IF v_owner IS NOT NULL THEN
-        PERFORM public.create_user_game_notification_v1(v_owner,'RACE_PLAN_NEEDS_ATTENTION','Race startlist missed after transfer',
+        PERFORM public.create_user_game_notification_v1(v_owner,'RACE_PLAN_NEEDS_ATTENTION','Race startlist missed after ownership verification',
           format('The final verification found %s remaining registered riders; %s were required.',v_count,x.min_riders),
           '/dashboard/race-preparation?tab=acceptedRaces',
           jsonb_build_object('event_type','transfer_startlist_missed','race_id',p_race_id,'remaining',v_count,'minimum',x.min_riders),
