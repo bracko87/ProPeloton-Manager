@@ -20136,8 +20136,12 @@ export default function RaceDetailPage({
   const startlistLocked = isRaceStartlistLocked(normalizedRaceStatus)
   const raceLifecycleNotice = getRaceLifecycleNotice(normalizedRaceStatus)
 
-  const effectiveTeamEntryStatus =
+  const rawTeamEntryStatus =
     raceEntryStatus ?? race?.existing_application_status ?? entry?.existing_application_status ?? null
+  const effectiveTeamEntryStatus = readRegistrationTimelineV2(entry?.metadata) &&
+    ['applied', 'provisionally_accepted'].includes(rawTeamEntryStatus?.toLowerCase() ?? '')
+    ? 'under_review'
+    : rawTeamEntryStatus
 
   const raceDetailStatus = useMemo(() => {
     if (clubApplicationRestricted && normalizedRaceStatus === 'scheduled' && applicationsStatus === 'open') {
