@@ -1,0 +1,10 @@
+race_id,stage,distance_km,status,source,gpx_check
+NEW-077,1,150,FEDERATION_DISTANCE_ONLY,https://www.caz.africa/index.php/events/road-national-championships-2025?occurrenceID=36,PENDING
+NEW-077,2,100,NOT_RECONFIRMED,,PENDING
+NEW-077,3,120,HISTORICAL_SANDYS_CREATIONS_KAFUE_GORGE_RETURN,https://www.langmead.com/kansanshi-wins-the-2021-national-cycling-championships/,PENDING
+NEW-079,1,86,NOT_RECONFIRMED_CLIMATE_HOLD,,PENDING
+NEW-088,1,120,DISTANCE_ONLY_LOWVELD_HIGHLANDS_MISMATCH_HOLD,https://www.africa-press.net/eswatini/all-news/2024-kusekhaya-lowveld-entries-now-open,PENDING
+NEW-088,2,100,NOT_RECONFIRMED,,PENDING
+NEW-089,1,133,HISTORICAL_CAP_ESTERIAS_LIBREVILLE_DISTANCE,https://www.domestiquecycling.com/en/cycling-races/tropicale-amissa-bongo/2023/stage-profiles/,PENDING
+NEW-099,1,110,NOT_RECONFIRMED,,PENDING
+NEW-099,2,158.6,NOT_RECONFIRMED,,PENDING
