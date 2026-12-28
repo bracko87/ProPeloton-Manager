@@ -37,7 +37,7 @@ test('rider skill alignment, destination salaries and market values are applied 
   assert.match(sql, /normal_salary_min/)
   assert.match(sql, /leader_salary_min/)
   assert.match(sql, /calculate_initial_rider_weekly_salary\(/)
-  assert.match(sql, /calculate_rider_market_value_v1\(r\.id\)/)
+  assert.match(sql, /rebalance_new_club_starter_market_values_v1\(p_club_id\)/)
   assert.match(sql, /asking_price_manual/)
   assert.match(sql, /saturn_converted_team_benefit_receipts_v1/)
   assert.match(sql, /status='applied'/)
@@ -58,14 +58,14 @@ test('starting-capital gap is calculated from original finance ledger, never cur
   assert.doesNotMatch(sql, /v_delta:=greatest\(0,v_target-floor\(v_club\.cash_balance\)\)/)
 })
 
-test('sponsor offers are deferred until next season without changing signed contracts', () => {
+test('current-season unsigned sponsor offers are refreshed without changing signed contracts', () => {
   assert.match(sql, /sponsor_target_season integer/)
-  assert.match(sql, /v_sponsor_target_season\s*:=\s*coalesce\(v_sponsor_target_season,v_current_season\+1\)/)
-  assert.match(sql, /if v_current_season < v_sponsor_target_season then/)
+  assert.match(sql, /v_sponsor_target_season\s*:=\s*v_current_season;/)
+  assert.match(sql, /if v_existing_offer_count=0 or v_mismatched_offer_count>0 then/)
   assert.match(sql, /sponsor_generate_offers_core_v1\(p_club_id,true\)/)
   assert.match(sql, /o\.metadata->>'club_tier' is distinct from v_club\.club_tier::text/)
   assert.match(sql, /status='offered'/)
-  assert.match(sql, /next_season_offers_already_match_destination_tier/)
+  assert.match(sql, /current_season_offers_already_match_destination_tier/)
   assert.match(sql, /sponsor_pending/)
   assert.match(sql, /v_benefits->>'status'='sponsor_pending'/)
   assert.doesNotMatch(sql, /update public\.club_sponsors/i)
