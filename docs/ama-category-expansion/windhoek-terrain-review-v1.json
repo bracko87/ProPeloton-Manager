@@ -1,0 +1,42 @@
+{
+  "race_id": "NEW-045",
+  "source": "User supplied local chainage profile output",
+  "sample_count": 102,
+  "classification": "ROLLING_CANDIDATE",
+  "sampled_min_m": 1701.74,
+  "sampled_max_m": 1918.95,
+  "checkpoints": [
+    {
+      "type": "mountain_candidate",
+      "km": 16.0084,
+      "lat": -22.558823945000768,
+      "lon": 17.215057918801904,
+      "elevation_m": 1913.82
+    },
+    {
+      "type": "sprint_candidate",
+      "km": 35.0005,
+      "lat": -22.51867395825684,
+      "lon": 17.38785596564412,
+      "elevation_m": 1765.65
+    },
+    {
+      "type": "mountain_candidate",
+      "km": 77.9956,
+      "lat": -22.55876493640244,
+      "lon": 17.268541920930147,
+      "elevation_m": 1915.79
+    },
+    {
+      "type": "finish",
+      "km": 100.00971153193801,
+      "lat": -22.607651967555285,
+      "lon": 17.088147941976786,
+      "elevation_m": 1704.17
+    }
+  ],
+  "checkpoint_status": "CANDIDATE_ONLY",
+  "road_surface": "PENDING",
+  "climate": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
