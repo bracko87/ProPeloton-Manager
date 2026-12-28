@@ -1,0 +1,44 @@
+race_id,stage,race_name,distance_km,status,reference
+NEW-001,1,Cape Winelands Amateur Classic,102,ROAD_RACE_GPX_ASCENT_CHECKPOINTS_PENDING,route-assignment-africa-01.csv
+NEW-002,1,Garden Route Amateur Classic,115,ROAD_RACE_SAFETY_GPX_ASCENT_PENDING,route-assignment-africa-01.csv
+NEW-003,1,Volta Amateur Classic,80,2025_ROUTE_VIA_DZOLO_BIAKPA_FINISH_GPX_ASCENT_PENDING,route-assignment-africa-02.csv
+NEW-004,1,Dakar Amateur Classic,76.5,YOUTH_OLYMPIC_DISTANCE_ONLY_CIRCUIT_MIN_DISTANCE_PENDING,route-assignment-africa-02.csv
+NEW-005,1,Naivasha Amateur Classic,100,TOUR_ROUTE_PARK_SURFACE_ACCESS_GPX_PENDING,route-assignment-africa-01.csv
+NEW-012,1,Kigali Amateur Classic,74,ROADBOOK_VERIFIED_GPX_AND_CHECKPOINTS_PENDING,route-assignment-rwanda.csv
+NEW-013,1,Lake Victoria Amateur Classic,140,PUBLISHED_ROAD_RACE_VIA_KATOSI_JINJA_GPX_ASCENT_PENDING,route-assignment-africa-01.csv
+NEW-014,1,Arusha Amateur Tour,120,2016_EVENT_DISTANCE_ENDPOINTS_SURFACE_GPX_CLIMATE_PENDING,route-assignment-africa-06.csv
+NEW-014,2,Arusha Amateur Tour,84,DERIVED_3_LAPS_OF_28KM_280M_PAVED_TOUR_GPX_SAFETY_PENDING,route-assignment-africa-01.csv
+NEW-014,3,Arusha Amateur Tour,80,2026_ADVERTISED_DISTANCE_SURFACE_ENDPOINTS_TRANSFER_GPX_CLIMATE_PENDING,route-assignment-africa-06.csv
+NEW-023,1,Cap Bon Amateur Classic,154,FEDERATION_2016_GUIDE_GPX_ASCENT_PENDING_SUPERSEDES_UNASSIGNED,route-assignment-africa-03.csv
+NEW-024,1,Atlas Foothills Amateur Classic,92,RECREATIONAL_ROUTE_VIA_ASNI_START_SURFACE_ALTITUDE_CLIMATE_GPX_PENDING,route-assignment-africa-02.csv
+NEW-025,1,Oran Amateur Classic,134,RACE_DISTANCE_GPX_ASCENT_CHECKPOINTS_PENDING,route-assignment-africa-02.csv
+NEW-034,1,Antsirabe Amateur Classic,91,TOURING_RN7_ESTIMATE_90_TO_92_GPX_SAFETY_PENDING,route-assignment-africa-03.csv
+NEW-035,1,Black River Amateur Tour,108.8,ROAD_RACE_GPX_ASCENT_PENDING,route-assignment-africa-03.csv
+NEW-035,2,Black River Amateur Tour,125.1,ROAD_RACE_GPX_ASCENT_PENDING,route-assignment-africa-03.csv
+NEW-035,3,Black River Amateur Tour,120.3,ROAD_RACE_GPX_ASCENT_TRANSFER_PENDING,route-assignment-africa-03.csv
+NEW-045,1,Windhoek Amateur Classic,100,ORGANIZER_ROUTE_FILE_AVAILABLE_NOT_DOWNLOADED,route-assignment-africa-03.csv
+NEW-046,1,Zomba Amateur Classic,112.7,USER_TRACE_SURFACE_UNVERIFIED_POSSIBLE_DIRT_ROADS_HOLD,route-assignment-africa-03.csv
+NEW-056,1,Benguela Amateur Tour,170,DISTANCE_CONFIRMED_GPX_PENDING,route-assignment-africa-04.csv
+NEW-056,2,Benguela Amateur Tour,100,2024_PROGRAMME_DISTANCE_GEOMETRY_TRANSFER_GPX_CLIMATE_PENDING,route-assignment-africa-06.csv
+NEW-056,3,Benguela Amateur Tour,140,2024_PROGRAMME_DISTANCE_GEOMETRY_TRANSFER_GPX_CLIMATE_PENDING,route-assignment-africa-06.csv
+NEW-057,1,Maputo Bay Amateur Classic,145.2,DISTANCE_CONFIRMED_GPX_PENDING,route-assignment-africa-04.csv
+NEW-066,1,Addis Ababa Amateur Tour,90,2026_EVENT_DISTANCE_GPX_ASCENT_SURFACE_CLIMATE_PENDING,route-assignment-africa-07.csv
+NEW-066,2,Addis Ababa Amateur Tour,70,2016_DISTANCE_ONLY_GEOMETRY_SURFACE_GPX_CLIMATE_PENDING,route-assignment-africa-07.csv
+NEW-067,1,Nakuru Amateur Classic,98,TOUR_ROUTE_GPX_SAFETY_PENDING,route-assignment-africa-01.csv
+NEW-077,1,Lusaka Amateur Tour,150,DISTANCE_ONLY_ENDPOINTS_GPX_PENDING,route-assignment-africa-04.csv
+NEW-077,2,Lusaka Amateur Tour,100,2022_ROAD_RACE_GPX_ASCENT_TRANSFER_CLIMATE_PENDING,route-assignment-africa-07.csv
+NEW-077,3,Lusaka Amateur Tour,120,2021_ROAD_RACE_GPX_ASCENT_TRANSFER_CLIMATE_PENDING,route-assignment-africa-07.csv
+NEW-078,1,Lake Kivu Amateur Classic,95.1,ROADBOOK_VERIFIED_GPX_AND_CHECKPOINTS_PENDING,route-assignment-rwanda.csv
+NEW-079,1,Maseru Amateur Classic,86,DISTANCE_CONFIRMED_ALTITUDE_CLIMATE_GPX_PENDING,route-assignment-africa-04.csv
+NEW-088,1,Eswatini Highlands Amateur Tour,120,DISTANCE_ONLY_GPX_PENDING,route-assignment-africa-05.csv
+NEW-088,2,Eswatini Highlands Amateur Tour,100,UNTIMED_ROAD_TOUR_TRANSFER_HIGHLANDS_FIT_PENDING,route-assignment-africa-05.csv
+NEW-089,1,Libreville Amateur Classic,133,GPX_ASCENT_PENDING,route-assignment-africa-05.csv
+NEW-099,1,Kribi Amateur Tour,110,GPX_ASCENT_PENDING,route-assignment-africa-05.csv
+NEW-099,2,Kribi Amateur Tour,158.6,GPX_ASCENT_PENDING,route-assignment-africa-05.csv
+NEW-100,1,Grand-Bassam Amateur Classic,104.1,HISTORICAL_ROUTE_GPX_PENDING,route-assignment-africa-05.csv
+NEW-110,1,Abomey Amateur Tour,140.5,GPX_ASCENT_PENDING,route-assignment-africa-05.csv
+NEW-110,2,Abomey Amateur Tour,104.93,ALTERNATIVE_STAGE_TRANSFER_PENDING,route-assignment-africa-05.csv
+NEW-111,1,Luxor Amateur Classic,163,USER_MAPPED_ROAD_ROUTE_ACCESS_GPX_PENDING,https://www.plotaroute.com/route/2618633
+NEW-121,1,Cape Peninsula Amateur Tour,42,SHORT_STAGE_MIN_DISTANCE_GPX_PENDING,route-assignment-cape-peninsula.csv
+NEW-121,2,Cape Peninsula Amateur Tour,109,GPX_CHECKPOINTS_PENDING,route-assignment-cape-peninsula.csv
+NEW-122,1,Saint-Louis Amateur Classic,112,HISTORICAL_SECONDARY_SOURCE_CORROBORATION_PENDING,route-assignment-africa-05.csv
