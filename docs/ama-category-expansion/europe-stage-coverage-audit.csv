@@ -1,0 +1,27 @@
+race_id,stage,race_name,distance_km,status,reference
+NEW-010,1,Limassol Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-021,1,Algarve Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-021,2,Algarve Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-021,3,Algarve Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-032,1,Costa Blanca Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-041,1,Provence Amateur Classic,155,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-01.csv
+NEW-042,1,Puglia Amateur Tour,104,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-042,2,Puglia Amateur Tour,84,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-042,3,Puglia Amateur Tour,88,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-053,1,Garda Amateur Classic,108,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-01.csv
+NEW-054,1,Ardennes Amateur Classic,115,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-ardennes.md
+NEW-063,1,Harz Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-063,2,Harz Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-063,3,Harz Amateur Tour,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-073,1,Holstein Lakes Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-074,1,Jutland Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-086,1,Telemark Amateur Classic,130,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-telemark.md
+NEW-095,1,Lake Vänern Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-096,1,Fruška Gora Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-106,1,Soča Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-107,1,Istria Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-118,1,Alentejo Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
+NEW-119,1,Peloponnese Amateur Tour,100.6,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-119,2,Peloponnese Amateur Tour,159,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-119,3,Peloponnese Amateur Tour,108,EXISTING_CANDIDATE_GPX_PENDING,route-assignment-europe-tours.csv
+NEW-128,1,Paphos Amateur Classic,,RESEARCH_PENDING,master-200-race-inventory.csv
