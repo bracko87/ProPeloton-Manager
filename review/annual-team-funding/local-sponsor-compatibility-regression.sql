@@ -2507,6 +2507,7 @@ begin
     v_secondary_offers,
     v_technical_offers;
 end;
+    RETURN; -- RETURN QUERY appends rows but does not exit the function.
   END IF;
   if p_club_id is null then
     raise exception 'p_club_id is required';
