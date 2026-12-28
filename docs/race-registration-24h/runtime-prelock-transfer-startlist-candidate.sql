@@ -23,8 +23,10 @@ LANGUAGE sql STABLE SET search_path TO pg_catalog, public, private AS $fn$
    NOT EXISTS(SELECT 1 FROM public.club_riders cr WHERE cr.club_id=e.squad_id AND cr.rider_id=pr.rider_id)
    AND EXISTS(SELECT 1 FROM public.rider_transfer_events te WHERE te.rider_id=pr.rider_id
       AND te.event_type='transfer_completed' AND te.seller_club_id IN (e.club_id,e.squad_id)
-      AND te.buyer_club_id<>e.club_id AND te.created_at>=pr.created_at)
-   AND EXISTS(SELECT 1 FROM public.club_riders cr WHERE cr.rider_id=pr.rider_id AND cr.club_id<>e.squad_id)
+      AND te.buyer_club_id<>e.club_id)
+   AND EXISTS(SELECT 1 FROM public.club_riders cr JOIN public.clubs actual ON actual.id=cr.club_id
+       WHERE cr.rider_id=pr.rider_id AND cr.club_id NOT IN (e.squad_id,e.club_id)
+         AND coalesce(actual.parent_club_id,actual.id)<>e.club_id)
    AS sold
   FROM eligible e JOIN public.race_participant_riders pr ON pr.race_id=p_race_id AND pr.team_id=e.squad_id
  )
