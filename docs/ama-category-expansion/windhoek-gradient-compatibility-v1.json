@@ -1,0 +1,24 @@
+{
+  "race_id": "NEW-045",
+  "source": "src/universal-race-engine/runRaceEngine.ts",
+  "function": "analyzeTerrain",
+  "condition": "segment.distanceKm >= 0.5 && segment.gradientPercent > maximumImportantGradient",
+  "observed": {
+    "spacing_m": 100,
+    "maximumImportantGradient": 0,
+    "longestClimbKm": 1.2
+  },
+  "impact": "Important gradient difficulty component ignores every 100m segment",
+  "proposal": "Evaluate maximum average uphill gradient over continuous 500m windows, with legacy regression comparisons before any engine change",
+  "kom_categories": [
+    "HC",
+    "1",
+    "2",
+    "3",
+    "4"
+  ],
+  "kom_assignment": "PENDING_RULE_VERIFICATION",
+  "checkpoint_scoring": "PENDING",
+  "engine_change": "NONE",
+  "production_status": "NOT_APPROVED"
+}
