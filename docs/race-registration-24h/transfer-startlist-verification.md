@@ -11,9 +11,12 @@ Petar Maric transferred from Cycling Unicaja to Mellotron-Hammond Organs before 
 - As a second defense, the automatic lineup candidate query must reject any rider already registered for a different squad in the same race. Never violate the unique race/rider index, and don't silently steal a valid locked snapshot.
 - Run the verification before automatic finalization/participant sync, then gate the race engine on verified roster consistency. Make this idempotent and coordinate locking with the deadline scheduler and transfers.
 
-## Policy questions pending
-1. Is a seller removed due to its own transfer charged the existing official missed-startlist fine and commitment penalty, or does it only receive the sporting status?
-2. Do transfers after the existing team-composition lock leave the locked roster protected, or is a second ownership verification required before race start?
+## Implementation candidate after follow-up
+- Five in-game minutes before the effective team composition/startlist lock: preflight preview, via a separate one-real-minute cron candidate.
+- At the exact lock: run the reconciliation before the existing automatic selection processor. Repeat for uncalculated first-stage races if a later roster change appears; do not touch an already calculated or snapshotted roster. The readiness gate rejects unresolved confirmed ownership conflicts before engine handoff.
+- Transferred riders and unattached/released riders are handled; same-organization movements are not automatically treated as an external sale.
+- Missed-startlist sporting status and notification are applied without a new cash or commitment penalty pending explicit policy confirmation. Normal incurred preparation costs remain unchanged. Other saved tactics are preserved.
+- Candidate: runtime-prelock-transfer-startlist-candidate.sql and prelock-transfer-startlist-cron-candidate.sql. Disposable test: fixture-prelock-transfer-startlist.sql. The full production-schema integration and installation approval remain required.
 
 ## Review/testing
 The SQL audit candidate is read-only and deliberately does not install a trigger, alter a roster, charge a fine, or change the existing production deadline policy. It identifies seller snapshots and predicts threshold outcomes. Its output is a diagnostic, not authorization to mutate a locked lineup.
