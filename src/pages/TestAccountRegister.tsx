@@ -65,7 +65,7 @@ export default function TestAccountRegister(): JSX.Element {
       return tierName
         ? 'Your team was automatically placed in ' + tierName +
           ' · World Tier ' + String(placement.world_tier ?? '') +
-          '. Rider skills, ledger-based starting capital and market values were aligned. Next-season sponsor offers are available for manager selection; existing signed contracts were preserved.'
+          '. Rider skills, ledger-based starting capital and market values were aligned. Current-season sponsor offers are available for manager selection; existing signed contracts were preserved.'
         : 'Your team-tier migration and benefits have been completed automatically.'
     }
     if (migration.status === 'pending') {
@@ -79,7 +79,7 @@ export default function TestAccountRegister(): JSX.Element {
           const sponsorError = migration.benefits?.sponsor_error
           return sponsorError === 'deferred_until_next_season'
             ? 'Your tier placement and rider/funding adjustments are complete. Existing signed sponsors remain unchanged; tier-specific offers will be prepared for Season ' + String(targetSeason ?? 'next') + '.'
-            : 'Your tier placement and rider/funding adjustments are complete. Next-season sponsor offers are being prepared and will be retried automatically.'
+            : 'Your tier placement and rider/funding adjustments are complete. Current-season sponsor offers are being prepared and will be retried automatically.'
         }
         default:
           return 'Your registration is complete. Your team remains in Amateur temporarily because no competition-safe higher-tier place is currently available. The system will retry automatically when a place opens.'
