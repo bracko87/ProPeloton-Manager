@@ -1,0 +1,10 @@
+race_id,stage,game_distance_km,ascent_candidate_m,status,source,gpx_check
+NEW-014,1,120,,PUBLISHED_PLANNED_RACE_NAIROBI_ROAD_ENDPOINTS_PENDING,https://www.thecitizen.co.tz/tanzania/sports/cyclists-gear-up-for-habari-node-arusha-championship-2559274,PENDING
+NEW-014,2,84,840,DERIVED_THREE_LAPS_PAVED_28KM_280M_RACE_ACCESS_PENDING,https://www.exceptionalsafaries.co.tz/en/cycling/arusha-cycling-tour,PENDING
+NEW-025,1,134,,HISTORICAL_RACE_DISTANCE_CORROBORATED_FLAT_SOURCE_CLASSIFICATION,https://www.domestiquecycling.com/en/cycling-races/tour-dalgerie/2026/stages/,PENDING
+NEW-034,1,91,1037,APPROX_DISTANCE_90_92_REVERSE_93KM_ITINERARY_ASCENT_ESTIMATE_NOT_EXACT,https://www.spiceroads.com/tours/wild_madagascar/factsheet#page=4,PENDING
+NEW-035,1,108.8,,HISTORICAL_RACE_DISTANCE_CORROBORATED,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,PENDING
+NEW-035,2,125.1,,HISTORICAL_RACE_DISTANCE_CORROBORATED,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,PENDING
+NEW-035,3,120.3,,HISTORICAL_RACE_DISTANCE_CORROBORATED_TRANSFER_PENDING,https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/,PENDING
+NEW-014,3,80,,NOT_RECONFIRMED,,PENDING
+NEW-024,1,92,,NOT_RECONFIRMED,,PENDING
