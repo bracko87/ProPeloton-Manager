@@ -8,6 +8,8 @@ import { join } from 'node:path'
 const ROOT = process.cwd()
 const RELEASE_SHA = '878aa8ae0db95d97fa5385513d2c1394e3a791a2'
 const DIRECT_POINT_CROSSING_SHA = 'f86091cd650f33c1cacb8e62eb8953bafd4f9f27'
+// Verified compact equipment adapter backport; pass1 retains the original input pin.
+const EQUIPMENT_INPUT_SHA = '38c7635fd9727b85aee1b1d843cd14963a2a0885'
 const CLOCK_SHA = '92de26698126e646f6ecc4ae74455bfc831e66c2'
 // Stage selection was independently released and deliberately pins its own reviewed SHA.
 const SELECTOR_SHA = '7bb8cffa1631077d893f60ae0d10bbde3803b751'
@@ -57,7 +59,9 @@ for (const [name, requiredPrimaryModules] of workers) {
     const lines = source.split('\n')
     const primarySha = moduleName === 'runSelectedRaceEngineV1.ts'
       ? (name === 'universal-race-stage-safe-resume' ? RELEASE_SHA : SELECTOR_SHA)
-      : RELEASE_SHA
+      : (name !== 'universal-race-stage-pass1-resume' && (moduleName === 'buildProductionRaceInput.ts' || moduleName === 'buildProductionRaceInputScenarioV1.ts'))
+        ? EQUIPMENT_INPUT_SHA
+        : RELEASE_SHA
     const primaryUrl = `${prefix}${primarySha}/src/universal-race-engine/${moduleName}`
     assert.ok(
       lines.some((line) => line.includes(primaryUrl)) &&
