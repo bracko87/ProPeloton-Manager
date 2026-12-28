@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status
+NEW-003,1,2001-01-12,Ho,Fume,80,,https://www.gbcghanaonline.com/sports/ho-tour-du-ghana/2025/,2025_ROUTE_VIA_DZOLO_BIAKPA_FINISH_GPX_ASCENT_PENDING
+NEW-004,1,2001-01-15,Dakar,,76.5,,https://webresult.apps.dakar2026.org/hide/en/Root/ViewPdf/CRD-------------------------------_N02A_1.0.pdf?intern=false,YOUTH_OLYMPIC_DISTANCE_ONLY_CIRCUIT_MIN_DISTANCE_PENDING
+NEW-023,1,2001-03-01,,,,,,RESEARCH_PENDING
+NEW-024,1,2001-03-04,,Marrakech,92,1700,https://kaarmann.com/tour-datlas-desert-in-the-south/,RECREATIONAL_ROUTE_VIA_ASNI_START_SURFACE_ALTITUDE_CLIMATE_GPX_PENDING
+NEW-025,1,2001-03-07,Oran,Oran,134,,https://www.domestiquecycling.com/en/cycling-races/tour-dalgerie/2026/stage-profiles/,RACE_DISTANCE_GPX_ASCENT_CHECKPOINTS_PENDING
