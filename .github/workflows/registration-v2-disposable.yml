@@ -5,7 +5,11 @@ on:
     branches:
       - feature/race-registration-24h-lock-20261215
       - fix/registration-v2-auto-lineup-variable
+      - review/registration-v2-status-lifecycle
     paths:
+      - 'src/pages/dashboard/CalendarPage.tsx'
+      - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'src/i18n/locales/**/raceDetail.json'
       - 'docs/race-registration-24h/**'
       - 'supabase/migrations/20261227203000_fix_registration_v2_auto_lineup_retry_variable.sql'
       - 'docs/race-registration-24h/fixture-auto-lineup-retry-variable.sql'

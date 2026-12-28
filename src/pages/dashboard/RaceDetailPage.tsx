@@ -2261,6 +2261,9 @@ function canApplyForRace(
 
 function getTeamRaceEntryStatusLabel(status?: string | null): string | null {
   switch (status?.toLowerCase()) {
+    case 'under_review':
+    case 'provisionally_accepted':
+      return trRaceDetail('status.underReview')
     case 'applied':
     case 'application_submitted':
     case 'application submitted':
@@ -2285,6 +2288,8 @@ function isPendingRaceApplicationStatus(status?: string | null): boolean {
   const normalized = status?.toLowerCase().trim() ?? ''
 
   return (
+    normalized === 'under_review' ||
+    normalized === 'provisionally_accepted' ||
     normalized === 'applied' ||
     normalized === 'pending' ||
     normalized === 'application_submitted' ||
@@ -20131,8 +20136,12 @@ export default function RaceDetailPage({
   const startlistLocked = isRaceStartlistLocked(normalizedRaceStatus)
   const raceLifecycleNotice = getRaceLifecycleNotice(normalizedRaceStatus)
 
-  const effectiveTeamEntryStatus =
+  const rawTeamEntryStatus =
     raceEntryStatus ?? race?.existing_application_status ?? entry?.existing_application_status ?? null
+  const effectiveTeamEntryStatus = readRegistrationTimelineV2(entry?.metadata) &&
+    ['applied', 'provisionally_accepted'].includes(rawTeamEntryStatus?.toLowerCase() ?? '')
+    ? 'under_review'
+    : rawTeamEntryStatus
 
   const raceDetailStatus = useMemo(() => {
     if (clubApplicationRestricted && normalizedRaceStatus === 'scheduled' && applicationsStatus === 'open') {
@@ -20241,7 +20250,7 @@ export default function RaceDetailPage({
       return t('application.alreadyAccepted')
     }
 
-    if (quote.existing_application_status === 'applied') {
+    if (isPendingRaceApplicationStatus(quote.existing_application_status)) {
       return t('application.alreadyApplied')
     }
 
@@ -20387,7 +20396,7 @@ export default function RaceDetailPage({
       return
     }
 
-    syncLocalEntryStatus(result.entry_status ?? 'applied')
+    syncLocalEntryStatus(result.entry_status ?? (readRegistrationTimelineV2(entry?.metadata) ? 'under_review' : 'applied'))
     setApplicationActionMessage(isRaceDetailEnglish() ? (result.message ?? 'Application submitted.') : t('application.submittedSuccess'))
     setShowApplicationModal(false)
     setApplicationQuote(null)

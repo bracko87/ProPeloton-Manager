@@ -31,6 +31,7 @@
     "allTeamCostsCovered": "Все расходы команд покрыты"
   },
   "status": {
+    "underReview": "На рассмотрении",
     "applicationsNotOpen": "Заявления не открыты",
     "openApplications": "Открыто для приложений",
     "applicationsClosed": "Заявления, рассмотрение которых было прекращено",

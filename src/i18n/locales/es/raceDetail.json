@@ -31,6 +31,7 @@
     "allTeamCostsCovered": "Todos los gastos del equipo cubiertos"
   },
   "status": {
+    "underReview": "En revisión",
     "applicationsNotOpen": "Aplicaciones no abiertas",
     "openApplications": "Abierto para aplicaciones",
     "applicationsClosed": "Solicitudes concluidas",

@@ -31,6 +31,7 @@
     "allTeamCostsCovered": "Svi troškovi timova su pokriveni"
   },
   "status": {
+    "underReview": "U razmatranju",
     "applicationsNotOpen": "Prijave još nisu otvorene",
     "openApplications": "Prijave su otvorene",
     "applicationsClosed": "Prijave su zatvorene",
