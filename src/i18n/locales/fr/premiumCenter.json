@@ -252,6 +252,10 @@
     "finalClassification": "Apparaître au classement final"
   },
   "development": {
+    "weeklySkillProgress": "Progression hebdomadaire des compétences",
+    "weeklySkillProgressHint": "Acquise cette semaine.",
+    "readyForConversion": "Points de compétence à convertir",
+    "conversionSchedule": "Mer · 01:00 heure du jeu",
     "pendingProgress": "Progression des compétences en attente",
     "pendingProgressHint": "La progression réellement gagnée attend la prochaine mise à jour hebdomadaire du jeu. Il ne s'agit pas encore d'une hausse permanente.",
     "title": "Rider Development Lab",
