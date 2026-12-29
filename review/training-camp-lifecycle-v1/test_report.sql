@@ -15,7 +15,7 @@ DECLARE b uuid:=gen_random_uuid(); r uuid:=gen_random_uuid(); before_rows jsonb;
 BEGIN
  INSERT INTO public.training_camp_bookings VALUES(b,'2000-02-08','2000-02-09','completed');
  INSERT INTO public.training_camp_participants VALUES(b,r);
- INSERT INTO public.rider_daily_activity VALUES(r,b,'2000-02-08','training_camp',true,'{"weather_state":"good","development_value_base":0.08}');
+ INSERT INTO public.rider_daily_activity VALUES(r,NULL,'2000-02-08','training_camp',true,jsonb_build_object('booking_id',b,'weather_state','good','development_value_base',0.08));
  SELECT jsonb_agg(to_jsonb(a)) INTO before_rows FROM public.rider_daily_activity a;
  IF NOT private.training_camp_report_from_activity_v1(b,'2000-02-08') THEN RAISE EXCEPTION 'Report missing'; END IF;
  IF private.training_camp_report_from_activity_v1(b,'2000-02-08') THEN RAISE EXCEPTION 'Duplicate'; END IF;
