@@ -1,0 +1,16 @@
+{
+  "batch": "132F",
+  "runner_commit": "e7fe05efd256d02a6f5259ebb3ff5e736f285c3b",
+  "stages": 42,
+  "passed": 42,
+  "failed": 0,
+  "fullOutputIdentical": 42,
+  "officialResultsIdentical": 42,
+  "limitations": [
+    "Baseline tactics only",
+    "Independent dissolved bridge transition verification pending",
+    "Mountain selectivity pending",
+    "Local candidate only"
+  ],
+  "production_status": "NOT_APPROVED"
+}
