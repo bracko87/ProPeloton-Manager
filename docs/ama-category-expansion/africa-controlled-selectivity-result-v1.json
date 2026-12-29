@@ -1,0 +1,59 @@
+{
+  "batch": "132C",
+  "runner_commit": "c6a3e0cb16fa16a1427012f59444cc3c90c93520",
+  "cases": 19,
+  "passed": 17,
+  "failed": 2,
+  "failures": [
+    {
+      "key": "NEW-012-S1:mixed_attack",
+      "error": "bridge_progress_invalid:stage-1|replay|bridge-carried-1:expanded-rider-33",
+      "peloton": 82.548832,
+      "sample": [
+        34.469623,
+        48.079209
+      ]
+    },
+    {
+      "key": "NEW-035-S2:mixed_attack",
+      "error": "bridge_progress_invalid:stage-1|replay|bridge-carried-1:expanded-rider-33",
+      "peloton": 306.725631,
+      "sample": [
+        255.026107,
+        51.699524
+      ]
+    }
+  ],
+  "shared_reasons": [
+    "display_code_changed",
+    "lineage_membership_changed",
+    "previous_bridge_gap_missing",
+    "current_bridge_gap_missing",
+    "authoritative_sample_mismatch"
+  ],
+  "flat_winner_groups": {
+    "Dakar": [
+      5,
+      60,
+      5
+    ],
+    "Luxor": [
+      5,
+      60,
+      5
+    ]
+  },
+  "summit_probe": {
+    "winner_group": 31,
+    "top10_gap": 0,
+    "max_gap": 682,
+    "score": 62.5
+  },
+  "limitations": [
+    "Candidate engine only",
+    "Original engine comparison pending",
+    "Failed cases not yet repeated",
+    "Synthetic rider field and routes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
