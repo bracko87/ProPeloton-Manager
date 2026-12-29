@@ -1,0 +1,42 @@
+{
+  "batch": "132H.4",
+  "regression": {
+    "passed": 19,
+    "failed": 0
+  },
+  "positiveControl": {
+    "distanceKm": 125.1,
+    "climbKm": 10,
+    "gradient": 7,
+    "gainM": 700,
+    "totalAscentM": 2555.017482,
+    "disabled": {
+      "winnerGroup": 50,
+      "groups": [
+        50,
+        10
+      ],
+      "sprinterGap": 11,
+      "climberGap": 0
+    },
+    "enabled": {
+      "winnerGroup": 10,
+      "groups": [
+        10,
+        40,
+        10
+      ],
+      "sprinterGap": 56,
+      "climberGap": 0
+    },
+    "deterministic": true
+  },
+  "decision": "No summit formula change justified by this fixture",
+  "limitations": [
+    "Synthetic matched riders and modified test profile",
+    "No exhaustive physical-to-official membership assertion",
+    "Production activation not verified",
+    "Final regression pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}
