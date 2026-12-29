@@ -8,3 +8,12 @@ test('zero distinct from missing',()=>{const r=extractTeamEvidence({teamId:'a',s
 test('historical missing data',()=>{const r=extractTeamEvidence({teamId:'a',results});assert.equal(r.coverage.commands,0);assert.equal(r.results.length,1);});
 test('nonparticipant rejected',()=>assert.throws(()=>extractTeamEvidence({teamId:'c',summary,results}),/participation_required/));
 test('deterministic and immutable',()=>{const before=JSON.stringify({summary,results});const a=extractTeamEvidence({teamId:'a',summary,results});assert.deepEqual(a,extractTeamEvidence({teamId:'a',summary,results}));assert.equal(JSON.stringify({summary,results}),before);});
+
+test('phase evidence preserves false versus unknown and isolates riders',()=>{
+ const s={output_snapshot:{universalResult:{riderSuitability:[{teamId:'a',riderId:'r1',suitabilityScore:0},{teamId:'b',riderId:'r2',suitabilityScore:99}],roadRaceResolution:{phase1Opening:{breakawayRiderIds:['r1','r2']},phase2Development:{successfulAttackRiderIds:['r2'],breakawayRiderIdsAtEnd:[]}}}}};
+ const r=extractTeamEvidence({teamId:'a',summary:s,results});
+ assert.equal(r.suitability.length,1);assert.equal(r.suitability[0].suitabilityScore,0);
+ assert.equal(r.events.length,2);assert.equal(r.events[0].openingBreakaway,true);
+ assert.equal(r.events[0].successfulAttack,null);assert.equal(r.events[1].successfulAttack,false);
+ assert.equal(r.events[1].breakawayAtEnd,false);assert.ok(r.events.every(e=>e.riderId==='r1'));
+});
