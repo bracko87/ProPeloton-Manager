@@ -2103,9 +2103,9 @@ export default function CalendarPage(): JSX.Element {
                       }`}
                     >
                       {plan ? (
-                        <div className="shrink-0 border-b border-gray-200 pb-3 text-sm md:w-56 md:border-b-0 md:border-r md:pb-0 md:pr-4">
-                          <div>{t('travel.lock',{defaultValue:'Composition lock'})}: {plan.composition_lock_game_at?.replace('T',' ').slice(0,16)}</div>
-                          <div>{plan.actual_departure_game_at ? t('travel.actual',{defaultValue:'Recorded departure'}) : t('travel.departure',{defaultValue:'Departure'})}: {(plan.actual_departure_game_at ?? plan.departure_game_at)?.replace('T',' ').slice(0,16)}</div>
+                        <div className="shrink-0 space-y-1 border-b border-gray-200 pb-3 text-sm md:border-b-0 md:border-r md:pb-0 md:pr-4">
+                          <div className="md:whitespace-nowrap">{t('travel.lock',{defaultValue:'Composition lock'})}: <strong className="font-semibold">{plan.composition_lock_game_at?.replace('T',' ').slice(0,16)}</strong></div>
+                          <div className="md:whitespace-nowrap">{plan.actual_departure_game_at ? t('travel.actual',{defaultValue:'Recorded departure'}) : t('travel.departure',{defaultValue:'Departure'})}: <strong className="font-semibold">{(plan.actual_departure_game_at ?? plan.departure_game_at)?.replace('T',' ').slice(0,16)}</strong></div>
                         </div>
                       ) : null}
                       <div className="flex min-w-0 flex-1 items-center gap-3">
