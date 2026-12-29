@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import { stableCampIds, keepCampSelection, campPreviewKey, createCampPreviewQueue, settleCampPreview } from './training/campPreviewGuard'
 import { ManagementCompactTable, ManagementViewToggle, type ManagementView } from '@/components/shared/ManagementCompactTable'
 import PremiumRiderDevelopmentPanel from './training/PremiumRiderDevelopmentPanel'
 import {
@@ -1213,6 +1214,9 @@ export default function TrainingPage(): JSX.Element {
   const [currentPage, setCurrentPage] = useState<number>(1)
 
   const [quoteLoading, setQuoteLoading] = useState(false)
+  const [previewRevision, setPreviewRevision] = useState(0)
+  const [validatedQuoteKey, setValidatedQuoteKey] = useState<string | null>(null)
+  const previewQueue = useRef(createCampPreviewQueue())
   const [quote, setQuote] = useState<CampQuote | null>(null)
   const [validation, setValidation] = useState<BookingValidation | null>(null)
   const [bookingLoading, setBookingLoading] = useState(false)
@@ -1374,10 +1378,16 @@ export default function TrainingPage(): JSX.Element {
     selectedRiderIds.length >= 5 &&
     !isSelectedStartDateInPast
 
+  const previewArgs = clubId && selectedCampId && startDate && !isSelectedStartDateInPast ? {
+    p_club_id: clubId, p_camp_id: selectedCampId,
+    p_start_date: normalizeIsoDateValue(startDate) ?? startDate, p_days: days,
+    p_rider_ids: stableCampIds(selectedRiderIds), p_staff_ids: stableCampIds(selectedStaffIds)
+  } : null
+  const quoteKey = activeTab === 'camps' && previewArgs ? campPreviewKey(previewArgs, previewRevision) : null
   const canSubmitBooking =
-    Boolean(selectedCampId) &&
-    !bookingLoading &&
-    !isSelectedStartDateInPast &&
+    Boolean(quoteKey && validatedQuoteKey === quoteKey && quote && validation) &&
+    !quoteLoading && !bookingLoading && !isCancellingCamp &&
+    !hasSelectedOverlapBlockedRider && !isSelectedStartDateInPast &&
     Boolean(validation?.is_valid || isBookingAllowedWithAvailableRiders)
 
   const currentCampParticipants = useMemo(() => {
@@ -1888,9 +1898,7 @@ export default function TrainingPage(): JSX.Element {
   function keepOnlySelectableStaff(rows: CampStaffOption[]): void {
     const selectableIds = rows.filter(isStaffSelectable).map(member => member.staff_id)
 
-    setSelectedStaffIds(current =>
-      current.filter(staffId => selectableIds.includes(staffId))
-    )
+    setSelectedStaffIds(current => keepCampSelection(current, selectableIds))
   }
 
   useEffect(() => {
@@ -2043,21 +2051,10 @@ export default function TrainingPage(): JSX.Element {
   }, [minimumBookableCampStartDate])
 
   useEffect(() => {
-    const validIds = selectableRoster
-      .filter(rider => !overlapBlockedRiderMap.has(rider.rider_id))
-      .map(rider => rider.rider_id)
-
-    setSelectedRiderIds(current => {
-      const kept = current.filter(id => validIds.includes(id))
-      const fill = validIds
-        .filter(id => !kept.includes(id))
-        .slice(0, Math.max(0, 5 - kept.length))
-
-      const next = [...kept, ...fill]
-
-      return arraysEqual(current, next) ? current : next
-    })
-  }, [selectableRoster, overlapBlockedRiderMap])
+    // loadPage selects the initial five. Never refill on validation results.
+    const validIds = selectableRoster.map(rider => rider.rider_id)
+    setSelectedRiderIds(current => keepCampSelection(current, validIds))
+  }, [selectableRoster])
 
   useEffect(() => {
     setOverlapBlockedRiders([])
@@ -2367,106 +2364,57 @@ export default function TrainingPage(): JSX.Element {
 
   useEffect(() => {
     let cancelled = false
-
-    async function refreshQuoteAndValidation(): Promise<void> {
-      if (!clubId || !selectedCampId || !startDate) {
-        setQuote(null)
-        setValidation(null)
-        return
-      }
-
-      const normalizedStartDate = normalizeIsoDateValue(startDate) ?? startDate
-
-      if (minimumBookableCampStartDate) {
-        const selectedDate = parseDateString(normalizedStartDate)
-        const minimumDate = parseDateString(minimumBookableCampStartDate)
-
-        if (isBeforeDay(selectedDate, minimumDate)) {
-          setQuote(null)
-          setValidation(null)
-          setOverlapBlockedRiders([])
-          setStartDate(minimumBookableCampStartDate)
-          return
-        }
-      }
-
-      setError(current => (current === PAST_TRAINING_CAMP_ERROR ? null : current))
-      setQuoteLoading(true)
-      setBookingResult(null)
-
-      try {
-        const riderIds = [...new Set(selectedRiderIds)]
-        const staffIds = [...new Set(selectedStaffIds)]
-
-        const [quoteRes, validationRes] = await Promise.all([
-          supabase.rpc('get_training_camp_quote_v2', {
-            p_club_id: clubId,
-            p_camp_id: selectedCampId,
-            p_start_date: normalizedStartDate,
-            p_days: days,
-            p_rider_ids: riderIds,
-            p_staff_ids: staffIds
-          }),
-          supabase.rpc('validate_training_camp_booking_v2', {
-            p_club_id: clubId,
-            p_camp_id: selectedCampId,
-            p_start_date: normalizedStartDate,
-            p_days: days,
-            p_rider_ids: riderIds,
-            p_staff_ids: staffIds
-          })
-        ])
-
-        if (quoteRes.error) throw quoteRes.error
-        if (validationRes.error) throw validationRes.error
-        if (cancelled) return
-
-        const nextQuote = (quoteRes.data?.[0] ?? null) as CampQuote | null
-        const nextValidation = (validationRes.data?.[0] ?? null) as BookingValidation | null
-        const nextOverlapBlockedRiders = toArray(nextValidation?.blocked_riders).filter(
-          rider => rider.status_code === 'already_in_overlapping_camp'
-        )
-
-        setQuote(nextQuote)
-        setValidation(nextValidation)
-
-        setOverlapBlockedRiders(current => {
-          const currentIds = current.map(r => `${r.rider_id}:${r.status_code}`).sort()
-          const nextIds = nextOverlapBlockedRiders.map(r => `${r.rider_id}:${r.status_code}`).sort()
-
-          if (arraysEqual(currentIds, nextIds)) {
-            return current
-          }
-
-          return nextOverlapBlockedRiders
-        })
-      } catch (err) {
-        if (!cancelled) {
-          const message =
-            err instanceof Error ? err.message : 'Failed to calculate training camp quote.'
-          setError(message)
-          setQuote(null)
-          setValidation(null)
-        }
-      } finally {
-        if (!cancelled) setQuoteLoading(false)
-      }
+    setValidatedQuoteKey(null)
+    setQuote(null)
+    setValidation(null)
+    if (!quoteKey || bookingLoading || isCancellingCamp) {
+      setQuoteLoading(false)
+      return
     }
 
-    void refreshQuoteAndValidation()
-
+    const [args] = JSON.parse(quoteKey) as [NonNullable<typeof previewArgs>, number]
+    setError(current => (current === PAST_TRAINING_CAMP_ERROR ? null : current))
+    setQuoteLoading(true)
+    const timer = window.setTimeout(() => {
+      void previewQueue.current(() => !cancelled, async () => {
+        try {
+          const [quoteRes, validationRes] = await settleCampPreview(
+            supabase.rpc('get_training_camp_quote_v2', args),
+            supabase.rpc('validate_training_camp_booking_v2', args)
+          )
+          if (cancelled) return
+          if (quoteRes.error) throw quoteRes.error
+          if (validationRes.error) throw validationRes.error
+          const nextQuote = (quoteRes.data?.[0] ?? null) as CampQuote | null
+          const nextValidation = (validationRes.data?.[0] ?? null) as BookingValidation | null
+          setQuote(nextQuote)
+          setValidation(nextValidation)
+          setValidatedQuoteKey(quoteKey)
+          const newlyBlocked = toArray(nextValidation?.blocked_riders).filter(
+            rider => rider.status_code === 'already_in_overlapping_camp'
+          )
+          setOverlapBlockedRiders(current => {
+            const known = new Map(current.map(rider => [rider.rider_id, rider]))
+            newlyBlocked.forEach(rider => known.set(rider.rider_id, rider))
+            return known.size === current.length ? current : Array.from(known.values())
+          })
+        } catch (err) {
+          if (!cancelled) {
+            setError(err instanceof Error ? err.message : 'Failed to calculate training camp quote.')
+            setQuote(null)
+            setValidation(null)
+            setValidatedQuoteKey(null)
+          }
+        } finally {
+          if (!cancelled) setQuoteLoading(false)
+        }
+      })
+    }, 350)
     return () => {
       cancelled = true
+      window.clearTimeout(timer)
     }
-  }, [
-    clubId,
-    selectedCampId,
-    startDate,
-    days,
-    selectedRiderIds,
-    selectedStaffIds,
-    minimumBookableCampStartDate
-  ])
+  }, [quoteKey, bookingLoading, isCancellingCamp])
 
   async function saveRegularTrainingDefault(clubIdValue: string): Promise<void> {
     const row = buildDefaultRowForClub(clubIdValue)
@@ -2706,7 +2654,7 @@ export default function TrainingPage(): JSX.Element {
   }
 
   async function handleDebugBooking(): Promise<void> {
-    if (!clubId || !selectedCampId || !startDate) return
+    if (!clubId || !selectedCampId || !startDate || !canSubmitBooking) return
 
     const normalizedStartDate = normalizeIsoDateValue(startDate) ?? startDate
 
@@ -2797,18 +2745,8 @@ export default function TrainingPage(): JSX.Element {
       setSelectedStaffIds([])
       setOverlapBlockedRiders([])
 
-      const validationRes = await supabase.rpc('validate_training_camp_booking_v2', {
-        p_club_id: clubId,
-        p_camp_id: selectedCampId,
-        p_start_date: normalizedStartDate,
-        p_days: days,
-        p_rider_ids: riderIds,
-        p_staff_ids: staffIds
-      })
+      setPreviewRevision(current => current + 1)
 
-      if (!validationRes.error) {
-        setValidation((validationRes.data?.[0] ?? null) as BookingValidation | null)
-      }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Training camp booking failed.'
       setError(message)
@@ -2878,6 +2816,8 @@ export default function TrainingPage(): JSX.Element {
       }
 
       setSelectedStaffIds([])
+      setOverlapBlockedRiders([])
+      setPreviewRevision(current => current + 1)
       setCurrentCampParticipantIds([])
       setShowAssignedRidersModal(false)
       setBookingResult(null)
@@ -2911,7 +2851,7 @@ export default function TrainingPage(): JSX.Element {
   }
 
   function toggleRider(riderId: string): void {
-    if (overlapBlockedRiderMap.has(riderId)) return
+    if (overlapBlockedRiderMap.has(riderId) && !selectedRiderIds.includes(riderId)) return
 
     setSelectedRiderIds(current => {
       if (current.includes(riderId)) {
@@ -4143,7 +4083,7 @@ export default function TrainingPage(): JSX.Element {
                 {selectableRoster.map(rider => {
                   const isSelected = selectedRiderIds.includes(rider.rider_id)
                   const overlapBlocked = overlapBlockedRiderMap.get(rider.rider_id)
-                  const isDisabled = Boolean(overlapBlocked)
+                  const isDisabled = Boolean(overlapBlocked) && !isSelected
 
                   return (
                     <label
@@ -4327,7 +4267,7 @@ export default function TrainingPage(): JSX.Element {
                 ) : null}
               </div>
 
-              {quoteLoading ? (
+              {quoteLoading || (quoteKey !== null && validatedQuoteKey !== quoteKey && quote !== null) ? (
                 <div className="text-sm text-gray-600">{t('camps.calculatingQuote')}</div>
               ) : quote ? (
                 <div className="space-y-4">
