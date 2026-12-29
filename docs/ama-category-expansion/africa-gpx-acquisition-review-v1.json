@@ -1,0 +1,39 @@
+{
+  "batch": 124,
+  "rows": [
+    {
+      "id": "NEW-002",
+      "original_km": 115,
+      "alternative_km": 102,
+      "source": "https://knysnacycle.co.za/routes/",
+      "status": "OFFICIAL_GPX_LINK_LISTED_NOT_DOWNLOADED"
+    },
+    {
+      "id": "NEW-001",
+      "distance_km": 102,
+      "source": "https://winelandscyclerace.co.za/race-info/",
+      "status": "ROUTE_DESCRIPTION_CONFIRMED_GPX_PENDING"
+    },
+    {
+      "id": "NEW-012",
+      "distance_km": 74,
+      "ascent_m": 1661,
+      "source": "https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=13",
+      "status": "GPX_PENDING"
+    },
+    {
+      "id": "NEW-078",
+      "distance_km": 95.1,
+      "conflicting_ascent_m": [
+        2148,
+        1861
+      ],
+      "sources": [
+        "https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=13",
+        "https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=29"
+      ],
+      "status": "GPX_PENDING_ASCENT_DISCREPANCY"
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
