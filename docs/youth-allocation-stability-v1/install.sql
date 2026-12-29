@@ -5,6 +5,7 @@ DO $guard$ BEGIN
 IF (SELECT md5(prosrc) FROM pg_proc WHERE oid='public.process_youth_race_day_v1(date)'::regprocedure) IS DISTINCT FROM 'b9464797f352b8cfa92285284f9a6cd9' THEN RAISE EXCEPTION 'Unexpected function definition: process_youth_race_day_v1(date)'; END IF;
 IF (SELECT md5(prosrc) FROM pg_proc WHERE oid='public.process_youth_team_allocations_v2(date)'::regprocedure) IS DISTINCT FROM '5b079508a54a9d5547b6156e393465e6' THEN RAISE EXCEPTION 'Unexpected function definition: process_youth_team_allocations_v2(date)'; END IF;
 IF (SELECT md5(prosrc) FROM pg_proc WHERE oid='public.run_hourly_game_processors_v1(boolean)'::regprocedure) IS DISTINCT FROM '1cb021705b5319971fe0228b0ac69cba' THEN RAISE EXCEPTION 'Unexpected function definition: run_hourly_game_processors_v1(boolean)'; END IF;
+IF (SELECT md5(prosrc) FROM pg_proc WHERE oid='public.process_due_youth_race_runtime_v2(timestamp without time zone)'::regprocedure) IS DISTINCT FROM 'ae8490d90b008e48ef069a49faaf30b9' THEN RAISE EXCEPTION 'Unexpected youth runtime function'; END IF;
 END $guard$;
 
 CREATE TABLE private.ppm_youth_allocation_worker_state_v1 (
@@ -48,7 +49,7 @@ BEGIN
     SELECT 1 FROM public.youth_race_stages s JOIN public.youth_races r ON r.id=s.race_id
     WHERE r.status='scheduled' AND s.status='scheduled'
       AND s.stage_date::timestamp + make_interval(hours=>coalesce(s.planned_start_hour_number,12),mins=>coalesce(s.planned_start_minute,0))
-          BETWEEN game_at - interval '10 minutes' AND game_at + interval '10 minutes'
+          <= game_at + interval '10 minutes'
   ) THEN RETURN jsonb_build_object('status','race_runtime_priority'); END IF;
 
   IF state.last_success_game_date IS DISTINCT FROM gd THEN
@@ -96,6 +97,51 @@ BEGIN
 END;
 $worker$;
 REVOKE ALL ON FUNCTION private.ppm_youth_allocation_worker_v1() FROM PUBLIC, anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.process_due_youth_race_runtime_v2(p_game_ts timestamp without time zone DEFAULT NULL::timestamp without time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'private', 'pg_temp'
+AS $function$
+declare
+  now_game timestamp:=coalesce(p_game_ts,public.get_current_game_timestamp()::timestamp);
+  x record; stages_done integer:=0; races_done integer:=0;
+  v_cancellations jsonb;
+begin
+  -- Direct runtime callers must respect the same lock as allocation.
+  if not pg_try_advisory_xact_lock(hashtext('ppm_youth_allocation_worker_v1')::bigint) then
+    return jsonb_build_object('status','deferred_allocation_busy','game_timestamp',now_game,'stages_processed',0,'races_completed',0);
+  end if;
+  v_cancellations:=private.cancel_underfilled_youth_races_v1(now_game);
+  for x in
+    select s.race_id,s.stage_number
+    from public.youth_race_stages s
+    join public.youth_races r on r.id=s.race_id
+    where r.status='scheduled'
+      and s.status='scheduled'
+      and (s.stage_date::timestamp+make_interval(hours=>coalesce(s.planned_start_hour_number,12),mins=>coalesce(s.planned_start_minute,0)))<=now_game
+    order by s.stage_date,s.planned_start_hour_number,s.planned_start_minute,s.race_id,s.stage_number
+  loop
+    perform private.simulate_youth_race_stage_v2(x.race_id,x.stage_number);
+    stages_done:=stages_done+1;
+  end loop;
+  for x in
+    select r.id from public.youth_races r
+    where r.status='scheduled'
+      and exists(select 1 from public.youth_race_stages s where s.race_id=r.id)
+      and not exists(select 1 from public.youth_race_stages s where s.race_id=r.id and s.status='scheduled')
+      and not exists(select 1 from public.youth_race_processing_log l where l.race_id=r.id)
+    order by coalesce(r.race_end_date,r.race_date),r.id
+  loop
+    perform private.simulate_youth_race_v1(x.id);
+    update public.youth_race_invitations set status='expired',responded_on=coalesce(responded_on,now_game::date),updated_at=now()
+    where race_id=x.id and status='pending';
+    races_done:=races_done+1;
+  end loop;
+  return jsonb_build_object('game_timestamp',now_game,'stages_processed',stages_done,'races_completed',races_done,'race_cancellations',v_cancellations);
+end;
+$function$;
 
 CREATE OR REPLACE FUNCTION public.run_hourly_game_processors_v1(p_force boolean DEFAULT false)
  RETURNS jsonb
@@ -215,23 +261,23 @@ begin
 
     v_measure_start := clock_timestamp();
     v_youth_allocation_result := jsonb_build_object('status','deferred_to_worker','game_date',public.get_current_game_date_date());
-    -- Keep deadline-sensitive squad preparation before runtime; skip while the independent worker owns it.
+    -- Lineup, runtime and health run ONLY under the same nonblocking lock.
+    -- If busy, defer youth work, never the main clock; the next tick retries due stages.
     if pg_try_advisory_xact_lock(hashtext('ppm_youth_allocation_worker_v1')::bigint) then
       perform private.fill_due_youth_lineups_v1(public.get_current_game_date_date());
+      v_timings := v_timings || jsonb_build_object('youth_allocation', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
+      v_measure_start := clock_timestamp();
+      select public.process_due_youth_race_runtime_v2(public.get_current_game_timestamp()::timestamp without time zone)
+        into v_youth_race_runtime_result;
+      v_timings := v_timings || jsonb_build_object('youth_runtime', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
+      v_measure_start := clock_timestamp();
+      select public.monitor_youth_competition_health_v1() into v_youth_health_result;
+      v_timings := v_timings || jsonb_build_object('youth_health', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
+    else
+      v_youth_race_runtime_result := jsonb_build_object('status','deferred_allocation_busy');
+      v_youth_health_result := jsonb_build_object('status','deferred_allocation_busy');
+      v_timings := v_timings || jsonb_build_object('youth_allocation',0,'youth_runtime',0,'youth_health',0);
     end if;
-    v_timings := v_timings || jsonb_build_object('youth_allocation', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
-
-    v_measure_start := clock_timestamp();
-    select public.process_due_youth_race_runtime_v2(
-      public.get_current_game_timestamp()::timestamp without time zone
-    )
-    into v_youth_race_runtime_result;
-    v_timings := v_timings || jsonb_build_object('youth_runtime', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
-
-    v_measure_start := clock_timestamp();
-    select public.monitor_youth_competition_health_v1()
-    into v_youth_health_result;
-    v_timings := v_timings || jsonb_build_object('youth_health', round(extract(epoch from (clock_timestamp()-v_measure_start))*1000, 2));
 
     v_final_result := jsonb_build_object(
       'success', true,
@@ -313,13 +359,12 @@ begin
   on conflict(academy_id,season_number) do nothing;
 
   allocations:=jsonb_build_object('status','deferred_to_worker','game_date',p_game_date);
-    -- Keep deadline-sensitive squad preparation before runtime; skip while the independent worker owns it.
-    if pg_try_advisory_xact_lock(hashtext('ppm_youth_allocation_worker_v1')::bigint) then
-      perform private.fill_due_youth_lineups_v1(public.get_current_game_date_date());
-    end if;
-  runtime_result:=public.process_due_youth_race_runtime_v2(
-    public.get_current_game_timestamp()::timestamp without time zone
-  );
+  if pg_try_advisory_xact_lock(hashtext('ppm_youth_allocation_worker_v1')::bigint) then
+    perform private.fill_due_youth_lineups_v1(public.get_current_game_date_date());
+    runtime_result:=public.process_due_youth_race_runtime_v2(public.get_current_game_timestamp()::timestamp without time zone);
+  else
+    runtime_result:=jsonb_build_object('status','deferred_allocation_busy');
+  end if;
 
   return jsonb_build_object(
     'game_date',p_game_date,
