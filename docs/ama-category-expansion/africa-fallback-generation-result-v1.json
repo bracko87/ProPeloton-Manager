@@ -1,0 +1,12 @@
+{
+  "batch": 131,
+  "generator_commit": "09cd669215b3d674f79635940add347fc4f3ad76",
+  "evidence": "User supplied local CMD output",
+  "stages": 4,
+  "points": 4981,
+  "kom_candidates": 10,
+  "deterministic": true,
+  "independent_validation": "PENDING",
+  "engine_testing": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
