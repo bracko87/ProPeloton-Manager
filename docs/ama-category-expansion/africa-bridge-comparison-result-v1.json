@@ -1,0 +1,22 @@
+{
+  "batch": "132D",
+  "runner_commit": "cd56d9fc70d1946099daf478197bd38ddf4e0441",
+  "cases": [
+    "NEW-012-S1:mixed_attack",
+    "NEW-035-S2:mixed_attack"
+  ],
+  "original": {
+    "passed": 0,
+    "failed": 2
+  },
+  "candidate": {
+    "passed": 0,
+    "failed": 2
+  },
+  "identical_errors": true,
+  "error_family": "bridge_progress_invalid",
+  "conclusion": "Pre-existing reproducible defect in branch original engine; gradient correction not necessary to reproduce",
+  "root_cause": "UNVERIFIED",
+  "production_impact": "UNVERIFIED",
+  "production_status": "NOT_APPROVED"
+}
