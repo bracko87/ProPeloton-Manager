@@ -300,3 +300,44 @@ begin
 end;
 $function$;
 
+
+CREATE OR REPLACE FUNCTION public.process_due_youth_race_runtime_v2(p_game_ts timestamp without time zone DEFAULT NULL::timestamp without time zone)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'private', 'pg_temp'
+AS $function$
+declare
+  now_game timestamp:=coalesce(p_game_ts,public.get_current_game_timestamp()::timestamp);
+  x record; stages_done integer:=0; races_done integer:=0;
+  v_cancellations jsonb;
+begin
+  v_cancellations:=private.cancel_underfilled_youth_races_v1(now_game);
+  for x in
+    select s.race_id,s.stage_number
+    from public.youth_race_stages s
+    join public.youth_races r on r.id=s.race_id
+    where r.status='scheduled'
+      and s.status='scheduled'
+      and (s.stage_date::timestamp+make_interval(hours=>coalesce(s.planned_start_hour_number,12),mins=>coalesce(s.planned_start_minute,0)))<=now_game
+    order by s.stage_date,s.planned_start_hour_number,s.planned_start_minute,s.race_id,s.stage_number
+  loop
+    perform private.simulate_youth_race_stage_v2(x.race_id,x.stage_number);
+    stages_done:=stages_done+1;
+  end loop;
+  for x in
+    select r.id from public.youth_races r
+    where r.status='scheduled'
+      and exists(select 1 from public.youth_race_stages s where s.race_id=r.id)
+      and not exists(select 1 from public.youth_race_stages s where s.race_id=r.id and s.status='scheduled')
+      and not exists(select 1 from public.youth_race_processing_log l where l.race_id=r.id)
+    order by coalesce(r.race_end_date,r.race_date),r.id
+  loop
+    perform private.simulate_youth_race_v1(x.id);
+    update public.youth_race_invitations set status='expired',responded_on=coalesce(responded_on,now_game::date),updated_at=now()
+    where race_id=x.id and status='pending';
+    races_done:=races_done+1;
+  end loop;
+  return jsonb_build_object('game_timestamp',now_game,'stages_processed',stages_done,'races_completed',races_done,'race_cancellations',v_cancellations);
+end;
+$function$;
