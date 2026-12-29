@@ -1,0 +1,21 @@
+{
+  "batch": "132H.3",
+  "passed": 19,
+  "failed": 0,
+  "blackRiver": {
+    "final25kmGainM": 601.73055,
+    "averageGradient": 2.4069222,
+    "maxSampleGradient": 2.449831,
+    "flagDisabled": {
+      "winnerGroup": 60,
+      "maxGap": 0
+    },
+    "flagEnabled": {
+      "winnerGroup": 60,
+      "maxGap": 0,
+      "deterministic": true
+    }
+  },
+  "conclusion": "Final profile too gentle to exercise dedicated summit calibration; qualifying positive control required",
+  "production_status": "NOT_APPROVED"
+}
