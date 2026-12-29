@@ -1,0 +1,29 @@
+{
+  "batch": "132H",
+  "passed": 19,
+  "failed": 0,
+  "flatSprintControlTop10Sprinters": 10,
+  "blackRiver": {
+    "winnerGroup": 31,
+    "climberMeanGap": 190.2,
+    "sprinterMeanGap": 266.2,
+    "climbersWinningTime": 6,
+    "sprintersWinningTime": 5,
+    "summitWinnerGroup": 31
+  },
+  "lakeKivu": {
+    "winnerGroup": 23,
+    "climberMeanGap": 150.1,
+    "sprinterMeanGap": 166.3,
+    "climbersWinningTime": 4,
+    "sprintersWinningTime": 5,
+    "sprinterTop5": 5
+  },
+  "limitations": [
+    "Synthetic route and rider fixtures",
+    "Role inferred from fixture ID ordering",
+    "Skill and tactic effects not isolated"
+  ],
+  "status": "DIAGNOSTIC_PASS_BALANCING_REVIEW_PENDING",
+  "production_status": "NOT_APPROVED"
+}
