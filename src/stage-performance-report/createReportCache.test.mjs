@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createReportCache} from './createReportCache.mjs';
+const k={raceId:'r',stageId:'s',teamId:'t',simulationRunId:'x',reportVersion:1};
+const report={teamId:'t',reportVersion:1};
+test('cache lookup binds all five identity fields',async()=>{const c=createReportCache(async(sql,p)=>{assert.deepEqual(p,['r','s','t','x',1]);return {rows:[{report_data:report}]};});assert.deepEqual(await c.get(k),report);});
+test('cache miss returns null',async()=>assert.equal(await createReportCache(async()=>({rows:[]})).get(k),null));
+test('insert uses conflict-safe persistence',async()=>{const c=createReportCache(async(sql,p)=>{assert.match(sql,/on conflict .* do nothing/);assert.equal(p[5],JSON.stringify(report));return {rows:[{report_data:report}]};});assert.deepEqual(await c.put(k,report),report);});
+test('duplicate insert returns existing canonical report',async()=>{let calls=0;const stored={...report,existing:true};const c=createReportCache(async()=>({rows:++calls===1?[]:[{report_data:stored}]}));assert.deepEqual(await c.put(k,report),stored);});
+test('mismatched report and invalid key rejected before database access',async()=>{const c=createReportCache(async()=>assert.fail('unexpected query'));await assert.rejects(c.put(k,{...report,teamId:'other'}),/report_key_mismatch/);await assert.rejects(c.get({...k,reportVersion:0}),/invalid_report_key/);});
+test('unresolved insert conflict fails closed',async()=>{const c=createReportCache(async()=>({rows:[]}));await assert.rejects(c.put(k,report),/report_cache_conflict/);});
