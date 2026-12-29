@@ -1,0 +1,66 @@
+{
+  "batch": 118,
+  "race_id": "NEW-045",
+  "runner_commit": "aaa76c2bba3a4237a44de961ab3c0c3c80fd702e",
+  "riders": 60,
+  "teams": 10,
+  "validationPassed": true,
+  "deterministic": true,
+  "kom": {
+    "start_km": 14.6,
+    "summit_km": 16.5,
+    "gain_m": 60.055660135201606,
+    "category": "4",
+    "points": [
+      5,
+      3,
+      2,
+      1
+    ]
+  },
+  "removed_kom": {
+    "start_km": 74.8,
+    "summit_km": 77.7,
+    "gain_m": 74.29497516346532,
+    "reason": "average gradient below 3 percent"
+  },
+  "sprint": {
+    "km": 28.6,
+    "points": [
+      20,
+      17,
+      15
+    ],
+    "bonus": [
+      3,
+      2,
+      1
+    ]
+  },
+  "finish": {
+    "km": 100,
+    "riders": [
+      26,
+      20,
+      56
+    ],
+    "points": [
+      50,
+      35,
+      30
+    ],
+    "bonus": [
+      10,
+      6,
+      4
+    ]
+  },
+  "intermediatePoints": 63,
+  "intermediateBonus": 6,
+  "totalPoints": 178,
+  "totalBonus": 26,
+  "scope": "Controlled simulation; synthetic scoring schemes; finish ranking and points assertions passed; finish bonuses observed.",
+  "travel_engine": "PENDING",
+  "road_geometry": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
