@@ -1,0 +1,35 @@
+{
+  "batch": "132E",
+  "candidate_generator_commit": "da618656f62e0d46cf8a0ae93c3e66f6171c4c1d",
+  "targeted": {
+    "passed": 2,
+    "failed": 0
+  },
+  "controlled": {
+    "passed": 19,
+    "failed": 0
+  },
+  "successful_simulations": 42,
+  "previously_passing_cases": 17,
+  "reported_metrics_unchanged": 17,
+  "recovered": [
+    {
+      "key": "NEW-012-S1:mixed_attack",
+      "winnerGroup": 35,
+      "maxGap": 403
+    },
+    {
+      "key": "NEW-035-S2:mixed_attack",
+      "winnerGroup": 31,
+      "maxGap": 683
+    }
+  ],
+  "validator_unchanged": true,
+  "limitations": [
+    "Cross-version full output equality not tested",
+    "Dissolved bridge transition ownership not independently verified",
+    "Mountain selectivity remains open",
+    "Local candidate only"
+  ],
+  "production_status": "NOT_APPROVED"
+}
