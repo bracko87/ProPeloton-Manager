@@ -1,0 +1,29 @@
+{
+  "batch": "132G.2",
+  "candidate_commit": "5902b0d1e7f1360f74dd72bd1bd35a15518be939",
+  "targeted": {
+    "passed": 2,
+    "failed": 0,
+    "obsoleteCatchEventsRemoved": 2,
+    "checkpointsBefore": [
+      145,
+      106
+    ],
+    "checkpointsAfter": [
+      144,
+      105
+    ],
+    "synchronizationIssues": []
+  },
+  "controlled": {
+    "passed": 19,
+    "failed": 0,
+    "reportedMetricsUnchanged": true
+  },
+  "limitations": [
+    "Complete official classification equality not independently compared",
+    "Simultaneous catch and merge coverage not established",
+    "42-stage regression predates catch correction"
+  ],
+  "production_status": "NOT_APPROVED"
+}
