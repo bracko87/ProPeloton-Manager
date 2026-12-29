@@ -7,6 +7,14 @@ import tailwindcss from 'tailwindcss'
 
 const args = process.argv.slice(2)
 const isProd = args[0] === '--production'
+// Local configuration only; explicit shell variables retain precedence.
+if (!isProd) {
+  try {
+    process.loadEnvFile('.env')
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error
+  }
+}
 const offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
 const blogPreview = !isProd && process.env.PPM_BLOG_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [

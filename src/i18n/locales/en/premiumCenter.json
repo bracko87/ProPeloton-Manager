@@ -252,6 +252,10 @@
     "finalClassification": "Appear in the final classification"
   },
   "development": {
+    "weeklySkillProgress": "Weekly Skill Progress",
+    "weeklySkillProgressHint": "Earned this week.",
+    "readyForConversion": "Skill Points Ready for Conversion",
+    "conversionSchedule": "Wed · 01:00 game time",
     "pendingProgress": "Pending skill progress",
     "pendingProgressHint": "Earned progress awaiting the next in-game weekly conversion. This is not yet a permanent attribute increase.",
     "title": "Rider Development Lab",

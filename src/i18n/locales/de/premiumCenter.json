@@ -252,6 +252,10 @@
     "finalClassification": "In der Endwertung erscheinen"
   },
   "development": {
+    "weeklySkillProgress": "Wöchentlicher Fähigkeitenfortschritt",
+    "weeklySkillProgressHint": "Diese Woche erzielt.",
+    "readyForConversion": "Fähigkeitspunkte zur Umwandlung",
+    "conversionSchedule": "Mi · 01:00 Spielzeit",
     "pendingProgress": "Ausstehender Fähigkeitenfortschritt",
     "pendingProgressHint": "Bereits erarbeiteter Fortschritt wartet auf die nächste Spielwochen-Abrechnung. Das ist noch keine dauerhafte Attributsteigerung.",
     "title": "Fahrerentwicklungs-Lab",
