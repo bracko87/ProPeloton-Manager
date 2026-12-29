@@ -10,7 +10,7 @@ BEGIN
  CASE WHEN count(DISTINCT a.metadata->>'weather_state')=1 THEN min(a.metadata->>'weather_state') ELSE 'unavailable' END
  INTO n,done,missed,w
  FROM public.rider_daily_activity a
- WHERE a.source='training_camp' AND a.source_id=p_booking AND a.activity_date=p_day
+ WHERE a.source='training_camp' AND a.metadata->>'booking_id'=p_booking::text AND a.activity_date=p_day
  AND EXISTS(SELECT 1 FROM public.training_camp_participants p WHERE p.booking_id=p_booking AND p.rider_id=a.rider_id);
  IF n=0 OR n<>done+missed OR n<>(SELECT count(*) FROM public.training_camp_participants WHERE booking_id=p_booking) THEN RETURN false; END IF;
  IF w IS NULL OR w NOT IN ('ideal','good','mixed','poor','unavailable') THEN w:='unavailable'; END IF;
