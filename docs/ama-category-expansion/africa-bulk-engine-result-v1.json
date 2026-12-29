@@ -1,0 +1,21 @@
+{
+  "batch": 130,
+  "runner_commit": "9a2d14889240df073f1ffef7a95d010fa5c0f772",
+  "evidence": "User supplied local CMD output",
+  "stages": 38,
+  "passed": 38,
+  "failed": 0,
+  "simulations": 76,
+  "riders_per_stage": 60,
+  "teams_per_stage": 10,
+  "deterministic": true,
+  "limitations": [
+    "Candidate engine only",
+    "Synthetic riders and profiles",
+    "Provisional scoring schemes",
+    "Independent stages, not multi-stage progression",
+    "Detailed terrain and difficulty output not inspected",
+    "Four GPX exports unavailable"
+  ],
+  "production_status": "NOT_APPROVED"
+}
