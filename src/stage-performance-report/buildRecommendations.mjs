@@ -14,5 +14,14 @@ export function buildRecommendations(evidence){
  if(finite(r.shortagePenaltyPoints)&&r.shortagePenaltyPoints>0)
  out.push({code:'review_resource_shortages',evidence:{shortagePenaltyPoints:r.shortagePenaltyPoints}});
  }
+ for(const r of rows(evidence?.resources)){
+ for(const key of ['supplyEnergyPenaltyPct','supplyFatiguePenaltyPct']){
+ if(finite(r[key])&&r[key]>0) out.push({code:'review_nutrition_penalty',evidence:{metric:key,value:r[key]}});
+ }
+ }
+ for(const a of rows(evidence?.attackAttempts)){
+ if(a.attackSucceeded===false&&finite(a.attackEnergyCost)&&a.attackEnergyCost>0)
+ out.push({code:'review_failed_attack_timing',riderId:a.riderId,phaseNumber:a.phaseNumber,evidence:{energyCost:a.attackEnergyCost}});
+ }
  return out;
 }
