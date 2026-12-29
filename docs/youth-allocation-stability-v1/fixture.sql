@@ -27,7 +27,8 @@ CREATE FUNCTION public.get_current_game_clock_v1() RETURNS TABLE(season_number i
 CREATE FUNCTION public.complete_overdue_races_by_date_v2() RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('overdue') RETURNING '{}'::jsonb$$;
 CREATE FUNCTION public.process_due_team_list_announcements_v1() RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('team_list') RETURNING '{}'::jsonb$$;
 CREATE FUNCTION public.process_due_race_days_v1() RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('race_day') RETURNING '{}'::jsonb$$;
-CREATE FUNCTION public.process_due_youth_race_runtime_v2(timestamp) RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('runtime') RETURNING '{}'::jsonb$$;
+CREATE FUNCTION private.cancel_underfilled_youth_races_v1(timestamp) RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('runtime') RETURNING '{}'::jsonb$$;
+CREATE FUNCTION private.simulate_youth_race_v1(uuid) RETURNS void LANGUAGE sql AS $$UPDATE public.youth_races SET status='completed' WHERE id=$1$$;
 CREATE FUNCTION public.monitor_youth_competition_health_v1() RETURNS jsonb LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('health') RETURNING '{}'::jsonb$$;
 CREATE FUNCTION public.ensure_youth_competition_memberships_v1(int) RETURNS void LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('membership')$$;
 CREATE FUNCTION public.seed_youth_race_calendar_for_season_v1(int) RETURNS void LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('calendar')$$;
@@ -37,3 +38,14 @@ CREATE FUNCTION private.resolve_due_youth_race_applications_v8(date) RETURNS jso
 CREATE FUNCTION private.fill_due_youth_lineups_v1(date) RETURNS int LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('lineup') RETURNING 1$$;
 CREATE FUNCTION private.ensure_youth_race_runtime_v1(uuid) RETURNS void LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('ensure_runtime')$$;
 CREATE FUNCTION private.fill_youth_race_field_v2(uuid,date,boolean) RETURNS void LANGUAGE sql AS $$INSERT INTO test_events(name) VALUES('fill_field')$$;
+
+ALTER TABLE public.youth_races ADD COLUMN race_end_date date, ADD COLUMN min_teams int DEFAULT 6, ADD COLUMN lineup_size int DEFAULT 5, ADD COLUMN updated_at timestamptz;
+ALTER TABLE public.youth_race_stages ADD COLUMN stage_number int DEFAULT 1, ADD COLUMN updated_at timestamptz;
+ALTER TABLE public.youth_race_invitations ADD COLUMN responded_on date, ADD COLUMN updated_at timestamptz;
+ALTER TABLE public.youth_race_entries ADD COLUMN id uuid DEFAULT gen_random_uuid(), ADD COLUMN academy_id uuid, ADD COLUMN updated_at timestamptz;
+CREATE TABLE public.youth_race_processing_log(race_id uuid);
+CREATE TABLE public.youth_race_lineups(entry_id uuid,youth_rider_id uuid);
+CREATE TABLE public.youth_riders(id uuid PRIMARY KEY,academy_id uuid);
+CREATE FUNCTION private.youth_rider_available_for_race_v1(uuid,uuid) RETURNS boolean LANGUAGE sql AS $$SELECT true$$;
+
+CREATE FUNCTION private.simulate_youth_race_stage_v2(uuid,int) RETURNS void LANGUAGE sql AS $$UPDATE public.youth_race_stages SET status='completed' WHERE race_id=$1 AND stage_number=$2$$;
