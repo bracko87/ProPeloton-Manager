@@ -1,0 +1,25 @@
+{
+  "batch": "132G.3",
+  "baseline": {
+    "passed": 42,
+    "failed": 0,
+    "fullOutputIdentical": 42
+  },
+  "controlled": {
+    "passed": 19,
+    "failed": 0,
+    "fullOutputIdentical": 17
+  },
+  "officialAndPhysicalResultsIdentical": 61,
+  "changedCases": [
+    "NEW-012-S1:mixed_attack",
+    "NEW-035-S2:mixed_attack"
+  ],
+  "simultaneousCatchMergeObserved": 0,
+  "limitations": [
+    "Simultaneous catch and merge remains untested",
+    "Changed cases have not undergone exhaustive field-level replay diff"
+  ],
+  "status": "REGRESSION_PASS_EDGE_CASE_PENDING",
+  "production_status": "NOT_APPROVED"
+}
