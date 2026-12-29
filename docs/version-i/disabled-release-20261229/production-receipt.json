@@ -1,0 +1,86 @@
+{
+  "status": "installed_disabled",
+  "sourceCommit": "5084975b2ce76d6208bade6cac2902936bde3e1b",
+  "project": "okuravitxocyevkexfgi",
+  "migration": "version_i_disabled_dispatch_and_late_submission_20261229",
+  "production": {
+    "berlin": "2026-12-29 16:47:38.047538",
+    "game_time": "2000-02-08 19:22:00+00",
+    "control": {
+      "singleton": true,
+      "enabled": false,
+      "cutoff": "2000-01-26T00:00:00",
+      "revision": "3668d217266411773650bb36b0411d6e082e0520"
+    },
+    "running": 0,
+    "safe_active": 0,
+    "live_leases": 0,
+    "lifecycle_active": 0,
+    "pins": {
+      "legacy": 124,
+      "3668d217266411773650bb36b0411d6e082e0520": 8
+    },
+    "hashes": {
+      "race_recovery_v1": "a14fb01081c526fa2c85cc069188a4d9",
+      "version_i_run_route": "c87fb547d9f1570067beed005e361902",
+      "version_i_discover_run_route": "ed2ac9987ee4d50ab6bf3869c02fde8a",
+      "universal_race_stage_claim_safe_step_v2": "642a29be874871ec22a2714eb48c534f",
+      "universal_race_stage_submit_calculation_v1": "33346e1e053718e3bd067bfad8abf9f8"
+    }
+  },
+  "workers": [
+    {
+      "slug": "universal-race-checkpoint-recovery",
+      "version": 2,
+      "sha": "77f466643fa26b0bd08b933f8ab7972ec7c2ae398aef3ac125c010bb1763a371",
+      "jwt": false,
+      "map": false,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "universal-race-stage-safe-resume",
+      "version": 97,
+      "sha": "1994d4e9a20a16cf9348417171a1630141e7fd61452d509994219aa35863e967",
+      "jwt": false,
+      "map": false,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "universal-race-stage-pass1-resume",
+      "version": 49,
+      "sha": "3ff5c10662df1180b3f3fccff2dfae961a6f890241b55c062f91934b0c9e5c05",
+      "jwt": false,
+      "map": false,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "universal-race-stage-pass2-resume",
+      "version": 78,
+      "sha": "f329267787ae7c9e5e81a223b6f33e5e6cc46db71947716b976dc7e143e11046",
+      "jwt": false,
+      "map": false,
+      "status": "ACTIVE"
+    },
+    {
+      "slug": "universal-race-stage-runner",
+      "version": 60,
+      "sha": "047583a17d8fc400f69daf1c5dee4b16698b42a3335184add55cef9452805de2",
+      "jwt": false,
+      "map": true,
+      "status": "ACTIVE"
+    }
+  ],
+  "checks": {
+    "reviewed_package_sha256": "34c62b880f71de1b0c72dde2fda5e947444267ffdd1011e3425f1c647a54f690",
+    "v96_rollback_files_match": 10,
+    "focused_local_tests_pass": 16,
+    "worker_readback": "all deployed source files exact; unreferenced helper omitted by pass2 bundler",
+    "sql_transaction_forward_reverse": "passed, baseline recovered, rolled back",
+    "synthetic_production_negative_paths": "8 passed, no results or chunks, rollback",
+    "runner_health": "ok",
+    "positive_publication": "previous isolated full-schema fixture confirmed; no official test publication in production",
+    "hosted_calculation": "previous 5 synthetic samples confirmed; no new competitive run started"
+  },
+  "activation": "not authorized or performed; retain disabled; future cutoff requires separate approval",
+  "limitations": "No new full-calculation CPU/peak memory or sustained-load measurement; full official publication deliberately not run; source snapshot on review branch, not main. Valencia stage/run guard preserved exactly; no expanded replay change."
+}
