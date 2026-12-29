@@ -1,0 +1,272 @@
+{
+  "status": "ESTIMATED_NOT_APPROVED",
+  "note": "Design assumptions, not measured elevations or verified terrain. Base elevation is a synthetic reference, not a verified start altitude. Existing route distances unchanged. Five acquired GPX stages excluded pending recovery/validation.",
+  "stages": [
+    {
+      "race_id": "NEW-003",
+      "stage": 1,
+      "estimated_ascent_m": 800,
+      "synthetic_base_elevation_m": 150,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-004",
+      "stage": 1,
+      "estimated_ascent_m": 250,
+      "synthetic_base_elevation_m": 15,
+      "terrain_intent": "flat"
+    },
+    {
+      "race_id": "NEW-005",
+      "stage": 1,
+      "estimated_ascent_m": 1050,
+      "synthetic_base_elevation_m": 1900,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-012",
+      "stage": 1,
+      "estimated_ascent_m": 1661,
+      "synthetic_base_elevation_m": 1450,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-013",
+      "stage": 1,
+      "estimated_ascent_m": 1200,
+      "synthetic_base_elevation_m": 1150,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-014",
+      "stage": 1,
+      "estimated_ascent_m": 1400,
+      "synthetic_base_elevation_m": 1400,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-014",
+      "stage": 2,
+      "estimated_ascent_m": 840,
+      "synthetic_base_elevation_m": 1400,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-014",
+      "stage": 3,
+      "estimated_ascent_m": 900,
+      "synthetic_base_elevation_m": 1100,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-023",
+      "stage": 1,
+      "estimated_ascent_m": 1000,
+      "synthetic_base_elevation_m": 50,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-024",
+      "stage": 1,
+      "estimated_ascent_m": 1500,
+      "synthetic_base_elevation_m": 500,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-025",
+      "stage": 1,
+      "estimated_ascent_m": 950,
+      "synthetic_base_elevation_m": 100,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-034",
+      "stage": 1,
+      "estimated_ascent_m": 1300,
+      "synthetic_base_elevation_m": 1300,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-035",
+      "stage": 1,
+      "estimated_ascent_m": 1000,
+      "synthetic_base_elevation_m": 80,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-035",
+      "stage": 2,
+      "estimated_ascent_m": 2100,
+      "synthetic_base_elevation_m": 50,
+      "terrain_intent": "mountain"
+    },
+    {
+      "race_id": "NEW-035",
+      "stage": 3,
+      "estimated_ascent_m": 1200,
+      "synthetic_base_elevation_m": 350,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-046",
+      "stage": 1,
+      "estimated_ascent_m": 685,
+      "synthetic_base_elevation_m": 650,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-056",
+      "stage": 1,
+      "estimated_ascent_m": 1600,
+      "synthetic_base_elevation_m": 40,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-056",
+      "stage": 2,
+      "estimated_ascent_m": 500,
+      "synthetic_base_elevation_m": 40,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-056",
+      "stage": 3,
+      "estimated_ascent_m": 1100,
+      "synthetic_base_elevation_m": 40,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-057",
+      "stage": 1,
+      "estimated_ascent_m": 500,
+      "synthetic_base_elevation_m": 30,
+      "terrain_intent": "flat"
+    },
+    {
+      "race_id": "NEW-066",
+      "stage": 1,
+      "estimated_ascent_m": 1100,
+      "synthetic_base_elevation_m": 2350,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-066",
+      "stage": 2,
+      "estimated_ascent_m": 700,
+      "synthetic_base_elevation_m": 2350,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-067",
+      "stage": 1,
+      "estimated_ascent_m": 260,
+      "synthetic_base_elevation_m": 1800,
+      "terrain_intent": "flat"
+    },
+    {
+      "race_id": "NEW-077",
+      "stage": 1,
+      "estimated_ascent_m": 800,
+      "synthetic_base_elevation_m": 1250,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-077",
+      "stage": 2,
+      "estimated_ascent_m": 600,
+      "synthetic_base_elevation_m": 1250,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-077",
+      "stage": 3,
+      "estimated_ascent_m": 1100,
+      "synthetic_base_elevation_m": 1250,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-078",
+      "stage": 1,
+      "estimated_ascent_m": 2148,
+      "synthetic_base_elevation_m": 1460,
+      "terrain_intent": "mountain"
+    },
+    {
+      "race_id": "NEW-079",
+      "stage": 1,
+      "estimated_ascent_m": 1500,
+      "synthetic_base_elevation_m": 1550,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-088",
+      "stage": 1,
+      "estimated_ascent_m": 1400,
+      "synthetic_base_elevation_m": 300,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-088",
+      "stage": 2,
+      "estimated_ascent_m": 700,
+      "synthetic_base_elevation_m": 300,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-089",
+      "stage": 1,
+      "estimated_ascent_m": 650,
+      "synthetic_base_elevation_m": 30,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-099",
+      "stage": 1,
+      "estimated_ascent_m": 600,
+      "synthetic_base_elevation_m": 40,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-099",
+      "stage": 2,
+      "estimated_ascent_m": 1000,
+      "synthetic_base_elevation_m": 40,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-100",
+      "stage": 1,
+      "estimated_ascent_m": 250,
+      "synthetic_base_elevation_m": 20,
+      "terrain_intent": "flat"
+    },
+    {
+      "race_id": "NEW-110",
+      "stage": 1,
+      "estimated_ascent_m": 650,
+      "synthetic_base_elevation_m": 150,
+      "terrain_intent": "rolling"
+    },
+    {
+      "race_id": "NEW-110",
+      "stage": 2,
+      "estimated_ascent_m": 450,
+      "synthetic_base_elevation_m": 100,
+      "terrain_intent": "flat"
+    },
+    {
+      "race_id": "NEW-121",
+      "stage": 1,
+      "estimated_ascent_m": 600,
+      "synthetic_base_elevation_m": 30,
+      "terrain_intent": "hilly"
+    },
+    {
+      "race_id": "NEW-122",
+      "stage": 1,
+      "estimated_ascent_m": 200,
+      "synthetic_base_elevation_m": 20,
+      "terrain_intent": "flat"
+    }
+  ]
+}
