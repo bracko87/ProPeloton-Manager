@@ -1,0 +1,16 @@
+PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+PASS 463 academies / 398 active AI / 24 youth races seeded
+BASELINE {"count":100,"deferred":0,"avg_ms":35.606856650000005,"max_ms":92.0569660000001}
+PASS 100 baseline clock transactions
+PASS direct runtime cannot bypass busy-worker gate
+PASS daily path defers youth runtime while busy
+OPTIMIZED {"count":100,"deferred":100,"avg_ms":6.8886418599999795,"max_ms":92.9856719999998}
+PLAYER_READS [{"count":100,"max_ms":42.90269900000021},{"count":100,"max_ms":65.40439100000003}]
+PASS 100 clock transactions + 200 independent reads while actual worker is uncommitted; due race not cancelled
+PASS overdue stage resumed after commit with valid lineups; no false cancellation
+PASS legitimate insufficient field still cancels
+PASS due human application accepted by scheduled worker fixture
+PASS failed worker does not stop clock; persisted backoff and retry work
+PASS native server stop/restart rolls back in-flight allocation and worker resumes
+PASS rollback restores original runtime/clock and removes job; old clock still works
+NATIVE CONCURRENCY REGRESSION PASS
