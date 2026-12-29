@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {extractTeamEvidence} from './extractTeamEvidence.mjs';
+const results=[{team_id:'a',rider_id:'r1',rank:1,gap_seconds:0},{team_id:'b',rider_id:'r2',rider_name_snapshot:'PRIVATE'}];
+const summary={output_snapshot:{universalResult:{roadCommandResolution:{riders:[{teamId:'a',riderId:'r1',phases:[{savedCommand:'attack',commandEffect:{performanceModifier:0,private:'PRIVATE'}}]},{teamId:'b',riderId:'r2',stageRole:'PRIVATE'},{teamId:'a',riderId:'r2',stageRole:'PRIVATE'}]},postStageUpdate:{riderUpdates:[{teamId:'a',riderId:'r1',finishEnergy:0},{teamId:'b',riderId:'r2',finishEnergy:99}]}}}};
+test('team isolation and field allowlist',()=>{const r=extractTeamEvidence({teamId:'a',summary,results});assert.equal(r.results.length,1);assert.equal(r.commands.length,1);assert.equal(r.recovery.length,1);assert.ok(!JSON.stringify(r).includes('PRIVATE'));});
+test('zero distinct from missing',()=>{const r=extractTeamEvidence({teamId:'a',summary,results});assert.equal(r.results[0].gap_seconds,0);assert.equal(r.results[0].elapsed_seconds,null);assert.equal(r.recovery[0].finishEnergy,0);assert.equal(r.commands[0].phases[0].effect.performanceModifier,0);});
+test('historical missing data',()=>{const r=extractTeamEvidence({teamId:'a',results});assert.equal(r.coverage.commands,0);assert.equal(r.results.length,1);});
+test('nonparticipant rejected',()=>assert.throws(()=>extractTeamEvidence({teamId:'c',summary,results}),/participation_required/));
+test('deterministic and immutable',()=>{const before=JSON.stringify({summary,results});const a=extractTeamEvidence({teamId:'a',summary,results});assert.deepEqual(a,extractTeamEvidence({teamId:'a',summary,results}));assert.equal(JSON.stringify({summary,results}),before);});
