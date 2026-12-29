@@ -9,14 +9,16 @@ declare
   v_today date := public.get_current_game_date_date();
 begin
   perform public.premium_assert_manager_access_v1(p_club_id);
-  select s.week_start_date, s.week_end_date into v_start, v_end
-  from public.rider_weekly_skill_changes s
-  where s.attribute_code = '__summary__'
-    and s.source_summary->>'engine' = 'v29'
-    and s.week_end_date - s.week_start_date = 6
-    and s.week_end_date < v_today
-    and extract(isodow from s.week_start_date) = 3
-  order by s.week_end_date desc limit 1;
+  select (case when b.completed then b.due_date else b.due_date - 7 end) - 7,
+         (case when b.completed then b.due_date else b.due_date - 7 end) - 1
+    into v_start, v_end
+  from private.development_v29_boundary_control b
+  join public.season_transition_control_v1 c on c.timeline_id=b.timeline_id and c.id
+  join public.season_transition_timeline_history_v1 h on h.timeline_id=b.timeline_id and h.closed_at is null
+  join private.development_v29_handoff f on f.timeline_id=b.timeline_id
+  where (case when b.completed then b.due_date else b.due_date - 7 end) - 7 >= f.first_day
+    and (case when b.completed then b.due_date else b.due_date - 7 end) <= v_today
+    and exists (select 1 from private.development_v29_settlement z where z.timeline_id=b.timeline_id and z.settlement_date=(case when b.completed then b.due_date else b.due_date - 7 end));
   return query
   select cr.rider_id, extract(year from age(v_today,r.birth_date))::integer,
     v_start, v_end + 1, s.total_net_change::integer
