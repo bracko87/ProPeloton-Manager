@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { build } from 'esbuild'
 
-const source = readFileSync(new URL('../src/pages/dashboard/Training.tsx', import.meta.url), 'utf8')
+const source = readFileSync(new URL('../src/pages/dashboard/Training.tsx', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
 const begin = source.indexOf('  useEffect(() => {\n    let cancelled = false\n    setValidatedQuoteKey(null)')
 const marker = '  }, [quoteKey, bookingLoading, isCancellingCamp])'
 const end = source.indexOf(marker, begin)
