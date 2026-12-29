@@ -1,0 +1,31 @@
+{
+  "batch": 118,
+  "race_id": "NEW-045",
+  "kom": [
+    {
+      "previous_km": 16.1,
+      "proposed_km": 16.5,
+      "elevation_m": 1918.9738136294357,
+      "approach_pct": 1.0632844670563828,
+      "departure_pct": -1.1026519567185005
+    },
+    {
+      "previous_km": 76.4,
+      "proposed_km": 77.7,
+      "elevation_m": 1917.2182713656925,
+      "approach_pct": 2.08915938231753,
+      "departure_pct": -0.3039223887074513
+    }
+  ],
+  "sprint": {
+    "previous_km": 35,
+    "proposed_km": 28.6,
+    "average_gradient_pct": 0.1062428466488882,
+    "max_absolute_gradient_pct": 0.3604513624518353
+  },
+  "category_status": "PROVISIONAL_RECALCULATE_EXTENDED_CLIMBS",
+  "road_geometry": "PENDING",
+  "travel_engine": "PENDING",
+  "final_engine_test": "PENDING",
+  "production_status": "NOT_APPROVED"
+}
