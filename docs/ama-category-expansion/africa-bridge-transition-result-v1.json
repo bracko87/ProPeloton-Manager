@@ -1,0 +1,35 @@
+{
+  "batch": "132G",
+  "passed": 2,
+  "failed": 0,
+  "checkpoints": [
+    145,
+    106
+  ],
+  "validatorIssues": [],
+  "observations": [
+    {
+      "stage": "NEW-012-S1",
+      "rider": "expanded-rider-33",
+      "before": "C31",
+      "catchKm": 61.633434,
+      "catchGroup": "P",
+      "nextKm": 61.8,
+      "nextGroup": "C31",
+      "nextEvents": []
+    },
+    {
+      "stage": "NEW-035-S2",
+      "rider": "expanded-rider-33",
+      "before": "C34",
+      "catchKm": 95.459466,
+      "catchGroup": "P",
+      "nextKm": 95.57,
+      "nextGroup": "C34",
+      "nextEvents": []
+    }
+  ],
+  "rootCause": "UNVERIFIED",
+  "approval": "BLOCKED_PENDING_CATCH_MEMBERSHIP_REVIEW",
+  "production_status": "NOT_APPROVED"
+}
