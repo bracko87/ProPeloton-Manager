@@ -18,5 +18,13 @@ export function extractTeamEvidence({teamId, summary, results}) {
   }));
   const recovery = riderRows(u?.postStageUpdate?.riderUpdates).map(r => pick(r,['riderId','startEnergy','finishEnergy','energySpent','fatigueBefore','fatigueAfterStage','appliedFatigueGain','estimatedDaysToFullRecovery','breakawayExposureKm','incidentCount']));
   const resources = rows(u?.phase9Modifiers?.teams).filter(t => t?.teamId === teamId).map(t => pick(t.sources,['assetSupportPoints','staffSupportPoints','supplySupportPoints','shortagePenaltyPoints','supplyEnergySavingPct','supplyEnergyPenaltyPct','supplyFatiguePenaltyPct','supplyFatigueReductionPct','supplyRecoveryBonusPoints','equipmentPerformanceBonusPoints','equipmentSuitabilityBonusPoints']));
-  return {version:1,teamId,engine:pick(summary,['engineKey','engineVersion']),results:own.map(r=>pick(r,['rider_id','rider_name_snapshot','rank','status','elapsed_seconds','gap_seconds','finish_points','sprint_points','mountain_points'])),commands,recovery,resources,coverage:{commands:commands.length,recovery:recovery.length,resources:resources.length,participants:ids.size}};
+  const suitability = riderRows(u?.riderSuitability).map(r=>pick(r,['riderId','stageRole','readinessScore','stageSkillScore','suitabilityScore','eligibleToStart']));
+  const phaseKeys = ['phase1Opening','phase2Development','phase3Decisive','phase4Finish'];
+  const membership = (phase,key,id) => Array.isArray(phase?.[key]) ? phase[key].includes(id) : null;
+  const events = phaseKeys.flatMap((key,i) => {
+    const phase=u?.roadRaceResolution?.[key];
+    if (!phase || typeof phase !== 'object') return [];
+    return [...ids].map(riderId=>({riderId,phaseNumber:i+1,successfulAttack:membership(phase,'successfulAttackRiderIds',riderId),openingBreakaway:membership(phase,'breakawayRiderIds',riderId),breakawayAtEnd:membership(phase,'breakawayRiderIdsAtEnd',riderId)}));
+  });
+  return {suitability,events,version:1,teamId,engine:pick(summary,['engineKey','engineVersion']),results:own.map(r=>pick(r,['rider_id','rider_name_snapshot','rank','status','elapsed_seconds','gap_seconds','finish_points','sprint_points','mountain_points'])),commands,recovery,resources,coverage:{commands:commands.length,recovery:recovery.length,resources:resources.length,participants:ids.size}};
 }
