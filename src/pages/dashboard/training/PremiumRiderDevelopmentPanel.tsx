@@ -38,6 +38,8 @@ type RiderDevelopment = {
   ui_label?: string | null
 }
 
+type WeeklyReport = { rider_id: string; rider_age: number | null; period_start: string | null; period_end: string | null; net_change: number | null }
+
 type WorkspacePayload = {
   rider_development?: RiderDevelopment[]
 }
@@ -101,6 +103,7 @@ export default function PremiumRiderDevelopmentPanel({
 }): JSX.Element {
   const { t } = useTranslation(['premiumCenter', 'riderProfile'])
   const [rows, setRows] = useState<RiderDevelopment[]>([])
+  const [weekly, setWeekly] = useState<WeeklyReport[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [expanded, setExpanded] = useState<string[] | null>(null)
@@ -117,6 +120,7 @@ export default function PremiumRiderDevelopmentPanel({
     async function load(): Promise<void> {
       setLoading(true)
       setError(null)
+      setWeekly([])
 
       const { data, error: loadError } = await supabase.rpc('premium_get_command_center_v1', {
         p_club_id: clubId,
@@ -136,12 +140,16 @@ export default function PremiumRiderDevelopmentPanel({
           { data: history, error: historyError },
           { data: pending, error: pendingError },
           { data: bank, error: bankError },
+          { data: weeklyReport, error: weeklyError },
         ] = await Promise.all([
           supabase.rpc('premium_get_rider_skill_history_v1', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_pending_progress_v1', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId }),
+          supabase.rpc('premium_get_rider_v29_weekly_report_v1', { p_club_id: clubId }),
         ])
         if (!active) return
+        if (!weeklyError) setWeekly((weeklyReport ?? []) as WeeklyReport[])
+        else console.warn('Weekly development report unavailable:', weeklyError.message)
         if (historyError) {
           setError(historyError.message)
           setRows(sourceRows)
@@ -201,6 +209,10 @@ export default function PremiumRiderDevelopmentPanel({
     }
   }, [clubId])
 
+  const weeklyByRider = useMemo(() => new Map(weekly.map(row => [row.rider_id, row])), [weekly])
+  const period = weekly.find(row => row.period_start && row.period_end)
+  const periodLabel = period ? [period.period_start, period.period_end].map(date => new Intl.DateTimeFormat(appI18n.language, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'))).join(' – ') : '—'
+  const weeklyDelta = (id: string) => weeklyByRider.get(id)?.net_change ?? null
   const roles = useMemo(
     () => Array.from(new Set(rows.map(row => row.role).filter((value): value is string => Boolean(value)))).sort(),
     [rows],
@@ -383,7 +395,7 @@ export default function PremiumRiderDevelopmentPanel({
             <StatCard label={t('development.avgOverall')} value={formatNumber(metrics.averageOverall)} />
             <StatCard label={t('development.avgPotential')} value={formatNumber(metrics.averagePotential)} />
             <StatCard label={t('development.totalEightWeek')} value={formatDelta(metrics.totalDevelopment)} />
-            <StatCard label={t('development.improvingRiders')} value={metrics.improving} helper={t('development.ofRiders', { count: rows.length })} />
+            <StatCard label={t('development.improvingRiders')} value={period ? rows.filter(row => (weeklyDelta(row.rider_id) ?? 0) > 0).length : '—'} helper={t('development.ofRiders', { count: rows.length })} />
             <StatCard label={t('development.avgFatigue')} value={formatNumber(metrics.averageFatigue, 0)} />
             <StatCard label={t('development.coverage')} value={`${metrics.coverage}%`} />
             <StatCard label={t('development.pendingProgress')} value={metrics.pendingProgress.toLocaleString(undefined, { maximumFractionDigits: 2 })} helper={t('development.pendingProgressHint')} />
@@ -391,12 +403,12 @@ export default function PremiumRiderDevelopmentPanel({
 
           <div className="grid gap-3 md:grid-cols-2">
             {[1, -1].map(direction => {
-              const matching = rows.filter(rider => rider.weeks_recorded > 0 && Number(rider.development_8w) * direction > 0)
-                .sort((a, b) => direction * (Number(b.development_8w) - Number(a.development_8w)))
+              const matching = rows.filter(rider => (weeklyDelta(rider.rider_id) ?? 0) * direction > 0)
+                .sort((a, b) => direction * (Number(weeklyDelta(b.rider_id)) - Number(weeklyDelta(a.rider_id))))
               return <section key={direction} className="rounded-xl border border-slate-200 bg-white p-4">
-                <div className={direction > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700'}>{direction > 0 ? '↑' : '↓'} {t(direction > 0 ? 'development.improvingRiders' : 'riderProfile:trainingProgress.decliningRiders')} · {matching.length}</div>
-                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="mt-2 flex justify-between gap-2 text-sm"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="hover:underline">{rider.display_name}</Link><span className={direction > 0 ? 'text-emerald-700' : 'text-rose-700'}>{formatDelta(rider.development_8w)}</span></div>)}
-                <div className="mt-2 text-xs text-slate-500">{t('development.eightWeekDevelopment')}</div>
+                <div className={direction > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700'}>{direction > 0 ? '↑' : '↓'} {t(direction > 0 ? 'development.improvingRiders' : 'riderProfile:trainingProgress.decliningRiders')} · {period ? matching.length : '—'}</div>
+                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 text-sm last:border-0"><div className="min-w-0"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="flex items-center gap-2 font-semibold hover:underline">{getFlagUrl(rider.country_code) && <img src={getFlagUrl(rider.country_code)!} alt={rider.country_code ?? ''} className="h-3.5 w-5 rounded-sm object-cover" />}{rider.display_name}</Link><div className="mt-1 text-xs text-slate-500">{humanize(rider.role)} · {weeklyByRider.get(rider.rider_id)?.rider_age ?? '—'}</div></div><span className={direction > 0 ? 'font-semibold tabular-nums text-emerald-700' : 'font-semibold tabular-nums text-rose-700'}>{formatDelta(weeklyDelta(rider.rider_id))}</span></div>)}
+                <div className="mt-2 text-xs text-slate-500">{t('development.latestWeek')}: {periodLabel}</div>
               </section>
             })}
           </div>
@@ -642,7 +654,7 @@ export default function PremiumRiderDevelopmentPanel({
                           
                           <td className="px-4 py-3 font-medium text-slate-900">{formatDelta(rider.development_8w)}</td>
                           <td className="px-4 py-3 text-slate-700">{formatDelta(rider.overall_delta_8w)}</td>
-                          <td className="px-4 py-3 text-slate-700">{formatDelta(rider.latest_net_change)}</td>
+                          <td className="px-4 py-3 text-slate-700"><span className={(weeklyDelta(rider.rider_id) ?? 0) > 0 ? 'font-semibold text-emerald-700' : (weeklyDelta(rider.rider_id) ?? 0) < 0 ? 'font-semibold text-rose-700' : ''}>{weeklyDelta(rider.rider_id) === null ? '—' : formatDelta(weeklyDelta(rider.rider_id))}</span></td>
                           <td className="px-4 py-3 text-slate-700">{rider.fatigue ?? 0}</td>
                           <td className="px-4 py-3 text-slate-600">{humanize(rider.availability_status)}</td>
                           <td className="px-4 py-3 text-right"><button type="button" aria-expanded={isOpen} aria-label={t('riderProfile:trainingProgress.title')} title={t('riderProfile:trainingProgress.title')} onClick={() => setExpanded(isOpen ? openIds.filter(id => id !== rider.rider_id) : [...openIds, rider.rider_id])} className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-yellow-50"><span aria-hidden="true">{isOpen ? '▴' : '▾'}</span></button></td>
