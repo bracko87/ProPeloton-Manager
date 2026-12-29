@@ -2,7 +2,7 @@
 const rows = value => Array.isArray(value) ? value : [];
 const scalar = value => typeof value === 'string' || typeof value === 'boolean' || (typeof value === 'number' && Number.isFinite(value)) ? value : null;
 const pick = (obj, keys) => Object.fromEntries(keys.map(k => [k, scalar(obj?.[k])]));
-export function extractTeamEvidence({teamId, summary, results}) {
+export function extractTeamEvidence({teamId, summary, results, incidentRows}) {
   if (typeof teamId !== 'string' || !teamId) throw new Error('team_required');
   const own = rows(results).filter(r => r?.team_id === teamId && typeof r.rider_id === 'string');
   if (!own.length) throw new Error('participation_required');
@@ -26,5 +26,6 @@ export function extractTeamEvidence({teamId, summary, results}) {
     if (!phase || typeof phase !== 'object') return [];
     return [...ids].map(riderId=>({riderId,phaseNumber:i+1,successfulAttack:membership(phase,'successfulAttackRiderIds',riderId),openingBreakaway:membership(phase,'breakawayRiderIds',riderId),breakawayAtEnd:membership(phase,'breakawayRiderIdsAtEnd',riderId)}));
   });
-  return {suitability,events,version:1,teamId,engine:pick(summary,['engineKey','engineVersion']),results:own.map(r=>pick(r,['rider_id','rider_name_snapshot','rank','status','elapsed_seconds','gap_seconds','finish_points','sprint_points','mountain_points'])),commands,recovery,resources,coverage:{commands:commands.length,recovery:recovery.length,resources:resources.length,participants:ids.size}};
+  const incidents = rows(incidentRows).filter(r=>r?.team_id===teamId && ids.has(r.rider_id)).map(r=>pick(r,['rider_id','incident_type','incident_severity','km_marker','phase_number','terrain_type','time_loss_seconds','caused_dnf']));
+  return {incidents,incidentEvidenceAvailable:Array.isArray(incidentRows),suitability,events,version:1,teamId,engine:pick(summary,['engineKey','engineVersion']),results:own.map(r=>pick(r,['rider_id','rider_name_snapshot','rank','status','elapsed_seconds','gap_seconds','finish_points','sprint_points','mountain_points'])),commands,recovery,resources,coverage:{commands:commands.length,recovery:recovery.length,resources:resources.length,participants:ids.size}};
 }
