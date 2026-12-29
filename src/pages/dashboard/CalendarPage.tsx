@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import type { TFunction } from 'i18next'
 import { supabase } from '../../lib/supabase'
 import { isClubApplicationRestrictedRace } from '../../lib/raceClubApplicationPolicy'
+import { getRaceCategoryDisplayLabel, isRaceEligibleForClubTier } from '../../lib/raceCategoryLabel'
 import TutorialOverlay from '../../components/tutorial/TutorialOverlay'
 import TutorialTargetFrame from '../../components/tutorial/TutorialTargetFrame'
 import PremiumSeasonPlannerPanel from './calendar/PremiumSeasonPlannerPanel'
@@ -995,6 +996,7 @@ export default function CalendarPage(): JSX.Element {
     holidays: false
   })
 
+  const [clubTier, setClubTier] = useState<string | null>(null)
   const [isPremium, setIsPremium] = useState(false)
   const [premiumStatusLoading, setPremiumStatusLoading] = useState(true)
   const [premiumFiltersOpen, setPremiumFiltersOpen] = useState(false)
@@ -1063,6 +1065,15 @@ export default function CalendarPage(): JSX.Element {
         if (!resolvedClubId) {
           throw new Error(t('errors.noClub'))
         }
+
+        const clubTierRes = await supabase
+          .from('clubs')
+          .select('club_tier')
+          .eq('id', resolvedClubId)
+          .maybeSingle()
+        if (clubTierRes.error) throw clubTierRes.error
+        const resolvedClubTier = String(clubTierRes.data?.club_tier ?? '').trim().toLowerCase()
+        if (!cancelled) setClubTier(resolvedClubTier || null)
 
         const [gameDateRes, gameDatePartsRes, bookingsRes] = await Promise.all([
           supabase.rpc('get_current_game_date_date'),
@@ -1786,6 +1797,7 @@ export default function CalendarPage(): JSX.Element {
         isPremium &&
         premiumRaceFilters.sponsorTargetsOnly &&
         (isClubApplicationRestrictedRace(race) ||
+          !isRaceEligibleForClubTier(race.category, clubTier) ||
           !(sponsorObjectiveTargetsByRaceId[race.id]?.length > 0))
       ) {
         return false
@@ -1801,11 +1813,13 @@ export default function CalendarPage(): JSX.Element {
     premiumRaceFilters,
     raceStagesByRaceId,
     sponsorObjectiveTargetsByRaceId,
+    clubTier,
   ])
 
   const premiumCalendarInsights = useMemo(() => {
     const sponsorTargetRaces = activeMonthRaces.filter(
       race => !isClubApplicationRestrictedRace(race) &&
+        isRaceEligibleForClubTier(race.category, clubTier) &&
         (sponsorObjectiveTargetsByRaceId[race.id]?.length ?? 0) > 0
     )
     const acceptedRaces = activeMonthRaces.filter(
@@ -2595,7 +2609,7 @@ export default function CalendarPage(): JSX.Element {
                           <option value="all">{t('filters.allCategories')}</option>
                           {premiumCategoryOptions.map(category => (
                             <option key={category} value={category}>
-                              {category}
+                              {getRaceCategoryDisplayLabel(category)}
                             </option>
                           ))}
                         </select>
@@ -2713,7 +2727,7 @@ export default function CalendarPage(): JSX.Element {
                 {filteredActiveMonthRaces.map((race) => {
                   const dateBadge = formatCalendarDateBadge(race, t)
                   const effectiveRaceStatus = getEffectiveRaceCalendarStatus(race)
-                  const isWatchOnlyRace = isClubApplicationRestrictedRace(race)
+                  const isWatchOnlyRace = isClubApplicationRestrictedRace(race) || !isRaceEligibleForClubTier(race.category, clubTier)
                   const sponsorTargetsForRace = sponsorObjectiveTargetsByRaceId[race.id] ?? []
                   const hasSponsorObjectiveTarget = !isWatchOnlyRace && sponsorTargetsForRace.length > 0
                   const sponsorTargetTitle = sponsorTargetsForRace
@@ -2800,7 +2814,7 @@ export default function CalendarPage(): JSX.Element {
 
                         {race.category ? (
                           <span className="rounded-full bg-purple-100 px-2.5 py-1 text-xs text-purple-700">
-                            {race.category}
+                            {getRaceCategoryDisplayLabel(race.category)}
                           </span>
                         ) : null}
 

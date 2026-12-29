@@ -1,0 +1,30 @@
+{
+  "race_id": "NEW-045",
+  "evidence": "User supplied successful local CMD output after fixture correction",
+  "coarse_cases": [
+    "flat",
+    "hilly",
+    "mountain",
+    "cobbled",
+    "individual_time_trial"
+  ],
+  "complete_output_equality": true,
+  "windhoek_terrain_consistency": true,
+  "determinism": true,
+  "originalDifficulty": {
+    "category": 2,
+    "score": 28.75
+  },
+  "candidateDifficulty": {
+    "category": 3,
+    "score": 36.25
+  },
+  "medianMs": {
+    "original": 7.3103,
+    "candidate": 8.32335
+  },
+  "samples_per_engine": 10,
+  "historical_replays": "PENDING",
+  "full_field": "PENDING",
+  "production_status": "NOT_APPROVED"
+}

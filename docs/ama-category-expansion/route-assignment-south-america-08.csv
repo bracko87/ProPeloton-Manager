@@ -1,0 +1,4 @@
+race_id,stage,route,distance_km,ascent_m,source,status
+NEW-029,1,Florianopolis Beira Mar Norte,59.47,,https://aliancabike.org.br/wp-content/uploads/docs/2025/09/Percursos-Volta-Ciclistica-de-SC-SET-1.pdf#page=7,ROADBOOK_TEAM_EVENT_ADAPTATION_MIN_DISTANCE_GPX_ASCENT_CLIMATE_PENDING
+NEW-050,1,Cuenca Sigsig Cuenca,120,1300,https://www.lavozdeltomebamba.com/2019/12/26/se-promueve-gran-fondo-de-ciclismo-con-destino-a-sigsig/,2020_PROGRAMME_GPX_SURFACE_CLIMATE_PENDING
+NEW-115,1,Asuncion Costanera eight laps,106.4,,https://www.abc.com.py/deportes/polideportivo/2025/05/23/desafio-ciclistico-en-la-costanera/,2025_MASTER_A_ROAD_RACE_GPX_ASCENT_CLIMATE_PENDING

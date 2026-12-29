@@ -1,0 +1,5 @@
+race_id,stage,route,distance_km,published_ascent_m,source,status
+NEW-014,1,Arusha Nairobi Road,120,,https://www.thecitizen.co.tz/tanzania/sports/cyclists-gear-up-for-habari-node-arusha-championship-2559274,2016_EVENT_DISTANCE_ENDPOINTS_SURFACE_GPX_CLIMATE_PENDING
+NEW-014,3,Lake Manyara Rift Valley Highlands,80,1200,https://tanzaniacyclingchallenge.com/,2026_ADVERTISED_DISTANCE_SURFACE_ENDPOINTS_TRANSFER_GPX_CLIMATE_PENDING
+NEW-056,2,Baia Farta Lobito Benguela,100,,https://opais.ao/desporto/cidade-do-soyo-e-hoje-palco-da-setima-etapa-da-volta-a-angola/,2024_PROGRAMME_DISTANCE_GEOMETRY_TRANSFER_GPX_CLIMATE_PENDING
+NEW-056,3,Dombe Grande Benguela,140,,https://opais.ao/desporto/cidade-do-soyo-e-hoje-palco-da-setima-etapa-da-volta-a-angola/,2024_PROGRAMME_DISTANCE_GEOMETRY_TRANSFER_GPX_CLIMATE_PENDING

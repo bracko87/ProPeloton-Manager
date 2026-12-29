@@ -1,0 +1,6 @@
+race_id,stage,month_day,start,finish,distance_km,published_ascent_m,source,status
+NEW-010,1,01-06,Limassol,Monte Caputo,70,,https://inex.club/granprix2026,2026_EVENT_GPX_AVAILABLE_NOT_VALIDATED_CLIMATE_PENDING
+NEW-021,1,02-01,Portimao,Lagos,192.2,2200,https://voltaaoalgarve.com/files/stage1-2025.pdf#page=1,ROADBOOK_DISTANCE_EARLIER_190_AMATEUR_LENGTH_REVIEW_GPX_CLIMATE_PENDING
+NEW-021,2,02-02,Lagoa,Alto da Foia,177.6,3650,https://voltaaoalgarve.com/files/stage2-2025.pdf#page=1,AMATEUR_LENGTH_REVIEW_GPX_CLIMATE_PENDING
+NEW-021,3,02-03,Vila Real de Santo Antonio,Tavira,183.5,,https://voltaaoalgarve.com/files/roadbook-2025.pdf#page=32,AMATEUR_LENGTH_REVIEW_GPX_ASCENT_CLIMATE_PENDING
+NEW-032,1,03-01,La Nucia,La Nucia,132,2275,https://ucigranfondoworldseries.com/en/vuelta-champions-mas-and-blasi-headline-uci-gran-fondo-world-series-debut-in-la-nucia/,2026_EDITION_GPX_CLIMATE_PENDING

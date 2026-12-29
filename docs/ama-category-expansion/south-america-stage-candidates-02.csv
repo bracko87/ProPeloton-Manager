@@ -1,0 +1,7 @@
+race_id,candidate,start,finish,distance_km,source,status
+NEW-070,A,Duitama,Tocancipa,150.9,https://federacioncolombianadeciclismo.com/recorrido-oficial-de-la-vuelta-a-colombia-masculina-2025/,REORDER_AND_TRANSFER_REVIEW_GPX_PENDING
+NEW-070,B,Guateque,Duitama,178.9,https://federacioncolombianadeciclismo.com/recorrido-oficial-de-la-vuelta-a-colombia-masculina-2025/,LENGTH_AND_TRANSFER_REVIEW_GPX_PENDING
+NEW-028,A,Durazno,Colonia del Sacramento,168.4,https://www.suat.com.uy/novedad/262-suat-una-vez-mas-junto-al-ciclismo-72-vuelta-ciclista-del-uruguay/,NEUTRAL_START_AND_GPX_PENDING
+NEW-028,B,Colonia del Sacramento,Santa Lucia,149.3,https://www.suat.com.uy/novedad/262-suat-una-vez-mas-junto-al-ciclismo-72-vuelta-ciclista-del-uruguay/,EXACT_START_AND_GPX_PENDING
+NEW-028,C,Colonia,Mercedes,183.1,https://www.copaci.org/wp-content/uploads/2019/04/ConvVCURU.pdf#page=4,LENGTH_AND_TRANSFER_REVIEW_GPX_PENDING
+NEW-070,existing,Sopo,Bogota,137,https://www.clasificacionesdelciclismocolombiano.com/sites/default/files/documents/clasificacion_novena_etapa_vuelta_a_colombia_2025_0.pdf#page=15,ROADBOOK_137_VS_INITIAL_139_RECONCILE

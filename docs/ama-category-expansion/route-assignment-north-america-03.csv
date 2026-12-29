@@ -1,0 +1,4 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-051,1,2000-05-01,Granada region,Granada region,95,https://radionicaragua.com.ni/realizan-nica-challenge-internacional-en-granada/,2024_EVENT_DISTANCE_GEOMETRY_SURFACE_ASCENT_CLIMATE_PENDING
+NEW-052,1,2000-05-04,La Aurora Heredia,La Aurora Heredia,99,https://crciclismo.com/wp-content/uploads/2024/12/RESULTADOS-RESULTS-STAGE-10-VCR-2024_compressed.pdf#page=5,2024_RACE_RESULTS_GPX_ASCENT_CLIMATE_PENDING
+NEW-062,1,2000-06-01,David,David,132.6,https://www.revistamundociclistico.com/wp-content/uploads/2024/01/clasificacion_cuarta_etapa_david_cuesta_de_piedra_david-1.pdf#page=8,2024_STAGE5_SPRINTS_12.1_63.6_KOM_79.6_CAT3_87_CAT2_GPX_ASCENT_CLIMATE_PENDING

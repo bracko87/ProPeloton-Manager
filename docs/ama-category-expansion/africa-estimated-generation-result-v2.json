@@ -1,0 +1,20 @@
+{
+  "batch": 128,
+  "generator_commit": "ad234f6a2cd7b550191c04f53c6398dea68f0e34",
+  "evidence": "User supplied local CMD output",
+  "stages": 38,
+  "points": 42802,
+  "kom_candidates": 82,
+  "finishes": {
+    "flat": 27,
+    "uphill": 4,
+    "downhill": 7
+  },
+  "deterministic": true,
+  "limitations": [
+    "Synthetic terrain",
+    "Finish gradients and checkpoint locations not independently checked",
+    "Race engine regression pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}

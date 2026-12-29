@@ -1,0 +1,112 @@
+{
+  "batch": 121,
+  "races": 200,
+  "before": 269,
+  "after": 260,
+  "added": [
+    {
+      "key": "NEW-126/RES-026",
+      "a": "NEW-126",
+      "b": "RES-026",
+      "regions": [
+        "South America",
+        "Africa"
+      ]
+    }
+  ],
+  "removed": [
+    {
+      "key": "NEW-007/NEW-079",
+      "a": "NEW-007",
+      "b": "NEW-079",
+      "regions": [
+        "Asia",
+        "Africa"
+      ]
+    },
+    {
+      "key": "NEW-121/NEW-123",
+      "a": "NEW-121",
+      "b": "NEW-123",
+      "regions": [
+        "Africa",
+        "Asia"
+      ]
+    },
+    {
+      "key": "NEW-121/NEW-125",
+      "a": "NEW-121",
+      "b": "NEW-125",
+      "regions": [
+        "Africa",
+        "South America"
+      ]
+    },
+    {
+      "key": "NEW-121/NEW-127",
+      "a": "NEW-121",
+      "b": "NEW-127",
+      "regions": [
+        "Africa",
+        "North America"
+      ]
+    },
+    {
+      "key": "NEW-121/NEW-128",
+      "a": "NEW-121",
+      "b": "NEW-128",
+      "regions": [
+        "Africa",
+        "Europe"
+      ]
+    },
+    {
+      "key": "NEW-121/NEW-129",
+      "a": "NEW-121",
+      "b": "NEW-129",
+      "regions": [
+        "Africa",
+        "Oceania"
+      ]
+    },
+    {
+      "key": "NEW-122/NEW-124",
+      "a": "NEW-122",
+      "b": "NEW-124",
+      "regions": [
+        "Africa",
+        "Asia"
+      ]
+    },
+    {
+      "key": "NEW-122/NEW-126",
+      "a": "NEW-122",
+      "b": "NEW-126",
+      "regions": [
+        "Africa",
+        "South America"
+      ]
+    },
+    {
+      "key": "NEW-122/NEW-130",
+      "a": "NEW-122",
+      "b": "NEW-130",
+      "regions": [
+        "Africa",
+        "Oceania"
+      ]
+    },
+    {
+      "key": "NEW-126/RES-024",
+      "a": "NEW-126",
+      "b": "RES-024",
+      "regions": [
+        "South America",
+        "Africa"
+      ]
+    }
+  ],
+  "scope": "Date overlap only; concurrent regional races not necessarily conflicts; no existing live calendar or exact times checked",
+  "climate_status": "PENDING",
+  "production_status": "NOT_APPROVED"
+}

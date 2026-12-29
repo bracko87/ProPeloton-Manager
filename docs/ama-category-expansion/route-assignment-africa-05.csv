@@ -1,0 +1,11 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-088,1,2000-09-01,Mhlume,,120,https://www.africa-press.net/eswatini/all-news/kusekhaya-cycling-invitational-road-race-this-october,DISTANCE_ONLY_GPX_PENDING
+NEW-088,2,2000-09-02,Lukhula,Lavumisa,100,https://eswatini-calendar.ngwsolutions.com/event/45,UNTIMED_ROAD_TOUR_TRANSFER_HIGHLANDS_FIT_PENDING
+NEW-089,1,2000-09-05,Cap Esterias,Libreville,133,https://www.domestiquecycling.com/en/cycling-races/tropicale-amissa-bongo/2023/stage-profiles/,GPX_ASCENT_PENDING
+NEW-099,1,2000-10-01,Douala,Douala,110,https://www.total-velo.com/course-tour-du-cameroun-me-2026/,GPX_ASCENT_PENDING
+NEW-099,2,2000-10-02,Douala,Kribi,158.6,https://www.total-velo.com/course-tour-du-cameroun-me-2026/,GPX_ASCENT_PENDING
+NEW-100,1,2000-10-05,Grand Bassam,Abidjan,104.1,https://www.biciciclismo.com/CAS/site/carreras-etapa-clasif.asp?id=216,HISTORICAL_ROUTE_GPX_PENDING
+NEW-110,1,2000-11-01,Abomey,Come,140.5,https://www.domestiquecycling.com/en/cycling-races/tour-du-benin/2023/stages/,GPX_ASCENT_PENDING
+NEW-110,2,2000-11-02,Toffo,Cotonou,104.93,https://www.tour-magazin.de/en/professional-cycling/races/tour-du-benin-57912/,ALTERNATIVE_STAGE_TRANSFER_PENDING
+NEW-111,1,2000-11-05,,,,,RESEARCH_PENDING
+NEW-122,1,2000-12-04,Kebemer,Saint Louis,112,https://tour-du-senegal-1970-com.webnode.fr/,HISTORICAL_SECONDARY_SOURCE_CORROBORATION_PENDING

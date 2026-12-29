@@ -27,6 +27,7 @@ import {
   useSearchParams,
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import { getRaceCategoryDisplayLabel } from '../../lib/raceCategoryLabel'
 import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
@@ -4335,7 +4336,7 @@ function RaceEntryTimeline({race,entry,stages,today,now,acceptedTeams}: {
           </span>
         })}
       </div>}
-      {!restricted && /^(1|2)\.(1|2|HC|Pro|UWT)$/.test(race.category) && (
+      {!restricted && /^(1|2)\.(1|2|HC|Pro|UWT|AMA)$/.test(race.category) && (
         <p className="px-4 pb-3 pt-1 text-[11px] text-slate-500">{t('summary.autoLineupDeadlineNote')}</p>
       )}
     </section>
@@ -20856,7 +20857,7 @@ export default function RaceDetailPage({
           <div>
             <div className="mb-2 flex flex-wrap gap-2">
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                {race.category}
+                {getRaceCategoryDisplayLabel(race.category)}
               </span>
 
               <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">

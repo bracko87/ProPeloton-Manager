@@ -1,0 +1,4 @@
+race_id,stage,route,distance_km,ascent_m,source,status
+NEW-126,1,Santos Peruibe,84.8,62,https://www.bikemap.net/en/r/1106746/,PAVED_REPORTED_CYCLEWAY_ADAPTATION_GPX_SAFETY_CLIMATE_PENDING
+NEW-126,2,Peruibe street circuit,70,,https://www.santos.sp.gov.br/?q=noticia%2Fmemorialsantos-domina-etapa-do-metropolitano-de-ciclismo,2003_COMPETITIVE_EVENT_CIRCUIT_GEOMETRY_MIN_DISTANCE_CLIMATE_PENDING
+NEW-126,3,Distinct third stage,,,,HOLD_NO_VERIFIED_DISTINCT_ROUTE

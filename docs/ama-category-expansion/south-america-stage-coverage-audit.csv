@@ -1,0 +1,29 @@
+race_id,stage,race_name,distance_km,status,reference
+NEW-008,1,Mendoza Amateur Classic,110,2026_ROUTE_VIA_POTRERILLOS_GPX_PENDING,route-assignment-south-america-03.csv
+NEW-019,1,Maipo Amateur Classic,90,TOUR_VARIANT_ENDPOINTS_GPX_PENDING,route-assignment-south-america-03.csv
+NEW-028,1,Colonia Amateur Tour,,UNVERIFIED_LEAD_EXCLUDED_ALTERNATIVES_NOT_SELECTED,south-america-stage-candidates-02.csv
+NEW-028,2,Colonia Amateur Tour,,ROUTE_RESEARCH_PENDING,route-assignment-south-america-01.csv
+NEW-028,3,Colonia Amateur Tour,,ROUTE_RESEARCH_PENDING,route-assignment-south-america-01.csv
+NEW-029,1,Florianópolis Amateur Classic,,RESEARCH_PENDING,route-assignment-south-america-03.csv
+NEW-030,1,Ypacaraí Amateur Classic,123,ORGANIZER_ROUTE_GPX_PENDING,route-assignment-south-america-03.csv
+NEW-038,1,Serra Gaúcha Amateur Classic,124.9,2025_EDITION_GPX_CHECKPOINTS_PENDING,route-assignment-south-america-03.csv
+NEW-049,1,Boyacá Amateur Tour,136.4,PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING,route-assignment-south-america-04.csv
+NEW-049,2,Boyacá Amateur Tour,,RESEARCH_PENDING,route-assignment-south-america-04.csv
+NEW-049,3,Boyacá Amateur Tour,,RESEARCH_PENDING,route-assignment-south-america-04.csv
+NEW-050,1,Cuenca Amateur Classic,,RESEARCH_PENDING,route-assignment-south-america-04.csv
+NEW-060,1,Cusco Amateur Classic,,RESEARCH_PENDING,route-assignment-south-america-04.csv
+NEW-061,1,Cochabamba Amateur Classic,103.7,PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING,route-assignment-south-america-04.csv
+NEW-070,1,Sopó Amateur Tour,152,REVISED_DUITAMA_CIRCUIT_PROPOSED_GPX_PENDING,https://federacioncolombianadeciclismo.com/?p=92708
+NEW-070,2,Sopó Amateur Tour,150.9,PROPOSED_DUITAMA_TOCANCIPA_GPX_PENDING,https://federacioncolombianadeciclismo.com/recorrido-oficial-de-la-vuelta-a-colombia-masculina-2025/
+NEW-070,3,Sopó Amateur Tour,137,PROPOSED_SOPO_BOGOTA_137_VS_139_TRANSFER_GPX_PENDING,south-america-stage-candidates-02.csv
+NEW-082,1,Manta Amateur Classic,115.3,SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING,route-assignment-gfny.csv
+NEW-083,1,Paracas Amateur Classic,116,SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING,route-assignment-gfny.csv
+NEW-092,1,Cunha Amateur Classic,110,2025_REVISED_COURSE_GPX_CHECKPOINTS_PENDING,route-assignment-south-america-01.csv
+NEW-093,1,San Luis Amateur Classic,122.4,PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING,route-assignment-south-america-04.csv
+NEW-103,1,Punta del Este Amateur Classic,123.4,SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING,route-assignment-gfny.csv
+NEW-114,1,Lake District Amateur Classic,163,2025_EDITION_GPX_CHECKPOINTS_PENDING,route-assignment-south-america-05.csv
+NEW-115,1,Asunción Amateur Classic,,RESEARCH_PENDING,route-assignment-south-america-05.csv
+NEW-125,1,Maldonado Amateur Classic,119.7,2015_STAGE_GPX_ASCENT_PENDING,route-assignment-south-america-05.csv
+NEW-126,1,Santos Amateur Tour,,RESEARCH_PENDING,route-assignment-south-america-05.csv
+NEW-126,2,Santos Amateur Tour,,RESEARCH_PENDING,route-assignment-south-america-05.csv
+NEW-126,3,Santos Amateur Tour,,RESEARCH_PENDING,route-assignment-south-america-05.csv

@@ -1,0 +1,5 @@
+race_id,stage,route,distance_km,source,status
+NEW-066,1,Bole urban circuit,90,https://www.amn.gov.et/en/the-green-way-classic-cycling-race-is-taking-place-in-addis-ababa/,2026_EVENT_DISTANCE_GPX_ASCENT_SURFACE_CLIMATE_PENDING
+NEW-066,2,Addis Ababa stadium area,70,https://www.ethiosports.com/2016/12/24/egte-wins-coca-cola-addis-cycling-race/,2016_DISTANCE_ONLY_GEOMETRY_SURFACE_GPX_CLIMATE_PENDING
+NEW-077,2,State Lodge Leopards Hill Road Chongwe return,100,https://my.raceresult.com/199337/home,2022_ROAD_RACE_GPX_ASCENT_TRANSFER_CLIMATE_PENDING
+NEW-077,3,Sandys Creations Kafue Gorge return,120,https://www.langmead.com/kansanshi-wins-the-2021-national-cycling-championships/,2021_ROAD_RACE_GPX_ASCENT_TRANSFER_CLIMATE_PENDING

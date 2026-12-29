@@ -1,0 +1,6 @@
+race_id,stage,distance_km,ascent_m,source,source_check,gpx_check,remaining
+NEW-045,1,100,800,https://hollardheartscyclingfestival.com/index.php/routes/,DISTANCE_ASCENT_ENDPOINTS_CONFIRMED,PENDING,route file acquisition and closure access
+NEW-012,1,74,1661,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=13,DISTANCE_ASCENT_ENDPOINTS_CONFIRMED,PENDING,exact circuit geometry; do not substitute 15.1km UCI circuit without reconciliation
+NEW-078,1,95.1,2148,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_du_Rwanda.pdf#page=32,DISTANCE_ASCENT_AND_PARTIAL_ITINERARY_CONFIRMED,PENDING,full roadbook geometry
+NEW-121,1,42,600,https://capetowncycletour.com/events/the-42km-cape-town-cycle-tour,DISTANCE_ENDPOINTS_CONFIRMED_ASCENT_UNCONFIRMED,PENDING,short stage format and ascent
+NEW-121,2,109,1200,https://capetowncycletour.com/system/refinery/resources/W1siZiIsIjIwMjYvMDIvMjgvMTgvMjYvNDQvMTMzZmIwYTgtMmQyYi00OTNjLTgwNmYtZGQ1MzkyMTZiYzYzL0NUQ1QyMDI2X3JpZGVyIGd1aWRlX3Y0X2NvbXByZXNzZWQucGRmIl1d/CTCT2026_rider%2520guide_v4_compressed.pdf,DISTANCE_ASCENT_AND_CORRIDOR_CONFIRMED,PENDING,official track acquisition

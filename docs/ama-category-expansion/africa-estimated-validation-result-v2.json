@@ -1,0 +1,16 @@
+{
+  "batch": 129,
+  "validator_commit": "4ad14afda429c055821d9b323b222135f53d1d71",
+  "evidence": "User supplied local CMD execution output",
+  "stages": 38,
+  "passed": 38,
+  "failed": 0,
+  "issues": [],
+  "limitations": [
+    "Synthetic geography",
+    "Sprint average gradient only; road geometry not verified",
+    "Race engine simulations pending",
+    "Four GPX exports unavailable locally"
+  ],
+  "production_status": "NOT_APPROVED"
+}

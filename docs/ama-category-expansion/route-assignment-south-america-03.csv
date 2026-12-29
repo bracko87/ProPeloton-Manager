@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,additional_reference,status
+NEW-008,1,2001-01-06,Mendoza,Mendoza,110,~1000,https://prensa.ciudaddemendoza.gob.ar/2026/01/21/la-ciudad-sera-escenario-del-evento-ciclistico-gran-fondo-de-mendoza/,https://mendozacorre.com/presentaron-el-gran-fondo-de-mendoza/,2026_ROUTE_VIA_POTRERILLOS_GPX_PENDING
+NEW-019,1,2001-02-01,Chada,El Melocoton,90,,https://www.cycly.cl/tour/dia-de-ciclismo-chada-pirque-el-melocoton-90-o-100-km/,,TOUR_VARIANT_ENDPOINTS_GPX_PENDING
+NEW-029,1,2001-03-06,,,,,,,RESEARCH_PENDING
+NEW-030,1,2001-03-09,San Bernardino,San Bernardino,123,>1200,https://sanbernardino.letapeseries.com/route/67,,ORGANIZER_ROUTE_GPX_PENDING
+NEW-038,1,2001-04-01,Bento Goncalves,Bento Goncalves,124.9,3238,https://bento.gfny.com/wp-content/uploads/sites/75/2025/04/GFNY-Bento-Gonc%CC%A7alves-Race-Guide-2025-PT-ES.pdf#page=15,https://ridewithgps.com/routes/50452282,2025_EDITION_GPX_CHECKPOINTS_PENDING

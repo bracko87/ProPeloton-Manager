@@ -1,0 +1,5 @@
+race_id,stage,route,distance_km,ascent_m,source,status
+NEW-007,2,Kampot Bokor Hill return,88.7,1741,https://ridewithgps.com/trips/8726611,RECORDED_RIDE_GPX_SURFACE_SAFETY_CLIMATE_PENDING
+NEW-007,3,Kampot NR3 NR41 corridor,,,https://cycletravelclub.com/explore/cambodia/kampot/,HOLD_STAGE_ENDPOINTS_DISTANCE_TRAFFIC_UNVERIFIED
+NEW-069,1,Ulaanbaatar Terelj corridor,,,https://www.unescap.org/sites/default/d8files/knowledge-products/SUTIMobilityAssessmentReport_Ulaanbaatar.pdf#page=39,HOLD_63KM_ROAD_REFERENCE_NOT_VERIFIED_CYCLING_GEOMETRY_SURFACE
+NEW-091,3,Emeishan distinct third route,,,https://letapeleshan.saihuitong.com/m/text?mid=81671,HOLD_EXISTING_TWO_GPX_REFERENCES_ONLY

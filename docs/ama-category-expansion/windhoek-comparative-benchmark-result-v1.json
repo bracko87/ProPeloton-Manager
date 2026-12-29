@@ -1,0 +1,59 @@
+{
+  "race_id": "NEW-045",
+  "source": "User supplied local CMD output",
+  "runs": 24,
+  "warmups": 6,
+  "measured": 18,
+  "validationPassed": true,
+  "deterministic": true,
+  "results": [
+    {
+      "riders": 60,
+      "teams": 10,
+      "original": [
+        2557.7809,
+        2874.6027,
+        2693.9387
+      ],
+      "candidate": [
+        2458.4745,
+        2849.9716,
+        2619.9273
+      ],
+      "overheadPct": -2.7473305164664508
+    },
+    {
+      "riders": 120,
+      "teams": 20,
+      "original": [
+        11031.9349,
+        8770.5212,
+        8303.6586
+      ],
+      "candidate": [
+        9189.352,
+        7553.0947,
+        9469.0891
+      ],
+      "overheadPct": 4.775437975111396
+    },
+    {
+      "riders": 180,
+      "teams": 30,
+      "original": [
+        17650.6596,
+        17274.0143,
+        18583.3176
+      ],
+      "candidate": [
+        16010.2301,
+        19321.1017,
+        16732.2102
+      ],
+      "overheadPct": -5.20348486013511
+    }
+  ],
+  "candidate_hashes_match_batch112": true,
+  "conclusion": "Comparable local performance; small sample, no production performance guarantee",
+  "production_status": "NOT_APPROVED"
+}

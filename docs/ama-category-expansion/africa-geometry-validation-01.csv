@@ -1,0 +1,15 @@
+race_id,stage,checkpoint,km_from_start,km_remaining,status,source
+NEW-121,2,Constantia,14.0,95,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Tokai,20.0,89,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,St James Station,27.4,81.6,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Simons Town,38.9,70.1,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Partridge Point,47.0,62,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Klaas Jagersberg,55.1,53.9,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Perdekloof,57.8,51.2,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Masiphumelele,71.1,37.9,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Noordhoek,77.6,31.4,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Hout Bay,88.2,20.8,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Suikerbossie bottom,91.0,18,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-121,2,Bakoven,99.1,9.9,OFFICIAL_MAP_CHAINAGE_NOT_GPX,https://www.capetowncycletour.com/events/the-cape-town-cycle-tour
+NEW-045,1,Garmin course 520314845,,,GPX_DOWNLOAD_FAILED_DISTANCE_62_15_MI,https://connect.garmin.com/embed/course/520314845
+NEW-045,1,Official GPX archive,,,DOWNLOAD_FAILED,https://hollardheartscyclingfestival.com/wp-content/uploads/2026/10/Hollard_Hearts_100km.gpx_.zip

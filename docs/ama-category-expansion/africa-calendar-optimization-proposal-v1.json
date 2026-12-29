@@ -1,0 +1,523 @@
+{
+  "batch": 120,
+  "scope": "African master inventory only; cyclic non-leap calendar; date-only proposal",
+  "before_restrictive": [
+    {
+      "from": "NEW-002",
+      "to": "NEW-079",
+      "gap": 2
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-003",
+      "gap": 1
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "gap": 2
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "gap": 2
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "gap": 2
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "gap": 2
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "gap": 2
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "gap": 2
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "gap": 2
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "gap": 2
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "gap": 2
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "gap": 2
+    }
+  ],
+  "after_restrictive": [],
+  "changes": [
+    {
+      "id": "NEW-079",
+      "name": "Maseru Amateur Classic",
+      "old": [
+        "Jan",
+        11,
+        11
+      ],
+      "proposed": [
+        "Jan",
+        3,
+        3
+      ]
+    },
+    {
+      "id": "NEW-121",
+      "name": "Cape Peninsula Amateur Tour",
+      "old": [
+        "Dec",
+        1,
+        2
+      ],
+      "proposed": [
+        "Nov",
+        22,
+        23
+      ]
+    },
+    {
+      "id": "NEW-122",
+      "name": "Saint-Louis Amateur Classic",
+      "old": [
+        "Dec",
+        4,
+        4
+      ],
+      "proposed": [
+        "Nov",
+        26,
+        26
+      ]
+    },
+    {
+      "id": "RES-024",
+      "name": "Basse-Guinée Classic",
+      "old": [
+        "Dec",
+        6,
+        6
+      ],
+      "proposed": [
+        "Nov",
+        29,
+        29
+      ]
+    },
+    {
+      "id": "RES-025",
+      "name": "Conakry–Coyah Team Chrono",
+      "old": [
+        "Dec",
+        8,
+        8
+      ],
+      "proposed": [
+        "Dec",
+        2,
+        2
+      ]
+    },
+    {
+      "id": "RES-026",
+      "name": "Fouta Djallon Challenge",
+      "old": [
+        "Dec",
+        10,
+        10
+      ],
+      "proposed": [
+        "Dec",
+        5,
+        5
+      ]
+    },
+    {
+      "id": "RES-040",
+      "name": "Liberia Classic",
+      "old": [
+        "Dec",
+        12,
+        12
+      ],
+      "proposed": [
+        "Dec",
+        8,
+        8
+      ]
+    },
+    {
+      "id": "RES-046",
+      "name": "Grand Prix de Nouakchott",
+      "old": [
+        "Dec",
+        14,
+        14
+      ],
+      "proposed": [
+        "Dec",
+        11,
+        11
+      ]
+    },
+    {
+      "id": "RES-048",
+      "name": "Grand Prix de Niamey",
+      "old": [
+        "Dec",
+        16,
+        16
+      ],
+      "proposed": [
+        "Dec",
+        14,
+        14
+      ]
+    },
+    {
+      "id": "RES-049",
+      "name": "Tour of Nigeria",
+      "old": [
+        "Dec",
+        18,
+        23
+      ],
+      "proposed": [
+        "Dec",
+        17,
+        22
+      ]
+    },
+    {
+      "id": "RES-060",
+      "name": "Togo Classic",
+      "old": [
+        "Dec",
+        27,
+        27
+      ],
+      "proposed": [
+        "Dec",
+        28,
+        28
+      ]
+    }
+  ],
+  "after_pairs": [
+    {
+      "from": "RES-060",
+      "to": "NEW-079",
+      "gap": 6
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-001",
+      "gap": 3
+    },
+    {
+      "from": "NEW-001",
+      "to": "NEW-002",
+      "gap": 3
+    },
+    {
+      "from": "NEW-002",
+      "to": "NEW-003",
+      "gap": 3
+    },
+    {
+      "from": "NEW-003",
+      "to": "NEW-004",
+      "gap": 3
+    },
+    {
+      "from": "NEW-004",
+      "to": "NEW-005",
+      "gap": 3
+    },
+    {
+      "from": "NEW-005",
+      "to": "RES-016",
+      "gap": 3
+    },
+    {
+      "from": "RES-016",
+      "to": "RES-054",
+      "gap": 3
+    },
+    {
+      "from": "RES-054",
+      "to": "RES-057",
+      "gap": 3
+    },
+    {
+      "from": "RES-057",
+      "to": "NEW-012",
+      "gap": 5
+    },
+    {
+      "from": "NEW-012",
+      "to": "NEW-013",
+      "gap": 3
+    },
+    {
+      "from": "NEW-013",
+      "to": "NEW-014",
+      "gap": 3
+    },
+    {
+      "from": "NEW-014",
+      "to": "RES-015",
+      "gap": 3
+    },
+    {
+      "from": "RES-015",
+      "to": "RES-023",
+      "gap": 3
+    },
+    {
+      "from": "RES-023",
+      "to": "NEW-023",
+      "gap": 14
+    },
+    {
+      "from": "NEW-023",
+      "to": "NEW-024",
+      "gap": 3
+    },
+    {
+      "from": "NEW-024",
+      "to": "NEW-025",
+      "gap": 3
+    },
+    {
+      "from": "NEW-025",
+      "to": "RES-027",
+      "gap": 3
+    },
+    {
+      "from": "RES-027",
+      "to": "NEW-034",
+      "gap": 22
+    },
+    {
+      "from": "NEW-034",
+      "to": "NEW-035",
+      "gap": 3
+    },
+    {
+      "from": "NEW-035",
+      "to": "NEW-045",
+      "gap": 25
+    },
+    {
+      "from": "NEW-045",
+      "to": "NEW-046",
+      "gap": 3
+    },
+    {
+      "from": "NEW-046",
+      "to": "RES-010",
+      "gap": 3
+    },
+    {
+      "from": "RES-010",
+      "to": "RES-017",
+      "gap": 3
+    },
+    {
+      "from": "RES-017",
+      "to": "RES-043",
+      "gap": 3
+    },
+    {
+      "from": "RES-043",
+      "to": "RES-070",
+      "gap": 3
+    },
+    {
+      "from": "RES-070",
+      "to": "NEW-056",
+      "gap": 10
+    },
+    {
+      "from": "NEW-056",
+      "to": "NEW-057",
+      "gap": 3
+    },
+    {
+      "from": "NEW-057",
+      "to": "RES-022",
+      "gap": 3
+    },
+    {
+      "from": "RES-022",
+      "to": "RES-065",
+      "gap": 3
+    },
+    {
+      "from": "RES-065",
+      "to": "NEW-066",
+      "gap": 19
+    },
+    {
+      "from": "NEW-066",
+      "to": "NEW-067",
+      "gap": 3
+    },
+    {
+      "from": "NEW-067",
+      "to": "RES-004",
+      "gap": 3
+    },
+    {
+      "from": "RES-004",
+      "to": "NEW-077",
+      "gap": 24
+    },
+    {
+      "from": "NEW-077",
+      "to": "NEW-078",
+      "gap": 3
+    },
+    {
+      "from": "NEW-078",
+      "to": "RES-011",
+      "gap": 6
+    },
+    {
+      "from": "RES-011",
+      "to": "RES-012",
+      "gap": 3
+    },
+    {
+      "from": "RES-012",
+      "to": "RES-013",
+      "gap": 3
+    },
+    {
+      "from": "RES-013",
+      "to": "NEW-088",
+      "gap": 14
+    },
+    {
+      "from": "NEW-088",
+      "to": "NEW-089",
+      "gap": 3
+    },
+    {
+      "from": "NEW-089",
+      "to": "NEW-099",
+      "gap": 26
+    },
+    {
+      "from": "NEW-099",
+      "to": "NEW-100",
+      "gap": 3
+    },
+    {
+      "from": "NEW-100",
+      "to": "RES-041",
+      "gap": 3
+    },
+    {
+      "from": "RES-041",
+      "to": "RES-059",
+      "gap": 3
+    },
+    {
+      "from": "RES-059",
+      "to": "NEW-110",
+      "gap": 21
+    },
+    {
+      "from": "NEW-110",
+      "to": "NEW-111",
+      "gap": 3
+    },
+    {
+      "from": "NEW-111",
+      "to": "RES-014",
+      "gap": 3
+    },
+    {
+      "from": "RES-014",
+      "to": "RES-042",
+      "gap": 3
+    },
+    {
+      "from": "RES-042",
+      "to": "NEW-121",
+      "gap": 11
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "gap": 3
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "gap": 3
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "gap": 3
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "gap": 3
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "gap": 3
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "gap": 3
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "gap": 3
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "gap": 3
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "gap": 3
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "gap": 3
+    }
+  ],
+  "climate_recheck": "REQUIRED for changed dates",
+  "global_calendar_conflicts": "NOT_CHECKED",
+  "production_status": "NOT_APPROVED"
+}

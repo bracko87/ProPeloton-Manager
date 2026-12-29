@@ -1,0 +1,6 @@
+race_id,stage,month_day,start,route_or_finish,distance_km,published_ascent_m,source,status
+NEW-063,1,06-01,Thale,In den Südharz,106.88,1328,https://www.harzinfo.de/erlebnisse/mountainbike-rad/rennrad,TOUR_REFERENCE_ENDPOINT_GPX_SURFACE_CLIMATE_PENDING
+NEW-063,2,06-02,Thale,Von Thale nach Hasselfelde,67.78,938,https://www.harzinfo.de/erlebnisse/mountainbike-rad/rennrad,TOUR_REFERENCE_ENDPOINT_GPX_SURFACE_CLIMATE_PENDING
+NEW-063,3,06-03,Thale,Nach Braunlage,115.32,1832,https://www.harzinfo.de/erlebnisse/mountainbike-rad/rennrad,TOUR_REFERENCE_ENDPOINT_GPX_SURFACE_CLIMATE_PENDING
+NEW-073,1,07-01,,21-Seen-Tour Plön,103.2,700,https://www.gps-tour.info/de/touren/detail.25783.html,USER_TRACK_2008_COBBLES_300M_KM55_SAFETY_GPX_CLIMATE_PENDING
+NEW-074,1,07-04,Svenstrup,Viborg,125,,https://sites.dgi.dk/haervejsloebet-en/plan-your-stay/how-to-get-there,2026_GRAN_FONDO_ROAD_GPX_ASCENT_CLIMATE_PENDING

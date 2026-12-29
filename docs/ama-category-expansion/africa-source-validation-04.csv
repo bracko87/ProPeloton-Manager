@@ -1,0 +1,9 @@
+race_id,stage,distance_km,status,source,gpx_check
+NEW-056,1,170,PUBLISHED_ITINERARY_LOBITO_SUMBE_CONFIRMED,https://opais.ao/desporto/cidade-do-soyo-e-hoje-palco-da-setima-etapa-da-volta-a-angola/,PENDING
+NEW-056,2,100,PUBLISHED_ITINERARY_BAIA_FARTA_BENGUELA_CONFIRMED,https://opais.ao/desporto/cidade-do-soyo-e-hoje-palco-da-setima-etapa-da-volta-a-angola/,PENDING
+NEW-056,3,140,PUBLISHED_ITINERARY_DOMBE_GRANDE_BENGUELA_CONFIRMED,https://opais.ao/desporto/cidade-do-soyo-e-hoje-palco-da-setima-etapa-da-volta-a-angola/,PENDING
+NEW-046,1,112.7,ROUTE_EXISTS_DISTANCE_NOT_RECONFIRMED_PREMIUM_EXPORT_SURFACE_HOLD,https://www.bikemap.net/en/r/3774417/,PENDING
+NEW-057,1,145.2,NOT_RECONFIRMED,,PENDING
+NEW-066,1,90,NOT_RECONFIRMED,,PENDING
+NEW-066,2,70,ALTERNATIVE_71_71KM_667M_ASPHALT_USER_TRACE_NOT_ADOPTED,https://es.wikiloc.com/rutas-ciclismo/addis-ababa-outer-ring-road-ride-142074253,PENDING
+NEW-067,1,98,NOT_RECONFIRMED,,PENDING

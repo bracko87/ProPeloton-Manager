@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,source,status
+NEW-009,1,2001-01-06,Izamal,Izamal,160,https://activatesport.com.mx/deportes/la-ruta-de-los-dioses-reune-a-250-ciclistas-en-izamal/,PUBLISHED_2026_GRAN_FONDO_GPX_ASCENT_PENDING
+NEW-020,1,2001-02-01,Guatemala City,Panajachel,116,https://portal.segeplan.gob.gt/segeplan/wp-content/uploads/2025/05/0710_PDM_OT_PANAJACHEL.pdf#page=20,GOVERNMENT_ROAD_CORRIDOR_NOT_RACE_CYCLING_ACCESS_SAFETY_PENDING
+NEW-031,1,2001-03-01,Chitré,Chitré,93,https://fepaci.com.pa/eventos/tour-de-panama-2022/,2022_RACE_CIRCUIT_GPX_ASCENT_CLIMATE_PENDING
+NEW-039,1,2001-04-01,Santa Ana,Santa Ana via Metapán,94.1,https://touresa.com/wp-content/uploads/2025/02/Guia-Tecnica-TOUR-EL-SALVADOR-2025-OFICIAL-31032025.pdf#page=83,2025_TECH_GUIDE_GPX_ASCENT_CLIMATE_PENDING
+NEW-040,1,2001-04-04,Santa Rosa de Copán,Santa Rosa de Copán via La Entrada,90,https://www.medioq.com/HN/Santa-Rosa-de-Cop%C3%A1n/113182875145928/RETO-BIKE-CLUB-SRC,CLUB_RIDE_GPX_SURFACE_ASCENT_CLIMATE_PENDING

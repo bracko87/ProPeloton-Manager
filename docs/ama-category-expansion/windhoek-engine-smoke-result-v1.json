@@ -1,0 +1,29 @@
+{
+  "race_id": "NEW-045",
+  "fixture_commit": "bab117c6b039b1420649d78e154c59838c3194c3",
+  "evidence": "User supplied local CMD output",
+  "validationPassed": true,
+  "stageClassification": "hilly_road_stage",
+  "terrain": {
+    "flatShare": 0.396,
+    "rollingShare": 0.41,
+    "climbingShare": 0.048,
+    "descentShare": 0.146,
+    "totalAscentM": 749.858,
+    "ascentPer100Km": 749.858,
+    "longestClimbKm": 1.2,
+    "maximumImportantGradient": 0,
+    "summitFinish": false
+  },
+  "durationMs": 78.09860000000003,
+  "scope": "Synthetic smoke test only; no intermediate points; not full-field benchmark",
+  "warning": "MODULE_TYPELESS_PACKAGE_JSON nonfatal",
+  "remaining": [
+    "checkpoint scoring",
+    "maximumImportantGradient interpretation",
+    "full field simulation",
+    "travel feasibility",
+    "route surface and access"
+  ],
+  "production_status": "NOT_APPROVED"
+}

@@ -1,0 +1,19 @@
+{
+  "race_id": "NEW-045",
+  "source_inventory": "master-200-race-inventory.csv",
+  "month": "May",
+  "day": 1,
+  "year": null,
+  "category": "1.AMA",
+  "prize_usd": 28048,
+  "climate_mean_c": 18,
+  "climate_min_mean_c": 10.6,
+  "climate_max_mean_c": 25.5,
+  "climate_source": "https://www.climatestotravel.com/climate/namibia/windhoek",
+  "crosscheck": "https://worldweather.wmo.int/en/city.html?cityId=1830",
+  "monthly_climate": "PASS",
+  "start_time_recommendation": "late morning",
+  "transfer_check": "PENDING",
+  "engine_check": "PENDING",
+  "production_status": "NOT_APPROVED"
+}

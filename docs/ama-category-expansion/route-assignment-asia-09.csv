@@ -1,0 +1,6 @@
+race_id,stage,route,distance_km,source,status
+NEW-047,1,Vaziani Gombori Pass Telavi,65,https://georgia.travel/gombori-pass-the-magnificent-road-to-kakheti,PAVED_REFERENCE_MIN_DISTANCE_GPX_ASCENT_CLIMATE_PENDING
+NEW-007,2,Bokor paved ascent,,https://cycletravelclub.com/explore/cambodia/kampot/,HOLD_EXTENSION_DISTANCE_UNMEASURED
+NEW-007,3,Kampot NR3 NR41 corridor,,https://cycletravelclub.com/explore/cambodia/kampot/,HOLD_EXACT_ROUTE_AND_SAFETY_UNVERIFIED
+NEW-069,1,Terelj,,,HOLD_NO_NEW_PAVED_REFERENCE_VERIFIED
+NEW-091,3,Emeishan,,,HOLD_NO_DISTINCT_THIRD_ROUTE_VERIFIED

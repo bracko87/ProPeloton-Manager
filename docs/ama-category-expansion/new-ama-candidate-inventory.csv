@@ -1,0 +1,131 @@
+id,month,region,country_code,proposed_name,proposed_stages,proposed_prize_usd,status
+NEW-001,Jan,Africa,ZA,Cape Winelands Amateur Classic,1,23379,HOLD_ROUTE_CLIMATE
+NEW-002,Jan,Africa,ZA,Garden Route Amateur Classic,1,24758,HOLD_ROUTE_CLIMATE
+NEW-003,Jan,Africa,GH,Volta Amateur Classic,1,26137,HOLD_ROUTE_CLIMATE
+NEW-004,Jan,Africa,SN,Dakar Amateur Classic,1,27516,HOLD_ROUTE_CLIMATE
+NEW-005,Jan,Africa,KE,Naivasha Amateur Classic,1,28895,HOLD_ROUTE_CLIMATE
+NEW-006,Jan,Asia,IN,Goa Amateur Classic,1,22273,HOLD_ROUTE_CLIMATE
+NEW-007,Jan,Asia,KH,Kampot Amateur Tour,3,41061,HOLD_ROUTE_CLIMATE
+NEW-008,Jan,South America,AR,Mendoza Amateur Classic,1,25031,HOLD_ROUTE_CLIMATE
+NEW-009,Jan,North America,MX,Yucatán Amateur Classic,1,26410,HOLD_ROUTE_CLIMATE
+NEW-010,Jan,Europe,CY,Limassol Amateur Classic,1,27789,HOLD_ROUTE_CLIMATE
+NEW-011,Jan,Oceania,AU,Adelaide Hills Amateur Tour,2,47953,HOLD_ROUTE_CLIMATE
+NEW-012,Feb,Africa,RW,Kigali Amateur Classic,1,22546,HOLD_ROUTE_CLIMATE
+NEW-013,Feb,Africa,UG,Lake Victoria Amateur Classic,1,23925,HOLD_ROUTE_CLIMATE
+NEW-014,Feb,Africa,TZ,Arusha Amateur Tour,3,32121,HOLD_ROUTE_CLIMATE
+NEW-015,Feb,Asia,LK,Kandy Amateur Classic,1,26683,HOLD_ROUTE_CLIMATE
+NEW-016,Feb,Asia,TH,Chiang Rai Amateur Classic,1,28062,HOLD_ROUTE_CLIMATE
+NEW-017,Feb,Asia,MY,Langkawi Amateur Classic,1,29441,HOLD_ROUTE_CLIMATE
+NEW-018,Feb,Asia,VN,Mekong Delta Amateur Classic,1,22819,HOLD_ROUTE_CLIMATE
+NEW-019,Feb,South America,CL,Maipo Amateur Classic,1,24198,HOLD_ROUTE_CLIMATE
+NEW-020,Feb,North America,GT,Atitlán Amateur Classic,1,25577,HOLD_ROUTE_CLIMATE
+NEW-021,Feb,Europe,PT,Algarve Amateur Tour,3,44182,HOLD_ROUTE_CLIMATE
+NEW-022,Feb,Oceania,NZ,Hawke’s Bay Amateur Tour,2,45905,HOLD_ROUTE_CLIMATE
+NEW-023,Mar,Africa,TN,Cap Bon Amateur Classic,1,29714,HOLD_ROUTE_CLIMATE
+NEW-024,Mar,Africa,MA,Atlas Foothills Amateur Classic,1,23092,HOLD_ROUTE_CLIMATE
+NEW-025,Mar,Africa,DZ,Oran Amateur Classic,1,24471,HOLD_ROUTE_CLIMATE
+NEW-026,Mar,Asia,PH,Cebu Amateur Classic,1,25850,HOLD_ROUTE_CLIMATE
+NEW-027,Mar,Asia,TW,Sun Moon Lake Amateur Classic,1,27229,HOLD_ROUTE_CLIMATE
+NEW-028,Mar,South America,UY,Colonia Amateur Tour,3,35242,HOLD_ROUTE_CLIMATE
+NEW-029,Mar,South America,BR,Florianópolis Amateur Classic,1,29987,HOLD_ROUTE_CLIMATE
+NEW-030,Mar,South America,PY,Ypacaraí Amateur Classic,1,23365,HOLD_ROUTE_CLIMATE
+NEW-031,Mar,North America,PA,Azuero Amateur Classic,1,24744,HOLD_ROUTE_CLIMATE
+NEW-032,Mar,Europe,ES,Costa Blanca Amateur Classic,1,26123,HOLD_ROUTE_CLIMATE
+NEW-033,Mar,Oceania,AU,Great Ocean Road Amateur Tour,2,43857,HOLD_ROUTE_CLIMATE
+NEW-034,Apr,Africa,MG,Antsirabe Amateur Classic,1,28881,HOLD_ROUTE_CLIMATE
+NEW-035,Apr,Africa,MU,Black River Amateur Tour,3,47303,HOLD_ROUTE_CLIMATE
+NEW-036,Apr,Asia,TR,Aegean Amateur Classic,1,23638,HOLD_ROUTE_CLIMATE
+NEW-037,Apr,Asia,VN,Da Lat Amateur Classic,1,25017,HOLD_ROUTE_CLIMATE
+NEW-038,Apr,South America,BR,Serra Gaúcha Amateur Classic,1,26396,HOLD_ROUTE_CLIMATE
+NEW-039,Apr,North America,SV,Santa Ana Amateur Classic,1,27775,HOLD_ROUTE_CLIMATE
+NEW-040,Apr,North America,HN,Copán Amateur Classic,1,29154,HOLD_ROUTE_CLIMATE
+NEW-041,Apr,Europe,FR,Provence Amateur Classic,1,22532,HOLD_ROUTE_CLIMATE
+NEW-042,Apr,Europe,IT,Puglia Amateur Tour,3,38363,HOLD_ROUTE_CLIMATE
+NEW-043,Apr,Oceania,FJ,Coral Coast Amateur Classic,1,25290,HOLD_ROUTE_CLIMATE
+NEW-044,Apr,Oceania,NC,Nouméa Amateur Tour,2,41809,HOLD_ROUTE_CLIMATE
+NEW-045,May,Africa,NA,Windhoek Amateur Classic,1,28048,HOLD_ROUTE_CLIMATE
+NEW-046,May,Africa,MW,Zomba Amateur Classic,1,29427,HOLD_ROUTE_CLIMATE
+NEW-047,May,Asia,GE,Kakheti Amateur Classic,1,22805,HOLD_ROUTE_CLIMATE
+NEW-048,May,Asia,AM,Dilijan Amateur Classic,1,24184,HOLD_ROUTE_CLIMATE
+NEW-049,May,South America,CO,Boyacá Amateur Tour,3,29423,HOLD_ROUTE_CLIMATE
+NEW-050,May,South America,EC,Cuenca Amateur Classic,1,26942,HOLD_ROUTE_CLIMATE
+NEW-051,May,North America,NI,Granada Amateur Classic,1,28321,HOLD_ROUTE_CLIMATE
+NEW-052,May,North America,CR,Central Valley Amateur Classic,1,29700,HOLD_ROUTE_CLIMATE
+NEW-053,May,Europe,IT,Garda Amateur Classic,1,23078,HOLD_ROUTE_CLIMATE
+NEW-054,May,Europe,BE,Ardennes Amateur Classic,1,24457,HOLD_ROUTE_CLIMATE
+NEW-055,May,Oceania,PF,Tahiti Amateur Tour,2,39761,HOLD_ROUTE_CLIMATE
+NEW-056,Jun,Africa,AO,Benguela Amateur Tour,3,41484,HOLD_ROUTE_CLIMATE
+NEW-057,Jun,Africa,MZ,Maputo Bay Amateur Classic,1,28594,HOLD_ROUTE_CLIMATE
+NEW-058,Jun,Asia,KZ,Almaty Amateur Classic,1,29973,HOLD_ROUTE_CLIMATE
+NEW-059,Jun,Asia,JP,Nagano Amateur Classic,1,23351,HOLD_ROUTE_CLIMATE
+NEW-060,Jun,South America,PE,Cusco Amateur Classic,1,24730,HOLD_ROUTE_CLIMATE
+NEW-061,Jun,South America,BO,Cochabamba Amateur Classic,1,26109,HOLD_ROUTE_CLIMATE
+NEW-062,Jun,North America,PA,Chiriquí Amateur Classic,1,27488,HOLD_ROUTE_CLIMATE
+NEW-063,Jun,Europe,DE,Harz Amateur Tour,3,32544,HOLD_ROUTE_CLIMATE
+NEW-064,Jun,Oceania,FJ,Viti Levu Amateur Classic,1,22245,HOLD_ROUTE_CLIMATE
+NEW-065,Jun,Oceania,VU,Port Vila Amateur Classic,1,23624,HOLD_ROUTE_CLIMATE
+NEW-066,Jul,Africa,ET,Addis Ababa Amateur Tour,2,37713,HOLD_ROUTE_CLIMATE
+NEW-067,Jul,Africa,KE,Nakuru Amateur Classic,1,26382,HOLD_ROUTE_CLIMATE
+NEW-068,Jul,Asia,KG,Issyk-Kul Amateur Classic,1,27761,HOLD_ROUTE_CLIMATE
+NEW-069,Jul,Asia,MN,Terelj Amateur Classic,1,29140,HOLD_ROUTE_CLIMATE
+NEW-070,Jul,South America,CO,Sopó Amateur Tour,3,44605,HOLD_ROUTE_CLIMATE
+NEW-071,Jul,North America,CA,Ottawa Valley Amateur Classic,1,23897,HOLD_ROUTE_CLIMATE
+NEW-072,Jul,North America,US,Vermont Amateur Classic,1,25276,HOLD_ROUTE_CLIMATE
+NEW-073,Jul,Europe,DE,Holstein Lakes Amateur Classic,1,26655,HOLD_ROUTE_CLIMATE
+NEW-074,Jul,Europe,DK,Jutland Amateur Classic,1,28034,HOLD_ROUTE_CLIMATE
+NEW-075,Jul,Oceania,AU,Darwin Amateur Classic,1,29413,HOLD_ROUTE_CLIMATE
+NEW-076,Jul,Oceania,WS,Savai'i Amateur Classic,1,22791,HOLD_ROUTE_CLIMATE
+NEW-077,Aug,Africa,ZM,Lusaka Amateur Tour,3,35665,HOLD_ROUTE_CLIMATE
+NEW-078,Aug,Africa,RW,Lake Kivu Amateur Classic,1,25549,HOLD_ROUTE_CLIMATE
+NEW-079,Aug,Africa,LS,Maseru Amateur Classic,1,26928,HOLD_ROUTE_CLIMATE
+NEW-080,Aug,Asia,KR,Gangwon Amateur Classic,1,28307,HOLD_ROUTE_CLIMATE
+NEW-081,Aug,Asia,CN,Qinghai Amateur Classic,1,29686,HOLD_ROUTE_CLIMATE
+NEW-082,Aug,South America,EC,Manta Amateur Classic,1,23064,HOLD_ROUTE_CLIMATE
+NEW-083,Aug,South America,PE,Paracas Amateur Classic,1,24443,HOLD_ROUTE_CLIMATE
+NEW-084,Aug,North America,CA,Nova Scotia Amateur Tour,3,47726,HOLD_ROUTE_CLIMATE
+NEW-085,Aug,North America,US,Silver City Amateur Classic,1,27201,HOLD_ROUTE_CLIMATE
+NEW-086,Aug,Europe,NO,Telemark Amateur Classic,1,28580,HOLD_ROUTE_CLIMATE
+NEW-087,Aug,Oceania,AU,Townsville Amateur Classic,1,29959,HOLD_ROUTE_CLIMATE
+NEW-088,Sep,Africa,SZ,Eswatini Highlands Amateur Tour,2,33617,HOLD_ROUTE_CLIMATE
+NEW-089,Sep,Africa,GA,Libreville Amateur Classic,1,24716,HOLD_ROUTE_CLIMATE
+NEW-090,Sep,Asia,CN,Huangshan Amateur Classic,1,26095,HOLD_ROUTE_CLIMATE
+NEW-091,Sep,Asia,CN,Emeishan Amateur Tour,3,38786,HOLD_ROUTE_CLIMATE
+NEW-092,Sep,South America,BR,Cunha Amateur Classic,1,28853,HOLD_ROUTE_CLIMATE
+NEW-093,Sep,South America,AR,San Luis Amateur Classic,1,22231,HOLD_ROUTE_CLIMATE
+NEW-094,Sep,North America,US,Green Mountains Amateur Classic,1,23610,HOLD_ROUTE_CLIMATE
+NEW-095,Sep,Europe,SE,Lake Vänern Amateur Classic,1,24989,HOLD_ROUTE_CLIMATE
+NEW-096,Sep,Europe,RS,Fruška Gora Amateur Classic,1,26368,HOLD_ROUTE_CLIMATE
+NEW-097,Sep,Oceania,AU,Sunshine Coast Amateur Classic,1,27747,HOLD_ROUTE_CLIMATE
+NEW-098,Sep,Oceania,CK,Rarotonga Amateur Tour,3,29846,HOLD_ROUTE_CLIMATE
+NEW-099,Oct,Africa,CM,Kribi Amateur Tour,2,31569,HOLD_ROUTE_CLIMATE
+NEW-100,Oct,Africa,CI,Grand-Bassam Amateur Classic,1,23883,HOLD_ROUTE_CLIMATE
+NEW-101,Oct,Asia,TR,Cappadocia Amateur Classic,1,25262,HOLD_ROUTE_CLIMATE
+NEW-102,Oct,Asia,JO,Madaba Amateur Classic,1,26641,HOLD_ROUTE_CLIMATE
+NEW-103,Oct,South America,UY,Punta del Este Amateur Classic,1,28020,HOLD_ROUTE_CLIMATE
+NEW-104,Oct,North America,MX,Oaxaca Amateur Classic,1,29399,HOLD_ROUTE_CLIMATE
+NEW-105,Oct,North America,PR,Rincón Amateur Tour,3,41907,HOLD_ROUTE_CLIMATE
+NEW-106,Oct,Europe,SI,Soča Amateur Classic,1,24156,HOLD_ROUTE_CLIMATE
+NEW-107,Oct,Europe,HR,Istria Amateur Classic,1,25535,HOLD_ROUTE_CLIMATE
+NEW-108,Oct,Oceania,AU,Perth Amateur Classic,1,26914,HOLD_ROUTE_CLIMATE
+NEW-109,Oct,Oceania,NZ,Canterbury Amateur Classic,1,28293,HOLD_ROUTE_CLIMATE
+NEW-110,Nov,Africa,BJ,Abomey Amateur Tour,2,29521,HOLD_ROUTE_CLIMATE
+NEW-111,Nov,Africa,EG,Luxor Amateur Classic,1,23050,HOLD_ROUTE_CLIMATE
+NEW-112,Nov,Asia,OM,Al Batinah Amateur Tour,3,32967,HOLD_ROUTE_CLIMATE
+NEW-113,Nov,Asia,AE,Al Ain Amateur Classic,1,25808,HOLD_ROUTE_CLIMATE
+NEW-114,Nov,South America,CL,Lake District Amateur Classic,1,27187,HOLD_ROUTE_CLIMATE
+NEW-115,Nov,South America,PY,Asunción Amateur Classic,1,28566,HOLD_ROUTE_CLIMATE
+NEW-116,Nov,North America,DO,Jarabacoa Amateur Classic,1,29945,HOLD_ROUTE_CLIMATE
+NEW-117,Nov,North America,BB,Bridgetown Amateur Classic,1,23323,HOLD_ROUTE_CLIMATE
+NEW-118,Nov,Europe,PT,Alentejo Amateur Classic,1,24702,HOLD_ROUTE_CLIMATE
+NEW-119,Nov,Europe,GR,Peloponnese Amateur Tour,3,45028,HOLD_ROUTE_CLIMATE
+NEW-120,Nov,Oceania,AU,Geelong Amateur Classic,1,27460,HOLD_ROUTE_CLIMATE
+NEW-121,Dec,Africa,ZA,Cape Peninsula Amateur Tour,2,48474,HOLD_ROUTE_CLIMATE
+NEW-122,Dec,Africa,SN,Saint-Louis Amateur Classic,1,22217,HOLD_ROUTE_CLIMATE
+NEW-123,Dec,Asia,TH,Chiang Mai Amateur Classic,1,23596,HOLD_ROUTE_CLIMATE
+NEW-124,Dec,Asia,ID,Bali Amateur Classic,1,24975,HOLD_ROUTE_CLIMATE
+NEW-125,Dec,South America,UY,Maldonado Amateur Classic,1,26354,HOLD_ROUTE_CLIMATE
+NEW-126,Dec,South America,BR,Santos Amateur Tour,3,36088,HOLD_ROUTE_CLIMATE
+NEW-127,Dec,North America,BZ,Belize Coastal Amateur Classic,1,29112,HOLD_ROUTE_CLIMATE
+NEW-128,Dec,Europe,CY,Paphos Amateur Classic,1,22490,HOLD_ROUTE_CLIMATE
+NEW-129,Dec,Oceania,AU,Brisbane Amateur Classic,1,23869,HOLD_ROUTE_CLIMATE
+NEW-130,Dec,Oceania,FJ,Lautoka Amateur Classic,1,25248,HOLD_ROUTE_CLIMATE

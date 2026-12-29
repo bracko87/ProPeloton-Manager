@@ -1,0 +1,4 @@
+race_id,date,distance_km,ascent_m,source,status,notes
+NEW-108,2000-10-01,81.6,1158,https://roadnationals.org.au/the-event/gran-fondo-national-championships,GPX_CHECKPOINTS_PENDING,2027 six laps 13.6 km; ascent calculated 6 x 193 m
+NEW-129,2000-12-01,110,1240,https://ucigranfondoworldseries.com/en/tour-de-brisbane/,GPX_CHECKPOINTS_PENDING,2027 course; Mount Coot-tha 2 km at 9 percent; summit inferred km 43 from 67 km remaining
+NEW-109,2000-10-04,100,513,https://www.waikariclassic.co.nz/Race-Day-Info,GPX_DISTANCE_CLIMATE_CHECKPOINTS_PENDING,Waikari sealed rural circuit; nominal 3 x 33 km versus approx 100 km; adapt handicap to standard mass start; October climate pending

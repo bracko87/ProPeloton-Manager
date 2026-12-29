@@ -1,0 +1,28 @@
+{
+  "race_id": "NEW-045",
+  "road_event_source": "https://hollardheartscyclingfestival.com/index.php/routes/",
+  "corridor_source": "https://www.namibian.com.na/hollard-grand-prix-jackpot-up-for-grabs/",
+  "road_event_status": "CORROBORATED",
+  "full_surface_access": "PENDING",
+  "checkpoint_suitability": "PENDING",
+  "climate_source": "https://www.climatestotravel.com/climate/namibia/windhoek",
+  "normal_period": "1991-2020",
+  "monthly_mean_c": [
+    24.7,
+    24,
+    22.9,
+    20.6,
+    18,
+    15.4,
+    15,
+    17.6,
+    21.6,
+    23.8,
+    24.3,
+    25.1
+  ],
+  "monthly_mean_threshold_c": 10,
+  "climate_screen": "PASS_ALL_MONTHS_CITY_MEAN",
+  "race_hour_temperature": "PENDING",
+  "production_status": "NOT_APPROVED"
+}

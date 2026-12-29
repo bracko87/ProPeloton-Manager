@@ -1,0 +1,37 @@
+name: AMA category regression
+
+on:
+  push:
+    branches:
+      - feature/ama-category-200-race-expansion
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/lib/raceCategoryLabel.ts'
+      - 'src/lib/raceCategoryLabel.test.ts'
+      - 'src/lib/raceClubApplicationPolicy.ts'
+      - 'src/lib/raceClubApplicationPolicy.test.ts'
+      - 'src/pages/dashboard/CalendarPage.tsx'
+      - 'src/pages/dashboard/RaceDetailPage.tsx'
+      - 'supabase/migrations/202612272*.sql'
+      - '.github/workflows/ama-category-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - name: Run AMA and race application eligibility tests
+        run: npx --yes vitest@3.2.4 run src/lib/raceClubApplicationPolicy.test.ts src/lib/raceCategoryLabel.test.ts --reporter=dot
+      - name: Run production build and i18n checks
+        run: npm run build

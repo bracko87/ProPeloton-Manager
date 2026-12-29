@@ -1,0 +1,33 @@
+race_id,stage,race_name,distance_km,status,reference
+NEW-006,1,Goa Amateur Classic,100,BREVET_ROUTE_GPX_ASCENT_PENDING,route-assignment-asia-02.csv
+NEW-007,1,Kampot Amateur Tour,96.56,DERIVED_SIX_LAPS_ACCESS_GPX_PENDING,route-assignment-asia-02.csv
+NEW-007,2,Kampot Amateur Tour,,RESEARCH_PENDING,
+NEW-007,3,Kampot Amateur Tour,,RESEARCH_PENDING,
+NEW-015,1,Kandy Amateur Classic,105,OFFICIAL_RACE_REFERENCE_GPX_PENDING,route-assignment-asia-02.csv
+NEW-016,1,Chiang Rai Amateur Classic,130,RACE_DISTANCE_ENDPOINTS_GPX_PENDING,route-assignment-asia-02.csv
+NEW-017,1,Langkawi Amateur Classic,96.7,GPX_ASCENT_PENDING,route-assignment-asia-01.csv
+NEW-018,1,Mekong Delta Amateur Classic,,RESEARCH_PENDING,route-assignment-asia-03.csv
+NEW-026,1,Cebu Amateur Classic,,RESEARCH_PENDING,route-assignment-asia-03.csv
+NEW-027,1,Sun Moon Lake Amateur Classic,103,GPX_DISTANCE_DISCREPANCY_AND_WEEKLY_WEATHER_PENDING,route-assignment-asia-01.csv
+NEW-036,1,Aegean Amateur Classic,128,OFFICIAL_STAGE_DISTANCE_GPX_ASCENT_PENDING,route-assignment-asia-03.csv
+NEW-037,1,Da Lat Amateur Classic,140,ROAD_RACE_KHANH_LE_GIANG_LY_PASSES_GPX_ASCENT_PENDING,route-assignment-asia-03.csv
+NEW-047,1,Kakheti Amateur Classic,,RESEARCH_PENDING,route-assignment-asia-03.csv
+NEW-048,1,Dilijan Amateur Classic,162,ORGANIZER_PLANNED_TOTALS_CONFLICT_FINAL_EDITION_GPX_PENDING,route-assignment-asia-04.csv
+NEW-058,1,Almaty Amateur Classic,118.6,ROAD_RACE_GPX_ASCENT_PENDING,route-assignment-asia-04.csv
+NEW-059,1,Nagano Amateur Classic,104.2,TOURISM_ROUTE_ENDPOINT_SURFACE_GPX_PENDING,route-assignment-asia-04.csv
+NEW-068,1,Issyk-Kul Amateur Classic,100,ROAD_RACE_DISTANCE_ONLY_GPX_PENDING,route-assignment-asia-04.csv
+NEW-069,1,Terelj Amateur Classic,,REJECTED_UNPAVED_REFERENCE_RESEARCH_PENDING,route-assignment-asia-04.csv
+NEW-080,1,Gangwon Amateur Classic,,RESEARCH_PENDING,route-assignment-asia-05.csv
+NEW-081,1,Qinghai Amateur Classic,120.6,ROADBOOK_CIRCUIT_SECONDARY_ASCENT_GPX_KOM_CATEGORY_CLIMATE_PENDING,route-assignment-china-01.csv
+NEW-090,1,Huangshan Amateur Classic,120,DISTANCE_119_VS_120_AND_GPX_PENDING,route-assignment-china-01.csv
+NEW-091,1,Emeishan Amateur Tour,100,GPX_CHECKPOINTS_PENDING,route-assignment-china-01.csv
+NEW-091,2,Emeishan Amateur Tour,55,SHORT_STAGE_CANDIDATE_SHARED_ROADS_GPX_AND_MIN_DISTANCE_PENDING,route-assignment-china-01.csv
+NEW-091,3,Emeishan Amateur Tour,,ROUTE_RESEARCH_PENDING,route-assignment-china-01.csv
+NEW-101,1,Cappadocia Amateur Classic,167.3,DISTANCE_CONFLICT_156_VS_167_3_GPX_PENDING,route-assignment-asia-05.csv
+NEW-102,1,Madaba Amateur Classic,,RESEARCH_PENDING,route-assignment-asia-05.csv
+NEW-112,1,Al Batinah Amateur Tour,146.8,OFFICIAL_ROADBOOK_GPX_ASCENT_PENDING,route-assignment-asia-05.csv
+NEW-112,2,Al Batinah Amateur Tour,,RESEARCH_PENDING,route-assignment-asia-05.csv
+NEW-112,3,Al Batinah Amateur Tour,,RESEARCH_PENDING,route-assignment-asia-05.csv
+NEW-113,1,Al Ain Amateur Classic,161,OFFICIAL_GPX_AVAILABLE_NOT_DOWNLOADED,route-assignment-asia-05.csv
+NEW-123,1,Chiang Mai Amateur Classic,164.4,HISTORICAL_RACE_DISTANCE_GPX_ASCENT_PENDING,https://cyclingflash.com/race/tour-of-thailand-2007/result
+NEW-124,1,Bali Amateur Classic,137.4,SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING,route-assignment-gfny.csv

@@ -1,0 +1,5 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,gps_reference,status
+NEW-006,1,2001-01-06,Trinity Beach,Trinity Beach,100,,https://www.townscript.com/e/tri-goa-brevet-populaire-100km,https://ridewithgps.com/routes/44179600,BREVET_ROUTE_GPX_ASCENT_PENDING
+NEW-007,1,2001-01-09,Bokor circuit,Bokor circuit,96.56,1500,https://www.plotaroute.com/route/1291276,,DERIVED_SIX_LAPS_ACCESS_GPX_PENDING
+NEW-015,1,2001-02-01,Colombo,Kandy Gannoruwa,105,,https://www.defence.lk/Article/view_article/28937,,OFFICIAL_RACE_REFERENCE_GPX_PENDING
+NEW-016,1,2001-02-02,Chiang Rai,,130,,https://bicyclethailand.com/the-singha-tour-of-chiang-rai-2014/,,RACE_DISTANCE_ENDPOINTS_GPX_PENDING

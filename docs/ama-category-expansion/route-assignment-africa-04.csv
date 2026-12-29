@@ -1,0 +1,11 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status
+NEW-056,1,2001-06-01,Cubal,Benguela,170,,https://www.verangola.net/va/en/102023/Sports/37576/Cycling-D%C3%A1rio-Ant%C3%B3nio-wins-2nd-edition-of-the-Volta-a-Angola.htm,DISTANCE_CONFIRMED_GPX_PENDING
+NEW-056,2,2001-06-02,Baia Farta,Benguela,,,https://benguela.gov.ao/web/noticias/atleta-do-inter-clube-vence-a-quarta-etapa-da-volta-a-angola-em-bicicleta-%22pepino-2025,CORRIDOR_VIA_LOBITO_DISTANCE_TRANSFER_PENDING
+NEW-056,3,2001-06-03,,,,,,RESEARCH_PENDING
+NEW-057,1,2001-06-06,Maputo,Maputo,145.2,,https://www.cyclingranking.com/races/2011/african-games-road-race,DISTANCE_CONFIRMED_GPX_PENDING
+NEW-066,1,2000-07-01,,,,,,RESEARCH_PENDING_ROAD_ONLY
+NEW-066,2,2000-07-02,,,,,,RESEARCH_PENDING_ROAD_ONLY
+NEW-077,1,2000-08-01,Lusaka,,150,,https://www.caz.africa/index.php/events/road-national-championships-2025?occurrenceID=36,DISTANCE_ONLY_ENDPOINTS_GPX_PENDING
+NEW-077,2,2000-08-02,,,,,,RESEARCH_PENDING
+NEW-077,3,2000-08-03,,,,,,RESEARCH_PENDING
+NEW-079,1,2001-01-11,Maseru,Mohale,86,,https://lestimes.com/?p=3645,DISTANCE_CONFIRMED_ALTITUDE_CLIMATE_GPX_PENDING

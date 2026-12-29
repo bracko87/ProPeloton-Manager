@@ -1,0 +1,62 @@
+{
+  "source": "User supplied local CMD output",
+  "migration": "20261007164500_botswana_cuba_hidden_tours_v1.sql",
+  "passed": 8,
+  "failed": 0,
+  "total_distance_km": 1089.4,
+  "total_points": 56,
+  "results": [
+    {
+      "stage": "Gaborone to Lobatse",
+      "distance_km": 147.2,
+      "min_segment_km": 23.6,
+      "identical": true
+    },
+    {
+      "stage": "Lobatse to Kanye Highlands",
+      "distance_km": 143.8,
+      "min_segment_km": 23.1,
+      "identical": true
+    },
+    {
+      "stage": "Kanye to Gaborone",
+      "distance_km": 96.7,
+      "min_segment_km": 15.5,
+      "identical": true
+    },
+    {
+      "stage": "Havana to Matanzas",
+      "distance_km": 109.6,
+      "min_segment_km": 17.6,
+      "identical": true
+    },
+    {
+      "stage": "Matanzas to Varadero and Return",
+      "distance_km": 151.8,
+      "min_segment_km": 24.3,
+      "identical": true
+    },
+    {
+      "stage": "Matanzas to Santa Clara",
+      "distance_km": 174.2,
+      "min_segment_km": 27.9,
+      "identical": true
+    },
+    {
+      "stage": "Escambray Highlands",
+      "distance_km": 146.7,
+      "min_segment_km": 23.5,
+      "identical": true
+    },
+    {
+      "stage": "Trinidad Coastal Finale",
+      "distance_km": 119.4,
+      "min_segment_km": 19.1,
+      "identical": true
+    }
+  ],
+  "controlled_riders": true,
+  "historical_replay_verified": false,
+  "live_database_verified": false,
+  "production_status": "NOT_APPROVED"
+}

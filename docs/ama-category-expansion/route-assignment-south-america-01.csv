@@ -1,0 +1,8 @@
+race_id,stage,date,distance_km,ascent_m,sprint_km,kom_km,source,status
+NEW-092,1,2000-09-01,110,2400,,,https://cunha.letapeseries.com/blog/events/l-etape-brasil-by-tour-de-france-kicks-off-the-2025-season-in-cunha,2025_REVISED_COURSE_GPX_CHECKPOINTS_PENDING
+NEW-070,1,2000-07-01,137,,16.7;47.8;107,31.5 Cat3;59.5 Cat4;126.9 Cat3,https://www.clasificacionesdelciclismocolombiano.com/sites/default/files/documents/clasificacion_novena_etapa_vuelta_a_colombia_2025_0.pdf,EXISTING_RESEARCH_GPX_ALTITUDE_PENDING
+NEW-070,2,2000-07-02,,,,,,ROUTE_RESEARCH_PENDING
+NEW-070,3,2000-07-03,,,,,,ROUTE_RESEARCH_PENDING
+NEW-028,1,2001-03-01,125,900,,,https://www.gfny.com/,UNVERIFIED_EXISTING_COLONIA_LEAD_HOLD
+NEW-028,2,2001-03-02,,,,,,ROUTE_RESEARCH_PENDING
+NEW-028,3,2001-03-03,,,,,,ROUTE_RESEARCH_PENDING

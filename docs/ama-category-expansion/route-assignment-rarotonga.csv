@@ -1,0 +1,4 @@
+race_id,stage,date,start,finish,laps,direction,distance_km,ascent_m,source,status
+NEW-098,1,2000-09-04,Avarua,Avarua,2,clockwise,62.4,,https://www.rarotri.com/triathlon-festival,DERIVED_GAME_STAGE_GPX_MIN_DISTANCE_PENDING
+NEW-098,2,2000-09-05,Avarua,Avarua,3,anticlockwise,93.6,,https://www.cookislandsnews.com/internal/sport/triathlon/defending-champions-face-tough-battle-at-32nd-rarotonga-triathlon/,DERIVED_GAME_STAGE_GPX_DISTANCE_PENDING
+NEW-098,3,2000-09-06,Avarua,Avarua,3,clockwise,93.6,,https://www.rarotri.com/triathlon-festival,DERIVED_GAME_STAGE_GPX_CHECKPOINTS_PENDING

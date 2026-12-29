@@ -1,0 +1,72 @@
+{
+  "batch": 124,
+  "mauritius": {
+    "id": "NEW-035",
+    "stages": [
+      {
+        "stage": 1,
+        "km": 108.8
+      },
+      {
+        "stage": 2,
+        "km": 125.1,
+        "documented_kom": [
+          [
+            "Le Morne",
+            "3"
+          ],
+          [
+            "Fantaisie",
+            "2"
+          ],
+          [
+            "Plaine Champagne",
+            "1"
+          ],
+          [
+            "Bassin Blanc",
+            "1"
+          ]
+        ]
+      },
+      {
+        "stage": 3,
+        "km": 120.3
+      }
+    ],
+    "sources": [
+      "https://www.topchrono.run/wp-content/uploads/2026/05/TDM2026-Le-Magazine.pdf",
+      "https://gisnews.govmu.org/GalleryFile/GetCommuniqueDocument?communiquesFileName=TOUR+DE+MAURICE+2026.pdf&newsId=1017",
+      "https://www.domestiquecycling.com/en/cycling-races/tour-de-maurice/2026/stages/",
+      "https://5plus.mu/le-tour-de-maurice-2026-a-lassaut-du-mythique-maillot-jaune-20260601-1429",
+      "https://www.topchrono.run/wp-content/uploads/2026/06/Tour_de_Maurice_2026_Stage3_v2.pdf"
+    ],
+    "matching_gpx": "NOT_FOUND",
+    "alternatives": {
+      "source": "https://morisriderun.com/en/journee/road-race/",
+      "routes": [
+        {
+          "km": 77.6,
+          "ascent": 725,
+          "status": "provisional"
+        },
+        {
+          "km": 89,
+          "ascent": 1200,
+          "status": "final"
+        }
+      ],
+      "download": "NOT_EXECUTED",
+      "replacement": "NOT_PROPOSED_AS_EXACT_MATCH"
+    }
+  },
+  "naivasha": {
+    "id": "NEW-005",
+    "km": 100,
+    "ascent": 1050,
+    "source": "https://www.sotheycan.org/get-involved/as-an-individual/kokoto-cycling-tour-in-africa/",
+    "surface": "UNVERIFIED_FULL_ROUTE",
+    "gpx": "NOT_FOUND"
+  },
+  "production_status": "NOT_APPROVED"
+}

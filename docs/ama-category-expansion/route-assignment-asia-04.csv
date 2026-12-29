@@ -1,0 +1,6 @@
+race_id,stage,date,start,finish,distance_km,ascent_m,source,status
+NEW-048,1,2000-08-09,Martuni,Lake Parz,162,1700,https://www.rcssportsandevents.it/en/the-tour-of-armenia-makes-its-debut-on-the-uci-calendar/,ORGANIZER_PLANNED_TOTALS_CONFLICT_FINAL_EDITION_GPX_PENDING
+NEW-058,1,2001-06-01,Almaty Arena,Almaty Arena,118.6,,https://astanatimes.com/2019/08/seventh-tour-of-almaty-professional-bike-race-will-take-place-aug-30-31/,ROAD_RACE_GPX_ASCENT_PENDING
+NEW-059,1,2001-06-04,Matsukawa Village,,104.2,846,https://www.japan.travel/en/sports/cycling/courses/japan-alps-cycling-road/,TOURISM_ROUTE_ENDPOINT_SURFACE_GPX_PENDING
+NEW-068,1,2000-07-01,Balykchy,,100,,https://en.kabar.kg/news/kyrgyzstan-hosts-issyk-kul-grand-prix-2026-international-cycling-race/,ROAD_RACE_DISTANCE_ONLY_GPX_PENDING
+NEW-069,1,2000-07-04,,,,,https://mongoliabiking.com/tour/cycling-in-terelj-np,REJECTED_UNPAVED_REFERENCE_RESEARCH_PENDING

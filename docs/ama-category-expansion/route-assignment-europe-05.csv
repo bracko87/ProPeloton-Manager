@@ -1,0 +1,4 @@
+race_id,stage,month_day,route,distance_km,published_ascent_m,source,status
+NEW-107,1,10-04,Umag loop,104.9,1547,https://protime.si/wp-content/uploads/2025/11/IGF-2026-raspis-en-2.pdf#page=2,2026_PAVED_ROUTE_GPX_REFERENCE_45190413_CLIMATE_PENDING
+NEW-118,1,11-01,Vila Viçosa Serra d’Ossa,111,,https://www.record.pt/comunicados-de-imprensa/detalhe/evento-granfondo-serra-dossa-bate-recorde-de-participantes,2024_MEDIOFONDO_GPX_ENDPOINT_ASCENT_CLIMATE_PENDING
+NEW-128,1,12-01,Paphos region,103,,https://ucigranfondoworldseries.com/en/cyprus-granfondo-offers-a-unique-cycling-and-tourism-experience-this-weekend/,2025_STAGE2_FULL_DISTANCE_TIMED_87KM_GPX_ASCENT_CLIMATE_PENDING

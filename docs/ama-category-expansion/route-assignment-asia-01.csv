@@ -1,0 +1,3 @@
+race_id,date,distance_km,ascent_m,sprint_km,kom_km,source,status
+NEW-017,2001-02-03,96.7,,32.1;58;67,83.3 Cat4,https://d3g42de5vbfx19.cloudfront.net/races/roadbooks/2025_Tour_de_Langkawi.pdf#page=9,GPX_ASCENT_PENDING
+NEW-027,2001-03-04,103,1500,,51 Cat2;75.5 Cat2,https://letapesunmoonlake.com/104k-route,GPX_DISTANCE_DISCREPANCY_AND_WEEKLY_WEATHER_PENDING
