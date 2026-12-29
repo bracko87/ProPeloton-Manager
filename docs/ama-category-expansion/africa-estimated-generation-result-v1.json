@@ -1,0 +1,16 @@
+{
+  "batch": 127,
+  "generator_commit": "16340a84e3c60cd2c7ffeb7fc6bd367053e2c2be",
+  "evidence": "User supplied local CMD execution output",
+  "stages": 38,
+  "points": 42485,
+  "kom_candidates": 94,
+  "deterministic": true,
+  "limitations": [
+    "Synthetic triangular hills",
+    "All flat finishes",
+    "Race engine regression pending",
+    "Four downloaded GPX exports not recovered"
+  ],
+  "production_status": "NOT_APPROVED"
+}
