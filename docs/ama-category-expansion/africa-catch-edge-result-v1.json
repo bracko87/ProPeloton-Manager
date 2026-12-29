@@ -1,0 +1,10 @@
+{
+  "batch": "132G.4",
+  "passed": 3,
+  "failed": 0,
+  "scope": "isolated catch commit helper with synthetic precomputed live membership",
+  "fullEngineSimultaneousCoverage": false,
+  "combinedRegressionPassed": 61,
+  "status": "LOCAL_TEST_SCOPE_COMPLETE",
+  "production_status": "NOT_APPROVED"
+}
