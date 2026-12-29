@@ -252,6 +252,10 @@
     "finalClassification": "Попасть в итоговую классификацию"
   },
   "development": {
+    "weeklySkillProgress": "Недельный прогресс навыков",
+    "weeklySkillProgressHint": "Получено за эту неделю.",
+    "readyForConversion": "Очки навыков для преобразования",
+    "conversionSchedule": "Ср · 01:00 игрового времени",
     "pendingProgress": "Ожидающий прогресс навыков",
     "pendingProgressHint": "Заработанный прогресс будет учтён при следующем недельном расчёте в игре. Это ещё не постоянное повышение характеристик.",
     "title": "Rider Development Lab",

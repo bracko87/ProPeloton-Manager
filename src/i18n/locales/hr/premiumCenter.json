@@ -252,6 +252,10 @@
     "finalClassification": "Pojaviti se u konačnom poretku"
   },
   "development": {
+    "weeklySkillProgress": "Tjedni napredak vještina",
+    "weeklySkillProgressHint": "Ostvareno ovaj tjedan.",
+    "readyForConversion": "Bodovi vještina spremni za pretvorbu",
+    "conversionSchedule": "Sri · 01:00 vrijeme igre",
     "pendingProgress": "Razvojni bodovi na čekanju",
     "pendingProgressHint": "Stvarno ostvareni razvojni bodovi čekaju sljedeći tjedni obračun u igri. To još nije trajno povećanje vještina.",
     "title": "Rider Development Lab",

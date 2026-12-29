@@ -87,11 +87,11 @@ function StatCard({
 }): JSX.Element {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500">
+      <div className="min-h-8 text-[11px] leading-4 font-medium uppercase tracking-[0.12em] text-slate-500">
         {label}
       </div>
       <div className="mt-2 text-2xl font-semibold text-slate-950">{value}</div>
-      {helper ? <div className="mt-1 text-xs text-slate-500">{helper}</div> : null}
+      {helper ? <div className="mt-1 text-xs text-slate-500 line-clamp-2">{helper}</div> : null}
     </div>
   )
 }
@@ -185,7 +185,7 @@ export default function PremiumRiderDevelopmentPanel({
             const pendingValues = pendingByRider.get(row.rider_id)
             return {
               ...row,
-              pending_progress: pendingError ? undefined : Number(pendingValues?.pending_progress ?? 0),
+              pending_progress: pendingError || pendingValues?.pending_progress == null ? undefined : Number(pendingValues.pending_progress),
               ready_attribute_points: pendingError ? undefined : Number(pendingValues?.ready_attribute_points ?? 0),
               closest_skill: closest.get(row.rider_id),
               skill_progress: allProgress.get(row.rider_id),
@@ -278,9 +278,9 @@ export default function PremiumRiderDevelopmentPanel({
   const metrics = useMemo(() => {
     const overall = rows.map(row => Number(row.overall ?? 0)).filter(value => value > 0)
     const potential = rows.map(row => Number(row.potential ?? 0)).filter(value => value > 0)
-    const fatigue = rows.map(row => Number(row.fatigue ?? 0))
+    const readyPoints = rows.every(row => row.ready_attribute_points != null) ? rows.reduce((sum, row) => sum + Number(row.ready_attribute_points), 0) : null
     const totalDevelopment = rows.reduce((sum, row) => sum + Number(row.development_8w || 0), 0)
-    const pendingProgress = rows.reduce((sum, row) => sum + Number(row.pending_progress || 0), 0)
+    const pendingProgress = rows.every(row => row.pending_progress != null) ? rows.reduce((sum, row) => sum + Number(row.pending_progress), 0) : null
     const improving = rows.filter(row => Number(row.development_8w || 0) > 0).length
     const coverage = rows.length
       ? Math.round((rows.filter(row => Number(row.weeks_recorded || 0) > 0).length / rows.length) * 100)
@@ -289,7 +289,7 @@ export default function PremiumRiderDevelopmentPanel({
     return {
       averageOverall: average(overall),
       averagePotential: average(potential),
-      averageFatigue: average(fatigue),
+      readyPoints,
       totalDevelopment,
       pendingProgress,
       improving,
@@ -369,7 +369,7 @@ export default function PremiumRiderDevelopmentPanel({
                 Premium
               </span>
             </div>
-            <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600">
+            <p className="mt-1 max-w-4xl text-sm leading-6 text-slate-600 line-clamp-2">
               {t('development.description')}
             </p>
           </div>
@@ -396,9 +396,9 @@ export default function PremiumRiderDevelopmentPanel({
             <StatCard label={t('development.avgPotential')} value={formatNumber(metrics.averagePotential)} />
             <StatCard label={t('development.totalEightWeek')} value={formatDelta(metrics.totalDevelopment)} />
             <StatCard label={t('development.improvingRiders')} value={period ? rows.filter(row => (weeklyDelta(row.rider_id) ?? 0) > 0).length : '—'} helper={t('development.ofRiders', { count: rows.length })} />
-            <StatCard label={t('development.avgFatigue')} value={formatNumber(metrics.averageFatigue, 0)} />
             <StatCard label={t('development.coverage')} value={`${metrics.coverage}%`} />
-            <StatCard label={t('development.pendingProgress')} value={metrics.pendingProgress.toLocaleString(undefined, { maximumFractionDigits: 2 })} helper={t('development.pendingProgressHint')} />
+            <StatCard label={t('development.weeklySkillProgress', { defaultValue: 'Weekly Skill Progress' })} value={metrics.pendingProgress === null ? '—' : formatNumber(metrics.pendingProgress, 2)} helper={t('development.weeklySkillProgressHint', { defaultValue: 'Earned this week.' })} />
+            <StatCard label={t('development.readyForConversion', { defaultValue: 'Skill Points Ready for Conversion' })} value={metrics.readyPoints === null ? '—' : formatNumber(metrics.readyPoints, 0)} helper={t('development.conversionSchedule', { defaultValue: 'Wed · 01:00 game time' })} />
           </div>
 
           <div className="grid gap-3 md:grid-cols-2">
