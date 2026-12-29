@@ -38,7 +38,7 @@ type RiderDevelopment = {
   ui_label?: string | null
 }
 
-type WeeklyReport = { rider_id: string; rider_age: number | null; period_start: string | null; period_end: string | null; net_change: number | null }
+type WeeklyReport = { full_name: string; rider_id: string; rider_age: number | null; period_start: string | null; period_end: string | null; net_change: number | null }
 
 type WorkspacePayload = {
   rider_development?: RiderDevelopment[]
@@ -407,7 +407,7 @@ export default function PremiumRiderDevelopmentPanel({
                 .sort((a, b) => direction * (Number(weeklyDelta(b.rider_id)) - Number(weeklyDelta(a.rider_id))))
               return <section key={direction} className="rounded-xl border border-slate-200 bg-white p-4">
                 <div className={direction > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700'}>{direction > 0 ? '↑' : '↓'} {t(direction > 0 ? 'development.improvingRiders' : 'riderProfile:trainingProgress.decliningRiders')} · {period ? matching.length : '—'}</div>
-                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 text-sm last:border-0"><div className="min-w-0"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="flex items-center gap-2 font-semibold hover:underline">{getFlagUrl(rider.country_code) && <img src={getFlagUrl(rider.country_code)!} alt={rider.country_code ?? ''} className="h-3.5 w-5 rounded-sm object-cover" />}{rider.display_name}</Link><div className="mt-1 text-xs text-slate-500">{humanize(rider.role)} · {weeklyByRider.get(rider.rider_id)?.rider_age ?? '—'}</div></div><span className={direction > 0 ? 'font-semibold tabular-nums text-emerald-700' : 'font-semibold tabular-nums text-rose-700'}>{formatDelta(weeklyDelta(rider.rider_id))}</span></div>)}
+                {matching.length === 0 ? <div className="mt-2 text-sm text-slate-500">—</div> : matching.map(rider => <div key={rider.rider_id} className="flex items-center justify-between gap-3 border-b border-slate-100 py-2.5 text-sm last:border-0"><div className="min-w-0"><Link to={`/dashboard/my-riders/${rider.rider_id}`} className="flex items-center gap-2 font-semibold hover:underline">{getFlagUrl(rider.country_code) && <img src={getFlagUrl(rider.country_code)!} alt={rider.country_code ?? ''} className="h-3.5 w-5 rounded-sm object-cover" />}{weeklyByRider.get(rider.rider_id)?.full_name ?? rider.display_name}</Link><div className="mt-1 text-xs text-slate-500">{humanize(rider.role)} · {weeklyByRider.get(rider.rider_id)?.rider_age ?? '—'}</div></div><span className={direction > 0 ? 'font-semibold tabular-nums text-emerald-700' : 'font-semibold tabular-nums text-rose-700'}>{formatDelta(weeklyDelta(rider.rider_id))}</span></div>)}
                 <div className="mt-2 text-xs text-slate-500">{t('development.latestWeek')}: {periodLabel}</div>
               </section>
             })}
