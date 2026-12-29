@@ -26,3 +26,8 @@ test('incident evidence is private and distinguishes unknown from empty',()=>{
  assert.equal(extractTeamEvidence({teamId:'a',results,incidentRows:[]}).incidentEvidenceAvailable,true);
  assert.equal(extractTeamEvidence({teamId:'a',results}).incidentEvidenceAvailable,false);
 });
+
+test('attack and phase energy evidence excludes other teams and private fields',()=>{
+ const s={output_snapshot:{universalResult:{roadRaceResolution:{phase2Development:{attackAttempts:[{teamId:'a',riderId:'r1',attackSucceeded:false,attackEnergyCost:0,deterministicOutcomeRoll:'PRIVATE'},{teamId:'b',riderId:'r2',attackSucceeded:true}],riderEnergy:[{teamId:'a',riderId:'r1',startEnergy:80,energyAfterPhase:0,supportWorkScore:0},{teamId:'b',riderId:'r2',startEnergy:99}]}}}}};
+ const r=extractTeamEvidence({teamId:'a',summary:s,results});assert.equal(r.attackAttempts.length,1);assert.equal(r.attackAttempts[0].attackSucceeded,false);assert.equal(r.attackAttempts[0].attackEnergyCost,0);assert.equal(r.phaseEnergy.length,1);assert.equal(r.phaseEnergy[0].energyAfterPhase,0);assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+});
