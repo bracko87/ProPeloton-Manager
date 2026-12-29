@@ -1,0 +1,40 @@
+{
+  "batch": 117,
+  "race_id": "NEW-045",
+  "road": {
+    "status": "EVENT_CORROBORATED",
+    "source": "https://hollardheartscyclingfestival.com/index.php/routes/",
+    "crosscheck": "https://www.nedbank.com.na/group/news-insights/press/national-road-time-trial-championships.html",
+    "checkpoint_geometry": "PENDING",
+    "unrestricted_access": "NOT_VERIFIED"
+  },
+  "climate": {
+    "month": "May",
+    "mean_c": 18,
+    "mean_min_c": 10.6,
+    "mean_max_c": 25.5,
+    "source": "https://www.climatestotravel.com/climate/namibia/windhoek",
+    "wmo_older_mean_min_c": 9.8,
+    "wmo_source": "https://worldweather.wmo.int/en/city.html?cityId=1830",
+    "monthly_screen": "PASS",
+    "proposed_local_start": "11:00",
+    "race_hour_minimum_check": "PENDING"
+  },
+  "transfer": {
+    "from": "Windhoek",
+    "to": "Zomba",
+    "via": [
+      "Johannesburg",
+      "Blantyre"
+    ],
+    "flight_distance_km": 2519,
+    "airborne_minutes": 250,
+    "airport_to_destination_km": 75,
+    "source": "https://www.flightconnections.com/flights-from-wdh-to-blz",
+    "road_source": "https://en.wikipedia.org/wiki/Zomba%2C_Malawi",
+    "geographical_screen": "CONDITIONAL_PASS",
+    "game_engine_check": "PENDING",
+    "actual_schedule": "NOT_VERIFIED"
+  },
+  "production_status": "NOT_APPROVED"
+}
