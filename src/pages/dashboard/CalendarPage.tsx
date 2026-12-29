@@ -2064,6 +2064,142 @@ export default function CalendarPage(): JSX.Element {
     }
   })()
 
+  const upcomingTravelRows = travelRows.flatMap(plan => {
+    const race = seasonRaceEntries.find(entry => entry.id === plan.race_id)
+    if (!race) return []
+    const status = getEffectiveRaceCalendarStatus(race)
+    if (['race_finished', 'race_cancelled', 'cancelled'].includes(status ?? '')) return []
+    if (status !== 'race_active' && currentGameDate &&
+        (race.end_date ?? race.start_date).slice(0, 10) < currentGameDate.slice(0, 10)) return []
+    return [{ plan, race }]
+  })
+
+  function renderRaceCard(race: RaceCalendarEntryWithGameDates, plan?: (typeof travelRows)[number]) {
+                  const dateBadge = formatCalendarDateBadge(race, t)
+                  const effectiveRaceStatus = getEffectiveRaceCalendarStatus(race)
+                  const isWatchOnlyRace = isClubApplicationRestrictedRace(race)
+                  const sponsorTargetsForRace = sponsorObjectiveTargetsByRaceId[race.id] ?? []
+                  const hasSponsorObjectiveTarget = !isWatchOnlyRace && sponsorTargetsForRace.length > 0
+                  const sponsorTargetTitle = sponsorTargetsForRace
+                    .map((target) => `${target.sponsor_name}: ${target.objective_title}`)
+                    .join('\n')
+                  const isTourRace = !plan && guideActive && race.id === guideRace?.id
+                  const isLinkedRace = !plan && calendarDeepLink.raceId === race.id
+                  const isFocusedRace = isLinkedRace || isTourRace
+                  const isSponsorObjectiveFocus =
+                    isLinkedRace && calendarDeepLink.source === 'sponsor_objective'
+
+                  return (
+                    <li
+                      key={race.id}
+                      data-race-id={plan ? undefined : race.id}
+                      data-tour-focus={isTourRace}
+                      className={`flex flex-col gap-3 rounded-md border p-4 md:flex-row md:items-center md:justify-between ${
+                        isFocusedRace
+                          ? 'border-yellow-400 bg-yellow-50 ring-2 ring-yellow-300'
+                          : isWatchOnlyRace
+                            ? 'border-violet-300 bg-violet-50/80'
+                            : 'border-gray-200'
+                      }`}
+                    >
+                      {plan ? (
+                        <div className="shrink-0 border-b border-gray-200 pb-3 text-sm md:w-56 md:border-b-0 md:border-r md:pb-0 md:pr-4">
+                          <div>{t('travel.lock',{defaultValue:'Composition lock'})}: {plan.composition_lock_game_at?.replace('T',' ').slice(0,16)}</div>
+                          <div>{plan.actual_departure_game_at ? t('travel.actual',{defaultValue:'Recorded departure'}) : t('travel.departure',{defaultValue:'Departure'})}: {(plan.actual_departure_game_at ?? plan.departure_game_at)?.replace('T',' ').slice(0,16)}</div>
+                        </div>
+                      ) : null}
+                      <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <div className="w-[62px] shrink-0 text-center text-sm font-semibold leading-5 text-black">
+                          <div>{dateBadge.start}</div>
+                          {dateBadge.end ? <div>{dateBadge.end}</div> : null}
+                        </div>
+
+                        <div
+                          aria-hidden="true"
+                          className={`h-14 w-1 shrink-0 rounded-full ${isWatchOnlyRace ? 'bg-violet-500' : 'bg-green-400'}`}
+                        />
+
+                        <div className="min-w-0">
+                          <div className="font-medium text-gray-900">
+                            <button
+                              type="button"
+                              onClick={() => isTourRace ? void openGuidedRace() : openRaceDetail(race)}
+                              className="text-left hover:underline"
+                            >
+                              <span className="mr-2 inline-flex align-middle">
+                                <CountryFlag code={race.country_code} unknownCountryLabel={unknownCountryLabel} />
+                              </span>
+                              {race.name}
+                            </button>
+                          </div>
+
+                          <div className="mt-1 text-xs text-gray-500">
+                            {getRaceRouteSummary(race, t)}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        {hasSponsorObjectiveTarget ? (
+                          <span
+                            className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                              isSponsorObjectiveFocus
+                                ? 'bg-yellow-300 text-yellow-950 ring-2 ring-yellow-400'
+                                : 'bg-yellow-100 text-yellow-800'
+                            }`}
+                            title={sponsorTargetTitle || t('races.sponsorObjectiveTarget')}
+                          >
+                            {t('races.sponsorGoal')}
+                          </span>
+                        ) : null}
+
+                        {isWatchOnlyRace ? (
+                          <span
+                            className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800"
+                            title={t('races.watchOnlyDescription')}
+                          >
+                            {t('races.watchOnly')}
+                          </span>
+                        ) : (
+                          <span
+                            className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRaceApplicationBadgeClass(effectiveRaceStatus)}`}
+                          >
+                            {getRaceApplicationBadgeLabel(effectiveRaceStatus, t)}
+                          </span>
+                        )}
+
+                        {race.category ? (
+                          <span className="rounded-full bg-purple-100 px-2.5 py-1 text-xs text-purple-700">
+                            {race.category}
+                          </span>
+                        ) : null}
+
+                        <RaceTerrainBadge terrains={getRaceTerrains(raceStagesByRaceId[race.id] ?? [])} t={t} />
+
+                        {race.race_type ? (
+                          <span
+                            className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRaceTypeBadgeClass(
+                              race.race_type
+                            )}`}
+                          >
+                            {getRaceTypeLabel(race.race_type, t)}
+                          </span>
+                        ) : null}
+
+                        <Link
+                          data-tutorial-target={isTourRace ? 'calendar-open-race' : undefined}
+                          onClick={isTourRace ? event => { event.preventDefault(); void openGuidedRace() } : undefined}
+                          to={getCalendarRaceTarget(race)}
+                          state={getCalendarReturnState(race.id)}
+                          className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-gray-700"
+                        >
+                          {t('races.openRace')}
+                        </Link>
+                      </div>
+                    </li>
+                  )
+  }
+
   if (loading) {
     return <div className="w-full text-sm text-gray-600">{t('page.loading')}</div>
   }
@@ -2112,16 +2248,12 @@ export default function CalendarPage(): JSX.Element {
 
       </div>
 
-      {travelRows.length > 0 && (
+      {upcomingTravelRows.length > 0 && (
         <section className="mb-5 rounded-lg border border-gray-200 bg-white p-4">
           <h3 className="font-semibold text-gray-900">{t('travel.title',{defaultValue:'Team travel schedule'})}</h3>
-          <div className="mt-2 space-y-2 text-sm">
-            {travelRows.map(plan => <div key={plan.race_id} className="rounded border border-gray-100 p-2">
-              <strong>{plan.race_name}</strong>
-              <div>{t('travel.lock',{defaultValue:'Composition lock'})}: {plan.composition_lock_game_at?.replace('T',' ').slice(0,16)}</div>
-              <div>{t('travel.departure',{defaultValue:'Departure'})}: {(plan.actual_departure_game_at ?? plan.departure_game_at)?.replace('T',' ').slice(0,16)}</div>
-            </div>)}
-          </div>
+          <ul className="mt-2 space-y-2">
+            {upcomingTravelRows.map(({ plan, race }) => renderRaceCard(race, plan))}
+          </ul>
         </section>
       )}
       {activeView === 'season' ? (
@@ -2710,125 +2842,7 @@ export default function CalendarPage(): JSX.Element {
               </div>
             ) : (
               <ul className="space-y-3">
-                {filteredActiveMonthRaces.map((race) => {
-                  const dateBadge = formatCalendarDateBadge(race, t)
-                  const effectiveRaceStatus = getEffectiveRaceCalendarStatus(race)
-                  const isWatchOnlyRace = isClubApplicationRestrictedRace(race)
-                  const sponsorTargetsForRace = sponsorObjectiveTargetsByRaceId[race.id] ?? []
-                  const hasSponsorObjectiveTarget = !isWatchOnlyRace && sponsorTargetsForRace.length > 0
-                  const sponsorTargetTitle = sponsorTargetsForRace
-                    .map((target) => `${target.sponsor_name}: ${target.objective_title}`)
-                    .join('\n')
-                  const isTourRace = guideActive && race.id === guideRace?.id
-                  const isLinkedRace = calendarDeepLink.raceId === race.id
-                  const isFocusedRace = isLinkedRace || isTourRace
-                  const isSponsorObjectiveFocus =
-                    isLinkedRace && calendarDeepLink.source === 'sponsor_objective'
-
-                  return (
-                    <li
-                      key={race.id}
-                      data-race-id={race.id}
-                      data-tour-focus={isTourRace}
-                      className={`flex flex-col gap-3 rounded-md border p-4 md:flex-row md:items-center md:justify-between ${
-                        isFocusedRace
-                          ? 'border-yellow-400 bg-yellow-50 ring-2 ring-yellow-300'
-                          : isWatchOnlyRace
-                            ? 'border-violet-300 bg-violet-50/80'
-                            : 'border-gray-200'
-                      }`}
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <div className="w-[62px] shrink-0 text-center text-sm font-semibold leading-5 text-black">
-                          <div>{dateBadge.start}</div>
-                          {dateBadge.end ? <div>{dateBadge.end}</div> : null}
-                        </div>
-
-                        <div
-                          aria-hidden="true"
-                          className={`h-14 w-1 shrink-0 rounded-full ${isWatchOnlyRace ? 'bg-violet-500' : 'bg-green-400'}`}
-                        />
-
-                        <div className="min-w-0">
-                          <div className="font-medium text-gray-900">
-                            <button
-                              type="button"
-                              onClick={() => isTourRace ? void openGuidedRace() : openRaceDetail(race)}
-                              className="text-left hover:underline"
-                            >
-                              <span className="mr-2 inline-flex align-middle">
-                                <CountryFlag code={race.country_code} unknownCountryLabel={unknownCountryLabel} />
-                              </span>
-                              {race.name}
-                            </button>
-                          </div>
-
-                          <div className="mt-1 text-xs text-gray-500">
-                            {getRaceRouteSummary(race, t)}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2">
-                        {hasSponsorObjectiveTarget ? (
-                          <span
-                            className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                              isSponsorObjectiveFocus
-                                ? 'bg-yellow-300 text-yellow-950 ring-2 ring-yellow-400'
-                                : 'bg-yellow-100 text-yellow-800'
-                            }`}
-                            title={sponsorTargetTitle || t('races.sponsorObjectiveTarget')}
-                          >
-                            {t('races.sponsorGoal')}
-                          </span>
-                        ) : null}
-
-                        {isWatchOnlyRace ? (
-                          <span
-                            className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 text-xs font-semibold text-violet-800"
-                            title={t('races.watchOnlyDescription')}
-                          >
-                            {t('races.watchOnly')}
-                          </span>
-                        ) : (
-                          <span
-                            className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRaceApplicationBadgeClass(effectiveRaceStatus)}`}
-                          >
-                            {getRaceApplicationBadgeLabel(effectiveRaceStatus, t)}
-                          </span>
-                        )}
-
-                        {race.category ? (
-                          <span className="rounded-full bg-purple-100 px-2.5 py-1 text-xs text-purple-700">
-                            {race.category}
-                          </span>
-                        ) : null}
-
-                        <RaceTerrainBadge terrains={getRaceTerrains(raceStagesByRaceId[race.id] ?? [])} t={t} />
-
-                        {race.race_type ? (
-                          <span
-                            className={`rounded-full px-2.5 py-1 text-xs font-medium ${getRaceTypeBadgeClass(
-                              race.race_type
-                            )}`}
-                          >
-                            {getRaceTypeLabel(race.race_type, t)}
-                          </span>
-                        ) : null}
-
-                        <Link
-                          data-tutorial-target={isTourRace ? 'calendar-open-race' : undefined}
-                          onClick={isTourRace ? event => { event.preventDefault(); void openGuidedRace() } : undefined}
-                          to={getCalendarRaceTarget(race)}
-                          state={getCalendarReturnState(race.id)}
-                          className="rounded-full bg-gray-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-gray-700"
-                        >
-                          {t('races.openRace')}
-                        </Link>
-                      </div>
-                    </li>
-                  )
-                })}
+                {filteredActiveMonthRaces.map(race => renderRaceCard(race))}
               </ul>
             )}
           </>
