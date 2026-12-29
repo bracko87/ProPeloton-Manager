@@ -1,0 +1,28 @@
+{
+  "batch": "132H.2",
+  "passed": 19,
+  "failed": 0,
+  "uniqueScenarioConfigurations": 7,
+  "neutralTactics": true,
+  "dakar": {
+    "winnerGroup": 60,
+    "sprinterTop10": 10
+  },
+  "blackRiver": {
+    "winnerGroup": 60,
+    "climberTop10": 10,
+    "summitWinnerGroup": 60
+  },
+  "lakeKivu": {
+    "winnerGroup": 50,
+    "climbersWinningTime": 10,
+    "sprintersWinningTime": 0,
+    "sprinterMeanGap": 145.6
+  },
+  "limitations": [
+    "Three tactical labels repeat neutral configuration",
+    "Synthetic routes and skills",
+    "Summit separation unresolved"
+  ],
+  "production_status": "NOT_APPROVED"
+}
