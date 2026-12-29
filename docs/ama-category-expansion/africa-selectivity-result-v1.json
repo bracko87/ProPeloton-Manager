@@ -1,0 +1,34 @@
+{
+  "batch": "132B",
+  "runner_commit": "96e898a73927f622aeb6a9ac663c55a853482904",
+  "evidence": "User supplied CMD output",
+  "stages": 42,
+  "passed": 42,
+  "failed": 0,
+  "simulations": 84,
+  "uphill_finishes": 6,
+  "finish_component": 2,
+  "findings": {
+    "flat_stages_all_winner_group": 5,
+    "flat_top10_gap_seconds": [
+      153,
+      222
+    ],
+    "mountain_winner_groups": [
+      31,
+      23
+    ],
+    "mountain_top10_gap_seconds": [
+      0,
+      0
+    ]
+  },
+  "limitations": [
+    "Single controlled field and tactic setup",
+    "Synthetic profiles",
+    "Candidate engine",
+    "Causality not established"
+  ],
+  "balance_status": "REVIEW_REQUIRED",
+  "production_status": "NOT_APPROVED"
+}
