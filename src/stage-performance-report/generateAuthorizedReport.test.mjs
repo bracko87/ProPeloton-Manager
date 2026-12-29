@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateAuthorizedReport} from './generateAuthorizedReport.mjs';
+const run={id:'x',stage_id:'s',race_id:'r',status:'completed',result_summary_json:{results_published:true,verification_only:false,official_outputs_persisted:true}};
+const row={simulation_run_id:'x',stage_id:'s',race_id:'r',team_id:'a',rider_id:'r1'};
+const base={identity:{userId:'u'},teamId:'a',raceId:'r',stageId:'s'};
+const repo=(patch={})=>({canManageTeam:async(u,t)=>u==='u'&&t==='a',loadOfficialStage:async()=>({run,results:[row]}),...patch});
+test('authorized participant receives report bound to official run',async()=>{const r=await generateAuthorizedReport({...base,repository:repo()});assert.equal(r.simulationRunId,'x');assert.equal(r.report.teamId,'a');});
+test('unauthorized caller never loads simulation',async()=>{await assert.rejects(generateAuthorizedReport({...base,teamId:'b',repository:repo({loadOfficialStage:async()=>assert.fail('loaded')})}),/authorization_required/);});
+test('missing identity rejected before repository access',async()=>{await assert.rejects(generateAuthorizedReport({...base,identity:null}),/authorization_required/);});
+test('unpublished run rejected by orchestration',async()=>{await assert.rejects(generateAuthorizedReport({...base,repository:repo({loadOfficialStage:async()=>({run:{...run,status:'failed'},results:[row]})})}),/official_run_required/);});
+test('authorized manager without participation rejected',async()=>{await assert.rejects(generateAuthorizedReport({...base,repository:repo({loadOfficialStage:async()=>({run,results:[{...row,team_id:'b'}]})})}),/participation_required/);});
+test('subscription tier does not affect report',async()=>{const repository=repo();const a=await generateAuthorizedReport({...base,identity:{userId:'u',tier:'free'},repository});const b=await generateAuthorizedReport({...base,identity:{userId:'u',tier:'premium'},repository});assert.deepEqual(a,b);});
