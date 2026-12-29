@@ -1,0 +1,1654 @@
+{
+  "batch": 119,
+  "scope": "African master inventory, adjacent races only; non-leap placeholder year; no exact times, route duration, resource reservations or runtime checks; no cross-year pair",
+  "races": 59,
+  "new_races": 30,
+  "new_stages": 43,
+  "reserve_races": 29,
+  "pairs": 58,
+  "overlaps": 0,
+  "gap_counts": {
+    "1": 1,
+    "2": 11,
+    "3": 34,
+    "5": 1,
+    "6": 1,
+    "10": 1,
+    "14": 2,
+    "19": 1,
+    "20": 1,
+    "21": 1,
+    "22": 1,
+    "24": 1,
+    "25": 1,
+    "26": 1
+  },
+  "international": 53,
+  "details": [
+    {
+      "from": "NEW-001",
+      "to": "NEW-002",
+      "from_name": "Cape Winelands Amateur Classic",
+      "to_name": "Garden Route Amateur Classic",
+      "gap_days": 3,
+      "international": false,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-002",
+      "to": "NEW-079",
+      "from_name": "Garden Route Amateur Classic",
+      "to_name": "Maseru Amateur Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-003",
+      "from_name": "Maseru Amateur Classic",
+      "to_name": "Volta Amateur Classic",
+      "gap_days": 1,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 0,
+          "lock_offset": 0,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 2,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -2,
+          "lock_offset": -3,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-003",
+      "to": "NEW-004",
+      "from_name": "Volta Amateur Classic",
+      "to_name": "Dakar Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-004",
+      "to": "NEW-005",
+      "from_name": "Dakar Amateur Classic",
+      "to_name": "Naivasha Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-005",
+      "to": "RES-016",
+      "from_name": "Naivasha Amateur Classic",
+      "to_name": "Bouar Highlands Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-016",
+      "to": "RES-054",
+      "from_name": "Bouar Highlands Classic",
+      "to_name": "Khartoum–Wad Madani Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-054",
+      "to": "RES-057",
+      "from_name": "Khartoum–Wad Madani Classic",
+      "to_name": "South Sudan Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-057",
+      "to": "NEW-012",
+      "from_name": "South Sudan Classic",
+      "to_name": "Kigali Amateur Classic",
+      "gap_days": 5,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 4,
+          "lock_offset": 4,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 3,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 2,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-012",
+      "to": "NEW-013",
+      "from_name": "Kigali Amateur Classic",
+      "to_name": "Lake Victoria Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-013",
+      "to": "NEW-014",
+      "from_name": "Lake Victoria Amateur Classic",
+      "to_name": "Arusha Amateur Tour",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-014",
+      "to": "RES-015",
+      "from_name": "Arusha Amateur Tour",
+      "to_name": "Boali Falls Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-015",
+      "to": "RES-023",
+      "from_name": "Boali Falls Classic",
+      "to_name": "Grand Prix of The Gambia",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-023",
+      "to": "NEW-023",
+      "from_name": "Grand Prix of The Gambia",
+      "to_name": "Cap Bon Amateur Classic",
+      "gap_days": 14,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 13,
+          "lock_offset": 13,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 12,
+          "lock_offset": 11,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 11,
+          "lock_offset": 10,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-023",
+      "to": "NEW-024",
+      "from_name": "Cap Bon Amateur Classic",
+      "to_name": "Atlas Foothills Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-024",
+      "to": "NEW-025",
+      "from_name": "Atlas Foothills Amateur Classic",
+      "to_name": "Oran Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-025",
+      "to": "RES-027",
+      "from_name": "Oran Amateur Classic",
+      "to_name": "Guinea-Bissau Independence Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-027",
+      "to": "NEW-034",
+      "from_name": "Guinea-Bissau Independence Classic",
+      "to_name": "Antsirabe Amateur Classic",
+      "gap_days": 22,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 21,
+          "lock_offset": 21,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 20,
+          "lock_offset": 19,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 19,
+          "lock_offset": 18,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-034",
+      "to": "NEW-035",
+      "from_name": "Antsirabe Amateur Classic",
+      "to_name": "Black River Amateur Tour",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-035",
+      "to": "NEW-045",
+      "from_name": "Black River Amateur Tour",
+      "to_name": "Windhoek Amateur Classic",
+      "gap_days": 25,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 24,
+          "lock_offset": 24,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 23,
+          "lock_offset": 22,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 22,
+          "lock_offset": 21,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-045",
+      "to": "NEW-046",
+      "from_name": "Windhoek Amateur Classic",
+      "to_name": "Zomba Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-046",
+      "to": "RES-010",
+      "from_name": "Zomba Amateur Classic",
+      "to_name": "Tour of Botswana",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-010",
+      "to": "RES-017",
+      "from_name": "Tour of Botswana",
+      "to_name": "Grand Prix de Brazzaville",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-017",
+      "to": "RES-043",
+      "from_name": "Grand Prix de Brazzaville",
+      "to_name": "Tour of Madagascar",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-043",
+      "to": "RES-070",
+      "from_name": "Tour of Madagascar",
+      "to_name": "Tour of Zimbabwe",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-070",
+      "to": "NEW-056",
+      "from_name": "Tour of Zimbabwe",
+      "to_name": "Benguela Amateur Tour",
+      "gap_days": 10,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 9,
+          "lock_offset": 9,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 8,
+          "lock_offset": 7,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 7,
+          "lock_offset": 6,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-056",
+      "to": "NEW-057",
+      "from_name": "Benguela Amateur Tour",
+      "to_name": "Maputo Bay Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-057",
+      "to": "RES-022",
+      "from_name": "Maputo Bay Amateur Classic",
+      "to_name": "Grand Prix of Asmara",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-022",
+      "to": "RES-065",
+      "from_name": "Grand Prix of Asmara",
+      "to_name": "Tour of Uganda",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-065",
+      "to": "NEW-066",
+      "from_name": "Tour of Uganda",
+      "to_name": "Addis Ababa Amateur Tour",
+      "gap_days": 19,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 18,
+          "lock_offset": 18,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 17,
+          "lock_offset": 16,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 16,
+          "lock_offset": 15,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-066",
+      "to": "NEW-067",
+      "from_name": "Addis Ababa Amateur Tour",
+      "to_name": "Nakuru Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-067",
+      "to": "RES-004",
+      "from_name": "Nakuru Amateur Classic",
+      "to_name": "Burundi Highlands Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-004",
+      "to": "NEW-077",
+      "from_name": "Burundi Highlands Classic",
+      "to_name": "Lusaka Amateur Tour",
+      "gap_days": 24,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 23,
+          "lock_offset": 23,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 22,
+          "lock_offset": 21,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 21,
+          "lock_offset": 20,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-077",
+      "to": "NEW-078",
+      "from_name": "Lusaka Amateur Tour",
+      "to_name": "Lake Kivu Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-078",
+      "to": "RES-011",
+      "from_name": "Lake Kivu Amateur Classic",
+      "to_name": "Bas-Congo Plains Classic",
+      "gap_days": 6,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 5,
+          "lock_offset": 5,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 4,
+          "lock_offset": 3,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 3,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "RES-011",
+      "to": "RES-012",
+      "from_name": "Bas-Congo Plains Classic",
+      "to_name": "Kinshasa River Team Chrono",
+      "gap_days": 3,
+      "international": false,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-012",
+      "to": "RES-013",
+      "from_name": "Kinshasa River Team Chrono",
+      "to_name": "Kivu Highlands Classic",
+      "gap_days": 3,
+      "international": false,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-013",
+      "to": "NEW-088",
+      "from_name": "Kivu Highlands Classic",
+      "to_name": "Eswatini Highlands Amateur Tour",
+      "gap_days": 14,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 13,
+          "lock_offset": 13,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 12,
+          "lock_offset": 11,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 11,
+          "lock_offset": 10,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-088",
+      "to": "NEW-089",
+      "from_name": "Eswatini Highlands Amateur Tour",
+      "to_name": "Libreville Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-089",
+      "to": "NEW-099",
+      "from_name": "Libreville Amateur Classic",
+      "to_name": "Kribi Amateur Tour",
+      "gap_days": 26,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 25,
+          "lock_offset": 25,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 24,
+          "lock_offset": 23,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 23,
+          "lock_offset": 22,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-099",
+      "to": "NEW-100",
+      "from_name": "Kribi Amateur Tour",
+      "to_name": "Grand-Bassam Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-100",
+      "to": "RES-041",
+      "from_name": "Grand-Bassam Amateur Classic",
+      "to_name": "Maseru Highlands Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-041",
+      "to": "RES-059",
+      "from_name": "Maseru Highlands Classic",
+      "to_name": "Eswatini Highlands Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-059",
+      "to": "NEW-110",
+      "from_name": "Eswatini Highlands Classic",
+      "to_name": "Abomey Amateur Tour",
+      "gap_days": 21,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 20,
+          "lock_offset": 20,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 19,
+          "lock_offset": 18,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 18,
+          "lock_offset": 17,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-110",
+      "to": "NEW-111",
+      "from_name": "Abomey Amateur Tour",
+      "to_name": "Luxor Amateur Classic",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-111",
+      "to": "RES-014",
+      "from_name": "Luxor Amateur Classic",
+      "to_name": "Bangui River Team Chrono",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-014",
+      "to": "RES-042",
+      "from_name": "Bangui River Team Chrono",
+      "to_name": "Grand Prix of Tripolitania",
+      "gap_days": 3,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 2,
+          "lock_offset": 2,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 1,
+          "lock_offset": 0,
+          "status": "LOCK_SAME_DAY_OR_EARLIER"
+        },
+        {
+          "days": 3,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-042",
+      "to": "NEW-121",
+      "from_name": "Grand Prix of Tripolitania",
+      "to_name": "Cape Peninsula Amateur Tour",
+      "gap_days": 20,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 19,
+          "lock_offset": 19,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 18,
+          "lock_offset": 17,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 3,
+          "departure_offset": 17,
+          "lock_offset": 16,
+          "status": "DATE_WINDOW_ONLY"
+        }
+      ]
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "from_name": "Cape Peninsula Amateur Tour",
+      "to_name": "Saint-Louis Amateur Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "from_name": "Saint-Louis Amateur Classic",
+      "to_name": "Basse-Guinée Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "from_name": "Basse-Guinée Classic",
+      "to_name": "Conakry–Coyah Team Chrono",
+      "gap_days": 2,
+      "international": false,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "from_name": "Conakry–Coyah Team Chrono",
+      "to_name": "Fouta Djallon Challenge",
+      "gap_days": 2,
+      "international": false,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "from_name": "Fouta Djallon Challenge",
+      "to_name": "Liberia Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "from_name": "Liberia Classic",
+      "to_name": "Grand Prix de Nouakchott",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "from_name": "Grand Prix de Nouakchott",
+      "to_name": "Grand Prix de Niamey",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "from_name": "Grand Prix de Niamey",
+      "to_name": "Tour of Nigeria",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "from_name": "Tour of Nigeria",
+      "to_name": "Sierra Leone Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "from_name": "Sierra Leone Classic",
+      "to_name": "Togo Classic",
+      "gap_days": 2,
+      "international": true,
+      "options": [
+        {
+          "days": 1,
+          "departure_offset": 1,
+          "lock_offset": 1,
+          "status": "DATE_WINDOW_ONLY"
+        },
+        {
+          "days": 2,
+          "departure_offset": 0,
+          "lock_offset": -1,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        },
+        {
+          "days": 3,
+          "departure_offset": -1,
+          "lock_offset": -2,
+          "status": "DEPARTURE_SAME_DAY_OR_OVERLAP"
+        }
+      ]
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
