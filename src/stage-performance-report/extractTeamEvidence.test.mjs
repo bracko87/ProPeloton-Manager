@@ -17,3 +17,12 @@ test('phase evidence preserves false versus unknown and isolates riders',()=>{
  assert.equal(r.events[0].successfulAttack,null);assert.equal(r.events[1].successfulAttack,false);
  assert.equal(r.events[1].breakawayAtEnd,false);assert.ok(r.events.every(e=>e.riderId==='r1'));
 });
+
+test('incident evidence is private and distinguishes unknown from empty',()=>{
+ const incidentRows=[{team_id:'a',rider_id:'r1',incident_type:'mechanical',time_loss_seconds:0,caused_dnf:false,metadata:{secret:'PRIVATE'},created_health_case_id:'PRIVATE'},{team_id:'b',rider_id:'r2',incident_type:'PRIVATE'},{team_id:'a',rider_id:'r2',incident_type:'PRIVATE'}];
+ const r=extractTeamEvidence({teamId:'a',results,incidentRows});
+ assert.equal(r.incidents.length,1);assert.equal(r.incidents[0].time_loss_seconds,0);assert.equal(r.incidents[0].caused_dnf,false);assert.ok(!JSON.stringify(r).includes('PRIVATE'));
+ assert.equal(r.incidentEvidenceAvailable,true);
+ assert.equal(extractTeamEvidence({teamId:'a',results,incidentRows:[]}).incidentEvidenceAvailable,true);
+ assert.equal(extractTeamEvidence({teamId:'a',results}).incidentEvidenceAvailable,false);
+});
