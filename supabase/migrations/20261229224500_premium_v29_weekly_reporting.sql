@@ -1,6 +1,7 @@
 begin;
+drop function if exists public.premium_get_rider_v29_weekly_report_v1(uuid);
 create or replace function public.premium_get_rider_v29_weekly_report_v1(p_club_id uuid)
-returns table(rider_id uuid, rider_age integer, period_start date, period_end date, net_change integer)
+returns table(rider_id uuid, rider_age integer, period_start date, period_end date, net_change integer, full_name text)
 language plpgsql stable security definer set search_path = pg_catalog, public
 as $$
 declare
@@ -21,7 +22,7 @@ begin
     and exists (select 1 from private.development_v29_settlement z where z.timeline_id=b.timeline_id and z.settlement_date=(case when b.completed then b.due_date else b.due_date - 7 end));
   return query
   select cr.rider_id, extract(year from age(v_today,r.birth_date))::integer,
-    v_start, v_end + 1, s.total_net_change::integer
+    v_start, v_end + 1, s.total_net_change::integer, concat_ws(' ', r.first_name, r.last_name)
   from public.club_riders cr
   join public.riders r on r.id = cr.rider_id
   left join public.rider_weekly_skill_changes s
