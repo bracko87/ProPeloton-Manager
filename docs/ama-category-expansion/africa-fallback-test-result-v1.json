@@ -1,0 +1,35 @@
+{
+  "batch": 131,
+  "runner_commit": "a05a278182ba1a18e6d995e1a6ec66c3479ad6d8",
+  "evidence": "User supplied local CMD output",
+  "stages": [
+    "NEW-001-S1",
+    "NEW-002-S1",
+    "NEW-111-S1",
+    "NEW-121-S2"
+  ],
+  "profile_validation": {
+    "passed": 4,
+    "failed": 0,
+    "issues": []
+  },
+  "candidate_engine": {
+    "passed": 4,
+    "failed": 0,
+    "simulations": 8,
+    "deterministic": true
+  },
+  "africa_totals": {
+    "profiles": 43,
+    "synthetic": 42,
+    "gpx_derived": 1,
+    "engine_tested": 43,
+    "synthetic_simulations": 84
+  },
+  "limitations": [
+    "Synthetic fallbacks not measured routes",
+    "Provisional scoring",
+    "Difficulty balancing and multi-stage progression pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}
