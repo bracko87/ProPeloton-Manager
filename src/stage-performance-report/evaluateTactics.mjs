@@ -8,6 +8,14 @@ export function evaluateTactics(evidence) {
     const base = {riderId:r.riderId,phaseNumber:p.phaseNumber,savedCommand:p.savedCommand ?? null,resolvedCommand:command};
     const assessment = (status,reason) => ({...base,status,reason});
     if (r.eligibleToStart === false) return assessment('not_executed','rider_not_eligible_to_start');
+    const attempts = (Array.isArray(evidence?.attackAttempts)?evidence.attackAttempts:[]).filter(a=>a.riderId===r.riderId && a.phaseNumber===p.phaseNumber);
+    if (command === 'attack' && attempts.length) {
+      const success=attempts.some(a=>a.attackSucceeded===true);
+      const failure=attempts.some(a=>a.attackSucceeded===false);
+      if (success && failure) return assessment('partially_effective','mixed_attack_outcomes');
+      if (success) return assessment('effective','successful_attack_recorded');
+      if (attempts.every(a=>a.attackSucceeded===false) && event?.successfulAttack!==true) return assessment('ineffective','recorded_attempts_failed');
+    }
     if (command === 'attack' && event?.successfulAttack === true)
       return assessment('effective','successful_attack_recorded');
     // A negative success flag alone cannot distinguish a failed attempt from no attempt.
