@@ -1,0 +1,8 @@
+// Internal validation; database caller must load authoritative rows.
+export function validateOfficialRun({run,results,stageId,raceId}){
+ if(!run?.id||!stageId||!raceId||run.stage_id!==stageId||run.race_id!==raceId||run.status!=='completed') throw new Error('official_run_required');
+ const s=run.result_summary_json;
+ if(s?.results_published!==true||s?.verification_only!==false||s?.official_outputs_persisted!==true) throw new Error('published_run_required');
+ if(!Array.isArray(results)||!results.length||results.some(r=>r.simulation_run_id!==run.id||r.stage_id!==stageId||r.race_id!==raceId)) throw new Error('result_run_mismatch');
+ return true;
+}
