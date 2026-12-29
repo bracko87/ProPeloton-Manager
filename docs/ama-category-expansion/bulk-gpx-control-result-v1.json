@@ -1,0 +1,14 @@
+{
+  "batch": 123,
+  "runner_commit": "d44d4a738d64745825c70161024f4b77f6c58a06",
+  "source": "User supplied Windows CMD output",
+  "region": "africa",
+  "stages": 43,
+  "counts": {
+    "MISSING_GPX": 42,
+    "PROFILE_CANDIDATE": 1
+  },
+  "control": "NEW-045-S1",
+  "scope": "Successful control run and missing file detection; malformed files, multi-file processing and detailed output not independently verified",
+  "production_status": "NOT_APPROVED"
+}
