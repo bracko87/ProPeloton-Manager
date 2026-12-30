@@ -355,6 +355,10 @@ export default function TransferShortlistPage({
                       {t('shortlist.openProfile')}
                     </button>
 
+                    <button type="button" onClick={() => navigate('/dashboard/compare-riders?left='+encodeURIComponent(row.rider_id))} className="rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                      {t('shortlist.compareRider', {defaultValue:'Compare rider'})}
+                    </button>
+
                     {row.availability_type === 'transfer_list' && row.listing_id ? (
                       <button
                         type="button"
