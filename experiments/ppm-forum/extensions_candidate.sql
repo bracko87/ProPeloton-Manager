@@ -186,10 +186,12 @@ grant execute on function public.ppm_forum_like_set_v1(uuid,boolean,boolean) to 
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values ('ppm-forum-images','ppm-forum-images',false,1048576,array['image/jpeg','image/png','image/webp'])
 on conflict(id) do nothing;
-create policy forum_image_insert on storage.objects for insert to authenticated
+create policy ppm_forum_image_insert on storage.objects for insert to authenticated
 with check (bucket_id='ppm-forum-images' and (storage.foldername(name))[1]=auth.uid()::text and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
 create policy ppm_forum_image_read on storage.objects for select to authenticated using (bucket_id='ppm-forum-images' and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
-create policy forum_image_delete on storage.objects for delete to authenticated
-using (bucket_id='ppm-forum-images' and (storage.foldername(name))[1]=auth.uid()::text);
+create policy ppm_forum_image_delete on storage.objects for delete to authenticated
+using (bucket_id='ppm-forum-images' and (storage.foldername(name))[1]=auth.uid()::text and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
 
+alter table public.ppm_forum_threads add constraint ppm_forum_thread_image_limit check (cardinality(regexp_split_to_array(body,'\[image:')) <= 4);
+alter table public.ppm_forum_replies add constraint ppm_forum_reply_image_limit check (cardinality(regexp_split_to_array(body,'\[image:')) <= 4);
 commit;
