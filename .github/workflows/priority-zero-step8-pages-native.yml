@@ -1,0 +1,256 @@
+name: Priority Zero Step8 pages native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-step8-pages-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Native PostgreSQL synthetic page protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          cat > "$BASE/setup.sql" <<'PAGE_SQL'
+          CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;
+          CREATE TABLE public.race_stage_safe_calculation_v1(stage_id uuid PRIMARY KEY,simulation_run_id uuid,race_id uuid,status text,step int,lease_token uuid,lease_expires_at timestamptz,checkpoint_json jsonb,checkpoint_text text,step_attempt_count int,updated_at timestamptz,last_error text);
+          CREATE TABLE public.race_stage_simulation_runs(id uuid PRIMARY KEY,stage_id uuid,status text,result_summary_json jsonb);
+          CREATE TABLE public.race_engine_calculation_survival_audit_v1(stage_id uuid,race_id uuid,simulation_run_id uuid,action text,reason text,details jsonb);
+          CREATE TABLE public.fixture_receipts(kind text);
+          CREATE FUNCTION public.universal_race_stage_save_safe_step_v2(s uuid,r uuid,t uuid,n int,c text,p text) RETURNS jsonb
+          LANGUAGE plpgsql AS $$BEGIN
+           UPDATE public.race_stage_safe_calculation_v1 SET step=n,checkpoint_text=c,checkpoint_json='{}',status='pending',lease_token=null,lease_expires_at=null,step_attempt_count=0 where stage_id=s and simulation_run_id=r and lease_token=t and status='running';
+           IF NOT FOUND THEN RETURN '{"status":"stale_lease"}';END IF;
+           INSERT INTO public.fixture_receipts VALUES('saved');RETURN '{"status":"saved"}'; END$$;
+          
+          CREATE SCHEMA ppm_race_enrich_internal;
+          REVOKE ALL ON SCHEMA ppm_race_enrich_internal FROM PUBLIC,anon,authenticated,service_role;
+          GRANT USAGE ON SCHEMA ppm_race_enrich_internal TO service_role;
+          CREATE TABLE ppm_race_enrich_internal.progress (
+           stage_id uuid NOT NULL, simulation_run_id uuid NOT NULL, source_md5 text NOT NULL,
+           checkpoint_meta jsonb NOT NULL, frame_count int NOT NULL CHECK(frame_count BETWEEN 1 AND 2000),
+           phase text NOT NULL CHECK(phase IN('riders','teams','finalize')),
+           next_index int NOT NULL CHECK(next_index BETWEEN 0 AND frame_count),
+           PRIMARY KEY(stage_id,simulation_run_id)
+          );
+          CREATE TABLE ppm_race_enrich_internal.frames(
+           stage_id uuid NOT NULL,simulation_run_id uuid NOT NULL,
+           frame_index int NOT NULL CHECK(frame_index>=0), frame_json jsonb NOT NULL,
+           PRIMARY KEY(stage_id,simulation_run_id,frame_index),
+           FOREIGN KEY(stage_id,simulation_run_id) REFERENCES ppm_race_enrich_internal.progress(stage_id,simulation_run_id) ON DELETE CASCADE
+          );
+          ALTER TABLE ppm_race_enrich_internal.progress ENABLE ROW LEVEL SECURITY;
+          ALTER TABLE ppm_race_enrich_internal.frames ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON ALL TABLES IN SCHEMA ppm_race_enrich_internal FROM PUBLIC,anon,authenticated,service_role;
+          GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA ppm_race_enrich_internal TO service_role;
+          
+          CREATE FUNCTION public.fixture_recovery(p_stage_id uuid,p_simulation_run_id uuid,p_lease_token uuid,p_action text,p_data jsonb) RETURNS jsonb
+          LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+          DECLARE
+           x public.race_stage_safe_calculation_v1%rowtype;
+           ep ppm_race_enrich_internal.progress%rowtype;
+           cp jsonb; result jsonb; n int; cursor_value int; page_count int; page_frames jsonb; prior jsonb;
+          BEGIN
+           SELECT * INTO x FROM public.race_stage_safe_calculation_v1 WHERE stage_id=p_stage_id AND simulation_run_id=p_simulation_run_id
+             AND status='running' AND step=8 AND lease_token=p_lease_token AND lease_expires_at>clock_timestamp() AND checkpoint_json->>'recoveryLease'=p_lease_token::text FOR UPDATE;
+           IF NOT FOUND THEN RETURN '{"status":"stale"}'; END IF;
+          
+           -- A staged enrichment never modifies the original checkpoint until both
+           -- passes commit. The same row/parent/authoritative fences above own every RPC.
+           if x.step=8 and x.checkpoint_json->>'enrichPages'='true' then
+             select * into ep from ppm_race_enrich_internal.progress where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id for update;
+             if p_action='enrich_fallback' then
+               if ep.frame_count is null or ep.source_md5 is distinct from md5(x.checkpoint_text) then raise exception 'Changed enrichment source';end if;
+               delete from ppm_race_enrich_internal.progress where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id;
+               update public.race_stage_safe_calculation_v1 set status='pending',lease_token=null,lease_expires_at=null,
+                 checkpoint_json=(checkpoint_json-array['recoveryLease','enrichPages'])||'{"enrichDisabled":true}'::jsonb,
+                 step_attempt_count=0,updated_at=clock_timestamp(),last_error=null where stage_id=p_stage_id;
+               return jsonb_build_object('status','enrich_fallback');
+             end if;
+             if p_action='read' then
+               if ep.frame_count is null then
+                 cp:=x.checkpoint_text::jsonb;
+                 if cp->>'selectedEngineLaneV1' is distinct from 'v1_terrain_i'
+                    or cp->>'selectedEngineSourceCommit' is distinct from 'fb3fc5b64ca346d0c8b7a0c236cf114dcab3a38f'
+                    or cp->>'terrainPilotRunId' is distinct from p_simulation_run_id::text
+                    or cp->>'step8Substage' not in ('riders','teams')
+                    or coalesce((cp->>'step8FrameCursor')::int,0)<>0
+                    or jsonb_typeof(cp#>'{replayTimeline,checkpoints}') is distinct from 'array'
+                    or jsonb_typeof(cp->'phase10Incidents') is distinct from 'object'
+                    or jsonb_typeof(cp->'finishResolution') is distinct from 'object'
+                 then raise exception 'Unsupported step8 checkpoint';end if;
+                 n:=jsonb_array_length(cp#>'{replayTimeline,checkpoints}');
+                 if n not between 1 and 2000 or octet_length(jsonb_set(cp,'{replayTimeline,checkpoints}','[]')::text)>4000000 then
+                   update public.race_stage_safe_calculation_v1 set status='pending',lease_token=null,lease_expires_at=null,
+                     checkpoint_json=(checkpoint_json-array['recoveryLease','enrichPages'])||'{"enrichDisabled":true}'::jsonb,
+                     step_attempt_count=0,updated_at=clock_timestamp(),last_error=null where stage_id=p_stage_id;
+                   return jsonb_build_object('status','enrich_fallback');
+                 end if;
+                 insert into ppm_race_enrich_internal.progress values(p_stage_id,p_simulation_run_id,md5(x.checkpoint_text),
+                   jsonb_set(cp,'{replayTimeline,checkpoints}','[]'),n,cp->>'step8Substage',0)
+                   returning * into ep;
+                 
+                 insert into ppm_race_enrich_internal.frames
+                   select p_stage_id,p_simulation_run_id,ord-1,f from jsonb_array_elements(cp#>'{replayTimeline,checkpoints}') with ordinality a(f,ord);
+                 if exists(select from ppm_race_enrich_internal.frames f where f.stage_id=p_stage_id and f.simulation_run_id=p_simulation_run_id
+                    and (jsonb_typeof(f.frame_json) is distinct from 'object' or (f.frame_json->>'checkpointIndex')::int is distinct from f.frame_index
+                    or octet_length(f.frame_json::text)>1500000))
+                 then
+                   delete from ppm_race_enrich_internal.progress where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id;
+                   update public.race_stage_safe_calculation_v1 set status='pending',lease_token=null,lease_expires_at=null,
+                     checkpoint_json=(checkpoint_json-array['recoveryLease','enrichPages'])||'{"enrichDisabled":true}'::jsonb,
+                     step_attempt_count=0,updated_at=clock_timestamp(),last_error=null where stage_id=p_stage_id;
+                   return jsonb_build_object('status','enrich_fallback');
+                 end if;
+               end if;
+               return jsonb_build_object('status','ready','step',8,'race',x.race_id,'enrichPages',true,'checkpoint',ep.checkpoint_meta,
+                    'frames',ep.frame_count,'attempt',x.step_attempt_count);
+             end if;
+             if ep.frame_count is null then raise exception 'Uninitialized enrichment';end if;
+             if p_action='enrich_page_read' then
+               if ep.phase='finalize' then return jsonb_build_object('status','complete');end if;
+               if ep.phase='teams' and ep.next_index>0 then
+                 select jsonb_build_object('riderStates',coalesce(
+                    (select jsonb_agg(jsonb_build_object('riderId',r->'riderId','displayCode',r->'displayCode') order by ord)
+                     from jsonb_array_elements(case when jsonb_typeof(f.frame_json->'riderStates')='array' then f.frame_json->'riderStates' else '[]'::jsonb end) with ordinality a(r,ord)), '[]'::jsonb))
+                  into prior from ppm_race_enrich_internal.frames f where f.stage_id=p_stage_id and f.simulation_run_id=p_simulation_run_id and f.frame_index=ep.next_index-1;
+                 if prior is null then raise exception 'Missing enrichment predecessor';end if;
+               end if;
+               with sized as materialized (
+                 select frame_index,frame_json,octet_length(frame_json::text)+1 bytes
+                 from ppm_race_enrich_internal.frames where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id
+                   and frame_index>=ep.next_index and frame_index<least(ep.next_index+8,ep.frame_count)
+               ), running as (select *,sum(bytes) over(order by frame_index) total from sized)
+               select jsonb_agg(frame_json order by frame_index),count(*) into page_frames,page_count from running
+                 where total+coalesce(octet_length(prior::text),0)<=1500000;
+               if page_count<1 then return jsonb_build_object('status','enrich_oversize');end if;
+               if (select count(*) from ppm_race_enrich_internal.frames where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id
+                   and frame_index>=ep.next_index and frame_index<ep.next_index+page_count)<>page_count then raise exception 'Missing or oversized enrichment page';end if;
+               return jsonb_build_object('status','page','phase',ep.phase,'start',ep.next_index,'frames',page_frames,'previous',prior);
+             elsif p_action='enrich_page_commit' then
+               page_frames:=p_data->'frames';
+               if ep.phase='finalize' or p_data->>'phase' is distinct from ep.phase
+                 or (p_data->>'start')::int is distinct from ep.next_index
+                 or jsonb_typeof(page_frames) is distinct from 'array'
+                 or octet_length(page_frames::text)>2000000 then raise exception 'Invalid enrichment page';end if;
+               page_count:=jsonb_array_length(page_frames);
+               if page_count not between 1 and 8 or ep.next_index+page_count>ep.frame_count then raise exception 'Invalid enrichment count';end if;
+               if exists(select from jsonb_array_elements(page_frames) with ordinality a(f,ord)
+                 left join ppm_race_enrich_internal.frames old on old.stage_id=p_stage_id and old.simulation_run_id=p_simulation_run_id
+                   and old.frame_index=ep.next_index+ord-1
+                 where old.frame_json is null or jsonb_typeof(f) is distinct from 'object'
+                   or (f->>'checkpointIndex')::int is distinct from old.frame_index
+                   or (case when ep.phase='riders' then f-array['activeCommands','riderStates'] else f-array['teamStates','commentary'] end)
+                   is distinct from (case when ep.phase='riders' then old.frame_json-array['activeCommands','riderStates'] else old.frame_json-array['teamStates','commentary'] end)
+                   or (ep.phase='riders' and (
+                     jsonb_typeof(f->'riderStates') is distinct from jsonb_typeof(old.frame_json->'riderStates')
+                     or (select jsonb_agg(r-array['teamId','readinessScore','liveEnergyPercent','condition'] order by i)
+                         from jsonb_array_elements(case when jsonb_typeof(f->'riderStates')='array' then f->'riderStates' else '[]'::jsonb end) with ordinality b(r,i))
+                        is distinct from (select jsonb_agg(r-array['teamId','readinessScore','liveEnergyPercent','condition'] order by i)
+                         from jsonb_array_elements(case when jsonb_typeof(old.frame_json->'riderStates')='array' then old.frame_json->'riderStates' else '[]'::jsonb end) with ordinality b(r,i))
+                   ))) then raise exception 'Unexpected enrichment changes';end if;
+               update ppm_race_enrich_internal.frames old set frame_json=a.f from jsonb_array_elements(page_frames) with ordinality a(f,ord)
+                 where old.stage_id=p_stage_id and old.simulation_run_id=p_simulation_run_id and old.frame_index=ep.next_index+ord-1;
+               cursor_value:=ep.next_index+page_count;
+               update ppm_race_enrich_internal.progress set
+                 phase=case when cursor_value=ep.frame_count then case ep.phase when 'riders' then 'teams' else 'finalize' end else ep.phase end,
+                 next_index=case when cursor_value=ep.frame_count then 0 else cursor_value end
+                 where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id returning * into ep;
+               update public.race_stage_safe_calculation_v1 set lease_expires_at=clock_timestamp()+interval '90 seconds',
+                 step_attempt_count=1,updated_at=clock_timestamp() where stage_id=p_stage_id;
+               update public.race_stage_simulation_runs set result_summary_json=result_summary_json||
+                 jsonb_build_object('safe_checkpoint_progress_at',clock_timestamp()) where id=p_simulation_run_id;
+               return jsonb_build_object('status','page_saved','phase',ep.phase,'next',ep.next_index);
+             elsif p_action='enrich_yield' then
+               if ep.phase='finalize' then raise exception 'Finish instead of yield';end if;
+               update public.race_stage_safe_calculation_v1 set status='pending',lease_token=null,lease_expires_at=null,
+                 checkpoint_json=checkpoint_json-'recoveryLease',step_attempt_count=1,updated_at=clock_timestamp(),last_error=null where stage_id=p_stage_id;
+               return jsonb_build_object('status','page_yielded','phase',ep.phase,'next',ep.next_index);
+             elsif p_action='enrich_finish' then
+               if ep.phase<>'finalize' or ep.source_md5 is distinct from md5(x.checkpoint_text) then raise exception 'Incomplete or changed enrichment source';end if;
+               select jsonb_agg(frame_json order by frame_index),count(*) into page_frames,n from ppm_race_enrich_internal.frames
+                 where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id and frame_index between 0 and ep.frame_count-1;
+               if n<>ep.frame_count then raise exception 'Incomplete enrichment frames';end if;
+               cp:=jsonb_set(jsonb_set(jsonb_set(ep.checkpoint_meta,'{replayTimeline,checkpoints}',page_frames),'{step8Substage}','"finalize"'),'{step8FrameCursor}','0');
+               result:=public.universal_race_stage_save_safe_step_v2(p_stage_id,p_simulation_run_id,p_lease_token,8,cp::text,'safe_mode_step_8_enrichment_complete');
+               if result->>'status' is distinct from 'saved' then raise exception 'Enrichment save rejected';end if;
+               delete from ppm_race_enrich_internal.progress where stage_id=p_stage_id and simulation_run_id=p_simulation_run_id;
+               insert into public.race_engine_calculation_survival_audit_v1(stage_id,race_id,simulation_run_id,action,reason,details)
+                 values(p_stage_id,x.race_id,p_simulation_run_id,'auto_checkpoint_recovery','enrich_finish',result);
+               return result;
+             else raise exception 'Unsupported enrichment action';end if;
+           end if;
+          
+          RAISE EXCEPTION 'Unsupported fixture action'; END $$;
+          CREATE TABLE public.fixture_ids(stage uuid, run uuid, race uuid, token uuid, source_hash text);
+          INSERT INTO public.fixture_ids VALUES('a0000000-0000-4000-8000-000000000001','a0000000-0000-4000-8000-000000000002','a0000000-0000-4000-8000-000000000003','a0000000-0000-4000-8000-000000000004',null);
+          INSERT INTO public.race_stage_simulation_runs SELECT run,stage,'running','{}' FROM public.fixture_ids;
+          WITH frames AS (
+           SELECT f,jsonb_build_object('checkpointIndex',f,'checkpointId','cp'||f,'raceProgress',jsonb_build_object('kmFromStart',f),'riderStates',
+              (SELECT jsonb_agg(jsonb_build_object('riderId','r'||r,'displayCode','C'||(r%10),'energy',100-f/3.0,'extra',repeat(md5(f::text||':'||r::text),24)) ORDER BY r) FROM generate_series(1,180) r)) AS frame
+           FROM generate_series(0,249) f
+          ), payload AS (
+           SELECT jsonb_build_object('selectedEngineLaneV1','v1_terrain_i','selectedEngineSourceCommit','fb3fc5b64ca346d0c8b7a0c236cf114dcab3a38f','terrainPilotRunId',(SELECT run FROM public.fixture_ids),
+           'step8Substage','riders','step8FrameCursor',0,'phase10Incidents','{}'::jsonb,'finishResolution','{}'::jsonb,'replayTimeline',jsonb_build_object('checkpoints',jsonb_agg(frame ORDER BY f)))::text source FROM frames
+          )
+          INSERT INTO public.race_stage_safe_calculation_v1
+          SELECT stage,run,race,'running',8,token,clock_timestamp()+interval '10 minutes',jsonb_build_object('enrichPages',true,'recoveryLease',token),source,1,clock_timestamp(),null FROM public.fixture_ids CROSS JOIN payload;
+          UPDATE public.fixture_ids SET source_hash=(SELECT md5(checkpoint_text) FROM public.race_stage_safe_calculation_v1);
+          CREATE FUNCTION public.fixture_call(action text,data jsonb DEFAULT '{}',override uuid DEFAULT null) RETURNS jsonb LANGUAGE sql AS $$
+           SELECT public.fixture_recovery(stage,run,coalesce(override,token),action,data) FROM public.fixture_ids
+          $$;
+          CREATE FUNCTION public.fixture_payload() RETURNS jsonb LANGUAGE sql AS $$
+           SELECT jsonb_build_object('phase',p->>'phase','start',p->'start','frames',p->'frames') FROM (SELECT public.fixture_call('enrich_page_read') p) q
+          $$;
+          
+          PAGE_SQL
+          psql -X -v ON_ERROR_STOP=1 -f "$BASE/setup.sql" >/dev/null
+          q "select octet_length(checkpoint_text) from public.race_stage_safe_calculation_v1"
+          test "$(q "select octet_length(checkpoint_text)>39000000 from public.race_stage_safe_calculation_v1")" = t
+          start=$(date +%s%3N)
+          test "$(q "select public.fixture_call('read')->>'status'")" = ready
+          echo "Native stage initialization ms=$(($(date +%s%3N)-start))"
+          q "create table public.fixture_fixed_payload as select public.fixture_payload() p"
+          export -f q
+          seq 1 12 | xargs -P 12 -I{} bash -c 'q "select public.fixture_call('\''enrich_page_commit'\'',p)->>'\''status'\'' from public.fixture_fixed_payload" 2>/dev/null || echo rejected' >"$BASE/claims"
+          test "$(grep -c '^page_saved$' "$BASE/claims")" = 1
+          test "$(grep -c '^rejected$' "$BASE/claims")" = 11
+          test "$(q "select md5(checkpoint_text)=source_hash from public.race_stage_safe_calculation_v1 cross join public.fixture_ids")" = t
+          before="$(q "select next_index from ppm_race_enrich_internal.progress")"
+          PGAPPNAME=held_page psql -X -v ON_ERROR_STOP=1 -Atqc "BEGIN; SELECT public.fixture_call('enrich_page_commit',public.fixture_payload()); SELECT pg_sleep(30); COMMIT;" >"$BASE/held" 2>&1 &
+          worker=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='held_page' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='held_page' and wait_event='PgSleep'")" = 1
+          test "$(q 'select 1')" = 1
+          pg_ctl -D "$BASE/db" -m immediate stop >/dev/null
+          wait "$worker" || true
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          test "$(q "select next_index from ppm_race_enrich_internal.progress")" = "$before"
+          old="$(q 'select token from public.fixture_ids')"
+          q "update public.fixture_ids set token=gen_random_uuid();update public.race_stage_safe_calculation_v1 s set lease_token=i.token,lease_expires_at=clock_timestamp()+interval '90 seconds',checkpoint_json=jsonb_build_object('enrichPages',true,'recoveryLease',i.token) from public.fixture_ids i"
+          test "$(q "select public.fixture_call('read','{}','$old')->>'status'")" = stale
+          i=0
+          while [[ "$(q "select phase from ppm_race_enrich_internal.progress")" != finalize ]]; do
+            test "$(q "select public.fixture_call('enrich_page_commit',public.fixture_payload())->>'status'")" = page_saved
+            ((i+=1)); test "$i" -lt 250
+          done
+          test "$(q "select md5(checkpoint_text)=source_hash from public.race_stage_safe_calculation_v1 cross join public.fixture_ids")" = t
+          start=$(date +%s%3N)
+          test "$(q "select public.fixture_call('enrich_finish')->>'status'")" = saved
+          echo "Native final reconstruction ms=$(($(date +%s%3N)-start))"
+          test "$(q "select jsonb_array_length(checkpoint_text::jsonb#>'{replayTimeline,checkpoints}') from public.race_stage_safe_calculation_v1")" = 250
+          test "$(q "select checkpoint_text::jsonb->>'step8Substage' from public.race_stage_safe_calculation_v1")" = finalize
+          test "$(q 'select count(*) from public.fixture_receipts')" = 1
+          test "$(q 'select count(*) from ppm_race_enrich_internal.progress')" = 0
+          echo "PASS native authored page actions, 12 competing commits exactly once, actual PostgreSQL immediate restart, source retained and stale token denied, bounded pages through both phases, one final save; $i additional pages"
