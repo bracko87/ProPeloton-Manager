@@ -44,6 +44,13 @@ VALUES
 ('proteam',64,66,68,59,75,77,45,80,1200,3000,2500,4000,3000000,10000000,1600000),
 ('worldteam',72,73,75,66,82,84,50,85,2500,6000,6000,15000,10000000,30000000,2500000)
 ON CONFLICT DO NOTHING;
+-- System accounts are catalog/ledger infrastructure, not copied balances.
+INSERT INTO finance.accounts(system_code,currency,kind)
+SELECT v.code,'CASH',v.kind FROM (VALUES
+ ('TREASURY','main'),('SINK','main'),('TAX_AUTHORITY','main'),
+ ('LENDER_OF_LAST_RESORT','main'),('race_penalty_sink','system')
+) v(code,kind)
+WHERE NOT EXISTS (SELECT 1 FROM finance.accounts a WHERE a.system_code=v.code AND a.currency='CASH' AND a.kind=v.kind);
 INSERT INTO private.ppm_guest_auth_gate_v1(id,enabled,verified_at) VALUES(true,true,now()) ON CONFLICT(id) DO UPDATE SET enabled=true,verified_at=now();
 INSERT INTO private.saturn_test_club_rollout_v1(id,enabled,verified_at) VALUES(true,true,now()) ON CONFLICT(id) DO UPDATE SET enabled=true,verified_at=now();
 INSERT INTO private.ppm_public_registration_gate_v1(id,registration_open,registration_phase) VALUES(true,true,'prelaunch_test') ON CONFLICT(id) DO UPDATE SET registration_open=true,registration_phase='prelaunch_test';
