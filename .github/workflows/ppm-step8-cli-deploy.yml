@@ -24,7 +24,7 @@ jobs:
           echo "Existing deployment credential present; value not shown."
       - name: Prepare official pinned CLI
         run: |
-          npm install --prefix "$RUNNER_TEMP/ppm-cli" --no-audit --no-fund supabase@2.109.0
+          npm install --prefix "$RUNNER_TEMP/ppm-cli" --no-audit --no-fund supabase@2.84.2
           "$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase" --version
       - name: Guarded deployment from exact downloaded source
         env:
@@ -83,7 +83,7 @@ jobs:
           else
             echo "BLOCKED: CLI has no verified explicit project flag"; exit 1
           fi
-          grep -q -- '--use-docker' <<<"$deployhelp" || { echo "BLOCKED: explicit --use-docker unavailable in installed CLI"; exit 1; }
+          "$cli" functions deploy "$slug" --use-docker --help >/dev/null 2>&1 || { echo "BLOCKED: explicit --use-docker not accepted by pinned CLI"; exit 1; }
           "$cli" functions download "$slug" "${target[@]}" >download.log 2>&1 || { echo "BLOCKED: download failed; production unchanged"; exit 1; }
           cat > baseline.sha256 <<'MANIFEST'
           ad924f1c32b8291536f016e8b9474bdcbf6abb001a7a280c4cf16856a022c378  supabase/functions/_shared/version-i/candidate-revision.mjs
