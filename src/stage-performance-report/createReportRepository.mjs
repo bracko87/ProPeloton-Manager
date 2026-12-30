@@ -15,7 +15,9 @@ export function createReportRepository(query){
  const conflicts=await read('select 1 from public.race_stage_results where race_id=$1 and stage_id=$2 and simulation_run_id is distinct from $3 limit 1',[raceId,stageId,id]);
  if(conflicts.length||runs.length!==1) throw new Error('result_run_mismatch');
  const incidentRows=await read('select team_id,rider_id,incident_type,incident_severity,km_marker,phase_number,terrain_type,time_loss_seconds,caused_dnf from public.race_stage_incidents where race_id=$1 and stage_id=$2 and simulation_run_id=$3 and team_id=$4',[raceId,stageId,id,teamId]);
- return {run:runs[0],results,incidentRows};
+ const publications=await read('select stage_id,calculation_run_id,calculation_status,completion_status,results_published,results_published_at_real from public.race_operations_stage_status_v1 where stage_id=$1',[stageId]);
+ if(publications.length!==1) throw new Error('published_run_required');
+ return {run:runs[0],results,incidentRows,publication:publications[0]};
  }
  };
 }
