@@ -1,0 +1,1266 @@
+{
+  "status": "OFFLINE_ROUNDING_MODEL_ONLY",
+  "assumption": "Independent nearest-dollar rounding per rank per stage, all positions claimed; mirrors displayed reward schedule, not verified settlement writer",
+  "results": [
+    {
+      "id": "NEW-001",
+      "category": "1.AMA",
+      "fund": 23379,
+      "paid": 23378,
+      "delta": -1
+    },
+    {
+      "id": "NEW-002",
+      "category": "1.AMA",
+      "fund": 24758,
+      "paid": 24757,
+      "delta": -1
+    },
+    {
+      "id": "NEW-003",
+      "category": "1.AMA",
+      "fund": 26137,
+      "paid": 26136,
+      "delta": -1
+    },
+    {
+      "id": "NEW-004",
+      "category": "1.AMA",
+      "fund": 27516,
+      "paid": 27516,
+      "delta": 0
+    },
+    {
+      "id": "NEW-005",
+      "category": "1.AMA",
+      "fund": 28895,
+      "paid": 28894,
+      "delta": -1
+    },
+    {
+      "id": "NEW-006",
+      "category": "1.AMA",
+      "fund": 22273,
+      "paid": 22273,
+      "delta": 0
+    },
+    {
+      "id": "NEW-007",
+      "category": "2.AMA",
+      "fund": 41061,
+      "paid": 41061,
+      "delta": 0
+    },
+    {
+      "id": "NEW-008",
+      "category": "1.AMA",
+      "fund": 25031,
+      "paid": 25031,
+      "delta": 0
+    },
+    {
+      "id": "NEW-009",
+      "category": "1.AMA",
+      "fund": 26410,
+      "paid": 26410,
+      "delta": 0
+    },
+    {
+      "id": "NEW-010",
+      "category": "1.AMA",
+      "fund": 27789,
+      "paid": 27788,
+      "delta": -1
+    },
+    {
+      "id": "NEW-011",
+      "category": "2.AMA",
+      "fund": 47953,
+      "paid": 47952,
+      "delta": -1
+    },
+    {
+      "id": "NEW-012",
+      "category": "1.AMA",
+      "fund": 22546,
+      "paid": 22546,
+      "delta": 0
+    },
+    {
+      "id": "NEW-013",
+      "category": "1.AMA",
+      "fund": 23925,
+      "paid": 23926,
+      "delta": 1
+    },
+    {
+      "id": "NEW-014",
+      "category": "2.AMA",
+      "fund": 32121,
+      "paid": 32120,
+      "delta": -1
+    },
+    {
+      "id": "NEW-015",
+      "category": "1.AMA",
+      "fund": 26683,
+      "paid": 26680,
+      "delta": -3
+    },
+    {
+      "id": "NEW-016",
+      "category": "1.AMA",
+      "fund": 28062,
+      "paid": 28062,
+      "delta": 0
+    },
+    {
+      "id": "NEW-017",
+      "category": "1.AMA",
+      "fund": 29441,
+      "paid": 29443,
+      "delta": 2
+    },
+    {
+      "id": "NEW-018",
+      "category": "1.AMA",
+      "fund": 22819,
+      "paid": 22818,
+      "delta": -1
+    },
+    {
+      "id": "NEW-019",
+      "category": "1.AMA",
+      "fund": 24198,
+      "paid": 24198,
+      "delta": 0
+    },
+    {
+      "id": "NEW-020",
+      "category": "1.AMA",
+      "fund": 25577,
+      "paid": 25579,
+      "delta": 2
+    },
+    {
+      "id": "NEW-021",
+      "category": "2.AMA",
+      "fund": 44182,
+      "paid": 44179,
+      "delta": -3
+    },
+    {
+      "id": "NEW-022",
+      "category": "2.AMA",
+      "fund": 45905,
+      "paid": 45905,
+      "delta": 0
+    },
+    {
+      "id": "NEW-023",
+      "category": "1.AMA",
+      "fund": 29714,
+      "paid": 29716,
+      "delta": 2
+    },
+    {
+      "id": "NEW-024",
+      "category": "1.AMA",
+      "fund": 23092,
+      "paid": 23092,
+      "delta": 0
+    },
+    {
+      "id": "NEW-025",
+      "category": "1.AMA",
+      "fund": 24471,
+      "paid": 24471,
+      "delta": 0
+    },
+    {
+      "id": "NEW-026",
+      "category": "1.AMA",
+      "fund": 25850,
+      "paid": 25851,
+      "delta": 1
+    },
+    {
+      "id": "NEW-027",
+      "category": "1.AMA",
+      "fund": 27229,
+      "paid": 27228,
+      "delta": -1
+    },
+    {
+      "id": "NEW-028",
+      "category": "2.AMA",
+      "fund": 35242,
+      "paid": 35242,
+      "delta": 0
+    },
+    {
+      "id": "NEW-029",
+      "category": "1.AMA",
+      "fund": 29987,
+      "paid": 29988,
+      "delta": 1
+    },
+    {
+      "id": "NEW-030",
+      "category": "1.AMA",
+      "fund": 23365,
+      "paid": 23366,
+      "delta": 1
+    },
+    {
+      "id": "NEW-031",
+      "category": "1.AMA",
+      "fund": 24744,
+      "paid": 24745,
+      "delta": 1
+    },
+    {
+      "id": "NEW-032",
+      "category": "1.AMA",
+      "fund": 26123,
+      "paid": 26121,
+      "delta": -2
+    },
+    {
+      "id": "NEW-033",
+      "category": "2.AMA",
+      "fund": 43857,
+      "paid": 43854,
+      "delta": -3
+    },
+    {
+      "id": "NEW-034",
+      "category": "1.AMA",
+      "fund": 28881,
+      "paid": 28882,
+      "delta": 1
+    },
+    {
+      "id": "NEW-035",
+      "category": "2.AMA",
+      "fund": 47303,
+      "paid": 47306,
+      "delta": 3
+    },
+    {
+      "id": "NEW-036",
+      "category": "1.AMA",
+      "fund": 23638,
+      "paid": 23637,
+      "delta": -1
+    },
+    {
+      "id": "NEW-037",
+      "category": "1.AMA",
+      "fund": 25017,
+      "paid": 25016,
+      "delta": -1
+    },
+    {
+      "id": "NEW-038",
+      "category": "1.AMA",
+      "fund": 26396,
+      "paid": 26397,
+      "delta": 1
+    },
+    {
+      "id": "NEW-039",
+      "category": "1.AMA",
+      "fund": 27775,
+      "paid": 27776,
+      "delta": 1
+    },
+    {
+      "id": "NEW-040",
+      "category": "1.AMA",
+      "fund": 29154,
+      "paid": 29154,
+      "delta": 0
+    },
+    {
+      "id": "NEW-041",
+      "category": "1.AMA",
+      "fund": 22532,
+      "paid": 22531,
+      "delta": -1
+    },
+    {
+      "id": "NEW-042",
+      "category": "2.AMA",
+      "fund": 38363,
+      "paid": 38367,
+      "delta": 4
+    },
+    {
+      "id": "NEW-043",
+      "category": "1.AMA",
+      "fund": 25290,
+      "paid": 25289,
+      "delta": -1
+    },
+    {
+      "id": "NEW-044",
+      "category": "2.AMA",
+      "fund": 41809,
+      "paid": 41812,
+      "delta": 3
+    },
+    {
+      "id": "NEW-045",
+      "category": "1.AMA",
+      "fund": 28048,
+      "paid": 28048,
+      "delta": 0
+    },
+    {
+      "id": "NEW-046",
+      "category": "1.AMA",
+      "fund": 29427,
+      "paid": 29427,
+      "delta": 0
+    },
+    {
+      "id": "NEW-047",
+      "category": "1.AMA",
+      "fund": 22805,
+      "paid": 22803,
+      "delta": -2
+    },
+    {
+      "id": "NEW-048",
+      "category": "1.AMA",
+      "fund": 24184,
+      "paid": 24184,
+      "delta": 0
+    },
+    {
+      "id": "NEW-049",
+      "category": "2.AMA",
+      "fund": 29423,
+      "paid": 29421,
+      "delta": -2
+    },
+    {
+      "id": "NEW-050",
+      "category": "1.AMA",
+      "fund": 26942,
+      "paid": 26943,
+      "delta": 1
+    },
+    {
+      "id": "NEW-051",
+      "category": "1.AMA",
+      "fund": 28321,
+      "paid": 28323,
+      "delta": 2
+    },
+    {
+      "id": "NEW-052",
+      "category": "1.AMA",
+      "fund": 29700,
+      "paid": 29701,
+      "delta": 1
+    },
+    {
+      "id": "NEW-053",
+      "category": "1.AMA",
+      "fund": 23078,
+      "paid": 23078,
+      "delta": 0
+    },
+    {
+      "id": "NEW-054",
+      "category": "1.AMA",
+      "fund": 24457,
+      "paid": 24455,
+      "delta": -2
+    },
+    {
+      "id": "NEW-055",
+      "category": "2.AMA",
+      "fund": 39761,
+      "paid": 39759,
+      "delta": -2
+    },
+    {
+      "id": "NEW-056",
+      "category": "2.AMA",
+      "fund": 41484,
+      "paid": 41482,
+      "delta": -2
+    },
+    {
+      "id": "NEW-057",
+      "category": "1.AMA",
+      "fund": 28594,
+      "paid": 28594,
+      "delta": 0
+    },
+    {
+      "id": "NEW-058",
+      "category": "1.AMA",
+      "fund": 29973,
+      "paid": 29975,
+      "delta": 2
+    },
+    {
+      "id": "NEW-059",
+      "category": "1.AMA",
+      "fund": 23351,
+      "paid": 23350,
+      "delta": -1
+    },
+    {
+      "id": "NEW-060",
+      "category": "1.AMA",
+      "fund": 24730,
+      "paid": 24730,
+      "delta": 0
+    },
+    {
+      "id": "NEW-061",
+      "category": "1.AMA",
+      "fund": 26109,
+      "paid": 26110,
+      "delta": 1
+    },
+    {
+      "id": "NEW-062",
+      "category": "1.AMA",
+      "fund": 27488,
+      "paid": 27488,
+      "delta": 0
+    },
+    {
+      "id": "NEW-063",
+      "category": "2.AMA",
+      "fund": 32544,
+      "paid": 32539,
+      "delta": -5
+    },
+    {
+      "id": "NEW-064",
+      "category": "1.AMA",
+      "fund": 22245,
+      "paid": 22246,
+      "delta": 1
+    },
+    {
+      "id": "NEW-065",
+      "category": "1.AMA",
+      "fund": 23624,
+      "paid": 23623,
+      "delta": -1
+    },
+    {
+      "id": "NEW-066",
+      "category": "2.AMA",
+      "fund": 37713,
+      "paid": 37711,
+      "delta": -2
+    },
+    {
+      "id": "NEW-067",
+      "category": "1.AMA",
+      "fund": 26382,
+      "paid": 26383,
+      "delta": 1
+    },
+    {
+      "id": "NEW-068",
+      "category": "1.AMA",
+      "fund": 27761,
+      "paid": 27760,
+      "delta": -1
+    },
+    {
+      "id": "NEW-069",
+      "category": "1.AMA",
+      "fund": 29140,
+      "paid": 29143,
+      "delta": 3
+    },
+    {
+      "id": "NEW-070",
+      "category": "2.AMA",
+      "fund": 44605,
+      "paid": 44601,
+      "delta": -4
+    },
+    {
+      "id": "NEW-071",
+      "category": "1.AMA",
+      "fund": 23897,
+      "paid": 23895,
+      "delta": -2
+    },
+    {
+      "id": "NEW-072",
+      "category": "1.AMA",
+      "fund": 25276,
+      "paid": 25276,
+      "delta": 0
+    },
+    {
+      "id": "NEW-073",
+      "category": "1.AMA",
+      "fund": 26655,
+      "paid": 26656,
+      "delta": 1
+    },
+    {
+      "id": "NEW-074",
+      "category": "1.AMA",
+      "fund": 28034,
+      "paid": 28033,
+      "delta": -1
+    },
+    {
+      "id": "NEW-075",
+      "category": "1.AMA",
+      "fund": 29413,
+      "paid": 29412,
+      "delta": -1
+    },
+    {
+      "id": "NEW-076",
+      "category": "1.AMA",
+      "fund": 22791,
+      "paid": 22790,
+      "delta": -1
+    },
+    {
+      "id": "NEW-077",
+      "category": "2.AMA",
+      "fund": 35665,
+      "paid": 35660,
+      "delta": -5
+    },
+    {
+      "id": "NEW-078",
+      "category": "1.AMA",
+      "fund": 25549,
+      "paid": 25550,
+      "delta": 1
+    },
+    {
+      "id": "NEW-079",
+      "category": "1.AMA",
+      "fund": 26928,
+      "paid": 26928,
+      "delta": 0
+    },
+    {
+      "id": "NEW-080",
+      "category": "1.AMA",
+      "fund": 28307,
+      "paid": 28308,
+      "delta": 1
+    },
+    {
+      "id": "NEW-081",
+      "category": "1.AMA",
+      "fund": 29686,
+      "paid": 29684,
+      "delta": -2
+    },
+    {
+      "id": "NEW-082",
+      "category": "1.AMA",
+      "fund": 23064,
+      "paid": 23066,
+      "delta": 2
+    },
+    {
+      "id": "NEW-083",
+      "category": "1.AMA",
+      "fund": 24443,
+      "paid": 24445,
+      "delta": 2
+    },
+    {
+      "id": "NEW-084",
+      "category": "2.AMA",
+      "fund": 47726,
+      "paid": 47726,
+      "delta": 0
+    },
+    {
+      "id": "NEW-085",
+      "category": "1.AMA",
+      "fund": 27201,
+      "paid": 27199,
+      "delta": -2
+    },
+    {
+      "id": "NEW-086",
+      "category": "1.AMA",
+      "fund": 28580,
+      "paid": 28581,
+      "delta": 1
+    },
+    {
+      "id": "NEW-087",
+      "category": "1.AMA",
+      "fund": 29959,
+      "paid": 29960,
+      "delta": 1
+    },
+    {
+      "id": "NEW-088",
+      "category": "2.AMA",
+      "fund": 33617,
+      "paid": 33615,
+      "delta": -2
+    },
+    {
+      "id": "NEW-089",
+      "category": "1.AMA",
+      "fund": 24716,
+      "paid": 24717,
+      "delta": 1
+    },
+    {
+      "id": "NEW-090",
+      "category": "1.AMA",
+      "fund": 26095,
+      "paid": 26096,
+      "delta": 1
+    },
+    {
+      "id": "NEW-091",
+      "category": "2.AMA",
+      "fund": 38786,
+      "paid": 38787,
+      "delta": 1
+    },
+    {
+      "id": "NEW-092",
+      "category": "1.AMA",
+      "fund": 28853,
+      "paid": 28852,
+      "delta": -1
+    },
+    {
+      "id": "NEW-093",
+      "category": "1.AMA",
+      "fund": 22231,
+      "paid": 22230,
+      "delta": -1
+    },
+    {
+      "id": "NEW-094",
+      "category": "1.AMA",
+      "fund": 23610,
+      "paid": 23609,
+      "delta": -1
+    },
+    {
+      "id": "NEW-095",
+      "category": "1.AMA",
+      "fund": 24989,
+      "paid": 24991,
+      "delta": 2
+    },
+    {
+      "id": "NEW-096",
+      "category": "1.AMA",
+      "fund": 26368,
+      "paid": 26367,
+      "delta": -1
+    },
+    {
+      "id": "NEW-097",
+      "category": "1.AMA",
+      "fund": 27747,
+      "paid": 27746,
+      "delta": -1
+    },
+    {
+      "id": "NEW-098",
+      "category": "2.AMA",
+      "fund": 29846,
+      "paid": 29846,
+      "delta": 0
+    },
+    {
+      "id": "NEW-099",
+      "category": "2.AMA",
+      "fund": 31569,
+      "paid": 31568,
+      "delta": -1
+    },
+    {
+      "id": "NEW-100",
+      "category": "1.AMA",
+      "fund": 23883,
+      "paid": 23883,
+      "delta": 0
+    },
+    {
+      "id": "NEW-101",
+      "category": "1.AMA",
+      "fund": 25262,
+      "paid": 25262,
+      "delta": 0
+    },
+    {
+      "id": "NEW-102",
+      "category": "1.AMA",
+      "fund": 26641,
+      "paid": 26642,
+      "delta": 1
+    },
+    {
+      "id": "NEW-103",
+      "category": "1.AMA",
+      "fund": 28020,
+      "paid": 28021,
+      "delta": 1
+    },
+    {
+      "id": "NEW-104",
+      "category": "1.AMA",
+      "fund": 29399,
+      "paid": 29400,
+      "delta": 1
+    },
+    {
+      "id": "NEW-105",
+      "category": "2.AMA",
+      "fund": 41907,
+      "paid": 41908,
+      "delta": 1
+    },
+    {
+      "id": "NEW-106",
+      "category": "1.AMA",
+      "fund": 24156,
+      "paid": 24155,
+      "delta": -1
+    },
+    {
+      "id": "NEW-107",
+      "category": "1.AMA",
+      "fund": 25535,
+      "paid": 25532,
+      "delta": -3
+    },
+    {
+      "id": "NEW-108",
+      "category": "1.AMA",
+      "fund": 26914,
+      "paid": 26915,
+      "delta": 1
+    },
+    {
+      "id": "NEW-109",
+      "category": "1.AMA",
+      "fund": 28293,
+      "paid": 28293,
+      "delta": 0
+    },
+    {
+      "id": "NEW-110",
+      "category": "2.AMA",
+      "fund": 29521,
+      "paid": 29521,
+      "delta": 0
+    },
+    {
+      "id": "NEW-111",
+      "category": "1.AMA",
+      "fund": 23050,
+      "paid": 23051,
+      "delta": 1
+    },
+    {
+      "id": "NEW-112",
+      "category": "2.AMA",
+      "fund": 32967,
+      "paid": 32967,
+      "delta": 0
+    },
+    {
+      "id": "NEW-113",
+      "category": "1.AMA",
+      "fund": 25808,
+      "paid": 25808,
+      "delta": 0
+    },
+    {
+      "id": "NEW-114",
+      "category": "1.AMA",
+      "fund": 27187,
+      "paid": 27186,
+      "delta": -1
+    },
+    {
+      "id": "NEW-115",
+      "category": "1.AMA",
+      "fund": 28566,
+      "paid": 28566,
+      "delta": 0
+    },
+    {
+      "id": "NEW-116",
+      "category": "1.AMA",
+      "fund": 29945,
+      "paid": 29946,
+      "delta": 1
+    },
+    {
+      "id": "NEW-117",
+      "category": "1.AMA",
+      "fund": 23323,
+      "paid": 23324,
+      "delta": 1
+    },
+    {
+      "id": "NEW-118",
+      "category": "1.AMA",
+      "fund": 24702,
+      "paid": 24703,
+      "delta": 1
+    },
+    {
+      "id": "NEW-119",
+      "category": "2.AMA",
+      "fund": 45028,
+      "paid": 45026,
+      "delta": -2
+    },
+    {
+      "id": "NEW-120",
+      "category": "1.AMA",
+      "fund": 27460,
+      "paid": 27460,
+      "delta": 0
+    },
+    {
+      "id": "NEW-121",
+      "category": "2.AMA",
+      "fund": 48474,
+      "paid": 48475,
+      "delta": 1
+    },
+    {
+      "id": "NEW-122",
+      "category": "1.AMA",
+      "fund": 22217,
+      "paid": 22219,
+      "delta": 2
+    },
+    {
+      "id": "NEW-123",
+      "category": "1.AMA",
+      "fund": 23596,
+      "paid": 23596,
+      "delta": 0
+    },
+    {
+      "id": "NEW-124",
+      "category": "1.AMA",
+      "fund": 24975,
+      "paid": 24976,
+      "delta": 1
+    },
+    {
+      "id": "NEW-125",
+      "category": "1.AMA",
+      "fund": 26354,
+      "paid": 26355,
+      "delta": 1
+    },
+    {
+      "id": "NEW-126",
+      "category": "2.AMA",
+      "fund": 36088,
+      "paid": 36084,
+      "delta": -4
+    },
+    {
+      "id": "NEW-127",
+      "category": "1.AMA",
+      "fund": 29112,
+      "paid": 29111,
+      "delta": -1
+    },
+    {
+      "id": "NEW-128",
+      "category": "1.AMA",
+      "fund": 22490,
+      "paid": 22489,
+      "delta": -1
+    },
+    {
+      "id": "NEW-129",
+      "category": "1.AMA",
+      "fund": 23869,
+      "paid": 23868,
+      "delta": -1
+    },
+    {
+      "id": "NEW-130",
+      "category": "1.AMA",
+      "fund": 25248,
+      "paid": 25248,
+      "delta": 0
+    },
+    {
+      "id": "RES-001",
+      "category": "1.AMA",
+      "fund": 22000,
+      "paid": 22000,
+      "delta": 0
+    },
+    {
+      "id": "RES-004",
+      "category": "1.AMA",
+      "fund": 25711,
+      "paid": 25712,
+      "delta": 1
+    },
+    {
+      "id": "RES-006",
+      "category": "2.AMA",
+      "fund": 37885,
+      "paid": 37885,
+      "delta": 0
+    },
+    {
+      "id": "RES-007",
+      "category": "2.AMA",
+      "fund": 39662,
+      "paid": 39663,
+      "delta": 1
+    },
+    {
+      "id": "RES-009",
+      "category": "1.AMA",
+      "fund": 23895,
+      "paid": 23894,
+      "delta": -1
+    },
+    {
+      "id": "RES-010",
+      "category": "2.AMA",
+      "fund": 44993,
+      "paid": 44994,
+      "delta": 1
+    },
+    {
+      "id": "RES-011",
+      "category": "1.AMA",
+      "fund": 26369,
+      "paid": 26369,
+      "delta": 0
+    },
+    {
+      "id": "RES-013",
+      "category": "1.AMA",
+      "fund": 28843,
+      "paid": 28845,
+      "delta": 2
+    },
+    {
+      "id": "RES-015",
+      "category": "1.AMA",
+      "fund": 23316,
+      "paid": 23318,
+      "delta": 2
+    },
+    {
+      "id": "RES-016",
+      "category": "1.AMA",
+      "fund": 24553,
+      "paid": 24554,
+      "delta": 1
+    },
+    {
+      "id": "RES-017",
+      "category": "1.AMA",
+      "fund": 25790,
+      "paid": 25789,
+      "delta": -1
+    },
+    {
+      "id": "RES-019",
+      "category": "1.AMA",
+      "fund": 28264,
+      "paid": 28265,
+      "delta": 1
+    },
+    {
+      "id": "RES-021",
+      "category": "1.AMA",
+      "fund": 22737,
+      "paid": 22737,
+      "delta": 0
+    },
+    {
+      "id": "RES-022",
+      "category": "1.AMA",
+      "fund": 23974,
+      "paid": 23975,
+      "delta": 1
+    },
+    {
+      "id": "RES-023",
+      "category": "1.AMA",
+      "fund": 25211,
+      "paid": 25212,
+      "delta": 1
+    },
+    {
+      "id": "RES-024",
+      "category": "1.AMA",
+      "fund": 26448,
+      "paid": 26447,
+      "delta": -1
+    },
+    {
+      "id": "RES-026",
+      "category": "1.AMA",
+      "fund": 28922,
+      "paid": 28922,
+      "delta": 0
+    },
+    {
+      "id": "RES-027",
+      "category": "1.AMA",
+      "fund": 22158,
+      "paid": 22157,
+      "delta": -1
+    },
+    {
+      "id": "RES-028",
+      "category": "1.AMA",
+      "fund": 23395,
+      "paid": 23396,
+      "delta": 1
+    },
+    {
+      "id": "RES-029",
+      "category": "1.AMA",
+      "fund": 24632,
+      "paid": 24633,
+      "delta": 1
+    },
+    {
+      "id": "RES-034",
+      "category": "1.AMA",
+      "fund": 22816,
+      "paid": 22816,
+      "delta": 0
+    },
+    {
+      "id": "RES-036",
+      "category": "1.AMA",
+      "fund": 25290,
+      "paid": 25289,
+      "delta": -1
+    },
+    {
+      "id": "RES-038",
+      "category": "1.AMA",
+      "fund": 27764,
+      "paid": 27765,
+      "delta": 1
+    },
+    {
+      "id": "RES-039",
+      "category": "1.AMA",
+      "fund": 29001,
+      "paid": 29000,
+      "delta": -1
+    },
+    {
+      "id": "RES-040",
+      "category": "1.AMA",
+      "fund": 22237,
+      "paid": 22237,
+      "delta": 0
+    },
+    {
+      "id": "RES-041",
+      "category": "1.AMA",
+      "fund": 23474,
+      "paid": 23476,
+      "delta": 2
+    },
+    {
+      "id": "RES-042",
+      "category": "1.AMA",
+      "fund": 24711,
+      "paid": 24712,
+      "delta": 1
+    },
+    {
+      "id": "RES-043",
+      "category": "2.AMA",
+      "fund": 40631,
+      "paid": 40636,
+      "delta": 5
+    },
+    {
+      "id": "RES-044",
+      "category": "1.AMA",
+      "fund": 27185,
+      "paid": 27184,
+      "delta": -1
+    },
+    {
+      "id": "RES-045",
+      "category": "1.AMA",
+      "fund": 28422,
+      "paid": 28421,
+      "delta": -1
+    },
+    {
+      "id": "RES-046",
+      "category": "1.AMA",
+      "fund": 29659,
+      "paid": 29659,
+      "delta": 0
+    },
+    {
+      "id": "RES-048",
+      "category": "1.AMA",
+      "fund": 24132,
+      "paid": 24134,
+      "delta": 2
+    },
+    {
+      "id": "RES-050",
+      "category": "1.AMA",
+      "fund": 26606,
+      "paid": 26606,
+      "delta": 0
+    },
+    {
+      "id": "RES-052",
+      "category": "1.AMA",
+      "fund": 29080,
+      "paid": 29079,
+      "delta": -1
+    },
+    {
+      "id": "RES-053",
+      "category": "2.AMA",
+      "fund": 37400,
+      "paid": 37402,
+      "delta": 2
+    },
+    {
+      "id": "RES-054",
+      "category": "1.AMA",
+      "fund": 23553,
+      "paid": 23554,
+      "delta": 1
+    },
+    {
+      "id": "RES-055",
+      "category": "1.AMA",
+      "fund": 24790,
+      "paid": 24789,
+      "delta": -1
+    },
+    {
+      "id": "RES-056",
+      "category": "1.AMA",
+      "fund": 26027,
+      "paid": 26025,
+      "delta": -2
+    },
+    {
+      "id": "RES-057",
+      "category": "1.AMA",
+      "fund": 27264,
+      "paid": 27265,
+      "delta": 1
+    },
+    {
+      "id": "RES-058",
+      "category": "1.AMA",
+      "fund": 28501,
+      "paid": 28502,
+      "delta": 1
+    },
+    {
+      "id": "RES-059",
+      "category": "1.AMA",
+      "fund": 29738,
+      "paid": 29738,
+      "delta": 0
+    },
+    {
+      "id": "RES-060",
+      "category": "1.AMA",
+      "fund": 22974,
+      "paid": 22975,
+      "delta": 1
+    },
+    {
+      "id": "RES-061",
+      "category": "1.AMA",
+      "fund": 24211,
+      "paid": 24212,
+      "delta": 1
+    },
+    {
+      "id": "RES-062",
+      "category": "2.AMA",
+      "fund": 32392,
+      "paid": 32396,
+      "delta": 4
+    },
+    {
+      "id": "RES-063",
+      "category": "1.AMA",
+      "fund": 26685,
+      "paid": 26682,
+      "delta": -3
+    },
+    {
+      "id": "RES-064",
+      "category": "1.AMA",
+      "fund": 27922,
+      "paid": 27922,
+      "delta": 0
+    },
+    {
+      "id": "RES-065",
+      "category": "1.AMA",
+      "fund": 29159,
+      "paid": 29158,
+      "delta": -1
+    },
+    {
+      "id": "RES-067",
+      "category": "1.AMA",
+      "fund": 23632,
+      "paid": 23633,
+      "delta": 1
+    },
+    {
+      "id": "RES-068",
+      "category": "1.AMA",
+      "fund": 24869,
+      "paid": 24868,
+      "delta": -1
+    },
+    {
+      "id": "RES-070",
+      "category": "2.AMA",
+      "fund": 46608,
+      "paid": 46606,
+      "delta": -2
+    }
+  ]
+}
