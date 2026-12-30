@@ -1,0 +1,293 @@
+{
+  "status": "PROVISIONAL_DISTANCE_BASELINE",
+  "stages": [
+    {
+      "raceId": "NEW-006",
+      "stage": 1,
+      "name": "Goa Amateur Classic",
+      "distanceKm": 100,
+      "sourceStatus": "BREVET_ROUTE_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-02.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-007",
+      "stage": 1,
+      "name": "Kampot Amateur Tour",
+      "distanceKm": 96.56,
+      "sourceStatus": "DERIVED_SIX_LAPS_ACCESS_GPX_PENDING",
+      "reference": "route-assignment-asia-02.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-007",
+      "stage": 2,
+      "name": "Kampot Amateur Tour",
+      "distanceKm": 88.7,
+      "sourceStatus": "RECORDED_RIDE_GPX_SURFACE_SAFETY_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-10.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-007",
+      "stage": 3,
+      "name": "Kampot Amateur Tour",
+      "distanceKm": 108,
+      "sourceStatus": "TOURING_REFERENCE_GPX_SURFACE_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-11.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-015",
+      "stage": 1,
+      "name": "Kandy Amateur Classic",
+      "distanceKm": 105,
+      "sourceStatus": "OFFICIAL_RACE_REFERENCE_GPX_PENDING",
+      "reference": "route-assignment-asia-02.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-016",
+      "stage": 1,
+      "name": "Chiang Rai Amateur Classic",
+      "distanceKm": 130,
+      "sourceStatus": "RACE_DISTANCE_ENDPOINTS_GPX_PENDING",
+      "reference": "route-assignment-asia-02.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-017",
+      "stage": 1,
+      "name": "Langkawi Amateur Classic",
+      "distanceKm": 96.7,
+      "sourceStatus": "GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-018",
+      "stage": 1,
+      "name": "Mekong Delta Amateur Classic",
+      "distanceKm": 114,
+      "sourceStatus": "2026_STAGE_SPRINTS_KM_40_88_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-07.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-026",
+      "stage": 1,
+      "name": "Cebu Amateur Classic",
+      "distanceKm": 101.7,
+      "sourceStatus": "2012_PUBLISHED_ROAD_RACE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-07.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-027",
+      "stage": 1,
+      "name": "Sun Moon Lake Amateur Classic",
+      "distanceKm": 103,
+      "sourceStatus": "GPX_DISTANCE_DISCREPANCY_AND_WEEKLY_WEATHER_PENDING",
+      "reference": "route-assignment-asia-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-036",
+      "stage": 1,
+      "name": "Aegean Amateur Classic",
+      "distanceKm": 128,
+      "sourceStatus": "OFFICIAL_STAGE_DISTANCE_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-03.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-037",
+      "stage": 1,
+      "name": "Da Lat Amateur Classic",
+      "distanceKm": 140,
+      "sourceStatus": "ROAD_RACE_KHANH_LE_GIANG_LY_PASSES_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-03.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-047",
+      "stage": 1,
+      "name": "Kakheti Amateur Classic",
+      "distanceKm": 65,
+      "sourceStatus": "PAVED_REFERENCE_MIN_DISTANCE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-09.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-048",
+      "stage": 1,
+      "name": "Dilijan Amateur Classic",
+      "distanceKm": 162,
+      "sourceStatus": "ORGANIZER_PLANNED_TOTALS_CONFLICT_FINAL_EDITION_GPX_PENDING",
+      "reference": "route-assignment-asia-04.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-058",
+      "stage": 1,
+      "name": "Almaty Amateur Classic",
+      "distanceKm": 118.6,
+      "sourceStatus": "ROAD_RACE_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-04.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-059",
+      "stage": 1,
+      "name": "Nagano Amateur Classic",
+      "distanceKm": 104.2,
+      "sourceStatus": "TOURISM_ROUTE_ENDPOINT_SURFACE_GPX_PENDING",
+      "reference": "route-assignment-asia-04.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-068",
+      "stage": 1,
+      "name": "Issyk-Kul Amateur Classic",
+      "distanceKm": 100,
+      "sourceStatus": "ROAD_RACE_DISTANCE_ONLY_GPX_PENDING",
+      "reference": "route-assignment-asia-04.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-069",
+      "stage": 1,
+      "name": "Terelj Amateur Classic",
+      "distanceKm": 63,
+      "sourceStatus": "PROVISIONAL_BATCH_81_GPX_MIN_DISTANCE_PENDING",
+      "reference": "route-assignment-final-recovery-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-080",
+      "stage": 1,
+      "name": "Gangwon Amateur Classic",
+      "distanceKm": 105,
+      "sourceStatus": "MEDIO_FONDO_GPX_ENDPOINTS_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-08.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-081",
+      "stage": 1,
+      "name": "Qinghai Amateur Classic",
+      "distanceKm": 120.6,
+      "sourceStatus": "ROADBOOK_CIRCUIT_SECONDARY_ASCENT_GPX_KOM_CATEGORY_CLIMATE_PENDING",
+      "reference": "route-assignment-china-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-090",
+      "stage": 1,
+      "name": "Huangshan Amateur Classic",
+      "distanceKm": 120,
+      "sourceStatus": "DISTANCE_119_VS_120_AND_GPX_PENDING",
+      "reference": "route-assignment-china-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-091",
+      "stage": 1,
+      "name": "Emeishan Amateur Tour",
+      "distanceKm": 100,
+      "sourceStatus": "GPX_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-china-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-091",
+      "stage": 2,
+      "name": "Emeishan Amateur Tour",
+      "distanceKm": 55,
+      "sourceStatus": "SHORT_STAGE_CANDIDATE_SHARED_ROADS_GPX_AND_MIN_DISTANCE_PENDING",
+      "reference": "route-assignment-china-01.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-091",
+      "stage": 3,
+      "name": "Emeishan Amateur Tour",
+      "distanceKm": 68,
+      "sourceStatus": "DERIVED_34KM_PAVED_OUT_AND_BACK_ASCENT_465_GPX_DISTINCTNESS_MIN_DISTANCE_PENDING",
+      "reference": "https://www.spiceroads.com/tours/china-sichuan-heritage-cycling/factsheet#page=4",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-101",
+      "stage": 1,
+      "name": "Cappadocia Amateur Classic",
+      "distanceKm": 167.3,
+      "sourceStatus": "DISTANCE_CONFLICT_156_VS_167_3_GPX_PENDING",
+      "reference": "route-assignment-asia-05.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-102",
+      "stage": 1,
+      "name": "Madaba Amateur Classic",
+      "distanceKm": 74,
+      "sourceStatus": "2023_PROGRAMME_APPROX_DISTANCE_ASCENT_GPX_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-08.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-112",
+      "stage": 1,
+      "name": "Al Batinah Amateur Tour",
+      "distanceKm": 146.8,
+      "sourceStatus": "OFFICIAL_ROADBOOK_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-asia-05.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-112",
+      "stage": 2,
+      "name": "Al Batinah Amateur Tour",
+      "distanceKm": 202.9,
+      "sourceStatus": "PRO_DISTANCE_AMATEUR_LENGTH_GPX_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-06.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-112",
+      "stage": 3,
+      "name": "Al Batinah Amateur Tour",
+      "distanceKm": 180.8,
+      "sourceStatus": "PRO_DISTANCE_AMATEUR_LENGTH_GPX_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-asia-06.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-113",
+      "stage": 1,
+      "name": "Al Ain Amateur Classic",
+      "distanceKm": 161,
+      "sourceStatus": "OFFICIAL_GPX_AVAILABLE_NOT_DOWNLOADED",
+      "reference": "route-assignment-asia-05.csv",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-123",
+      "stage": 1,
+      "name": "Chiang Mai Amateur Classic",
+      "distanceKm": 164.4,
+      "sourceStatus": "HISTORICAL_RACE_DISTANCE_GPX_ASCENT_PENDING",
+      "reference": "https://cyclingflash.com/race/tour-of-thailand-2007/result",
+      "productionStatus": "NOT_APPROVED"
+    },
+    {
+      "raceId": "NEW-124",
+      "stage": 1,
+      "name": "Bali Amateur Classic",
+      "distanceKm": 137.4,
+      "sourceStatus": "SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-gfny.csv",
+      "productionStatus": "NOT_APPROVED"
+    }
+  ]
+}
