@@ -234,7 +234,8 @@
     "coinCostHelp": "Iskoristili ste dva besplatna dodavanja. Ovo dodavanje košta {{coins}} coin.",
     "freeHelp": "Danas je preostalo {{count}} besplatnih dodavanja na listu praćenja.",
     "updateFailed": "Lista praćenja nije mogla biti ažurirana.",
-    "loadFailed": "Lista praćenja nije mogla biti učitana."
+    "loadFailed": "Lista praćenja nije mogla biti učitana.",
+    "compareRider": "Uporedi vozača"
   },
   "staffMarket": {
     "title": "Dostupno osoblje",
