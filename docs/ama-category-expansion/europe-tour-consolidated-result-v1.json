@@ -1,0 +1,83 @@
+{
+  "status": "LOCAL_PASS",
+  "tours": 4,
+  "baselineStages": 12,
+  "withdrawalStages": 12,
+  "simulations": 48,
+  "withdrawalChecks": 8,
+  "failed": 0,
+  "results": [
+    {
+      "id": "NEW-021",
+      "fatigue": [
+        10,
+        19.783333333333335,
+        29.2,
+        34.5
+      ],
+      "gc": 26,
+      "sprint": 26,
+      "kom": 57,
+      "withdrawn": 26,
+      "newGc": 20,
+      "newSprint": 20,
+      "newKom": 57
+    },
+    {
+      "id": "NEW-042",
+      "fatigue": [
+        10,
+        13.083333333333334,
+        14.3,
+        16.483333333333334
+      ],
+      "gc": 11,
+      "sprint": 11,
+      "kom": 11,
+      "withdrawn": 47,
+      "newGc": 11,
+      "newSprint": 11,
+      "newKom": 11
+    },
+    {
+      "id": "NEW-063",
+      "fatigue": [
+        10,
+        13.833333333333334,
+        15.75,
+        20.516666666666666
+      ],
+      "gc": 41,
+      "sprint": 41,
+      "kom": 11,
+      "withdrawn": 11,
+      "newGc": 41,
+      "newSprint": 41,
+      "newKom": 47
+    },
+    {
+      "id": "NEW-119",
+      "fatigue": [
+        10,
+        13.35,
+        21.7,
+        24.95
+      ],
+      "gc": 47,
+      "sprint": 47,
+      "kom": 47,
+      "withdrawn": 47,
+      "newGc": 26,
+      "newSprint": 41,
+      "newKom": 57
+    }
+  ],
+  "source": "User supplied CMD log",
+  "limitations": [
+    "Synthetic terrain and candidate engine",
+    "Forced DNS not natural DNF or production roster enforcement",
+    "Local cumulative classifications",
+    "GC and sprint winner identical in all four baseline tours; specialist balance review needed"
+  ],
+  "production_status": "NOT_APPROVED"
+}
