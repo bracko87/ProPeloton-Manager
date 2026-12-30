@@ -11,9 +11,8 @@ BEGIN
  t:=ppm_global_background_private.tick();
  IF t IN ('idle','critical_reserved') THEN
    v29:=private.ppm_v29_run_scheduled_v1();
-   -- Preserve existing V29 behavior; dispatch only on a verified idle outcome.
-   -- Until the V29 idle return contract is verified, this branch fails closed.
-   IF t='idle' AND v29='idle' AND current_setting('ppm.stage_report_enabled',true)='on' THEN
+   -- V29 returns checked when no settlement is performed; downstream gates still apply.
+   IF t='idle' AND v29='checked' AND current_setting('ppm.stage_report_enabled',true)='on' THEN
      BEGIN
        report_status:=ppm_global_background_private.dispatch_stage_report_v1();
      EXCEPTION WHEN OTHERS THEN
