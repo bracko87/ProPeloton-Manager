@@ -4,7 +4,7 @@ import {validateOfficialRun} from './validateOfficialRun.mjs';
 import {buildTeamReport} from './buildTeamReport.mjs';
 import {processNextReportJob} from './processNextReportJob.mjs';
 // Internal worker only. Each invocation is bounded; never expose raw evidence.
-export async function processReportBatch({withTransaction,canRun,maxJobs=3,maxBytes=32*1024*1024}){
+export async function processReportBatch({withTransaction,canRun,maxJobs=3,retention=true,maxBytes=32*1024*1024}){
  if(!Number.isInteger(maxJobs)||maxJobs<1||maxJobs>5)throw Error('invalid_batch_size');
  let activeQuery;
  const cache=createStageEvidenceCache({maxBytes,load:async k=>{
@@ -15,7 +15,7 @@ export async function processReportBatch({withTransaction,canRun,maxJobs=3,maxBy
  const outcomes=[];
  try{
  for(let i=0;i<maxJobs;i++){
- const outcome=await processNextReportJob({withTransaction,canRun,generate:async({query,key})=>{
+ const outcome=await processNextReportJob({withTransaction,canRun,retention,generate:async({query,key})=>{
  const {rows}=await query('select c.owner_user_id from public.clubs c join auth.users u on u.id=c.owner_user_id where c.id=$1 and c.deleted_at is null and c.is_ai is false and u.is_anonymous is false',[key.teamId]);
  if(rows.length!==1)throw Error('team_ineligible');
  activeQuery=query;
