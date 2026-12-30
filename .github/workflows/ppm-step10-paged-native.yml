@@ -1,0 +1,70 @@
+name: PPM paged result native regression
+on:
+  push:
+    branches: [review/ppm-step10-paged-native-v1]
+    paths: [.github/workflows/ppm-step10-paged-native.yml]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Native PostgreSQL 17.6 durable page and seal fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pg-pages --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17.6 >/dev/null
+          trap 'docker rm -f pg-pages >/dev/null' EXIT
+          for i in $(seq 1 60); do docker exec -u postgres pg-pages pg_isready -q && break; sleep 1; done
+          psqlx() { docker exec -i -u postgres pg-pages psql -X -v ON_ERROR_STOP=1 "$@"; }
+          psqlx <<'SQL'
+          CREATE TABLE upload(id integer PRIMARY KEY,lease integer NOT NULL,cursor integer NOT NULL DEFAULT 0,hash text,committed boolean NOT NULL DEFAULT false);
+          INSERT INTO upload VALUES(1,1);
+          CREATE TABLE frames(id integer,idx integer,frame jsonb NOT NULL,PRIMARY KEY(id,idx));
+          CREATE TABLE player_clock(tick int); INSERT INTO player_clock VALUES(0);
+          CREATE TABLE fixture AS SELECT f AS idx,jsonb_build_object('checkpointIndex',f,'riderStates',(SELECT jsonb_agg(jsonb_build_object('riderId',r,'data',repeat(md5(f::text||':'||r::text),25)) ORDER BY r) FROM generate_series(1,200) r)) AS frame FROM generate_series(0,299) f;
+          ALTER TABLE fixture ADD PRIMARY KEY(idx);
+          CREATE FUNCTION save_page(tok integer,first_idx integer,last_idx integer) RETURNS integer LANGUAGE plpgsql AS $$
+          DECLARE u upload; a integer; n integer;
+          BEGIN
+           SELECT * INTO u FROM upload WHERE id=1 FOR UPDATE;
+           IF u.lease<>tok THEN RETURN -1; END IF;
+           IF last_idx-first_idx NOT BETWEEN 0 AND 7 OR first_idx>u.cursor OR (first_idx<u.cursor AND last_idx>=u.cursor) THEN RAISE EXCEPTION 'cursor'; END IF;
+           SELECT count(*) INTO n FROM fixture WHERE idx BETWEEN first_idx AND last_idx;
+           IF n<>last_idx-first_idx+1 THEN RAISE EXCEPTION 'missing'; END IF;
+           INSERT INTO frames SELECT 1,idx,frame FROM fixture WHERE idx BETWEEN first_idx AND last_idx ON CONFLICT DO NOTHING;
+           IF EXISTS(SELECT FROM frames s JOIN fixture f USING(idx) WHERE s.frame IS DISTINCT FROM f.frame) THEN RAISE EXCEPTION 'immutable'; END IF;
+           UPDATE upload SET cursor=greatest(cursor,last_idx+1) WHERE id=1 RETURNING cursor INTO a;
+           RETURN a;
+          END $$;
+          -- Independent expected full JSONB canonical hash.
+          CREATE TABLE expected AS SELECT md5(jsonb_build_object('a',12,'universalResult',jsonb_build_object('replayTimeline',jsonb_build_object('checkpoints',jsonb_agg(frame ORDER BY idx))))::text) hash FROM fixture;
+          SQL
+          export -f psqlx
+          seq 1 12 | xargs -P 12 -I '{}' bash -ec 'test "$(psqlx -Atc "select save_page(1,0,7)")" = 8'
+          test "$(psqlx -Atc 'select count(*) from frames')" = 8
+          docker kill --signal=KILL pg-pages >/dev/null
+          docker start pg-pages >/dev/null
+          for i in $(seq 1 60); do docker exec -u postgres pg-pages pg_isready -q && break; sleep 1; done
+          test "$(psqlx -Atc 'select cursor from upload')" = 8
+          psqlx -c 'update upload set lease=2,cursor=0'
+          test "$(psqlx -Atc 'select save_page(1,8,15)')" = -1
+          { echo "SET lock_timeout='500ms';"; for i in $(seq 1 100); do echo 'UPDATE player_clock SET tick=tick+1;'; done; } | psqlx >/tmp/clock-pages &
+          player=$!
+          for i in $(seq 0 8 299); do end=$((i+7)); if [ "$end" -gt 299 ]; then end=299; fi; psqlx -Atc "select save_page(2,$i,$end)" >/dev/null; done
+          wait "$player"
+          test "$(psqlx -Atc 'select tick from player_clock')" = 100
+          test "$(psqlx -Atc 'select count(*) from frames')" = 300
+          psqlx <<'SQL'
+          SET work_mem='2MB';
+          \timing on
+          WITH template AS (SELECT jsonb_build_object('a',12,'universalResult',jsonb_build_object('replayTimeline',jsonb_build_object('checkpoints','fixture_placeholder')))::text t),
+          parts AS (SELECT -1 ord,split_part(t,'"fixture_placeholder"',1)||'[' piece FROM template UNION ALL SELECT idx,CASE WHEN idx=0 THEN '' ELSE ', ' END||frame::text FROM frames UNION ALL SELECT 300,']'||split_part(t,'"fixture_placeholder"',2) FROM template)
+          UPDATE upload SET hash=(SELECT md5(string_agg(piece,'' ORDER BY ord)) FROM parts) WHERE id=1 AND cursor=300;
+          DO $$BEGIN IF (SELECT hash FROM upload) IS DISTINCT FROM (SELECT hash FROM expected) THEN RAISE EXCEPTION 'canonical hash mismatch';END IF; IF (SELECT committed FROM upload) THEN RAISE EXCEPTION 'premature receipt';END IF; END$$;
+          UPDATE upload SET committed=true WHERE hash IS NOT NULL AND cursor=300;
+          SELECT sum(octet_length(frame::text)) AS canonical_frame_bytes FROM frames;
+          SQL
+          test "$(psqlx -Atc 'select committed from upload')" = t
+          echo "PASS: native PG 17.6, 12 concurrent identical page writers, hard database restart, stale token fencing, 300 immutable frames x 200 riders, 100 independent clock commits, exact canonical hash and separate final receipt. Synthetic fixture, not production load test."
