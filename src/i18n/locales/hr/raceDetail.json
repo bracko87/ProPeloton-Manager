@@ -410,5 +410,33 @@
     "stageResult": "Rezultat etape",
     "generalClassification": "Generalni poredak",
     "invalidRaceId": "Neispravan ili nedostajući ID utrke."
+  },
+  "stagePerformanceReport": {
+    "stageReport": "Izvješće o učinku etape",
+    "raceReport": "Izvješće o učinku utrke",
+    "closeReport": "Zatvori izvješće",
+    "loading": "Učitavanje…",
+    "reportUnavailable": "Izvješće nije dostupno ili se obrađuje.",
+    "reportError": "Učitavanje nije uspjelo. Pokušajte ponovno.",
+    "evidenceNotice": "Procjene se temelje samo na zabilježenim podacima.",
+    "teamSummary": "Sažetak momčadi",
+    "riderResults": "Rezultati vozača",
+    "tacticalAnalysis": "Taktička analiza",
+    "recovery": "Oporavak",
+    "phaseEnergy": "Energija po fazi",
+    "raceObjectives": "Ciljevi utrke",
+    "resources": "Oprema i prehrana",
+    "incidents": "Incidenti",
+    "recommendations": "Preporuke",
+    "noRecommendations": "Nema preporuka temeljenih na podacima.",
+    "unavailable": "Nedostupno",
+    "unknownRider": "Nepoznati vozač",
+    "yes": "Da",
+    "no": "Ne",
+    "effective": "Učinkovito",
+    "partially_effective": "Djelomično učinkovito",
+    "ineffective": "Neučinkovito",
+    "not_executed": "Nije izvršeno",
+    "not_assessable": "Nije moguće procijeniti"
   }
 }
