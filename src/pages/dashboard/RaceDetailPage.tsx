@@ -27,6 +27,7 @@ import {
   useSearchParams,
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
+import StagePerformanceReportButton from '../../components/StagePerformanceReportButton'
 import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
@@ -21176,6 +21177,19 @@ export default function RaceDetailPage({
             hideLiveResults={hideRaceInformation}
             onOpenReplay={handleOpenReplayPage}
           />
+
+          {resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
+            !hideRaceInformation && !isStageWeatherCanceled(selectedStage) &&
+            userTeamParticipatedInRace(participantTeams, [resolvedViewerClubId]) ? (
+              <StagePerformanceReportButton
+                key={selectedStage.id + ':' + resolvedViewerClubId}
+                stageId={selectedStage.id}
+                teamId={resolvedViewerClubId}
+                oneDay={!race.is_stage_race}
+                locale={i18n.resolvedLanguage || i18n.language || 'en'}
+                t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })}
+              />
+            ) : null}
 
           {!hideRaceInformation ? (
 <div data-tutorial-target="race-review">
