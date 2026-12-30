@@ -1331,7 +1331,7 @@ export default function Header({
               </div>
 
               <div className="py-1">
-                {profileMenuItems.filter(item => permanentlyRegistered || (item.path !== '/dashboard/pro' && item.path !== '/dashboard/invite-friends')).map(item => {
+                {profileMenuItems.filter(item => permanentlyRegistered || (item.path !== '/dashboard/pro' && item.path !== '/dashboard/invite-friends' && item.path !== '/dashboard/forum')).map(item => {
                   const isInboxItem =
                     item.path ===
                     '/dashboard/inbox'
