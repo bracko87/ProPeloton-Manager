@@ -1,0 +1,89 @@
+name: PPM daily context current-date native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-current-day-context-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Native PostgreSQL 17.6 synthetic current-day context
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name pg-current-context --network none -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17.6 >/dev/null
+          trap 'docker rm -f pg-current-context >/dev/null' EXIT
+          for i in $(seq 1 60); do docker exec -u postgres pg-current-context pg_isready -q && break; sleep 1; done
+          psqlx() { docker exec -i -u postgres pg-current-context psql -X -v ON_ERROR_STOP=1 "$@"; }
+          psqlx <<'SQL'
+          CREATE ROLE player;
+          CREATE SCHEMA worker_ctx;
+          REVOKE ALL ON SCHEMA worker_ctx FROM PUBLIC,player;
+          CREATE TABLE live_clock(id boolean PRIMARY KEY, game_at timestamp,tick bigint);
+          INSERT INTO live_clock VALUES(true,'2000-02-12 01:15',1);
+          CREATE TABLE live_config(id boolean PRIMARY KEY,paused boolean);
+          INSERT INTO live_config VALUES(true,false);
+          GRANT SELECT ON live_clock TO player;
+          CREATE TABLE worker_ctx.contexts(pid int,xid xid8,state live_clock,config live_config,PRIMARY KEY(pid,xid));
+          ALTER TABLE worker_ctx.contexts ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON worker_ctx.contexts FROM PUBLIC,player;
+          CREATE TABLE receipts(game_at date PRIMARY KEY);
+          CREATE TABLE transactions(id integer PRIMARY KEY,at_game timestamp);
+          GRANT INSERT,SELECT ON transactions TO player;
+          CREATE FUNCTION worker_ctx.enter(d date) RETURNS bool LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+          DECLARE r record; s public.live_clock;c public.live_config;
+          BEGIN
+            SELECT a AS state,b AS config INTO STRICT r FROM public.live_clock a CROSS JOIN public.live_config b WHERE a.id AND b.id;
+            s:=r.state;c:=r.config;
+            IF d IS DISTINCT FROM s.game_at::date THEN RETURN false;END IF;
+            s.game_at:=d::timestamp;c.paused:=true;
+            INSERT INTO worker_ctx.contexts VALUES(pg_backend_pid(),pg_current_xact_id(),s,c);
+            RETURN true;
+          END $$;
+          CREATE FUNCTION worker_ctx.leave() RETURNS void LANGUAGE sql AS $$DELETE FROM worker_ctx.contexts WHERE pid=pg_backend_pid() AND xid=pg_current_xact_id_if_assigned()$$;
+          CREATE FUNCTION worker_ctx.state() RETURNS timestamp LANGUAGE sql STABLE AS $$SELECT coalesce((SELECT (state).game_at FROM worker_ctx.contexts WHERE pid=pg_backend_pid() AND xid=pg_current_xact_id_if_assigned()),(SELECT game_at FROM public.live_clock WHERE id))$$;
+          REVOKE ALL ON ALL FUNCTIONS IN SCHEMA worker_ctx FROM PUBLIC,player;
+          CREATE FUNCTION visible_clock() RETURNS timestamp LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN RETURN worker_ctx.state();END$$;
+          CREATE FUNCTION stamp_tx() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$BEGIN IF NEW.at_game IS NULL THEN NEW.at_game:=public.visible_clock();END IF;RETURN NEW;END$$;
+          CREATE TRIGGER stamp BEFORE INSERT ON transactions FOR EACH ROW EXECUTE FUNCTION stamp_tx();
+          SQL
+          psqlx > /tmp/worker-result <<'SQL' &
+          BEGIN;
+          SELECT pg_advisory_xact_lock(7722002);
+          DO $$BEGIN IF NOT worker_ctx.enter('2000-02-12') OR public.visible_clock() IS DISTINCT FROM timestamp '2000-02-12 00:00' THEN RAISE EXCEPTION 'context failure';END IF;END$$;
+          SELECT pg_sleep(18);
+          DO $$BEGIN IF visible_clock() IS DISTINCT FROM timestamp '2000-02-12 00:00' THEN RAISE EXCEPTION 'clock interfered';END IF;END$$;
+          INSERT INTO transactions VALUES(1,NULL),(2,'1999-12-31 23:59');
+          INSERT INTO receipts VALUES(visible_clock()::date);
+          SELECT worker_ctx.leave();
+          COMMIT;
+          SQL
+          worker=$!
+          for i in $(seq 1 30); do test "$(psqlx -Atc "select count(*) from pg_locks where locktype='advisory' and granted and objid=7722002")" = 1 && break; sleep .2; done
+          test "$(psqlx -Atc "select count(*) from pg_locks where locktype='advisory' and granted and objid=7722002")" = 1
+          export -f psqlx
+          seq 1 40 | xargs -P 8 -I '{}' bash -ec 'test "$(psqlx -Atc "select pg_try_advisory_xact_lock(7722002)")" = f'
+          test "$(psqlx -Atc "set role player; select visible_clock();")" = $'SET\n2000-02-12 01:15:00'
+          { echo "SET lock_timeout='500ms';"; for i in $(seq 1 100); do echo "UPDATE live_clock SET game_at=game_at+interval '1 minute',tick=tick+1 WHERE id;"; done; } | psqlx >/tmp/clock-result
+          test "$(grep -c '^UPDATE 1$' /tmp/clock-result)" = 100
+          test "$(psqlx -Atc "select count(*) from pg_locks where locktype='advisory' and granted and objid=7722002")" = 1
+          psqlx -c "set role player; insert into transactions values(3,null)"
+          wait "$worker"; cat /tmp/worker-result
+          test "$(psqlx -Atc "select at_game from transactions where id=1")" = '2000-02-12 00:00:00'
+          test "$(psqlx -Atc "select at_game from transactions where id=2")" = '1999-12-31 23:59:00'
+          test "$(psqlx -Atc "select at_game from transactions where id=3")" = '2000-02-12 02:55:00'
+          test "$(psqlx -Atc "select count(*) from receipts where game_at='2000-02-12'")" = 1
+          test "$(psqlx -Atc "select count(*) from worker_ctx.contexts")" = 0
+          test "$(psqlx -Atc "select worker_ctx.enter('2000-02-11')")" = f
+          psqlx -c "BEGIN; SELECT worker_ctx.enter('2000-02-12'); ROLLBACK;"
+          test "$(psqlx -Atc "select count(*) from worker_ctx.contexts")" = 0
+          if psqlx -c "set role player; select worker_ctx.enter('2000-02-12');"; then exit 1; fi
+          docker restart pg-current-context >/dev/null
+          for i in $(seq 1 60); do docker exec -u postgres pg-current-context pg_isready -q && break; sleep 1; done
+          test "$(psqlx -Atc "select count(*) from receipts")" = 1
+          test "$(psqlx -Atc "select count(*) from worker_ctx.contexts")" = 0
+          test "$(psqlx -Atc "select visible_clock()")" = "2000-02-12 02:55:00"
+          echo "PASS: current-date admission, 40 competing claimants, 100 independent clock commits while worker active, separate player finance timestamp, exact receipt, rollback, private ACL and restart. Synthetic only."
