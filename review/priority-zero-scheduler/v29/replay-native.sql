@@ -13,7 +13,7 @@ DECLARE a record; n int:=0;
 BEGIN
  LOCK TABLE fixture_riders,fixture_bank,fixture_ledger IN SHARE ROW EXCLUSIVE MODE;
  LOCK TABLE fixture_activity IN SHARE MODE;
- IF EXISTS(SELECT FROM fixture_ledger l LEFT JOIN fixture_activity a ON a.rider=l.rider AND a.day=l.day WHERE l.timeline=1 AND (a.rider IS NULL OR a.source IS DISTINCT FROM l.source OR a.gain IS DISTINCT FROM l.gain OR a.focus IS DISTINCT FROM l.focus)) THEN RAISE EXCEPTION 'credit conflict'; END IF;
+ IF EXISTS(SELECT FROM fixture_ledger l LEFT JOIN fixture_activity act ON act.rider=l.rider AND act.day=l.day WHERE l.timeline=1 AND (act.rider IS NULL OR act.source IS DISTINCT FROM l.source OR act.gain IS DISTINCT FROM l.gain OR act.focus IS DISTINCT FROM l.focus)) THEN RAISE EXCEPTION 'credit conflict'; END IF;
  FOR a IN SELECT r.* FROM fixture_activity r WHERE r.gain>0 AND (NOT p_new OR NOT EXISTS(SELECT 1 FROM fixture_ledger l WHERE l.timeline=1 AND l.rider=r.rider AND l.day=r.day AND l.source=r.source AND l.event_key='daily' AND l.gain=r.gain AND l.focus=r.focus)) ORDER BY rider,day LOOP
   n:=n+1;
   INSERT INTO fixture_ledger VALUES(1,a.rider,a.day,a.source,'daily',a.gain,a.focus) ON CONFLICT DO NOTHING;
