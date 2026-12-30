@@ -55,11 +55,11 @@ begin
  insert into public.ppm_forum_topic_views(thread_id,user_id) values(p_thread_id,auth.uid()) on conflict do nothing;
 end $$;
 create function public.ppm_forum_view_count_v1(p_thread_id uuid) returns bigint language sql stable security definer set search_path='' as $$
- select count(*) from public.ppm_forum_topic_views where thread_id=p_thread_id
+ select count(*) from public.ppm_forum_topic_views where thread_id=p_thread_id and auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true)
 $$;
 revoke all on function public.ppm_forum_record_view_v1(uuid),public.ppm_forum_view_count_v1(uuid) from public,anon,authenticated;
 grant execute on function public.ppm_forum_record_view_v1(uuid) to authenticated;
-grant execute on function public.ppm_forum_view_count_v1(uuid) to anon,authenticated;
+grant execute on function public.ppm_forum_view_count_v1(uuid) to authenticated;
 
 
 -- 20261224213000_forum_own_reply_removal
@@ -69,7 +69,7 @@ declare uid uuid := auth.uid(); nm text; adm boolean; tid uuid; target public.pp
 begin
  if uid is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,true) then raise exception 'Permanent account required'; end if;
  select nullif(btrim(username),'') into nm from public.profiles where id=uid;
- adm := coalesce(public.is_app_admin_v1(),false);
+ adm := coalesce(public.ppm_forum_is_admin_v1(),false);
  if nm is null or nm='' then
   if not adm then raise exception 'Manager profile required'; end if;
   nm := 'Administrator';
@@ -136,13 +136,13 @@ language sql stable security definer set search_path='' as $avatars$
  select distinct on (p.owner_user_id) p.owner_user_id,p.logo_path
  from public.clubs p
  where p.owner_user_id=any(p_author_ids)
- and cardinality(p_author_ids)<=21 and p.deleted_at is null and p.archived_at is null and p.is_ai is false
+ and auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true) and cardinality(p_author_ids)<=21 and p.deleted_at is null and p.archived_at is null and p.is_ai is false
  and (exists(select 1 from public.ppm_forum_threads t where t.author_id=p.owner_user_id)
  or exists(select 1 from public.ppm_forum_replies r where r.author_id=p.owner_user_id))
  order by p.owner_user_id,p.id
 $avatars$;
 revoke all on function public.ppm_forum_author_avatars_v1(uuid[]) from public,anon,authenticated;
-grant execute on function public.ppm_forum_author_avatars_v1(uuid[]) to anon,authenticated;
+grant execute on function public.ppm_forum_author_avatars_v1(uuid[]) to authenticated;
 
 
 -- 20261224215000_forum_likes
@@ -161,7 +161,7 @@ returns table(post_id uuid,likes bigint,liked boolean)
 language sql stable security definer set search_path='' as $likes$
  select coalesce(l.thread_id,l.reply_id),count(*),coalesce(bool_or(l.user_id=auth.uid()),false)
  from public.ppm_forum_likes l
- where l.thread_id=p_thread_id or l.reply_id in (select r.id from public.ppm_forum_replies r where r.thread_id=p_thread_id)
+ where auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true) and (l.thread_id=p_thread_id or l.reply_id in (select r.id from public.ppm_forum_replies r where r.thread_id=p_thread_id))
  group by coalesce(l.thread_id,l.reply_id)
 $likes$;
 create function public.ppm_forum_like_set_v1(p_post_id uuid,p_reply boolean,p_liked boolean)
@@ -178,16 +178,17 @@ begin
 end;
 $like$;
 revoke all on function public.ppm_forum_likes_v1(uuid),public.ppm_forum_like_set_v1(uuid,boolean,boolean) from public,anon,authenticated;
-grant execute on function public.ppm_forum_likes_v1(uuid) to anon,authenticated;
+grant execute on function public.ppm_forum_likes_v1(uuid) to authenticated;
 grant execute on function public.ppm_forum_like_set_v1(uuid,boolean,boolean) to authenticated;
 
 
 -- 20261224215500_forum_images
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
-values ('ppm-forum-images','ppm-forum-images',true,1048576,array['image/jpeg','image/png','image/webp'])
+values ('ppm-forum-images','ppm-forum-images',false,1048576,array['image/jpeg','image/png','image/webp'])
 on conflict(id) do nothing;
 create policy forum_image_insert on storage.objects for insert to authenticated
 with check (bucket_id='ppm-forum-images' and (storage.foldername(name))[1]=auth.uid()::text and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
+create policy ppm_forum_image_read on storage.objects for select to authenticated using (bucket_id='ppm-forum-images' and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
 create policy forum_image_delete on storage.objects for delete to authenticated
 using (bucket_id='ppm-forum-images' and (storage.foldername(name))[1]=auth.uid()::text);
 
