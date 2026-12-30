@@ -10,7 +10,7 @@ type Post = {id:string;author_id:string;author_name:string;body:string;created_a
 type Thread = Post & {category_id:string;title:string;pinned:boolean;locked:boolean;updated_at:string}
 type Report = {id:string;thread_id:string;reply_id:string|null;reason:string;created_at:string}
 function ForumAvatar({name,path}:{name:string;path:string|null}){
- const url: string | null = null // Team logo resolver to be integrated after storage policy review
+ const url = path && (/^https:\/\//i.test(path) || path.startsWith('data:image/svg+xml;base64,')) ? path : path ? supabase.storage.from('club-logos').getPublicUrl(path).data.publicUrl : null
  const [failed,setFailed]=useState(false)
  useEffect(()=>setFailed(false),[url])
  return <div className="ppm-forum-avatar">{url && !failed ? <img src={url} alt={name} onError={()=>setFailed(true)}/> : name.slice(0,1)}</div>
@@ -193,7 +193,7 @@ export default function ForumPage(){
  <div className="ppm-forum">
  <section className="ppm-forum-panel">
  <header className="ppm-forum-heading"><div><span className="ppm-forum-eyebrow">Community</span><h2>Forum</h2><p>Discuss ProPeloton Manager with other players.</p></div>{user && !user.is_anonymous && <label className="ppm-forum-preference"><span><input type="checkbox" checked={notifications} disabled={!preferenceReady} onChange={e=>void changeNotifications(e.target.checked)}/> Forum notifications</span><small>Notify me about new topics and replies.</small></label>}</header>
- <nav className="ppm-forum-actions"><Link to="/dashboard/forum">All categories</Link><button type="button" onClick={()=>setRulesOpen(v=>!v)}>Forum rules</button>{current && <Link to={'/dashboard/forum?category='+current.id}>{current.title}</Link>}{isAdmin && <><button onClick={()=>setAdminOpen(v=>!v)}>Forum administration</button>{adminOpen && <><button onClick={()=>setShowReports(v=>!v)}>Moderation reports</button><button disabled={busy} onClick={()=>saveCategory()}>Add category</button>{current && <button disabled={busy} onClick={()=>saveCategory(current)}>Edit category</button>}</>}</>}</nav>
+ <nav className="ppm-forum-actions"><Link to="/dashboard/forum">All categories</Link><a href="https://discord.gg/BpgqTXsjAW" target="_blank" rel="noopener noreferrer">Discord community</a><button type="button" onClick={()=>setRulesOpen(v=>!v)}>Forum rules</button>{current && <Link to={'/dashboard/forum?category='+current.id}>{current.title}</Link>}{isAdmin && <><button onClick={()=>setAdminOpen(v=>!v)}>Forum administration</button>{adminOpen && <><button onClick={()=>setShowReports(v=>!v)}>Moderation reports</button><button disabled={busy} onClick={()=>saveCategory()}>Add category</button>{current && <button disabled={busy} onClick={()=>saveCategory(current)}>Edit category</button>}</>}</>}</nav>
  {rulesOpen && <section className="ppm-forum-board" style={{padding:16}}><h2>Official forum rules</h2><ol><li>Respect other players. No harassment, insults or discrimination.</li><li>Keep discussions in the appropriate category.</li><li>No spam, unauthorized advertising or malicious links.</li><li>Do not share private information or inappropriate images.</li><li>Administrators may remove content that violates these rules.</li></ol><button onClick={()=>setRulesOpen(false)}>Close rules</button></section>}
  {!canPost && <p>Register a permanent manager account to create topics and reply. <Link to={user?.is_anonymous ? "/register" : "/register"}>Register</Link></p>}
  {error && <p role="alert">{error}</p>}
