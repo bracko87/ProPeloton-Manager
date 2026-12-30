@@ -11,7 +11,7 @@ create table public.rider_scout_reports(club_id uuid,rider_id uuid);
 create table public.transfer_shortlist(club_id uuid,target_id uuid,target_type text,removed_at timestamptz);
 create function public.get_my_primary_club_id() returns uuid language sql stable as $$ select id from public.clubs where owner_user_id=auth.uid() order by id limit 1 $$;
 create function public.get_external_rider_profile(p_rider_id uuid) returns jsonb language sql stable as $$
-select jsonb_build_object('profile',jsonb_build_object('id',p_rider_id),'publicView',jsonb_build_object('overall',jsonb_build_object('exact',99)), 'scoutReport',case when p_rider_id='00000000-0000-0000-0000-000000000012' then jsonb_build_object('report',jsonb_build_object('overall',jsonb_build_object('label','70–80'))) else null end)
+select jsonb_build_object('profile',jsonb_build_object('id',p_rider_id,'salary',99999,'marketValue',999999,'displayName','Test rider'),'publicView',jsonb_build_object('overall',jsonb_build_object('exact',99)), 'scoutReport',case when p_rider_id='00000000-0000-0000-0000-000000000012' then jsonb_build_object('report',jsonb_build_object('overall',jsonb_build_object('label','70–80'))) else null end)
 $$;
 \ir secure-comparison-candidate.sql
 insert into clubs values ('00000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000100'),('00000000-0000-0000-0000-000000000002','00000000-0000-0000-0000-000000000200');
@@ -33,6 +33,7 @@ begin
  if p#>>'{metrics,overall,label}' is distinct from '70–80' or p#>>'{metrics,overall,exact}' is not null then raise exception 'Scout precision failure'; end if;
  p:=public.get_rider_comparison_profile_v1('00000000-0000-0000-0000-000000000013');
  if p->'metrics' is distinct from '{}'::jsonb then raise exception 'Shortlist leak'; end if;
+ if p->'profile' ? 'salary' or p->'profile' ? 'marketValue' or p#>>'{profile,displayName}' is distinct from 'Test rider' then raise exception 'Shortlist profile allowlist failure'; end if;
  foreach rid in array array['00000000-0000-0000-0000-000000000014'::uuid,'00000000-0000-0000-0000-000000000015'::uuid,'00000000-0000-0000-0000-000000000016'::uuid] loop
  begin perform public.get_rider_comparison_profile_v1(rid); raise exception 'Unauthorized rider accepted'; exception when insufficient_privilege then null; end;
  end loop;
