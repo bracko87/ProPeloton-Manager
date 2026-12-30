@@ -1,0 +1,353 @@
+{
+  "status": "PROPOSAL_ONLY",
+  "method": "Minimize absolute date shifts with fixed race order and duration, first race in January, cyclic proxy gap targets",
+  "totalAbsoluteShift": 269,
+  "changes": [
+    {
+      "id": "NEW-006",
+      "country": "IN",
+      "name": "Goa Amateur Classic",
+      "month": "Jan",
+      "start": 5,
+      "end": 5,
+      "newStart": 0,
+      "newEnd": 0,
+      "shift": -5
+    },
+    {
+      "id": "NEW-007",
+      "country": "KH",
+      "name": "Kampot Amateur Tour",
+      "month": "Jan",
+      "start": 8,
+      "end": 10,
+      "newStart": 5,
+      "newEnd": 7,
+      "shift": -3
+    },
+    {
+      "id": "RES-034",
+      "country": "KH",
+      "name": "Bokor Highlands Classic",
+      "month": "Jan",
+      "start": 13,
+      "end": 13,
+      "newStart": 10,
+      "newEnd": 10,
+      "shift": -3
+    },
+    {
+      "id": "RES-035",
+      "country": "KH",
+      "name": "Phnom Penh Mekong Team Chrono",
+      "month": "Jan",
+      "start": 16,
+      "end": 16,
+      "newStart": 13,
+      "newEnd": 13,
+      "shift": -3
+    },
+    {
+      "id": "RES-036",
+      "country": "KH",
+      "name": "Tonlé Sap Plains Classic",
+      "month": "Jan",
+      "start": 19,
+      "end": 19,
+      "newStart": 16,
+      "newEnd": 16,
+      "shift": -3
+    },
+    {
+      "id": "RES-044",
+      "country": "MM",
+      "name": "Naypyidaw Grand Prix",
+      "month": "Jan",
+      "start": 27,
+      "end": 27,
+      "newStart": 29,
+      "newEnd": 29,
+      "shift": 2
+    },
+    {
+      "id": "NEW-015",
+      "country": "LK",
+      "name": "Kandy Amateur Classic",
+      "month": "Feb",
+      "start": 31,
+      "end": 31,
+      "newStart": 34,
+      "newEnd": 34,
+      "shift": 3
+    },
+    {
+      "id": "NEW-016",
+      "country": "TH",
+      "name": "Chiang Rai Amateur Classic",
+      "month": "Feb",
+      "start": 32,
+      "end": 32,
+      "newStart": 39,
+      "newEnd": 39,
+      "shift": 7
+    },
+    {
+      "id": "NEW-017",
+      "country": "MY",
+      "name": "Langkawi Amateur Classic",
+      "month": "Feb",
+      "start": 33,
+      "end": 33,
+      "newStart": 42,
+      "newEnd": 42,
+      "shift": 9
+    },
+    {
+      "id": "NEW-018",
+      "country": "VN",
+      "name": "Mekong Delta Amateur Classic",
+      "month": "Feb",
+      "start": 34,
+      "end": 34,
+      "newStart": 46,
+      "newEnd": 46,
+      "shift": 12
+    },
+    {
+      "id": "RES-003",
+      "country": "BD",
+      "name": "Tour of Bangladesh",
+      "month": "Feb",
+      "start": 35,
+      "end": 39,
+      "newStart": 50,
+      "newEnd": 54,
+      "shift": 15
+    },
+    {
+      "id": "RES-031",
+      "country": "IN",
+      "name": "Tour of India",
+      "month": "Feb",
+      "start": 40,
+      "end": 46,
+      "newStart": 57,
+      "newEnd": 63,
+      "shift": 17
+    },
+    {
+      "id": "RES-047",
+      "country": "MV",
+      "name": "Tour of Maldives",
+      "month": "Feb",
+      "start": 47,
+      "end": 50,
+      "newStart": 68,
+      "newEnd": 71,
+      "shift": 21
+    },
+    {
+      "id": "RES-069",
+      "country": "YE",
+      "name": "Tour of Yemen",
+      "month": "Feb",
+      "start": 51,
+      "end": 52,
+      "newStart": 76,
+      "newEnd": 77,
+      "shift": 25
+    },
+    {
+      "id": "NEW-026",
+      "country": "PH",
+      "name": "Cebu Amateur Classic",
+      "month": "Mar",
+      "start": 59,
+      "end": 59,
+      "newStart": 83,
+      "newEnd": 83,
+      "shift": 24
+    },
+    {
+      "id": "NEW-027",
+      "country": "TW",
+      "name": "Sun Moon Lake Amateur Classic",
+      "month": "Mar",
+      "start": 62,
+      "end": 62,
+      "newStart": 88,
+      "newEnd": 88,
+      "shift": 26
+    },
+    {
+      "id": "RES-053",
+      "country": "PK",
+      "name": "Pakistani Tour",
+      "month": "Mar",
+      "start": 65,
+      "end": 68,
+      "newStart": 93,
+      "newEnd": 96,
+      "shift": 28
+    },
+    {
+      "id": "NEW-036",
+      "country": "TR",
+      "name": "Aegean Amateur Classic",
+      "month": "Apr",
+      "start": 90,
+      "end": 90,
+      "newStart": 101,
+      "newEnd": 101,
+      "shift": 11
+    },
+    {
+      "id": "NEW-037",
+      "country": "VN",
+      "name": "Da Lat Amateur Classic",
+      "month": "Apr",
+      "start": 93,
+      "end": 93,
+      "newStart": 107,
+      "newEnd": 107,
+      "shift": 14
+    },
+    {
+      "id": "RES-038",
+      "country": "LB",
+      "name": "Grand Prix of Mount Lebanon",
+      "month": "Apr",
+      "start": 96,
+      "end": 96,
+      "newStart": 113,
+      "newEnd": 113,
+      "shift": 17
+    },
+    {
+      "id": "NEW-058",
+      "country": "KZ",
+      "name": "Almaty Amateur Classic",
+      "month": "Jun",
+      "start": 151,
+      "end": 151,
+      "newStart": 148,
+      "newEnd": 148,
+      "shift": -3
+    },
+    {
+      "id": "NEW-068",
+      "country": "KG",
+      "name": "Issyk-Kul Amateur Classic",
+      "month": "Jul",
+      "start": 181,
+      "end": 181,
+      "newStart": 179,
+      "newEnd": 179,
+      "shift": -2
+    },
+    {
+      "id": "NEW-069",
+      "country": "MN",
+      "name": "Terelj Amateur Classic",
+      "month": "Jul",
+      "start": 184,
+      "end": 184,
+      "newStart": 183,
+      "newEnd": 183,
+      "shift": -1
+    },
+    {
+      "id": "RES-045",
+      "country": "MN",
+      "name": "Ulaanbaatar Steppe Classic",
+      "month": "Jul",
+      "start": 193,
+      "end": 193,
+      "newStart": 194,
+      "newEnd": 194,
+      "shift": 1
+    },
+    {
+      "id": "RES-061",
+      "country": "TJ",
+      "name": "Grand Prix of Tajikistan",
+      "month": "Jul",
+      "start": 196,
+      "end": 196,
+      "newStart": 199,
+      "newEnd": 199,
+      "shift": 3
+    },
+    {
+      "id": "NEW-048",
+      "country": "AM",
+      "name": "Dilijan Amateur Classic",
+      "month": "Aug",
+      "start": 220,
+      "end": 220,
+      "newStart": 221,
+      "newEnd": 221,
+      "shift": 1
+    },
+    {
+      "id": "RES-066",
+      "country": "UZ",
+      "name": "Tour of Uzbekistan",
+      "month": "Sep",
+      "start": 251,
+      "end": 255,
+      "newStart": 253,
+      "newEnd": 257,
+      "shift": 2
+    },
+    {
+      "id": "RES-050",
+      "country": "NP",
+      "name": "Kathmandu Valley Classic",
+      "month": "Oct",
+      "start": 285,
+      "end": 285,
+      "newStart": 287,
+      "newEnd": 287,
+      "shift": 2
+    },
+    {
+      "id": "RES-062",
+      "country": "TM",
+      "name": "Tour of Turkmenistan",
+      "month": "Oct",
+      "start": 288,
+      "end": 290,
+      "newStart": 291,
+      "newEnd": 293,
+      "shift": 3
+    },
+    {
+      "id": "RES-058",
+      "country": "SY",
+      "name": "Tour of Syria",
+      "month": "Nov",
+      "start": 312,
+      "end": 312,
+      "newStart": 313,
+      "newEnd": 313,
+      "shift": 1
+    },
+    {
+      "id": "NEW-123",
+      "country": "TH",
+      "name": "Chiang Mai Amateur Classic",
+      "month": "Dec",
+      "start": 334,
+      "end": 334,
+      "newStart": 332,
+      "newEnd": 332,
+      "shift": -2
+    }
+  ],
+  "limitations": [
+    "Day indexes zero-based non-leap year",
+    "Climate and worldwide overlap pending",
+    "No master changes"
+  ]
+}
