@@ -21,6 +21,22 @@ try{
  create table public.race_operations_stage_status_v1(stage_id uuid,race_id uuid,calculation_run_id uuid,results_published boolean,completion_status text,calculation_status text,is_cancelled boolean);
  create table public.race_stage_results(stage_id uuid,race_id uuid,team_id uuid,simulation_run_id uuid);`);
  for(const name of ['lease-claim-review.sql','lease-completion-review.sql'])await q(load(name));
+ for(const role of ['anon','authenticated','service_role']){
+ const {rows}=await q("select has_function_privilege($1,'public.claim_stage_report_job_v1()','EXECUTE') as claim,has_function_privilege($1,'public.finish_stage_report_job_v1(uuid,uuid,jsonb)','EXECUTE') as finish",[role]);
+ assert.equal(rows[0].claim,role==='service_role');
+ assert.equal(rows[0].finish,role==='service_role');
+ }
+ console.log('PASS: worker RPC execution grants restricted to service role among API roles');
+ const other=await new pg.Client({host:'127.0.0.1',port:55432,user:'postgres',database:'ppm_stage_report_test',password:process.env.PGPASSWORD});
+ await other.connect();
+ try{
+ await q("select pg_advisory_xact_lock(hashtextextended('ppm-stage-report-worker-v1',0))");
+ await other.query('begin');
+ const result=await other.query("select pg_try_advisory_xact_lock(hashtextextended('ppm-stage-report-worker-v1',0)) as acquired");
+ assert.equal(result.rows[0].acquired,false);
+ await other.query('rollback');
+ console.log('PASS: independent connection cannot acquire worker transaction lock');
+ }finally{await other.end();}
  await q('insert into auth.users values($1,false)',[user]);
  await q('insert into public.clubs(id,owner_user_id,is_ai) values($1,$2,false)',[team,user]);
  await q("insert into public.race_stage_simulation_runs values($1,'completed')",[run]);
