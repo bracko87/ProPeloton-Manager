@@ -1,0 +1,17 @@
+{
+  "status": "LOCAL_PASS",
+  "stages": 32,
+  "passed": 32,
+  "failed": 0,
+  "simulations": 64,
+  "ridersPerSimulation": 60,
+  "inputCorrection": "57a57afb",
+  "source": "User supplied local CMD output",
+  "limitations": [
+    "Detailed per-stage result JSON not supplied",
+    "Gradient candidate engine, not production runtime",
+    "Synthetic profiles",
+    "Multi-stage fatigue and controlled specialist tests pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}
