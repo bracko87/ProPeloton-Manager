@@ -36,6 +36,6 @@ jobs:
         run: psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f experiments/ppm-forum/test_fixture.sql
       - name: Install and test candidates
         run: |
-          for f in core_candidate extensions_candidate batch_stats_candidate security_smoke; do
+          for f in core_candidate extensions_candidate batch_stats_candidate security_smoke functional_smoke; do
             psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f "experiments/ppm-forum/$f.sql"
           done
