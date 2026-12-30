@@ -474,6 +474,27 @@
     "review_nutrition_penalty": "Examiner les pénalités nutritionnelles",
     "review_recovery_before_next_race": "Vérifier la récupération avant la prochaine course",
     "review_failed_attack_timing": "Revoir le moment des attaques échouées",
-    "review_effort_if_conserving_energy": "Revoir l’effort lors de l’économie d’énergie"
+    "review_effort_if_conserving_energy": "Revoir l’effort lors de l’économie d’énergie",
+    "attack": "Attaquer",
+    "stay_near_front": "Rester devant",
+    "protect_leader": "Protéger le leader",
+    "control_tempo": "Contrôler le rythme",
+    "chase_breakaway": "Poursuivre l’échappée",
+    "conserve_energy": "Économiser l’énergie",
+    "avoid_risks": "Éviter les risques",
+    "fight_kom_points": "Disputer les points de montagne",
+    "join_breakaway": "Rejoindre l’échappée",
+    "fight_sprint_points": "Disputer les points de sprint",
+    "climb_hard": "Grimper à fond",
+    "phase_energy_change": "Variation d’énergie de phase",
+    "objective_energy_cost": "Coût énergétique de l’objectif",
+    "cost_above_baseline": "Surcoût énergétique",
+    "support_work_recorded": "Travail de soutien enregistré",
+    "protection_received_recorded": "Protection reçue",
+    "openingBreakaway": "Échappée initiale",
+    "breakawayAtEnd": "Échappée en fin de phase",
+    "successfulAttack": "Attaque réussie",
+    "performanceModifier": "Modificateur de performance",
+    "roleAdjustedEffortMultiplier": "Multiplicateur d’effort selon le rôle"
   }
 }
