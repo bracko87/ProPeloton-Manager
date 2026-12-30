@@ -1,5 +1,5 @@
 // Automatic localhost-only preview. Never enabled on a deployed hostname.
-export const forumPreview = typeof window !== 'undefined' && ['localhost','127.0.0.1'].includes(window.location.hostname)
+export const forumPreview: boolean = false
 const key='ppm-forum-preview-v1'
 const categories=[['announcements','Official Announcements','Official news and updates'],['general','General Discussion','Discuss the game'],['help','Help & Questions','Ask other players for help'],['suggestions','Suggestions & Ideas','Share your ideas'],['bugs','Bug Reports','Discuss game issues'],['races','Race & Tactics','Discuss race results and tactics'],['recruitment','Team Recruitment','Discuss team recruitment'],['off-topic','Off Topic','Other community discussions']].map(([id,title,description],i)=>({id,title,description,sort_order:i,admin_only:i===0}))
 export function createForumPreview(uid:string){
