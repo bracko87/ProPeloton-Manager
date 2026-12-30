@@ -1,0 +1,93 @@
+name: Priority Zero large result native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-step10-native-review.yml']
+permissions:
+  contents: read
+jobs:
+  native-large-result:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disposable PostgreSQL large payload parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          test -n "$PG_BIN"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          psql --version
+          cat > "$BASE/fixture.sql" <<'FIXTURE_SQL'
+          -- Generic synthetic benchmark: no production database access, code, identifiers or data.
+          CREATE TABLE fixture_payload(raw text);
+          CREATE TABLE result_sink(variant text PRIMARY KEY, summary jsonb);
+          INSERT INTO fixture_payload
+          SELECT jsonb_build_object('contract','fixture','applicationManifest',jsonb_build_object('ready',true),
+           'universalResult',jsonb_build_object('validationPassed',true,'replayTimeline',jsonb_build_object('checkpoints',jsonb_agg(frame ORDER BY f))))::text
+          FROM (
+           SELECT f,jsonb_build_object('checkpointIndex',f,'riderStates',jsonb_agg(jsonb_build_object('riderId',r,'rank',r,'energy',100-f::numeric/10,'details',left(repeat(md5(f::text||':'||r::text),25),740)) order by r)) frame
+           FROM generate_series(1,300) f CROSS JOIN generate_series(1,200) r GROUP BY f
+          ) frames;
+          SELECT 'fixture_bytes='||octet_length(raw) FROM fixture_payload;
+          CREATE FUNCTION fixture_submit(p_variant text) RETURNS text LANGUAGE plpgsql AS $$
+          DECLARE v_level int:=0; v_n int; output_value jsonb; hash_value text; summary_value jsonb; started timestamptz:=clock_timestamp();
+          BEGIN
+           IF NOT pg_try_advisory_xact_lock(hashtextextended('fixture_large_submit',0)) THEN RAISE EXCEPTION 'fixture busy'; END IF;
+           CREATE TEMP TABLE fixture_parts(i int PRIMARY KEY,frame jsonb NOT NULL) ON COMMIT DROP;
+           CREATE TEMP TABLE fixture_batches(level int,i int,frames jsonb NOT NULL,PRIMARY KEY(level,i)) ON COMMIT DROP;
+           CREATE TEMP TABLE fixture_state(singleton bool PRIMARY KEY DEFAULT true,raw json,meta jsonb,frames jsonb,output jsonb,summary jsonb,hash text) ON COMMIT DROP;
+           INSERT INTO fixture_state(raw) SELECT raw::json FROM fixture_payload;
+           INSERT INTO fixture_parts(i,frame) SELECT ord::int-1,f::jsonb FROM fixture_state st,LATERAL json_array_elements(st.raw#>'{universalResult,replayTimeline,checkpoints}') WITH ORDINALITY AS x(f,ord);
+           UPDATE fixture_state SET meta=(select jsonb_object_agg(k,case when k='universalResult' then (
+                 select jsonb_object_agg(uk,case when uk='replayTimeline' then (
+                   select jsonb_object_agg(tk,case when tk='checkpoints' then '[]'::jsonb else tv::jsonb end) from json_each(uv) t(tk,tv)
+                 ) else uv::jsonb end) from json_each(v) u(uk,uv)
+               ) else v::jsonb end) from json_each(raw) e(k,v)),raw=null where singleton=true;
+           INSERT INTO fixture_batches(level,i,frames) SELECT 0,(f.i/10),jsonb_agg(frame order by f.i) FROM fixture_parts f GROUP BY f.i/10;
+           IF p_variant='optimized' THEN DROP TABLE fixture_parts; END IF;
+           SELECT count(*) INTO v_n FROM fixture_batches WHERE level=v_level;
+           WHILE v_n>1 LOOP
+            INSERT INTO fixture_batches(level,i,frames) SELECT v_level+1,a.i/2,a.frames||coalesce(b.frames,'[]'::jsonb)
+            FROM fixture_batches a LEFT JOIN fixture_batches b ON b.level=v_level AND b.i=a.i+1 WHERE a.level=v_level AND a.i%2=0 ORDER BY a.i;
+            DELETE FROM fixture_batches WHERE level=v_level;
+            v_level:=v_level+1; SELECT count(*) INTO v_n FROM fixture_batches WHERE level=v_level;
+           END LOOP;
+           IF p_variant='original' THEN
+            UPDATE fixture_state SET frames=coalesce((SELECT frames FROM fixture_batches WHERE level=v_level AND i=0),'[]'::jsonb);
+            UPDATE fixture_state SET output=jsonb_set(meta,'{universalResult,replayTimeline,checkpoints}',frames,false),frames=null;
+            UPDATE fixture_state SET hash=md5(output::text);
+            UPDATE fixture_state SET summary=jsonb_set(jsonb_build_object('status','hidden','hash',hash,'output_snapshot','{}'::jsonb,'application_manifest',meta->'applicationManifest'),'{output_snapshot}',output,false);
+            SELECT md5(output::text),summary INTO hash_value,summary_value FROM fixture_state;
+            IF hash_value IS DISTINCT FROM summary_value->>'hash' THEN RAISE EXCEPTION 'hash mismatch'; END IF;
+            INSERT INTO result_sink VALUES(p_variant,summary_value);
+            DROP TABLE fixture_parts;
+           ELSE
+            SELECT jsonb_set(st.meta,'{universalResult,replayTimeline,checkpoints}',coalesce(b.frames,'[]'::jsonb),false)
+              INTO output_value FROM fixture_state st LEFT JOIN fixture_batches b ON b.level=v_level AND b.i=0;
+            hash_value:=md5(output_value::text);
+            INSERT INTO result_sink VALUES(p_variant,jsonb_set(jsonb_build_object('status','hidden','hash',hash_value,'output_snapshot','{}'::jsonb,'application_manifest',output_value->'applicationManifest'),'{output_snapshot}',output_value,false));
+           END IF;
+           DROP TABLE fixture_batches,fixture_state;
+           RETURN p_variant||' elapsed_ms='||round(extract(epoch from clock_timestamp()-started)*1000)||' hash='||hash_value;
+          END $$;
+          
+          FIXTURE_SQL
+          psql -X -v ON_ERROR_STOP=1 -f "$BASE/fixture.sql"
+          for variant in original optimized; do
+           PGAPPNAME=fixture_submit psql -X -v ON_ERROR_STOP=1 -Atqc "BEGIN;SELECT fixture_submit('$variant');SELECT pg_sleep(2);COMMIT;" >"$BASE/$variant" &
+           worker=$!
+           for i in {1..100}; do if [[ "$(q "select count(*) from pg_locks l join pg_stat_activity a on a.pid=l.pid where a.application_name='fixture_submit' and l.locktype='advisory' and l.granted")" == 1 ]]; then break; fi; sleep .1; done
+           test "$(q "select pg_try_advisory_xact_lock(hashtextextended('fixture_large_submit',0))")" = f
+           test "$(q 'select 1')" = 1
+           wait "$worker"
+           cat "$BASE/$variant"
+          done
+          test "$(q "select (select summary from result_sink where variant='original')=(select summary from result_sink where variant='optimized')")" = t
+          echo 'PASS native synthetic 50MB exact result/summary, concurrent large submit excluded, player read available'
