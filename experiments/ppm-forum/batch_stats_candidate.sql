@@ -26,5 +26,5 @@ language sql stable security invoker set search_path='' as $$
  from public.ppm_forum_threads t where cardinality(p_ids)<=20 and t.id=any(p_ids)
 $$;
 revoke all on function public.ppm_forum_category_stats_v1(),public.ppm_forum_topic_stats_v1(uuid[]) from public;
-grant execute on function public.ppm_forum_category_stats_v1(),public.ppm_forum_topic_stats_v1(uuid[]) to anon,authenticated;
+grant execute on function public.ppm_forum_category_stats_v1(),public.ppm_forum_topic_stats_v1(uuid[]) to authenticated;
 commit;
