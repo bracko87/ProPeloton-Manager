@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import pg from 'pg';
+import {runLeasedReport} from './runLeasedReport.mjs';
 const pool=new pg.Pool({host:'127.0.0.1',port:55432,user:'postgres',database:'ppm_stage_report_test',password:process.env.PGPASSWORD,max:1});
 const c=await pool.connect();
 const q=(s,p=[])=>c.query(s,p);
@@ -45,8 +46,26 @@ try{
  await q("insert into public.race_stage_team_report_jobs(race_id,stage_id,team_id,simulation_run_id,report_version,expires_game_at) values($1,$2,$3,$4,1,'2000-02-11')",[race,stage,team,run]);
  const claim=async()=> (await q('select public.claim_stage_report_job_v1() as v')).rows[0].v;
  const finish=async(j,report)=>(await q('select public.finish_stage_report_job_v1($1,$2,$3::jsonb) as v',[j.id,j.lease_token,report===null?null:JSON.stringify(report)])).rows[0].v;
+ await q(`alter table public.race_operations_stage_status_v1 add column results_published_at_real timestamptz;
+ update public.race_operations_stage_status_v1 set results_published_at_real=clock_timestamp();
+ alter table public.race_stage_simulation_runs add column race_id uuid,add column stage_id uuid,add column result_summary_json jsonb;
+ alter table public.race_stage_results add column rider_id uuid,add column rider_name_snapshot text,add column rank integer,add column status text,add column elapsed_seconds integer,add column gap_seconds integer,add column finish_points integer,add column sprint_points integer,add column mountain_points integer;
+ create table public.race_stage_incidents(race_id uuid,stage_id uuid,simulation_run_id uuid,team_id uuid,rider_id uuid,incident_type text,incident_severity text,km_marker numeric,phase_number integer,terrain_type text,time_loss_seconds integer,caused_dnf boolean);`);
+ const rider=id(106),opponent=id(107),otherTeam=id(108);
+ await q('update public.race_stage_results set rider_id=$1,rank=1,status=\'finished\'',[rider]);
+ await q('insert into public.race_stage_results(race_id,stage_id,team_id,simulation_run_id,rider_id) values($1,$2,$3,$4,$5)',[race,stage,otherTeam,run,opponent]);
+ const own={teamId:team,riderId:rider,phases:[]},foreign={teamId:otherTeam,riderId:opponent,phases:[]};
+ const summary={verification_only:false,output_snapshot:{universalResult:{roadCommandResolution:{riders:[own,foreign]},replayTimeline:['private-replay-marker']}}};
+ await q('update public.race_stage_simulation_runs set race_id=$1,stage_id=$2,result_summary_json=$3 where id=$4',[race,stage,JSON.stringify(summary),run]);
+ await q(load('lease-evidence-review.sql'));
  const first=await claim();assert.equal(first.status,'claimed');assert.equal((await claim()).status,'busy');
  console.log('PASS: active lease prevents second claim');
+ const evidence=(await q('select public.load_stage_report_evidence_v1($1,$2) as v',[first.job.id,first.job.lease_token])).rows[0].v;
+ assert.equal(evidence.status,'ready');assert.equal(evidence.results.length,1);
+ assert.equal(evidence.run.result_summary_json.output_snapshot.universalResult.roadCommandResolution.riders.length,1);
+ assert.ok(!JSON.stringify(evidence).includes(opponent));assert.ok(!JSON.stringify(evidence).includes('private-replay-marker'));
+ assert.equal((await q('select public.load_stage_report_evidence_v1($1,$2) as v',[first.job.id,id(999)])).rows[0].v.status,'unavailable');
+ console.log('PASS: scoped evidence and invalid lease rejection');
  await q("update public.race_stage_team_report_jobs set lease_until=clock_timestamp()-interval '1 second'");
  assert.equal((await claim()).status,'idle');
  assert.equal((await q('select attempts from public.race_stage_team_report_jobs')).rows[0].attempts,1);
@@ -63,4 +82,14 @@ try{
  const third=await claim();assert.equal(third.status,'claimed');assert.equal((await finish(third.job,null)).status,'failed');
  assert.equal((await q('select attempts from public.race_stage_team_report_jobs')).rows[0].attempts,3);
  console.log('PASS: third failed attempt is terminal');
+ await q("delete from public.race_stage_team_reports");
+ await q("update public.race_stage_team_report_jobs set status='pending',attempts=0,next_attempt_at=clock_timestamp()-interval '1 second'");
+ const rpc=async(name,args)=>{
+ if(name==='claim_stage_report_job_v1')return claim();
+ if(name==='load_stage_report_evidence_v1')return (await q('select public.load_stage_report_evidence_v1($1,$2) as v',[args.p_job_id,args.p_token])).rows[0].v;
+ if(name==='finish_stage_report_job_v1')return finish({id:args.p_job_id,lease_token:args.p_token},args.p_report);
+ throw Error('unexpected RPC');
+ };
+ assert.equal((await runLeasedReport(rpc)).status,'completed');
+ console.log('PASS: end-to-end RPC orchestration');
 }finally{try{await q('rollback');}finally{c.release();await pool.end();}}
