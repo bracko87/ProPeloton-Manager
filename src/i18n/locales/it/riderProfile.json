@@ -769,7 +769,22 @@
     "loading": "Caricamento…",
     "difference": "Differenza {{value}}",
     "explanation": "I valori sono mostrati all'esterno, gli attributi sono centrati, e le barre specchiate mostrano la differenza per ogni ciclista. Verde significa più alto, rosso significa più basso.",
-    "vs": "vs"
+    "vs": "vs",
+    "title": "Confronta corridori",
+    "selectUpToFour": "Seleziona fino a quattro corridori idonei.",
+    "ownTeam": "La mia squadra",
+    "scouted": "Osservato",
+    "shortlisted": "In lista",
+    "filter_all": "Tutti",
+    "filter_shortlist": "Lista",
+    "search": "Cerca corridori",
+    "scoutRider": "Osserva corridore",
+    "remove": "Rimuovi",
+    "technical": "Tecnica",
+    "physical": "Fisico",
+    "mental": "Mentale",
+    "filter_own": "La mia squadra",
+    "filter_scouted": "Osservato"
   },
   "championshipMedals": {
     "nationalRoad": "Campionato Nazionale su Strada",
