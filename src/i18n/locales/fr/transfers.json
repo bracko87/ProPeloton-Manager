@@ -234,7 +234,8 @@
     "coinCostHelp": "Vos deux ajouts gratuits sont utilisés. Cette addition coûte {{coins}} pièce.",
     "freeHelp": "{{count}} ajout(s) de liste courte gratuit laissé(s) aujourd'hui.",
     "updateFailed": "La liste restreinte a échoué.",
-    "loadFailed": "Impossible de charger la liste restreinte."
+    "loadFailed": "Impossible de charger la liste restreinte.",
+    "compareRider": "Comparer le coureur"
   },
   "staffMarket": {
     "title": "Personnel disponible",
