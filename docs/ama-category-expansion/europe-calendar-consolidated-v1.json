@@ -1,0 +1,510 @@
+{
+  "entries": [
+    {
+      "id": "NEW-010",
+      "region": "Europe",
+      "country": "CY",
+      "name": "Limassol Amateur Classic",
+      "start": 5,
+      "end": 5
+    },
+    {
+      "id": "NEW-021",
+      "region": "Europe",
+      "country": "PT",
+      "name": "Algarve Amateur Tour",
+      "start": 31,
+      "end": 33
+    },
+    {
+      "id": "NEW-032",
+      "region": "Europe",
+      "country": "ES",
+      "name": "Costa Blanca Amateur Classic",
+      "start": 59,
+      "end": 59
+    },
+    {
+      "id": "NEW-041",
+      "region": "Europe",
+      "country": "FR",
+      "name": "Provence Amateur Classic",
+      "start": 90,
+      "end": 90
+    },
+    {
+      "id": "NEW-042",
+      "region": "Europe",
+      "country": "IT",
+      "name": "Puglia Amateur Tour",
+      "start": 93,
+      "end": 95
+    },
+    {
+      "id": "NEW-053",
+      "region": "Europe",
+      "country": "IT",
+      "name": "Garda Amateur Classic",
+      "start": 120,
+      "end": 120
+    },
+    {
+      "id": "NEW-054",
+      "region": "Europe",
+      "country": "BE",
+      "name": "Ardennes Amateur Classic",
+      "start": 123,
+      "end": 123
+    },
+    {
+      "id": "NEW-063",
+      "region": "Europe",
+      "country": "DE",
+      "name": "Harz Amateur Tour",
+      "start": 151,
+      "end": 153
+    },
+    {
+      "id": "NEW-073",
+      "region": "Europe",
+      "country": "DE",
+      "name": "Holstein Lakes Amateur Classic",
+      "start": 181,
+      "end": 181
+    },
+    {
+      "id": "NEW-074",
+      "region": "Europe",
+      "country": "DK",
+      "name": "Jutland Amateur Classic",
+      "start": 184,
+      "end": 184
+    },
+    {
+      "id": "RES-001",
+      "region": "Europe",
+      "country": "AD",
+      "name": "Andorra Valleys Classic",
+      "start": 187,
+      "end": 187
+    },
+    {
+      "id": "RES-039",
+      "region": "Europe",
+      "country": "LI",
+      "name": "Grand Prix Vaduz",
+      "start": 190,
+      "end": 190
+    },
+    {
+      "id": "NEW-086",
+      "region": "Europe",
+      "country": "NO",
+      "name": "Telemark Amateur Classic",
+      "start": 212,
+      "end": 212
+    },
+    {
+      "id": "NEW-095",
+      "region": "Europe",
+      "country": "SE",
+      "name": "Lake Vänern Amateur Classic",
+      "start": 243,
+      "end": 243
+    },
+    {
+      "id": "NEW-096",
+      "region": "Europe",
+      "country": "RS",
+      "name": "Fruška Gora Amateur Classic",
+      "start": 246,
+      "end": 246
+    },
+    {
+      "id": "RES-056",
+      "region": "Europe",
+      "country": "SM",
+      "name": "Grand Prix of San Marino",
+      "start": 249,
+      "end": 249
+    },
+    {
+      "id": "NEW-106",
+      "region": "Europe",
+      "country": "SI",
+      "name": "Soča Amateur Classic",
+      "start": 273,
+      "end": 273
+    },
+    {
+      "id": "NEW-107",
+      "region": "Europe",
+      "country": "HR",
+      "name": "Istria Amateur Classic",
+      "start": 276,
+      "end": 276
+    },
+    {
+      "id": "NEW-118",
+      "region": "Europe",
+      "country": "PT",
+      "name": "Alentejo Amateur Classic",
+      "start": 304,
+      "end": 304
+    },
+    {
+      "id": "NEW-119",
+      "region": "Europe",
+      "country": "GR",
+      "name": "Peloponnese Amateur Tour",
+      "start": 307,
+      "end": 309
+    },
+    {
+      "id": "NEW-128",
+      "region": "Europe",
+      "country": "CY",
+      "name": "Paphos Amateur Classic",
+      "start": 334,
+      "end": 334
+    }
+  ],
+  "pairs": [
+    {
+      "from": "NEW-010",
+      "to": "NEW-021",
+      "km": 3764,
+      "target": 5,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-021",
+      "to": "NEW-032",
+      "km": 503,
+      "target": 3,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-032",
+      "to": "NEW-041",
+      "km": 1053,
+      "target": 3,
+      "gap": 31,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-041",
+      "to": "NEW-042",
+      "km": 1106,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-042",
+      "to": "NEW-053",
+      "km": null,
+      "target": 3,
+      "gap": 25,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-053",
+      "to": "NEW-054",
+      "km": 1174,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-054",
+      "to": "NEW-063",
+      "km": 650,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-063",
+      "to": "NEW-073",
+      "km": null,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-073",
+      "to": "NEW-074",
+      "km": 356,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-074",
+      "to": "RES-001",
+      "km": 1666,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-001",
+      "to": "RES-039",
+      "km": 814,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-039",
+      "to": "NEW-086",
+      "km": 1422,
+      "target": 3,
+      "gap": 22,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-086",
+      "to": "NEW-095",
+      "km": 416,
+      "target": 3,
+      "gap": 31,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-095",
+      "to": "NEW-096",
+      "km": 1621,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-096",
+      "to": "RES-056",
+      "km": 644,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-056",
+      "to": "NEW-106",
+      "km": 286,
+      "target": 3,
+      "gap": 24,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-106",
+      "to": "NEW-107",
+      "km": 117,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-107",
+      "to": "NEW-118",
+      "km": 2201,
+      "target": 4,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-118",
+      "to": "NEW-119",
+      "km": 2852,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-119",
+      "to": "NEW-128",
+      "km": 914,
+      "target": 5,
+      "gap": 25,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-128",
+      "to": "NEW-010",
+      "km": null,
+      "target": 3,
+      "gap": 36,
+      "shortfall": 0
+    }
+  ],
+  "changes": [
+    {
+      "id": "NEW-073",
+      "region": "Europe",
+      "country": "DE",
+      "name": "Holstein Lakes Amateur Classic",
+      "start": 181,
+      "end": 181,
+      "newStart": 180,
+      "newEnd": 180,
+      "shift": -1
+    },
+    {
+      "id": "NEW-074",
+      "region": "Europe",
+      "country": "DK",
+      "name": "Jutland Amateur Classic",
+      "start": 184,
+      "end": 184,
+      "newStart": 183,
+      "newEnd": 183,
+      "shift": -1
+    },
+    {
+      "id": "NEW-095",
+      "region": "Europe",
+      "country": "SE",
+      "name": "Lake Vänern Amateur Classic",
+      "start": 243,
+      "end": 243,
+      "newStart": 242,
+      "newEnd": 242,
+      "shift": -1
+    },
+    {
+      "id": "NEW-118",
+      "region": "Europe",
+      "country": "PT",
+      "name": "Alentejo Amateur Classic",
+      "start": 304,
+      "end": 304,
+      "newStart": 303,
+      "newEnd": 303,
+      "shift": -1
+    }
+  ],
+  "risk": [
+    {
+      "id": "NEW-010",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-021",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-032",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-041",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-042",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-053",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-054",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-063",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-073",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-074",
+      "risk": "wind exposure review",
+      "verified": false
+    },
+    {
+      "id": "RES-001",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "RES-039",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-086",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-095",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-096",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-056",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-106",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-107",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-118",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-119",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    },
+    {
+      "id": "NEW-128",
+      "risk": "cool season or mountain altitude review",
+      "verified": false
+    }
+  ],
+  "global": {
+    "original": 269,
+    "previous": 210,
+    "combined": 200,
+    "entries": 200,
+    "durationChanges": 0,
+    "invalid": 0
+  },
+  "remaining": 0,
+  "limitations": [
+    "Capital proxies not actual venues",
+    "Climate qualitative only",
+    "No master changes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
