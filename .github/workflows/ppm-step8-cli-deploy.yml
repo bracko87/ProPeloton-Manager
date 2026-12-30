@@ -25,7 +25,9 @@ jobs:
       - name: Prepare official pinned CLI
         run: |
           npm install --prefix "$RUNNER_TEMP/ppm-cli" --no-audit --no-fund supabase@2.84.2
+          npm install --prefix "$RUNNER_TEMP/ppm-download-cli" --no-audit --no-fund supabase@2.109.0
           "$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase" --version
+          "$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase" --version
       - name: Guarded deployment from exact downloaded source
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
@@ -74,17 +76,26 @@ jobs:
           PYTHON
           python3 check.py
           "$cli" init >/dev/null 2>&1 || { echo "BLOCKED: local CLI init failed"; exit 1; }
-          downloadhelp=$("$cli" functions download --help)
+          download_cli="$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase"
+          test -x "$download_cli" || { echo "BLOCKED: exact-source downloader unavailable"; exit 1; }
+          downloadhelp=$("$download_cli" functions download --help)
           deployhelp=$("$cli" functions deploy --help)
-          if grep -q -- '--remote' <<<"$downloadhelp" && grep -q -- '--remote' <<<"$deployhelp"; then
+          if grep -q -- '--remote' <<<"$downloadhelp"; then
+            downloadtarget=(--remote="$ref")
+          elif grep -q -- '--project-ref' <<<"$downloadhelp"; then
+            downloadtarget=(--project-ref "$ref")
+          else
+            echo "BLOCKED: downloader has no verified explicit project flag"; exit 1
+          fi
+          if grep -q -- '--remote' <<<"$deployhelp"; then
             target=(--remote="$ref")
-          elif grep -q -- '--project-ref' <<<"$downloadhelp" && grep -q -- '--project-ref' <<<"$deployhelp"; then
+          elif grep -q -- '--project-ref' <<<"$deployhelp"; then
             target=(--project-ref "$ref")
           else
-            echo "BLOCKED: CLI has no verified explicit project flag"; exit 1
+            echo "BLOCKED: deployment CLI has no verified explicit project flag"; exit 1
           fi
           "$cli" functions deploy "$slug" --use-docker --help >/dev/null 2>&1 || { echo "BLOCKED: explicit --use-docker not accepted by pinned CLI"; exit 1; }
-          "$cli" functions download "$slug" "${target[@]}" >download.log 2>&1 || { echo "BLOCKED: download failed; production unchanged"; exit 1; }
+          "$download_cli" functions download "$slug" "${downloadtarget[@]}" >download.log 2>&1 || { echo "BLOCKED: download failed; production unchanged"; exit 1; }
           cat > baseline.sha256 <<'MANIFEST'
           ad924f1c32b8291536f016e8b9474bdcbf6abb001a7a280c4cf16856a022c378  supabase/functions/_shared/version-i/candidate-revision.mjs
           56e8e73753b6d484dc22d72bcf782a34ff8e2d3b00ceffc9073b32c2b8ab74ca  supabase/functions/_shared/version-i/release-route.ts
