@@ -19745,7 +19745,8 @@ export default function RaceDetailPage({
       setStages(loadedStages)
       // Prefer the calendar's exact stage id, then its date, before the
       // usual current-game-day default. Only match stages of this loaded race.
-      const linkedStage = loadedStages.find(stage => stage.id === requestedCalendarStageId)
+      const linkedStage = loadedStages.find(stage => stage.id === searchParams.get('reportStageId'))
+        ?? loadedStages.find(stage => stage.id === requestedCalendarStageId)
         ?? (requestedCalendarStageDate
           ? loadedStages.find(stage => getStageDateOrFallback(stage, loadedRace) === requestedCalendarStageDate)
           : undefined)
@@ -21186,6 +21187,7 @@ export default function RaceDetailPage({
                 stageId={selectedStage.id}
                 teamId={resolvedViewerClubId}
                 oneDay={!race.is_stage_race}
+                autoOpen={searchParams.get('reportStageId') === selectedStage.id}
                 locale={i18n.resolvedLanguage || i18n.language || 'en'}
                 t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })}
               />
