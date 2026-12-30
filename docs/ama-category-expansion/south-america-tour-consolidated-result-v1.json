@@ -1,0 +1,82 @@
+{
+  "status": "LOCAL_PASS",
+  "tours": 4,
+  "baselineStages": 12,
+  "withdrawalStages": 12,
+  "simulations": 48,
+  "withdrawalChecks": 8,
+  "failed": 0,
+  "results": [
+    {
+      "id": "NEW-028",
+      "fatigue": [
+        10,
+        15.516666666666667,
+        22.35,
+        25.2
+      ],
+      "gc": 26,
+      "sprint": 26,
+      "kom": null,
+      "withdrawn": 26,
+      "newGc": 20,
+      "newSprint": 20,
+      "newKom": null
+    },
+    {
+      "id": "NEW-049",
+      "fatigue": [
+        10,
+        16.416666666666668,
+        21.266666666666666,
+        23.666666666666668
+      ],
+      "gc": 26,
+      "sprint": 26,
+      "kom": 21,
+      "withdrawn": 26,
+      "newGc": 56,
+      "newSprint": 56,
+      "newKom": 21
+    },
+    {
+      "id": "NEW-070",
+      "fatigue": [
+        10,
+        17.866666666666667,
+        24.533333333333335,
+        28.616666666666667
+      ],
+      "gc": 26,
+      "sprint": 26,
+      "kom": 57,
+      "withdrawn": 26,
+      "newGc": 20,
+      "newSprint": 20,
+      "newKom": 57
+    },
+    {
+      "id": "NEW-126",
+      "fatigue": [
+        10,
+        12.283333333333333,
+        12.85,
+        17.283333333333335
+      ],
+      "gc": 41,
+      "sprint": 11,
+      "kom": 41,
+      "withdrawn": 41,
+      "newGc": 11,
+      "newSprint": 11,
+      "newKom": 21
+    }
+  ],
+  "source": "User supplied CMD log",
+  "limitations": [
+    "Rider 26 dominates three baseline GC and sprint classifications; controlled specialist review needed",
+    "Forced DNS not natural DNF or production roster enforcement",
+    "Local classification calculations, synthetic terrain, candidate engine"
+  ],
+  "production_status": "NOT_APPROVED"
+}
