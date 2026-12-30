@@ -495,6 +495,17 @@
     "breakawayAtEnd": "Fuga a fine fase",
     "successfulAttack": "Attacco riuscito",
     "performanceModifier": "Modificatore prestazioni",
-    "roleAdjustedEffortMultiplier": "Moltiplicatore sforzo per ruolo"
+    "roleAdjustedEffortMultiplier": "Moltiplicatore sforzo per ruolo",
+    "assetSupportPoints": "Punti supporto strutture",
+    "staffSupportPoints": "Punti supporto personale",
+    "supplySupportPoints": "Punti supporto rifornimenti",
+    "shortagePenaltyPoints": "Punti penalità per carenze",
+    "supplyEnergySavingPct": "Risparmio energetico da rifornimenti (%)",
+    "supplyEnergyPenaltyPct": "Penalità energetica da rifornimenti (%)",
+    "supplyFatiguePenaltyPct": "Penalità fatica da rifornimenti (%)",
+    "supplyFatigueReductionPct": "Riduzione fatica da rifornimenti (%)",
+    "supplyRecoveryBonusPoints": "Bonus recupero da rifornimenti (punti)",
+    "equipmentPerformanceBonusPoints": "Bonus prestazioni attrezzatura (punti)",
+    "equipmentSuitabilityBonusPoints": "Bonus idoneità attrezzatura (punti)"
   }
 }
