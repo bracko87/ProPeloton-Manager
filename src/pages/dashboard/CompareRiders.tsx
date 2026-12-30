@@ -6,7 +6,7 @@ import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 
 type Option = { rider_id: string; display_name: string; is_own: boolean; is_scouted: boolean; is_shortlisted: boolean }
 type Metric = { exact?: number | null; label?: string }
-type Profile = { profile: { id: string; displayName: string; countryCode?: string; ageYears?: number; role?: string; imageUrl?: string }; source: string; metrics: { overall?: Metric; potential?: Metric; attributes?: Record<string, Metric> } }
+type Profile = { profile: { id: string; displayName: string; firstName?: string; lastName?: string; countryCode?: string; ageYears?: number; role?: string; imageUrl?: string }; source: string; metrics: { overall?: Metric; potential?: Metric; attributes?: Record<string, Metric> } }
 const groups = [
   ['common.overall','overall','potential'],
   ['compare.technical','sprint','climbing','time_trial','flat'],
@@ -61,6 +61,8 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
     void Promise.all(ids.map(id=>source.profile(id))).then(rows=>{if(active)setProfiles(rows)}).catch(()=>{if(active)setError(t('compare.loadRightFailed'))}).finally(()=>{if(active)setDetailLoading(false)})
     return ()=>{active=false}
   },[ids,t,source])
+  const fullName=(p:Profile)=>[p.profile.firstName,p.profile.lastName].filter(Boolean).join(' ')||p.profile.displayName
+  const country=(p:Profile)=>{const code=p.profile.countryCode; if(!code)return '—';try{return new Intl.DisplayNames([navigator.language],{type:'region'}).of(code.toUpperCase())||code}catch{return code}}
   const sourceLabel=(o:Option)=>o.is_own?t('compare.ownTeam',{defaultValue:'My team'}):o.is_scouted?t('compare.scouted',{defaultValue:'Scouted'}):t('compare.shortlisted',{defaultValue:'Shortlisted'})
   const metric=(p:Profile,key:string)=>key==='overall'||key==='potential'?p.metrics?.[key]:p.metrics?.attributes?.[key]
   return <section className="space-y-5 text-slate-900">
@@ -84,7 +86,7 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
     {profiles.length===2&&<div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="min-w-[620px]">
         <div className="grid grid-cols-[1fr_1.2fr_1fr] items-center bg-slate-900 px-4 py-4 text-white">
-          {profiles.map((p,i)=><React.Fragment key={p.profile.id}>{i===1&&<div className="text-center text-xs font-bold uppercase tracking-widest text-yellow-400">{t('compare.diff')}</div>}<div className="flex items-center justify-center gap-3"><img src={getRiderImageUrl(p.profile.imageUrl)} alt="" className="h-16 w-16 rounded-lg bg-white object-contain"/><div><div className="font-bold">{p.profile.displayName}</div><div className="text-xs text-slate-300">{p.profile.countryCode} · {p.profile.ageYears} · {p.profile.role}</div><div className="mt-1 text-xs text-yellow-400">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>{p.source==='shortlist'&&<Link className="text-xs underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider')}</Link>}</div></div></React.Fragment>)}
+          {profiles.map((p,i)=><React.Fragment key={p.profile.id}>{i===1&&<div className="text-center text-xs font-bold uppercase tracking-widest text-yellow-400">{t('compare.diff')}</div>}<div className="flex items-center justify-center gap-3 rounded-lg bg-white p-3 text-slate-900"><img src={getRiderImageUrl(p.profile.imageUrl)} alt="" className="h-16 w-16 rounded-lg bg-white object-contain"/><div><div className="text-base font-bold text-slate-900">{fullName(p)}</div><div className="text-sm font-medium text-slate-700">{country(p)} · {t('common.age')} {p.profile.ageYears??'—'} · {p.profile.role??'—'}</div><div className="mt-1 text-xs font-semibold text-slate-800">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>{p.source==='shortlist'&&<Link className="text-xs underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider')}</Link>}</div></div></React.Fragment>)}
         </div>
         {groups.map(([group,...keys])=><div key={group}><h3 className="border-y border-slate-200 bg-slate-100 px-4 py-2 text-xs font-bold uppercase tracking-wider">{t(group)}</h3>{keys.map(key=>{
           const a=metric(profiles[0],key),b=metric(profiles[1],key);const x=a?.exact,y=b?.exact;const d=typeof x==='number'&&typeof y==='number'?x-y:null;
@@ -100,8 +102,8 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
       <table className="w-full min-w-[560px] table-fixed text-sm">
         <thead><tr><th className="w-36 p-4 text-left">{t('compare.attribute')}</th>{profiles.map(p=><th key={p.profile.id} className="border-l p-4 align-top">
           <img className="mx-auto h-20 w-20 rounded-xl object-cover" src={getRiderImageUrl(p.profile.imageUrl)} alt=""/>
-          <div className="mt-2 font-bold">{p.profile.displayName}</div>
-          <div className="text-xs font-normal text-slate-500">{p.profile.countryCode} · {p.profile.ageYears} · {p.profile.role}</div>
+          <div className="mt-2 font-bold">{fullName(p)}</div>
+          <div className="text-xs font-normal text-slate-500">{country(p)} · {t('common.age')} {p.profile.ageYears??'—'} · {p.profile.role??'—'}</div>
           <div className="mt-2 text-xs">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>
           {p.source==='shortlist'&&<Link className="mt-2 block text-blue-700 underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider',{defaultValue:'Scout rider'})}</Link>}
           <button type="button" className="mt-2 text-xs underline" onClick={()=>setIds(prev=>prev.filter(id=>id!==p.profile.id))}>{t('compare.remove',{defaultValue:'Remove'})}</button>
