@@ -1,0 +1,29 @@
+{
+  "status": "OFFLINE_PACKAGE_REVIEW_COMPLETE_NOT_PRODUCTION_APPROVED",
+  "inventory": {
+    "entries": 59,
+    "newRaces": 30,
+    "reserve": 29,
+    "newStages": 43
+  },
+  "profiles": {
+    "gpxDerived": 1,
+    "synthetic": 42,
+    "approved": 0
+  },
+  "evidence": {
+    "tour": "48f213ce",
+    "reward": "c48ddc5d",
+    "travel": "ca2c1872",
+    "mountain": "02119a15"
+  },
+  "openGates": [
+    "Route geometry, surface and climate verification",
+    "Engine candidate integration and regression",
+    "Classification runtime and jersey priority",
+    "Reward SQL integration and concurrent settlement",
+    "26 restrictive travel transitions and five domestic estimates",
+    "Reserve category decisions and production approval"
+  ],
+  "nextRegion": "Asia"
+}
