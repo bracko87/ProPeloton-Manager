@@ -769,7 +769,22 @@
     "loading": "Cargando…",
     "difference": "Diferencia {{value}}",
     "explanation": "Los valores se muestran en el exterior, los atributos se centran, y las barras de espejo muestran la diferencia para cada ciclista. Verde significa más alto, rojo significa más bajo.",
-    "vs": "vs."
+    "vs": "vs.",
+    "title": "Comparar ciclistas",
+    "selectUpToFour": "Selecciona hasta cuatro ciclistas elegibles.",
+    "ownTeam": "Mi equipo",
+    "scouted": "Ojeado",
+    "shortlisted": "Preseleccionado",
+    "filter_all": "Todos",
+    "filter_shortlist": "Preselección",
+    "search": "Buscar ciclistas",
+    "scoutRider": "Ojear ciclista",
+    "remove": "Eliminar",
+    "technical": "Técnica",
+    "physical": "Físico",
+    "mental": "Mental",
+    "filter_own": "Mi equipo",
+    "filter_scouted": "Ojeado"
   },
   "championshipMedals": {
     "nationalRoad": "Campeonato Nacional de Ruta",
