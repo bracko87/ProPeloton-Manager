@@ -30,7 +30,7 @@ const liveSource: ComparisonDataSource = {
     return data as Profile
   }
 }
-export default function CompareRidersPage({source=liveSource}: {source?: ComparisonDataSource} = {}): JSX.Element {
+export default function CompareRidersPage({source=liveSource, embedded=false, initialRiderId, initialRightRiderId}: {source?: ComparisonDataSource; embedded?: boolean; initialRiderId?: string | null; initialRightRiderId?: string | null} = {}): JSX.Element {
   const { t } = useTranslation('riderProfile')
   const location = useLocation()
   const [options,setOptions] = useState<Option[]>([])
@@ -49,14 +49,14 @@ export default function CompareRidersPage({source=liveSource}: {source?: Compari
         const rows=await source.options()
         if(!active) return
         const params=new URLSearchParams(location.search)
-        const requested=[...new Set([params.get('left'),params.get('right'),...params.getAll('rider')].filter((id): id is string=>!!id))].slice(0,4)
+        const requested=[...new Set((embedded ? [initialRiderId,initialRightRiderId] : [params.get('left'),params.get('right'),...params.getAll('rider')]).filter((id): id is string=>!!id))].slice(0,4)
         setOptions(rows)
         setIds(requested.filter(id=>rows.some(r=>r.rider_id===id)))
       } catch(e) { if(active) setError(t('compare.loadOptionsFailed')) }
       finally { if(active) setLoading(false) }
     })()
     return ()=>{active=false}
-  },[location.search,t,source])
+  },[location.search,t,source,embedded,initialRiderId,initialRightRiderId])
   useEffect(()=>{
     let active=true
     setProfiles([]); setDetailLoading(ids.length>0)
@@ -67,11 +67,11 @@ export default function CompareRidersPage({source=liveSource}: {source?: Compari
   const visible=options.filter(o=>(filter==='all'||(filter==='own'&&o.is_own)||(filter==='scouted'&&o.is_scouted)||(filter==='shortlist'&&o.is_shortlisted))&&o.display_name.toLowerCase().includes(search.toLowerCase()))
   const metric=(p:Profile,key:string)=>key==='overall'||key==='potential'?p.metrics?.[key]:p.metrics?.attributes?.[key]
   return <section className="space-y-5 text-slate-900">
-    <header className="rounded-2xl bg-slate-900 p-6 text-white">
+    {!embedded&&<header className="rounded-2xl bg-slate-900 p-6 text-white">
       <div className="text-xs font-semibold uppercase tracking-widest text-yellow-400">ProPeloton Manager</div>
       <h1 className="mt-2 text-2xl font-bold">{t('compare.title',{defaultValue:'Compare riders'})}</h1>
       <p className="mt-2 text-sm text-slate-300">{t('compare.selectUpToFour',{defaultValue:'Select up to four eligible riders.'})}</p>
-    </header>
+    </header>}
     {error&&<div role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</div>}
     <div className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
