@@ -1,10 +1,12 @@
-import React,{useState} from 'react';
+import React,{useState,useEffect,useRef} from 'react';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
-type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string};
-export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale}:Props){
+type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean};
+export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false}:Props){
  const [state,setState]=useState<'idle'|'loading'|'ready'|'unavailable'|'error'>('idle');
  const [report,setReport]=useState<Record<string,unknown>|null>(null);
+ const autoOpened=useRef(false);
+ useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
  async function open(){
  if(state==='loading')return;
  if(state==='ready'){setReport(null);setState('idle');return;}
