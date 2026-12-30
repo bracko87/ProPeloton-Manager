@@ -1,0 +1,574 @@
+{
+  "entries": [
+    {
+      "id": "NEW-008",
+      "region": "South America",
+      "country": "AR",
+      "name": "Mendoza Amateur Classic",
+      "start": 5,
+      "end": 5
+    },
+    {
+      "id": "NEW-019",
+      "region": "South America",
+      "country": "CL",
+      "name": "Maipo Amateur Classic",
+      "start": 31,
+      "end": 31
+    },
+    {
+      "id": "NEW-028",
+      "region": "South America",
+      "country": "UY",
+      "name": "Colonia Amateur Tour",
+      "start": 59,
+      "end": 61
+    },
+    {
+      "id": "NEW-029",
+      "region": "South America",
+      "country": "BR",
+      "name": "Florianópolis Amateur Classic",
+      "start": 64,
+      "end": 64
+    },
+    {
+      "id": "NEW-030",
+      "region": "South America",
+      "country": "PY",
+      "name": "Ypacaraí Amateur Classic",
+      "start": 67,
+      "end": 67
+    },
+    {
+      "id": "NEW-038",
+      "region": "South America",
+      "country": "BR",
+      "name": "Serra Gaúcha Amateur Classic",
+      "start": 90,
+      "end": 90
+    },
+    {
+      "id": "RES-006",
+      "region": "South America",
+      "country": "BO",
+      "name": "Vuelta de Bolivia",
+      "start": 93,
+      "end": 94
+    },
+    {
+      "id": "NEW-049",
+      "region": "South America",
+      "country": "CO",
+      "name": "Boyacá Amateur Tour",
+      "start": 120,
+      "end": 122
+    },
+    {
+      "id": "NEW-050",
+      "region": "South America",
+      "country": "EC",
+      "name": "Cuenca Amateur Classic",
+      "start": 125,
+      "end": 125
+    },
+    {
+      "id": "NEW-060",
+      "region": "South America",
+      "country": "PE",
+      "name": "Cusco Amateur Classic",
+      "start": 151,
+      "end": 151
+    },
+    {
+      "id": "NEW-061",
+      "region": "South America",
+      "country": "BO",
+      "name": "Cochabamba Amateur Classic",
+      "start": 154,
+      "end": 154
+    },
+    {
+      "id": "NEW-070",
+      "region": "South America",
+      "country": "CO",
+      "name": "Sopó Amateur Tour",
+      "start": 181,
+      "end": 183
+    },
+    {
+      "id": "NEW-082",
+      "region": "South America",
+      "country": "EC",
+      "name": "Manta Amateur Classic",
+      "start": 212,
+      "end": 212
+    },
+    {
+      "id": "NEW-083",
+      "region": "South America",
+      "country": "PE",
+      "name": "Paracas Amateur Classic",
+      "start": 215,
+      "end": 215
+    },
+    {
+      "id": "RES-005",
+      "region": "South America",
+      "country": "BO",
+      "name": "Santa Cruz Norte Chrono",
+      "start": 218,
+      "end": 218
+    },
+    {
+      "id": "NEW-092",
+      "region": "South America",
+      "country": "BR",
+      "name": "Cunha Amateur Classic",
+      "start": 243,
+      "end": 243
+    },
+    {
+      "id": "NEW-093",
+      "region": "South America",
+      "country": "AR",
+      "name": "San Luis Amateur Classic",
+      "start": 246,
+      "end": 246
+    },
+    {
+      "id": "RES-051",
+      "region": "South America",
+      "country": "PE",
+      "name": "Tour of Peru",
+      "start": 249,
+      "end": 255
+    },
+    {
+      "id": "NEW-103",
+      "region": "South America",
+      "country": "UY",
+      "name": "Punta del Este Amateur Classic",
+      "start": 273,
+      "end": 273
+    },
+    {
+      "id": "NEW-114",
+      "region": "South America",
+      "country": "CL",
+      "name": "Lake District Amateur Classic",
+      "start": 304,
+      "end": 304
+    },
+    {
+      "id": "NEW-115",
+      "region": "South America",
+      "country": "PY",
+      "name": "Asunción Amateur Classic",
+      "start": 307,
+      "end": 307
+    },
+    {
+      "id": "NEW-125",
+      "region": "South America",
+      "country": "UY",
+      "name": "Maldonado Amateur Classic",
+      "start": 334,
+      "end": 334
+    },
+    {
+      "id": "NEW-126",
+      "region": "South America",
+      "country": "BR",
+      "name": "Santos Amateur Tour",
+      "start": 337,
+      "end": 339
+    }
+  ],
+  "pairs": [
+    {
+      "from": "NEW-008",
+      "to": "NEW-019",
+      "km": 1137,
+      "target": 3,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-019",
+      "to": "NEW-028",
+      "km": 1340,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-028",
+      "to": "NEW-029",
+      "km": 2279,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-029",
+      "to": "NEW-030",
+      "km": 1460,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-030",
+      "to": "NEW-038",
+      "km": 1460,
+      "target": 3,
+      "gap": 23,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-038",
+      "to": "RES-006",
+      "km": 2163,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-006",
+      "to": "NEW-049",
+      "km": 2446,
+      "target": 4,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-049",
+      "to": "NEW-050",
+      "km": 732,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-050",
+      "to": "NEW-060",
+      "km": 1323,
+      "target": 3,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-060",
+      "to": "NEW-061",
+      "km": 1077,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-061",
+      "to": "NEW-070",
+      "km": 2446,
+      "target": 4,
+      "gap": 27,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-070",
+      "to": "NEW-082",
+      "km": 732,
+      "target": 3,
+      "gap": 29,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-082",
+      "to": "NEW-083",
+      "km": 1323,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-083",
+      "to": "RES-005",
+      "km": 1077,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-005",
+      "to": "NEW-092",
+      "km": 2163,
+      "target": 4,
+      "gap": 25,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-092",
+      "to": "NEW-093",
+      "km": 2339,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-093",
+      "to": "RES-051",
+      "km": 3138,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-051",
+      "to": "NEW-103",
+      "km": 3299,
+      "target": 5,
+      "gap": 18,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-103",
+      "to": "NEW-114",
+      "km": 1340,
+      "target": 3,
+      "gap": 31,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-114",
+      "to": "NEW-115",
+      "km": 1555,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-115",
+      "to": "NEW-125",
+      "km": 1076,
+      "target": 3,
+      "gap": 27,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-125",
+      "to": "NEW-126",
+      "km": 2279,
+      "target": 4,
+      "gap": 3,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-126",
+      "to": "NEW-008",
+      "km": 2339,
+      "target": 4,
+      "gap": 31,
+      "shortfall": 0
+    }
+  ],
+  "changes": [
+    {
+      "id": "NEW-028",
+      "region": "South America",
+      "country": "UY",
+      "name": "Colonia Amateur Tour",
+      "start": 59,
+      "end": 61,
+      "newStart": 58,
+      "newEnd": 60,
+      "shift": -1
+    },
+    {
+      "id": "NEW-038",
+      "region": "South America",
+      "country": "BR",
+      "name": "Serra Gaúcha Amateur Classic",
+      "start": 90,
+      "end": 90,
+      "newStart": 89,
+      "newEnd": 89,
+      "shift": -1
+    },
+    {
+      "id": "NEW-092",
+      "region": "South America",
+      "country": "BR",
+      "name": "Cunha Amateur Classic",
+      "start": 243,
+      "end": 243,
+      "newStart": 242,
+      "newEnd": 242,
+      "shift": -1
+    },
+    {
+      "id": "RES-051",
+      "region": "South America",
+      "country": "PE",
+      "name": "Tour of Peru",
+      "start": 249,
+      "end": 255,
+      "newStart": 251,
+      "newEnd": 257,
+      "shift": 2
+    },
+    {
+      "id": "NEW-114",
+      "region": "South America",
+      "country": "CL",
+      "name": "Lake District Amateur Classic",
+      "start": 304,
+      "end": 304,
+      "newStart": 303,
+      "newEnd": 303,
+      "shift": -1
+    },
+    {
+      "id": "NEW-125",
+      "region": "South America",
+      "country": "UY",
+      "name": "Maldonado Amateur Classic",
+      "start": 334,
+      "end": 334,
+      "newStart": 333,
+      "newEnd": 333,
+      "shift": -1
+    }
+  ],
+  "risk": [
+    {
+      "id": "NEW-008",
+      "risk": "heat review",
+      "verified": false
+    },
+    {
+      "id": "NEW-019",
+      "risk": "heat review",
+      "verified": false
+    },
+    {
+      "id": "NEW-028",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-029",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-030",
+      "risk": "heat review",
+      "verified": false
+    },
+    {
+      "id": "NEW-038",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-006",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-049",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-050",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-060",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-061",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-070",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-082",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-083",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-005",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-092",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-093",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-051",
+      "risk": "Andean altitude/cold",
+      "verified": false
+    },
+    {
+      "id": "NEW-103",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-114",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-115",
+      "risk": "heat review",
+      "verified": false
+    },
+    {
+      "id": "NEW-125",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-126",
+      "risk": "heat review",
+      "verified": false
+    }
+  ],
+  "global": {
+    "original": 269,
+    "africaAsia": 228,
+    "combined": 210,
+    "entries": 200,
+    "durationChanges": 0,
+    "invalid": 0
+  },
+  "remaining": 0,
+  "limitations": [
+    "Capital proxies not actual venues",
+    "Climate qualitative only",
+    "No master changes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
