@@ -463,6 +463,17 @@
     "km_marker": "Kilometre",
     "time_loss_seconds": "Time lost (s)",
     "caused_dnf": "Caused withdrawal",
-    "readStageReport": "Read Stage Report"
+    "readStageReport": "Read Stage Report",
+    "rider_not_eligible_to_start": "Rider was not eligible to start",
+    "mixed_attack_outcomes": "Mixed attack outcomes",
+    "successful_attack_recorded": "Successful attack recorded",
+    "recorded_attempts_failed": "Recorded attempts failed",
+    "no_success_recorded_attempt_unknown": "No success recorded; attempt uncertain",
+    "insufficient_outcome_evidence": "Insufficient outcome evidence",
+    "review_resource_shortages": "Review resource shortages",
+    "review_nutrition_penalty": "Review nutrition penalties",
+    "review_recovery_before_next_race": "Review recovery before the next race",
+    "review_failed_attack_timing": "Review timing of failed attacks",
+    "review_effort_if_conserving_energy": "Review effort when conserving energy"
   }
 }
