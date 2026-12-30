@@ -463,6 +463,17 @@
     "km_marker": "Kilómetro",
     "time_loss_seconds": "Tiempo perdido (s)",
     "caused_dnf": "Causó abandono",
-    "readStageReport": "Leer informe de etapa"
+    "readStageReport": "Leer informe de etapa",
+    "rider_not_eligible_to_start": "Corredor no autorizado a tomar la salida",
+    "mixed_attack_outcomes": "Resultados de ataque mixtos",
+    "successful_attack_recorded": "Ataque exitoso registrado",
+    "recorded_attempts_failed": "Intentos registrados fallidos",
+    "no_success_recorded_attempt_unknown": "Sin éxito registrado; intento incierto",
+    "insufficient_outcome_evidence": "Datos de resultado insuficientes",
+    "review_resource_shortages": "Revisar la escasez de recursos",
+    "review_nutrition_penalty": "Revisar las penalizaciones nutricionales",
+    "review_recovery_before_next_race": "Revisar la recuperación antes de la próxima carrera",
+    "review_failed_attack_timing": "Revisar el momento de los ataques fallidos",
+    "review_effort_if_conserving_energy": "Revisar el esfuerzo al ahorrar energía"
   }
 }
