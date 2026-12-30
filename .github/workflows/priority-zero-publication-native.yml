@@ -1,0 +1,61 @@
+name: Priority Zero publication concurrency regression
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-publication-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Native PostgreSQL synthetic publication lane
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE published(id int PRIMARY KEY, at timestamptz NOT NULL DEFAULT clock_timestamp());
+          CREATE TABLE game_clock(tick int); INSERT INTO game_clock VALUES(0);
+          CREATE TABLE players(id int PRIMARY KEY);INSERT INTO players SELECT generate_series(1,1000);
+          CREATE FUNCTION publish(p_id int, p_pause float8 DEFAULT 0) RETURNS text LANGUAGE plpgsql AS $$
+          BEGIN
+            IF NOT pg_try_advisory_xact_lock(hashtextextended('fixture_global_lane',0)) THEN RETURN 'busy'; END IF;
+            IF EXISTS (SELECT FROM published WHERE at > clock_timestamp()-interval '60 seconds') THEN RETURN 'buffer';END IF;
+            PERFORM pg_sleep(p_pause);
+            INSERT INTO published VALUES(p_id,clock_timestamp()); RETURN 'published';
+          END $$;
+          SQL
+          q "SELECT publish(1,3)" > "$BASE/first" & first=$!
+          for i in $(seq 1 50); do
+            if [[ "$(q "select count(*) from pg_locks where locktype='advisory' and granted")" == 1 ]]; then break; fi
+            sleep .05
+          done
+          test "$(q "select pg_try_advisory_xact_lock(hashtextextended('fixture_global_lane',0))")" = f
+          test "$(q 'select count(*) from players')" = 1000
+          for i in $(seq 1 100); do q 'update game_clock set tick=tick+1' >/dev/null; done &
+          clock=$!
+          for i in $(seq 2 41); do (q "SELECT publish($i)" > "$BASE/claim-$i") & done
+          wait "$first"
+          wait "$clock"
+          wait
+          test "$(cat "$BASE/first")" = published
+          test "$(q 'select count(*) from published')" = 1
+          test "$(q 'select tick from game_clock')" = 100
+          test "$(q 'select publish(42)')" = buffer
+          test "$(grep -hE '^(busy|buffer)$' "$BASE"/claim-* | wc -l)" = 40
+          q "update published set at=clock_timestamp()-interval '61 seconds'" >/dev/null
+          test "$(q 'select publish(42)')" = published
+          q "update published set at=clock_timestamp()-interval '61 seconds'" >/dev/null
+          q "begin; select publish(43); rollback;" >/dev/null
+          test "$(q 'select count(*) from published where id=43')" = 0
+          test "$(q 'select publish(43)')" = published
+          echo "PASS: native PostgreSQL, 40 competing result writers, exclusive heavy admission, independent player read/100 clock ticks, 60s publication cooldown and rollback"
