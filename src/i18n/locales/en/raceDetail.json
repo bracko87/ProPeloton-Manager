@@ -495,6 +495,17 @@
     "breakawayAtEnd": "Breakaway at phase end",
     "successfulAttack": "Successful attack",
     "performanceModifier": "Performance modifier",
-    "roleAdjustedEffortMultiplier": "Role-adjusted effort multiplier"
+    "roleAdjustedEffortMultiplier": "Role-adjusted effort multiplier",
+    "assetSupportPoints": "Asset support points",
+    "staffSupportPoints": "Staff support points",
+    "supplySupportPoints": "Supply support points",
+    "shortagePenaltyPoints": "Shortage penalty points",
+    "supplyEnergySavingPct": "Supply energy saving (%)",
+    "supplyEnergyPenaltyPct": "Supply energy penalty (%)",
+    "supplyFatiguePenaltyPct": "Supply fatigue penalty (%)",
+    "supplyFatigueReductionPct": "Supply fatigue reduction (%)",
+    "supplyRecoveryBonusPoints": "Supply recovery bonus points",
+    "equipmentPerformanceBonusPoints": "Equipment performance bonus points",
+    "equipmentSuitabilityBonusPoints": "Equipment suitability bonus points"
   }
 }
