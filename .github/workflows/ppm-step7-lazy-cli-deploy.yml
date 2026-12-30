@@ -1,0 +1,443 @@
+name: PPM one-shot lazy Step 7 local-bundle deployment
+on:
+  push:
+    branches: [review/ppm-step7-lazy-cli-deploy-v1]
+    paths: [.github/workflows/ppm-step7-lazy-cli-deploy.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ppm-step7-lazy-cli-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check existing deployment credential
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+            echo "BLOCKED: no existing SUPABASE_ACCESS_TOKEN secret; no production action."
+            exit 1
+          fi
+          echo "Existing deployment credential present; value not shown."
+      - name: Prepare official pinned CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ppm-cli" --no-audit --no-fund supabase@2.84.2
+          npm install --prefix "$RUNNER_TEMP/ppm-download-cli" --no-audit --no-fund supabase@2.109.0
+          "$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase" --version
+          "$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase" --version
+      - name: Guarded deployment from exact downloaded source
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SUPABASE_YES=true
+          test -n "${SUPABASE_ACCESS_TOKEN:-}" || { echo "BLOCKED: No existing SUPABASE_ACCESS_TOKEN secret; no production action."; exit 1; }
+          cli="$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase"
+          test -x "$cli" || { echo "BLOCKED: CLI not installed"; exit 1; }
+          docker info >/dev/null 2>&1 || { echo "BLOCKED: Docker unavailable; cannot locally bundle"; exit 1; }
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          ref=okuravitxocyevkexfgi
+          slug=universal-race-stage-safe-resume
+          cat > check.py <<'PYTHON'
+          import os, json, urllib.request, urllib.error, sys
+          base='https://api.supabase.com/v1/projects/okuravitxocyevkexfgi/'
+          headers={'Authorization':'Bearer '+os.environ['SUPABASE_ACCESS_TOKEN'],'Content-Type':'application/json'}
+          def request(path,data=None):
+              try:
+                  req=urllib.request.Request(base+path,headers=headers,data=None if data is None else json.dumps(data).encode(),method='GET' if data is None else 'POST')
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  sys.exit('BLOCKED: Supabase API HTTP '+str(e.code))
+              except Exception:
+                  sys.exit('BLOCKED: Supabase API connection/response failure')
+          meta=request('functions/universal-race-stage-safe-resume')
+          if not isinstance(meta,dict) or meta.get('slug')!='universal-race-stage-safe-resume' or meta.get('id')!='95691cff-4149-41a4-bc1f-58842606a2b5' or meta.get('verify_jwt') is not False or meta.get('status')!='ACTIVE':
+              sys.exit('BLOCKED: unexpected worker identity, status or authentication settings')
+          if len(sys.argv)>1 and sys.argv[1]=='after':
+              if type(meta.get('version')) is not int or meta['version']<=98:
+                  sys.exit('UNVERIFIED: deployment version did not advance')
+              print('PASS: new active worker version',meta['version'],'with original authentication setting; source still needs independent verification')
+              sys.exit(0)
+          if meta.get('version')!=98 or meta.get('ezbr_sha256')!='5da729e082c042b972ece4f683dae98993ba7f8c9816a6ed07ce5d6c0000145a':
+              sys.exit('BLOCKED: version 98 source fingerprint changed')
+          q="""select (select count(*) from ppm_global_background_private.active_runs()) active_races,(select count(*) from public.race_stage_safe_calculation_v1 where status in ('pending','running')) live_safe_leases,(select count(*) from pg_stat_activity where wait_event_type='Lock') lock_waiters,case when ppm_global_background_private.race_imminent() then 1 else 0 end race_reserved,case when clock_timestamp()-pg_postmaster_start_time()<interval '10 minutes' then 1 else 0 end recently_restarted"""
+          result=request('database/query',{'query':q,'read_only':True})
+          if isinstance(result,dict): result=result.get('result',result.get('data'))
+          if not isinstance(result,list) or len(result)!=1 or not isinstance(result[0],dict) or any(str(result[0].get(k))!='0' for k in ('active_races','live_safe_leases','lock_waiters','race_reserved','recently_restarted')):
+              sys.exit('BLOCKED: database is busy or preflight result could not be verified')
+          print('PASS: version 98 fingerprint, authentication and quiet database')
+          PYTHON
+          python3 check.py
+          "$cli" init >/dev/null 2>&1 || { echo "BLOCKED: local CLI init failed"; exit 1; }
+          download_cli="$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase"
+          test -x "$download_cli" || { echo "BLOCKED: exact-source downloader unavailable"; exit 1; }
+          downloadhelp=$("$download_cli" functions download --help)
+          deployhelp=$("$cli" functions deploy --help)
+          if grep -q -- '--remote' <<<"$downloadhelp"; then
+            downloadtarget=(--remote="$ref")
+          elif grep -q -- '--project-ref' <<<"$downloadhelp"; then
+            downloadtarget=(--project-ref "$ref")
+          else
+            echo "BLOCKED: downloader has no verified explicit project flag"; exit 1
+          fi
+          if grep -q -- '--remote' <<<"$deployhelp"; then
+            target=(--remote="$ref")
+          elif grep -q -- '--project-ref' <<<"$deployhelp"; then
+            target=(--project-ref "$ref")
+          else
+            echo "BLOCKED: deployment CLI has no verified explicit project flag"; exit 1
+          fi
+          "$cli" functions deploy "$slug" --use-docker --help >/dev/null 2>&1 || { echo "BLOCKED: explicit --use-docker not accepted by pinned CLI"; exit 1; }
+          "$download_cli" functions download "$slug" "${downloadtarget[@]}" >download.log 2>&1 || { echo "BLOCKED: download failed; production unchanged"; exit 1; }
+          cat > baseline.sha256 <<'MANIFEST'
+          ad924f1c32b8291536f016e8b9474bdcbf6abb001a7a280c4cf16856a022c378  supabase/functions/_shared/version-i/candidate-revision.mjs
+          56e8e73753b6d484dc22d72bcf782a34ff8e2d3b00ceffc9073b32c2b8ab74ca  supabase/functions/_shared/version-i/release-route.ts
+          2f2fa4f813f550177434ba94a4acdd0b3c857cd61316a20a8ae83dab189339ad  supabase/functions/_shared/version-i/revision-routing.mjs
+          a623a9cedb7f937adabd4f2ad798deae500b706c852a4a61a8861b53580403aa  supabase/functions/_shared/version-i/worker-route-adapter.mjs
+          87b4881da9fba1a798c52ce1f1ced0bad12bc3c7dc95a0ffaa71b5891e6ed50f  supabase/functions/universal-race-stage-safe-resume/index.ts
+          19ee940d030ad493a9ca7c6424d5c0bc4087e729dc0a065f1f1a5cfb7bb67d51  supabase/functions/universal-race-stage-safe-resume/line.original.ts
+          61dba8fc59fe5bc9857f0ef920888a3811de4b6aeace7cf2b4b9e862f5891dce  supabase/functions/universal-race-stage-safe-resume/line.ts
+          7c2c73f9f311d9920d7047f894025117ce44b186931002b634263c29115d5375  supabase/functions/universal-race-stage-safe-resume/opening-incident.mjs
+          3c5dd2aa948a01afe67a6b832b1206ddbf9fee1bd7d3208f260b279958abef7b  supabase/functions/universal-race-stage-safe-resume/pointCrossingOrderV1.ts
+          83ef280a5ba92c10640865e17fb9cadc0e65e3cc59de2f4438802f2951e895b2  supabase/functions/universal-race-stage-safe-resume/prepare-version-i-mountain.mjs
+          f068bc0e577913fe84b3e36fca6ca67ec5b9791793393ceb3e37bdfdb721314c  supabase/functions/universal-race-stage-safe-resume/replayPhysicalStateV16.ts
+          df463003b238d9bb9ef60eb305ecc3d42739d5145cc17164c86858c7abe13b36  supabase/functions/universal-race-stage-safe-resume/roadScenarioPhysicalDirectorV1.ts
+          ced14d229e2982f7c08a71ae0a412ba9a10db3bce61263527b895a60768786d7  supabase/functions/universal-race-stage-safe-resume/roadStageWinningTimeV1.ts
+          0621b5a804201a074666bb4c881de4811cd835120d725b28e637689836be945e  supabase/functions/universal-race-stage-safe-resume/summitFinishPhysicalHandoffV1.ts
+          e09b89dd55062f8ebd43acdf0021e4a6f05e5a7aa7bc07e69b0bd544a5fe01f6  supabase/functions/universal-race-stage-safe-resume/summitFinishSelectivityV1.ts
+          MANIFEST
+          sha256sum --check --status baseline.sha256 || { echo "BLOCKED: downloaded source differs from verified production baseline"; exit 1; }
+          echo "PASS: exact 15-file source fingerprint"
+          cat > core.patch <<'PATCH'
+          --- live
+          +++ candidate
+          @@ -26557,13 +26557,66 @@
+               finalization: UniversalIntermediatePointFinalizationSummary
+             },
+           ): UniversalReplayTimeline {
+          +  const frames = buildUniversalReplayTimelineFramesV1(
+          +    input, riderReadiness, roadCommandResolution, roadRaceResolution,
+          +    intermediatePointBattles, intermediatePointFinalization,
+          +    groupAndTimeResolution, finishResolution, resolvePhysicalPointAwards,
+          +  )
+          +  const checkpoints: UniversalReplayCheckpoint[] = []
+          +  let step = frames.next()
+          +  while (!step.done) {
+          +    checkpoints.push(step.value)
+          +    step = frames.next()
+          +  }
+          +  const {finalCheckpointId, resultsVisibleFromCheckpointId, deterministic, modelVersion, ...header} = step.value
+          +  return {...header, checkpoints, finalCheckpointId, resultsVisibleFromCheckpointId, deterministic, modelVersion}
+          +}
+          +
+          +export function* buildUniversalReplayTimelineFramesV1(
+          +  input: UniversalRaceEngineInput,
+          +  riderReadiness: readonly UniversalRiderReadinessResult[],
+          +  roadCommandResolution: UniversalRoadCommandResolutionSummary,
+          +  roadRaceResolution: UniversalRoadRaceResolutionSummary,
+          +  intermediatePointBattles: UniversalIntermediatePointBattleSummary,
+          +  intermediatePointFinalization: UniversalIntermediatePointFinalizationSummary,
+          +  groupAndTimeResolution: UniversalPhase5GroupingSummary,
+          +  finishResolution: UniversalFinishResolution,
+          +  resolvePhysicalPointAwards?: (groupsAtKm: (km: number) => readonly UniversalPhase5GroupSnapshot[]) => {
+          +    battles: UniversalIntermediatePointBattleSummary
+          +    finalization: UniversalIntermediatePointFinalizationSummary
+          +  },
+          +): Generator<UniversalReplayCheckpoint, Omit<UniversalReplayTimeline, 'checkpoints'>, void> {
+          +  const prepared=prepareUniversalReplayTimelineFramesV1(
+          +    input,riderReadiness,roadCommandResolution,roadRaceResolution,
+          +    intermediatePointBattles,intermediatePointFinalization,groupAndTimeResolution,
+          +    finishResolution,resolvePhysicalPointAwards,
+          +  )
+          +  yield* prepared.frames
+          +  return prepared.metadata
+          +}
+          +
+          +export function prepareUniversalReplayTimelineFramesV1(
+          +  input: UniversalRaceEngineInput,
+          +  riderReadiness: readonly UniversalRiderReadinessResult[],
+          +  roadCommandResolution: UniversalRoadCommandResolutionSummary,
+          +  roadRaceResolution: UniversalRoadRaceResolutionSummary,
+          +  intermediatePointBattles: UniversalIntermediatePointBattleSummary,
+          +  intermediatePointFinalization: UniversalIntermediatePointFinalizationSummary,
+          +  groupAndTimeResolution: UniversalPhase5GroupingSummary,
+          +  finishResolution: UniversalFinishResolution,
+          +  resolvePhysicalPointAwards?: (groupsAtKm: (km: number) => readonly UniversalPhase5GroupSnapshot[]) => {
+          +    battles: UniversalIntermediatePointBattleSummary
+          +    finalization: UniversalIntermediatePointFinalizationSummary
+          +  },
+          +): { metadata: Omit<UniversalReplayTimeline,'checkpoints'>, frames: Iterable<UniversalReplayCheckpoint> } {
+             if (input.stage.stageFormat !== 'road_race') {
+          -    return buildUniversalTimeTrialReplayTimeline(
+          +    const {checkpoints, ...metadata} = buildUniversalTimeTrialReplayTimeline(
+                 input,
+                 riderReadiness,
+                 groupAndTimeResolution,
+                 finishResolution,
+               )
+          +    return {metadata,frames:checkpoints}
+             }
+           
+             if (
+          @@ -26573,19 +26626,18 @@
+               !roadRaceResolution.phase3Decisive ||
+               !roadRaceResolution.phase4Finish
+             ) {
+          -    return {
+          +    return {frames:[],metadata:{
+                 active: false,
+                 inactiveReason: 'road_resolution_incomplete',
+                 completeBeforePlayback: true,
+                 playbackRecalculatesRace: false,
+                 baseCheckpointCount: 0,
+                 eventCheckpointCount: 0,
+          -      checkpoints: [],
+                 finalCheckpointId: null,
+                 resultsVisibleFromCheckpointId: null,
+                 deterministic: true,
+                 modelVersion: 'universal_replay_timeline_v1',
+          -    }
+          +    }}
+             }
+           
+             const phase1 = roadRaceResolution.phase1Opening
+          @@ -31000,8 +31052,10 @@
+                 left.checkpointIdSuffix.localeCompare(right.checkpointIdSuffix),
+             )
+           
+          -  const checkpoints = definitions.map(
+          -    (definition, checkpointIndex): UniversalReplayCheckpoint => {
+          +  let baseCheckpointCount = 0
+          +  let eventCheckpointCount = 0
+          +  let finalCheckpointId: string | null = null
+          +  const materializeCheckpoint = (definition: typeof definitions[number], checkpointIndex: number): UniversalReplayCheckpoint => {
+                 const progressKm = deterministicRound(
+                   clamp(definition.kmFromStart, 0, stageDistanceKm),
+                   6,
+          @@ -31180,34 +31234,34 @@
+                   ],
+                   finalResultsVisible,
+                 }
+          -    },
+          -  )
+          -
+          -  const finalCheckpoint = checkpoints.find(
+          -    (checkpoint) =>
+          -      checkpoint.checkpointKind === 'base' &&
+          -      checkpoint.phase === 4 &&
+          -      checkpoint.raceProgress.fraction === 1,
+          -  )
+          -  const finalCheckpointId = finalCheckpoint?.checkpointId ?? null
+          -
+          -  return {
+          +  }
+          +  // These metadata fields are derived solely from immutable definitions.
+          +  // Compute them before any rider/team frame is materialized so the worker
+          +  // can serialize the original key order without storing a frame array.
+          +  for (const definition of definitions) {
+          +    if (definition.checkpointKind === 'base') baseCheckpointCount++
+          +    if (definition.checkpointKind === 'event') eventCheckpointCount++
+          +    if (finalCheckpointId === null && definition.checkpointKind === 'base' && definition.phase === 4) {
+          +      const km=deterministicRound(clamp(definition.kmFromStart,0,stageDistanceKm),6)
+          +      const fraction=deterministicRound(km/Math.max(0.000001,stageDistanceKm),9)
+          +      if (fraction === 1) finalCheckpointId=`${input.stage.stageId}|replay|${definition.checkpointIdSuffix}`
+          +    }
+          +  }
+          +  function* frames():Generator<UniversalReplayCheckpoint>{
+          +    for(let i=0;i<definitions.length;i++) yield materializeCheckpoint(definitions[i],i)
+          +  }
+          +  return {frames:frames(),metadata:{
+               active: true,
+               inactiveReason: null,
+               completeBeforePlayback: true,
+               playbackRecalculatesRace: false,
+          -    baseCheckpointCount: checkpoints.filter(
+          -      (checkpoint) => checkpoint.checkpointKind === 'base',
+          -    ).length,
+          -    eventCheckpointCount: checkpoints.filter(
+          -      (checkpoint) => checkpoint.checkpointKind === 'event',
+          -    ).length,
+          -    checkpoints,
+          +    baseCheckpointCount,
+          +    eventCheckpointCount,
+               finalCheckpointId,
+               resultsVisibleFromCheckpointId: finalCheckpointId,
+               deterministic: true,
+               modelVersion: 'universal_replay_timeline_v1',
+          -  }
+          +  }}
+           }
+           
+           
+          PATCH
+          patch --batch --forward "supabase/functions/universal-race-stage-safe-resume/line.ts" < core.patch
+          echo 'df4d36ffc293fe39c1778e193d3713bc328c212e65d0ca2d33b92d4c7cec05bc  supabase/functions/universal-race-stage-safe-resume/line.ts' | sha256sum --check --status
+          cat > worker.patch <<'PATCH'
+          --- live
+          +++ candidate
+          @@ -745,6 +745,7 @@
+               ? engineLaneV1 === "baseline_universal" ? POINT_CROSSING_SOURCE_COMMIT : PILOT_POINT_CROSSING_SOURCE_COMMIT
+               : text(checkpoint.selectedEngineSourceCommit) || PREVIOUS_SOURCE_COMMIT;
+             let next: JsonObject={...checkpoint};
+          +  const lazyReplayFrames = new WeakMap<object,Iterable<unknown>>();
+           
+             if(step===0){
+               const errors=selectedCore.validateRunInput(input);
+          @@ -828,24 +829,13 @@
+                 checkpoint.groupAndTimeResolution as any,
+                 checkpoint.baseFinishResolution as any,
+               ] as const;
+          -    const builtBaseReplayTimeline=usePhysicalPointCrossings
+          -      ? (selectedCore as typeof pointCrossingBaselineCore).buildUniversalReplayTimeline(...replayArgs, (groupsAtKm) => {
+          -          const plan=(selectedCore as typeof pointCrossingBaselineCore).buildUniversalIntermediatePointPlan(calculationInput,checkpoint.roadCommandResolution as any,checkpoint.roadRaceResolution as any,groupsAtKm);
+          -          const battles=selectedCore.buildUniversalIntermediatePointBattles(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadRaceResolution as any,plan);
+          -          const finalization=selectedCore.buildUniversalIntermediatePointFinalization(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadCommandResolution as any,plan,battles);
+          -          correctedPointPlan=plan;
+          -          correctedPointBattles=battles;
+          -          correctedPointFinalization=finalization;
+          -          return {battles,finalization};
+          -        })
+          -      : replayCore.buildUniversalReplayTimeline(...replayArgs);
+               // Intermediate point results are rebuilt authoritatively in step 8 from
+               // provisionalIntermediatePointBattles/finalization. Keeping the cumulative
+               // arrays inside every checkpoint makes long classics exceed the Edge heap.
+          -    const baseReplayTimeline={
+          -      ...builtBaseReplayTimeline,
+          -      checkpoints:Array.isArray(builtBaseReplayTimeline?.checkpoints)
+          -        ? builtBaseReplayTimeline.checkpoints.map((row:any)=>({
+          +    // The core returns a fresh replay array. Replace one frame at a time so
+          +    // old uncompressed frame objects can be reclaimed before building the next.
+          +    // Read-only historical arrays retain the original map path.
+          +    const compactFrame=(row:any)=>({
+                       ...row,
+                       intermediateResults:[],
+                       activeCommands:[],
+          @@ -875,9 +865,46 @@
+                               : compactState;
+                           })
+                         : [],
+          -          }))
+          -        : [],
+          -    };
+          +          });
+          +    const resolveReplayPhysicalPointAwards=(groupsAtKm: Parameters<NonNullable<Parameters<typeof terrainCore.buildUniversalReplayTimeline>[8]>>[0]) => {
+          +          const plan=(selectedCore as typeof pointCrossingBaselineCore).buildUniversalIntermediatePointPlan(calculationInput,checkpoint.roadCommandResolution as any,checkpoint.roadRaceResolution as any,groupsAtKm);
+          +          const battles=selectedCore.buildUniversalIntermediatePointBattles(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadRaceResolution as any,plan);
+          +          const finalization=selectedCore.buildUniversalIntermediatePointFinalization(calculationInput,checkpoint.riderReadiness as any,checkpoint.roadCommandResolution as any,plan,battles);
+          +          correctedPointPlan=plan;
+          +          correctedPointBattles=battles;
+          +          correctedPointFinalization=finalization;
+          +          return {battles,finalization};
+          +        };
+          +    let baseReplayTimeline:any;
+          +    if(routeI.corrected && selectedCore===terrainCore && calculationInput.stage.stageFormat==="road_race"){
+          +      // Only the exact corrected local core participates. Materialize and
+          +      // compact each frame immediately; do not retain the full uncompressed
+          +      // timeline. Older pins and TT use their exact legacy entry points.
+          +      const prepared=terrainCore.prepareUniversalReplayTimelineFramesV1(...replayArgs,resolveReplayPhysicalPointAwards);
+          +      const checkpoints={};
+          +      lazyReplayFrames.set(checkpoints,(function*(){
+          +        for(const frame of prepared.frames) yield compactFrame(frame);
+          +      })());
+          +      const {finalCheckpointId,resultsVisibleFromCheckpointId,deterministic,modelVersion,...header}=prepared.metadata;
+          +      baseReplayTimeline={...header,checkpoints,finalCheckpointId,resultsVisibleFromCheckpointId,deterministic,modelVersion};
+          +    }else{
+          +      const builtBaseReplayTimeline=usePhysicalPointCrossings
+          +        ? (selectedCore as typeof pointCrossingBaselineCore).buildUniversalReplayTimeline(...replayArgs,resolveReplayPhysicalPointAwards)
+          +        : replayCore.buildUniversalReplayTimeline(...replayArgs);
+          +    const sourceFrames=builtBaseReplayTimeline?.checkpoints;
+          +    let compactFrames:any[]=[];
+          +    if(Array.isArray(sourceFrames)){
+          +      if(Object.isFrozen(sourceFrames)){
+          +        compactFrames=sourceFrames.map(compactFrame);
+          +      }else{
+          +        compactFrames=sourceFrames as any[];
+          +        for(let i=0;i<compactFrames.length;i++){
+          +          if(i in compactFrames)compactFrames[i]=compactFrame(compactFrames[i]);
+          +        }
+          +      }
+          +    }
+          +    baseReplayTimeline={...builtBaseReplayTimeline,checkpoints:compactFrames};
+          +    }
+               next={...checkpoint,baseReplayTimeline,
+                 ...(usePhysicalPointCrossings ? {
+                   intermediatePointPlan:correctedPointPlan,
+          @@ -1599,6 +1626,22 @@
+                 yield JSON.stringify(value) ?? "null";
+                 return;
+               }
+          +    const lazy=lazyReplayFrames.get(value);
+          +    if(lazy){
+          +      // A one-shot stream. Only the exact step7 placeholder is registered,
+          +      // never any input object or previously persisted checkpoint.
+          +      lazyReplayFrames.delete(value);
+          +      yield "[";
+          +      let firstFrame=true;
+          +      for(const frame of lazy){
+          +        if(!firstFrame)yield ",";
+          +        firstFrame=false;
+          +        if(frame && typeof frame==="object" && Array.isArray((frame as any).riderStates) && (frame as any).riderStates.length<=500) yield JSON.stringify(frame);
+          +        else yield* serializedPieces(frame);
+          +      }
+          +      yield "]";
+          +      return;
+          +    }
+               if(typeof value.toJSON==="function"){
+                 yield JSON.stringify(value);
+                 return;
+          @@ -1642,8 +1685,8 @@
+               yield "}";
+             }
+             let save:JsonObject;
+          -  // Stream the first large replay for corrected runs through the existing lease-bound transfer.
+          -  if(step>=8 || (step===7 && routeI.corrected)){
+          +  // Stream the first large replay for all engine lanes through the existing lease-bound transfer.
+          +  if(step>=7){
+               let chunkIndex=0;
+               let buffer="";
+               const sendChunk=async(piece:string)=>{
+          PATCH
+          patch --batch --forward "supabase/functions/universal-race-stage-safe-resume/index.ts" < worker.patch
+          echo '555bd7fa11e3c2582c8d0445e564230b88a69874238aba8781f79f9b85d227a2  supabase/functions/universal-race-stage-safe-resume/index.ts' | sha256sum --check --status
+          echo "PASS: exact tested two-file candidate hashes"
+          # Only this one function, same gateway setting; force local Docker bundling.
+          python3 check.py
+          if ! "$cli" functions deploy "$slug" "${target[@]}" --no-verify-jwt --use-docker --debug >deploy.log 2>&1; then
+            python3 - <<'PYTHON'
+          import re
+          from pathlib import Path
+          log=Path('deploy.log').read_text(errors='replace')
+          print('Sanitized CLI diagnostics; raw log intentionally not published')
+          for pattern,label in [
+              (r'(?:script|bundle) size:\s*([0-9.]+\s*(?:[KMG]i?B|bytes))','reported bundle size'),
+              (r'(?:status(?: code)?[ :=]+|http[/0-9. ]* )([45][0-9]{2})\b','HTTP error status'),
+              (r'(?:unexpected status|response status|status code)[^0-9]{0,20}([45][0-9]{2})\b','HTTP error status')
+          ]:
+              for match in sorted(set(re.findall(pattern,log,re.I))):
+                  print(label+': '+match)
+          for label,terms in {
+              'internal deploy error':['function deploy failed due to an internal error','internalservererrorexception','internal server error'],
+              'bundle size exceeded':['exceeds the maximum','size limit','too large','maximum size'],
+              'local bundling started':['bundling function','bundling edge function','script size:'],
+              'API source upload':['uploading asset','uploading assets'],
+              'module resolution failed':['module not found','failed to resolve','failed loading','error loading','module graph'],
+              'Docker error':['docker daemon','error during connect','failed to pull','failed to start container','error response from daemon'],
+              'resource exhaustion':['out of memory','oom killed','memory limit'],
+              'network failure':['connection refused','connection reset','request timeout','timed out'],
+              'unsupported flag':['unknown flag','unknown shorthand flag'],
+              'authentication/permission':['unauthorized','forbidden','permission denied']
+          }.items():
+              if any(t in log.lower() for t in terms): print('Observed category: '+label)
+          PYTHON
+            echo "BLOCKED: explicit Docker CLI deployment failed; verify production independently."
+            exit 1
+          fi
+          python3 check.py after
+          echo "CLI returned success. No race restart or SQL mutation performed."
