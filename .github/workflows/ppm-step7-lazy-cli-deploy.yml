@@ -54,7 +54,7 @@ jobs:
                   with urllib.request.urlopen(req,timeout=25) as r:
                       return json.load(r)
               except urllib.error.HTTPError as e:
-                  sys.exit('BLOCKED: Supabase API HTTP '+str(e.code))
+                  sys.exit('BLOCKED: Supabase API HTTP '+str(e.code)+' for '+path.split('/')[0])
               except Exception:
                   sys.exit('BLOCKED: Supabase API connection/response failure')
           meta=request('functions/universal-race-stage-safe-resume')
@@ -67,10 +67,24 @@ jobs:
               sys.exit(0)
           if meta.get('version')!=98 or meta.get('ezbr_sha256')!='5da729e082c042b972ece4f683dae98993ba7f8c9816a6ed07ce5d6c0000145a':
               sys.exit('BLOCKED: version 98 source fingerprint changed')
-          q="""select (select count(*) from ppm_global_background_private.active_runs()) active_races,(select count(*) from public.race_stage_safe_calculation_v1 where status in ('pending','running')) live_safe_leases,(select count(*) from pg_stat_activity where wait_event_type='Lock') lock_waiters,case when ppm_global_background_private.race_imminent() then 1 else 0 end race_reserved,case when clock_timestamp()-pg_postmaster_start_time()<interval '10 minutes' then 1 else 0 end recently_restarted"""
+          q="""WITH now_game AS MATERIALIZED(SELECT public.get_current_game_timestamp()::timestamp AS at_game),
+          ctl AS MATERIALIZED(SELECT typescript_activation_game_at AS activation,coalesce(typescript_calculation_lead_hours,3) AS lead FROM public.race_engine_runtime_control_v1 WHERE singleton_id AND typescript_lifecycle_enabled),
+          nearby AS MATERIALIZED(SELECT s.id,public.race_stage_planned_start_game_at_v1(s.id)::timestamp AS planned
+          FROM public.race_stages s CROSS JOIN now_game n CROSS JOIN ctl c
+          WHERE s.stage_date BETWEEN n.at_game::date-1 AND (n.at_game+make_interval(hours=>c.lead)+interval '15 minutes')::date+1
+          AND NOT coalesce(s.weather_cancelled,false)
+          AND NOT EXISTS(SELECT FROM public.race_stage_authoritative_runs a WHERE a.stage_id=s.id)
+          AND NOT EXISTS(SELECT FROM public.race_stage_calculation_quarantine_v1 q WHERE q.stage_id=s.id)
+          AND NOT EXISTS(SELECT FROM public.race_stage_automation_state a JOIN public.race_stage_simulation_runs r ON r.id=a.simulation_run_id AND r.stage_id=a.stage_id WHERE a.stage_id=s.id AND a.last_status IN('calculated_hidden','published') AND r.status IN('running','completed')))
+          SELECT (SELECT count(*) FROM public.race_stage_automation_state a JOIN public.race_stage_simulation_runs r ON r.id=a.simulation_run_id AND r.stage_id=a.stage_id WHERE r.status='running' AND (a.last_status IN('calculating','recovering') OR EXISTS(SELECT FROM public.race_stage_safe_calculation_v1 s WHERE s.stage_id=a.stage_id AND s.simulation_run_id=r.id AND s.status IN('pending','running'))) AND NOT EXISTS(SELECT FROM public.race_stage_authoritative_runs au WHERE au.stage_id=a.stage_id) AND NOT EXISTS(SELECT FROM public.race_stage_calculation_quarantine_v1 q WHERE q.stage_id=a.stage_id)) active_races,
+          (SELECT count(*) FROM public.race_stage_safe_calculation_v1 WHERE status IN('pending','running')) live_safe_leases,
+          (SELECT count(*) FROM pg_stat_activity WHERE wait_event_type='Lock') lock_waiters,
+          CASE WHEN EXISTS(SELECT FROM nearby s CROSS JOIN now_game n CROSS JOIN ctl c WHERE s.planned>=c.activation AND s.planned>=n.at_game-interval '15 minutes' AND s.planned-make_interval(hours=>c.lead)<=n.at_game+interval '15 minutes') THEN 1 ELSE 0 END race_reserved,
+          CASE WHEN clock_timestamp()-pg_postmaster_start_time()<interval '10 minutes' THEN 1 ELSE 0 END recently_restarted,
+          (SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND granted AND ((classid::bigint<<32)|objid::bigint)=hashtextextended('ppm_global_background_sql_lane_v1',0)) global_sql_busy"""
           result=request('database/query',{'query':q,'read_only':True})
           if isinstance(result,dict): result=result.get('result',result.get('data'))
-          if not isinstance(result,list) or len(result)!=1 or not isinstance(result[0],dict) or any(str(result[0].get(k))!='0' for k in ('active_races','live_safe_leases','lock_waiters','race_reserved','recently_restarted')):
+          if not isinstance(result,list) or len(result)!=1 or not isinstance(result[0],dict) or any(str(result[0].get(k))!='0' for k in ('active_races','live_safe_leases','lock_waiters','race_reserved','recently_restarted','global_sql_busy')):
               sys.exit('BLOCKED: database is busy or preflight result could not be verified')
           print('PASS: version 98 fingerprint, authentication and quiet database')
           PYTHON
