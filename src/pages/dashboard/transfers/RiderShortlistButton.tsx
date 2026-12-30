@@ -1,18 +1,36 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { supabase } from '../../../lib/supabase'
+import { createShortlistSnapshotStore, type ShortlistSnapshot, type ShortlistState } from './shortlistSnapshotStore'
 
-type ShortlistStatus = {
-  is_premium: boolean
-  is_shortlisted: boolean
-  free_additions_per_day: number
-  premium_unlimited_additions?: boolean
-  additions_used_today: number
-  free_additions_left_today: number
-  next_addition_coin_cost: number
-  coin_balance: number
-  active_shortlist_count: number
-  active_shortlist_limit: number
+const shortlistStore = createShortlistSnapshotStore(async clubId => {
+  const { data, error } = await supabase.rpc('transfer_get_shortlist_snapshot_v3', { p_club_id: clubId })
+  if (error) throw new Error(error.message)
+  const snapshot = normalizeOne<ShortlistSnapshot>(data)
+  if (!snapshot || !Array.isArray(snapshot.rider_ids)) throw new Error('Invalid shortlist snapshot')
+  return snapshot
+})
+let refreshListenersInstalled = false
+function ensureRefreshListeners() {
+  if (refreshListenersInstalled) return
+  refreshListenersInstalled = true
+  const refresh = () => shortlistStore.invalidateAll()
+  window.addEventListener('premium-status-changed', refresh)
+  window.addEventListener('coin-balance-changed', refresh)
+  window.addEventListener('transfer-shortlist-changed', refresh)
+  window.addEventListener('focus', refresh)
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') refresh()
+  })
+  let currentUser: string | null | undefined
+  supabase.auth.onAuthStateChange((_event, session) => {
+    const nextUser = session?.user.id ?? null
+    if (currentUser !== nextUser) {
+      currentUser = nextUser
+      // Do not call Supabase from inside the auth callback.
+      refresh()
+    }
+  })
 }
 
 function normalizeOne<T>(data: unknown): T | null {
@@ -43,57 +61,27 @@ export default function RiderShortlistButton({
 }): JSX.Element {
   const { t } = useTranslation('transfers')
 
-  const [status, setStatus] = useState<ShortlistStatus | null>(null)
-  const [loading, setLoading] = useState(true)
+  const [snapshot, setSnapshot] = useState<{ clubId: string; state: ShortlistState } | null>(null)
   const [actionLoading, setActionLoading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  async function loadStatus(): Promise<void> {
-    setLoading(true)
-
-    const { data, error: rpcError } = await supabase.rpc(
-      'transfer_get_rider_shortlist_status_v2',
-      {
-        p_club_id: clubId,
-        p_rider_id: riderId,
-      },
-    )
-
-    if (rpcError) {
-      setError(rpcError.message)
-      setStatus(null)
-    } else {
-      setError(null)
-      setStatus(normalizeOne<ShortlistStatus>(data))
-    }
-
-    setLoading(false)
-  }
+  const actionLock = useRef(false)
+  const [actionError, setActionError] = useState<string | null>(null)
+  const state = snapshot?.clubId === clubId ? snapshot.state : null
+  const status = state?.data ? { ...state.data, is_shortlisted: state.data.rider_ids.includes(riderId) } : null
+  const loading = !state || state.loading
+  const error = actionError || state?.error
 
   useEffect(() => {
-    void loadStatus()
-
-    const refresh = () => {
-      void loadStatus()
-    }
-
-    window.addEventListener('premium-status-changed', refresh)
-    window.addEventListener('coin-balance-changed', refresh)
-    window.addEventListener('transfer-shortlist-changed', refresh)
-
-    return () => {
-      window.removeEventListener('premium-status-changed', refresh)
-      window.removeEventListener('coin-balance-changed', refresh)
-      window.removeEventListener('transfer-shortlist-changed', refresh)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clubId, riderId])
+    ensureRefreshListeners()
+    setActionError(null)
+    return shortlistStore.subscribe(clubId, next => setSnapshot({ clubId, state: next }))
+  }, [clubId])
 
   async function toggleShortlist(): Promise<void> {
-    if (actionLoading) return
+    if (actionLock.current || actionLoading || loading || !status) return
+    actionLock.current = true
 
     setActionLoading(true)
-    setError(null)
+    setActionError(null)
 
     try {
       if (status.is_shortlisted) {
@@ -135,14 +123,14 @@ export default function RiderShortlistButton({
       }
 
       window.dispatchEvent(new CustomEvent('transfer-shortlist-changed'))
-      await loadStatus()
     } catch (caught) {
-      setError(
+      setActionError(
         caught instanceof Error
           ? caught.message
           : t('shortlist.updateFailed'),
       )
     } finally {
+      actionLock.current = false
       setActionLoading(false)
     }
   }
@@ -167,7 +155,7 @@ export default function RiderShortlistButton({
           event.stopPropagation()
           void toggleShortlist()
         }}
-        disabled={loading || actionLoading}
+        disabled={loading || actionLoading || !status}
         title={
           status?.is_shortlisted
             ? t('shortlist.remove')
