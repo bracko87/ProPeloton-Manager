@@ -1,0 +1,37 @@
+{
+  "status": "PRELIMINARY_DEVELOPMENT_COMPLETE",
+  "calendarEntries": 46,
+  "newRaces": 26,
+  "reserveRaces": 20,
+  "newStages": 32,
+  "syntheticProfiles": 32,
+  "individualStageTests": {
+    "passed": 32,
+    "simulations": 64
+  },
+  "tourTests": {
+    "tours": 3,
+    "baselineStages": 9,
+    "withdrawalStages": 9,
+    "simulations": 36,
+    "withdrawalChecks": 6
+  },
+  "calendar": {
+    "proposedChanges": 31,
+    "estimatedShortfallsBefore": 26,
+    "estimatedShortfallsAfter": 0,
+    "combinedWorldwideOverlapBefore": 269,
+    "combinedWorldwideOverlapAfter": 228
+  },
+  "openGates": [
+    "Real route geometry and surface",
+    "Verified climate and actual travel",
+    "Specialist performance balance and candidate engine integration",
+    "Production classification and roster enforcement",
+    "Amateur reward SQL integration",
+    "Reserve category decisions",
+    "Approval of proposed dates"
+  ],
+  "productionApprovedStages": 0,
+  "production_status": "NOT_APPROVED"
+}
