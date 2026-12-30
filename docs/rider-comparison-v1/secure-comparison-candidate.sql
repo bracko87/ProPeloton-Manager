@@ -8,7 +8,7 @@ own as (select distinct cr.rider_id from public.club_riders cr join public.clubs
 scouted as (select distinct s.rider_id from public.rider_scout_reports s join scope on scope.id=s.club_id),
 shortlisted as (select distinct s.target_id as rider_id from public.transfer_shortlist s join scope on scope.id=s.club_id where s.target_type='rider' and s.removed_at is null),
 eligible as (select rider_id from own union select rider_id from scouted union select rider_id from shortlisted)
-select r.id, coalesce(nullif(r.display_name,''),concat_ws(' ',r.first_name,r.last_name)), o.rider_id is not null, s.rider_id is not null, l.rider_id is not null
+select r.id, coalesce(nullif(trim(concat_ws(' ',r.first_name,r.last_name)),''),r.display_name), o.rider_id is not null, s.rider_id is not null, l.rider_id is not null
 from eligible e join public.riders r on r.id=e.rider_id
 left join own o on o.rider_id=e.rider_id left join scouted s on s.rider_id=e.rider_id left join shortlisted l on l.rider_id=e.rider_id
 order by 2,1
