@@ -1,0 +1,229 @@
+{
+  "results": [
+    {
+      "id": "NEW-008",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-019",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": -10,
+      "komCount": 8,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 2,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 3,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-029",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-030",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-038",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 2,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 3,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-050",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-060",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-061",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": -10,
+      "komCount": 4,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 2,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 3,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-082",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-083",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-092",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 3,
+      "passed": true
+    },
+    {
+      "id": "NEW-093",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-103",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-114",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": -10,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-115",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-125",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 1,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 5,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 2,
+      "sprintGradient": 0,
+      "finishGradient": 0,
+      "komCount": 0,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 3,
+      "sprintGradient": 0,
+      "finishGradient": 5,
+      "komCount": 5,
+      "passed": true
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
