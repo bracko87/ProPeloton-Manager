@@ -1,0 +1,701 @@
+{
+  "status": "DATE_ONLY_SCREEN",
+  "entries": [
+    {
+      "id": "NEW-006",
+      "country": "IN",
+      "name": "Goa Amateur Classic",
+      "month": "Jan",
+      "start": 5,
+      "end": 5
+    },
+    {
+      "id": "NEW-007",
+      "country": "KH",
+      "name": "Kampot Amateur Tour",
+      "month": "Jan",
+      "start": 8,
+      "end": 10
+    },
+    {
+      "id": "RES-034",
+      "country": "KH",
+      "name": "Bokor Highlands Classic",
+      "month": "Jan",
+      "start": 13,
+      "end": 13
+    },
+    {
+      "id": "RES-035",
+      "country": "KH",
+      "name": "Phnom Penh Mekong Team Chrono",
+      "month": "Jan",
+      "start": 16,
+      "end": 16
+    },
+    {
+      "id": "RES-036",
+      "country": "KH",
+      "name": "Tonlé Sap Plains Classic",
+      "month": "Jan",
+      "start": 19,
+      "end": 19
+    },
+    {
+      "id": "RES-037",
+      "country": "KW",
+      "name": "Tour of Kuwait",
+      "month": "Jan",
+      "start": 22,
+      "end": 24
+    },
+    {
+      "id": "RES-044",
+      "country": "MM",
+      "name": "Naypyidaw Grand Prix",
+      "month": "Jan",
+      "start": 27,
+      "end": 27
+    },
+    {
+      "id": "NEW-015",
+      "country": "LK",
+      "name": "Kandy Amateur Classic",
+      "month": "Feb",
+      "start": 31,
+      "end": 31
+    },
+    {
+      "id": "NEW-016",
+      "country": "TH",
+      "name": "Chiang Rai Amateur Classic",
+      "month": "Feb",
+      "start": 32,
+      "end": 32
+    },
+    {
+      "id": "NEW-017",
+      "country": "MY",
+      "name": "Langkawi Amateur Classic",
+      "month": "Feb",
+      "start": 33,
+      "end": 33
+    },
+    {
+      "id": "NEW-018",
+      "country": "VN",
+      "name": "Mekong Delta Amateur Classic",
+      "month": "Feb",
+      "start": 34,
+      "end": 34
+    },
+    {
+      "id": "RES-003",
+      "country": "BD",
+      "name": "Tour of Bangladesh",
+      "month": "Feb",
+      "start": 35,
+      "end": 39
+    },
+    {
+      "id": "RES-031",
+      "country": "IN",
+      "name": "Tour of India",
+      "month": "Feb",
+      "start": 40,
+      "end": 46
+    },
+    {
+      "id": "RES-047",
+      "country": "MV",
+      "name": "Tour of Maldives",
+      "month": "Feb",
+      "start": 47,
+      "end": 50
+    },
+    {
+      "id": "RES-069",
+      "country": "YE",
+      "name": "Tour of Yemen",
+      "month": "Feb",
+      "start": 51,
+      "end": 52
+    },
+    {
+      "id": "NEW-026",
+      "country": "PH",
+      "name": "Cebu Amateur Classic",
+      "month": "Mar",
+      "start": 59,
+      "end": 59
+    },
+    {
+      "id": "NEW-027",
+      "country": "TW",
+      "name": "Sun Moon Lake Amateur Classic",
+      "month": "Mar",
+      "start": 62,
+      "end": 62
+    },
+    {
+      "id": "RES-053",
+      "country": "PK",
+      "name": "Pakistani Tour",
+      "month": "Mar",
+      "start": 65,
+      "end": 68
+    },
+    {
+      "id": "NEW-036",
+      "country": "TR",
+      "name": "Aegean Amateur Classic",
+      "month": "Apr",
+      "start": 90,
+      "end": 90
+    },
+    {
+      "id": "NEW-037",
+      "country": "VN",
+      "name": "Da Lat Amateur Classic",
+      "month": "Apr",
+      "start": 93,
+      "end": 93
+    },
+    {
+      "id": "RES-038",
+      "country": "LB",
+      "name": "Grand Prix of Mount Lebanon",
+      "month": "Apr",
+      "start": 96,
+      "end": 96
+    },
+    {
+      "id": "NEW-047",
+      "country": "GE",
+      "name": "Kakheti Amateur Classic",
+      "month": "May",
+      "start": 120,
+      "end": 120
+    },
+    {
+      "id": "RES-009",
+      "country": "BT",
+      "name": "Dochula Highlands Classic",
+      "month": "May",
+      "start": 126,
+      "end": 126
+    },
+    {
+      "id": "NEW-058",
+      "country": "KZ",
+      "name": "Almaty Amateur Classic",
+      "month": "Jun",
+      "start": 151,
+      "end": 151
+    },
+    {
+      "id": "NEW-059",
+      "country": "JP",
+      "name": "Nagano Amateur Classic",
+      "month": "Jun",
+      "start": 154,
+      "end": 154
+    },
+    {
+      "id": "NEW-068",
+      "country": "KG",
+      "name": "Issyk-Kul Amateur Classic",
+      "month": "Jul",
+      "start": 181,
+      "end": 181
+    },
+    {
+      "id": "NEW-069",
+      "country": "MN",
+      "name": "Terelj Amateur Classic",
+      "month": "Jul",
+      "start": 184,
+      "end": 184
+    },
+    {
+      "id": "RES-033",
+      "country": "KG",
+      "name": "Tour of Kyrgyzstan",
+      "month": "Jul",
+      "start": 187,
+      "end": 190
+    },
+    {
+      "id": "RES-045",
+      "country": "MN",
+      "name": "Ulaanbaatar Steppe Classic",
+      "month": "Jul",
+      "start": 193,
+      "end": 193
+    },
+    {
+      "id": "RES-061",
+      "country": "TJ",
+      "name": "Grand Prix of Tajikistan",
+      "month": "Jul",
+      "start": 196,
+      "end": 196
+    },
+    {
+      "id": "NEW-080",
+      "country": "KR",
+      "name": "Gangwon Amateur Classic",
+      "month": "Aug",
+      "start": 212,
+      "end": 212
+    },
+    {
+      "id": "NEW-081",
+      "country": "CN",
+      "name": "Qinghai Amateur Classic",
+      "month": "Aug",
+      "start": 215,
+      "end": 215
+    },
+    {
+      "id": "NEW-048",
+      "country": "AM",
+      "name": "Dilijan Amateur Classic",
+      "month": "Aug",
+      "start": 220,
+      "end": 220
+    },
+    {
+      "id": "NEW-090",
+      "country": "CN",
+      "name": "Huangshan Amateur Classic",
+      "month": "Sep",
+      "start": 243,
+      "end": 243
+    },
+    {
+      "id": "NEW-091",
+      "country": "CN",
+      "name": "Emeishan Amateur Tour",
+      "month": "Sep",
+      "start": 246,
+      "end": 248
+    },
+    {
+      "id": "RES-066",
+      "country": "UZ",
+      "name": "Tour of Uzbekistan",
+      "month": "Sep",
+      "start": 251,
+      "end": 255
+    },
+    {
+      "id": "NEW-101",
+      "country": "TR",
+      "name": "Cappadocia Amateur Classic",
+      "month": "Oct",
+      "start": 273,
+      "end": 273
+    },
+    {
+      "id": "NEW-102",
+      "country": "JO",
+      "name": "Madaba Amateur Classic",
+      "month": "Oct",
+      "start": 276,
+      "end": 276
+    },
+    {
+      "id": "RES-032",
+      "country": "JO",
+      "name": "Tour of Jordan",
+      "month": "Oct",
+      "start": 279,
+      "end": 282
+    },
+    {
+      "id": "RES-050",
+      "country": "NP",
+      "name": "Kathmandu Valley Classic",
+      "month": "Oct",
+      "start": 285,
+      "end": 285
+    },
+    {
+      "id": "RES-062",
+      "country": "TM",
+      "name": "Tour of Turkmenistan",
+      "month": "Oct",
+      "start": 288,
+      "end": 290
+    },
+    {
+      "id": "NEW-112",
+      "country": "OM",
+      "name": "Al Batinah Amateur Tour",
+      "month": "Nov",
+      "start": 304,
+      "end": 306
+    },
+    {
+      "id": "NEW-113",
+      "country": "AE",
+      "name": "Al Ain Amateur Classic",
+      "month": "Nov",
+      "start": 309,
+      "end": 309
+    },
+    {
+      "id": "RES-058",
+      "country": "SY",
+      "name": "Tour of Syria",
+      "month": "Nov",
+      "start": 312,
+      "end": 312
+    },
+    {
+      "id": "NEW-123",
+      "country": "TH",
+      "name": "Chiang Mai Amateur Classic",
+      "month": "Dec",
+      "start": 334,
+      "end": 334
+    },
+    {
+      "id": "NEW-124",
+      "country": "ID",
+      "name": "Bali Amateur Classic",
+      "month": "Dec",
+      "start": 337,
+      "end": 337
+    }
+  ],
+  "pairs": [
+    {
+      "from": "NEW-006",
+      "to": "NEW-007",
+      "fromCountry": "IN",
+      "toCountry": "KH",
+      "gap": 3
+    },
+    {
+      "from": "NEW-007",
+      "to": "RES-034",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3
+    },
+    {
+      "from": "RES-034",
+      "to": "RES-035",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3
+    },
+    {
+      "from": "RES-035",
+      "to": "RES-036",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3
+    },
+    {
+      "from": "RES-036",
+      "to": "RES-037",
+      "fromCountry": "KH",
+      "toCountry": "KW",
+      "gap": 3
+    },
+    {
+      "from": "RES-037",
+      "to": "RES-044",
+      "fromCountry": "KW",
+      "toCountry": "MM",
+      "gap": 3
+    },
+    {
+      "from": "RES-044",
+      "to": "NEW-015",
+      "fromCountry": "MM",
+      "toCountry": "LK",
+      "gap": 4
+    },
+    {
+      "from": "NEW-015",
+      "to": "NEW-016",
+      "fromCountry": "LK",
+      "toCountry": "TH",
+      "gap": 1
+    },
+    {
+      "from": "NEW-016",
+      "to": "NEW-017",
+      "fromCountry": "TH",
+      "toCountry": "MY",
+      "gap": 1
+    },
+    {
+      "from": "NEW-017",
+      "to": "NEW-018",
+      "fromCountry": "MY",
+      "toCountry": "VN",
+      "gap": 1
+    },
+    {
+      "from": "NEW-018",
+      "to": "RES-003",
+      "fromCountry": "VN",
+      "toCountry": "BD",
+      "gap": 1
+    },
+    {
+      "from": "RES-003",
+      "to": "RES-031",
+      "fromCountry": "BD",
+      "toCountry": "IN",
+      "gap": 1
+    },
+    {
+      "from": "RES-031",
+      "to": "RES-047",
+      "fromCountry": "IN",
+      "toCountry": "MV",
+      "gap": 1
+    },
+    {
+      "from": "RES-047",
+      "to": "RES-069",
+      "fromCountry": "MV",
+      "toCountry": "YE",
+      "gap": 1
+    },
+    {
+      "from": "RES-069",
+      "to": "NEW-026",
+      "fromCountry": "YE",
+      "toCountry": "PH",
+      "gap": 7
+    },
+    {
+      "from": "NEW-026",
+      "to": "NEW-027",
+      "fromCountry": "PH",
+      "toCountry": "TW",
+      "gap": 3
+    },
+    {
+      "from": "NEW-027",
+      "to": "RES-053",
+      "fromCountry": "TW",
+      "toCountry": "PK",
+      "gap": 3
+    },
+    {
+      "from": "RES-053",
+      "to": "NEW-036",
+      "fromCountry": "PK",
+      "toCountry": "TR",
+      "gap": 22
+    },
+    {
+      "from": "NEW-036",
+      "to": "NEW-037",
+      "fromCountry": "TR",
+      "toCountry": "VN",
+      "gap": 3
+    },
+    {
+      "from": "NEW-037",
+      "to": "RES-038",
+      "fromCountry": "VN",
+      "toCountry": "LB",
+      "gap": 3
+    },
+    {
+      "from": "RES-038",
+      "to": "NEW-047",
+      "fromCountry": "LB",
+      "toCountry": "GE",
+      "gap": 24
+    },
+    {
+      "from": "NEW-047",
+      "to": "RES-009",
+      "fromCountry": "GE",
+      "toCountry": "BT",
+      "gap": 6
+    },
+    {
+      "from": "RES-009",
+      "to": "NEW-058",
+      "fromCountry": "BT",
+      "toCountry": "KZ",
+      "gap": 25
+    },
+    {
+      "from": "NEW-058",
+      "to": "NEW-059",
+      "fromCountry": "KZ",
+      "toCountry": "JP",
+      "gap": 3
+    },
+    {
+      "from": "NEW-059",
+      "to": "NEW-068",
+      "fromCountry": "JP",
+      "toCountry": "KG",
+      "gap": 27
+    },
+    {
+      "from": "NEW-068",
+      "to": "NEW-069",
+      "fromCountry": "KG",
+      "toCountry": "MN",
+      "gap": 3
+    },
+    {
+      "from": "NEW-069",
+      "to": "RES-033",
+      "fromCountry": "MN",
+      "toCountry": "KG",
+      "gap": 3
+    },
+    {
+      "from": "RES-033",
+      "to": "RES-045",
+      "fromCountry": "KG",
+      "toCountry": "MN",
+      "gap": 3
+    },
+    {
+      "from": "RES-045",
+      "to": "RES-061",
+      "fromCountry": "MN",
+      "toCountry": "TJ",
+      "gap": 3
+    },
+    {
+      "from": "RES-061",
+      "to": "NEW-080",
+      "fromCountry": "TJ",
+      "toCountry": "KR",
+      "gap": 16
+    },
+    {
+      "from": "NEW-080",
+      "to": "NEW-081",
+      "fromCountry": "KR",
+      "toCountry": "CN",
+      "gap": 3
+    },
+    {
+      "from": "NEW-081",
+      "to": "NEW-048",
+      "fromCountry": "CN",
+      "toCountry": "AM",
+      "gap": 5
+    },
+    {
+      "from": "NEW-048",
+      "to": "NEW-090",
+      "fromCountry": "AM",
+      "toCountry": "CN",
+      "gap": 23
+    },
+    {
+      "from": "NEW-090",
+      "to": "NEW-091",
+      "fromCountry": "CN",
+      "toCountry": "CN",
+      "gap": 3
+    },
+    {
+      "from": "NEW-091",
+      "to": "RES-066",
+      "fromCountry": "CN",
+      "toCountry": "UZ",
+      "gap": 3
+    },
+    {
+      "from": "RES-066",
+      "to": "NEW-101",
+      "fromCountry": "UZ",
+      "toCountry": "TR",
+      "gap": 18
+    },
+    {
+      "from": "NEW-101",
+      "to": "NEW-102",
+      "fromCountry": "TR",
+      "toCountry": "JO",
+      "gap": 3
+    },
+    {
+      "from": "NEW-102",
+      "to": "RES-032",
+      "fromCountry": "JO",
+      "toCountry": "JO",
+      "gap": 3
+    },
+    {
+      "from": "RES-032",
+      "to": "RES-050",
+      "fromCountry": "JO",
+      "toCountry": "NP",
+      "gap": 3
+    },
+    {
+      "from": "RES-050",
+      "to": "RES-062",
+      "fromCountry": "NP",
+      "toCountry": "TM",
+      "gap": 3
+    },
+    {
+      "from": "RES-062",
+      "to": "NEW-112",
+      "fromCountry": "TM",
+      "toCountry": "OM",
+      "gap": 14
+    },
+    {
+      "from": "NEW-112",
+      "to": "NEW-113",
+      "fromCountry": "OM",
+      "toCountry": "AE",
+      "gap": 3
+    },
+    {
+      "from": "NEW-113",
+      "to": "RES-058",
+      "fromCountry": "AE",
+      "toCountry": "SY",
+      "gap": 3
+    },
+    {
+      "from": "RES-058",
+      "to": "NEW-123",
+      "fromCountry": "SY",
+      "toCountry": "TH",
+      "gap": 22
+    },
+    {
+      "from": "NEW-123",
+      "to": "NEW-124",
+      "fromCountry": "TH",
+      "toCountry": "ID",
+      "gap": 3
+    },
+    {
+      "from": "NEW-124",
+      "to": "NEW-006",
+      "fromCountry": "ID",
+      "toCountry": "IN",
+      "gap": 33
+    }
+  ],
+  "limitations": [
+    "Non-leap cyclic calendar, provisional dates only",
+    "No exact venues, climate or runtime verified"
+  ]
+}
