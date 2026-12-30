@@ -1,0 +1,471 @@
+{
+  "entries": 200,
+  "invalid": 0,
+  "before": 269,
+  "after": 235,
+  "added": [
+    "NEW-001/NEW-007",
+    "NEW-007/NEW-008",
+    "NEW-007/NEW-009",
+    "NEW-007/NEW-010",
+    "NEW-007/NEW-011",
+    "NEW-013/NEW-015",
+    "NEW-014/NEW-016",
+    "NEW-017/RES-015",
+    "NEW-023/RES-031",
+    "NEW-024/RES-031",
+    "NEW-028/RES-031",
+    "NEW-031/RES-031",
+    "NEW-032/RES-031",
+    "NEW-033/RES-031",
+    "NEW-035/RES-053",
+    "NEW-040/RES-053",
+    "NEW-042/RES-053",
+    "NEW-044/RES-053",
+    "NEW-069/NEW-070",
+    "NEW-079/RES-034",
+    "RES-006/RES-053",
+    "RES-007/RES-031",
+    "RES-018/RES-047",
+    "RES-019/RES-053",
+    "RES-027/RES-047",
+    "RES-028/RES-069"
+  ],
+  "removed": [
+    "NEW-001/NEW-006",
+    "NEW-002/NEW-007",
+    "NEW-006/NEW-008",
+    "NEW-006/NEW-009",
+    "NEW-006/NEW-010",
+    "NEW-006/NEW-011",
+    "NEW-007/NEW-079",
+    "NEW-012/NEW-015",
+    "NEW-013/NEW-018",
+    "NEW-014/RES-003",
+    "NEW-015/NEW-019",
+    "NEW-015/NEW-020",
+    "NEW-015/NEW-021",
+    "NEW-015/NEW-022",
+    "NEW-016/NEW-021",
+    "NEW-016/NEW-022",
+    "NEW-017/NEW-021",
+    "NEW-023/NEW-026",
+    "NEW-024/NEW-027",
+    "NEW-025/RES-053",
+    "NEW-026/NEW-028",
+    "NEW-026/NEW-031",
+    "NEW-026/NEW-032",
+    "NEW-026/NEW-033",
+    "NEW-027/RES-007",
+    "NEW-030/RES-053",
+    "NEW-034/NEW-036",
+    "NEW-035/NEW-037",
+    "NEW-036/NEW-038",
+    "NEW-036/NEW-039",
+    "NEW-036/NEW-041",
+    "NEW-036/NEW-043",
+    "NEW-037/NEW-040",
+    "NEW-037/NEW-042",
+    "NEW-037/NEW-044",
+    "NEW-037/RES-006",
+    "NEW-048/RES-052",
+    "NEW-056/NEW-058",
+    "NEW-058/NEW-060",
+    "NEW-058/NEW-062",
+    "NEW-058/NEW-063",
+    "NEW-058/NEW-064",
+    "NEW-066/NEW-068",
+    "NEW-068/NEW-070",
+    "NEW-068/NEW-071",
+    "NEW-068/NEW-073",
+    "NEW-068/NEW-075",
+    "NEW-069/NEW-072",
+    "NEW-069/NEW-074",
+    "NEW-069/NEW-076",
+    "NEW-121/NEW-123",
+    "NEW-123/NEW-125",
+    "NEW-123/NEW-127",
+    "NEW-123/NEW-128",
+    "NEW-123/NEW-129",
+    "RES-008/RES-053",
+    "RES-015/RES-031",
+    "RES-019/RES-038",
+    "RES-023/RES-031",
+    "RES-027/RES-053"
+  ],
+  "climate": [
+    {
+      "id": "NEW-006",
+      "name": "Goa Amateur Classic",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "tropical heat",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-007",
+      "name": "Kampot Amateur Tour",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-034",
+      "name": "Bokor Highlands Classic",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-035",
+      "name": "Phnom Penh Mekong Team Chrono",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-036",
+      "name": "Tonlé Sap Plains Classic",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-037",
+      "name": "Tour of Kuwait",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "winter cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-044",
+      "name": "Naypyidaw Grand Prix",
+      "originalMonth": 1,
+      "proposedMonth": 1,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-015",
+      "name": "Kandy Amateur Classic",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-016",
+      "name": "Chiang Rai Amateur Classic",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-017",
+      "name": "Langkawi Amateur Classic",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-018",
+      "name": "Mekong Delta Amateur Classic",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-003",
+      "name": "Tour of Bangladesh",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-031",
+      "name": "Tour of India",
+      "originalMonth": 2,
+      "proposedMonth": 2,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-047",
+      "name": "Tour of Maldives",
+      "originalMonth": 2,
+      "proposedMonth": 3,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-069",
+      "name": "Tour of Yemen",
+      "originalMonth": 2,
+      "proposedMonth": 3,
+      "risk": "altitude and route unknown",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-026",
+      "name": "Cebu Amateur Classic",
+      "originalMonth": 3,
+      "proposedMonth": 3,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-027",
+      "name": "Sun Moon Lake Amateur Classic",
+      "originalMonth": 3,
+      "proposedMonth": 3,
+      "risk": "spring cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-053",
+      "name": "Pakistani Tour",
+      "originalMonth": 3,
+      "proposedMonth": 4,
+      "risk": "route altitude and heat unknown",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-036",
+      "name": "Aegean Amateur Classic",
+      "originalMonth": 4,
+      "proposedMonth": 4,
+      "risk": "spring cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-037",
+      "name": "Da Lat Amateur Classic",
+      "originalMonth": 4,
+      "proposedMonth": 4,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-038",
+      "name": "Grand Prix of Mount Lebanon",
+      "originalMonth": 4,
+      "proposedMonth": 4,
+      "risk": "mountain cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-047",
+      "name": "Kakheti Amateur Classic",
+      "originalMonth": 5,
+      "proposedMonth": 5,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-009",
+      "name": "Dochula Highlands Classic",
+      "originalMonth": 5,
+      "proposedMonth": 5,
+      "risk": "high altitude cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-058",
+      "name": "Almaty Amateur Classic",
+      "originalMonth": 6,
+      "proposedMonth": 5,
+      "risk": "mountain cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-059",
+      "name": "Nagano Amateur Classic",
+      "originalMonth": 6,
+      "proposedMonth": 6,
+      "risk": "mountain cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-068",
+      "name": "Issyk-Kul Amateur Classic",
+      "originalMonth": 7,
+      "proposedMonth": 6,
+      "risk": "high altitude cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-069",
+      "name": "Terelj Amateur Classic",
+      "originalMonth": 7,
+      "proposedMonth": 7,
+      "risk": "cool nights",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-033",
+      "name": "Tour of Kyrgyzstan",
+      "originalMonth": 7,
+      "proposedMonth": 7,
+      "risk": "high altitude cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-045",
+      "name": "Ulaanbaatar Steppe Classic",
+      "originalMonth": 7,
+      "proposedMonth": 7,
+      "risk": "cool nights",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-061",
+      "name": "Grand Prix of Tajikistan",
+      "originalMonth": 7,
+      "proposedMonth": 7,
+      "risk": "mountain cold or valley heat",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-080",
+      "name": "Gangwon Amateur Classic",
+      "originalMonth": 8,
+      "proposedMonth": 8,
+      "risk": "summer heat and humidity",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-081",
+      "name": "Qinghai Amateur Classic",
+      "originalMonth": 8,
+      "proposedMonth": 8,
+      "risk": "high altitude cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-048",
+      "name": "Dilijan Amateur Classic",
+      "originalMonth": 8,
+      "proposedMonth": 8,
+      "risk": "mountain cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-090",
+      "name": "Huangshan Amateur Classic",
+      "originalMonth": 9,
+      "proposedMonth": 9,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-091",
+      "name": "Emeishan Amateur Tour",
+      "originalMonth": 9,
+      "proposedMonth": 9,
+      "risk": "mountain cold",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-066",
+      "name": "Tour of Uzbekistan",
+      "originalMonth": 9,
+      "proposedMonth": 9,
+      "risk": "heat",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-101",
+      "name": "Cappadocia Amateur Classic",
+      "originalMonth": 10,
+      "proposedMonth": 10,
+      "risk": "autumn cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-102",
+      "name": "Madaba Amateur Classic",
+      "originalMonth": 10,
+      "proposedMonth": 10,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-032",
+      "name": "Tour of Jordan",
+      "originalMonth": 10,
+      "proposedMonth": 10,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-050",
+      "name": "Kathmandu Valley Classic",
+      "originalMonth": 10,
+      "proposedMonth": 10,
+      "risk": "altitude cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-062",
+      "name": "Tour of Turkmenistan",
+      "originalMonth": 10,
+      "proposedMonth": 10,
+      "risk": "heat or autumn cooling",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-112",
+      "name": "Al Batinah Amateur Tour",
+      "originalMonth": 11,
+      "proposedMonth": 11,
+      "risk": "heat",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-113",
+      "name": "Al Ain Amateur Classic",
+      "originalMonth": 11,
+      "proposedMonth": 11,
+      "risk": "heat",
+      "temperatureVerified": false
+    },
+    {
+      "id": "RES-058",
+      "name": "Tour of Syria",
+      "originalMonth": 11,
+      "proposedMonth": 11,
+      "risk": "cool mornings",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-123",
+      "name": "Chiang Mai Amateur Classic",
+      "originalMonth": 12,
+      "proposedMonth": 11,
+      "risk": "general seasonal review",
+      "temperatureVerified": false
+    },
+    {
+      "id": "NEW-124",
+      "name": "Bali Amateur Classic",
+      "originalMonth": 12,
+      "proposedMonth": 12,
+      "risk": "monsoon rain",
+      "temperatureVerified": false
+    }
+  ],
+  "limitations": [
+    "Heuristic seasonal risk labels, no measured temperatures",
+    "Master baseline only, African proposal not applied",
+    "Date overlap not necessarily resource conflict"
+  ]
+}
