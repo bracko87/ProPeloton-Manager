@@ -9,7 +9,8 @@ BEGIN
  game_now:=public._get_current_game_clock_ts();
  IF game_now IS NULL THEN RETURN jsonb_build_object('status','deferred'); END IF;
  UPDATE public.race_stage_team_report_jobs SET lease_token=NULL,lease_until=NULL,
- status=CASE WHEN attempts>=3 THEN 'failed' ELSE 'pending' END,
+ attempts=least(attempts+1,3),
+ status=CASE WHEN attempts+1>=3 THEN 'failed' ELSE 'pending' END,
  next_attempt_at=clock_timestamp()+interval '5 minutes'
  WHERE lease_token IS NOT NULL AND lease_until<=clock_timestamp();
  IF EXISTS(SELECT 1 FROM public.race_stage_team_report_jobs WHERE lease_token IS NOT NULL) THEN RETURN jsonb_build_object('status','busy'); END IF;
@@ -22,7 +23,7 @@ BEGIN
  WHERE id=j.id RETURNING * INTO j;
  RETURN jsonb_build_object('status','claimed','job',to_jsonb(j));
 END $$;
--- Recovery must count abandoned attempts; replace recovery update above before release.
+-- Abandoned leases consume one retry attempt.
 REVOKE ALL ON FUNCTION public.claim_stage_report_job_v1() FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.claim_stage_report_job_v1() TO service_role;
 COMMIT;
