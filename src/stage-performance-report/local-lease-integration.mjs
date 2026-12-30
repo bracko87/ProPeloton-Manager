@@ -134,17 +134,17 @@ try{
  assert.equal(await cycle(),'admitted');assert.equal(await cycle(),'dispatch');assert.equal(await cycle(),'idle');
  console.log('PASS: automatic publication discovery admission and dispatch reservation');
  await q(`create schema private;
- create function private.ppm_v29_run_scheduled_v1() returns text language sql as $select 'checked'::text$;
- create function ppm_global_background_private.daily_due() returns boolean language sql as $select false$;
- create function ppm_global_background_private.tick() returns text language sql as $select 'idle'::text$;
- create function public.process_forward_daily_automation_safe_v2() returns jsonb language sql as $select '{}'::jsonb$;
- create function ppm_global_background_private.dispatch_stage_report_v1() returns text language sql as $select 'mock_dispatch'::text$;`);
+ create function private.ppm_v29_run_scheduled_v1() returns text language sql as $mock$select 'checked'::text$mock$;
+ create function ppm_global_background_private.daily_due() returns boolean language sql as $mock$select false$mock$;
+ create function ppm_global_background_private.tick() returns text language sql as $mock$select 'idle'::text$mock$;
+ create function public.process_forward_daily_automation_safe_v2() returns jsonb language sql as $mock$select '{}'::jsonb$mock$;
+ create function ppm_global_background_private.dispatch_stage_report_v1() returns text language sql as $mock$select 'mock_dispatch'::text$mock$;`);
  await q(load('scheduler-wiring-review.sql'));
  await q("set local ppm.stage_report_enabled='off'");
  assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked');
  await q("set local ppm.stage_report_enabled='on'");
  assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked;report:mock_dispatch');
- await q("create or replace function private.ppm_v29_run_scheduled_v1() returns text language sql as $select 'settled'::text$");
+ await q("create or replace function private.ppm_v29_run_scheduled_v1() returns text language sql as $mock$select 'settled'::text$mock$");
  assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:settled');
  console.log('PASS: scheduler wiring preserves V29 priority and disabled default');
 }finally{try{await q('rollback');}finally{c.release();await pool.end();}}
