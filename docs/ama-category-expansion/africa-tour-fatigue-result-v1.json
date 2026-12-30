@@ -1,0 +1,29 @@
+{
+  "batch": "133B",
+  "tours": 9,
+  "stages": 22,
+  "passed": 22,
+  "failed": 0,
+  "simulations": 44,
+  "riderStageFinishes": 1320,
+  "withdrawals": 0,
+  "initialFatigue": 10,
+  "meanAfterFinalOvernightRecovery": {
+    "NEW-014": 18.483333333333334,
+    "NEW-035": 22.516666666666666,
+    "NEW-056": 24.416666666666668,
+    "NEW-066": 13.866666666666667,
+    "NEW-077": 21.466666666666665,
+    "NEW-088": 17.2,
+    "NEW-099": 19.633333333333333,
+    "NEW-110": 17.433333333333334,
+    "NEW-121": 14.266666666666667
+  },
+  "limitations": [
+    "No withdrawals exercised",
+    "Consecutive days and doctor bonus zero",
+    "Local candidate engine and recovery mirror only",
+    "GC and jersey accumulation not tested"
+  ],
+  "production_status": "NOT_APPROVED"
+}
