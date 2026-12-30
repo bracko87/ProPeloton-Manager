@@ -1,0 +1,34 @@
+name: Saturn conversion placement PostgreSQL review (no deploy)
+on:
+  push:
+    branches: [review/saturn-conversion-placement-repair-v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conversion-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: saturn_conversion_probe
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: disposable-ci-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d saturn_conversion_probe"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 15
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: saturn_conversion_probe
+      PGUSER: postgres
+      PGPASSWORD: disposable-ci-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/fixtures/saturn_conversion_placement_runtime.sql
