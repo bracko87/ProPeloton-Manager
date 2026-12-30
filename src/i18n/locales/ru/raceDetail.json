@@ -410,5 +410,33 @@
     "stageResult": "Результаты этапа",
     "generalClassification": "Общая классификация",
     "invalidRaceId": "Неверный или отсутствующий гоночный идентификатор."
+  },
+  "stagePerformanceReport": {
+    "stageReport": "Отчёт об эффективности на этапе",
+    "raceReport": "Отчёт об эффективности в гонке",
+    "closeReport": "Закрыть отчёт",
+    "loading": "Загрузка…",
+    "reportUnavailable": "Отчёт недоступен или обрабатывается.",
+    "reportError": "Не удалось загрузить отчёт. Повторите попытку.",
+    "evidenceNotice": "Оценки основаны только на записанных данных.",
+    "teamSummary": "Обзор команды",
+    "riderResults": "Результаты гонщиков",
+    "tacticalAnalysis": "Тактический анализ",
+    "recovery": "Восстановление",
+    "phaseEnergy": "Энергия по фазам",
+    "raceObjectives": "Цели гонки",
+    "resources": "Экипировка и питание",
+    "incidents": "Инциденты",
+    "recommendations": "Рекомендации",
+    "noRecommendations": "Нет рекомендаций на основе данных.",
+    "unavailable": "Недоступно",
+    "unknownRider": "Неизвестный гонщик",
+    "yes": "Да",
+    "no": "Нет",
+    "effective": "Эффективно",
+    "partially_effective": "Частично эффективно",
+    "ineffective": "Неэффективно",
+    "not_executed": "Не выполнено",
+    "not_assessable": "Невозможно оценить"
   }
 }
