@@ -36,8 +36,6 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
   const [options,setOptions] = useState<Option[]>([])
   const [ids,setIds] = useState<string[]>([])
   const [profiles,setProfiles] = useState<Profile[]>([])
-  const [filter,setFilter] = useState('all')
-  const [search,setSearch] = useState('')
   const [error,setError] = useState('')
   const [loading,setLoading] = useState(true)
   const [detailLoading,setDetailLoading] = useState(false)
@@ -64,7 +62,6 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
     return ()=>{active=false}
   },[ids,t,source])
   const sourceLabel=(o:Option)=>o.is_own?t('compare.ownTeam',{defaultValue:'My team'}):o.is_scouted?t('compare.scouted',{defaultValue:'Scouted'}):t('compare.shortlisted',{defaultValue:'Shortlisted'})
-  const visible=options.filter(o=>(filter==='all'||(filter==='own'&&o.is_own)||(filter==='scouted'&&o.is_scouted)||(filter==='shortlist'&&o.is_shortlisted))&&o.display_name.toLowerCase().includes(search.toLowerCase()))
   const metric=(p:Profile,key:string)=>key==='overall'||key==='potential'?p.metrics?.[key]:p.metrics?.attributes?.[key]
   return <section className="space-y-5 text-slate-900">
     {!embedded&&<header className="rounded-2xl bg-slate-900 p-6 text-white">
@@ -73,20 +70,33 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
       <p className="mt-2 text-sm text-slate-300">{t('compare.selectUpToFour',{defaultValue:'Select up to four eligible riders.'})}</p>
     </header>}
     {error&&<div role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</div>}
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="font-semibold">{t('compare.selectRider')} · {ids.length}/4</h2>
-        <button type="button" className="text-sm underline" onClick={()=>setIds([])}>{t('common.clear')}</button>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold">{t('compare.title')} <span className="ml-2 text-xs font-normal text-slate-500">{ids.length}/4</span></h2><button type="button" className="text-xs underline" onClick={()=>setIds([])}>{t('common.clear')}</button></div>
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({length:Math.min(4,Math.max(2,ids.length+1))},(_,i)=><select key={i} aria-label={t('compare.selectRider')+' '+(i+1)} value={ids[i]??''} className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-sm font-semibold" onChange={e=>{const value=e.target.value;setIds(prev=>{const next=[...prev];if(value)next[i]=value;else next.splice(i,1);return next.filter(Boolean)})}}>
+          <option value="">{t('compare.selectRider')}</option>
+          {[['own',t('compare.ownTeam')],['scouted',t('compare.scouted')],['shortlist',t('compare.shortlisted')]].map(([key,label])=><optgroup key={key} label={label}>{options.filter(o=>(key==='own'?o.is_own:key==='scouted'?!o.is_own&&o.is_scouted:!o.is_own&&!o.is_scouted&&o.is_shortlisted)&&(!ids.includes(o.rider_id)||ids[i]===o.rider_id)).map(o=><option key={o.rider_id} value={o.rider_id}>{o.display_name}</option>)}</optgroup>)}
+        </select>)}
       </div>
-      <div className="my-3 flex flex-wrap gap-2">{[['all','All'],['own','My team'],['scouted','Scouted'],['shortlist','Shortlist']].map(([key,label])=><button type="button" key={key} aria-pressed={filter===key} onClick={()=>setFilter(key)} className={'rounded-lg px-3 py-2 text-sm '+(filter===key?'bg-slate-900 text-white':'bg-slate-100')}>{t('compare.filter_'+key,{defaultValue:label})}</button>)}</div>
-      <input aria-label={t('compare.selectRider')} value={search} onChange={e=>setSearch(e.target.value)} placeholder={t('compare.search',{defaultValue:'Search riders'})} className="w-full rounded-lg border p-2"/>
-      <div className="mt-3 grid max-h-64 gap-2 overflow-auto sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map(o=><label key={o.rider_id} className="flex items-center gap-3 rounded-lg border p-3"><input type="checkbox" checked={ids.includes(o.rider_id)} disabled={!ids.includes(o.rider_id)&&ids.length>=4} onChange={e=>setIds(prev=>e.target.checked?[...prev,o.rider_id].slice(0,4):prev.filter(id=>id!==o.rider_id))}/><span><span className="block font-medium">{o.display_name}</span><span className="text-xs text-slate-500">{sourceLabel(o)}</span></span></label>)}
-      </div>
-      {loading&&<p>{t('compare.loadingOptions')}</p>}
+      {loading&&<p className="mt-2 text-xs">{t('compare.loadingOptions')}</p>}
     </div>
     {detailLoading&&<p role="status">{t('compare.loading')}</p>}
-    {profiles.length>0&&<div className="overflow-x-auto rounded-xl border bg-white">
+    {profiles.length===2&&<div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="min-w-[620px]">
+        <div className="grid grid-cols-[1fr_1.2fr_1fr] items-center bg-slate-900 px-4 py-4 text-white">
+          {profiles.map((p,i)=><React.Fragment key={p.profile.id}>{i===1&&<div className="text-center text-xs font-bold uppercase tracking-widest text-yellow-400">{t('compare.diff')}</div>}<div className="flex items-center justify-center gap-3"><img src={getRiderImageUrl(p.profile.imageUrl)} alt="" className="h-16 w-16 rounded-lg bg-white object-contain"/><div><div className="font-bold">{p.profile.displayName}</div><div className="text-xs text-slate-300">{p.profile.countryCode} · {p.profile.ageYears} · {p.profile.role}</div><div className="mt-1 text-xs text-yellow-400">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>{p.source==='shortlist'&&<Link className="text-xs underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider')}</Link>}</div></div></React.Fragment>)}
+        </div>
+        {groups.map(([group,...keys])=><div key={group}><h3 className="border-y border-slate-200 bg-slate-100 px-4 py-2 text-xs font-bold uppercase tracking-wider">{t(group)}</h3>{keys.map(key=>{
+          const a=metric(profiles[0],key),b=metric(profiles[1],key);const x=a?.exact,y=b?.exact;const d=typeof x==='number'&&typeof y==='number'?x-y:null;
+          return <div key={key} className="grid grid-cols-[1fr_1.2fr_1fr] items-center border-b border-slate-100 px-4 py-2">
+            <div className={'text-center text-lg font-bold tabular-nums '+(d!==null&&d>0?'text-emerald-700':'text-slate-700')}>{x??a?.label??'—'}</div>
+            <div><div className="mb-1 text-center text-xs font-semibold text-slate-600">{t(labels[key]??'skills.'+key)}</div><div className="relative grid h-6 grid-cols-2 items-center rounded bg-slate-100"><div className="flex justify-end border-r border-slate-400">{d!==null&&d>0&&<div className="flex h-5 min-w-8 items-center justify-center rounded-l bg-emerald-600 px-1 text-xs font-bold text-white" style={{width:Math.min(100,Math.max(12,d*4))+'%'}}>+{d}</div>}</div><div>{d!==null&&d<0&&<div className="flex h-5 min-w-8 items-center justify-center rounded-r bg-emerald-600 px-1 text-xs font-bold text-white" style={{width:Math.min(100,Math.max(12,-d*4))+'%'}}>+{-d}</div>}</div>{d===0&&<span className="absolute inset-0 text-center text-xs leading-6">0</span>}{d===null&&<span className="absolute inset-0 text-center text-xs leading-6 text-slate-500">—</span>}</div></div>
+            <div className={'text-center text-lg font-bold tabular-nums '+(d!==null&&d<0?'text-emerald-700':'text-slate-700')}>{y??b?.label??'—'}</div>
+          </div>
+        })}</div>)}
+      </div>
+    </div>}
+    {profiles.length>0&&profiles.length!==2&&<div className="overflow-x-auto rounded-xl border bg-white">
       <table className="w-full min-w-[560px] table-fixed text-sm">
         <thead><tr><th className="w-36 p-4 text-left">{t('compare.attribute')}</th>{profiles.map(p=><th key={p.profile.id} className="border-l p-4 align-top">
           <img className="mx-auto h-20 w-20 rounded-xl object-cover" src={getRiderImageUrl(p.profile.imageUrl)} alt=""/>
