@@ -1,4 +1,13 @@
 begin;
+create table public.ppm_forum_admins(user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.ppm_forum_admins enable row level security;
+revoke all on public.ppm_forum_admins from public,anon,authenticated;
+create function public.ppm_forum_is_admin_v1() returns boolean language sql stable security definer set search_path='' as $
+ select auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true) and exists(select 1 from public.ppm_forum_admins where user_id=auth.uid())
+$;
+revoke all on function public.ppm_forum_is_admin_v1() from public,anon;
+grant execute on function public.ppm_forum_is_admin_v1() to authenticated;
+
 create table public.ppm_forum_categories (
  id text primary key, title text not null, description text not null, sort_order integer not null, admin_only boolean not null default false
 );
@@ -32,17 +41,17 @@ alter table public.ppm_forum_reports enable row level security;
 revoke all on public.ppm_forum_categories,public.ppm_forum_threads,public.ppm_forum_replies,public.ppm_forum_reports from anon,authenticated;
 grant select on public.ppm_forum_categories,public.ppm_forum_threads,public.ppm_forum_replies to authenticated;
 grant select on public.ppm_forum_reports to authenticated;
-create policy forum_read_categories on public.ppm_forum_categories for select to authenticated using(true);
-create policy forum_read_threads on public.ppm_forum_threads for select to authenticated using(true);
-create policy forum_read_replies on public.ppm_forum_replies for select to authenticated using(true);
-create policy forum_read_reports on public.ppm_forum_reports for select to authenticated using(public.is_app_admin_v1());
+create policy forum_read_categories on public.ppm_forum_categories for select to authenticated using(auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
+create policy forum_read_threads on public.ppm_forum_threads for select to authenticated using(auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
+create policy forum_read_replies on public.ppm_forum_replies for select to authenticated using(auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true));
+create policy forum_read_reports on public.ppm_forum_reports for select to authenticated using(public.ppm_forum_is_admin_v1());
 create function public.ppm_forum_write_v1(p_action text,p_id uuid default null,p_category text default null,p_title text default null,p_body text default null,p_reply_id uuid default null) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare uid uuid := auth.uid(); nm text; adm boolean; tid uuid; target public.ppm_forum_threads%rowtype;
 begin
  if uid is null or coalesce((auth.jwt()->>'is_anonymous')::boolean,true) then raise exception 'Permanent account required'; end if;
  select nullif(btrim(username),'') into nm from public.profiles where id=uid;
- adm := coalesce(public.is_app_admin_v1(),false);
+ adm := coalesce(public.ppm_forum_is_admin_v1(),false);
  if nm is null or nm='' then
   if not adm then raise exception 'Manager profile required'; end if;
   nm := 'Administrator';
@@ -93,8 +102,4 @@ begin
 end $$;
 revoke all on function public.ppm_forum_write_v1(text,uuid,text,text,text,uuid) from public,anon,authenticated;
 grant execute on function public.ppm_forum_write_v1(text,uuid,text,text,text,uuid) to authenticated;
-grant select on public.ppm_forum_categories,public.ppm_forum_threads,public.ppm_forum_replies to anon;
-create policy forum_public_categories on public.ppm_forum_categories for select to anon using(true);
-create policy forum_public_threads on public.ppm_forum_threads for select to anon using(true);
-create policy forum_public_replies on public.ppm_forum_replies for select to anon using(true);
 commit;
