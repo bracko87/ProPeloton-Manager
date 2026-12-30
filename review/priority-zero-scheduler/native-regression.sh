@@ -19,6 +19,7 @@ p -f install.sql
 p -f test.sql
 p -f adapter-fixture.sql
 q "select ppm_workload_review.enqueue('race',0,now());select ppm_workload_review.enqueue('training',1,now()+interval '1 minute');" >/dev/null
+q 'create table public.fixture_player_clock(tick int); insert into public.fixture_player_clock values(0);' >/dev/null
 # Independent backend holds gate, second backend cannot block or sneak through.
 p <<SQL >"$D/holder" &
 BEGIN;
@@ -31,7 +32,9 @@ holder=$!
 for i in {1..100}; do test -f "$D/locked" && break; sleep .03; done
 test -f "$D/locked"
 check "$(q "set statement_timeout='500ms'; select ppm_workload_review.claim() is null;")" t
+check "$(q "set statement_timeout='500ms'; do \$\$ begin for i in 1..100 loop update public.fixture_player_clock set tick=tick+1; end loop; end \$\$; select tick from public.fixture_player_clock;")" 100
 wait "$holder"
+echo 'PASS synthetic unrelated clock/player queries during gate lock'
 echo 'PASS competing gate lock returns within 500ms'
 # Independent connections contend for one persisted lease.
 pids=()
@@ -74,7 +77,10 @@ check "$(q 'select ppm_workload_review.claim() is null')" t
 check "$(q "select ppm_workload_review.recover_expired((select epoch from ppm_workload_review.gate),'disposable SQL-only worker terminated')")" t
 check "$(q 'select ppm_workload_review.claim() is null')" t
 check "$(q "select next_at>=clock_timestamp()+interval '118 seconds' from ppm_workload_review.gate")" t
-echo 'PASS expiry fails closed, supervised recovery and 120-second failure buffer configured'
+check "$(q 'select ppm_workload_review.claim() is null')" t
+sleep 121
+check "$(q 'select ppm_workload_review.claim() is not null')" t
+echo 'PASS expiry fails closed, supervised recovery and actual 120-second failure buffer'
 p -f rollback.sql
 check "$(q "select to_regnamespace('ppm_workload_review') is null")" t
 echo 'PASS native rollback'
