@@ -1,0 +1,74 @@
+name: Priority Zero race checkpoint fencing native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-checkpoint-fence-native-review.yml']
+permissions:
+  contents: read
+jobs:
+  native-checkpoint-fence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disposable PostgreSQL race checkpoint fencing regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          test -n "$PG_BIN"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          export -f q
+          cat > "$BASE/fixture.sql" <<'FIXTURE_SQL'
+          -- Generic synthetic reproduction only; no production sources/data.
+          CREATE TABLE lease_state(id int PRIMARY KEY, token int NOT NULL, state text, checkpoint text, saves int DEFAULT 0);
+          CREATE TABLE transfer_chunks(id int,token int,idx int,body text,PRIMARY KEY(id,token,idx));
+          CREATE TABLE fixture_player(id int PRIMARY KEY,score int); INSERT INTO fixture_player VALUES(1,10);
+          CREATE FUNCTION finalize_fixture(p_id int,p_token int,p_count int) RETURNS text LANGUAGE plpgsql AS $$
+          DECLARE n int; lo int; hi int; merged text;
+          BEGIN
+           PERFORM FROM lease_state WHERE id=p_id AND token=p_token AND state='running' FOR UPDATE;
+           IF NOT FOUND THEN RETURN 'stale'; END IF;
+           SELECT count(*),min(idx),max(idx) INTO n,lo,hi FROM transfer_chunks WHERE id=p_id AND token=p_token;
+           IF n<>p_count OR lo<>0 OR hi<>p_count-1 THEN RAISE EXCEPTION 'incomplete'; END IF;
+           SELECT string_agg(body,'' ORDER BY idx) INTO merged FROM transfer_chunks WHERE id=p_id AND token=p_token;
+           UPDATE lease_state SET checkpoint=merged,state='pending',saves=saves+1 WHERE id=p_id;
+           DELETE FROM transfer_chunks WHERE id=p_id AND token=p_token;
+           RETURN 'saved';
+          END $$;
+          INSERT INTO lease_state VALUES(1,1,'running','original',0),(2,2,'running','original',0);
+          INSERT INTO transfer_chunks SELECT 1,1,i,left(repeat(md5(i::text),20313),650000) FROM generate_series(0,79) i;
+          INSERT INTO transfer_chunks SELECT 2,2,i,left(repeat(md5(i::text),20313),650000) FROM generate_series(0,79) i;
+          FIXTURE_SQL
+          psql -X -v ON_ERROR_STOP=1 -f "$BASE/fixture.sql" >/dev/null
+          PGAPPNAME=lease_replacement psql -X -v ON_ERROR_STOP=1 -Atqc "begin; update lease_state set token=3 where id=1;select pg_sleep(3);commit;" >"$BASE/replacer" &
+          replacer=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='lease_replacement' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='lease_replacement' and wait_event='PgSleep'")" = 1
+          q "select finalize_fixture(1,1,80)" >"$BASE/stale" &
+          stale=$!
+          test "$(q 'select score from fixture_player where id=1')" = 10
+          wait "$replacer";wait "$stale"
+          test "$(cat "$BASE/stale")" = stale
+          test "$(q "select saves from lease_state where id=1")" = 0
+          test "$(q "select count(*) from transfer_chunks where id=1")" = 80
+          # Two simultaneous current-owner finalizations: exactly one assembles and saves.
+          q "select md5(string_agg(body,'' order by idx)) from transfer_chunks where id=2 and token=2" >"$BASE/expected"
+          seq 1 40 | xargs -P 40 -I{} bash -c "q 'select finalize_fixture(2,2,80)'" >"$BASE/contenders"
+          test "$(grep -c '^saved$' "$BASE/contenders")" = 1
+          test "$(grep -c '^stale$' "$BASE/contenders")" = 39
+          test "$(q 'select md5(checkpoint) from lease_state where id=2')" = "$(cat "$BASE/expected")"
+          test "$(q 'select octet_length(checkpoint) from lease_state where id=2')" = 52000000
+          test "$(q 'select saves from lease_state where id=2')" = 1
+          test "$(q 'select count(*) from transfer_chunks where id=2')" = 0
+          echo 'PASS native real concurrent lease replacement and 40 simultaneous 52MB finalizations: one exact save, 39 stale responses, unchanged other lease/transfer and player read'
+          q "insert into lease_state values(3,3,'running','original',0);insert into transfer_chunks values(3,3,0,'abc')"
+          if q 'select finalize_fixture(3,3,2)' >/dev/null 2>&1; then exit 1; fi
+          test "$(q "select state||':'||checkpoint||':'||saves from lease_state where id=3")" = running:original:0
+          test "$(q 'select count(*) from transfer_chunks where id=3')" = 1
+          echo 'PASS native incomplete transfer leaves original checkpoint and chunk intact'
