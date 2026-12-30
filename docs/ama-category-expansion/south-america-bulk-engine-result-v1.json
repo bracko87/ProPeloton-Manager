@@ -1,0 +1,16 @@
+{
+  "status": "LOCAL_PASS",
+  "stages": 28,
+  "passed": 28,
+  "failed": 0,
+  "simulations": 56,
+  "ridersPerSimulation": 60,
+  "source": "User supplied local CMD output",
+  "limitations": [
+    "Detailed per-stage JSON not supplied",
+    "Synthetic profiles",
+    "Candidate engine not production runtime",
+    "Specialist balance and multi-stage tests pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}
