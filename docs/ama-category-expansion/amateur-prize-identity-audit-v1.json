@@ -1,0 +1,15 @@
+{
+  "status": "READ_ONLY_AUDIT_COMPLETE",
+  "postgresVersion": "17.6",
+  "nullsNotDistinct": false,
+  "duplicateGroups": 0,
+  "extraRows": 0,
+  "extraPaidStatusRows": 0,
+  "scope": "Existing race_prize_awards with rider_id IS NULL grouped by race_id,stage_id,bucket_key,rank,recipient_type,team_id",
+  "limitations": [
+    "Not a finance ledger reconciliation",
+    "Temporary SQL regression not executed",
+    "Concurrent settlement and DNF eligibility integration pending"
+  ],
+  "production_status": "NOT_APPROVED"
+}
