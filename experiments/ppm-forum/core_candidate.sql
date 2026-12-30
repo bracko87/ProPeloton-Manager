@@ -2,9 +2,9 @@ begin;
 create table public.ppm_forum_admins(user_id uuid primary key references auth.users(id) on delete cascade);
 alter table public.ppm_forum_admins enable row level security;
 revoke all on public.ppm_forum_admins from public,anon,authenticated;
-create function public.ppm_forum_is_admin_v1() returns boolean language sql stable security definer set search_path='' as $
+create function public.ppm_forum_is_admin_v1() returns boolean language sql stable security definer set search_path='' as $forum_admin$
  select auth.uid() is not null and not coalesce((auth.jwt()->>'is_anonymous')::boolean,true) and exists(select 1 from public.ppm_forum_admins where user_id=auth.uid())
-$;
+$forum_admin$;
 revoke all on function public.ppm_forum_is_admin_v1() from public,anon;
 grant execute on function public.ppm_forum_is_admin_v1() to authenticated;
 
