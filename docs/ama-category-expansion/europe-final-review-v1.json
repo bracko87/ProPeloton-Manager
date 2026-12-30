@@ -1,0 +1,22 @@
+{
+  "status": "PRELIMINARY_DEVELOPMENT_COMPLETE",
+  "calendarEntries": 21,
+  "newRaces": 18,
+  "reserveRaces": 3,
+  "newStages": 26,
+  "individualTests": 26,
+  "tourTests": 24,
+  "simulations": 100,
+  "withdrawalChecks": 8,
+  "proposedDateChanges": 4,
+  "estimatedTravelShortfallsBefore": 3,
+  "estimatedTravelShortfallsAfter": 0,
+  "openGates": [
+    "Route geometry and climate",
+    "Specialist balance",
+    "Production engine and classification integration",
+    "Reward SQL",
+    "Date approval"
+  ],
+  "production_status": "NOT_APPROVED"
+}
