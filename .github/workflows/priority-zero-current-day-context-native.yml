@@ -53,7 +53,8 @@ jobs:
           psqlx > /tmp/worker-result <<'SQL' &
           BEGIN;
           SELECT pg_advisory_xact_lock(7722002);
-          DO $$BEGIN IF NOT worker_ctx.enter('2000-02-12') OR public.visible_clock() IS DISTINCT FROM timestamp '2000-02-12 00:00' THEN RAISE EXCEPTION 'context failure';END IF;END$$;
+          DO $$BEGIN IF NOT worker_ctx.enter('2000-02-12') THEN RAISE EXCEPTION 'context admission failure';END IF;END$$;
+          DO $$BEGIN IF public.visible_clock() IS DISTINCT FROM timestamp '2000-02-12 00:00' THEN RAISE EXCEPTION 'context visibility failure';END IF;END$$;
           SELECT pg_sleep(18);
           DO $$BEGIN IF visible_clock() IS DISTINCT FROM timestamp '2000-02-12 00:00' THEN RAISE EXCEPTION 'clock interfered';END IF;END$$;
           INSERT INTO transactions VALUES(1,NULL),(2,'1999-12-31 23:59');
