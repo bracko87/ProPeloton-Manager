@@ -410,5 +410,33 @@
     "stageResult": "Resultado de etapa",
     "generalClassification": "Clasificación general",
     "invalidRaceId": "ID de carrera no válido o ausente."
+  },
+  "stagePerformanceReport": {
+    "stageReport": "Informe de rendimiento de etapa",
+    "raceReport": "Informe de rendimiento de carrera",
+    "closeReport": "Cerrar informe",
+    "loading": "Cargando…",
+    "reportUnavailable": "Informe no disponible o en proceso.",
+    "reportError": "No se pudo cargar el informe. Inténtalo de nuevo.",
+    "evidenceNotice": "Las evaluaciones se basan solo en datos registrados.",
+    "teamSummary": "Resumen del equipo",
+    "riderResults": "Resultados de corredores",
+    "tacticalAnalysis": "Análisis táctico",
+    "recovery": "Recuperación",
+    "phaseEnergy": "Energía por fase",
+    "raceObjectives": "Objetivos de carrera",
+    "resources": "Equipamiento y nutrición",
+    "incidents": "Incidentes",
+    "recommendations": "Recomendaciones",
+    "noRecommendations": "Sin recomendaciones basadas en datos.",
+    "unavailable": "No disponible",
+    "unknownRider": "Corredor desconocido",
+    "yes": "Sí",
+    "no": "No",
+    "effective": "Eficaz",
+    "partially_effective": "Parcialmente eficaz",
+    "ineffective": "Ineficaz",
+    "not_executed": "No ejecutado",
+    "not_assessable": "No evaluable"
   }
 }
