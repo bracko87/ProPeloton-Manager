@@ -82,7 +82,9 @@ export default function ForumPage(){
  const [reports,setReports]=useState<Report[]>([])
  const [page,setPage]=useState(0)
  const [total,setTotal]=useState(0)
+ const [searchInput,setSearchInput]=useState('')
  const [search,setSearch]=useState('')
+ useEffect(()=>{const timer=setTimeout(()=>{setSearch(searchInput);setPage(0)},350);return ()=>clearTimeout(timer)},[searchInput])
  const [title,setTitle]=useState('')
  const [body,setBody]=useState('')
  const [creating,setCreating]=useState(false)
@@ -114,20 +116,9 @@ export default function ForumPage(){
  if(!alive)return
  setCategories(c.data || [])
  if(!category && !threadId){
- const entries=await Promise.all((c.data || []).map(async (cat:Category)=>{
- const t=await supabase.from('ppm_forum_threads').select('*',{count:'exact'}).eq('category_id',cat.id).order('updated_at',{ascending:false}).limit(1)
- const p=await supabase.from('ppm_forum_replies').select('id,ppm_forum_threads!inner(category_id)',{count:'exact',head:true}).eq('ppm_forum_threads.category_id',cat.id)
- if(t.error || p.error)throw t.error || p.error
- const recent=await supabase.from('ppm_forum_replies').select('*,ppm_forum_threads!inner(*)').eq('ppm_forum_threads.category_id',cat.id).order('created_at',{ascending:false}).limit(1)
- if(recent.error)throw recent.error
- const original=await supabase.from('ppm_forum_threads').select('*').eq('category_id',cat.id).order('created_at',{ascending:false}).limit(1)
- if(original.error)throw original.error
- const first=original.data?.[0] || null
- const reply=recent.data?.[0]
- const useReply=reply && (!first || new Date(reply.created_at)>new Date(first.created_at))
- return [cat.id,{topics:t.count || 0,replies:p.count || 0,latest:useReply?reply.ppm_forum_threads:first,activity:useReply?reply:first}] as const
- }))
- if(alive)setStats(Object.fromEntries(entries))
+ const entries=await supabase.rpc('ppm_forum_category_stats_v1')
+ if(entries.error)throw entries.error
+ if(alive)setStats(Object.fromEntries((entries.data || []).map((v:any)=>[v.category_id,{topics:Number(v.topics),replies:Number(v.replies),latest:v.latest,activity:v.activity}])))
  }
  if(threadId){
  const t=await supabase.from('ppm_forum_threads').select('*').eq('id',threadId).single()
@@ -153,12 +144,9 @@ export default function ForumPage(){
  const t=await q.range(page*size,(page+1)*size-1)
  if(t.error)throw t.error
  if(alive){setThreads(t.data || []);setTotal(t.count || 0)}
- const details=await Promise.all((t.data || []).map(async (topic:Thread)=>{
- const p=await supabase.from('ppm_forum_replies').select('*',{count:'exact'}).eq('thread_id',topic.id).order('created_at',{ascending:false}).limit(1)
- const v=await supabase.rpc('ppm_forum_view_count_v1',{p_thread_id:topic.id})
- return [topic.id,{replies:p.count || 0,views:v.error ? -1 : Number(v.data)||0,last:p.data?.[0] || null}] as const
- }))
- if(alive)setTopicStats(Object.fromEntries(details))
+ const details=await supabase.rpc('ppm_forum_topic_stats_v1',{p_ids:(t.data || []).map((topic:Thread)=>topic.id)})
+ if(details.error)throw details.error
+ if(alive)setTopicStats(Object.fromEntries((details.data || []).map((v:any)=>[v.topic_id,{replies:Number(v.replies),views:Number(v.views),last:v.last_reply}])))
  }
  if(isAdmin && showReports){
  const r=await supabase.from('ppm_forum_reports').select('*').order('created_at',{ascending:false}).limit(100)
@@ -217,7 +205,7 @@ export default function ForumPage(){
  {name:'Other discussions',ids:['off-topic']}
  ].concat([{name:'Additional forums',ids:categories.filter(c=>!['announcements','general','races','recruitment','help','suggestions','bugs','off-topic'].includes(c.id)).map(c=>c.id)}]).filter(g=>categories.some(c=>g.ids.includes(c.id))).map(g=><section className="ppm-forum-board" key={g.name}><h3>{g.name}</h3><div className="ppm-forum-row ppm-forum-column-head"><span>Forum</span><span>Topics</span><span>Replies</span><span>Latest activity</span></div>{categories.filter(c=>g.ids.includes(c.id)).map(c=><div className="ppm-forum-row" key={c.id}><Link className="ppm-forum-name" to={'/dashboard/forum?category='+c.id}><span className="ppm-forum-symbol" aria-hidden="true">▤</span><div><strong>{c.title}</strong><small>{c.description}</small></div></Link><span className="ppm-forum-count">{stats[c.id]?.topics ?? '—'}</span><span className="ppm-forum-count">{stats[c.id]?.replies ?? '—'}</span><div className="ppm-forum-latest">{stats[c.id]?.latest ? <><Link to={'/dashboard/forum?category='+c.id+'&thread='+stats[c.id].latest!.id}>{stats[c.id].latest!.title}</Link><small>{stats[c.id].activity?.author_name} · {stats[c.id].activity && new Date(stats[c.id].activity!.created_at).toLocaleString()}</small></> : <small>No discussions yet</small>}</div></div>)}</section>)}</div>}
  {!threadId && <><div className="ppm-forum-actions"><h3>{current?.title || 'Latest discussions'}</h3>{canPost && current && (!current.admin_only || isAdmin) && <button onClick={()=>setCreating(v=>!v)}>New topic</button>}</div>
- <input aria-label="Search topics" placeholder="Search topics" value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}}/>
+ <input aria-label="Search topics" placeholder="Search topics" value={searchInput} onChange={e=>setSearchInput(e.target.value)}/>
  {creating && <form onSubmit={e=>{e.preventDefault();void write('create')}}><input required minLength={3} maxLength={160} placeholder="Topic title" value={title} onChange={e=>setTitle(e.target.value)}/><ForumEditor placeholder="Your message" value={body} onChange={setBody}/><button disabled={busy}>Publish topic</button></form>}
  {!loading && !threads.length && <p>No discussions yet.</p>}
  {threads.length>0 && <div className="ppm-forum-board ppm-forum-topic-list"><div className="ppm-forum-row ppm-forum-column-head"><span>Topic / Published</span><span>Replies</span><span>Views</span><span>Last reply</span></div>{threads.map(t=><div className="ppm-forum-row" key={t.id}><Link className="ppm-forum-name" to={'/dashboard/forum?category='+t.category_id+'&thread='+t.id}><span className="ppm-forum-symbol">▤</span><div><strong>{t.pinned?'Pinned · ':''}{t.locked?'Locked · ':''}{t.title}</strong><small>{t.author_name} · {new Date(t.created_at).toLocaleString()}</small></div></Link><span className="ppm-forum-count">{topicStats[t.id]?.replies ?? '—'}</span><span className="ppm-forum-count">{(topicStats[t.id]?.views ?? -1)<0?'—':topicStats[t.id].views}</span><div className="ppm-forum-latest">{topicStats[t.id]?.last ? <><strong>{topicStats[t.id].last!.author_name}</strong><small>{new Date(topicStats[t.id].last!.created_at).toLocaleString()}</small></>:<small>No replies yet</small>}</div></div>)}</div>}</>}
