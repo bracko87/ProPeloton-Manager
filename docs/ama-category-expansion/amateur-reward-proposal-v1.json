@@ -1,0 +1,100 @@
+{
+  "status": "PROPOSED_NOT_APPROVED",
+  "ranking": {
+    "1.AMA": {
+      "oneday_finish": [
+        10,
+        7,
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    },
+    "2.AMA": {
+      "final_gc": [
+        10,
+        7,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "stage_finish": [
+        2,
+        1
+      ],
+      "leader_day": [
+        1
+      ],
+      "final_points": [
+        2,
+        1,
+        1
+      ],
+      "final_mountain": [
+        2,
+        1,
+        1
+      ],
+      "final_young": [
+        1,
+        1
+      ]
+    }
+  },
+  "prizeRanges": {
+    "1.AMA": [
+      20000,
+      30000
+    ],
+    "2.AMA": [
+      30000,
+      50000
+    ]
+  },
+  "prizeBuckets": {
+    "1.AMA": {
+      "oneday_finish": 90,
+      "oneday_team": 10
+    },
+    "2.AMA": {
+      "final_gc": 45,
+      "stage_finish": 25,
+      "final_points": 10,
+      "final_mountain": 8,
+      "final_young": 4,
+      "final_team": 8
+    }
+  },
+  "rankDistribution": {
+    "individualFinish": [
+      30,
+      20,
+      14,
+      10,
+      8,
+      6,
+      4,
+      3,
+      3,
+      2
+    ],
+    "other": [
+      40,
+      25,
+      15,
+      12,
+      8
+    ]
+  },
+  "notes": [
+    "Prize shares copied from production 1.2 and 2.2 read-only query",
+    "Ranking values and split prize ranges proposed",
+    "Zero awards omitted",
+    "Unclaimed buckets, rounding and duplicate settlement require tests",
+    "Existing provisional race budgets require reconciliation before enforcing split ranges"
+  ]
+}
