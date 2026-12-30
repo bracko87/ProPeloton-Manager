@@ -89,3 +89,21 @@
 .ppm-forum .ppm-forum-attachment-preview button{position:absolute;right:0;top:0;padding:0 5px;line-height:20px}
 
 .ppm-forum{color:inherit}.dark .ppm-forum-board,.dark .ppm-forum-dialog,.dark .ppm-forum-preference{background:#1e293b;color:#e2e8f0}.dark .ppm-forum-name strong,.dark .ppm-forum button{color:#e2e8f0}.dark .ppm-forum button,.dark .ppm-forum-message aside,.dark .ppm-forum-column-head{background:#334155;color:#e2e8f0}
+
+/* White content surfaces in light mode; retain the dashboard canvas and existing layout. */
+.ppm-forum .ppm-forum-message,
+.ppm-forum .ppm-forum-message aside,
+.ppm-forum .ppm-forum-reply-box,
+.ppm-forum .ppm-forum-preference,
+.ppm-forum .ppm-forum-board,
+.ppm-forum input:not([type=checkbox]):not([type=file]),
+.ppm-forum textarea { background-color:#fff; }
+.dark .ppm-forum .ppm-forum-message,
+.dark .ppm-forum .ppm-forum-reply-box,
+.dark .ppm-forum .ppm-forum-preference,
+.dark .ppm-forum .ppm-forum-board,
+.dark .ppm-forum .ppm-forum-editor,
+.dark .ppm-forum input:not([type=checkbox]):not([type=file]),
+.dark .ppm-forum textarea { background-color:#1e293b;color:#e2e8f0; }
+.dark .ppm-forum .ppm-forum-message aside,
+.dark .ppm-forum .ppm-forum-toolbar { background-color:#334155;color:#e2e8f0; }
