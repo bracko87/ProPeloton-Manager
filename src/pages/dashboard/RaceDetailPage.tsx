@@ -1,4 +1,5 @@
 import { CurrentClubName } from '@/components/shared/CurrentClubName'
+import { createRaceReplayLoader, readRaceReplayStatus } from './raceReplayPages'
 'use client'
 
 /*
@@ -11608,10 +11609,7 @@ function StageReplayAccessCard({
         setReplayAvailability((current) => ({ ...current, status: 'loading' }))
       }
 
-      const { data, error } = await supabase.rpc(
-        'get_authorized_race_stage_replay_payload_v1',
-        { p_stage_id: stage.id }
-      )
+      const { data, error } = await readRaceReplayStatus(raceDetailReadRpc, stage.id)
 
       if (cancelled) return
 
@@ -15353,6 +15351,7 @@ function UniversalRaceReplayPage({
   )
   const [authoritativePayload, setAuthoritativePayload] =
     useState<UniversalAuthoritativeReplayPayload | null>(null)
+  const loadPagedReplay = useMemo(() => createRaceReplayLoader(raceDetailReadRpc), [stage.id])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [replayProgress, setReplayProgress] = useState(0)
@@ -15411,9 +15410,7 @@ function UniversalRaceReplayPage({
         raceDetailReadRpc('get_race_stage_profile_detail_v1', {
           p_stage_id: stage.id,
         }),
-        raceDetailReadRpc('get_authorized_race_stage_replay_payload_v1', {
-          p_stage_id: stage.id,
-        }),
+        loadPagedReplay(stage.id, () => cancelled),
       ])
 
       if (cancelled) return
@@ -15570,10 +15567,7 @@ function UniversalRaceReplayPage({
           setReplayProgress(1)
         }
 
-        const payloadResponse = await raceDetailReadRpc(
-          'get_authorized_race_stage_replay_payload_v1',
-          { p_stage_id: stage.id }
-        )
+        const payloadResponse = await loadPagedReplay(stage.id, () => cancelled)
 
         if (cancelled) return
         if (payloadResponse.error) {
