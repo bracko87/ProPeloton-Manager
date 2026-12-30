@@ -1,0 +1,74 @@
+name: Priority Zero daily lane native regression
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-daily-lane-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Native PostgreSQL daily admission and clock conflict regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          psql -X -v ON_ERROR_STOP=1 <<'SQL'
+          CREATE TABLE due(id int PRIMARY KEY,status text);INSERT INTO due VALUES(1,'pending');
+          CREATE TABLE clock(tick int);INSERT INTO clock VALUES(0);
+          CREATE TABLE player(id int PRIMARY KEY);INSERT INTO player VALUES(1);
+          CREATE TABLE credits(id int PRIMARY KEY);
+          CREATE TABLE cooldown(at timestamptz,seconds int);
+          CREATE FUNCTION daily(p_pause float8 DEFAULT 0,p_fail bool DEFAULT false) RETURNS text LANGUAGE plpgsql AS $$
+          BEGIN
+            IF NOT pg_try_advisory_xact_lock(hashtextextended('fixture_heavy',0)) THEN RETURN 'busy'; END IF;
+            IF NOT pg_try_advisory_xact_lock(hashtextextended('fixture_clock',0)) THEN
+              PERFORM pg_sleep(.25);
+              IF NOT pg_try_advisory_xact_lock(hashtextextended('fixture_clock',0)) THEN RETURN 'clock_busy'; END IF;
+            END IF;
+            IF NOT EXISTS(SELECT FROM due WHERE status='pending') THEN RETURN 'idle'; END IF;
+            BEGIN
+              PERFORM pg_sleep(p_pause);
+              INSERT INTO credits VALUES(1);
+              IF p_fail THEN RAISE EXCEPTION 'fixture rollback'; END IF;
+              UPDATE due SET status='processed';
+            EXCEPTION WHEN OTHERS THEN INSERT INTO cooldown VALUES(clock_timestamp(),120);RETURN 'retry'; END;
+            INSERT INTO cooldown VALUES(clock_timestamp(),60);RETURN 'processed';
+          END $$;
+          SQL
+          q "begin; select pg_advisory_xact_lock(hashtextextended('fixture_clock',0));select pg_sleep(.17);commit;" >/dev/null & holder=$!
+          for i in $(seq 1 50); do
+            if [[ "$(q "select count(*) from pg_locks where locktype='advisory' and granted")" == 1 ]]; then break; fi
+            sleep .01
+          done
+          test "$(q 'select daily(0,true)')" = retry
+          wait "$holder"
+          test "$(q 'select count(*) from credits')" = 0
+          test "$(q 'select seconds from cooldown')" = 120
+          q "SELECT daily(3)" > "$BASE/first" & first=$!
+          for i in $(seq 1 50); do
+            if [[ "$(q "select count(*) from pg_locks where locktype='advisory' and granted")" == 2 ]]; then break; fi
+            sleep .03
+          done
+          test "$(q "select pg_try_advisory_xact_lock(hashtextextended('fixture_heavy',0))")" = f
+          test "$(q 'select count(*) from player')" = 1
+          for i in $(seq 1 40); do (q "SELECT daily()" > "$BASE/claim-$i") & done
+          wait "$first"
+          wait
+          test "$(cat "$BASE/first")" = processed
+          test "$(q 'select count(*) from credits')" = 1
+          test "$(q "select count(*) from due where status='processed'")" = 1
+          test "$(grep -hE '^(busy|idle)$' "$BASE"/claim-* | wc -l)" = 40
+          for i in $(seq 1 100); do q "begin; select pg_try_advisory_xact_lock(hashtextextended('fixture_clock',0));update clock set tick=tick+1;commit" >/dev/null; done
+          test "$(q 'select tick from clock')" = 100
+          test "$(q 'select count(*) from cooldown where seconds=60')" = 1
+          echo "PASS: native clock-lock retry, rollback and 120-second receipt, 40 competing daily workers, independent read, exactly one processed day and 60-second receipt, 100 clock updates after release"
