@@ -1,0 +1,19 @@
+name: PPM paged replay client regression
+on:
+  push:
+    branches: [review/ppm-step10-paged-replay-client-v1]
+    paths: [.github/workflows/ppm-step10-paged-client-regression.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node --experimental-strip-types scripts/race-replay-pages-regression.mjs
+      - run: npm run build
