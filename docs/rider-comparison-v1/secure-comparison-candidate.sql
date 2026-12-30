@@ -22,7 +22,6 @@ as $$
 declare
   eligibility record;
   payload jsonb;
-  r record;
 begin
   if auth.uid() is null then raise exception 'Not authenticated'; end if;
   select * into eligibility from public.get_rider_comparison_options_v1() e where e.rider_id=p_rider_id;
@@ -30,7 +29,7 @@ begin
   payload := public.get_external_rider_profile(p_rider_id);
   if eligibility.is_own then
     return jsonb_build_object('profile',payload->'profile','metrics',payload->'publicView','source','own');
-  elsif eligibility.is_scouted and payload->'scoutReport'->'report' is not null then
+  elsif eligibility.is_scouted and jsonb_typeof(payload->'scoutReport'->'report') = 'object' then
     return jsonb_build_object('profile',payload->'profile','metrics',payload->'scoutReport'->'report','source','scouted');
   end if;
   return jsonb_build_object('profile',payload->'profile','metrics','{}'::jsonb,'source','shortlist');
