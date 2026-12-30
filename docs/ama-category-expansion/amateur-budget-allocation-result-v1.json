@@ -1,0 +1,1266 @@
+{
+  "status": "OFFLINE_PASS",
+  "method": "Largest remainder over all scheduled slots before eligibility filtering; no redistribution of unclaimed slots",
+  "results": [
+    {
+      "id": "NEW-001",
+      "fund": 23379,
+      "allocated": 23379,
+      "partial": 18586,
+      "slots": 15
+    },
+    {
+      "id": "NEW-002",
+      "fund": 24758,
+      "allocated": 24758,
+      "partial": 19683,
+      "slots": 15
+    },
+    {
+      "id": "NEW-003",
+      "fund": 26137,
+      "allocated": 26137,
+      "partial": 20779,
+      "slots": 15
+    },
+    {
+      "id": "NEW-004",
+      "fund": 27516,
+      "allocated": 27516,
+      "partial": 21875,
+      "slots": 15
+    },
+    {
+      "id": "NEW-005",
+      "fund": 28895,
+      "allocated": 28895,
+      "partial": 22972,
+      "slots": 15
+    },
+    {
+      "id": "NEW-006",
+      "fund": 22273,
+      "allocated": 22273,
+      "partial": 17707,
+      "slots": 15
+    },
+    {
+      "id": "NEW-007",
+      "fund": 41061,
+      "allocated": 41061,
+      "partial": 29770,
+      "slots": 60
+    },
+    {
+      "id": "NEW-008",
+      "fund": 25031,
+      "allocated": 25031,
+      "partial": 19899,
+      "slots": 15
+    },
+    {
+      "id": "NEW-009",
+      "fund": 26410,
+      "allocated": 26410,
+      "partial": 20996,
+      "slots": 15
+    },
+    {
+      "id": "NEW-010",
+      "fund": 27789,
+      "allocated": 27789,
+      "partial": 22092,
+      "slots": 15
+    },
+    {
+      "id": "NEW-011",
+      "fund": 47953,
+      "allocated": 47953,
+      "partial": 34765,
+      "slots": 50
+    },
+    {
+      "id": "NEW-012",
+      "fund": 22546,
+      "allocated": 22546,
+      "partial": 17924,
+      "slots": 15
+    },
+    {
+      "id": "NEW-013",
+      "fund": 23925,
+      "allocated": 23925,
+      "partial": 19021,
+      "slots": 15
+    },
+    {
+      "id": "NEW-014",
+      "fund": 32121,
+      "allocated": 32121,
+      "partial": 23289,
+      "slots": 60
+    },
+    {
+      "id": "NEW-015",
+      "fund": 26683,
+      "allocated": 26683,
+      "partial": 21213,
+      "slots": 15
+    },
+    {
+      "id": "NEW-016",
+      "fund": 28062,
+      "allocated": 28062,
+      "partial": 22309,
+      "slots": 15
+    },
+    {
+      "id": "NEW-017",
+      "fund": 29441,
+      "allocated": 29441,
+      "partial": 23406,
+      "slots": 15
+    },
+    {
+      "id": "NEW-018",
+      "fund": 22819,
+      "allocated": 22819,
+      "partial": 18142,
+      "slots": 15
+    },
+    {
+      "id": "NEW-019",
+      "fund": 24198,
+      "allocated": 24198,
+      "partial": 19237,
+      "slots": 15
+    },
+    {
+      "id": "NEW-020",
+      "fund": 25577,
+      "allocated": 25577,
+      "partial": 20334,
+      "slots": 15
+    },
+    {
+      "id": "NEW-021",
+      "fund": 44182,
+      "allocated": 44182,
+      "partial": 32032,
+      "slots": 60
+    },
+    {
+      "id": "NEW-022",
+      "fund": 45905,
+      "allocated": 45905,
+      "partial": 33280,
+      "slots": 50
+    },
+    {
+      "id": "NEW-023",
+      "fund": 29714,
+      "allocated": 29714,
+      "partial": 23623,
+      "slots": 15
+    },
+    {
+      "id": "NEW-024",
+      "fund": 23092,
+      "allocated": 23092,
+      "partial": 18358,
+      "slots": 15
+    },
+    {
+      "id": "NEW-025",
+      "fund": 24471,
+      "allocated": 24471,
+      "partial": 19454,
+      "slots": 15
+    },
+    {
+      "id": "NEW-026",
+      "fund": 25850,
+      "allocated": 25850,
+      "partial": 20551,
+      "slots": 15
+    },
+    {
+      "id": "NEW-027",
+      "fund": 27229,
+      "allocated": 27229,
+      "partial": 21647,
+      "slots": 15
+    },
+    {
+      "id": "NEW-028",
+      "fund": 35242,
+      "allocated": 35242,
+      "partial": 25551,
+      "slots": 60
+    },
+    {
+      "id": "NEW-029",
+      "fund": 29987,
+      "allocated": 29987,
+      "partial": 23839,
+      "slots": 15
+    },
+    {
+      "id": "NEW-030",
+      "fund": 23365,
+      "allocated": 23365,
+      "partial": 18575,
+      "slots": 15
+    },
+    {
+      "id": "NEW-031",
+      "fund": 24744,
+      "allocated": 24744,
+      "partial": 19671,
+      "slots": 15
+    },
+    {
+      "id": "NEW-032",
+      "fund": 26123,
+      "allocated": 26123,
+      "partial": 20768,
+      "slots": 15
+    },
+    {
+      "id": "NEW-033",
+      "fund": 43857,
+      "allocated": 43857,
+      "partial": 31798,
+      "slots": 50
+    },
+    {
+      "id": "NEW-034",
+      "fund": 28881,
+      "allocated": 28881,
+      "partial": 22960,
+      "slots": 15
+    },
+    {
+      "id": "NEW-035",
+      "fund": 47303,
+      "allocated": 47303,
+      "partial": 34295,
+      "slots": 60
+    },
+    {
+      "id": "NEW-036",
+      "fund": 23638,
+      "allocated": 23638,
+      "partial": 18792,
+      "slots": 15
+    },
+    {
+      "id": "NEW-037",
+      "fund": 25017,
+      "allocated": 25017,
+      "partial": 19889,
+      "slots": 15
+    },
+    {
+      "id": "NEW-038",
+      "fund": 26396,
+      "allocated": 26396,
+      "partial": 20985,
+      "slots": 15
+    },
+    {
+      "id": "NEW-039",
+      "fund": 27775,
+      "allocated": 27775,
+      "partial": 22082,
+      "slots": 15
+    },
+    {
+      "id": "NEW-040",
+      "fund": 29154,
+      "allocated": 29154,
+      "partial": 23177,
+      "slots": 15
+    },
+    {
+      "id": "NEW-041",
+      "fund": 22532,
+      "allocated": 22532,
+      "partial": 17913,
+      "slots": 15
+    },
+    {
+      "id": "NEW-042",
+      "fund": 38363,
+      "allocated": 38363,
+      "partial": 27815,
+      "slots": 60
+    },
+    {
+      "id": "NEW-043",
+      "fund": 25290,
+      "allocated": 25290,
+      "partial": 20106,
+      "slots": 15
+    },
+    {
+      "id": "NEW-044",
+      "fund": 41809,
+      "allocated": 41809,
+      "partial": 30312,
+      "slots": 50
+    },
+    {
+      "id": "NEW-045",
+      "fund": 28048,
+      "allocated": 28048,
+      "partial": 22298,
+      "slots": 15
+    },
+    {
+      "id": "NEW-046",
+      "fund": 29427,
+      "allocated": 29427,
+      "partial": 23394,
+      "slots": 15
+    },
+    {
+      "id": "NEW-047",
+      "fund": 22805,
+      "allocated": 22805,
+      "partial": 18130,
+      "slots": 15
+    },
+    {
+      "id": "NEW-048",
+      "fund": 24184,
+      "allocated": 24184,
+      "partial": 19226,
+      "slots": 15
+    },
+    {
+      "id": "NEW-049",
+      "fund": 29423,
+      "allocated": 29423,
+      "partial": 21333,
+      "slots": 60
+    },
+    {
+      "id": "NEW-050",
+      "fund": 26942,
+      "allocated": 26942,
+      "partial": 21418,
+      "slots": 15
+    },
+    {
+      "id": "NEW-051",
+      "fund": 28321,
+      "allocated": 28321,
+      "partial": 22515,
+      "slots": 15
+    },
+    {
+      "id": "NEW-052",
+      "fund": 29700,
+      "allocated": 29700,
+      "partial": 23611,
+      "slots": 15
+    },
+    {
+      "id": "NEW-053",
+      "fund": 23078,
+      "allocated": 23078,
+      "partial": 18347,
+      "slots": 15
+    },
+    {
+      "id": "NEW-054",
+      "fund": 24457,
+      "allocated": 24457,
+      "partial": 19444,
+      "slots": 15
+    },
+    {
+      "id": "NEW-055",
+      "fund": 39761,
+      "allocated": 39761,
+      "partial": 28826,
+      "slots": 50
+    },
+    {
+      "id": "NEW-056",
+      "fund": 41484,
+      "allocated": 41484,
+      "partial": 30076,
+      "slots": 60
+    },
+    {
+      "id": "NEW-057",
+      "fund": 28594,
+      "allocated": 28594,
+      "partial": 22732,
+      "slots": 15
+    },
+    {
+      "id": "NEW-058",
+      "fund": 29973,
+      "allocated": 29973,
+      "partial": 23829,
+      "slots": 15
+    },
+    {
+      "id": "NEW-059",
+      "fund": 23351,
+      "allocated": 23351,
+      "partial": 18564,
+      "slots": 15
+    },
+    {
+      "id": "NEW-060",
+      "fund": 24730,
+      "allocated": 24730,
+      "partial": 19661,
+      "slots": 15
+    },
+    {
+      "id": "NEW-061",
+      "fund": 26109,
+      "allocated": 26109,
+      "partial": 20757,
+      "slots": 15
+    },
+    {
+      "id": "NEW-062",
+      "fund": 27488,
+      "allocated": 27488,
+      "partial": 21853,
+      "slots": 15
+    },
+    {
+      "id": "NEW-063",
+      "fund": 32544,
+      "allocated": 32544,
+      "partial": 23596,
+      "slots": 60
+    },
+    {
+      "id": "NEW-064",
+      "fund": 22245,
+      "allocated": 22245,
+      "partial": 17685,
+      "slots": 15
+    },
+    {
+      "id": "NEW-065",
+      "fund": 23624,
+      "allocated": 23624,
+      "partial": 18781,
+      "slots": 15
+    },
+    {
+      "id": "NEW-066",
+      "fund": 37713,
+      "allocated": 37713,
+      "partial": 27342,
+      "slots": 50
+    },
+    {
+      "id": "NEW-067",
+      "fund": 26382,
+      "allocated": 26382,
+      "partial": 20973,
+      "slots": 15
+    },
+    {
+      "id": "NEW-068",
+      "fund": 27761,
+      "allocated": 27761,
+      "partial": 22070,
+      "slots": 15
+    },
+    {
+      "id": "NEW-069",
+      "fund": 29140,
+      "allocated": 29140,
+      "partial": 23167,
+      "slots": 15
+    },
+    {
+      "id": "NEW-070",
+      "fund": 44605,
+      "allocated": 44605,
+      "partial": 32340,
+      "slots": 60
+    },
+    {
+      "id": "NEW-071",
+      "fund": 23897,
+      "allocated": 23897,
+      "partial": 18998,
+      "slots": 15
+    },
+    {
+      "id": "NEW-072",
+      "fund": 25276,
+      "allocated": 25276,
+      "partial": 20094,
+      "slots": 15
+    },
+    {
+      "id": "NEW-073",
+      "fund": 26655,
+      "allocated": 26655,
+      "partial": 21191,
+      "slots": 15
+    },
+    {
+      "id": "NEW-074",
+      "fund": 28034,
+      "allocated": 28034,
+      "partial": 22287,
+      "slots": 15
+    },
+    {
+      "id": "NEW-075",
+      "fund": 29413,
+      "allocated": 29413,
+      "partial": 23384,
+      "slots": 15
+    },
+    {
+      "id": "NEW-076",
+      "fund": 22791,
+      "allocated": 22791,
+      "partial": 18119,
+      "slots": 15
+    },
+    {
+      "id": "NEW-077",
+      "fund": 35665,
+      "allocated": 35665,
+      "partial": 25859,
+      "slots": 60
+    },
+    {
+      "id": "NEW-078",
+      "fund": 25549,
+      "allocated": 25549,
+      "partial": 20311,
+      "slots": 15
+    },
+    {
+      "id": "NEW-079",
+      "fund": 26928,
+      "allocated": 26928,
+      "partial": 21408,
+      "slots": 15
+    },
+    {
+      "id": "NEW-080",
+      "fund": 28307,
+      "allocated": 28307,
+      "partial": 22504,
+      "slots": 15
+    },
+    {
+      "id": "NEW-081",
+      "fund": 29686,
+      "allocated": 29686,
+      "partial": 23600,
+      "slots": 15
+    },
+    {
+      "id": "NEW-082",
+      "fund": 23064,
+      "allocated": 23064,
+      "partial": 18336,
+      "slots": 15
+    },
+    {
+      "id": "NEW-083",
+      "fund": 24443,
+      "allocated": 24443,
+      "partial": 19432,
+      "slots": 15
+    },
+    {
+      "id": "NEW-084",
+      "fund": 47726,
+      "allocated": 47726,
+      "partial": 34603,
+      "slots": 60
+    },
+    {
+      "id": "NEW-085",
+      "fund": 27201,
+      "allocated": 27201,
+      "partial": 21625,
+      "slots": 15
+    },
+    {
+      "id": "NEW-086",
+      "fund": 28580,
+      "allocated": 28580,
+      "partial": 22722,
+      "slots": 15
+    },
+    {
+      "id": "NEW-087",
+      "fund": 29959,
+      "allocated": 29959,
+      "partial": 23817,
+      "slots": 15
+    },
+    {
+      "id": "NEW-088",
+      "fund": 33617,
+      "allocated": 33617,
+      "partial": 24372,
+      "slots": 50
+    },
+    {
+      "id": "NEW-089",
+      "fund": 24716,
+      "allocated": 24716,
+      "partial": 19649,
+      "slots": 15
+    },
+    {
+      "id": "NEW-090",
+      "fund": 26095,
+      "allocated": 26095,
+      "partial": 20746,
+      "slots": 15
+    },
+    {
+      "id": "NEW-091",
+      "fund": 38786,
+      "allocated": 38786,
+      "partial": 28121,
+      "slots": 60
+    },
+    {
+      "id": "NEW-092",
+      "fund": 28853,
+      "allocated": 28853,
+      "partial": 22938,
+      "slots": 15
+    },
+    {
+      "id": "NEW-093",
+      "fund": 22231,
+      "allocated": 22231,
+      "partial": 17673,
+      "slots": 15
+    },
+    {
+      "id": "NEW-094",
+      "fund": 23610,
+      "allocated": 23610,
+      "partial": 18770,
+      "slots": 15
+    },
+    {
+      "id": "NEW-095",
+      "fund": 24989,
+      "allocated": 24989,
+      "partial": 19866,
+      "slots": 15
+    },
+    {
+      "id": "NEW-096",
+      "fund": 26368,
+      "allocated": 26368,
+      "partial": 20963,
+      "slots": 15
+    },
+    {
+      "id": "NEW-097",
+      "fund": 27747,
+      "allocated": 27747,
+      "partial": 22058,
+      "slots": 15
+    },
+    {
+      "id": "NEW-098",
+      "fund": 29846,
+      "allocated": 29846,
+      "partial": 21640,
+      "slots": 60
+    },
+    {
+      "id": "NEW-099",
+      "fund": 31569,
+      "allocated": 31569,
+      "partial": 22889,
+      "slots": 50
+    },
+    {
+      "id": "NEW-100",
+      "fund": 23883,
+      "allocated": 23883,
+      "partial": 18987,
+      "slots": 15
+    },
+    {
+      "id": "NEW-101",
+      "fund": 25262,
+      "allocated": 25262,
+      "partial": 20083,
+      "slots": 15
+    },
+    {
+      "id": "NEW-102",
+      "fund": 26641,
+      "allocated": 26641,
+      "partial": 21180,
+      "slots": 15
+    },
+    {
+      "id": "NEW-103",
+      "fund": 28020,
+      "allocated": 28020,
+      "partial": 22276,
+      "slots": 15
+    },
+    {
+      "id": "NEW-104",
+      "fund": 29399,
+      "allocated": 29399,
+      "partial": 23372,
+      "slots": 15
+    },
+    {
+      "id": "NEW-105",
+      "fund": 41907,
+      "allocated": 41907,
+      "partial": 30384,
+      "slots": 60
+    },
+    {
+      "id": "NEW-106",
+      "fund": 24156,
+      "allocated": 24156,
+      "partial": 19204,
+      "slots": 15
+    },
+    {
+      "id": "NEW-107",
+      "fund": 25535,
+      "allocated": 25535,
+      "partial": 20301,
+      "slots": 15
+    },
+    {
+      "id": "NEW-108",
+      "fund": 26914,
+      "allocated": 26914,
+      "partial": 21397,
+      "slots": 15
+    },
+    {
+      "id": "NEW-109",
+      "fund": 28293,
+      "allocated": 28293,
+      "partial": 22493,
+      "slots": 15
+    },
+    {
+      "id": "NEW-110",
+      "fund": 29521,
+      "allocated": 29521,
+      "partial": 21404,
+      "slots": 50
+    },
+    {
+      "id": "NEW-111",
+      "fund": 23050,
+      "allocated": 23050,
+      "partial": 18325,
+      "slots": 15
+    },
+    {
+      "id": "NEW-112",
+      "fund": 32967,
+      "allocated": 32967,
+      "partial": 23903,
+      "slots": 60
+    },
+    {
+      "id": "NEW-113",
+      "fund": 25808,
+      "allocated": 25808,
+      "partial": 20518,
+      "slots": 15
+    },
+    {
+      "id": "NEW-114",
+      "fund": 27187,
+      "allocated": 27187,
+      "partial": 21613,
+      "slots": 15
+    },
+    {
+      "id": "NEW-115",
+      "fund": 28566,
+      "allocated": 28566,
+      "partial": 22710,
+      "slots": 15
+    },
+    {
+      "id": "NEW-116",
+      "fund": 29945,
+      "allocated": 29945,
+      "partial": 23806,
+      "slots": 15
+    },
+    {
+      "id": "NEW-117",
+      "fund": 23323,
+      "allocated": 23323,
+      "partial": 18542,
+      "slots": 15
+    },
+    {
+      "id": "NEW-118",
+      "fund": 24702,
+      "allocated": 24702,
+      "partial": 19638,
+      "slots": 15
+    },
+    {
+      "id": "NEW-119",
+      "fund": 45028,
+      "allocated": 45028,
+      "partial": 32644,
+      "slots": 60
+    },
+    {
+      "id": "NEW-120",
+      "fund": 27460,
+      "allocated": 27460,
+      "partial": 21830,
+      "slots": 15
+    },
+    {
+      "id": "NEW-121",
+      "fund": 48474,
+      "allocated": 48474,
+      "partial": 35144,
+      "slots": 50
+    },
+    {
+      "id": "NEW-122",
+      "fund": 22217,
+      "allocated": 22217,
+      "partial": 17663,
+      "slots": 15
+    },
+    {
+      "id": "NEW-123",
+      "fund": 23596,
+      "allocated": 23596,
+      "partial": 18759,
+      "slots": 15
+    },
+    {
+      "id": "NEW-124",
+      "fund": 24975,
+      "allocated": 24975,
+      "partial": 19856,
+      "slots": 15
+    },
+    {
+      "id": "NEW-125",
+      "fund": 26354,
+      "allocated": 26354,
+      "partial": 20951,
+      "slots": 15
+    },
+    {
+      "id": "NEW-126",
+      "fund": 36088,
+      "allocated": 36088,
+      "partial": 26162,
+      "slots": 60
+    },
+    {
+      "id": "NEW-127",
+      "fund": 29112,
+      "allocated": 29112,
+      "partial": 23144,
+      "slots": 15
+    },
+    {
+      "id": "NEW-128",
+      "fund": 22490,
+      "allocated": 22490,
+      "partial": 17880,
+      "slots": 15
+    },
+    {
+      "id": "NEW-129",
+      "fund": 23869,
+      "allocated": 23869,
+      "partial": 18976,
+      "slots": 15
+    },
+    {
+      "id": "NEW-130",
+      "fund": 25248,
+      "allocated": 25248,
+      "partial": 20072,
+      "slots": 15
+    },
+    {
+      "id": "RES-001",
+      "fund": 22000,
+      "allocated": 22000,
+      "partial": 17490,
+      "slots": 15
+    },
+    {
+      "id": "RES-004",
+      "fund": 25711,
+      "allocated": 25711,
+      "partial": 20440,
+      "slots": 15
+    },
+    {
+      "id": "RES-006",
+      "fund": 37885,
+      "allocated": 37885,
+      "partial": 27466,
+      "slots": 50
+    },
+    {
+      "id": "RES-007",
+      "fund": 39662,
+      "allocated": 39662,
+      "partial": 28754,
+      "slots": 50
+    },
+    {
+      "id": "RES-009",
+      "fund": 23895,
+      "allocated": 23895,
+      "partial": 18997,
+      "slots": 15
+    },
+    {
+      "id": "RES-010",
+      "fund": 44993,
+      "allocated": 44993,
+      "partial": 32619,
+      "slots": 60
+    },
+    {
+      "id": "RES-011",
+      "fund": 26369,
+      "allocated": 26369,
+      "partial": 20964,
+      "slots": 15
+    },
+    {
+      "id": "RES-013",
+      "fund": 28843,
+      "allocated": 28843,
+      "partial": 22930,
+      "slots": 15
+    },
+    {
+      "id": "RES-015",
+      "fund": 23316,
+      "allocated": 23316,
+      "partial": 18536,
+      "slots": 15
+    },
+    {
+      "id": "RES-016",
+      "fund": 24553,
+      "allocated": 24553,
+      "partial": 19520,
+      "slots": 15
+    },
+    {
+      "id": "RES-017",
+      "fund": 25790,
+      "allocated": 25790,
+      "partial": 20503,
+      "slots": 15
+    },
+    {
+      "id": "RES-019",
+      "fund": 28264,
+      "allocated": 28264,
+      "partial": 22469,
+      "slots": 15
+    },
+    {
+      "id": "RES-021",
+      "fund": 22737,
+      "allocated": 22737,
+      "partial": 18076,
+      "slots": 15
+    },
+    {
+      "id": "RES-022",
+      "fund": 23974,
+      "allocated": 23974,
+      "partial": 19060,
+      "slots": 15
+    },
+    {
+      "id": "RES-023",
+      "fund": 25211,
+      "allocated": 25211,
+      "partial": 20043,
+      "slots": 15
+    },
+    {
+      "id": "RES-024",
+      "fund": 26448,
+      "allocated": 26448,
+      "partial": 21026,
+      "slots": 15
+    },
+    {
+      "id": "RES-026",
+      "fund": 28922,
+      "allocated": 28922,
+      "partial": 22993,
+      "slots": 15
+    },
+    {
+      "id": "RES-027",
+      "fund": 22158,
+      "allocated": 22158,
+      "partial": 17615,
+      "slots": 15
+    },
+    {
+      "id": "RES-028",
+      "fund": 23395,
+      "allocated": 23395,
+      "partial": 18599,
+      "slots": 15
+    },
+    {
+      "id": "RES-029",
+      "fund": 24632,
+      "allocated": 24632,
+      "partial": 19582,
+      "slots": 15
+    },
+    {
+      "id": "RES-034",
+      "fund": 22816,
+      "allocated": 22816,
+      "partial": 18139,
+      "slots": 15
+    },
+    {
+      "id": "RES-036",
+      "fund": 25290,
+      "allocated": 25290,
+      "partial": 20106,
+      "slots": 15
+    },
+    {
+      "id": "RES-038",
+      "fund": 27764,
+      "allocated": 27764,
+      "partial": 22072,
+      "slots": 15
+    },
+    {
+      "id": "RES-039",
+      "fund": 29001,
+      "allocated": 29001,
+      "partial": 23056,
+      "slots": 15
+    },
+    {
+      "id": "RES-040",
+      "fund": 22237,
+      "allocated": 22237,
+      "partial": 17678,
+      "slots": 15
+    },
+    {
+      "id": "RES-041",
+      "fund": 23474,
+      "allocated": 23474,
+      "partial": 18662,
+      "slots": 15
+    },
+    {
+      "id": "RES-042",
+      "fund": 24711,
+      "allocated": 24711,
+      "partial": 19645,
+      "slots": 15
+    },
+    {
+      "id": "RES-043",
+      "fund": 40631,
+      "allocated": 40631,
+      "partial": 29458,
+      "slots": 60
+    },
+    {
+      "id": "RES-044",
+      "fund": 27185,
+      "allocated": 27185,
+      "partial": 21612,
+      "slots": 15
+    },
+    {
+      "id": "RES-045",
+      "fund": 28422,
+      "allocated": 28422,
+      "partial": 22595,
+      "slots": 15
+    },
+    {
+      "id": "RES-046",
+      "fund": 29659,
+      "allocated": 29659,
+      "partial": 23579,
+      "slots": 15
+    },
+    {
+      "id": "RES-048",
+      "fund": 24132,
+      "allocated": 24132,
+      "partial": 19185,
+      "slots": 15
+    },
+    {
+      "id": "RES-050",
+      "fund": 26606,
+      "allocated": 26606,
+      "partial": 21152,
+      "slots": 15
+    },
+    {
+      "id": "RES-052",
+      "fund": 29080,
+      "allocated": 29080,
+      "partial": 23119,
+      "slots": 15
+    },
+    {
+      "id": "RES-053",
+      "fund": 37400,
+      "allocated": 37400,
+      "partial": 27114,
+      "slots": 70
+    },
+    {
+      "id": "RES-054",
+      "fund": 23553,
+      "allocated": 23553,
+      "partial": 18725,
+      "slots": 15
+    },
+    {
+      "id": "RES-055",
+      "fund": 24790,
+      "allocated": 24790,
+      "partial": 19708,
+      "slots": 15
+    },
+    {
+      "id": "RES-056",
+      "fund": 26027,
+      "allocated": 26027,
+      "partial": 20691,
+      "slots": 15
+    },
+    {
+      "id": "RES-057",
+      "fund": 27264,
+      "allocated": 27264,
+      "partial": 21674,
+      "slots": 15
+    },
+    {
+      "id": "RES-058",
+      "fund": 28501,
+      "allocated": 28501,
+      "partial": 22658,
+      "slots": 15
+    },
+    {
+      "id": "RES-059",
+      "fund": 29738,
+      "allocated": 29738,
+      "partial": 23642,
+      "slots": 15
+    },
+    {
+      "id": "RES-060",
+      "fund": 22974,
+      "allocated": 22974,
+      "partial": 18265,
+      "slots": 15
+    },
+    {
+      "id": "RES-061",
+      "fund": 24211,
+      "allocated": 24211,
+      "partial": 19248,
+      "slots": 15
+    },
+    {
+      "id": "RES-062",
+      "fund": 32392,
+      "allocated": 32392,
+      "partial": 23484,
+      "slots": 60
+    },
+    {
+      "id": "RES-063",
+      "fund": 26685,
+      "allocated": 26685,
+      "partial": 21215,
+      "slots": 15
+    },
+    {
+      "id": "RES-064",
+      "fund": 27922,
+      "allocated": 27922,
+      "partial": 22198,
+      "slots": 15
+    },
+    {
+      "id": "RES-065",
+      "fund": 29159,
+      "allocated": 29159,
+      "partial": 23181,
+      "slots": 15
+    },
+    {
+      "id": "RES-067",
+      "fund": 23632,
+      "allocated": 23632,
+      "partial": 18787,
+      "slots": 15
+    },
+    {
+      "id": "RES-068",
+      "fund": 24869,
+      "allocated": 24869,
+      "partial": 19771,
+      "slots": 15
+    },
+    {
+      "id": "RES-070",
+      "fund": 46608,
+      "allocated": 46608,
+      "partial": 33791,
+      "slots": 60
+    }
+  ]
+}
