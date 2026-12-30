@@ -4483,6 +4483,18 @@ export const NOTIFICATION_TEMPLATES: Record<string, NotificationTemplate> = {
 
     actions: [
       {
+        key: 'read-stage-report',
+        label: 'Read Stage Report',
+        variant: 'secondary',
+        kind: 'navigate',
+        getHref: (item) => {
+          const href = getRacePageHref(item) || '/dashboard/calendar'
+          const stageId = pickFirstString(getPayload(item), ['stage_id', 'result_stage_id'])
+          return stageId ? href + (href.includes('?') ? '&' : '?') + 'reportStageId=' + encodeURIComponent(stageId) : href
+        },
+        show: (item) => Boolean(getRacePageHref(item) && pickFirstString(getPayload(item), ['stage_id', 'result_stage_id'])),
+      },
+      {
         key: 'open-race-page',
         label: 'Open race',
         variant: 'primary',
