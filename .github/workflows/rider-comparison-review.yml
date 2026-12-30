@@ -17,3 +17,20 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: local_test_only
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run disposable comparison permission tests
+        env:
+          PGPASSWORD: local_test_only
+        run: psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -f docs/rider-comparison-v1/test-isolated.sql
