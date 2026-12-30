@@ -1,0 +1,489 @@
+{
+  "status": "OFFLINE_SCREEN",
+  "results": [
+    {
+      "id": "NEW-006",
+      "stage": 1,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        52.00000000000002,
+        47.99999999999998,
+        0
+      ]
+    },
+    {
+      "id": "NEW-007",
+      "stage": 1,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        76,
+        24.000000000000014,
+        0
+      ]
+    },
+    {
+      "id": "NEW-007",
+      "stage": 2,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16,
+        84.00000000000001,
+        0
+      ]
+    },
+    {
+      "id": "NEW-007",
+      "stage": 3,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-015",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999998,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-016",
+      "stage": 1,
+      "komCount": 4,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.99999999999999,
+        84.00000000000001,
+        0
+      ]
+    },
+    {
+      "id": "NEW-017",
+      "stage": 1,
+      "komCount": 2,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000007,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-018",
+      "stage": 1,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NEW-026",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000004,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-027",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999998,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-036",
+      "stage": 1,
+      "komCount": 4,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000007,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-037",
+      "stage": 1,
+      "komCount": 3,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-047",
+      "stage": 1,
+      "komCount": 7,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000007,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-048",
+      "stage": 1,
+      "komCount": 3,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999991,
+        84.00000000000001,
+        0
+      ]
+    },
+    {
+      "id": "NEW-058",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.99999999999999,
+        84.00000000000001,
+        0
+      ]
+    },
+    {
+      "id": "NEW-059",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000001,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-068",
+      "stage": 1,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000002,
+        83.99999999999996,
+        0
+      ]
+    },
+    {
+      "id": "NEW-069",
+      "stage": 1,
+      "komCount": 7,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999991,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-080",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999998,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-081",
+      "stage": 1,
+      "komCount": 6,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000001,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-090",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000001,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-091",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000001,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-091",
+      "stage": 2,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999986,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-091",
+      "stage": 3,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000007,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-101",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16,
+        84,
+        0
+      ]
+    },
+    {
+      "id": "NEW-102",
+      "stage": 1,
+      "komCount": 7,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000014,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-112",
+      "stage": 1,
+      "komCount": 0,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        100,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "NEW-112",
+      "stage": 2,
+      "komCount": 3,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999998,
+        84.00000000000001,
+        0
+      ]
+    },
+    {
+      "id": "NEW-112",
+      "stage": 3,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000004,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-113",
+      "stage": 1,
+      "komCount": 3,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.00000000000002,
+        83.99999999999999,
+        0
+      ]
+    },
+    {
+      "id": "NEW-123",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        15.999999999999996,
+        84.00000000000003,
+        0
+      ]
+    },
+    {
+      "id": "NEW-124",
+      "stage": 1,
+      "komCount": 5,
+      "komSummitsPass": true,
+      "sprintGradient": 0,
+      "sprintPass": true,
+      "finishGradient": 0,
+      "finishFlat": true,
+      "terrainPercentages": [
+        16.000000000000014,
+        83.99999999999999,
+        0
+      ]
+    }
+  ],
+  "limitations": [
+    "KOM summit location checked, not category or gain policy",
+    "Terrain bands measured from synthetic samples; no actual route geometry"
+  ]
+}
