@@ -325,6 +325,7 @@ export default function Header({
     let busy = false
     let last = 0
     setForumUnreadCount(0)
+    if (['localhost','127.0.0.1'].includes(window.location.hostname)) return
     if (!user?.id || user.is_anonymous) return
     const refresh = async (force = false) => {
       if (busy || (!force && Date.now() - last < 60000)) return
