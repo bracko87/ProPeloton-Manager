@@ -1,0 +1,298 @@
+{
+  "status": "OFFLINE_GENERATION_TEST",
+  "results": [
+    {
+      "id": "NEW-006",
+      "stage": 1,
+      "pass": true,
+      "points": 1019,
+      "ascent": 450.00000000000045,
+      "maxGradient": 1.3500000000000427,
+      "kom": 0
+    },
+    {
+      "id": "NEW-007",
+      "stage": 1,
+      "pass": false,
+      "points": 984,
+      "ascent": 350.0000000000002,
+      "maxGradient": 1.109598769085167,
+      "kom": 0
+    },
+    {
+      "id": "NEW-007",
+      "stage": 2,
+      "pass": true,
+      "points": 902,
+      "ascent": 1599.9999999999966,
+      "maxGradient": 5.368551028077669,
+      "kom": 5
+    },
+    {
+      "id": "NEW-007",
+      "stage": 3,
+      "pass": true,
+      "points": 1101,
+      "ascent": 649.9999999999985,
+      "maxGradient": 1.7361111111112009,
+      "kom": 0
+    },
+    {
+      "id": "NEW-015",
+      "stage": 1,
+      "pass": true,
+      "points": 1061,
+      "ascent": 1800.0000000000018,
+      "maxGradient": 5.256648113791128,
+      "kom": 5
+    },
+    {
+      "id": "NEW-016",
+      "stage": 1,
+      "pass": true,
+      "points": 1311,
+      "ascent": 1400.000000000003,
+      "maxGradient": 3.2502708559048337,
+      "kom": 4
+    },
+    {
+      "id": "NEW-017",
+      "stage": 1,
+      "pass": true,
+      "points": 988,
+      "ascent": 699.9999999999998,
+      "maxGradient": 2.2621509824198975,
+      "kom": 2
+    },
+    {
+      "id": "NEW-018",
+      "stage": 1,
+      "pass": true,
+      "points": 1161,
+      "ascent": 119.99999999999997,
+      "maxGradient": 0.32513716724244085,
+      "kom": 0
+    },
+    {
+      "id": "NEW-026",
+      "stage": 1,
+      "pass": true,
+      "points": 1032,
+      "ascent": 1299.9999999999989,
+      "maxGradient": 3.861154964047673,
+      "kom": 5
+    },
+    {
+      "id": "NEW-027",
+      "stage": 1,
+      "pass": true,
+      "points": 1041,
+      "ascent": 1700.0000000000007,
+      "maxGradient": 4.912159038373312,
+      "kom": 5
+    },
+    {
+      "id": "NEW-036",
+      "stage": 1,
+      "pass": true,
+      "points": 1301,
+      "ascent": 1200.0000000000011,
+      "maxGradient": 2.992021276595835,
+      "kom": 4
+    },
+    {
+      "id": "NEW-037",
+      "stage": 1,
+      "pass": true,
+      "points": 1409,
+      "ascent": 2600.000000000009,
+      "maxGradient": 5.1587301587305046,
+      "kom": 3
+    },
+    {
+      "id": "NEW-047",
+      "stage": 1,
+      "pass": true,
+      "points": 671,
+      "ascent": 749.999999999999,
+      "maxGradient": 3.4965034965035287,
+      "kom": 7
+    },
+    {
+      "id": "NEW-048",
+      "stage": 1,
+      "pass": true,
+      "points": 1627,
+      "ascent": 2400.0000000000064,
+      "maxGradient": 4.031242126481033,
+      "kom": 3
+    },
+    {
+      "id": "NEW-058",
+      "stage": 1,
+      "pass": false,
+      "points": 1202,
+      "ascent": 1899.9999999999977,
+      "maxGradient": 4.639064504158261,
+      "kom": 5
+    },
+    {
+      "id": "NEW-059",
+      "stage": 1,
+      "pass": true,
+      "points": 1057,
+      "ascent": 1699.9999999999989,
+      "maxGradient": 4.99432018488792,
+      "kom": 5
+    },
+    {
+      "id": "NEW-068",
+      "stage": 1,
+      "pass": true,
+      "points": 1019,
+      "ascent": 650,
+      "maxGradient": 1.911764705882383,
+      "kom": 0
+    },
+    {
+      "id": "NEW-069",
+      "stage": 1,
+      "pass": true,
+      "points": 645,
+      "ascent": 850.0000000000001,
+      "maxGradient": 4.047619047619074,
+      "kom": 7
+    },
+    {
+      "id": "NEW-080",
+      "stage": 1,
+      "pass": true,
+      "points": 1061,
+      "ascent": 1800.000000000001,
+      "maxGradient": 5.178190679256839,
+      "kom": 5
+    },
+    {
+      "id": "NEW-081",
+      "stage": 1,
+      "pass": false,
+      "points": 1228,
+      "ascent": 1299.9999999999977,
+      "maxGradient": 3.4402455806076455,
+      "kom": 6
+    },
+    {
+      "id": "NEW-090",
+      "stage": 1,
+      "pass": true,
+      "points": 1211,
+      "ascent": 1899.9999999999943,
+      "maxGradient": 4.712301587301678,
+      "kom": 5
+    },
+    {
+      "id": "NEW-091",
+      "stage": 1,
+      "pass": true,
+      "points": 1001,
+      "ascent": 1599.999999999997,
+      "maxGradient": 4.76190476190486,
+      "kom": 5
+    },
+    {
+      "id": "NEW-091",
+      "stage": 2,
+      "pass": true,
+      "points": 561,
+      "ascent": 1100.0000000000002,
+      "maxGradient": 5.7915057915059425,
+      "kom": 5
+    },
+    {
+      "id": "NEW-091",
+      "stage": 3,
+      "pass": true,
+      "points": 691,
+      "ascent": 929.9999999999998,
+      "maxGradient": 4.127707420996613,
+      "kom": 5
+    },
+    {
+      "id": "NEW-101",
+      "stage": 1,
+      "pass": true,
+      "points": 1688,
+      "ascent": 2100.00000000001,
+      "maxGradient": 3.684628548502115,
+      "kom": 5
+    },
+    {
+      "id": "NEW-102",
+      "stage": 1,
+      "pass": true,
+      "points": 761,
+      "ascent": 949.9999999999986,
+      "maxGradient": 3.749883904523217,
+      "kom": 7
+    },
+    {
+      "id": "NEW-112",
+      "stage": 1,
+      "pass": true,
+      "points": 1489,
+      "ascent": 400.0000000000015,
+      "maxGradient": 0.8053583173380817,
+      "kom": 0
+    },
+    {
+      "id": "NEW-112",
+      "stage": 2,
+      "pass": true,
+      "points": 2050,
+      "ascent": 1700.0000000000061,
+      "maxGradient": 2.5648504843042104,
+      "kom": 3
+    },
+    {
+      "id": "NEW-112",
+      "stage": 3,
+      "pass": true,
+      "points": 1823,
+      "ascent": 2199.9999999999977,
+      "maxGradient": 3.6214707121787995,
+      "kom": 5
+    },
+    {
+      "id": "NEW-113",
+      "stage": 1,
+      "pass": true,
+      "points": 1625,
+      "ascent": 1299.9999999999986,
+      "maxGradient": 2.3748629886737915,
+      "kom": 3
+    },
+    {
+      "id": "NEW-123",
+      "stage": 1,
+      "pass": false,
+      "points": 1660,
+      "ascent": 2100.0000000000055,
+      "maxGradient": 3.9169062891692144,
+      "kom": 5
+    },
+    {
+      "id": "NEW-124",
+      "stage": 1,
+      "pass": true,
+      "points": 1389,
+      "ascent": 2199.9999999999927,
+      "maxGradient": 4.832488380062207,
+      "kom": 5
+    }
+  ],
+  "limitations": [
+    "Synthetic repeating hill shapes, flat finishes",
+    "KOM categories heuristic, sprint location not independently validated",
+    "Engine integration pending"
+  ]
+}
