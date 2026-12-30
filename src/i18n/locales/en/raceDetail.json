@@ -410,5 +410,33 @@
     "stageResult": "Stage result",
     "generalClassification": "General classification",
     "invalidRaceId": "Invalid or missing race id."
+  },
+  "stagePerformanceReport": {
+    "stageReport": "Stage Performance Report",
+    "raceReport": "Race Performance Report",
+    "closeReport": "Close report",
+    "loading": "Loading…",
+    "reportUnavailable": "Report not available or still processing.",
+    "reportError": "Unable to load report. Try again.",
+    "evidenceNotice": "Assessments use recorded evidence only.",
+    "teamSummary": "Team summary",
+    "riderResults": "Rider results",
+    "tacticalAnalysis": "Tactical analysis",
+    "recovery": "Recovery",
+    "phaseEnergy": "Phase energy",
+    "raceObjectives": "Race objectives",
+    "resources": "Equipment and nutrition",
+    "incidents": "Incidents",
+    "recommendations": "Recommendations",
+    "noRecommendations": "No evidence-based recommendations.",
+    "unavailable": "Unavailable",
+    "unknownRider": "Unknown rider",
+    "yes": "Yes",
+    "no": "No",
+    "effective": "Effective",
+    "partially_effective": "Partially effective",
+    "ineffective": "Ineffective",
+    "not_executed": "Not executed",
+    "not_assessable": "Not assessable"
   }
 }
