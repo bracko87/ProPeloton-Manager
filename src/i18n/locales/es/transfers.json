@@ -234,7 +234,8 @@
     "coinCostHelp": "Sus dos adiciones gratuitas se utilizan. Esta adición cuesta {{coins}} Coins.",
     "freeHelp": "{{count}} gratis de la lista de preselecciones de adición (s) izquierda hoy.",
     "updateFailed": "No se pudo actualizar la lista de favoritos.",
-    "loadFailed": "No se pudo cargar la lista de favoritos."
+    "loadFailed": "No se pudo cargar la lista de favoritos.",
+    "compareRider": "Comparar ciclista"
   },
   "staffMarket": {
     "title": "Personal disponible",
