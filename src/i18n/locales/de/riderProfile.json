@@ -769,7 +769,22 @@
     "loading": "Wird geladen…",
     "difference": "Veränderung {{value}}",
     "explanation": "Die Werte werden außen angezeigt, die Attribute zentriert und die gespiegelten Balken zeigen den Unterschied für jeden Fahrer. Grün bedeutet höher, rot bedeutet niedriger.",
-    "vs": "vs."
+    "vs": "vs.",
+    "title": "Fahrer vergleichen",
+    "selectUpToFour": "Wähle bis zu vier berechtigte Fahrer.",
+    "ownTeam": "Mein Team",
+    "scouted": "Gesichtet",
+    "shortlisted": "Merkliste",
+    "filter_all": "Alle",
+    "filter_shortlist": "Merkliste",
+    "search": "Fahrer suchen",
+    "scoutRider": "Fahrer scouten",
+    "remove": "Entfernen",
+    "technical": "Technik",
+    "physical": "Physis",
+    "mental": "Mental",
+    "filter_own": "Mein Team",
+    "filter_scouted": "Gesichtet"
   },
   "championshipMedals": {
     "nationalRoad": "Nationale Straßenmeisterschaft",
