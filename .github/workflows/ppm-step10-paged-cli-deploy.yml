@@ -1,0 +1,309 @@
+name: PPM one-shot paged Step 10 local-bundle deployment
+on:
+  push:
+    branches: [review/ppm-step10-paged-cli-deploy-v1]
+    paths: [.github/workflows/ppm-step10-paged-cli-deploy.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ppm-step10-paged-cli-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check existing deployment credential
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "${SUPABASE_ACCESS_TOKEN:-}" ]; then
+            echo "BLOCKED: no existing SUPABASE_ACCESS_TOKEN secret; no production action."
+            exit 1
+          fi
+          echo "Existing deployment credential present; value not shown."
+      - name: Prepare official pinned CLI
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ppm-cli" --no-audit --no-fund supabase@2.84.2
+          npm install --prefix "$RUNNER_TEMP/ppm-download-cli" --no-audit --no-fund supabase@2.109.0
+          "$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase" --version
+          "$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase" --version
+      - name: Guarded deployment from exact downloaded source
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          export SUPABASE_YES=true
+          test -n "${SUPABASE_ACCESS_TOKEN:-}" || { echo "BLOCKED: No existing SUPABASE_ACCESS_TOKEN secret; no production action."; exit 1; }
+          cli="$RUNNER_TEMP/ppm-cli/node_modules/.bin/supabase"
+          test -x "$cli" || { echo "BLOCKED: CLI not installed"; exit 1; }
+          docker info >/dev/null 2>&1 || { echo "BLOCKED: Docker unavailable; cannot locally bundle"; exit 1; }
+          work=$(mktemp -d)
+          trap 'rm -rf "$work"' EXIT
+          cd "$work"
+          ref=okuravitxocyevkexfgi
+          slug=universal-race-stage-safe-resume
+          cat > check.py <<'PYTHON'
+          import os, json, urllib.request, urllib.error, sys
+          base='https://api.supabase.com/v1/projects/okuravitxocyevkexfgi/'
+          headers={'Authorization':'Bearer '+os.environ['SUPABASE_ACCESS_TOKEN'],'Content-Type':'application/json'}
+          def request(path,data=None):
+              try:
+                  req=urllib.request.Request(base+path,headers=headers,data=None if data is None else json.dumps(data).encode(),method='GET' if data is None else 'POST')
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      return json.load(r)
+              except urllib.error.HTTPError as e:
+                  sys.exit('BLOCKED: Supabase API HTTP '+str(e.code)+' for '+path.split('/')[0])
+              except Exception:
+                  sys.exit('BLOCKED: Supabase API connection/response failure')
+          meta=request('functions/universal-race-stage-safe-resume')
+          if not isinstance(meta,dict) or meta.get('slug')!='universal-race-stage-safe-resume' or meta.get('id')!='95691cff-4149-41a4-bc1f-58842606a2b5' or meta.get('verify_jwt') is not False or meta.get('status')!='ACTIVE':
+              sys.exit('BLOCKED: unexpected worker identity, status or authentication settings')
+          if len(sys.argv)>1 and sys.argv[1]=='after':
+              if type(meta.get('version')) is not int or meta['version']<=99:
+                  sys.exit('UNVERIFIED: deployment version did not advance')
+              print('PASS: new active worker version',meta['version'],'with original authentication setting; source still needs independent verification')
+              sys.exit(0)
+          if meta.get('version')!=99 or meta.get('ezbr_sha256')!='a71526312a54af61741fcfb550adf6b73eb6fe4ac4a4b380cf8ad64f42d6e184':
+              sys.exit('BLOCKED: version 99 source fingerprint changed')
+          q="""WITH now_game AS MATERIALIZED(SELECT public.get_current_game_timestamp()::timestamp AS at_game),
+          ctl AS MATERIALIZED(SELECT typescript_activation_game_at AS activation,coalesce(typescript_calculation_lead_hours,3) AS lead FROM public.race_engine_runtime_control_v1 WHERE singleton_id AND typescript_lifecycle_enabled),
+          nearby AS MATERIALIZED(SELECT s.id,public.race_stage_planned_start_game_at_v1(s.id)::timestamp AS planned
+          FROM public.race_stages s CROSS JOIN now_game n CROSS JOIN ctl c
+          WHERE s.stage_date BETWEEN n.at_game::date-1 AND (n.at_game+make_interval(hours=>c.lead)+interval '15 minutes')::date+1
+          AND NOT coalesce(s.weather_cancelled,false)
+          AND NOT EXISTS(SELECT FROM public.race_stage_authoritative_runs a WHERE a.stage_id=s.id)
+          AND NOT EXISTS(SELECT FROM public.race_stage_calculation_quarantine_v1 q WHERE q.stage_id=s.id)
+          AND NOT EXISTS(SELECT FROM public.race_stage_automation_state a JOIN public.race_stage_simulation_runs r ON r.id=a.simulation_run_id AND r.stage_id=a.stage_id WHERE a.stage_id=s.id AND a.last_status IN('calculated_hidden','published') AND r.status IN('running','completed')))
+          SELECT (SELECT count(*) FROM public.race_stage_automation_state a JOIN public.race_stage_simulation_runs r ON r.id=a.simulation_run_id AND r.stage_id=a.stage_id WHERE r.status='running' AND (a.last_status IN('calculating','recovering') OR EXISTS(SELECT FROM public.race_stage_safe_calculation_v1 s WHERE s.stage_id=a.stage_id AND s.simulation_run_id=r.id AND s.status IN('pending','running'))) AND NOT EXISTS(SELECT FROM public.race_stage_authoritative_runs au WHERE au.stage_id=a.stage_id) AND NOT EXISTS(SELECT FROM public.race_stage_calculation_quarantine_v1 q WHERE q.stage_id=a.stage_id)) active_races,
+          (SELECT count(*) FROM public.race_stage_safe_calculation_v1 WHERE status IN('pending','running')) live_safe_leases,
+          (SELECT count(*) FROM pg_stat_activity WHERE wait_event_type='Lock') lock_waiters,
+          CASE WHEN EXISTS(SELECT FROM nearby s CROSS JOIN now_game n CROSS JOIN ctl c WHERE s.planned>=c.activation AND s.planned>=n.at_game-interval '15 minutes' AND s.planned-make_interval(hours=>c.lead)<=n.at_game+interval '15 minutes') THEN 1 ELSE 0 END race_reserved,
+          CASE WHEN clock_timestamp()-pg_postmaster_start_time()<interval '10 minutes' THEN 1 ELSE 0 END recently_restarted,
+          (SELECT count(*) FROM pg_locks WHERE locktype='advisory' AND granted AND ((classid::bigint<<32)|objid::bigint)=hashtextextended('ppm_global_background_sql_lane_v1',0)) global_sql_busy, CASE WHEN to_regprocedure('public.universal_race_stage_submit_pages_v1(uuid,uuid,uuid,text,jsonb)') IS NOT NULL AND to_regprocedure('public.universal_race_stage_paged_submission_enabled_v1(uuid,uuid,uuid)') IS NOT NULL AND has_function_privilege('service_role','public.universal_race_stage_submit_pages_v1(uuid,uuid,uuid,text,jsonb)','execute') THEN 0 ELSE 1 END missing_sql"""
+          result=request('database/query',{'query':q,'read_only':True})
+          if isinstance(result,dict): result=result.get('result',result.get('data'))
+          if not isinstance(result,list) or len(result)!=1 or not isinstance(result[0],dict) or any(str(result[0].get(k))!='0' for k in ('active_races','live_safe_leases','lock_waiters','race_reserved','recently_restarted','global_sql_busy','missing_sql')):
+              sys.exit('BLOCKED: database is busy or preflight result could not be verified')
+          print('PASS: version 99 fingerprint, authentication and quiet database')
+          PYTHON
+          python3 check.py
+          "$cli" init >/dev/null 2>&1 || { echo "BLOCKED: local CLI init failed"; exit 1; }
+          download_cli="$RUNNER_TEMP/ppm-download-cli/node_modules/.bin/supabase"
+          test -x "$download_cli" || { echo "BLOCKED: exact-source downloader unavailable"; exit 1; }
+          downloadhelp=$("$download_cli" functions download --help)
+          deployhelp=$("$cli" functions deploy --help)
+          if grep -q -- '--remote' <<<"$downloadhelp"; then
+            downloadtarget=(--remote="$ref")
+          elif grep -q -- '--project-ref' <<<"$downloadhelp"; then
+            downloadtarget=(--project-ref "$ref")
+          else
+            echo "BLOCKED: downloader has no verified explicit project flag"; exit 1
+          fi
+          if grep -q -- '--remote' <<<"$deployhelp"; then
+            target=(--remote="$ref")
+          elif grep -q -- '--project-ref' <<<"$deployhelp"; then
+            target=(--project-ref "$ref")
+          else
+            echo "BLOCKED: deployment CLI has no verified explicit project flag"; exit 1
+          fi
+          "$cli" functions deploy "$slug" --use-docker --help >/dev/null 2>&1 || { echo "BLOCKED: explicit --use-docker not accepted by pinned CLI"; exit 1; }
+          "$download_cli" functions download "$slug" "${downloadtarget[@]}" >download.log 2>&1 || { echo "BLOCKED: download failed; production unchanged"; exit 1; }
+          cat > baseline.sha256 <<'MANIFEST'
+          ad924f1c32b8291536f016e8b9474bdcbf6abb001a7a280c4cf16856a022c378  supabase/functions/_shared/version-i/candidate-revision.mjs
+          56e8e73753b6d484dc22d72bcf782a34ff8e2d3b00ceffc9073b32c2b8ab74ca  supabase/functions/_shared/version-i/release-route.ts
+          2f2fa4f813f550177434ba94a4acdd0b3c857cd61316a20a8ae83dab189339ad  supabase/functions/_shared/version-i/revision-routing.mjs
+          a623a9cedb7f937adabd4f2ad798deae500b706c852a4a61a8861b53580403aa  supabase/functions/_shared/version-i/worker-route-adapter.mjs
+          555bd7fa11e3c2582c8d0445e564230b88a69874238aba8781f79f9b85d227a2  supabase/functions/universal-race-stage-safe-resume/index.ts
+          19ee940d030ad493a9ca7c6424d5c0bc4087e729dc0a065f1f1a5cfb7bb67d51  supabase/functions/universal-race-stage-safe-resume/line.original.ts
+          df4d36ffc293fe39c1778e193d3713bc328c212e65d0ca2d33b92d4c7cec05bc  supabase/functions/universal-race-stage-safe-resume/line.ts
+          7c2c73f9f311d9920d7047f894025117ce44b186931002b634263c29115d5375  supabase/functions/universal-race-stage-safe-resume/opening-incident.mjs
+          3c5dd2aa948a01afe67a6b832b1206ddbf9fee1bd7d3208f260b279958abef7b  supabase/functions/universal-race-stage-safe-resume/pointCrossingOrderV1.ts
+          83ef280a5ba92c10640865e17fb9cadc0e65e3cc59de2f4438802f2951e895b2  supabase/functions/universal-race-stage-safe-resume/prepare-version-i-mountain.mjs
+          f068bc0e577913fe84b3e36fca6ca67ec5b9791793393ceb3e37bdfdb721314c  supabase/functions/universal-race-stage-safe-resume/replayPhysicalStateV16.ts
+          df463003b238d9bb9ef60eb305ecc3d42739d5145cc17164c86858c7abe13b36  supabase/functions/universal-race-stage-safe-resume/roadScenarioPhysicalDirectorV1.ts
+          ced14d229e2982f7c08a71ae0a412ba9a10db3bce61263527b895a60768786d7  supabase/functions/universal-race-stage-safe-resume/roadStageWinningTimeV1.ts
+          0621b5a804201a074666bb4c881de4811cd835120d725b28e637689836be945e  supabase/functions/universal-race-stage-safe-resume/summitFinishPhysicalHandoffV1.ts
+          e09b89dd55062f8ebd43acdf0021e4a6f05e5a7aa7bc07e69b0bd544a5fe01f6  supabase/functions/universal-race-stage-safe-resume/summitFinishSelectivityV1.ts
+          MANIFEST
+          sha256sum --check --status baseline.sha256 || { echo "BLOCKED: downloaded source differs from verified production baseline"; exit 1; }
+          echo "PASS: exact 15-file source fingerprint"
+          cat > worker.patch <<'PATCH'
+          --- live
+          +++ candidate
+          @@ -1,3 +1,4 @@
+          +import {submitPagedRaceOutput} from "./pagedSubmission.ts";
+           import {reconcileOpening} from "./opening-incident.mjs";
+           /// <reference lib="deno.ns" />
+           import { prepareVersionIMountainInput } from "./prepare-version-i-mountain.mjs";
+          @@ -1562,36 +1563,42 @@
+               await heartbeat(supabase,stageId,runId,"safe_mode_submitting",{step,elapsed_ms:performance.now()-started});
+               // Submit the potentially 60+MB replay result in bounded chunks. A single
+               // Supabase RPC body otherwise duplicates the payload and kills the isolate.
+          -    let outputChunkIndex=0;
+          -    let outputBuffer="";
+          -    const uploadOutputChunk=async(piece:string)=>{
+          -      const saved=await rpc<JsonObject>(supabase,"universal_race_stage_write_checkpoint_chunk_v1",{
+          +    let submit=await submitPagedRaceOutput(
+          +      (name,args)=>rpc<JsonObject>(supabase,name,args),
+          +      {stageId,runId,leaseToken},input,output,
+          +    ) as JsonObject|null;
+          +    if(submit===null){
+          +      let outputChunkIndex=0;
+          +      let outputBuffer="";
+          +      const uploadOutputChunk=async(piece:string)=>{
+          +        const saved=await rpc<JsonObject>(supabase,"universal_race_stage_write_checkpoint_chunk_v1",{
+          +          p_stage_id:stageId,p_simulation_run_id:runId,p_lease_token:leaseToken,
+          +          p_chunk_index:outputChunkIndex,p_chunk_text:piece,
+          +        });
+          +        if(saved.status!=="saved_chunk")throw new Error(`Output chunk ${outputChunkIndex} rejected: ${JSON.stringify(saved)}`);
+          +        outputChunkIndex++;
+          +      };
+          +      for(const piece of serializedPieces(output)){
+          +        if(piece.length>650_000){
+          +          if(outputBuffer){await uploadOutputChunk(outputBuffer);outputBuffer="";}
+          +          for(let offset=0;offset<piece.length;){
+          +            let end=Math.min(piece.length,offset+650_000);
+          +            if(end<piece.length){
+          +              const c=piece.charCodeAt(end-1),n=piece.charCodeAt(end);
+          +              if(c>=0xD800&&c<=0xDBFF&&n>=0xDC00&&n<=0xDFFF)end--;
+          +            }
+          +            await uploadOutputChunk(piece.slice(offset,end));offset=end;
+          +          }
+          +        }else if(outputBuffer.length+piece.length>650_000){
+          +          await uploadOutputChunk(outputBuffer);outputBuffer=piece;
+          +        }else outputBuffer+=piece;
+          +      }
+          +      if(outputBuffer)await uploadOutputChunk(outputBuffer);
+          +      submit=await rpc<JsonObject>(supabase,"universal_race_stage_submit_chunked_calculation_v1",{
+                   p_stage_id:stageId,p_simulation_run_id:runId,p_lease_token:leaseToken,
+          -        p_chunk_index:outputChunkIndex,p_chunk_text:piece,
+          +        p_chunk_count:outputChunkIndex,p_input_snapshot:input,
+                 });
+          -      if(saved.status!=="saved_chunk")throw new Error(`Output chunk ${outputChunkIndex} rejected: ${JSON.stringify(saved)}`);
+          -      outputChunkIndex++;
+          -    };
+          -    for(const piece of serializedPieces(output)){
+          -      if(piece.length>650_000){
+          -        if(outputBuffer){await uploadOutputChunk(outputBuffer);outputBuffer="";}
+          -        for(let offset=0;offset<piece.length;){
+          -          let end=Math.min(piece.length,offset+650_000);
+          -          if(end<piece.length){
+          -            const c=piece.charCodeAt(end-1),n=piece.charCodeAt(end);
+          -            if(c>=0xD800&&c<=0xDBFF&&n>=0xDC00&&n<=0xDFFF)end--;
+          -          }
+          -          await uploadOutputChunk(piece.slice(offset,end));offset=end;
+          -        }
+          -      }else if(outputBuffer.length+piece.length>650_000){
+          -        await uploadOutputChunk(outputBuffer);outputBuffer=piece;
+          -      }else outputBuffer+=piece;
+          -    }
+          -    if(outputBuffer)await uploadOutputChunk(outputBuffer);
+          -    const submit=await rpc<JsonObject>(supabase,"universal_race_stage_submit_chunked_calculation_v1",{
+          -      p_stage_id:stageId,p_simulation_run_id:runId,p_lease_token:leaseToken,
+          -      p_chunk_count:outputChunkIndex,p_input_snapshot:input,
+          -    });
+          +    }
+               if (useI && (submit.status !== "calculated_hidden" || submit.stage_id !== stageId ||
+                   submit.simulation_run_id !== runId || submit.race_id !== claim.race_id ||
+                   submit.phase11_manifest_ready !== true || submit.results_published === true ||
+          PATCH
+          patch --batch --forward "supabase/functions/universal-race-stage-safe-resume/index.ts" < worker.patch
+          cat > supabase/functions/universal-race-stage-safe-resume/pagedSubmission.ts <<'TYPESCRIPT'
+          type PageRpc = (name:string,args:Record<string,unknown>)=>Promise<Record<string,unknown>>;
+          const MIB=1024*1024;
+          const encoder=new TextEncoder();
+          const utf8=(x:unknown)=>encoder.encode(JSON.stringify(x)).byteLength;
+          const obj=(x:unknown):Record<string,any>|null=>x!==null&&typeof x==='object'&&!Array.isArray(x)?x as Record<string,any>:null;
+          type Identity={stageId:string;runId:string;leaseToken:string};
+          const sleep=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms));
+          
+          // Return null only before an upload starts (unsupported/small/disabled).
+          // Once begun, any error is retried using the persisted, fenced upload protocol;
+          // never silently fall back to the full legacy submission.
+          export async function submitPagedRaceOutput(rpc:PageRpc, identity:Identity, input:unknown, output:unknown, pace=sleep):Promise<Record<string,unknown>|null>{
+           const params={p_stage_id:identity.stageId,p_simulation_run_id:identity.runId,p_lease_token:identity.leaseToken};
+           const root=obj(output),u=obj(root?.universalResult),tl=obj(u?.replayTimeline);
+           const frames=tl?.checkpoints;
+           if(!root||!u||!tl||!Array.isArray(frames)||frames.length<2||frames.length>1000)return null;
+           const capability=await rpc('universal_race_stage_paged_submission_enabled_v1',params);
+           if(capability.status==='legacy_required')return null;
+           if(capability.status!=='enabled')throw new Error('Paged submission capability rejected');
+           const metadata={...root,universalResult:{...u,replayTimeline:{...tl,checkpoints:[]}}};
+           const metaBytes=utf8(metadata);
+           if(metaBytes>3.5*MIB||utf8(input)>3.5*MIB)return null;
+           const sizes:number[]=[];let total=metaBytes;
+           for(let i=0;i<frames.length;i++){
+             const frame=obj(frames[i]);
+             if(!frame||frame.checkpointIndex!==i)return null;
+             const size=utf8(frame);
+             if(size>1.1*MIB)return null;
+             sizes.push(size);total+=size+(i>0?1:0);
+           }
+           if(total<=12*MIB)return null;
+           if(total>72*MIB)throw new Error('Original submission raw payload budget exceeded');
+           const call=(action:string,data:Record<string,unknown>={})=>rpc('universal_race_stage_submit_pages_v1',{...params,p_action:action,p_data:data});
+           const begun=await call('begin',{input,metadata,frame_count:frames.length});
+           if(begun.status==='legacy_required')return null;
+           if(begun.status==='calculated_hidden')return begun;
+           if(begun.status!=='open'&&begun.status!=='sealed')throw new Error('Paged submission begin rejected');
+           if(begun.status==='open'){
+             // Re-confirm even a previously accepted prefix. Stored replay frame equality
+             // is checked in the database on every duplicate or rotated lease.
+             let start=0;
+             while(start<frames.length){
+              let end=start,bytes=2;
+              while(end<frames.length&&end-start<8&&(end===start||bytes+sizes[end]+1<=1.3*MIB)){
+                bytes+=sizes[end]+1;end++;
+              }
+              const saved=await call('page',{start,frames:frames.slice(start,end)});
+              if(saved.status!=='page_saved'||typeof saved.next!=='number'||saved.next<end||saved.next>frames.length)throw new Error('Paged submission page rejected');
+              start=end;
+              if(start<frames.length)await pace(150);
+             }
+             const sealed=await call('seal');
+             if(sealed.status!=='sealed'||typeof sealed.output_hash_md5!=='string')throw new Error('Paged submission seal rejected');
+           }
+           const final=await call('finalize');
+           if(final.status!=='calculated_hidden')throw new Error('Paged result commit rejected');
+           return final;
+          }
+          TYPESCRIPT
+          echo '725122e87ad87772ba63ace5ba2ceac3da5037ca12b6a4be1d3b13048cb01495  supabase/functions/universal-race-stage-safe-resume/index.ts' | sha256sum --check --status
+          echo 'aabcb7c92733ea45fe592b39a8b78ac512ece492010d6dffb0a7f3dc38fc6181  supabase/functions/universal-race-stage-safe-resume/pagedSubmission.ts' | sha256sum --check --status
+          echo "PASS: exact tested paged submission candidate hashes"
+          # Only this one function, same gateway setting; force local Docker bundling.
+          python3 check.py
+          if ! "$cli" functions deploy "$slug" "${target[@]}" --no-verify-jwt --use-docker --debug >deploy.log 2>&1; then
+            python3 - <<'PYTHON'
+          import re
+          from pathlib import Path
+          log=Path('deploy.log').read_text(errors='replace')
+          print('Sanitized CLI diagnostics; raw log intentionally not published')
+          for pattern,label in [
+              (r'(?:script|bundle) size:\s*([0-9.]+\s*(?:[KMG]i?B|bytes))','reported bundle size'),
+              (r'(?:status(?: code)?[ :=]+|http[/0-9. ]* )([45][0-9]{2})\b','HTTP error status'),
+              (r'(?:unexpected status|response status|status code)[^0-9]{0,20}([45][0-9]{2})\b','HTTP error status')
+          ]:
+              for match in sorted(set(re.findall(pattern,log,re.I))):
+                  print(label+': '+match)
+          for label,terms in {
+              'internal deploy error':['function deploy failed due to an internal error','internalservererrorexception','internal server error'],
+              'bundle size exceeded':['exceeds the maximum','size limit','too large','maximum size'],
+              'local bundling started':['bundling function','bundling edge function','script size:'],
+              'API source upload':['uploading asset','uploading assets'],
+              'module resolution failed':['module not found','failed to resolve','failed loading','error loading','module graph'],
+              'Docker error':['docker daemon','error during connect','failed to pull','failed to start container','error response from daemon'],
+              'resource exhaustion':['out of memory','oom killed','memory limit'],
+              'network failure':['connection refused','connection reset','request timeout','timed out'],
+              'unsupported flag':['unknown flag','unknown shorthand flag'],
+              'authentication/permission':['unauthorized','forbidden','permission denied']
+          }.items():
+              if any(t in log.lower() for t in terms): print('Observed category: '+label)
+          PYTHON
+            echo "BLOCKED: explicit Docker CLI deployment failed; verify production independently."
+            exit 1
+          fi
+          python3 check.py after
+          echo "CLI returned success. No race restart or SQL mutation performed."
