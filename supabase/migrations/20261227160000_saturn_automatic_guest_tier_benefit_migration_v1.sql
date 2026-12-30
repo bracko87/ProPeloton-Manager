@@ -1,5 +1,5 @@
 -- Automatic guest-to-registered tier migration orchestration.
--- Draft implementation only: isolated CI/runtime validation required before deployment.
+-- Review candidate v2: isolated PostgreSQL/runtime validation required before deployment.
 -- Keeps the original Auth UUID, club, riders, assets, race history and finance ledger.
 -- Uses existing competition-safe placement and tier alignment routines.
 
@@ -376,7 +376,7 @@ begin
         -- p_force replaces only unsigned offers. Accepted offers and signed
         -- club_sponsors remain intact; replacement offers use the new tier.
         select to_jsonb(o) into v_sponsor_result
-        from public.sponsor_generate_offers_core_v1(p_club_id,true) o;
+        from public.sponsor_generate_offers(p_club_id,true) o;
         if v_sponsor_result is null then
           raise exception 'Canonical current-season sponsor generator returned no result';
         end if;
@@ -573,8 +573,8 @@ $function$;
 revoke all on function private.saturn_process_converted_team_migration_v1(uuid)
   from public,anon,authenticated;
 
--- Email conversion finalizer: keep same UUID and run placement + benefits
--- in the same transaction as the conversion marker.
+-- Email conversion finalizer: preserve same UUID and persist conversion even
+-- if placement must retry. All downstream writes rollback together on error.
 create or replace function public.saturn_finalize_test_account_email_conversion_v1()
 returns jsonb
 language plpgsql
@@ -590,6 +590,8 @@ begin
   if v_uid is null then
     raise exception 'Authentication required for conversion' using errcode='28000';
   end if;
+
+  perform pg_advisory_xact_lock(hashtextextended('saturn-converted-owner:'||v_uid::text,49));
 
   select t.user_id,t.club_id,t.converted_at,t.started_at,t.expires_at
     into v_trial
@@ -627,7 +629,18 @@ begin
     where user_id=v_uid and converted_at is null;
   end if;
 
-  v_migration := private.saturn_process_converted_team_migration_v1(v_uid);
+  -- Conversion itself must not roll back because downstream placement failed.
+  begin
+    v_migration := private.saturn_process_converted_team_migration_v1(v_uid);
+  exception when others then
+    insert into private.saturn_converted_team_migration_jobs_v1
+      (user_id,club_id,status,last_error,next_attempt_at)
+    values(v_uid,v_trial.club_id,'pending',sqlstate||': '||sqlerrm,now()+interval '30 minutes')
+    on conflict(user_id) do update set status='pending',last_error=excluded.last_error,
+      next_attempt_at=excluded.next_attempt_at,updated_at=now(),completed_at=null
+    where private.saturn_converted_team_migration_jobs_v1.status<>'completed';
+    v_migration:=jsonb_build_object('status','pending','reason','migration_retry_required');
+  end;
 
   return jsonb_build_object(
     'success',true,'user_id',v_uid,'club_id',v_trial.club_id,
@@ -656,6 +669,8 @@ begin
   if v_uid is null then
     raise exception 'Authentication required for conversion' using errcode='28000';
   end if;
+
+  perform pg_advisory_xact_lock(hashtextextended('saturn-converted-owner:'||v_uid::text,49));
 
   select t.user_id,t.club_id,t.converted_at
   into v_trial
@@ -695,7 +710,18 @@ begin
     where user_id=v_uid and converted_at is null;
   end if;
 
-  v_migration := private.saturn_process_converted_team_migration_v1(v_uid);
+  -- Conversion itself must not roll back because downstream placement failed.
+  begin
+    v_migration := private.saturn_process_converted_team_migration_v1(v_uid);
+  exception when others then
+    insert into private.saturn_converted_team_migration_jobs_v1
+      (user_id,club_id,status,last_error,next_attempt_at)
+    values(v_uid,v_trial.club_id,'pending',sqlstate||': '||sqlerrm,now()+interval '30 minutes')
+    on conflict(user_id) do update set status='pending',last_error=excluded.last_error,
+      next_attempt_at=excluded.next_attempt_at,updated_at=now(),completed_at=null
+    where private.saturn_converted_team_migration_jobs_v1.status<>'completed';
+    v_migration:=jsonb_build_object('status','pending','reason','migration_retry_required');
+  end;
 
   return jsonb_build_object(
     'success',true,'user_id',v_uid,'club_id',v_trial.club_id,
@@ -736,8 +762,12 @@ begin
     where j.status='pending' and j.next_attempt_at<=now()
     order by j.next_attempt_at,j.created_at
     limit p_limit
-    for update skip locked
   loop
+    if not pg_try_advisory_xact_lock(hashtextextended('saturn-converted-owner:'||v_job.user_id::text,49)) then continue; end if;
+    perform 1 from private.saturn_converted_team_migration_jobs_v1 j
+      where j.user_id=v_job.user_id and j.status='pending' and j.next_attempt_at<=now()
+      for update skip locked;
+    if not found then continue; end if;
     v_old_sub := coalesce(current_setting('request.jwt.claim.sub',true),'');
     v_old_role := coalesce(current_setting('request.jwt.claim.role',true),'');
     begin
@@ -798,14 +828,13 @@ declare
   v_uid uuid := auth.uid();
   v_trial record;
   v_club record;
-  v_destination record;
-  v_original_priority integer;
+  v_candidate record;
+  v_destination_id uuid;
+  v_target_tier public.club_tier;
+  v_target_world smallint;
+  v_expected_target_count integer;
   v_dest_division text;
-  v_occupied integer;
-  v_global_top3_occupied integer;
-  v_live_max_teams integer;
   v_race_pending boolean := false;
-  v_reserve uuid;
   v_source_count integer;
   v_target_count integer;
 begin
@@ -871,7 +900,7 @@ begin
       'club_id',v_club.id);
   end if;
 
-  -- A team with ANY unresolved application/entry/participation in EITHER
+  -- A USER team with ANY unresolved application/entry/participation in EITHER
   -- race system cannot change tier mid-competition. Historic records remain
   -- intact; finished/cancelled races alone do not block the move.
   select (
@@ -913,68 +942,158 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('saturn-conversion-ai-swap-v2',53));
   perform pg_advisory_xact_lock(hashtextextended('saturn-test-division:'||v_club.world_tier::text||':'||v_club.amateur_division,23));
 
-  -- First ensure the departing club's slot can be restored by a safe regional reserve.
-  select a.id into v_reserve from public.clubs a
-    where a.is_ai and a.owner_user_id is null and a.is_active and a.deleted_at is null and a.club_type='main'
-      and a.club_tier='continental' and a.tier3_division='ai_pool'
-      and public.safe_get_amateur_division_for_country(a.country_code)=v_club.amateur_division
-      and not public.is_national_team_club_v1(a.id)
-      and not exists(select 1 from public.race_team_entries e where e.club_id=a.id or e.participating_club_id=a.id)
-      and not exists(select 1 from public.race_team_applications app where app.team_id=a.id)
-      and not exists(select 1 from public.race_participant_teams p where p.team_id=a.id)
-      and not exists(select 1 from public.race_participant_teams_v1 p where p.club_id=a.id or p.owner_club_id=a.id or p.participating_club_id=a.id)
-      and not exists(select 1 from public.race_preparations p where p.club_id=a.id or p.participating_club_id=a.id)
-      and (select count(*) from public.club_riders cr join public.riders r on r.id=cr.rider_id where cr.club_id=a.id and r.availability_status is distinct from 'retired')>=8
-    order by a.id limit 1 for update of a;
-  if v_reserve is null then return jsonb_build_object('placed',false,'status','no_safe_regional_ai_reserve','club_id',v_club.id); end if;
+  -- Tier 4 is unlimited: never require another AI to refill Amateur.
+  -- Count by sporting league, not stale numeric world_tier assignments.
+  -- Lock each destination before determining whether it has a free place.
+  for v_candidate in
+    select * from (values
+      ('worldteam'::public.club_tier,1::smallint,'-'::text),
+      ('proteam'::public.club_tier,2::smallint,public.get_expected_tier2_division_for_country(v_club.country_code)::text),
+      ('continental'::public.club_tier,3::smallint,public.get_expected_tier3_division_for_country(v_club.country_code)::text)
+    ) as d(tier,world_tier,division)
+    order by world_tier
+  loop
+    if v_candidate.division is null or v_candidate.division='ai_pool' then continue; end if;
+    perform pg_advisory_xact_lock(hashtextextended('saturn-top3-global:'||v_candidate.tier::text||':'||v_candidate.division,52));
+    select count(*) into v_target_count from public.clubs c
+    where c.club_type='main' and c.is_active and c.deleted_at is null
+      and c.club_tier=v_candidate.tier
+      and (case c.club_tier when 'worldteam' then '-' when 'proteam' then c.tier2_division else c.tier3_division end)=v_candidate.division;
+    -- The documented regular league cap is 25. An already-overfull league
+    -- must be reconciled separately, not silently enlarged.
+    if v_target_count>25 then continue; end if;
+    v_destination_id:=null;
+    if v_target_count=25 then
+      select a.id into v_destination_id from public.clubs a
+      where a.is_ai and a.owner_user_id is null and a.is_active and a.deleted_at is null
+        and a.club_type='main' and a.club_tier=v_candidate.tier
+        and (case a.club_tier when 'worldteam' then '-' when 'proteam' then a.tier2_division else a.tier3_division end)=v_candidate.division
+        and not public.is_national_team_club_v1(a.id)
+      order by coalesce(a.season_points,0),a.name,a.id
+      limit 1 for update of a;
+      if v_destination_id is null then continue; end if;
+    end if;
+    v_target_tier:=v_candidate.tier;
+    v_target_world:=v_candidate.world_tier;
+    v_dest_division:=v_candidate.division;
+    v_expected_target_count:=v_target_count+case when v_destination_id is null then 1 else 0 end;
+    exit;
+  end loop;
+  if v_target_tier is null then
+    return jsonb_build_object('placed',false,'status','no_higher_tier_capacity','club_id',v_club.id);
+  end if;
 
-  -- Same sporting category priority as normal registration, then highest world tier.
-  -- Skip AI with any race records; retain all historic data and identities.
-  select a.id,a.club_tier,a.world_tier,a.tier2_division,a.tier3_division,a.amateur_division
-    into v_destination from public.clubs a
-    where a.is_ai and a.owner_user_id is null and a.is_active and a.deleted_at is null and a.club_type='main'
-      and a.club_tier in ('worldteam','proteam','continental')
-      and not (a.club_tier='continental' and a.tier3_division='ai_pool')
-      and (a.club_tier='worldteam'
-        or (a.club_tier='proteam' and a.tier2_division=public.get_expected_tier2_division_for_country(v_club.country_code))
-        or (a.club_tier='continental' and a.tier3_division=public.get_expected_tier3_division_for_country(v_club.country_code)))
-      and not public.is_national_team_club_v1(a.id)
-      and not exists(select 1 from public.race_team_entries e where e.club_id=a.id or e.participating_club_id=a.id)
-      and not exists(select 1 from public.race_team_applications app where app.team_id=a.id)
-      and not exists(select 1 from public.race_participant_teams p where p.team_id=a.id)
-      and not exists(select 1 from public.race_participant_teams_v1 p where p.club_id=a.id or p.owner_club_id=a.id or p.participating_club_id=a.id)
-      and not exists(select 1 from public.race_preparations p where p.club_id=a.id or p.participating_club_id=a.id)
-    order by case a.club_tier when 'worldteam' then 1 when 'proteam' then 2 else 3 end,
-       a.world_tier,coalesce(a.season_points,0),a.name,a.id
-    limit 1 for update of a skip locked;
-  if not found then return jsonb_build_object('placed',false,'status','no_safe_higher_ai_slot','club_id',v_club.id); end if;
-  v_dest_division:=case v_destination.club_tier when 'worldteam' then '-' when 'proteam' then v_destination.tier2_division else v_destination.tier3_division end;
-  perform pg_advisory_xact_lock(hashtextextended('saturn-top3-global:'||v_destination.club_tier::text||':'||v_dest_division,52));
-  select count(*) into v_source_count from public.clubs where club_type='main' and is_active and deleted_at is null
-    and club_tier=v_club.club_tier and world_tier=v_club.world_tier and amateur_division=v_club.amateur_division;
-  select count(*) into v_target_count from public.clubs where club_type='main' and is_active and deleted_at is null
-    and club_tier=v_destination.club_tier and world_tier=v_destination.world_tier
-    and (case club_tier when 'worldteam' then '-' when 'proteam' then tier2_division else tier3_division end)=v_dest_division;
+  select count(*) into v_source_count from public.clubs c where c.club_type='main' and c.is_active and c.deleted_at is null
+    and c.club_tier=v_club.club_tier and c.world_tier=v_club.world_tier and c.amateur_division=v_club.amateur_division;
 
-  update public.clubs set club_tier='continental',world_tier=3,tier2_division=null,tier3_division='ai_pool',amateur_division=null,updated_at=now()
-    where id=v_destination.id and is_ai and owner_user_id is null and deleted_at is null;
-  if not found then raise exception 'AI replacement no longer available'; end if;
+  -- Move only the AI club classification. Do not delete/modify any races,
+  -- entries, preparations, riders, points or historical results.
+  if v_destination_id is not null then
+    update public.clubs set club_tier='continental',world_tier=3,tier2_division=null,tier3_division='ai_pool',amateur_division=null,updated_at=now()
+      where id=v_destination_id and is_ai and owner_user_id is null and deleted_at is null;
+    if not found then raise exception 'AI replacement no longer available'; end if;
+  end if;
   insert into private.saturn_converted_team_update_tickets_v1(transaction_id,user_id,club_id,from_club_tier,from_world_tier,to_club_tier,to_world_tier,to_region)
-    values(txid_current(),v_uid,v_club.id,v_club.club_tier,v_club.world_tier,v_destination.club_tier,v_destination.world_tier,v_dest_division);
-  update public.clubs set club_tier=v_destination.club_tier,world_tier=v_destination.world_tier,tier2_division=v_destination.tier2_division,
-    tier3_division=v_destination.tier3_division,amateur_division=null,updated_at=now()
+    values(txid_current(),v_uid,v_club.id,v_club.club_tier,v_club.world_tier,v_target_tier,v_target_world,v_dest_division);
+  update public.clubs set club_tier=v_target_tier,world_tier=v_target_world,
+    tier2_division=case when v_target_tier='proteam' then v_dest_division else null end,
+    tier3_division=case when v_target_tier='continental' then v_dest_division else null end,
+    amateur_division=null,updated_at=now()
     where id=v_club.id and owner_user_id=v_uid and is_ai is false and deleted_at is null;
   if not found then raise exception 'Converted team changed during placement';end if;
   delete from private.saturn_converted_team_update_tickets_v1 where transaction_id=txid_current() and user_id=v_uid and club_id=v_club.id;
-  update public.clubs set club_tier=v_club.club_tier,world_tier=v_club.world_tier,tier2_division=null,tier3_division=null,amateur_division=v_club.amateur_division,updated_at=now()
-    where id=v_reserve and is_ai and owner_user_id is null and tier3_division='ai_pool';
-  if not found then raise exception 'Regional reserve no longer available'; end if;
-  if (select count(*) from public.clubs where club_type='main' and is_active and deleted_at is null and club_tier=v_club.club_tier and world_tier=v_club.world_tier and amateur_division=v_club.amateur_division)<>v_source_count
-    or (select count(*) from public.clubs where club_type='main' and is_active and deleted_at is null and club_tier=v_destination.club_tier and world_tier=v_destination.world_tier and (case club_tier when 'worldteam' then '-' when 'proteam' then tier2_division else tier3_division end)=v_dest_division)<>v_target_count
-    then raise exception 'Conversion placement changed league capacity'; end if;
+  if (select count(*) from public.clubs c where c.club_type='main' and c.is_active and c.deleted_at is null and c.club_tier=v_club.club_tier and c.world_tier=v_club.world_tier and c.amateur_division=v_club.amateur_division)<>v_source_count-1
+    or (select count(*) from public.clubs c where c.club_type='main' and c.is_active and c.deleted_at is null and c.club_tier=v_target_tier and (case c.club_tier when 'worldteam' then '-' when 'proteam' then c.tier2_division else c.tier3_division end)=v_dest_division)<>v_expected_target_count
+    then raise exception 'Conversion placement changed league capacity unexpectedly'; end if;
 
   insert into private.saturn_converted_team_placements_v1(user_id,club_id,from_club_tier,from_world_tier,to_club_tier,to_world_tier,to_region)
-    values(v_uid,v_club.id,v_club.club_tier,v_club.world_tier,v_destination.club_tier,v_destination.world_tier,v_dest_division);
-  return jsonb_build_object('placed',true,'status','moved_to_ai_slot','club_id',v_club.id,'club_tier',v_destination.club_tier,'world_tier',v_destination.world_tier,'region',v_dest_division,'displaced_ai_id',v_destination.id,'restored_ai_id',v_reserve);
+    values(v_uid,v_club.id,v_club.club_tier,v_club.world_tier,v_target_tier,v_target_world,v_dest_division);
+  return jsonb_build_object('placed',true,'status',case when v_destination_id is null then 'moved_to_approved_vacancy' else 'moved_to_ai_slot' end,'club_id',v_club.id,'club_tier',v_target_tier,'world_tier',v_target_world,'region',v_dest_division,'displaced_ai_id',v_destination_id);
 end;
 $function$;
+
+
+-- Reserve teams finish existing races, but are never selected for new applications.
+CREATE OR REPLACE FUNCTION public.select_ai_teams_for_race_autofill_v1(p_race_id uuid, p_host_country_code text, p_slots integer)
+ RETURNS TABLE(club_id uuid, club_name text, country_code text, club_tier text, world_rank integer, rider_count integer, group_code text, macro_region text, autofill_priority integer)
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  with rules as (
+    select *
+    from public.race_entry_rules
+    where race_id = p_race_id
+  ),
+  host_market as (
+    select
+      upper(p_host_country_code) as country_code,
+      cmgm.group_code,
+      cmg.macro_region
+    from public.country_market_group_members cmgm
+    join public.country_market_groups cmg
+      on cmg.code = cmgm.group_code
+    where cmgm.country_code = upper(p_host_country_code)
+  ),
+  existing_teams as (
+    select team_id
+    from public.race_participant_teams
+    where race_id = p_race_id
+
+    union
+
+    select team_id
+    from public.race_team_applications
+    where race_id = p_race_id
+      and application_status not in ('withdrawn', 'rejected')
+  ),
+  candidates as (
+    select
+      pool.id as club_id,
+      pool.name as club_name,
+      pool.country_code,
+      pool.club_tier::text as club_tier,
+      cpv.world_rank,
+      cpv.rider_count,
+      cmgm.group_code,
+      cmg.macro_region,
+      case
+        when pool.country_code = hm.country_code then 1
+        when cmgm.group_code = hm.group_code then 2
+        when cmg.macro_region = hm.macro_region then 3
+        else 4
+      end as autofill_priority
+    from public.ai_competition_filler_club_pool_v1 pool
+    join public.club_profile_popup_view cpv
+      on cpv.club_id = pool.id
+    cross join rules r
+    cross join host_market hm
+    left join public.country_market_group_members cmgm
+      on cmgm.country_code = pool.country_code
+    left join public.country_market_groups cmg
+      on cmg.code = cmgm.group_code
+    left join existing_teams et
+      on et.team_id = pool.id
+    where et.team_id is null
+      and pool.tier3_division is distinct from 'ai_pool'
+      and coalesce(cpv.rider_count, 0) >= r.min_riders_per_team
+  )
+  select
+    club_id,
+    club_name,
+    country_code,
+    club_tier,
+    world_rank,
+    rider_count,
+    group_code,
+    macro_region,
+    autofill_priority
+  from candidates
+  order by
+    autofill_priority,
+    world_rank nulls last,
+    rider_count desc,
+    club_name
+  limit greatest(0, coalesce(p_slots, 0));
+$function$
+;
