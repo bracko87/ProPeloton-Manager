@@ -62,12 +62,12 @@ CREATE OR REPLACE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EA
 CREATE OR REPLACE TRIGGER on_auth_user_email_updated AFTER UPDATE OF email ON auth.users FOR EACH ROW EXECUTE FUNCTION public.sync_profile_email_from_auth();
 CREATE OR REPLACE TRIGGER ppm_block_new_auth_accounts_until_launch_v1 BEFORE INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.ppm_block_new_auth_accounts_until_launch_v1();
 CREATE OR REPLACE TRIGGER ppm_prevent_unverified_guest_signup_v1 BEFORE INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.ppm_prevent_unverified_guest_signup_v1();
--- Synthetic names and identities, not existing game teams. Keep a Tier 4
--- club in another region so the bottom active tier remains available.
+-- Synthetic names and identities, not existing game teams. Both use the
+-- DE name catalog; the test promotes the second club to World first.
 INSERT INTO public.clubs(id,name,country_code,primary_color,secondary_color,world_tier,club_tier,amateur_division,is_ai,is_active,club_type,logo_path)
 VALUES
 ('20000000-0000-4000-8000-000000000001','Rhein Valley Cycling','DE','#112233','#ffffff',4,'amateur',public.safe_get_amateur_division_for_country('DE'),true,true,'main','synthetic/rhein.png'),
-('20000000-0000-4000-8000-000000000003','Atlantic Coast Cycling','US','#334455','#ffffff',4,'amateur',public.safe_get_amateur_division_for_country('US'),true,true,'main','synthetic/atlantic.png')
+('20000000-0000-4000-8000-000000000003','Elbe Coast Cycling','DE','#334455','#ffffff',4,'amateur',public.safe_get_amateur_division_for_country('DE'),true,true,'main','synthetic/atlantic.png')
 ON CONFLICT(id) DO NOTHING;
 COMMIT;
 '@ 'Restore six application Auth hooks and seed synthetic clubs'
