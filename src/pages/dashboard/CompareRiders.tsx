@@ -14,7 +14,23 @@ const groups = [
   ['compare.mental','race_iq','teamwork'],
 ]
 const labels: Record<string,string> = {overall:'common.overall',potential:'common.potential',time_trial:'skills.timeTrial',race_iq:'skills.raceIq'}
-export default function CompareRidersPage(): JSX.Element {
+export type ComparisonDataSource = {
+  options: () => Promise<Option[]>
+  profile: (id: string) => Promise<Profile>
+}
+const liveSource: ComparisonDataSource = {
+  async options() {
+    const {data,error}=await supabase.rpc('get_rider_comparison_options_v1')
+    if(error) throw error
+    return (data ?? []) as Option[]
+  },
+  async profile(id) {
+    const {data,error}=await supabase.rpc('get_rider_comparison_profile_v1',{p_rider_id:id})
+    if(error) throw error
+    return data as Profile
+  }
+}
+export default function CompareRidersPage({source=liveSource}: {source?: ComparisonDataSource} = {}): JSX.Element {
   const { t } = useTranslation('riderProfile')
   const location = useLocation()
   const [options,setOptions] = useState<Option[]>([])
@@ -30,10 +46,8 @@ export default function CompareRidersPage(): JSX.Element {
     setLoading(true); setError(''); setIds([]); setProfiles([])
     void (async () => {
       try {
-        const {data,error} = await supabase.rpc('get_rider_comparison_options_v1')
-        if(error) throw error
+        const rows=await source.options()
         if(!active) return
-        const rows=(data ?? []) as Option[]
         const params=new URLSearchParams(location.search)
         const requested=[...new Set([params.get('left'),params.get('right'),...params.getAll('rider')].filter((id): id is string=>!!id))].slice(0,4)
         setOptions(rows)
@@ -42,17 +56,13 @@ export default function CompareRidersPage(): JSX.Element {
       finally { if(active) setLoading(false) }
     })()
     return ()=>{active=false}
-  },[location.search,t])
+  },[location.search,t,source])
   useEffect(()=>{
     let active=true
     setProfiles([]); setDetailLoading(ids.length>0)
-    void Promise.all(ids.map(async id=>{
-      const {data,error}=await supabase.rpc('get_rider_comparison_profile_v1',{p_rider_id:id})
-      if(error) throw error
-      return data as Profile
-    })).then(rows=>{if(active)setProfiles(rows)}).catch(()=>{if(active)setError(t('compare.loadRightFailed'))}).finally(()=>{if(active)setDetailLoading(false)})
+    void Promise.all(ids.map(id=>source.profile(id))).then(rows=>{if(active)setProfiles(rows)}).catch(()=>{if(active)setError(t('compare.loadRightFailed'))}).finally(()=>{if(active)setDetailLoading(false)})
     return ()=>{active=false}
-  },[ids,t])
+  },[ids,t,source])
   const sourceLabel=(o:Option)=>o.is_own?t('compare.ownTeam',{defaultValue:'My team'}):o.is_scouted?t('compare.scouted',{defaultValue:'Scouted'}):t('compare.shortlisted',{defaultValue:'Shortlisted'})
   const visible=options.filter(o=>(filter==='all'||(filter==='own'&&o.is_own)||(filter==='scouted'&&o.is_scouted)||(filter==='shortlist'&&o.is_shortlisted))&&o.display_name.toLowerCase().includes(search.toLowerCase()))
   const metric=(p:Profile,key:string)=>key==='overall'||key==='potential'?p.metrics?.[key]:p.metrics?.attributes?.[key]
