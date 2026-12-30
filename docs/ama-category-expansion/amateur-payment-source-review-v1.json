@@ -1,0 +1,22 @@
+{
+  "status": "SOURCE_REVIEW_ONLY",
+  "functions": [
+    "generate_race_prize_awards_v1",
+    "race_engine_pay_prize_awards_v1",
+    "finance_award_race_prize",
+    "race_engine_get_stage_prize_regeneration_guard_v2"
+  ],
+  "findings": {
+    "rounding": "Independent round per award; matches offline audit",
+    "unclaimed": "Classification rows required for final jersey awards",
+    "idempotency": "Finance event reference uses award ID and unique violation handler; constraint and ordered adapter still to verify",
+    "paidAwardMutation": "Generator conflict updates lack paid-status predicate",
+    "finishEligibility": "Stage prize queries lack explicit finished-status predicate"
+  },
+  "next": [
+    "Verify actual unique constraints and ordered adapter",
+    "Test deterministic budget allocation offline",
+    "Test nonfinish eligibility and paid-row immutability in isolated environment"
+  ],
+  "production_status": "NOT_APPROVED"
+}
