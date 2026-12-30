@@ -2,7 +2,6 @@ import { useEffect, useState, useRef, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../context/AuthProvider'
 import { supabase } from '../lib/supabase'
-import { useAppAdmin } from '../hooks/useAppAdmin'
 import '../styles/ppm-forum.css'
 
 type Category = {id:string;title:string;description:string;admin_only:boolean}
@@ -45,7 +44,8 @@ const size=20
 function ForumLayout({children}:{children:ReactNode}){return <div className="w-full">{children}</div>}
 export default function ForumPage(){
  const {user}=useAuth()
- const {isAdmin}=useAppAdmin()
+ const [isAdmin,setIsAdmin]=useState(false)
+ useEffect(()=>{let alive=true;setIsAdmin(false);if(user?.id && !user.is_anonymous)void supabase.rpc('ppm_forum_is_admin_v1').then(({data,error})=>{if(alive&&!error)setIsAdmin(data===true)});return()=>{alive=false}},[user?.id,user?.is_anonymous])
  const canPost=Boolean(user && !user.is_anonymous)
  const [notifications,setNotifications]=useState(true)
  const [preferenceReady,setPreferenceReady]=useState(false)
@@ -108,6 +108,7 @@ export default function ForumPage(){
  useEffect(()=>{setPage(0);setCreating(false);setBody('');setTitle('')},[category,threadId])
  useEffect(()=>{
  let alive=true
+ if(!user?.id || user.is_anonymous){setLoading(false);return}
  setLoading(true);setError('');setThread(null)
  async function load(){
  try{
@@ -157,7 +158,7 @@ export default function ForumPage(){
  finally{if(alive)setLoading(false)}
  }
  void load();return()=>{alive=false}
- },[category,threadId,page,search,revision,isAdmin,showReports])
+ },[category,threadId,page,search,revision,isAdmin,showReports,user?.id,user?.is_anonymous])
  async function write(action:string,replyId:string|null=null,content:string|null=null){
  if(!canPost || busy)return
  setBusy(true);setError('')
@@ -189,6 +190,7 @@ export default function ForumPage(){
  {canPost && (isAdmin || (replyId && p.author_id===user?.id)) && <button disabled={busy} onClick={()=>setDialog({kind:'delete',value:'',replyId})}>Remove</button>}
  </div>
  }
+ if(!user || user.is_anonymous)return <ForumLayout><p>Forum access is available only to registered managers. <Link to="/register">Register</Link></p></ForumLayout>
  return <ForumLayout>
  <div className="ppm-forum">
  <section className="ppm-forum-panel">
