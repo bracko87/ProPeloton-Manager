@@ -463,6 +463,17 @@
     "km_marker": "Километр",
     "time_loss_seconds": "Потеря времени (с)",
     "caused_dnf": "Вызвал сход",
-    "readStageReport": "Читать отчёт об этапе"
+    "readStageReport": "Читать отчёт об этапе",
+    "rider_not_eligible_to_start": "Гонщик не допущен к старту",
+    "mixed_attack_outcomes": "Неоднозначные результаты атак",
+    "successful_attack_recorded": "Зафиксирована успешная атака",
+    "recorded_attempts_failed": "Зафиксированные попытки не удались",
+    "no_success_recorded_attempt_unknown": "Успех не зафиксирован; попытка не подтверждена",
+    "insufficient_outcome_evidence": "Недостаточно данных об исходе",
+    "review_resource_shortages": "Проверить нехватку ресурсов",
+    "review_nutrition_penalty": "Проверить штрафы за питание",
+    "review_recovery_before_next_race": "Проверить восстановление перед следующей гонкой",
+    "review_failed_attack_timing": "Пересмотреть момент неудачных атак",
+    "review_effort_if_conserving_energy": "Пересмотреть усилия при экономии энергии"
   }
 }
