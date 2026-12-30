@@ -1,0 +1,149 @@
+name: Priority Zero critical lane native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-critical-lane-native-review.yml']
+permissions:
+  contents: read
+jobs:
+  native-critical-lane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disposable PostgreSQL critical admission and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          test -n "$PG_BIN"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          export -f q
+          cat > "$BASE/fixture.sql" <<'FIXTURE_SQL'
+          CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+          -- Private candidate: exclusive SQL admission and durable cross-transaction race observation.
+          -- This is NOT a replacement for existing race lease tokens or a universal scheduler.
+          CREATE SCHEMA ppm_critical_workload_private;
+          REVOKE ALL ON SCHEMA ppm_critical_workload_private FROM PUBLIC,anon,authenticated,service_role;
+          CREATE TABLE ppm_critical_workload_private.state(
+           singleton boolean PRIMARY KEY CHECK(singleton),
+           server_started_at timestamptz NOT NULL DEFAULT pg_postmaster_start_time(),
+           race_seen boolean NOT NULL DEFAULT false,
+           race_stage_id uuid, race_run_id uuid,
+           CHECK((race_stage_id IS NULL)=(race_run_id IS NULL)),
+           next_at timestamptz NOT NULL DEFAULT '-infinity',
+           pending_seconds int NOT NULL DEFAULT 0 CHECK(pending_seconds IN(0,60,120)),
+           release_xid xid8,
+           CHECK((pending_seconds=0)=(release_xid IS NULL))
+          );
+          INSERT INTO ppm_critical_workload_private.state(singleton) VALUES(true);
+          ALTER TABLE ppm_critical_workload_private.state ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON ALL TABLES IN SCHEMA ppm_critical_workload_private FROM PUBLIC,anon,authenticated,service_role;
+          
+          CREATE FUNCTION ppm_critical_workload_private.enter_lane(p_kind text) RETURNS boolean
+          LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+          DECLARE g ppm_critical_workload_private.state%ROWTYPE; active boolean; now_at timestamptz;
+          BEGIN
+           IF p_kind IS NULL OR p_kind NOT IN ('race_new','race_resume','v29','optional') THEN RAISE EXCEPTION 'Invalid workload'; END IF;
+           IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_critical_workload_lane_v2',0)) THEN RETURN false; END IF;
+           SELECT * INTO STRICT g FROM ppm_critical_workload_private.state WHERE singleton FOR UPDATE NOWAIT;
+           now_at:=clock_timestamp();
+           IF g.server_started_at IS DISTINCT FROM pg_postmaster_start_time() THEN
+            UPDATE ppm_critical_workload_private.state SET server_started_at=pg_postmaster_start_time(),
+             next_at=greatest(next_at,now_at+interval '120 seconds'),pending_seconds=0,release_xid=NULL WHERE singleton;
+            RETURN false;
+           END IF;
+           IF g.pending_seconds>0 THEN
+            -- Start cooldown only in a distinct committed transaction.
+            IF g.release_xid IS NOT DISTINCT FROM pg_current_xact_id_if_assigned() THEN RETURN false; END IF;
+            UPDATE ppm_critical_workload_private.state SET next_at=greatest(next_at,now_at+make_interval(secs=>g.pending_seconds)),
+             pending_seconds=0,release_xid=NULL WHERE singleton;
+            RETURN false;
+           END IF;
+           IF now_at<g.next_at THEN RETURN false; END IF;
+           active:=ppm_critical_workload_private.race_active();
+           IF active THEN
+            IF NOT g.race_seen THEN UPDATE ppm_critical_workload_private.state SET race_seen=true WHERE singleton; END IF;
+            -- Recovery can continue the existing workload; no new race or V29.
+            RETURN p_kind='race_resume';
+           END IF;
+           IF g.race_seen THEN
+            -- Observe completion conservatively; when outcome is unknown use failure buffer.
+            UPDATE ppm_critical_workload_private.state SET race_seen=false,race_stage_id=NULL,race_run_id=NULL,
+             next_at=now_at+make_interval(secs=>CASE WHEN ppm_critical_workload_private.race_success(g.race_stage_id,g.race_run_id) THEN 60 ELSE 120 END) WHERE singleton;
+            RETURN false;
+           END IF;
+           IF p_kind='optional' AND NOT ppm_critical_workload_private.calendar_allowed() THEN RETURN false; END IF;
+           IF p_kind='v29' AND ppm_critical_workload_private.defer_redundant_daily() THEN RETURN false; END IF;
+           RETURN true;
+          EXCEPTION WHEN lock_not_available THEN RETURN false;
+          END $$;
+          
+          CREATE FUNCTION ppm_critical_workload_private.mark_race(p_stage uuid,p_run uuid) RETURNS void
+          LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+          BEGIN
+           IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_critical_workload_lane_v2',0)) THEN RAISE EXCEPTION 'Race admission missing'; END IF;
+           UPDATE ppm_critical_workload_private.state SET race_seen=true,race_stage_id=p_stage,race_run_id=p_run WHERE singleton;
+          END $$;
+          CREATE FUNCTION ppm_critical_workload_private.mark_sql(p_seconds int) RETURNS void
+          LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+          BEGIN
+           IF p_seconds IS NULL OR p_seconds NOT IN(60,120) THEN RAISE EXCEPTION 'Invalid buffer'; END IF;
+           IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_critical_workload_lane_v2',0)) THEN RAISE EXCEPTION 'SQL admission missing'; END IF;
+           UPDATE ppm_critical_workload_private.state SET pending_seconds=p_seconds,release_xid=pg_current_xact_id() WHERE singleton;
+          END $$;
+          REVOKE ALL ON ALL FUNCTIONS IN SCHEMA ppm_critical_workload_private FROM PUBLIC,anon,authenticated,service_role;
+          CREATE TABLE public.fixture_work(id uuid PRIMARY KEY,run_id uuid,active boolean,success boolean);
+          CREATE TABLE public.fixture_clock(tick int); INSERT INTO public.fixture_clock VALUES(0);
+          CREATE FUNCTION ppm_critical_workload_private.race_active() RETURNS boolean LANGUAGE sql AS 'SELECT EXISTS(SELECT FROM public.fixture_work WHERE active)';
+          CREATE FUNCTION ppm_critical_workload_private.race_success(uuid,uuid) RETURNS boolean LANGUAGE sql AS 'SELECT EXISTS(SELECT FROM public.fixture_work WHERE id=$1 AND run_id=$2 AND success)';
+          CREATE FUNCTION ppm_critical_workload_private.calendar_allowed() RETURNS boolean LANGUAGE sql AS 'SELECT true';
+          CREATE FUNCTION ppm_critical_workload_private.defer_redundant_daily() RETURNS boolean LANGUAGE sql AS 'SELECT false';
+          FIXTURE_SQL
+          psql -X -v ON_ERROR_STOP=1 -f "$BASE/fixture.sql" >/dev/null
+          G=ppm_critical_workload_private
+          SID=10000000-0000-4000-8000-000000000001
+          RID=10000000-0000-4000-8000-000000000002
+          PGAPPNAME=v29_worker psql -X -v ON_ERROR_STOP=1 -Atqc "BEGIN; SELECT $G.enter_lane('v29'); SELECT $G.mark_sql(60); SELECT pg_sleep(8); COMMIT;" >"$BASE/held" &
+          worker=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='v29_worker' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='v29_worker' and wait_event='PgSleep'")" = 1
+          export G
+          seq 1 40 | xargs -P 40 -I{} bash -c "q \"select $G.enter_lane('race_new')\"" >"$BASE/claims"
+          test "$(grep -c '^f$' "$BASE/claims")" = 40
+          q "update public.fixture_clock set tick=tick+1 from generate_series(1,100)" >/dev/null
+          for i in {1..100}; do q "update public.fixture_clock set tick=tick+1" >/dev/null; done
+          test "$(q 'select tick from public.fixture_clock')" = 101
+          wait "$worker"
+          test "$(q "select $G.enter_lane('race_new')")" = f
+          test "$(q "select $G.enter_lane('v29')")" = f
+          sleep 61
+          test "$(q "select $G.enter_lane('race_new')")" = t
+          q "begin; select $G.enter_lane('race_new'); insert into public.fixture_work values('$SID','$RID',true,false);select $G.mark_race('$SID','$RID');commit;"
+          test "$(q "select $G.enter_lane('race_resume')")" = t
+          test "$(q "select $G.enter_lane('v29')")" = f
+          test "$(q "select $G.enter_lane('optional')")" = f
+          test "$(q "select $G.enter_lane('race_new')")" = f
+          q "update public.fixture_work set active=false,success=true"
+          test "$(q "select $G.enter_lane('race_new')")" = f
+          test "$(q "select next_at>clock_timestamp()+interval '58 seconds' from $G.state")" = t
+          echo 'PASS native 40 contenders, 100 clock updates, actual 60-second SQL cooldown, persistent race excludes other workloads across transactions, race success buffer'
+          # Test restart with a real uncommitted SQL mutation.
+          q "update $G.state set next_at='-infinity'"
+          PGAPPNAME=interrupted_worker psql -X -v ON_ERROR_STOP=1 -Atqc "begin;select $G.enter_lane('v29'); update public.fixture_clock set tick=999; select pg_sleep(30);commit;" >"$BASE/crash" 2>&1 &
+          worker=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='interrupted_worker' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='interrupted_worker' and wait_event='PgSleep'")" = 1
+          pg_ctl -D "$BASE/db" -m immediate stop >/dev/null
+          wait "$worker" || true
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          test "$(q 'select tick from public.fixture_clock')" = 101
+          test "$(q "select $G.enter_lane('race_resume')")" = f
+          test "$(q "select next_at>clock_timestamp()+interval '118 seconds' from $G.state")" = t
+          test "$(q "select count(*) from public.fixture_work where success")" = 1
+          echo 'PASS native real PostgreSQL restart, interrupted mutation rolled back, completed race preserved and 120-second restart buffer'
