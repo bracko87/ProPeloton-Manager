@@ -495,6 +495,17 @@
     "breakawayAtEnd": "Bijeg na kraju faze",
     "successfulAttack": "Uspješan napad",
     "performanceModifier": "Modifikator učinka",
-    "roleAdjustedEffortMultiplier": "Faktor napora prema ulozi"
+    "roleAdjustedEffortMultiplier": "Faktor napora prema ulozi",
+    "assetSupportPoints": "Bodovi podrške infrastrukture",
+    "staffSupportPoints": "Bodovi podrške osoblja",
+    "supplySupportPoints": "Bodovi podrške zaliha",
+    "shortagePenaltyPoints": "Kazneni bodovi zbog nestašice",
+    "supplyEnergySavingPct": "Ušteda energije zbog zaliha (%)",
+    "supplyEnergyPenaltyPct": "Energetska kazna zbog zaliha (%)",
+    "supplyFatiguePenaltyPct": "Kazna umora zbog zaliha (%)",
+    "supplyFatigueReductionPct": "Smanjenje umora zbog zaliha (%)",
+    "supplyRecoveryBonusPoints": "Bonus oporavka zbog zaliha (bodovi)",
+    "equipmentPerformanceBonusPoints": "Bonus učinka opreme (bodovi)",
+    "equipmentSuitabilityBonusPoints": "Bonus prikladnosti opreme (bodovi)"
   }
 }
