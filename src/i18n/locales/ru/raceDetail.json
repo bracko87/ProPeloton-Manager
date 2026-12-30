@@ -495,6 +495,17 @@
     "breakawayAtEnd": "Отрыв в конце фазы",
     "successfulAttack": "Успешная атака",
     "performanceModifier": "Модификатор эффективности",
-    "roleAdjustedEffortMultiplier": "Множитель усилий с учётом роли"
+    "roleAdjustedEffortMultiplier": "Множитель усилий с учётом роли",
+    "assetSupportPoints": "Очки поддержки инфраструктуры",
+    "staffSupportPoints": "Очки поддержки персонала",
+    "supplySupportPoints": "Очки поддержки снабжения",
+    "shortagePenaltyPoints": "Штрафные очки за нехватку",
+    "supplyEnergySavingPct": "Экономия энергии за счёт снабжения (%)",
+    "supplyEnergyPenaltyPct": "Энергетический штраф за снабжение (%)",
+    "supplyFatiguePenaltyPct": "Штраф усталости за снабжение (%)",
+    "supplyFatigueReductionPct": "Снижение усталости за счёт снабжения (%)",
+    "supplyRecoveryBonusPoints": "Бонус восстановления от снабжения (очки)",
+    "equipmentPerformanceBonusPoints": "Бонус эффективности экипировки (очки)",
+    "equipmentSuitabilityBonusPoints": "Бонус пригодности экипировки (очки)"
   }
 }
