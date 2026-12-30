@@ -410,5 +410,33 @@
     "stageResult": "Etappenergebnis",
     "generalClassification": "Gesamtwertung",
     "invalidRaceId": "Ungültige oder fehlende Renn-ID."
+  },
+  "stagePerformanceReport": {
+    "stageReport": "Etappenleistungsbericht",
+    "raceReport": "Rennleistungsbericht",
+    "closeReport": "Bericht schließen",
+    "loading": "Laden…",
+    "reportUnavailable": "Bericht nicht verfügbar oder in Bearbeitung.",
+    "reportError": "Bericht konnte nicht geladen werden. Erneut versuchen.",
+    "evidenceNotice": "Bewertungen basieren nur auf aufgezeichneten Daten.",
+    "teamSummary": "Teamübersicht",
+    "riderResults": "Fahrerergebnisse",
+    "tacticalAnalysis": "Taktikanalyse",
+    "recovery": "Erholung",
+    "phaseEnergy": "Energie je Phase",
+    "raceObjectives": "Rennziele",
+    "resources": "Ausrüstung und Ernährung",
+    "incidents": "Vorfälle",
+    "recommendations": "Empfehlungen",
+    "noRecommendations": "Keine datenbasierten Empfehlungen.",
+    "unavailable": "Nicht verfügbar",
+    "unknownRider": "Unbekannter Fahrer",
+    "yes": "Ja",
+    "no": "Nein",
+    "effective": "Wirksam",
+    "partially_effective": "Teilweise wirksam",
+    "ineffective": "Unwirksam",
+    "not_executed": "Nicht ausgeführt",
+    "not_assessable": "Nicht bewertbar"
   }
 }
