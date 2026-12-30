@@ -476,6 +476,27 @@
     "review_nutrition_penalty": "Proveriti kazne zbog ishrane",
     "review_recovery_before_next_race": "Proveriti oporavak pre sledeće trke",
     "review_failed_attack_timing": "Preispitati trenutak neuspelih napada",
-    "review_effort_if_conserving_energy": "Preispitati napor pri štednji energije"
+    "review_effort_if_conserving_energy": "Preispitati napor pri štednji energije",
+    "attack": "Napadni",
+    "stay_near_front": "Ostani pri vrhu",
+    "protect_leader": "Štiti vođu",
+    "control_tempo": "Kontroliši tempo",
+    "chase_breakaway": "Juri beg",
+    "conserve_energy": "Štedi energiju",
+    "avoid_risks": "Izbegavaj rizike",
+    "fight_kom_points": "Bori se za brdske bodove",
+    "join_breakaway": "Pridruži se begu",
+    "fight_sprint_points": "Bori se za sprint bodove",
+    "climb_hard": "Snažno se penji",
+    "phase_energy_change": "Promena energije u fazi",
+    "objective_energy_cost": "Energetski trošak cilja",
+    "cost_above_baseline": "Trošak iznad osnovnog",
+    "support_work_recorded": "Zabeležen rad pomagača",
+    "protection_received_recorded": "Primljena zaštita",
+    "openingBreakaway": "Početni beg",
+    "breakawayAtEnd": "Beg na kraju faze",
+    "successfulAttack": "Uspešan napad",
+    "performanceModifier": "Modifikator učinka",
+    "roleAdjustedEffortMultiplier": "Faktor napora prema ulozi"
   }
 }
