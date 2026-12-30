@@ -1,0 +1,59 @@
+{
+  "status": "LOCAL_PASS",
+  "tours": 3,
+  "stages": 9,
+  "simulations": 18,
+  "finishersPerStage": 60,
+  "final": [
+    {
+      "id": "NEW-007",
+      "fatigue": [
+        10,
+        12.133333333333333,
+        15.483333333333333,
+        17.816666666666666
+      ],
+      "gc": "41",
+      "gcSeconds": 27791,
+      "sprint": "41",
+      "kom": "47"
+    },
+    {
+      "id": "NEW-091",
+      "fatigue": [
+        10,
+        13.366666666666667,
+        14.683333333333334,
+        15.516666666666667
+      ],
+      "gc": "47",
+      "gcSeconds": 23129,
+      "sprint": "47",
+      "kom": "47"
+    },
+    {
+      "id": "NEW-112",
+      "fatigue": [
+        10,
+        15.316666666666666,
+        24.5,
+        31.983333333333334
+      ],
+      "gc": "11",
+      "gcSeconds": 50042,
+      "sprint": "26",
+      "kom": "21"
+    }
+  ],
+  "zeroKomStages": [
+    "NEW-007-S1",
+    "NEW-112-S1"
+  ],
+  "source": "User supplied CMD output",
+  "limitations": [
+    "No natural withdrawals",
+    "Local cumulative classifications, not database writer",
+    "Specialist balance not established"
+  ],
+  "production_status": "NOT_APPROVED"
+}
