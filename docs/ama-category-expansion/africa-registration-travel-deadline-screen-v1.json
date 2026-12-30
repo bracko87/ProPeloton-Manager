@@ -1,0 +1,1776 @@
+{
+  "status": "OFFLINE_DATE_MODEL",
+  "assumptions": "Permanent registration v2: acceptance 14 days before race, standard lock 1 day before; extended travel lock days+1. Date offsets only; earlier lock does not itself prohibit racing elsewhere.",
+  "tests": [
+    {
+      "from": "RES-060",
+      "to": "NEW-079",
+      "days": 1,
+      "departureOffset": 5,
+      "lockOffset": 5,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-060",
+      "to": "NEW-079",
+      "days": 2,
+      "departureOffset": 4,
+      "lockOffset": 3,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-060",
+      "to": "NEW-079",
+      "days": 3,
+      "departureOffset": 3,
+      "lockOffset": 2,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-001",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-001",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-079",
+      "to": "NEW-001",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-001",
+      "to": "NEW-002",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-001",
+      "to": "NEW-002",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-001",
+      "to": "NEW-002",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-002",
+      "to": "NEW-003",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-002",
+      "to": "NEW-003",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-002",
+      "to": "NEW-003",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-003",
+      "to": "NEW-004",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-003",
+      "to": "NEW-004",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-003",
+      "to": "NEW-004",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-004",
+      "to": "NEW-005",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-004",
+      "to": "NEW-005",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-004",
+      "to": "NEW-005",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-005",
+      "to": "RES-016",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-005",
+      "to": "RES-016",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-005",
+      "to": "RES-016",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-016",
+      "to": "RES-054",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-016",
+      "to": "RES-054",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-016",
+      "to": "RES-054",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-054",
+      "to": "RES-057",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-054",
+      "to": "RES-057",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-054",
+      "to": "RES-057",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-057",
+      "to": "NEW-012",
+      "days": 1,
+      "departureOffset": 4,
+      "lockOffset": 4,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-057",
+      "to": "NEW-012",
+      "days": 2,
+      "departureOffset": 3,
+      "lockOffset": 2,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-057",
+      "to": "NEW-012",
+      "days": 3,
+      "departureOffset": 2,
+      "lockOffset": 1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-012",
+      "to": "NEW-013",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-012",
+      "to": "NEW-013",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-012",
+      "to": "NEW-013",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-013",
+      "to": "NEW-014",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-013",
+      "to": "NEW-014",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-013",
+      "to": "NEW-014",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-014",
+      "to": "RES-015",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-014",
+      "to": "RES-015",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-014",
+      "to": "RES-015",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-015",
+      "to": "RES-023",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-015",
+      "to": "RES-023",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-015",
+      "to": "RES-023",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-023",
+      "to": "NEW-023",
+      "days": 1,
+      "departureOffset": 13,
+      "lockOffset": 13,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-023",
+      "to": "NEW-023",
+      "days": 2,
+      "departureOffset": 12,
+      "lockOffset": 11,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-023",
+      "to": "NEW-023",
+      "days": 3,
+      "departureOffset": 11,
+      "lockOffset": 10,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-023",
+      "to": "NEW-024",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-023",
+      "to": "NEW-024",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-023",
+      "to": "NEW-024",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-024",
+      "to": "NEW-025",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-024",
+      "to": "NEW-025",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-024",
+      "to": "NEW-025",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-025",
+      "to": "RES-027",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-025",
+      "to": "RES-027",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-025",
+      "to": "RES-027",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-027",
+      "to": "NEW-034",
+      "days": 1,
+      "departureOffset": 21,
+      "lockOffset": 21,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-027",
+      "to": "NEW-034",
+      "days": 2,
+      "departureOffset": 20,
+      "lockOffset": 19,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-027",
+      "to": "NEW-034",
+      "days": 3,
+      "departureOffset": 19,
+      "lockOffset": 18,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-034",
+      "to": "NEW-035",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-034",
+      "to": "NEW-035",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-034",
+      "to": "NEW-035",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-035",
+      "to": "NEW-045",
+      "days": 1,
+      "departureOffset": 24,
+      "lockOffset": 24,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-035",
+      "to": "NEW-045",
+      "days": 2,
+      "departureOffset": 23,
+      "lockOffset": 22,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-035",
+      "to": "NEW-045",
+      "days": 3,
+      "departureOffset": 22,
+      "lockOffset": 21,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-045",
+      "to": "NEW-046",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-045",
+      "to": "NEW-046",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-045",
+      "to": "NEW-046",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-046",
+      "to": "RES-010",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-046",
+      "to": "RES-010",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-046",
+      "to": "RES-010",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-010",
+      "to": "RES-017",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-010",
+      "to": "RES-017",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-010",
+      "to": "RES-017",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-017",
+      "to": "RES-043",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-017",
+      "to": "RES-043",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-017",
+      "to": "RES-043",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-043",
+      "to": "RES-070",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-043",
+      "to": "RES-070",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-043",
+      "to": "RES-070",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-070",
+      "to": "NEW-056",
+      "days": 1,
+      "departureOffset": 9,
+      "lockOffset": 9,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-070",
+      "to": "NEW-056",
+      "days": 2,
+      "departureOffset": 8,
+      "lockOffset": 7,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-070",
+      "to": "NEW-056",
+      "days": 3,
+      "departureOffset": 7,
+      "lockOffset": 6,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-056",
+      "to": "NEW-057",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-056",
+      "to": "NEW-057",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-056",
+      "to": "NEW-057",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-057",
+      "to": "RES-022",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-057",
+      "to": "RES-022",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-057",
+      "to": "RES-022",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-022",
+      "to": "RES-065",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-022",
+      "to": "RES-065",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-022",
+      "to": "RES-065",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-065",
+      "to": "NEW-066",
+      "days": 1,
+      "departureOffset": 18,
+      "lockOffset": 18,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-065",
+      "to": "NEW-066",
+      "days": 2,
+      "departureOffset": 17,
+      "lockOffset": 16,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-065",
+      "to": "NEW-066",
+      "days": 3,
+      "departureOffset": 16,
+      "lockOffset": 15,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-066",
+      "to": "NEW-067",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-066",
+      "to": "NEW-067",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-066",
+      "to": "NEW-067",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-067",
+      "to": "RES-004",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-067",
+      "to": "RES-004",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-067",
+      "to": "RES-004",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-004",
+      "to": "NEW-077",
+      "days": 1,
+      "departureOffset": 23,
+      "lockOffset": 23,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-004",
+      "to": "NEW-077",
+      "days": 2,
+      "departureOffset": 22,
+      "lockOffset": 21,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-004",
+      "to": "NEW-077",
+      "days": 3,
+      "departureOffset": 21,
+      "lockOffset": 20,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-077",
+      "to": "NEW-078",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-077",
+      "to": "NEW-078",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-077",
+      "to": "NEW-078",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-078",
+      "to": "RES-011",
+      "days": 1,
+      "departureOffset": 5,
+      "lockOffset": 5,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-078",
+      "to": "RES-011",
+      "days": 2,
+      "departureOffset": 4,
+      "lockOffset": 3,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-078",
+      "to": "RES-011",
+      "days": 3,
+      "departureOffset": 3,
+      "lockOffset": 2,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-011",
+      "to": "RES-012",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-011",
+      "to": "RES-012",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-011",
+      "to": "RES-012",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-012",
+      "to": "RES-013",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-012",
+      "to": "RES-013",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-012",
+      "to": "RES-013",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-013",
+      "to": "NEW-088",
+      "days": 1,
+      "departureOffset": 13,
+      "lockOffset": 13,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-013",
+      "to": "NEW-088",
+      "days": 2,
+      "departureOffset": 12,
+      "lockOffset": 11,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-013",
+      "to": "NEW-088",
+      "days": 3,
+      "departureOffset": 11,
+      "lockOffset": 10,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-088",
+      "to": "NEW-089",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-088",
+      "to": "NEW-089",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-088",
+      "to": "NEW-089",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-089",
+      "to": "NEW-099",
+      "days": 1,
+      "departureOffset": 25,
+      "lockOffset": 25,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-089",
+      "to": "NEW-099",
+      "days": 2,
+      "departureOffset": 24,
+      "lockOffset": 23,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-089",
+      "to": "NEW-099",
+      "days": 3,
+      "departureOffset": 23,
+      "lockOffset": 22,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-099",
+      "to": "NEW-100",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-099",
+      "to": "NEW-100",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-099",
+      "to": "NEW-100",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-100",
+      "to": "RES-041",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-100",
+      "to": "RES-041",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-100",
+      "to": "RES-041",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-041",
+      "to": "RES-059",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-041",
+      "to": "RES-059",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-041",
+      "to": "RES-059",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-059",
+      "to": "NEW-110",
+      "days": 1,
+      "departureOffset": 20,
+      "lockOffset": 20,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-059",
+      "to": "NEW-110",
+      "days": 2,
+      "departureOffset": 19,
+      "lockOffset": 18,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-059",
+      "to": "NEW-110",
+      "days": 3,
+      "departureOffset": 18,
+      "lockOffset": 17,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-110",
+      "to": "NEW-111",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-110",
+      "to": "NEW-111",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-110",
+      "to": "NEW-111",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-111",
+      "to": "RES-014",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-111",
+      "to": "RES-014",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-111",
+      "to": "RES-014",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-014",
+      "to": "RES-042",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-014",
+      "to": "RES-042",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-014",
+      "to": "RES-042",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-042",
+      "to": "NEW-121",
+      "days": 1,
+      "departureOffset": 10,
+      "lockOffset": 10,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-042",
+      "to": "NEW-121",
+      "days": 2,
+      "departureOffset": 9,
+      "lockOffset": 8,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-042",
+      "to": "NEW-121",
+      "days": 3,
+      "departureOffset": 8,
+      "lockOffset": 7,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-121",
+      "to": "NEW-122",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "NEW-122",
+      "to": "RES-024",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-024",
+      "to": "RES-025",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-025",
+      "to": "RES-026",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-026",
+      "to": "RES-040",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-040",
+      "to": "RES-046",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-046",
+      "to": "RES-048",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-048",
+      "to": "RES-049",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-049",
+      "to": "RES-055",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "days": 1,
+      "departureOffset": 2,
+      "lockOffset": 2,
+      "confirmationToLockDays": 13,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": true
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "days": 2,
+      "departureOffset": 1,
+      "lockOffset": 0,
+      "confirmationToLockDays": 11,
+      "strictDepartureAfterPreviousDate": true,
+      "strictLockAfterPreviousDate": false
+    },
+    {
+      "from": "RES-055",
+      "to": "RES-060",
+      "days": 3,
+      "departureOffset": 0,
+      "lockOffset": -1,
+      "confirmationToLockDays": 10,
+      "strictDepartureAfterPreviousDate": false,
+      "strictLockAfterPreviousDate": false
+    }
+  ]
+}
