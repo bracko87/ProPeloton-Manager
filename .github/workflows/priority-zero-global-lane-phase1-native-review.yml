@@ -1,0 +1,166 @@
+name: Priority Zero global background lane phase 1 native review
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths: ['.github/workflows/priority-zero-global-lane-phase1-native-review.yml']
+permissions:
+  contents: read
+jobs:
+  native-shared-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Disposable PostgreSQL concurrency and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          test -n "$PG_BIN"
+          export PATH="$PG_BIN:$PATH"
+          BASE="$(mktemp -d)"
+          export PGHOST="$BASE" PGPORT=55439 PGDATABASE=postgres
+          trap 'pg_ctl -D "$BASE/db" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$BASE"' EXIT
+          initdb -D "$BASE/db" -A trust >/dev/null
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          q(){ psql -X -v ON_ERROR_STOP=1 -Atqc "$1"; }
+          cat > "$BASE/gate.sql" <<'GATE_SQL'
+          CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;
+          -- Private review: first integration lane for recurring SQL refreshes.
+          -- Existing calculation leases remain the authority for race writes.
+          CREATE SCHEMA ppm_global_background_private;
+          REVOKE ALL ON SCHEMA ppm_global_background_private FROM PUBLIC,anon,authenticated,service_role;
+          CREATE TABLE ppm_global_background_private.gate(
+           singleton boolean PRIMARY KEY CHECK(singleton), next_at timestamptz NOT NULL DEFAULT '-infinity',
+           pending_buffer integer NOT NULL DEFAULT 0 CHECK(pending_buffer IN(0,60,120)), released_xid xid8,
+           server_started_at timestamptz NOT NULL DEFAULT pg_postmaster_start_time(), block_critical boolean NOT NULL DEFAULT false,
+           CHECK((pending_buffer=0)=(released_xid IS NULL))
+          );
+          INSERT INTO ppm_global_background_private.gate(singleton) VALUES(true);
+          CREATE TABLE ppm_global_background_private.requests(
+           kind text NOT NULL CHECK(kind IN('finance_summary','race_scoring_audit')),
+           scheduled_at timestamptz NOT NULL, enqueued_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+           status text NOT NULL DEFAULT 'pending' CHECK(status IN('pending','done','quarantined')),
+           attempts integer NOT NULL DEFAULT 0 CHECK(attempts BETWEEN 0 AND 3),
+           ready_at timestamptz NOT NULL DEFAULT '-infinity',
+           completed_at timestamptz, last_sqlstate text,
+           PRIMARY KEY(kind,scheduled_at)
+          );
+          CREATE INDEX ON ppm_global_background_private.requests(kind,scheduled_at) WHERE status='pending';
+          ALTER TABLE ppm_global_background_private.requests ENABLE ROW LEVEL SECURITY;
+          ALTER TABLE ppm_global_background_private.gate ENABLE ROW LEVEL SECURITY;
+          REVOKE ALL ON ALL TABLES IN SCHEMA ppm_global_background_private FROM PUBLIC,anon,authenticated,service_role;
+          
+          CREATE FUNCTION ppm_global_background_private.enqueue(p_kind text) RETURNS boolean
+          LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+          BEGIN
+           IF p_kind IS NULL OR p_kind NOT IN('finance_summary','race_scoring_audit') THEN RAISE EXCEPTION 'Invalid job kind'; END IF;
+           INSERT INTO ppm_global_background_private.requests(kind,scheduled_at)
+           VALUES(p_kind,date_trunc('minute',clock_timestamp())) ON CONFLICT DO NOTHING;
+           RETURN FOUND;
+          END $$;
+          
+          -- Existing critical paths take shared locks before their own locks.
+          -- The optional background worker alone takes the exclusive lock.
+          -- This does not yet serialize critical paths against each other.
+          CREATE FUNCTION ppm_global_background_private.critical_enter() RETURNS boolean
+          LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+          DECLARE g ppm_global_background_private.gate%ROWTYPE;
+          BEGIN
+           IF NOT pg_try_advisory_xact_lock_shared(hashtextextended('ppm_global_background_sql_lane_v1',0)) THEN RETURN false; END IF;
+           SELECT * INTO STRICT g FROM ppm_global_background_private.gate WHERE singleton;
+           -- Do not let an old optional cooldown delay critical work after database restart.
+           IF g.server_started_at IS DISTINCT FROM pg_postmaster_start_time() OR NOT g.block_critical THEN RETURN true; END IF;
+           IF g.pending_buffer>0 THEN
+             SELECT * INTO STRICT g FROM ppm_global_background_private.gate WHERE singleton FOR UPDATE NOWAIT;
+             IF g.pending_buffer>0 THEN
+               IF g.released_xid IS NOT DISTINCT FROM pg_current_xact_id_if_assigned() THEN RETURN false; END IF;
+               UPDATE ppm_global_background_private.gate SET next_at=clock_timestamp()+make_interval(secs=>g.pending_buffer),pending_buffer=0,released_xid=NULL WHERE singleton;
+               RETURN false;
+             END IF;
+           END IF;
+           RETURN clock_timestamp()>=g.next_at;
+          EXCEPTION WHEN lock_not_available THEN RETURN false;
+          END $$;
+          
+          -- Implemented separately against exact production tables; fixture substitutes the
+          -- same signature, never an arbitrary job command.
+          CREATE FUNCTION ppm_global_background_private.tick() RETURNS text
+          LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+          DECLARE g ppm_global_background_private.gate%ROWTYPE; j ppm_global_background_private.requests%ROWTYPE;
+           cutoff timestamptz; err text; buffer integer;
+          BEGIN
+           IF NOT EXISTS(SELECT FROM ppm_global_background_private.requests WHERE status='pending') THEN RETURN 'idle'; END IF;
+           IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_global_background_sql_lane_v1',0)) THEN RETURN 'critical_busy'; END IF;
+           SELECT * INTO STRICT g FROM ppm_global_background_private.gate WHERE singleton FOR UPDATE NOWAIT;
+           IF g.server_started_at IS DISTINCT FROM pg_postmaster_start_time() THEN
+            UPDATE ppm_global_background_private.gate SET server_started_at=pg_postmaster_start_time(),next_at=clock_timestamp()+interval '120 seconds',pending_buffer=0,released_xid=NULL,block_critical=false WHERE singleton;
+            RETURN 'restart_buffer';
+           END IF;
+           IF g.pending_buffer>0 THEN
+            IF g.released_xid IS NOT DISTINCT FROM pg_current_xact_id_if_assigned() THEN RETURN 'release_uncommitted'; END IF;
+            UPDATE ppm_global_background_private.gate SET next_at=clock_timestamp()+make_interval(secs=>g.pending_buffer),pending_buffer=0,released_xid=NULL WHERE singleton;
+            RETURN 'buffer_started';
+           END IF;
+           IF clock_timestamp()<g.next_at THEN RETURN 'buffer'; END IF;
+           IF NOT ppm_global_background_private.background_allowed() THEN RETURN 'critical_reserved'; END IF;
+           SELECT * INTO j FROM ppm_global_background_private.requests r WHERE r.status='pending' AND r.ready_at<=clock_timestamp()
+           AND NOT EXISTS(SELECT FROM ppm_global_background_private.requests earlier WHERE earlier.kind=r.kind AND earlier.status='pending' AND earlier.scheduled_at<r.scheduled_at)
+           ORDER BY r.scheduled_at,r.kind LIMIT 1 FOR UPDATE NOWAIT;
+           IF NOT FOUND THEN RETURN 'idle'; END IF;
+           cutoff:=clock_timestamp();
+           -- Only already-due refresh requests of this type may coalesce; newly arriving requests remain pending.
+           BEGIN
+            PERFORM set_config('lock_timeout','750ms',true);
+            PERFORM ppm_global_background_private.execute_refresh(j.kind);
+            UPDATE ppm_global_background_private.requests SET status='done',completed_at=clock_timestamp(),last_sqlstate=NULL
+             WHERE kind=j.kind AND status='pending' AND enqueued_at<=cutoff;
+            buffer:=60;
+           EXCEPTION WHEN OTHERS OR query_canceled THEN
+            GET STACKED DIAGNOSTICS err=RETURNED_SQLSTATE;
+            UPDATE ppm_global_background_private.requests SET attempts=attempts+1,
+             status=CASE WHEN attempts+1>=3 THEN 'quarantined' ELSE 'pending' END,
+             ready_at=clock_timestamp()+make_interval(secs=>120*(1<<least(attempts,2))),last_sqlstate=err,
+             completed_at=CASE WHEN attempts+1>=3 THEN clock_timestamp() ELSE NULL END WHERE kind=j.kind AND scheduled_at=j.scheduled_at;
+            buffer:=120;
+           END;
+           UPDATE ppm_global_background_private.gate SET pending_buffer=buffer,released_xid=pg_current_xact_id(),block_critical=true WHERE singleton;
+           RETURN CASE WHEN buffer=60 THEN 'completed:'||j.kind ELSE 'failed:'||j.kind||':'||err END;
+          EXCEPTION WHEN lock_not_available THEN RETURN 'busy';
+          END $$;
+          REVOKE ALL ON ALL FUNCTIONS IN SCHEMA ppm_global_background_private FROM PUBLIC,anon,authenticated,service_role;
+          GATE_SQL
+          psql -X -v ON_ERROR_STOP=1 -f "$BASE/gate.sql" >/dev/null
+          q "CREATE TABLE public.fixture_receipts(kind text); CREATE FUNCTION ppm_global_background_private.background_allowed() RETURNS boolean LANGUAGE sql AS 'SELECT true'; CREATE FUNCTION ppm_global_background_private.execute_refresh(text) RETURNS void LANGUAGE plpgsql AS \$\$BEGIN INSERT INTO public.fixture_receipts VALUES(\$1); END\$\$;"
+          q "select ppm_global_background_private.enqueue('finance_summary'); select ppm_global_background_private.enqueue('race_scoring_audit');"
+          PGAPPNAME=held_sql_lane psql -X -v ON_ERROR_STOP=1 -Atqc "BEGIN; SELECT ppm_global_background_private.tick(); SELECT pg_sleep(8); COMMIT;" >"$BASE/held" &
+          worker=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='held_sql_lane' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='held_sql_lane' and wait_event='PgSleep'")" = 1
+          export -f q
+          seq 1 40 | xargs -P 40 -I{} bash -c "q 'select ppm_global_background_private.critical_enter()'" >"$BASE/claims"
+          test "$(grep -c '^f$' "$BASE/claims")" = 40
+          test "$(q 'select 1')" = 1
+          test "$(q 'select ppm_global_background_private.tick()')" = critical_busy
+          wait "$worker"
+          test "$(q 'select count(*) from public.fixture_receipts')" = 1
+          test "$(q 'select ppm_global_background_private.critical_enter()')" = f
+          test "$(q 'select ppm_global_background_private.tick()')" = buffer
+          sleep 61
+          test "$(q 'select ppm_global_background_private.critical_enter()')" = t
+          test "$(q 'select ppm_global_background_private.tick()' | cut -d: -f1)" = completed
+          test "$(q 'select count(*) from public.fixture_receipts')" = 2
+          echo 'PASS native 40 concurrent critical claimants denied without waiting, player query available, exactly one refresh per execution, actual 60s committed cooldown'
+          q "select ppm_global_background_private.critical_enter(); update ppm_global_background_private.gate set next_at=clock_timestamp()-interval '1 second'; insert into ppm_global_background_private.requests(kind,scheduled_at) values('finance_summary',clock_timestamp()+interval '1 minute');"
+          PGAPPNAME=crash_lane psql -X -v ON_ERROR_STOP=1 -Atqc "BEGIN; SELECT ppm_global_background_private.tick(); SELECT pg_sleep(30); COMMIT;" >"$BASE/crash" 2>&1 &
+          worker=$!
+          for i in {1..100}; do if [[ "$(q "select count(*) from pg_stat_activity where application_name='crash_lane' and wait_event='PgSleep'")" == 1 ]]; then break; fi; sleep .1; done
+          test "$(q "select count(*) from pg_stat_activity where application_name='crash_lane' and wait_event='PgSleep'")" = 1
+          pg_ctl -D "$BASE/db" -m immediate stop >/dev/null
+          wait "$worker" || true
+          pg_ctl -D "$BASE/db" -o "-k $BASE -p $PGPORT -c listen_addresses=''" -l "$BASE/log" start >/dev/null
+          test "$(q 'select count(*) from public.fixture_receipts')" = 2
+          test "$(q "select count(*) from ppm_global_background_private.requests where status='pending'")" = 1
+          test "$(q 'select ppm_global_background_private.tick()')" = restart_buffer
+          test "$(q "select next_at>clock_timestamp()+interval '118 seconds' from ppm_global_background_private.gate")" = t
+          test "$(q 'select ppm_global_background_private.critical_enter()')" = t
+          echo 'PASS native immediate restart, uncommitted side effects rolled back, persistent request recovered, 120s background-only restart buffer'
