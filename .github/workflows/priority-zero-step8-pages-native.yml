@@ -198,7 +198,7 @@ jobs:
           INSERT INTO public.race_stage_simulation_runs SELECT run,stage,'running','{}' FROM public.fixture_ids;
           WITH frames AS (
            SELECT f,jsonb_build_object('checkpointIndex',f,'checkpointId','cp'||f,'raceProgress',jsonb_build_object('kmFromStart',f),'riderStates',
-              (SELECT jsonb_agg(jsonb_build_object('riderId','r'||r,'displayCode','C'||(r%10),'energy',100-f/3.0,'extra',repeat(md5(f::text||':'||r::text),24)) ORDER BY r) FROM generate_series(1,180) r)) AS frame
+              (SELECT jsonb_agg(jsonb_build_object('riderId','r'||r,'displayCode','C'||(r%10),'energy',100-f/3.0,'extra',repeat(md5(f::text||':'||r::text),26)) ORDER BY r) FROM generate_series(1,180) r)) AS frame
            FROM generate_series(0,249) f
           ), payload AS (
            SELECT jsonb_build_object('selectedEngineLaneV1','v1_terrain_i','selectedEngineSourceCommit','fb3fc5b64ca346d0c8b7a0c236cf114dcab3a38f','terrainPilotRunId',(SELECT run FROM public.fixture_ids),
