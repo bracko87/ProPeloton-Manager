@@ -474,6 +474,27 @@
     "review_nutrition_penalty": "Review nutrition penalties",
     "review_recovery_before_next_race": "Review recovery before the next race",
     "review_failed_attack_timing": "Review timing of failed attacks",
-    "review_effort_if_conserving_energy": "Review effort when conserving energy"
+    "review_effort_if_conserving_energy": "Review effort when conserving energy",
+    "attack": "Attack",
+    "stay_near_front": "Stay near front",
+    "protect_leader": "Protect leader",
+    "control_tempo": "Control tempo",
+    "chase_breakaway": "Chase breakaway",
+    "conserve_energy": "Conserve energy",
+    "avoid_risks": "Avoid risks",
+    "fight_kom_points": "Contest mountain points",
+    "join_breakaway": "Join breakaway",
+    "fight_sprint_points": "Contest sprint points",
+    "climb_hard": "Climb hard",
+    "phase_energy_change": "Phase energy change",
+    "objective_energy_cost": "Objective energy cost",
+    "cost_above_baseline": "Cost above baseline",
+    "support_work_recorded": "Support work recorded",
+    "protection_received_recorded": "Protection received",
+    "openingBreakaway": "Opening breakaway",
+    "breakawayAtEnd": "Breakaway at phase end",
+    "successfulAttack": "Successful attack",
+    "performanceModifier": "Performance modifier",
+    "roleAdjustedEffortMultiplier": "Role-adjusted effort multiplier"
   }
 }
