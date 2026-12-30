@@ -1,9 +1,10 @@
-import { useEffect, useState, useRef, type ReactNode } from 'react'
+import { useEffect, useState, useRef, useMemo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { forumCopy } from '../i18n/forumCopy'
 import { Link, useSearchParams } from 'react-router'
 import { useAuth } from '../context/AuthProvider'
 import { supabase } from '../lib/supabase'
+import { forumPreview, createForumPreview } from './forumPreview'
 import '../styles/ppm-forum.css'
 
 type Category = {id:string;title:string;description:string;admin_only:boolean}
@@ -20,7 +21,7 @@ const imagePattern=/\[image:([0-9a-f-]{36}\/[0-9a-f-]{36}\.(?:png|jpg|webp))\]/g
 function ForumAttachment({path,alt,preview=false}:{path:string;alt:string;preview?:boolean}){
  const {user}=useAuth()
  const [url,setUrl]=useState<string|null>(null)
- useEffect(()=>{let alive=true;setUrl(null);if(!user?.id || user.is_anonymous)return;void supabase.storage.from('ppm-forum-images').createSignedUrl(path,300).then(({data,error})=>{if(alive&&!error)setUrl(data?.signedUrl||null)});return()=>{alive=false}},[path,user?.id,user?.is_anonymous])
+ useEffect(()=>{let alive=true;setUrl(null);if(forumPreview || !user?.id || user.is_anonymous)return;void supabase.storage.from('ppm-forum-images').createSignedUrl(path,300).then(({data,error})=>{if(alive&&!error)setUrl(data?.signedUrl||null)});return()=>{alive=false}},[path,user?.id,user?.is_anonymous])
  if(!url)return <span>Attachment unavailable or loading</span>
  const img=<img className="ppm-forum-attachment" src={url} alt={alt} loading="lazy"/>
  return preview?img:<a href={url} target="_blank" rel="noopener noreferrer">{img}</a>
@@ -40,6 +41,7 @@ function ForumEditor({value,onChange,placeholder}:{value:string;onChange:(v:stri
  function format(mark:string){const el=ref.current;if(!el)return;const a=el.selectionStart,b=el.selectionEnd;const next=value.slice(0,a)+mark+value.slice(a,b)+mark+value.slice(b);if(next.length<=10000)onChange(next);el.focus()}
  async function attach(files:File[]){
  if(uploading || !user || user.is_anonymous)return
+ if(forumPreview){setError('Image uploads disabled in local preview.');return}
  setError('')
  if(files.length+(value.match(imagePattern)||[]).length>3){setError('Maximum three images per post.');return}
  if(files.some(f=>f.size>1048576 || !['image/png','image/jpeg','image/webp'].includes(f.type))){setError('Use PNG, JPEG or WebP images up to 1 MB.');return}
@@ -56,15 +58,16 @@ export default function ForumPage(){
  const {i18n}=useTranslation()
  const tr=(key:string)=>forumCopy[i18n.resolvedLanguage || i18n.language]?.[key] || key
  const {user}=useAuth()
+ const forumApi=useMemo(()=>forumPreview ? createForumPreview(user?.id || 'local') as unknown as typeof supabase : supabase,[user?.id])
  const [isAdmin,setIsAdmin]=useState(false)
- useEffect(()=>{let alive=true;setIsAdmin(false);if(user?.id && !user.is_anonymous)void supabase.rpc('ppm_forum_is_admin_v1').then(({data,error})=>{if(alive&&!error)setIsAdmin(data===true)});return()=>{alive=false}},[user?.id,user?.is_anonymous])
+ useEffect(()=>{let alive=true;setIsAdmin(false);if(user?.id && !user.is_anonymous)void forumApi.rpc('ppm_forum_is_admin_v1').then(({data,error})=>{if(alive&&!error)setIsAdmin(data===true)});return()=>{alive=false}},[user?.id,user?.is_anonymous])
  const canPost=Boolean(user && !user.is_anonymous)
  const [notifications,setNotifications]=useState(true)
  const [preferenceReady,setPreferenceReady]=useState(false)
- useEffect(()=>{setPreferenceReady(false);if(!user?.id || user.is_anonymous)return;let active=true;void supabase.rpc('ppm_forum_notification_enabled_v1').then(({data,error})=>{if(active && !error){setNotifications(Boolean(data));setPreferenceReady(true)}else if(active && error){setError('Forum notification preferences unavailable: '+error.message)}});return()=>{active=false}},[user?.id,user?.is_anonymous])
+ useEffect(()=>{setPreferenceReady(false);if(!user?.id || user.is_anonymous)return;let active=true;void forumApi.rpc('ppm_forum_notification_enabled_v1').then(({data,error})=>{if(active && !error){setNotifications(Boolean(data));setPreferenceReady(true)}else if(active && error){setError('Forum notification preferences unavailable: '+error.message)}});return()=>{active=false}},[user?.id,user?.is_anonymous])
  async function changeNotifications(enabled:boolean){
  setPreferenceReady(false)
- const {error}=await supabase.rpc('ppm_forum_notification_set_v1',{p_enabled:enabled})
+ const {error}=await forumApi.rpc('ppm_forum_notification_set_v1',{p_enabled:enabled})
  if(error)setError(error.message);else{setNotifications(enabled);window.dispatchEvent(new Event('ppm-forum-read'))}
  setPreferenceReady(true)
  }
@@ -83,9 +86,9 @@ export default function ForumPage(){
  if(!canPost || likeBusy)return
  setLikeBusy(true)
  try{
- const result=await supabase.rpc('ppm_forum_like_set_v1',{p_post_id:p.id,p_reply:reply,p_liked:!likes[p.id]?.liked})
+ const result=await forumApi.rpc('ppm_forum_like_set_v1',{p_post_id:p.id,p_reply:reply,p_liked:!likes[p.id]?.liked})
  if(result.error)throw result.error
- const counts=await supabase.rpc('ppm_forum_likes_v1',{p_thread_id:threadId})
+ const counts=await forumApi.rpc('ppm_forum_likes_v1',{p_thread_id:threadId})
  if(counts.error)throw counts.error
  setLikes(Object.fromEntries((counts.data || []).map((v:{post_id:string;likes:number;liked:boolean})=>[v.post_id,v])))
  }catch(e){setError((e as Error).message)}finally{setLikeBusy(false)}
@@ -124,45 +127,45 @@ export default function ForumPage(){
  setLoading(true);setError('');setThread(null)
  async function load(){
  try{
- const c=await supabase.from('ppm_forum_categories').select('*').order('sort_order')
+ const c=await forumApi.from('ppm_forum_categories').select('*').order('sort_order')
  if(c.error)throw c.error
  if(!alive)return
  setCategories(c.data || [])
  if(!category && !threadId){
- const entries=await supabase.rpc('ppm_forum_category_stats_v1')
+ const entries=await forumApi.rpc('ppm_forum_category_stats_v1')
  if(entries.error)throw entries.error
  if(alive)setStats(Object.fromEntries((entries.data || []).map((v:any)=>[v.category_id,{topics:Number(v.topics),replies:Number(v.replies),latest:v.latest,activity:v.activity}])))
  }
  if(threadId){
- const t=await supabase.from('ppm_forum_threads').select('*').eq('id',threadId).single()
+ const t=await forumApi.from('ppm_forum_threads').select('*').eq('id',threadId).single()
  if(t.error)throw t.error
- const p=await supabase.from('ppm_forum_replies').select('*',{count:'exact'}).eq('thread_id',threadId).order('created_at').order('id').range(page*size,(page+1)*size-1)
+ const p=await forumApi.from('ppm_forum_replies').select('*',{count:'exact'}).eq('thread_id',threadId).order('created_at').order('id').range(page*size,(page+1)*size-1)
  if(p.error)throw p.error
  if(alive){setThread(t.data);setReplies(p.data || []);setTotal(p.count || 0)}
- const counts=await supabase.rpc('ppm_forum_likes_v1',{p_thread_id:threadId})
+ const counts=await forumApi.rpc('ppm_forum_likes_v1',{p_thread_id:threadId})
  if(alive)setLikes(counts.error?{}:Object.fromEntries((counts.data || []).map((v:{post_id:string;likes:number;liked:boolean})=>[v.post_id,v])))
  const authors=[...new Set<string>([t.data.author_id,...(p.data || []).map((post:Post)=>post.author_id)])]
- const images=await supabase.rpc('ppm_forum_author_avatars_v1',{p_author_ids:authors})
+ const images=await forumApi.rpc('ppm_forum_author_avatars_v1',{p_author_ids:authors})
  if(alive)setAvatars(images.error?{}:Object.fromEntries((images.data || []).map((a:{author_id:string;image_path:string|null})=>[a.author_id,a.image_path])))
- if(canPost && alive && page===0)await supabase.rpc('ppm_forum_record_view_v1',{p_thread_id:threadId})
+ if(canPost && alive && page===0)await forumApi.rpc('ppm_forum_record_view_v1',{p_thread_id:threadId})
  if(canPost && alive && (page+1)*size >= (p.count || 0)){
  const latest=(p.data || []).at(-1)?.created_at || t.data.created_at
- const marked=await supabase.rpc('ppm_forum_mark_read_v1',{p_thread_id:threadId,p_read_at:latest})
+ const marked=await forumApi.rpc('ppm_forum_mark_read_v1',{p_thread_id:threadId,p_read_at:latest})
  if(!marked.error)window.dispatchEvent(new Event('ppm-forum-read'))
  }
  }else{
- let q=supabase.from('ppm_forum_threads').select('*',{count:'exact'}).order('pinned',{ascending:false}).order('updated_at',{ascending:false}).order('id')
+ let q=forumApi.from('ppm_forum_threads').select('*',{count:'exact'}).order('pinned',{ascending:false}).order('updated_at',{ascending:false}).order('id')
  if(category)q=q.eq('category_id',category)
  if(search.trim())q=q.ilike('title','%'+search.trim()+'%')
  const t=await q.range(page*size,(page+1)*size-1)
  if(t.error)throw t.error
  if(alive){setThreads(t.data || []);setTotal(t.count || 0)}
- const details=await supabase.rpc('ppm_forum_topic_stats_v1',{p_ids:(t.data || []).map((topic:Thread)=>topic.id)})
+ const details=await forumApi.rpc('ppm_forum_topic_stats_v1',{p_ids:(t.data || []).map((topic:Thread)=>topic.id)})
  if(details.error)throw details.error
  if(alive)setTopicStats(Object.fromEntries((details.data || []).map((v:any)=>[v.topic_id,{replies:Number(v.replies),views:Number(v.views),last:v.last_reply}])))
  }
  if(isAdmin && showReports){
- const r=await supabase.from('ppm_forum_reports').select('*').order('created_at',{ascending:false}).limit(100)
+ const r=await forumApi.from('ppm_forum_reports').select('*').order('created_at',{ascending:false}).limit(100)
  if(r.error)throw r.error
  if(alive)setReports(r.data || [])
  }
@@ -175,7 +178,7 @@ export default function ForumPage(){
  if(!canPost || busy)return
  setBusy(true);setError('')
  try{
- const {data,error}=await supabase.rpc('ppm_forum_write_v1',{p_action:action,p_id:threadId || null,p_category:category || null,p_title:title || null,p_body:content ?? body,p_reply_id:replyId})
+ const {data,error}=await forumApi.rpc('ppm_forum_write_v1',{p_action:action,p_id:threadId || null,p_category:category || null,p_title:title || null,p_body:content ?? body,p_reply_id:replyId})
  if(error)throw error
  if(action==='create')setParams({category,thread:data})
  else if(action==='delete' && !replyId)setParams({category:thread?.category_id || category})
@@ -187,7 +190,7 @@ export default function ForumPage(){
  if(!isAdmin || busy)return
  setBusy(true);setError('')
  try{
- const result=await supabase.rpc('ppm_forum_write_v1',{p_action:action,...args})
+ const result=await forumApi.rpc('ppm_forum_write_v1',{p_action:action,...args})
  if(result.error)throw result.error
  setRevision(v=>v+1)
  }catch(e){setError((e as Error).message)}finally{setBusy(false)}
@@ -205,6 +208,7 @@ export default function ForumPage(){
  if(!user || user.is_anonymous)return <ForumLayout><p>Forum access is available only to registered managers. <Link to="/register">Register</Link></p></ForumLayout>
  return <ForumLayout>
  <div className="ppm-forum">
+ {forumPreview && <p role="status">LOCAL PREVIEW — sample data only; simulated administrator</p>}
  <section className="ppm-forum-panel">
  <header className="ppm-forum-heading"><div><span className="ppm-forum-eyebrow">Community</span><h2>{tr("Forum")}</h2><p>Discuss ProPeloton Manager with other players.</p></div>{user && !user.is_anonymous && <label className="ppm-forum-preference"><span><input type="checkbox" checked={notifications} disabled={!preferenceReady} onChange={e=>void changeNotifications(e.target.checked)}/> Forum notifications</span><small>Notify me about new topics and replies.</small></label>}</header>
  <nav className="ppm-forum-actions"><Link to="/dashboard/forum">{tr("All categories")}</Link><a href="https://discord.gg/BpgqTXsjAW" target="_blank" rel="noopener noreferrer">{tr("Discord community")}</a><button type="button" onClick={()=>setRulesOpen(v=>!v)}>{tr("Forum rules")}</button>{current && <Link to={'/dashboard/forum?category='+current.id}>{tr(current.title)}</Link>}{isAdmin && <><button onClick={()=>setAdminOpen(v=>!v)}>{tr("Forum administration")}</button>{adminOpen && <><button onClick={()=>setShowReports(v=>!v)}>{tr("Moderation reports")}</button><button disabled={busy} onClick={()=>saveCategory()}>{tr("Add category")}</button>{current && <button disabled={busy} onClick={()=>saveCategory(current)}>{tr("Edit category")}</button>}</>}</>}</nav>
