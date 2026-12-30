@@ -1,0 +1,25 @@
+name: Priority Zero scheduler native review (no deployment)
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths:
+      - 'review/priority-zero-scheduler/**'
+      - '.github/workflows/priority-zero-scheduler-native-review.yml'
+permissions:
+  contents: read
+jobs:
+  disposable-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Native PostgreSQL concurrency and crash recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          PG_BIN="$(find /usr/lib/postgresql -type f -name initdb -printf '%h\n' | sort -V | tail -1)"
+          test -n "$PG_BIN"
+          export PG_BIN
+          bash review/priority-zero-scheduler/native-regression.sh
