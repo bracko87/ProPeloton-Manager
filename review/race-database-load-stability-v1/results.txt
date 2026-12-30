@@ -1,0 +1,11 @@
+PostgreSQL 17.6 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+FINGERPRINTS [{"proname":"process_due_race_results_summary_notifications_v1","fingerprint":"39184b385017c3874ae5ee57fc95de6d"},{"proname":"race_engine_due_stage_watchdog_run_v1","fingerprint":"f80b3f1da0a5b1625629078597c8f353"},{"proname":"universal_race_calculation_guard_v1","fingerprint":"4a147025973faff266dc5d73b8b7cc09"}]
+Notification shared blocks baseline/candidate: 3754 9369
+Notification execution time baseline/candidate: 32.185 53.131
+PASS 1,762 stages: exact guard output, deadline calls, dispatch counts, watchdog stage IDs and timestamps; baseline 170.9ms / candidate 27.7ms
+PASS date boundaries, 26-hour lead, old overdue stages, UTC+14 / UTC-10
+PASS concurrent watchdog calls deduplicated; next game minute still processes deadlines
+PASS failed notification transaction does not mark unprocessed work
+PASS 135 historical notifications preserved, 4 pending delivered once under concurrency, subsequent scan empty
+Empty notification scan baseline/candidate: 2656 283 blocks; 6.005 0.261 ms
+PASS rollback restores original functions/cron; notification marker prevents duplicate delivery
