@@ -1,0 +1,285 @@
+{
+  "results": [
+    {
+      "id": "NEW-008",
+      "stage": 1,
+      "finish": "uphill",
+      "points": 1107,
+      "kom": 3,
+      "gain": 2199.999999999998,
+      "maxGradient": 8.000000000000142,
+      "passed": true
+    },
+    {
+      "id": "NEW-019",
+      "stage": 1,
+      "finish": "downhill",
+      "points": 921,
+      "kom": 8,
+      "gain": 1100,
+      "maxGradient": 10,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1577,
+      "kom": 0,
+      "gain": 650.0000000000048,
+      "maxGradient": 1.2865113073283734,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 2,
+      "finish": "flat",
+      "points": 1852,
+      "kom": 0,
+      "gain": 900.000000000003,
+      "maxGradient": 1.4178885014494234,
+      "passed": true
+    },
+    {
+      "id": "NEW-028",
+      "stage": 3,
+      "finish": "flat",
+      "points": 1497,
+      "kom": 0,
+      "gain": 550.0000000000014,
+      "maxGradient": 1.140700182512059,
+      "passed": true
+    },
+    {
+      "id": "NEW-029",
+      "stage": 1,
+      "finish": "flat",
+      "points": 606,
+      "kom": 5,
+      "gain": 849.9999999999999,
+      "maxGradient": 4.195573620470755,
+      "passed": true
+    },
+    {
+      "id": "NEW-030",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1251,
+      "kom": 0,
+      "gain": 450.0000000000006,
+      "maxGradient": 1.0686447070656624,
+      "passed": true
+    },
+    {
+      "id": "NEW-038",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1264,
+      "kom": 5,
+      "gain": 1900.0000000000014,
+      "maxGradient": 4.465411859821019,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1373,
+      "kom": 3,
+      "gain": 2699.9999999999973,
+      "maxGradient": 8.000000000000682,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 2,
+      "finish": "uphill",
+      "points": 1269,
+      "kom": 3,
+      "gain": 2299.9999999999955,
+      "maxGradient": 8.000000000000142,
+      "passed": true
+    },
+    {
+      "id": "NEW-049",
+      "stage": 3,
+      "finish": "flat",
+      "points": 1021,
+      "kom": 5,
+      "gain": 1899.9999999999973,
+      "maxGradient": 5.598774163130832,
+      "passed": true
+    },
+    {
+      "id": "NEW-050",
+      "stage": 1,
+      "finish": "uphill",
+      "points": 1209,
+      "kom": 3,
+      "gain": 2399.9999999999955,
+      "maxGradient": 8.000000000000114,
+      "passed": true
+    },
+    {
+      "id": "NEW-060",
+      "stage": 1,
+      "finish": "uphill",
+      "points": 1298,
+      "kom": 3,
+      "gain": 2899.9999999999955,
+      "maxGradient": 8.000000000000341,
+      "passed": true
+    },
+    {
+      "id": "NEW-061",
+      "stage": 1,
+      "finish": "downhill",
+      "points": 1046,
+      "kom": 4,
+      "gain": 2200.000000000001,
+      "maxGradient": 10,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1529,
+      "kom": 3,
+      "gain": 2599.9999999999973,
+      "maxGradient": 8.000000000000114,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 2,
+      "finish": "uphill",
+      "points": 1518,
+      "kom": 3,
+      "gain": 2799.9999999999973,
+      "maxGradient": 8.00000000000017,
+      "passed": true
+    },
+    {
+      "id": "NEW-070",
+      "stage": 3,
+      "finish": "flat",
+      "points": 1381,
+      "kom": 5,
+      "gain": 2100.0000000000023,
+      "maxGradient": 4.438745314657885,
+      "passed": true
+    },
+    {
+      "id": "NEW-082",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1174,
+      "kom": 0,
+      "gain": 700.0000000000001,
+      "maxGradient": 1.8697286222457135,
+      "passed": true
+    },
+    {
+      "id": "NEW-083",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1177,
+      "kom": 0,
+      "gain": 250.00000000000034,
+      "maxGradient": 0.6779048221629823,
+      "passed": true
+    },
+    {
+      "id": "NEW-092",
+      "stage": 1,
+      "finish": "uphill",
+      "points": 1107,
+      "kom": 3,
+      "gain": 2299.999999999995,
+      "maxGradient": 8.000000000000142,
+      "passed": true
+    },
+    {
+      "id": "NEW-093",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1239,
+      "kom": 5,
+      "gain": 1500.0000000000036,
+      "maxGradient": 3.594432942259097,
+      "passed": true
+    },
+    {
+      "id": "NEW-103",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1257,
+      "kom": 0,
+      "gain": 350.0000000000005,
+      "maxGradient": 0.8383166601464822,
+      "passed": true
+    },
+    {
+      "id": "NEW-114",
+      "stage": 1,
+      "finish": "downhill",
+      "points": 1641,
+      "kom": 5,
+      "gain": 1800.0000000000032,
+      "maxGradient": 10,
+      "passed": true
+    },
+    {
+      "id": "NEW-115",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1081,
+      "kom": 0,
+      "gain": 349.9999999999991,
+      "maxGradient": 0.9980703972320484,
+      "passed": true
+    },
+    {
+      "id": "NEW-125",
+      "stage": 1,
+      "finish": "flat",
+      "points": 1214,
+      "kom": 0,
+      "gain": 449.99999999999875,
+      "maxGradient": 1.1748120300752585,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 1,
+      "finish": "flat",
+      "points": 863,
+      "kom": 5,
+      "gain": 1199.9999999999973,
+      "maxGradient": 4.21159029649601,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 2,
+      "finish": "flat",
+      "points": 701,
+      "kom": 0,
+      "gain": 350.0000000000001,
+      "maxGradient": 1.4604810996563704,
+      "passed": true
+    },
+    {
+      "id": "NEW-126",
+      "stage": 3,
+      "finish": "uphill",
+      "points": 1011,
+      "kom": 5,
+      "gain": 1499.9999999999995,
+      "maxGradient": 5,
+      "passed": true
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
