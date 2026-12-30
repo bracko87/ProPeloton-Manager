@@ -1,0 +1,42 @@
+{
+  "batch": "133C",
+  "tours": 9,
+  "stages": 22,
+  "passed": 22,
+  "failed": 0,
+  "finalGCSeconds": [
+    27496,
+    35074,
+    38759,
+    15689,
+    34633,
+    21088,
+    24804,
+    22331,
+    15057
+  ],
+  "tourIds": [
+    "NEW-014",
+    "NEW-035",
+    "NEW-056",
+    "NEW-066",
+    "NEW-077",
+    "NEW-088",
+    "NEW-099",
+    "NEW-110",
+    "NEW-121"
+  ],
+  "edgeCases": [
+    "NEW-056-S3 KOM tie 2",
+    "NEW-077-S2 GC tie 2",
+    "NEW-014-S1 KOM tie 2",
+    "NEW-099-S1 and NEW-110-S1/S2 zero KOM points"
+  ],
+  "limitations": [
+    "Local accumulation and rider ID fallback not official tie breaking",
+    "No withdrawals",
+    "Provisional scoring schemes",
+    "Production jersey assignment unverified"
+  ],
+  "production_status": "NOT_APPROVED"
+}
