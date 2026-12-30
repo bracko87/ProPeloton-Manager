@@ -47,9 +47,9 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
         const rows=await source.options()
         if(!active) return
         const params=new URLSearchParams(location.search)
-        const requested=[...new Set((embedded ? [initialRiderId,initialRightRiderId] : [params.get('left'),params.get('right'),...params.getAll('rider')]).filter((id): id is string=>!!id))].slice(0,4)
+        const requested=[...new Set((embedded ? [initialRiderId,initialRightRiderId] : [params.get('left'),params.get('right'),...params.getAll('rider')]).filter((id): id is string=>!!id))].slice(0,2)
         setOptions(rows)
-        setIds(requested.filter(id=>rows.some(r=>r.rider_id===id)))
+        setIds([...new Set([...requested.filter(id=>rows.some(r=>r.rider_id===id)),...rows.map(r=>r.rider_id)])].slice(0,2))
       } catch(e) { if(active) setError(t('compare.loadOptionsFailed')) }
       finally { if(active) setLoading(false) }
     })()
@@ -69,14 +69,14 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
     {!embedded&&<header className="rounded-2xl bg-slate-900 p-6 text-white">
       <div className="text-xs font-semibold uppercase tracking-widest text-yellow-400">ProPeloton Manager</div>
       <h1 className="mt-2 text-2xl font-bold">{t('compare.title',{defaultValue:'Compare riders'})}</h1>
-      <p className="mt-2 text-sm text-slate-300">{t('compare.selectUpToFour',{defaultValue:'Select up to four eligible riders.'})}</p>
+      <p className="mt-2 text-sm text-slate-300">{t('compare.selectTwo',{defaultValue:'Select two eligible riders.'})}</p>
     </header>}
     {error&&<div role="alert" className="rounded-lg bg-rose-50 p-3 text-rose-700">{error}</div>}
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold">{t('compare.title')} <span className="ml-2 text-xs font-normal text-slate-500">{ids.length}/4</span></h2><button type="button" className="text-xs underline" onClick={()=>setIds([])}>{t('common.clear')}</button></div>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {Array.from({length:Math.min(4,Math.max(2,ids.length+1))},(_,i)=><select key={i} aria-label={t('compare.selectRider')+' '+(i+1)} value={ids[i]??''} className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-sm font-semibold" onChange={e=>{const value=e.target.value;setIds(prev=>{const next=[...prev];if(value)next[i]=value;else next.splice(i,1);return next.filter(Boolean)})}}>
-          <option value="">{t('compare.selectRider')}</option>
+      <div className="mb-3 flex items-center justify-between"><h2 className="text-base font-bold">{t('compare.title')} <span className="ml-2 text-xs font-normal text-slate-500">{ids.length}/2</span></h2><button type="button" className="text-xs underline" onClick={()=>setIds(options.map(o=>o.rider_id).slice(0,2))}>{t('compare.reset',{defaultValue:'Reset'})}</button></div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {Array.from({length:2},(_,i)=><select key={i} aria-label={t('compare.selectRider')+' '+(i+1)} value={ids[i]??''} className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-3 text-sm font-semibold" onChange={e=>{const value=e.target.value;setIds(prev=>{const next=[...prev];if(value)next[i]=value;else next.splice(i,1);return next.filter(Boolean)})}}>
+          <option value="" disabled>{t('compare.selectRider')}</option>
           {[['own',t('compare.ownTeam')],['scouted',t('compare.scouted')],['shortlist',t('compare.shortlisted')]].map(([key,label])=><optgroup key={key} label={label}>{options.filter(o=>(key==='own'?o.is_own:key==='scouted'?!o.is_own&&o.is_scouted:!o.is_own&&!o.is_scouted&&o.is_shortlisted)&&(!ids.includes(o.rider_id)||ids[i]===o.rider_id)).map(o=><option key={o.rider_id} value={o.rider_id}>{o.display_name}</option>)}</optgroup>)}
         </select>)}
       </div>
@@ -86,7 +86,7 @@ export default function CompareRidersPage({source=liveSource, embedded=false, in
     {profiles.length===2&&<div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="min-w-[620px]">
         <div className="grid grid-cols-[1fr_1.2fr_1fr] items-center bg-slate-900 px-4 py-4 text-white">
-          {profiles.map((p,i)=><React.Fragment key={p.profile.id}>{i===1&&<div className="text-center text-xs font-bold uppercase tracking-widest text-yellow-400">{t('compare.diff')}</div>}<div className="flex items-center justify-center gap-3 rounded-lg bg-white p-3 text-slate-900"><img src={getRiderImageUrl(p.profile.imageUrl)} alt="" className="h-16 w-16 rounded-lg bg-white object-contain"/><div><div className="text-base font-bold text-slate-900">{fullName(p)}</div><div className="text-sm font-medium text-slate-700">{country(p)} · {t('common.age')} {p.profile.ageYears??'—'} · {p.profile.role??'—'}</div><div className="mt-1 text-xs font-semibold text-slate-800">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>{p.source==='shortlist'&&<Link className="text-xs underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider')}</Link>}</div></div></React.Fragment>)}
+          {profiles.map((p,i)=><React.Fragment key={p.profile.id}>{i===1&&<div className="text-center text-xs font-bold uppercase tracking-widest text-yellow-400">{t('compare.diff')}</div>}<div className="flex items-center justify-center gap-3 rounded-lg bg-white p-5 text-slate-900"><img src={getRiderImageUrl(p.profile.imageUrl)} alt="" className="h-24 w-24 shrink-0 rounded-lg bg-white object-contain"/><div><div className="flex items-center gap-2 text-lg font-bold text-slate-900">{/^[a-z]{2}$/i.test(p.profile.countryCode??'')&&<img src={'https://flagcdn.com/w40/'+p.profile.countryCode!.toLowerCase()+'.png'} alt={country(p)} className="h-4 w-6 rounded-sm object-cover"/>}{fullName(p)}</div><div className="text-base font-medium text-slate-700">{country(p)} · {t('common.age')} {p.profile.ageYears??'—'} · {p.profile.role??'—'}</div><div className="mt-2 text-sm font-semibold text-slate-800">{sourceLabel(options.find(o=>o.rider_id===p.profile.id)!)}</div>{p.source==='shortlist'&&<Link className="text-xs underline" to={'/dashboard/external-riders/'+p.profile.id}>{t('compare.scoutRider')}</Link>}</div></div></React.Fragment>)}
         </div>
         {groups.map(([group,...keys])=><div key={group}><h3 className="border-y border-slate-200 bg-slate-100 px-4 py-2 text-xs font-bold uppercase tracking-wider">{t(group)}</h3>{keys.map(key=>{
           const a=metric(profiles[0],key),b=metric(profiles[1],key);const x=a?.exact,y=b?.exact;const d=typeof x==='number'&&typeof y==='number'?x-y:null;
