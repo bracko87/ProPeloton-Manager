@@ -1,0 +1,82 @@
+{
+  "status": "DESIGN_AND_OFFLINE_VALIDATION_COMPLETE_INTEGRATION_PENDING",
+  "budget": {
+    "oneDay": [
+      20000,
+      30000
+    ],
+    "tour": [
+      29000,
+      50000
+    ],
+    "proposed": true
+  },
+  "evidence": {
+    "allocation": "ae60b20d",
+    "identityTest": "098b2377",
+    "identityAudit": "31825700",
+    "identityTestExecution": "PASS on temporary table rolled back"
+  },
+  "eligibility": {
+    "policy": "Explicit finished status only, eligible rank and team required",
+    "fixtureResults": [
+      {
+        "status": "finished",
+        "eligible": true
+      },
+      {
+        "status": "FINISHED",
+        "eligible": true
+      },
+      {
+        "status": "dnf",
+        "eligible": false
+      },
+      {
+        "status": "dns",
+        "eligible": false
+      },
+      {
+        "status": "dsq",
+        "eligible": false
+      },
+      {
+        "status": "otl",
+        "eligible": false
+      },
+      {
+        "status": "abandoned",
+        "eligible": false
+      },
+      {
+        "status": "did_not_finish",
+        "eligible": false
+      },
+      {
+        "status": "did_not_start",
+        "eligible": false
+      },
+      {
+        "status": "disqualified",
+        "eligible": false
+      },
+      {
+        "status": null,
+        "eligible": false
+      },
+      {
+        "status": "unknown",
+        "eligible": false
+      }
+    ],
+    "sourceComparison": "Existing ranking generator excludes eight nonfinish aliases; proposed strict allowlist requires actual status compatibility review"
+  },
+  "pending": [
+    "SQL generator integration",
+    "Actual status vocabulary verification",
+    "Concurrent settlement runtime test",
+    "20 reserve race category decisions",
+    "Production approval"
+  ],
+  "production_status": "NOT_APPROVED"
+}
