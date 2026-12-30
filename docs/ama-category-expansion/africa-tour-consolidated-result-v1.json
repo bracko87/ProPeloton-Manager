@@ -1,0 +1,32 @@
+{
+  "batch": "133",
+  "status": "LOCAL_SPORTING_TESTS_PASS_WITH_OPEN_INTEGRATION_ITEMS",
+  "evidence": {
+    "fatigue": "59e66f33",
+    "classification": "b6e0b3fa",
+    "withdrawal": "39fe9350"
+  },
+  "coverage": {
+    "tours": 9,
+    "uniqueStages": 22,
+    "fatigueStagePasses": 22,
+    "classificationStagePasses": 22,
+    "withdrawalStagePasses": 12,
+    "forcedWithdrawalChecks": 8,
+    "deterministicSimulations": 112
+  },
+  "rulesReviewed": [
+    "V2 GC adjusted time then sum of ranks then rider ID",
+    "Positive canonical sprint and KOM points only; ties by rider ID",
+    "Finish every noncancelled stage for individual eligibility"
+  ],
+  "openItems": [
+    "Physical jersey wearing priority",
+    "Actual SQL classification writer and canonical point helper runtime",
+    "Natural DNF and production roster enforcement",
+    "Young and team classification runtime",
+    "Weather cancellation runtime",
+    "Amateur-specific scoring and prizes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
