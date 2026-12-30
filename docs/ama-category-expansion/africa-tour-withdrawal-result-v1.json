@@ -1,0 +1,46 @@
+{
+  "batch": "133D.2",
+  "tours": 4,
+  "stages": 12,
+  "passed": 12,
+  "failed": 0,
+  "simulations": 24,
+  "forcedWithdrawals": 4,
+  "exclusionChecksPassed": 8,
+  "results": [
+    {
+      "race": "NEW-014",
+      "withdrawn": "05",
+      "stage2Leader": "41",
+      "finalLeader": "41",
+      "finalFinishers": 59
+    },
+    {
+      "race": "NEW-035",
+      "withdrawn": "47",
+      "stage2Leader": "11",
+      "finalLeader": "11",
+      "finalFinishers": 59
+    },
+    {
+      "race": "NEW-056",
+      "withdrawn": "11",
+      "stage2Leader": "05",
+      "finalLeader": "05",
+      "finalFinishers": 59
+    },
+    {
+      "race": "NEW-077",
+      "withdrawn": "26",
+      "stage2Leader": "11",
+      "finalLeader": "47",
+      "finalFinishers": 59
+    }
+  ],
+  "limitations": [
+    "Forced DNS via local harness, not natural DNF or production roster enforcement",
+    "Local classification mirror, not actual SQL execution",
+    "Physical jersey priority unverified"
+  ],
+  "production_status": "NOT_APPROVED"
+}
