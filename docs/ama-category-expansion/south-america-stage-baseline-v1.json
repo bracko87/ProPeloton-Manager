@@ -1,0 +1,260 @@
+{
+  "entries": 23,
+  "newRaces": 20,
+  "reserve": 3,
+  "stages": [
+    {
+      "raceId": "NEW-008",
+      "stage": 1,
+      "name": "Mendoza Amateur Classic",
+      "distanceKm": 110,
+      "sourceStatus": "2026_ROUTE_VIA_POTRERILLOS_GPX_PENDING",
+      "reference": "route-assignment-south-america-03.csv",
+      "country": "AR"
+    },
+    {
+      "raceId": "NEW-019",
+      "stage": 1,
+      "name": "Maipo Amateur Classic",
+      "distanceKm": 90,
+      "sourceStatus": "TOUR_VARIANT_ENDPOINTS_GPX_PENDING",
+      "reference": "route-assignment-south-america-03.csv",
+      "country": "CL"
+    },
+    {
+      "raceId": "NEW-028",
+      "stage": 1,
+      "name": "Colonia Amateur Tour",
+      "distanceKm": 155.6,
+      "sourceStatus": "2019_PROGRAMME_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-07.csv",
+      "country": "UY"
+    },
+    {
+      "raceId": "NEW-028",
+      "stage": 2,
+      "name": "Colonia Amateur Tour",
+      "distanceKm": 183.1,
+      "sourceStatus": "2019_ROADBOOK_DISTANCE_180_6_CONFLICT_LENGTH_GPX_PENDING",
+      "reference": "route-assignment-south-america-07.csv",
+      "country": "UY"
+    },
+    {
+      "raceId": "NEW-028",
+      "stage": 3,
+      "name": "Colonia Amateur Tour",
+      "distanceKm": 147.6,
+      "sourceStatus": "2019_PROGRAMME_TRANSFER_REGION_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-07.csv",
+      "country": "UY"
+    },
+    {
+      "raceId": "NEW-029",
+      "stage": 1,
+      "name": "Florianópolis Amateur Classic",
+      "distanceKm": 59.47,
+      "sourceStatus": "ROADBOOK_TEAM_EVENT_ADAPTATION_MIN_DISTANCE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-08.csv",
+      "country": "BR"
+    },
+    {
+      "raceId": "NEW-030",
+      "stage": 1,
+      "name": "Ypacaraí Amateur Classic",
+      "distanceKm": 123,
+      "sourceStatus": "ORGANIZER_ROUTE_GPX_PENDING",
+      "reference": "route-assignment-south-america-03.csv",
+      "country": "PY"
+    },
+    {
+      "raceId": "NEW-038",
+      "stage": 1,
+      "name": "Serra Gaúcha Amateur Classic",
+      "distanceKm": 124.9,
+      "sourceStatus": "2025_EDITION_GPX_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-south-america-03.csv",
+      "country": "BR"
+    },
+    {
+      "raceId": "NEW-049",
+      "stage": 1,
+      "name": "Boyacá Amateur Tour",
+      "distanceKm": 136.4,
+      "sourceStatus": "PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-04.csv",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-049",
+      "stage": 2,
+      "name": "Boyacá Amateur Tour",
+      "distanceKm": 126,
+      "sourceStatus": "2016_PROGRAMME_GPX_ASCENT_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-06.csv",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-049",
+      "stage": 3,
+      "name": "Boyacá Amateur Tour",
+      "distanceKm": 101,
+      "sourceStatus": "2016_PROGRAMME_GPX_ASCENT_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-06.csv",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-050",
+      "stage": 1,
+      "name": "Cuenca Amateur Classic",
+      "distanceKm": 120,
+      "sourceStatus": "2020_PROGRAMME_GPX_SURFACE_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-08.csv",
+      "country": "EC"
+    },
+    {
+      "raceId": "NEW-060",
+      "stage": 1,
+      "name": "Cusco Amateur Classic",
+      "distanceKm": 129,
+      "sourceStatus": "UNCONFIRMED_EVENT_GPX_SURFACE_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-09.csv",
+      "country": "PE"
+    },
+    {
+      "raceId": "NEW-061",
+      "stage": 1,
+      "name": "Cochabamba Amateur Classic",
+      "distanceKm": 103.7,
+      "sourceStatus": "PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-04.csv",
+      "country": "BO"
+    },
+    {
+      "raceId": "NEW-070",
+      "stage": 1,
+      "name": "Sopó Amateur Tour",
+      "distanceKm": 152,
+      "sourceStatus": "REVISED_DUITAMA_CIRCUIT_PROPOSED_GPX_PENDING",
+      "reference": "https://federacioncolombianadeciclismo.com/?p=92708",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-070",
+      "stage": 2,
+      "name": "Sopó Amateur Tour",
+      "distanceKm": 150.9,
+      "sourceStatus": "PROPOSED_DUITAMA_TOCANCIPA_GPX_PENDING",
+      "reference": "https://federacioncolombianadeciclismo.com/recorrido-oficial-de-la-vuelta-a-colombia-masculina-2025/",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-070",
+      "stage": 3,
+      "name": "Sopó Amateur Tour",
+      "distanceKm": 137,
+      "sourceStatus": "PROPOSED_SOPO_BOGOTA_137_VS_139_TRANSFER_GPX_PENDING",
+      "reference": "south-america-stage-candidates-02.csv",
+      "country": "CO"
+    },
+    {
+      "raceId": "NEW-082",
+      "stage": 1,
+      "name": "Manta Amateur Classic",
+      "distanceKm": 115.3,
+      "sourceStatus": "SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-gfny.csv",
+      "country": "EC"
+    },
+    {
+      "raceId": "NEW-083",
+      "stage": 1,
+      "name": "Paracas Amateur Classic",
+      "distanceKm": 116,
+      "sourceStatus": "SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-gfny.csv",
+      "country": "PE"
+    },
+    {
+      "raceId": "NEW-092",
+      "stage": 1,
+      "name": "Cunha Amateur Classic",
+      "distanceKm": 110,
+      "sourceStatus": "2025_REVISED_COURSE_GPX_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-south-america-01.csv",
+      "country": "BR"
+    },
+    {
+      "raceId": "NEW-093",
+      "stage": 1,
+      "name": "San Luis Amateur Classic",
+      "distanceKm": 122.4,
+      "sourceStatus": "PUBLISHED_RACE_REFERENCE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-04.csv",
+      "country": "AR"
+    },
+    {
+      "raceId": "NEW-103",
+      "stage": 1,
+      "name": "Punta del Este Amateur Classic",
+      "distanceKm": 123.4,
+      "sourceStatus": "SOURCE_TOTALS_CONFIRMED_GEOMETRY_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-gfny.csv",
+      "country": "UY"
+    },
+    {
+      "raceId": "NEW-114",
+      "stage": 1,
+      "name": "Lake District Amateur Classic",
+      "distanceKm": 163,
+      "sourceStatus": "2025_EDITION_GPX_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-south-america-05.csv",
+      "country": "CL"
+    },
+    {
+      "raceId": "NEW-115",
+      "stage": 1,
+      "name": "Asunción Amateur Classic",
+      "distanceKm": 106.4,
+      "sourceStatus": "2025_MASTER_A_ROAD_RACE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-08.csv",
+      "country": "PY"
+    },
+    {
+      "raceId": "NEW-125",
+      "stage": 1,
+      "name": "Maldonado Amateur Classic",
+      "distanceKm": 119.7,
+      "sourceStatus": "2015_STAGE_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-south-america-05.csv",
+      "country": "UY"
+    },
+    {
+      "raceId": "NEW-126",
+      "stage": 1,
+      "name": "Santos Amateur Tour",
+      "distanceKm": 84.8,
+      "sourceStatus": "PAVED_REPORTED_CYCLEWAY_ADAPTATION_GPX_SAFETY_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-10.csv",
+      "country": "BR"
+    },
+    {
+      "raceId": "NEW-126",
+      "stage": 2,
+      "name": "Santos Amateur Tour",
+      "distanceKm": 70,
+      "sourceStatus": "2003_COMPETITIVE_EVENT_CIRCUIT_GEOMETRY_MIN_DISTANCE_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-10.csv",
+      "country": "BR"
+    },
+    {
+      "raceId": "NEW-126",
+      "stage": 3,
+      "name": "Santos Amateur Tour",
+      "distanceKm": 100,
+      "sourceStatus": "2005_RACE_PROGRAMME_GPX_CIRCUIT_ASCENT_TRANSFER_CLIMATE_PENDING",
+      "reference": "route-assignment-south-america-11.csv",
+      "country": "BR"
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
