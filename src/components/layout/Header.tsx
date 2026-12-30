@@ -319,7 +319,30 @@ export default function Header({
   const notificationRevisionRef = useRef(0)
   const [inboxUnreadCount, setInboxUnreadCount] = useState(0)
   const [blogUnreadCount, setBlogUnreadCount] = useState(0)
-  const menuUnreadCount = inboxUnreadCount + blogUnreadCount
+  const [forumUnreadCount, setForumUnreadCount] = useState(0)
+  useEffect(() => {
+    let alive = true
+    let busy = false
+    let last = 0
+    setForumUnreadCount(0)
+    if (!user?.id || user.is_anonymous) return
+    const refresh = async (force = false) => {
+      if (busy || (!force && Date.now() - last < 60000)) return
+      busy = true
+      last = Date.now()
+      try {
+        const { data, error } = await supabase.rpc('ppm_forum_unread_count_v1')
+        if (alive && !error) setForumUnreadCount(Math.max(0, Number(data) || 0))
+      } finally { busy = false }
+    }
+    const onRead = () => { void refresh(true) }
+    const onFocus = () => { void refresh() }
+    void refresh()
+    window.addEventListener('ppm-forum-read', onRead)
+    window.addEventListener('focus', onFocus)
+    return () => { alive = false; window.removeEventListener('ppm-forum-read', onRead); window.removeEventListener('focus', onFocus) }
+  }, [user?.id, user?.is_anonymous])
+  const menuUnreadCount = inboxUnreadCount + blogUnreadCount + forumUnreadCount
   useEffect(() => {
     let alive = true
     setBlogUnreadCount(0)
@@ -1308,12 +1331,12 @@ export default function Header({
               </div>
 
               <div className="py-1">
-                {profileMenuItems.filter(item => permanentlyRegistered || (item.path !== '/dashboard/pro' && item.path !== '/dashboard/invite-friends')).map(item => {
+                {profileMenuItems.filter(item => permanentlyRegistered || (item.path !== '/dashboard/pro' && item.path !== '/dashboard/invite-friends' && item.path !== '/dashboard/forum')).map(item => {
                   const isInboxItem =
                     item.path ===
                     '/dashboard/inbox'
                   const isBlogItem = item.path === '/dashboard/blog'
-                  const itemUnread = isInboxItem ? inboxUnreadCount : isBlogItem ? blogUnreadCount : 0
+                  const itemUnread = isInboxItem ? inboxUnreadCount : isBlogItem ? blogUnreadCount : item.path === '/dashboard/forum' ? forumUnreadCount : 0
 
                   if (item.action === 'logout') {
                     return (
