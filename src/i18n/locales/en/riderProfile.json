@@ -769,7 +769,22 @@
     "loading": "Loading…",
     "difference": "Difference {{value}}",
     "explanation": "Values are shown on the outside, attributes are centered, and mirrored bars show the difference for each rider. Green means higher, red means lower.",
-    "vs": "vs"
+    "vs": "vs",
+    "title": "Compare riders",
+    "selectUpToFour": "Select up to four eligible riders.",
+    "ownTeam": "My team",
+    "scouted": "Scouted",
+    "shortlisted": "Shortlisted",
+    "filter_all": "All",
+    "filter_shortlist": "Shortlist",
+    "search": "Search riders",
+    "scoutRider": "Scout rider",
+    "remove": "Remove",
+    "technical": "Technical",
+    "physical": "Physical",
+    "mental": "Mental",
+    "filter_own": "My team",
+    "filter_scouted": "Scouted"
   },
   "championshipMedals": {
     "nationalRoad": "National Road Championship",

@@ -234,7 +234,8 @@
     "coinCostHelp": "Vengono utilizzate le due aggiunte gratuite. Questa aggiunta costa {{coins}}.",
     "freeHelp": "{{count}} free shortlist addition(s) lasciato oggi.",
     "updateFailed": "Aggiornamento della lista corta non riuscito.",
-    "loadFailed": "Caricamento della shortlist non riuscito."
+    "loadFailed": "Caricamento della shortlist non riuscito.",
+    "compareRider": "Confronta corridore"
   },
   "staffMarket": {
     "title": "Personale disponibile",

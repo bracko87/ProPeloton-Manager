@@ -769,7 +769,22 @@
     "loading": "Chargement…",
     "difference": "Différence {{value}}",
     "explanation": "Les valeurs sont affichées à l'extérieur, les attributs sont centrés et les barres miroirs montrent la différence pour chaque coureur. Vert signifie plus haut, rouge signifie plus bas.",
-    "vs": "vs"
+    "vs": "vs",
+    "title": "Comparer les coureurs",
+    "selectUpToFour": "Sélectionnez jusqu’à quatre coureurs admissibles.",
+    "ownTeam": "Mon équipe",
+    "scouted": "Observé",
+    "shortlisted": "Présélectionné",
+    "filter_all": "Tous",
+    "filter_shortlist": "Présélection",
+    "search": "Rechercher des coureurs",
+    "scoutRider": "Observer le coureur",
+    "remove": "Retirer",
+    "technical": "Technique",
+    "physical": "Physique",
+    "mental": "Mental",
+    "filter_own": "Mon équipe",
+    "filter_scouted": "Observé"
   },
   "championshipMedals": {
     "nationalRoad": "Championnat national sur route",

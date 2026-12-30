@@ -234,7 +234,8 @@
     "coinCostHelp": "Your two free additions are used. This addition costs {{coins}} coin.",
     "freeHelp": "{{count}} free shortlist addition(s) left today.",
     "updateFailed": "Failed to update the shortlist.",
-    "loadFailed": "Failed to load shortlist."
+    "loadFailed": "Failed to load shortlist.",
+    "compareRider": "Compare rider"
   },
   "staffMarket": {
     "title": "Available Staff",

@@ -234,7 +234,8 @@
     "coinCostHelp": "Ihre beiden kostenlosen Ergänzungen werden verwendet. {{coins}} - Nein.",
     "freeHelp": "{{count}} Kostenlose Shortlist Ergänzung(en) heute verlassen.",
     "updateFailed": "Die Shortlist konnte nicht aktualisiert werden.",
-    "loadFailed": "Die Shortlist konnte nicht geladen werden."
+    "loadFailed": "Die Shortlist konnte nicht geladen werden.",
+    "compareRider": "Fahrer vergleichen"
   },
   "staffMarket": {
     "title": "Verfügbares Personal",

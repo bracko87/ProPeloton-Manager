@@ -769,7 +769,22 @@
     "loading": "Učitavanje…",
     "difference": "Razlika {{value}}",
     "explanation": "Vrijednosti su prikazane spolja, atributi su u sredini, a ogledalne trake prikazuju razliku za svakog vozača. Zelena znači više, crvena manje.",
-    "vs": "vs"
+    "vs": "vs",
+    "title": "Usporedi vozače",
+    "selectUpToFour": "Odaberi do četiri dostupna vozača.",
+    "ownTeam": "Moja momčad",
+    "scouted": "Skautiran",
+    "shortlisted": "U užem izboru",
+    "filter_all": "Svi",
+    "filter_shortlist": "Uži izbor",
+    "search": "Traži vozače",
+    "scoutRider": "Skautiraj vozača",
+    "remove": "Ukloni",
+    "technical": "Tehnika",
+    "physical": "Fizičke",
+    "mental": "Mentalne",
+    "filter_own": "Moja momčad",
+    "filter_scouted": "Skautiran"
   },
   "championshipMedals": {
     "nationalRoad": "Državno prvenstvo u cestovnom biciklizmu",
