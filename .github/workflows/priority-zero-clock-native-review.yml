@@ -1,0 +1,26 @@
+name: Priority Zero clock outbox PostgreSQL 17 review (no deployment)
+on:
+  push:
+    branches: [review/priority-zero-scheduler-v2]
+    paths:
+      - 'review/priority-zero-scheduler/clock/**'
+      - '.github/workflows/priority-zero-clock-native-review.yml'
+permissions:
+  contents: read
+jobs:
+  clock-outbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          persist-credentials: false
+      - name: Native PostgreSQL 17.6 clock and scheduler regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm --network none -v "$PWD/review/priority-zero-scheduler:/review:ro" postgres:17.6 bash -euc '
+            export PG_BIN=/usr/lib/postgresql/17/bin
+            runuser -u postgres -- bash /review/clock/native.sh
+            runuser -u postgres -- bash /review/native-regression.sh
+          '
