@@ -463,6 +463,17 @@
     "km_marker": "Kilometar",
     "time_loss_seconds": "Izgubljeno vrijeme (s)",
     "caused_dnf": "Uzrokovao odustajanje",
-    "readStageReport": "Pročitaj izvješće etape"
+    "readStageReport": "Pročitaj izvješće etape",
+    "rider_not_eligible_to_start": "Vozač nije imao pravo starta",
+    "mixed_attack_outcomes": "Mješoviti ishodi napada",
+    "successful_attack_recorded": "Zabilježen uspješan napad",
+    "recorded_attempts_failed": "Zabilježeni pokušaji nisu uspjeli",
+    "no_success_recorded_attempt_unknown": "Nema zabilježenog uspjeha; pokušaj neizvjestan",
+    "insufficient_outcome_evidence": "Nedovoljno podataka o ishodu",
+    "review_resource_shortages": "Provjeriti nedostatak resursa",
+    "review_nutrition_penalty": "Provjeriti prehrambene kazne",
+    "review_recovery_before_next_race": "Provjeriti oporavak prije sljedeće utrke",
+    "review_failed_attack_timing": "Preispitati trenutak neuspjelih napada",
+    "review_effort_if_conserving_energy": "Preispitati napor pri štednji energije"
   }
 }
