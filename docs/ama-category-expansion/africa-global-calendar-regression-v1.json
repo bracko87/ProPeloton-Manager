@@ -1,0 +1,55 @@
+{
+  "status": "DATE_ONLY",
+  "before": 269,
+  "after": 260,
+  "added": [
+    [
+      "NEW-126",
+      "RES-026"
+    ]
+  ],
+  "removed": [
+    [
+      "NEW-007",
+      "NEW-079"
+    ],
+    [
+      "NEW-121",
+      "NEW-123"
+    ],
+    [
+      "NEW-121",
+      "NEW-125"
+    ],
+    [
+      "NEW-121",
+      "NEW-127"
+    ],
+    [
+      "NEW-121",
+      "NEW-128"
+    ],
+    [
+      "NEW-121",
+      "NEW-129"
+    ],
+    [
+      "NEW-122",
+      "NEW-124"
+    ],
+    [
+      "NEW-122",
+      "NEW-126"
+    ],
+    [
+      "NEW-122",
+      "NEW-130"
+    ],
+    [
+      "NEW-126",
+      "RES-024"
+    ]
+  ],
+  "scope": "200 master entries, proposed 11 African changes only; overlap is not necessarily a conflict for different teams",
+  "production_status": "NOT_APPROVED"
+}
