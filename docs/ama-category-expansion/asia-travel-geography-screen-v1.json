@@ -1,0 +1,608 @@
+{
+  "status": "ESTIMATED",
+  "proxyCoordinates": {
+    "IN": [
+      28.6,
+      77.2
+    ],
+    "KH": [
+      11.6,
+      104.9
+    ],
+    "KW": [
+      29.4,
+      48
+    ],
+    "MM": [
+      19.8,
+      96.1
+    ],
+    "LK": [
+      6.9,
+      79.9
+    ],
+    "TH": [
+      13.8,
+      100.5
+    ],
+    "MY": [
+      3.1,
+      101.7
+    ],
+    "VN": [
+      21,
+      105.8
+    ],
+    "BD": [
+      23.8,
+      90.4
+    ],
+    "MV": [
+      4.2,
+      73.5
+    ],
+    "YE": [
+      15.4,
+      44.2
+    ],
+    "PH": [
+      14.6,
+      121
+    ],
+    "TW": [
+      25,
+      121.5
+    ],
+    "PK": [
+      33.7,
+      73.1
+    ],
+    "TR": [
+      39.9,
+      32.9
+    ],
+    "LB": [
+      33.9,
+      35.5
+    ],
+    "GE": [
+      41.7,
+      44.8
+    ],
+    "BT": [
+      27.5,
+      89.6
+    ],
+    "KZ": [
+      51.2,
+      71.4
+    ],
+    "JP": [
+      35.7,
+      139.7
+    ],
+    "KG": [
+      42.9,
+      74.6
+    ],
+    "MN": [
+      47.9,
+      106.9
+    ],
+    "TJ": [
+      38.6,
+      68.8
+    ],
+    "KR": [
+      37.6,
+      127
+    ],
+    "CN": [
+      39.9,
+      116.4
+    ],
+    "AM": [
+      40.2,
+      44.5
+    ],
+    "UZ": [
+      41.3,
+      69.2
+    ],
+    "JO": [
+      31.9,
+      35.9
+    ],
+    "NP": [
+      27.7,
+      85.3
+    ],
+    "TM": [
+      38,
+      58.4
+    ],
+    "OM": [
+      23.6,
+      58.4
+    ],
+    "AE": [
+      24.5,
+      54.4
+    ],
+    "SY": [
+      33.5,
+      36.3
+    ],
+    "ID": [
+      -6.2,
+      106.8
+    ]
+  },
+  "pairs": [
+    {
+      "from": "NEW-006",
+      "to": "NEW-007",
+      "fromCountry": "IN",
+      "toCountry": "KH",
+      "gap": 3,
+      "proxyKm": 3440,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-007",
+      "to": "RES-034",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3,
+      "proxyKm": null,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-034",
+      "to": "RES-035",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3,
+      "proxyKm": null,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-035",
+      "to": "RES-036",
+      "fromCountry": "KH",
+      "toCountry": "KH",
+      "gap": 3,
+      "proxyKm": null,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-036",
+      "to": "RES-037",
+      "fromCountry": "KH",
+      "toCountry": "KW",
+      "gap": 3,
+      "proxyKm": 6184,
+      "target": 6,
+      "shortfall": 3
+    },
+    {
+      "from": "RES-037",
+      "to": "RES-044",
+      "fromCountry": "KW",
+      "toCountry": "MM",
+      "gap": 3,
+      "proxyKm": 4944,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-044",
+      "to": "NEW-015",
+      "fromCountry": "MM",
+      "toCountry": "LK",
+      "gap": 4,
+      "proxyKm": 2261,
+      "target": 5,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-015",
+      "to": "NEW-016",
+      "fromCountry": "LK",
+      "toCountry": "TH",
+      "gap": 1,
+      "proxyKm": 2379,
+      "target": 5,
+      "shortfall": 4
+    },
+    {
+      "from": "NEW-016",
+      "to": "NEW-017",
+      "fromCountry": "TH",
+      "toCountry": "MY",
+      "gap": 1,
+      "proxyKm": 1197,
+      "target": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-017",
+      "to": "NEW-018",
+      "fromCountry": "MY",
+      "toCountry": "VN",
+      "gap": 1,
+      "proxyKm": 2039,
+      "target": 4,
+      "shortfall": 3
+    },
+    {
+      "from": "NEW-018",
+      "to": "RES-003",
+      "fromCountry": "VN",
+      "toCountry": "BD",
+      "gap": 1,
+      "proxyKm": 1613,
+      "target": 4,
+      "shortfall": 3
+    },
+    {
+      "from": "RES-003",
+      "to": "RES-031",
+      "fromCountry": "BD",
+      "toCountry": "IN",
+      "gap": 1,
+      "proxyKm": 1420,
+      "target": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-031",
+      "to": "RES-047",
+      "fromCountry": "IN",
+      "toCountry": "MV",
+      "gap": 1,
+      "proxyKm": 2741,
+      "target": 5,
+      "shortfall": 4
+    },
+    {
+      "from": "RES-047",
+      "to": "RES-069",
+      "fromCountry": "MV",
+      "toCountry": "YE",
+      "gap": 1,
+      "proxyKm": 3437,
+      "target": 5,
+      "shortfall": 4
+    },
+    {
+      "from": "RES-069",
+      "to": "NEW-026",
+      "fromCountry": "YE",
+      "toCountry": "PH",
+      "gap": 7,
+      "proxyKm": 8200,
+      "target": 6,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-026",
+      "to": "NEW-027",
+      "fromCountry": "PH",
+      "toCountry": "TW",
+      "gap": 3,
+      "proxyKm": 1158,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-027",
+      "to": "RES-053",
+      "fromCountry": "TW",
+      "toCountry": "PK",
+      "gap": 3,
+      "proxyKm": 4746,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-053",
+      "to": "NEW-036",
+      "fromCountry": "PK",
+      "toCountry": "TR",
+      "gap": 22,
+      "proxyKm": 3614,
+      "target": 5,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-036",
+      "to": "NEW-037",
+      "fromCountry": "TR",
+      "toCountry": "VN",
+      "gap": 3,
+      "proxyKm": 7102,
+      "target": 6,
+      "shortfall": 3
+    },
+    {
+      "from": "NEW-037",
+      "to": "RES-038",
+      "fromCountry": "VN",
+      "toCountry": "LB",
+      "gap": 3,
+      "proxyKm": 6954,
+      "target": 6,
+      "shortfall": 3
+    },
+    {
+      "from": "RES-038",
+      "to": "NEW-047",
+      "fromCountry": "LB",
+      "toCountry": "GE",
+      "gap": 24,
+      "proxyKm": 1190,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-047",
+      "to": "RES-009",
+      "fromCountry": "GE",
+      "toCountry": "BT",
+      "gap": 6,
+      "proxyKm": 4337,
+      "target": 5,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-009",
+      "to": "NEW-058",
+      "fromCountry": "BT",
+      "toCountry": "KZ",
+      "gap": 25,
+      "proxyKm": 3046,
+      "target": 5,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-058",
+      "to": "NEW-059",
+      "fromCountry": "KZ",
+      "toCountry": "JP",
+      "gap": 3,
+      "proxyKm": 5559,
+      "target": 6,
+      "shortfall": 3
+    },
+    {
+      "from": "NEW-059",
+      "to": "NEW-068",
+      "fromCountry": "JP",
+      "toCountry": "KG",
+      "gap": 27,
+      "proxyKm": 5519,
+      "target": 6,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-068",
+      "to": "NEW-069",
+      "fromCountry": "KG",
+      "toCountry": "MN",
+      "gap": 3,
+      "proxyKm": 2562,
+      "target": 4,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-069",
+      "to": "RES-033",
+      "fromCountry": "MN",
+      "toCountry": "KG",
+      "gap": 3,
+      "proxyKm": 2562,
+      "target": 4,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-033",
+      "to": "RES-045",
+      "fromCountry": "KG",
+      "toCountry": "MN",
+      "gap": 3,
+      "proxyKm": 2562,
+      "target": 4,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-045",
+      "to": "RES-061",
+      "fromCountry": "MN",
+      "toCountry": "TJ",
+      "gap": 3,
+      "proxyKm": 3217,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-061",
+      "to": "NEW-080",
+      "fromCountry": "TJ",
+      "toCountry": "KR",
+      "gap": 16,
+      "proxyKm": 5005,
+      "target": 6,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-080",
+      "to": "NEW-081",
+      "fromCountry": "KR",
+      "toCountry": "CN",
+      "gap": 3,
+      "proxyKm": 953,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-081",
+      "to": "NEW-048",
+      "fromCountry": "CN",
+      "toCountry": "AM",
+      "gap": 5,
+      "proxyKm": 5939,
+      "target": 6,
+      "shortfall": 1
+    },
+    {
+      "from": "NEW-048",
+      "to": "NEW-090",
+      "fromCountry": "AM",
+      "toCountry": "CN",
+      "gap": 23,
+      "proxyKm": 5939,
+      "target": 6,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-090",
+      "to": "NEW-091",
+      "fromCountry": "CN",
+      "toCountry": "CN",
+      "gap": 3,
+      "proxyKm": null,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-091",
+      "to": "RES-066",
+      "fromCountry": "CN",
+      "toCountry": "UZ",
+      "gap": 3,
+      "proxyKm": 3938,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-066",
+      "to": "NEW-101",
+      "fromCountry": "UZ",
+      "toCountry": "TR",
+      "gap": 18,
+      "proxyKm": 3046,
+      "target": 5,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-101",
+      "to": "NEW-102",
+      "fromCountry": "TR",
+      "toCountry": "JO",
+      "gap": 3,
+      "proxyKm": 930,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-102",
+      "to": "RES-032",
+      "fromCountry": "JO",
+      "toCountry": "JO",
+      "gap": 3,
+      "proxyKm": null,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-032",
+      "to": "RES-050",
+      "fromCountry": "JO",
+      "toCountry": "NP",
+      "gap": 3,
+      "proxyKm": 4749,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-050",
+      "to": "RES-062",
+      "fromCountry": "NP",
+      "toCountry": "TM",
+      "gap": 3,
+      "proxyKm": 2748,
+      "target": 4,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-062",
+      "to": "NEW-112",
+      "fromCountry": "TM",
+      "toCountry": "OM",
+      "gap": 14,
+      "proxyKm": 1601,
+      "target": 4,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-112",
+      "to": "NEW-113",
+      "fromCountry": "OM",
+      "toCountry": "AE",
+      "gap": 3,
+      "proxyKm": 418,
+      "target": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-113",
+      "to": "RES-058",
+      "fromCountry": "AE",
+      "toCountry": "SY",
+      "gap": 3,
+      "proxyKm": 2020,
+      "target": 4,
+      "shortfall": 1
+    },
+    {
+      "from": "RES-058",
+      "to": "NEW-123",
+      "fromCountry": "SY",
+      "toCountry": "TH",
+      "gap": 22,
+      "proxyKm": 6788,
+      "target": 6,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-123",
+      "to": "NEW-124",
+      "fromCountry": "TH",
+      "toCountry": "ID",
+      "gap": 3,
+      "proxyKm": 2330,
+      "target": 5,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-124",
+      "to": "NEW-006",
+      "fromCountry": "ID",
+      "toCountry": "IN",
+      "gap": 33,
+      "proxyKm": 5003,
+      "target": 6,
+      "shortfall": 0
+    }
+  ],
+  "limitations": [
+    "Approximate capital/major city proxies, not race venues or actual routes",
+    "Island rule heuristic",
+    "Domestic distance unknown"
+  ]
+}
