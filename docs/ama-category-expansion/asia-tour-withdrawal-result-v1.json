@@ -1,0 +1,56 @@
+{
+  "status": "LOCAL_PASS",
+  "tours": 3,
+  "stages": 9,
+  "passed": 9,
+  "simulations": 18,
+  "withdrawalChecks": 6,
+  "failed": 0,
+  "results": [
+    {
+      "id": "NEW-007",
+      "withdrawn": 47,
+      "gc": 41,
+      "sprint": 41,
+      "kom": 11,
+      "finishers": [
+        60,
+        59,
+        59
+      ],
+      "finalRecoveredFatigue": 17.728813559322035
+    },
+    {
+      "id": "NEW-091",
+      "withdrawn": 47,
+      "gc": 41,
+      "sprint": 41,
+      "kom": 57,
+      "finishers": [
+        60,
+        59,
+        59
+      ],
+      "finalRecoveredFatigue": 15.389830508474576
+    },
+    {
+      "id": "NEW-112",
+      "withdrawn": 11,
+      "gc": 47,
+      "sprint": 26,
+      "kom": 21,
+      "finishers": [
+        60,
+        59,
+        59
+      ],
+      "finalRecoveredFatigue": 31.864406779661017
+    }
+  ],
+  "source": "User supplied local CMD output",
+  "limitations": [
+    "Forced DNS via local eliminated set, not natural DNF or production roster enforcement",
+    "Local cumulative classifications, not database writer"
+  ],
+  "production_status": "NOT_APPROVED"
+}
