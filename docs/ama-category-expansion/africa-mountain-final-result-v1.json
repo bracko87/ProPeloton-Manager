@@ -1,0 +1,28 @@
+{
+  "batch": "132H.5",
+  "status": "LOCAL_TEST_PASS",
+  "regression": {
+    "passed": 19,
+    "failed": 0
+  },
+  "membership": [
+    {
+      "flag": false,
+      "riders": 60,
+      "groups": 2,
+      "passed": true
+    },
+    {
+      "flag": true,
+      "riders": 60,
+      "groups": 3,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "Synthetic positive control only",
+    "Production flag activation not verified",
+    "Repeated neutral tactical labels are not independent tactical tests"
+  ],
+  "production_status": "NOT_APPROVED"
+}
