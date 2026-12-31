@@ -1,0 +1,721 @@
+{
+  "entries": [
+    {
+      "id": "NEW-011",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Adelaide Hills Amateur Tour",
+      "start": 5,
+      "end": 6,
+      "venueProxy": [
+        -34.93,
+        138.6
+      ]
+    },
+    {
+      "id": "NEW-022",
+      "region": "Oceania",
+      "country": "NZ",
+      "name": "Hawke’s Bay Amateur Tour",
+      "start": 31,
+      "end": 32,
+      "venueProxy": [
+        -39.49,
+        176.91
+      ]
+    },
+    {
+      "id": "NEW-033",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Great Ocean Road Amateur Tour",
+      "start": 59,
+      "end": 60,
+      "venueProxy": [
+        -38.34,
+        144.32
+      ]
+    },
+    {
+      "id": "NEW-043",
+      "region": "Oceania",
+      "country": "FJ",
+      "name": "Coral Coast Amateur Classic",
+      "start": 90,
+      "end": 90,
+      "venueProxy": [
+        -18.15,
+        177.5
+      ]
+    },
+    {
+      "id": "NEW-044",
+      "region": "Oceania",
+      "country": "NC",
+      "name": "Nouméa Amateur Tour",
+      "start": 93,
+      "end": 94,
+      "venueProxy": [
+        -22.27,
+        166.45
+      ]
+    },
+    {
+      "id": "NEW-055",
+      "region": "Oceania",
+      "country": "PF",
+      "name": "Tahiti Amateur Tour",
+      "start": 120,
+      "end": 121,
+      "venueProxy": [
+        -17.54,
+        -149.57
+      ]
+    },
+    {
+      "id": "NEW-064",
+      "region": "Oceania",
+      "country": "FJ",
+      "name": "Viti Levu Amateur Classic",
+      "start": 151,
+      "end": 151,
+      "venueProxy": [
+        -17.8,
+        178.1
+      ]
+    },
+    {
+      "id": "NEW-065",
+      "region": "Oceania",
+      "country": "VU",
+      "name": "Port Vila Amateur Classic",
+      "start": 154,
+      "end": 154,
+      "venueProxy": [
+        -17.73,
+        168.32
+      ]
+    },
+    {
+      "id": "NEW-075",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Darwin Amateur Classic",
+      "start": 181,
+      "end": 181,
+      "venueProxy": [
+        -12.46,
+        130.84
+      ]
+    },
+    {
+      "id": "NEW-076",
+      "region": "Oceania",
+      "country": "WS",
+      "name": "Savai'i Amateur Classic",
+      "start": 184,
+      "end": 184,
+      "venueProxy": [
+        -13.65,
+        -172.4
+      ]
+    },
+    {
+      "id": "NEW-087",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Townsville Amateur Classic",
+      "start": 212,
+      "end": 212,
+      "venueProxy": [
+        -19.26,
+        146.82
+      ]
+    },
+    {
+      "id": "RES-002",
+      "region": "Oceania",
+      "country": "AS",
+      "name": "Tour of Tutuila",
+      "start": 215,
+      "end": 217,
+      "venueProxy": [
+        -14.28,
+        -170.7
+      ]
+    },
+    {
+      "id": "RES-052",
+      "region": "Oceania",
+      "country": "PG",
+      "name": "Grand Prix Papua New Guinea",
+      "start": 220,
+      "end": 220,
+      "venueProxy": [
+        -9.48,
+        147.15
+      ]
+    },
+    {
+      "id": "RES-063",
+      "region": "Oceania",
+      "country": "TO",
+      "name": "Kingdom of Tonga Classic",
+      "start": 223,
+      "end": 223,
+      "venueProxy": [
+        -21.14,
+        -175.2
+      ]
+    },
+    {
+      "id": "RES-067",
+      "region": "Oceania",
+      "country": "VU",
+      "name": "Vanuatu Island Classic",
+      "start": 226,
+      "end": 226,
+      "venueProxy": [
+        -17.73,
+        168.32
+      ]
+    },
+    {
+      "id": "RES-068",
+      "region": "Oceania",
+      "country": "WS",
+      "name": "Samoa Island Classic",
+      "start": 229,
+      "end": 229,
+      "venueProxy": [
+        -13.83,
+        -171.76
+      ]
+    },
+    {
+      "id": "NEW-097",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Sunshine Coast Amateur Classic",
+      "start": 243,
+      "end": 243,
+      "venueProxy": [
+        -26.65,
+        153.07
+      ]
+    },
+    {
+      "id": "NEW-098",
+      "region": "Oceania",
+      "country": "CK",
+      "name": "Rarotonga Amateur Tour",
+      "start": 246,
+      "end": 248,
+      "venueProxy": [
+        -21.23,
+        -159.78
+      ]
+    },
+    {
+      "id": "NEW-108",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Perth Amateur Classic",
+      "start": 273,
+      "end": 273,
+      "venueProxy": [
+        -31.95,
+        115.86
+      ]
+    },
+    {
+      "id": "NEW-109",
+      "region": "Oceania",
+      "country": "NZ",
+      "name": "Canterbury Amateur Classic",
+      "start": 276,
+      "end": 276,
+      "venueProxy": [
+        -43.53,
+        172.63
+      ]
+    },
+    {
+      "id": "NEW-120",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Geelong Amateur Classic",
+      "start": 304,
+      "end": 304,
+      "venueProxy": [
+        -38.15,
+        144.36
+      ]
+    },
+    {
+      "id": "NEW-129",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Brisbane Amateur Classic",
+      "start": 334,
+      "end": 334,
+      "venueProxy": [
+        -27.47,
+        153.03
+      ]
+    },
+    {
+      "id": "NEW-130",
+      "region": "Oceania",
+      "country": "FJ",
+      "name": "Lautoka Amateur Classic",
+      "start": 337,
+      "end": 337,
+      "venueProxy": [
+        -17.62,
+        177.45
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "from": "NEW-011",
+      "to": "NEW-022",
+      "km": 3404,
+      "target": 5,
+      "gap": 25,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-022",
+      "to": "NEW-033",
+      "km": 2807,
+      "target": 5,
+      "gap": 27,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-033",
+      "to": "NEW-043",
+      "km": 3915,
+      "target": 5,
+      "gap": 30,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-043",
+      "to": "NEW-044",
+      "km": 1240,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-044",
+      "to": "NEW-055",
+      "km": 4613,
+      "target": 5,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-055",
+      "to": "NEW-064",
+      "km": 3421,
+      "target": 5,
+      "gap": 30,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-064",
+      "to": "NEW-065",
+      "km": 1036,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-065",
+      "to": "NEW-075",
+      "km": 4059,
+      "target": 5,
+      "gap": 27,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-075",
+      "to": "NEW-076",
+      "km": 6135,
+      "target": 6,
+      "gap": 3,
+      "shortfall": 3
+    },
+    {
+      "from": "NEW-076",
+      "to": "NEW-087",
+      "km": 4383,
+      "target": 5,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-087",
+      "to": "RES-002",
+      "km": 4546,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-002",
+      "to": "RES-052",
+      "km": 4611,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-052",
+      "to": "RES-063",
+      "km": 4228,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-063",
+      "to": "RES-067",
+      "km": 1768,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-067",
+      "to": "RES-068",
+      "km": 2174,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-068",
+      "to": "NEW-097",
+      "km": 3920,
+      "target": 5,
+      "gap": 14,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-097",
+      "to": "NEW-098",
+      "km": 4803,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-098",
+      "to": "NEW-108",
+      "km": 8270,
+      "target": 6,
+      "gap": 25,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-108",
+      "to": "NEW-109",
+      "km": 5053,
+      "target": 6,
+      "gap": 3,
+      "shortfall": 3
+    },
+    {
+      "from": "NEW-109",
+      "to": "NEW-120",
+      "km": 2439,
+      "target": 5,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-120",
+      "to": "NEW-129",
+      "km": 1436,
+      "target": 3,
+      "gap": 30,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-129",
+      "to": "NEW-130",
+      "km": 2730,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-130",
+      "to": "NEW-011",
+      "km": 4289,
+      "target": 5,
+      "gap": 33,
+      "shortfall": 0
+    }
+  ],
+  "changes": [
+    {
+      "id": "NEW-043",
+      "region": "Oceania",
+      "country": "FJ",
+      "name": "Coral Coast Amateur Classic",
+      "start": 90,
+      "end": 90,
+      "newStart": 88,
+      "newEnd": 88,
+      "shift": -2
+    },
+    {
+      "id": "NEW-064",
+      "region": "Oceania",
+      "country": "FJ",
+      "name": "Viti Levu Amateur Classic",
+      "start": 151,
+      "end": 151,
+      "newStart": 149,
+      "newEnd": 149,
+      "shift": -2
+    },
+    {
+      "id": "NEW-075",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Darwin Amateur Classic",
+      "start": 181,
+      "end": 181,
+      "newStart": 178,
+      "newEnd": 178,
+      "shift": -3
+    },
+    {
+      "id": "NEW-087",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Townsville Amateur Classic",
+      "start": 212,
+      "end": 212,
+      "newStart": 206,
+      "newEnd": 206,
+      "shift": -6
+    },
+    {
+      "id": "RES-002",
+      "region": "Oceania",
+      "country": "AS",
+      "name": "Tour of Tutuila",
+      "start": 215,
+      "end": 217,
+      "newStart": 211,
+      "newEnd": 213,
+      "shift": -4
+    },
+    {
+      "id": "RES-052",
+      "region": "Oceania",
+      "country": "PG",
+      "name": "Grand Prix Papua New Guinea",
+      "start": 220,
+      "end": 220,
+      "newStart": 218,
+      "newEnd": 218,
+      "shift": -2
+    },
+    {
+      "id": "RES-067",
+      "region": "Oceania",
+      "country": "VU",
+      "name": "Vanuatu Island Classic",
+      "start": 226,
+      "end": 226,
+      "newStart": 228,
+      "newEnd": 228,
+      "shift": 2
+    },
+    {
+      "id": "RES-068",
+      "region": "Oceania",
+      "country": "WS",
+      "name": "Samoa Island Classic",
+      "start": 229,
+      "end": 229,
+      "newStart": 233,
+      "newEnd": 233,
+      "shift": 4
+    },
+    {
+      "id": "NEW-097",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Sunshine Coast Amateur Classic",
+      "start": 243,
+      "end": 243,
+      "newStart": 241,
+      "newEnd": 241,
+      "shift": -2
+    },
+    {
+      "id": "NEW-108",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Perth Amateur Classic",
+      "start": 273,
+      "end": 273,
+      "newStart": 270,
+      "newEnd": 270,
+      "shift": -3
+    },
+    {
+      "id": "NEW-129",
+      "region": "Oceania",
+      "country": "AU",
+      "name": "Brisbane Amateur Classic",
+      "start": 334,
+      "end": 334,
+      "newStart": 332,
+      "newEnd": 332,
+      "shift": -2
+    }
+  ],
+  "risk": [
+    {
+      "id": "NEW-011",
+      "risk": "heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-022",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-033",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-043",
+      "risk": "cyclone/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-044",
+      "risk": "cyclone/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-055",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-064",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-065",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-075",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-076",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-087",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-002",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-052",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-063",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-067",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-068",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-097",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-098",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-108",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-109",
+      "risk": "cool/wind",
+      "verified": false
+    },
+    {
+      "id": "NEW-120",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-129",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-130",
+      "risk": "cyclone/heat",
+      "verified": false
+    }
+  ],
+  "global": {
+    "original": 269,
+    "previous": 200,
+    "combined": 178,
+    "entries": 200,
+    "durationChanges": 0,
+    "invalid": 0
+  },
+  "remaining": 0,
+  "limitations": [
+    "Approximate venue proxies, not flight itineraries",
+    "Climate qualitative only",
+    "No master changes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
