@@ -1,4 +1,5 @@
 import React,{useState,useEffect,useRef} from 'react';
+import {createPortal} from 'react-dom';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
 type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean};
@@ -6,6 +7,7 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  const [state,setState]=useState<'idle'|'loading'|'ready'|'unavailable'|'error'>('idle');
  const [report,setReport]=useState<Record<string,unknown>|null>(null);
  const autoOpened=useRef(false);
+ useEffect(()=>{if(state!=='ready')return;const old=document.title;document.title=t(oneDay?'raceReport':'stageReport');return()=>{document.title=old}},[state,oneDay,t]);
  useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
  async function open(){
  if(state==='loading')return;
@@ -23,10 +25,10 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  }catch{setReport(null);setState('error');}
  }
  return <div className="space-y-3">
- <button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-lg bg-primary text-primary-foreground px-4 py-2 font-medium disabled:opacity-50">
+ <button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-lg bg-yellow-400 text-slate-950 hover:bg-yellow-300 px-4 py-3 font-semibold disabled:opacity-50">
  {t(state==='loading'?'loading':state==='ready'?'closeReport':oneDay?'raceReport':'stageReport')}
  </button>
  <div role="status">{state==='unavailable'?t('reportUnavailable'):state==='error'?t('reportError'):null}</div>
- {state==='ready'&&report&&<div className="fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4" role="dialog" aria-modal="true"><div className="mx-auto max-w-6xl rounded-lg bg-card text-card-foreground p-5 shadow-xl"><button type="button" className="mb-4 rounded border px-4 py-2" onClick={()=>{setReport(null);setState('idle')}}>{t('closeReport')}</button>{import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname)&&<p className="mb-4 text-sm">Local test — fictional report data</p>}<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/></div></div>}
+ {state==='ready'&&report&&createPortal(<main className="fixed inset-0 z-[100] overflow-y-auto bg-background text-foreground p-4 md:p-8" role="main"><div className="mx-auto max-w-7xl space-y-4"><button type="button" className="mb-4 rounded border px-4 py-2" onClick={()=>{setReport(null);setState('idle')}}>{t('closeReport')}</button>{import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname)&&<p className="mb-4 text-sm">Local test — fictional report data</p>}<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/></div></main>,document.body)}
  </div>;
 }
