@@ -1,0 +1,112 @@
+{
+  "status": "LOCAL_PASS",
+  "tours": 6,
+  "baselineStages": 13,
+  "withdrawalStages": 13,
+  "simulations": 52,
+  "withdrawalChecks": 7,
+  "failed": 0,
+  "results": [
+    {
+      "id": "NEW-011",
+      "fatigue": [
+        10,
+        17.033333333333335,
+        25.083333333333332
+      ],
+      "gc": 11,
+      "sprint": 11,
+      "kom": 47,
+      "withdrawn": 11,
+      "newGc": 47,
+      "newSprint": 47,
+      "newKom": 47
+    },
+    {
+      "id": "NEW-022",
+      "fatigue": [
+        10,
+        12.883333333333333,
+        13.6
+      ],
+      "gc": 29,
+      "sprint": 11,
+      "sprintTies": 2,
+      "kom": 11,
+      "withdrawn": 11,
+      "newGc": 29,
+      "newSprint": 47,
+      "newKom": 5
+    },
+    {
+      "id": "NEW-033",
+      "fatigue": [
+        10,
+        17.55,
+        21.983333333333334
+      ],
+      "gc": 11,
+      "sprint": 11,
+      "kom": 11,
+      "withdrawn": 11,
+      "newGc": 47,
+      "newGcTies": 2,
+      "newSprint": 5,
+      "newKom": 57
+    },
+    {
+      "id": "NEW-044",
+      "fatigue": [
+        10,
+        14.833333333333334,
+        17.016666666666666
+      ],
+      "gc": 47,
+      "sprint": 11,
+      "kom": 11,
+      "withdrawn": 21,
+      "newGc": 47,
+      "newSprint": 11,
+      "newKom": 11
+    },
+    {
+      "id": "NEW-055",
+      "fatigue": [
+        10,
+        16.583333333333332,
+        19.216666666666665
+      ],
+      "gc": 47,
+      "sprint": 5,
+      "kom": 47,
+      "withdrawn": 47,
+      "newGc": 5,
+      "newSprint": 5,
+      "newKom": 5
+    },
+    {
+      "id": "NEW-098",
+      "fatigue": [
+        10,
+        10.433333333333334,
+        12.633333333333333,
+        14.45
+      ],
+      "gc": 47,
+      "sprint": 47,
+      "kom": null,
+      "withdrawn": 11,
+      "newGc": 47,
+      "newSprint": 47,
+      "newKom": null
+    }
+  ],
+  "source": "User supplied CMD log",
+  "limitations": [
+    "Synthetic terrain and candidate engine",
+    "Forced DNS not natural DNF or production roster enforcement",
+    "Local cumulative classifications",
+    "Specialist balance remains unverified"
+  ],
+  "production_status": "NOT_APPROVED"
+}
