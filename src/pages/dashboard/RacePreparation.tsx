@@ -49,6 +49,7 @@ import RaceDetailPage, {
   getDisplayOnlyProfileMinimumVerticalSpan,
 } from "./RaceDetailPage";
 import PremiumRaceStrategyPanel from "./race-preparation/PremiumRaceStrategyPanel";
+import { readSavedStageTactics } from "./race-preparation/savedStageTactics.mjs";
 import UnifiedNationalRacePreparationPanel from "./race-preparation/UnifiedNationalRacePreparationPanel";
 import {
   NationalSpecialRacePlan,
@@ -7083,9 +7084,8 @@ function createStagePlanDraft({
   const savedRoles = asRecord(savedPlan?.rider_roles_json);
   const savedSupplies = asRecord(savedPlan?.rider_supplies_json);
   const savedTactic = asRecord(savedPlan?.team_tactic_json);
-  const savedIndividualTactics = asRecord(
-    savedPlan?.rider_individual_tactics_json,
-  );
+  const { teamPlan: savedTeamPlan, individual: savedIndividualTactics } =
+    readSavedStageTactics(savedPlan, isTimeTrialStage(stage));
   const defaultPresetId = equipmentPresetOptions[0]?.id ?? "";
 
   const equipmentByRider: Record<string, string> = {};
@@ -7120,7 +7120,7 @@ function createStagePlanDraft({
     suppliesByRider,
     teamTactic: {
       plan: normalizeStageTacticPlan(
-        savedTactic.plan ?? savedPlan?.team_strategy,
+        savedTeamPlan,
         stage,
       ),
       notes: String(savedTactic.notes ?? savedPlan?.tactical_notes ?? ""),
