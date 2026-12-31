@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "passed": 6,
+    "tours": 2,
+    "finalFatigue": [
+      18.166666666666668,
+      13.333333333333334
+    ]
+  },
+  "withdrawal": {
+    "passed": 1,
+    "failed": 1,
+    "pending": 4,
+    "stage": "NEW-084-S2",
+    "error": "front_group_transfer_without_physical_transition",
+    "transition": "F1->P",
+    "event": "finish-group-transition",
+    "riders": [
+      11,
+      23,
+      41,
+      53,
+      59
+    ]
+  },
+  "engine": "gradient-candidate",
+  "production_status": "NOT_APPROVED",
+  "rootCause": "UNVERIFIED",
+  "source": "User supplied CMD output"
+}
