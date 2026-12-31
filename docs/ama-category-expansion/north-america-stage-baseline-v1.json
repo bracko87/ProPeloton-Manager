@@ -1,0 +1,206 @@
+{
+  "entries": 28,
+  "newRaces": 18,
+  "reserve": 10,
+  "stages": [
+    {
+      "raceId": "NEW-009",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 160,
+      "sourceStatus": "PUBLISHED_2026_GRAN_FONDO_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-north-america-02.csv",
+      "country": "MX"
+    },
+    {
+      "raceId": "NEW-020",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 116,
+      "sourceStatus": "GOVERNMENT_ROAD_CORRIDOR_NOT_RACE_CYCLING_ACCESS_SAFETY_PENDING",
+      "reference": "route-assignment-north-america-02.csv",
+      "country": "GT"
+    },
+    {
+      "raceId": "NEW-031",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 93,
+      "sourceStatus": "2022_RACE_CIRCUIT_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-02.csv",
+      "country": "PA"
+    },
+    {
+      "raceId": "NEW-039",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 94.1,
+      "sourceStatus": "2025_TECH_GUIDE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-02.csv",
+      "country": "SV"
+    },
+    {
+      "raceId": "NEW-040",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 90,
+      "sourceStatus": "CLUB_RIDE_GPX_SURFACE_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-02.csv",
+      "country": "HN"
+    },
+    {
+      "raceId": "NEW-051",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 95,
+      "sourceStatus": "2024_EVENT_DISTANCE_GEOMETRY_SURFACE_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-03.csv",
+      "country": "NI"
+    },
+    {
+      "raceId": "NEW-052",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 99,
+      "sourceStatus": "2024_RACE_RESULTS_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-03.csv",
+      "country": "CR"
+    },
+    {
+      "raceId": "NEW-062",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 132.6,
+      "sourceStatus": "2024_STAGE5_SPRINTS_12.1_63.6_KOM_79.6_CAT3_87_CAT2_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-03.csv",
+      "country": "PA"
+    },
+    {
+      "raceId": "NEW-071",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 100,
+      "sourceStatus": "MONARCH_2025_ROUTE_2024_ASCENT_ESTIMATE_GPX_SURFACE_CHECKPOINTS_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "CA"
+    },
+    {
+      "raceId": "NEW-072",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 112.65,
+      "sourceStatus": "2010_MAD_RIVER_70_MILE_EDITION_GPX_ASCENT_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "US"
+    },
+    {
+      "raceId": "NEW-084",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 102,
+      "sourceStatus": "DERIVED_STAGE_SPLIT_GPX_ASCENT_SAFETY_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "CA"
+    },
+    {
+      "raceId": "NEW-084",
+      "stage": 2,
+      "name": "",
+      "distanceKm": 105,
+      "sourceStatus": "DERIVED_STAGE_SPLIT_GPX_ASCENT_SAFETY_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "CA"
+    },
+    {
+      "raceId": "NEW-084",
+      "stage": 3,
+      "name": "",
+      "distanceKm": 87,
+      "sourceStatus": "DERIVED_STAGE_SPLIT_GPX_ASCENT_SAFETY_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "CA"
+    },
+    {
+      "raceId": "NEW-085",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 122.6,
+      "sourceStatus": "2024_EDITION_PINNED_GPX_CLIMATE_SAFETY_PENDING",
+      "reference": "route-assignment-north-america-01.csv",
+      "country": "US"
+    },
+    {
+      "raceId": "NEW-094",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 104.5,
+      "sourceStatus": "2025_TECH_GUIDE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-04.csv",
+      "country": "US"
+    },
+    {
+      "raceId": "NEW-104",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 140.7,
+      "sourceStatus": "2022_GFNY_LONG_ROUTE_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-04.csv",
+      "country": "MX"
+    },
+    {
+      "raceId": "NEW-105",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 65.6,
+      "sourceStatus": "RECREATIONAL_ROUTE_GPX_SURFACE_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-04.csv",
+      "country": "PR"
+    },
+    {
+      "raceId": "NEW-105",
+      "stage": 2,
+      "name": "",
+      "distanceKm": 82.7,
+      "sourceStatus": "RECREATIONAL_ROUTE_GPX_SURFACE_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-04.csv",
+      "country": "PR"
+    },
+    {
+      "raceId": "NEW-105",
+      "stage": 3,
+      "name": "",
+      "distanceKm": 68,
+      "sourceStatus": "PROVISIONAL_BATCH_81_GPX_MIN_DISTANCE_PENDING",
+      "reference": "route-assignment-final-recovery-01.csv",
+      "country": "PR"
+    },
+    {
+      "raceId": "NEW-116",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 153,
+      "sourceStatus": "2010_RACE_RESULTS_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-05.csv",
+      "country": "DO"
+    },
+    {
+      "raceId": "NEW-117",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 160,
+      "sourceStatus": "2019_NATIONAL_ROAD_RACE_GPX_ASCENT_ACCESS_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-05.csv",
+      "country": "BB"
+    },
+    {
+      "raceId": "NEW-127",
+      "stage": 1,
+      "name": "",
+      "distanceKm": 154.5,
+      "sourceStatus": "2024_RACE_96_MILES_ROUNDED_GPX_ASCENT_CLIMATE_PENDING",
+      "reference": "route-assignment-north-america-05.csv",
+      "country": "BZ"
+    }
+  ],
+  "production_status": "NOT_APPROVED"
+}
