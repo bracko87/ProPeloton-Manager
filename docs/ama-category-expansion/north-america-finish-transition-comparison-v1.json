@@ -1,0 +1,50 @@
+{
+  "stage": "NEW-084-S2",
+  "versions": [
+    {
+      "version": "original",
+      "passed": false,
+      "error": "front_group_transfer_without_physical_transition",
+      "riders": [
+        11,
+        23,
+        41,
+        53,
+        59
+      ],
+      "transition": "F1->P",
+      "event": "finish-group-transition"
+    },
+    {
+      "version": "gradient-candidate",
+      "passed": false,
+      "error": "front_group_transfer_without_physical_transition",
+      "riders": [
+        11,
+        23,
+        41,
+        53,
+        59
+      ],
+      "transition": "F1->P",
+      "event": "finish-group-transition"
+    },
+    {
+      "version": "catch-candidate",
+      "passed": false,
+      "error": "front_group_transfer_without_physical_transition",
+      "riders": [
+        11,
+        23,
+        41,
+        53,
+        59
+      ],
+      "transition": "F1->P",
+      "event": "finish-group-transition"
+    }
+  ],
+  "conclusion": "Pre-existing local engine defect; production equivalence unverified",
+  "rootCause": "UNVERIFIED",
+  "production_status": "NOT_APPROVED"
+}
