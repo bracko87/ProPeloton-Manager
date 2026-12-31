@@ -1,0 +1,869 @@
+{
+  "entries": [
+    {
+      "id": "NEW-009",
+      "region": "North America",
+      "country": "MX",
+      "name": "Yucatán Amateur Classic",
+      "start": 5,
+      "end": 5,
+      "venueProxy": [
+        20.97,
+        -89.62
+      ]
+    },
+    {
+      "id": "NEW-020",
+      "region": "North America",
+      "country": "GT",
+      "name": "Atitlán Amateur Classic",
+      "start": 31,
+      "end": 31,
+      "venueProxy": [
+        14.74,
+        -91.16
+      ]
+    },
+    {
+      "id": "NEW-031",
+      "region": "North America",
+      "country": "PA",
+      "name": "Azuero Amateur Classic",
+      "start": 59,
+      "end": 59,
+      "venueProxy": [
+        7.97,
+        -80.43
+      ]
+    },
+    {
+      "id": "RES-007",
+      "region": "North America",
+      "country": "BS",
+      "name": "Bahamas Islands Tour",
+      "start": 62,
+      "end": 63,
+      "venueProxy": [
+        25.08,
+        -77.35
+      ]
+    },
+    {
+      "id": "RES-008",
+      "region": "North America",
+      "country": "BS",
+      "name": "Nassau Coastal Time Trial",
+      "start": 66,
+      "end": 66,
+      "venueProxy": [
+        25.08,
+        -77.35
+      ]
+    },
+    {
+      "id": "RES-018",
+      "region": "North America",
+      "country": "CU",
+      "name": "Tour of Cuba",
+      "start": 69,
+      "end": 73,
+      "venueProxy": [
+        23.11,
+        -82.37
+      ]
+    },
+    {
+      "id": "RES-028",
+      "region": "North America",
+      "country": "HT",
+      "name": "Artibonite Coast Classic",
+      "start": 76,
+      "end": 76,
+      "venueProxy": [
+        19.1,
+        -72.7
+      ]
+    },
+    {
+      "id": "RES-029",
+      "region": "North America",
+      "country": "HT",
+      "name": "Kenscoff Highlands Classic",
+      "start": 79,
+      "end": 79,
+      "venueProxy": [
+        18.45,
+        -72.29
+      ]
+    },
+    {
+      "id": "RES-030",
+      "region": "North America",
+      "country": "HT",
+      "name": "Port-au-Prince Team Chrono",
+      "start": 82,
+      "end": 82,
+      "venueProxy": [
+        18.54,
+        -72.34
+      ]
+    },
+    {
+      "id": "RES-064",
+      "region": "North America",
+      "country": "TT",
+      "name": "Trinidad & Tobago Classic",
+      "start": 85,
+      "end": 85,
+      "venueProxy": [
+        10.65,
+        -61.52
+      ]
+    },
+    {
+      "id": "NEW-039",
+      "region": "North America",
+      "country": "SV",
+      "name": "Santa Ana Amateur Classic",
+      "start": 90,
+      "end": 90,
+      "venueProxy": [
+        13.99,
+        -89.56
+      ]
+    },
+    {
+      "id": "NEW-040",
+      "region": "North America",
+      "country": "HN",
+      "name": "Copán Amateur Classic",
+      "start": 93,
+      "end": 93,
+      "venueProxy": [
+        14.84,
+        -89.15
+      ]
+    },
+    {
+      "id": "RES-019",
+      "region": "North America",
+      "country": "DM",
+      "name": "Morne Trois Pitons Challenge",
+      "start": 96,
+      "end": 96,
+      "venueProxy": [
+        15.35,
+        -61.32
+      ]
+    },
+    {
+      "id": "RES-020",
+      "region": "North America",
+      "country": "DM",
+      "name": "Roseau Coast Team Chrono",
+      "start": 99,
+      "end": 99,
+      "venueProxy": [
+        15.3,
+        -61.39
+      ]
+    },
+    {
+      "id": "RES-021",
+      "region": "North America",
+      "country": "DM",
+      "name": "Waitukubuli West Coast Classic",
+      "start": 102,
+      "end": 102,
+      "venueProxy": [
+        15.4,
+        -61.43
+      ]
+    },
+    {
+      "id": "NEW-051",
+      "region": "North America",
+      "country": "NI",
+      "name": "Granada Amateur Classic",
+      "start": 120,
+      "end": 120,
+      "venueProxy": [
+        11.93,
+        -85.95
+      ]
+    },
+    {
+      "id": "NEW-052",
+      "region": "North America",
+      "country": "CR",
+      "name": "Central Valley Amateur Classic",
+      "start": 123,
+      "end": 123,
+      "venueProxy": [
+        9.93,
+        -84.08
+      ]
+    },
+    {
+      "id": "NEW-062",
+      "region": "North America",
+      "country": "PA",
+      "name": "Chiriquí Amateur Classic",
+      "start": 151,
+      "end": 151,
+      "venueProxy": [
+        8.43,
+        -82.43
+      ]
+    },
+    {
+      "id": "NEW-071",
+      "region": "North America",
+      "country": "CA",
+      "name": "Ottawa Valley Amateur Classic",
+      "start": 181,
+      "end": 181,
+      "venueProxy": [
+        45.42,
+        -75.7
+      ]
+    },
+    {
+      "id": "NEW-072",
+      "region": "North America",
+      "country": "US",
+      "name": "Vermont Amateur Classic",
+      "start": 184,
+      "end": 184,
+      "venueProxy": [
+        44.26,
+        -72.58
+      ]
+    },
+    {
+      "id": "NEW-084",
+      "region": "North America",
+      "country": "CA",
+      "name": "Nova Scotia Amateur Tour",
+      "start": 212,
+      "end": 214,
+      "venueProxy": [
+        44.65,
+        -63.57
+      ]
+    },
+    {
+      "id": "NEW-085",
+      "region": "North America",
+      "country": "US",
+      "name": "Silver City Amateur Classic",
+      "start": 217,
+      "end": 217,
+      "venueProxy": [
+        32.77,
+        -108.28
+      ]
+    },
+    {
+      "id": "NEW-094",
+      "region": "North America",
+      "country": "US",
+      "name": "Green Mountains Amateur Classic",
+      "start": 243,
+      "end": 243,
+      "venueProxy": [
+        44,
+        -72.7
+      ]
+    },
+    {
+      "id": "NEW-104",
+      "region": "North America",
+      "country": "MX",
+      "name": "Oaxaca Amateur Classic",
+      "start": 273,
+      "end": 273,
+      "venueProxy": [
+        17.07,
+        -96.72
+      ]
+    },
+    {
+      "id": "NEW-105",
+      "region": "North America",
+      "country": "PR",
+      "name": "Rincón Amateur Tour",
+      "start": 276,
+      "end": 278,
+      "venueProxy": [
+        18.34,
+        -67.25
+      ]
+    },
+    {
+      "id": "NEW-116",
+      "region": "North America",
+      "country": "DO",
+      "name": "Jarabacoa Amateur Classic",
+      "start": 304,
+      "end": 304,
+      "venueProxy": [
+        19.12,
+        -70.64
+      ]
+    },
+    {
+      "id": "NEW-117",
+      "region": "North America",
+      "country": "BB",
+      "name": "Bridgetown Amateur Classic",
+      "start": 307,
+      "end": 307,
+      "venueProxy": [
+        13.1,
+        -59.61
+      ]
+    },
+    {
+      "id": "NEW-127",
+      "region": "North America",
+      "country": "BZ",
+      "name": "Belize Coastal Amateur Classic",
+      "start": 334,
+      "end": 334,
+      "venueProxy": [
+        17.5,
+        -88.2
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "from": "NEW-009",
+      "to": "NEW-020",
+      "km": 712,
+      "target": 3,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-020",
+      "to": "NEW-031",
+      "km": 1390,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-031",
+      "to": "RES-007",
+      "km": 1930,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-007",
+      "to": "RES-008",
+      "km": 0,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-008",
+      "to": "RES-018",
+      "km": 555,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-018",
+      "to": "RES-028",
+      "km": 1097,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-028",
+      "to": "RES-029",
+      "km": 84,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-029",
+      "to": "RES-030",
+      "km": 11,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-030",
+      "to": "RES-064",
+      "km": 1457,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-064",
+      "to": "NEW-039",
+      "km": 3067,
+      "target": 5,
+      "gap": 5,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-039",
+      "to": "NEW-040",
+      "km": 104,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-040",
+      "to": "RES-019",
+      "km": 2986,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "RES-019",
+      "to": "RES-020",
+      "km": 9,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-020",
+      "to": "RES-021",
+      "km": 12,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "RES-021",
+      "to": "NEW-051",
+      "km": 2676,
+      "target": 5,
+      "gap": 18,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-051",
+      "to": "NEW-052",
+      "km": 302,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-052",
+      "to": "NEW-062",
+      "km": 246,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-062",
+      "to": "NEW-071",
+      "km": 4163,
+      "target": 5,
+      "gap": 30,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-071",
+      "to": "NEW-072",
+      "km": 278,
+      "target": 3,
+      "gap": 3,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-072",
+      "to": "NEW-084",
+      "km": 716,
+      "target": 3,
+      "gap": 28,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-084",
+      "to": "NEW-085",
+      "km": 4041,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-085",
+      "to": "NEW-094",
+      "km": 3312,
+      "target": 5,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-094",
+      "to": "NEW-104",
+      "km": 3747,
+      "target": 5,
+      "gap": 30,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-104",
+      "to": "NEW-105",
+      "km": 3122,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-105",
+      "to": "NEW-116",
+      "km": 367,
+      "target": 5,
+      "gap": 26,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-116",
+      "to": "NEW-117",
+      "km": 1354,
+      "target": 5,
+      "gap": 3,
+      "shortfall": 2
+    },
+    {
+      "from": "NEW-117",
+      "to": "NEW-127",
+      "km": 3102,
+      "target": 5,
+      "gap": 27,
+      "shortfall": 0
+    },
+    {
+      "from": "NEW-127",
+      "to": "NEW-009",
+      "km": 414,
+      "target": 3,
+      "gap": 36,
+      "shortfall": 0
+    }
+  ],
+  "changes": [
+    {
+      "id": "NEW-031",
+      "region": "North America",
+      "country": "PA",
+      "name": "Azuero Amateur Classic",
+      "start": 59,
+      "end": 59,
+      "newStart": 53,
+      "newEnd": 53,
+      "shift": -6
+    },
+    {
+      "id": "RES-007",
+      "region": "North America",
+      "country": "BS",
+      "name": "Bahamas Islands Tour",
+      "start": 62,
+      "end": 63,
+      "newStart": 58,
+      "newEnd": 59,
+      "shift": -4
+    },
+    {
+      "id": "RES-008",
+      "region": "North America",
+      "country": "BS",
+      "name": "Nassau Coastal Time Trial",
+      "start": 66,
+      "end": 66,
+      "newStart": 62,
+      "newEnd": 62,
+      "shift": -4
+    },
+    {
+      "id": "RES-018",
+      "region": "North America",
+      "country": "CU",
+      "name": "Tour of Cuba",
+      "start": 69,
+      "end": 73,
+      "newStart": 67,
+      "newEnd": 71,
+      "shift": -2
+    },
+    {
+      "id": "RES-064",
+      "region": "North America",
+      "country": "TT",
+      "name": "Trinidad & Tobago Classic",
+      "start": 85,
+      "end": 85,
+      "newStart": 87,
+      "newEnd": 87,
+      "shift": 2
+    },
+    {
+      "id": "NEW-039",
+      "region": "North America",
+      "country": "SV",
+      "name": "Santa Ana Amateur Classic",
+      "start": 90,
+      "end": 90,
+      "newStart": 92,
+      "newEnd": 92,
+      "shift": 2
+    },
+    {
+      "id": "NEW-040",
+      "region": "North America",
+      "country": "HN",
+      "name": "Copán Amateur Classic",
+      "start": 93,
+      "end": 93,
+      "newStart": 95,
+      "newEnd": 95,
+      "shift": 2
+    },
+    {
+      "id": "RES-019",
+      "region": "North America",
+      "country": "DM",
+      "name": "Morne Trois Pitons Challenge",
+      "start": 96,
+      "end": 96,
+      "newStart": 100,
+      "newEnd": 100,
+      "shift": 4
+    },
+    {
+      "id": "RES-020",
+      "region": "North America",
+      "country": "DM",
+      "name": "Roseau Coast Team Chrono",
+      "start": 99,
+      "end": 99,
+      "newStart": 103,
+      "newEnd": 103,
+      "shift": 4
+    },
+    {
+      "id": "RES-021",
+      "region": "North America",
+      "country": "DM",
+      "name": "Waitukubuli West Coast Classic",
+      "start": 102,
+      "end": 102,
+      "newStart": 106,
+      "newEnd": 106,
+      "shift": 4
+    },
+    {
+      "id": "NEW-084",
+      "region": "North America",
+      "country": "CA",
+      "name": "Nova Scotia Amateur Tour",
+      "start": 212,
+      "end": 214,
+      "newStart": 210,
+      "newEnd": 212,
+      "shift": -2
+    },
+    {
+      "id": "NEW-104",
+      "region": "North America",
+      "country": "MX",
+      "name": "Oaxaca Amateur Classic",
+      "start": 273,
+      "end": 273,
+      "newStart": 271,
+      "newEnd": 271,
+      "shift": -2
+    },
+    {
+      "id": "NEW-116",
+      "region": "North America",
+      "country": "DO",
+      "name": "Jarabacoa Amateur Classic",
+      "start": 304,
+      "end": 304,
+      "newStart": 302,
+      "newEnd": 302,
+      "shift": -2
+    }
+  ],
+  "risk": [
+    {
+      "id": "NEW-009",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-020",
+      "risk": "altitude/cool review",
+      "verified": false
+    },
+    {
+      "id": "NEW-031",
+      "risk": "heat/rain review",
+      "verified": false
+    },
+    {
+      "id": "RES-007",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-008",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-018",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-028",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-029",
+      "risk": "altitude/cool review",
+      "verified": false
+    },
+    {
+      "id": "RES-030",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-064",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-039",
+      "risk": "heat/rain review",
+      "verified": false
+    },
+    {
+      "id": "NEW-040",
+      "risk": "heat/rain review",
+      "verified": false
+    },
+    {
+      "id": "RES-019",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-020",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "RES-021",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-051",
+      "risk": "heat/rain review",
+      "verified": false
+    },
+    {
+      "id": "NEW-052",
+      "risk": "altitude/cool review",
+      "verified": false
+    },
+    {
+      "id": "NEW-062",
+      "risk": "altitude/cool review",
+      "verified": false
+    },
+    {
+      "id": "NEW-071",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-072",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-084",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-085",
+      "risk": "summer heat/altitude",
+      "verified": false
+    },
+    {
+      "id": "NEW-094",
+      "risk": "general seasonal review",
+      "verified": false
+    },
+    {
+      "id": "NEW-104",
+      "risk": "hurricane/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-105",
+      "risk": "hurricane/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-116",
+      "risk": "hurricane/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-117",
+      "risk": "hurricane/heat",
+      "verified": false
+    },
+    {
+      "id": "NEW-127",
+      "risk": "general seasonal review",
+      "verified": false
+    }
+  ],
+  "global": {
+    "original": 269,
+    "previous": 178,
+    "combined": 169,
+    "entries": 200,
+    "changed": 76,
+    "durationChanges": 0,
+    "invalid": 0
+  },
+  "remaining": 0,
+  "limitations": [
+    "Approximate venue proxies, not actual itineraries",
+    "Climate qualitative only",
+    "No master changes"
+  ],
+  "production_status": "NOT_APPROVED"
+}
