@@ -1,0 +1,61 @@
+{
+  "status": "TARGETED_LOCAL_PASS",
+  "tours": 2,
+  "baselineStages": 6,
+  "withdrawalStages": 6,
+  "withdrawalChecks": 4,
+  "simulations": 24,
+  "failed": 0,
+  "engine": "finish-candidate",
+  "incident": {
+    "stage": "NEW-084-S2",
+    "previousVersionsFailed": 3,
+    "correctedCandidatePassed": true,
+    "validatorUnchanged": true
+  },
+  "results": [
+    {
+      "id": "NEW-084",
+      "fatigue": [
+        10,
+        12.866666666666667,
+        17.55,
+        18.166666666666668
+      ],
+      "gc": 47,
+      "sprint": 47,
+      "kom": 47,
+      "gcTime": 28152,
+      "withdrawn": 47,
+      "newGc": 11,
+      "newSprint": 26,
+      "newKom": 11
+    },
+    {
+      "id": "NEW-105",
+      "fatigue": [
+        10,
+        10.583333333333334,
+        13.1,
+        13.333333333333334
+      ],
+      "gc": 11,
+      "sprint": 11,
+      "kom": 11,
+      "gcTime": 20723,
+      "withdrawn": 47,
+      "newGc": 11,
+      "newSprint": 11,
+      "newKom": 11
+    }
+  ],
+  "baselineDisplayedResultsUnchanged": true,
+  "limitations": [
+    "Full official output equivalence not tested",
+    "Physical plausibility of last-metre catch not established",
+    "Worldwide regression on combined candidate pending",
+    "Production stabilization integration pending",
+    "Forced DNS not natural DNF"
+  ],
+  "production_status": "NOT_APPROVED"
+}
