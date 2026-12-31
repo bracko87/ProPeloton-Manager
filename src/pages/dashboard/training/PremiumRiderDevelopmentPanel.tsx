@@ -26,8 +26,8 @@ type RiderDevelopment = {
   availability_status: string | null
   latest_net_change: number | null
   latest_overall_delta: number | null
-  development_8w: number
-  overall_delta_8w: number
+  development_8w: number | null
+  overall_delta_8w: number | null
   weeks_recorded: number
   /** Real progress stored in the bank, not yet converted into attributes. */
   closest_skill?: { attribute_code: string; progress_points: number; skill_value: number }
@@ -39,6 +39,12 @@ type RiderDevelopment = {
 }
 
 type WeeklyReport = { full_name: string; rider_id: string; rider_age: number | null; period_start: string | null; period_end: string | null; net_change: number | null }
+
+type DevelopmentReport = WeeklyReport & {
+  development_8w: number | null
+  overall_delta_8w: number | null
+  weeks_recorded: number
+}
 
 type WorkspacePayload = {
   rider_development?: RiderDevelopment[]
@@ -59,7 +65,8 @@ function formatNumber(value: number | null | undefined, digits = 1): string {
 }
 
 function formatDelta(value: number | null | undefined): string {
-  const safe = Number(value ?? 0)
+  if (value == null || !Number.isFinite(Number(value))) return '—'
+  const safe = Number(value)
   const formatted = formatNumber(safe)
   return safe > 0 ? `+${formatted}` : formatted
 }
@@ -133,34 +140,26 @@ export default function PremiumRiderDevelopmentPanel({
         setRows([])
       } else {
         const payload = (data ?? {}) as WorkspacePayload
-        // The legacy summary table is empty in production. Request genuine recorded
-        // weekly skill differences using the premium-gated snapshots RPC instead.
+        // One premium-gated report combines actual history and the latest closed
+        // report. Pending credit and bank reads remain independent of settlement.
         const sourceRows = Array.isArray(payload.rider_development) ? payload.rider_development : []
         const [
           { data: history, error: historyError },
           { data: pending, error: pendingError },
           { data: bank, error: bankError },
-          { data: weeklyReport, error: weeklyError },
         ] = await Promise.all([
-          supabase.rpc('premium_get_rider_skill_history_v1', { p_club_id: clubId }),
+          supabase.rpc('premium_get_rider_development_report_v2', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_pending_progress_v1', { p_club_id: clubId }),
           supabase.rpc('premium_get_rider_attribute_progress_v1', { p_club_id: clubId }),
-          supabase.rpc('premium_get_rider_v29_weekly_report_v1', { p_club_id: clubId }),
         ])
         if (!active) return
-        if (!weeklyError) setWeekly((weeklyReport ?? []) as WeeklyReport[])
-        else console.warn('Weekly development report unavailable:', weeklyError.message)
         if (historyError) {
           setError(historyError.message)
-          setRows(sourceRows)
+          setRows([])
         } else {
-          const byRider = new Map(
-            ((history ?? []) as Array<{
-              rider_id: string
-              development_8w: number
-              weeks_recorded: number
-            }>).map(row => [row.rider_id, row]),
-          )
+          const reports = (history ?? []) as DevelopmentReport[]
+          setWeekly(reports)
+          const byRider = new Map(reports.map(row => [row.rider_id, row]))
           const pendingByRider = new Map(
             ((pending ?? []) as Array<{
               rider_id: string
@@ -189,11 +188,10 @@ export default function PremiumRiderDevelopmentPanel({
               ready_attribute_points: pendingError ? undefined : Number(pendingValues?.ready_attribute_points ?? 0),
               closest_skill: closest.get(row.rider_id),
               skill_progress: allProgress.get(row.rider_id),
-              development_8w: Number(recorded?.development_8w ?? 0),
+              development_8w: recorded?.development_8w == null ? null : Number(recorded.development_8w),
               weeks_recorded: Number(recorded?.weeks_recorded ?? 0),
-              // The source snapshots contain skill values, not historical
-              // overall rating: do not display an invented overall delta.
-              overall_delta_8w: 0,
+              // Historical overall is the recorded rating delta, never a skill sum.
+              overall_delta_8w: recorded?.overall_delta_8w == null ? null : Number(recorded.overall_delta_8w),
             }
           }))
         }
@@ -279,7 +277,7 @@ export default function PremiumRiderDevelopmentPanel({
     const overall = rows.map(row => Number(row.overall ?? 0)).filter(value => value > 0)
     const potential = rows.map(row => Number(row.potential ?? 0)).filter(value => value > 0)
     const readyPoints = rows.every(row => row.ready_attribute_points != null) ? rows.reduce((sum, row) => sum + Number(row.ready_attribute_points), 0) : null
-    const totalDevelopment = rows.reduce((sum, row) => sum + Number(row.development_8w || 0), 0)
+    const totalDevelopment = rows.some(row => row.development_8w != null) ? rows.reduce((sum, row) => sum + Number(row.development_8w ?? 0), 0) : null
     const pendingProgress = rows.every(row => row.pending_progress != null) ? rows.reduce((sum, row) => sum + Number(row.pending_progress), 0) : null
     const improving = rows.filter(row => Number(row.development_8w || 0) > 0).length
     const coverage = rows.length
@@ -306,7 +304,7 @@ export default function PremiumRiderDevelopmentPanel({
         .map(row => ({
           name: row.display_name,
           development: Number(row.development_8w || 0),
-          overallChange: Number(row.overall_delta_8w || 0),
+          overallChange: row.overall_delta_8w,
         })),
     [rows],
   )
@@ -446,7 +444,7 @@ export default function PremiumRiderDevelopmentPanel({
                                 {rider.display_name}
                               </Link>
                             </td>
-                            <td className="px-3 py-2 text-right tabular-nums">{formatDelta(Number(rider.development_8w || 0))}</td>
+                            <td className="px-3 py-2 text-right tabular-nums">{formatDelta(rider.development_8w)}</td>
                             <td className="px-3 py-2 text-right tabular-nums">{rider.pending_progress === undefined ? '—' : Number(rider.pending_progress).toLocaleString(undefined, { maximumFractionDigits: 2 })}</td>
                             <td className="px-3 py-2 text-right tabular-nums">{Number(rider.weeks_recorded || 0)}</td>
                           </tr>
@@ -626,7 +624,7 @@ export default function PremiumRiderDevelopmentPanel({
                     <th className="px-4 py-3">{t('development.potential')}</th>
                     <th className="px-4 py-3">{t('development.eightWeekDevelopment')}</th>
                     <th className="px-4 py-3">{t('development.overallChange')}</th>
-                    <th className="px-4 py-3">{t('development.latestWeek')}</th>
+                    <th className="px-4 py-3" title={periodLabel}>{t('development.latestWeek')}</th>
                     <th className="px-4 py-3">{t('development.fatigue')}</th>
                     <th className="px-4 py-3">{t('development.availability')}</th>
                     <th className="px-4 py-3"><span className="sr-only">{t('riderProfile:trainingProgress.title')}</span></th>
