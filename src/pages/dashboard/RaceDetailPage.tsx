@@ -18500,6 +18500,7 @@ function RaceStageProfilePanel({
   participantTeams,
   hideLiveResults,
   onOpenReplay,
+  reportAction,
 }: {
   selectedStageId: string | null
   classificationResultsStageId: string | null
@@ -18511,6 +18512,7 @@ function RaceStageProfilePanel({
   participantTeams: RaceParticipantTeam[]
   hideLiveResults: boolean
   onOpenReplay: (stage: RaceStage) => void
+  reportAction?: React.ReactNode
 }) {
   const { t } = useTranslation('raceDetail')
   const [profile, setProfile] = useState<StageProfileDetailPayload | null>(null)
@@ -18814,6 +18816,7 @@ function RaceStageProfilePanel({
           onOpenReplay={onOpenReplay}
         />
 
+        {reportAction}
         <TerrainSplitCard terrainSplit={profileTerrainSplit} />
 
         {selectedStage ? (
@@ -21171,9 +21174,7 @@ export default function RaceDetailPage({
             participantTeams={participantTeams}
             hideLiveResults={hideRaceInformation}
             onOpenReplay={handleOpenReplayPage}
-          />
-
-          {resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
+            reportAction={resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
             !hideRaceInformation && !isStageWeatherCanceled(selectedStage) &&
             userTeamParticipatedInRace(participantTeams, [resolvedViewerClubId]) ? (
               <StagePerformanceReportButton
@@ -21186,6 +21187,9 @@ export default function RaceDetailPage({
                 t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })}
               />
             ) : null}
+          />
+
+
 
           {!hideRaceInformation ? (
 <div data-tutorial-target="race-review">
