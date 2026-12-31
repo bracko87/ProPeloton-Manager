@@ -11540,6 +11540,7 @@ function StageReplayAccessCard({
   canViewRaceReplay,
   replayAccessLoading = false,
   onOpenReplay,
+  reportAction,
 }: {
   race: Race | null
   stage: RaceStage | null
@@ -11550,6 +11551,7 @@ function StageReplayAccessCard({
   canViewRaceReplay?: boolean | null
   replayAccessLoading?: boolean
   onOpenReplay: (stage: RaceStage) => void
+  reportAction?: React.ReactNode
 }) {
   const { t } = useTranslation('raceDetail')
   // Kept in the public component contract because the page already passes it;
@@ -11854,6 +11856,7 @@ function StageReplayAccessCard({
                   ? t('replay.unlockFor', { coins: coinAccess?.coin_cost ?? 2 })
                   : t('replay.watch')}
       </button>
+      {reportAction && <div className="mt-3">{reportAction}</div>}
     </div>
   )
 }
@@ -18814,9 +18817,8 @@ function RaceStageProfilePanel({
           participantTeams={participantTeams}
           currentGameDate={currentGameDate}
           onOpenReplay={onOpenReplay}
+          reportAction={reportAction}
         />
-
-        {reportAction}
         <TerrainSplitCard terrainSplit={profileTerrainSplit} />
 
         {selectedStage ? (
