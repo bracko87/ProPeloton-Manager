@@ -1206,54 +1206,56 @@ export default function Header({
       </div>
 
       <div className="flex items-center gap-3 shrink-0">
-        <CommunityVoteButton />
-        <button
-          type="button"
-          data-tutorial-target="header-membership"
-          onClick={() => {
-            handleNavigate('/dashboard/pro')
-          }}
-          className={`inline-flex min-w-[104px] items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-semibold transition-colors ${
-            isPremium
-              ? 'border-black/20 bg-white/80 text-black hover:bg-white'
-              : 'border-black/20 bg-white/45 text-black/75 hover:bg-white/65'
-          }`}
-          aria-label={
-            isPremium
-              ? t('header.premiumAccountMember')
-              : t('header.freeAccountMember')
-          }
-          title={
-            isPremium
-              ? t('header.premiumAccount')
-              : t('header.freeAccount')
-          }
-        >
-          {isPremiumStatusLoading ? (
-            <span>{t('header.account')}</span>
-          ) : isPremium ? (
-            <>
-              <Crown size={15} aria-hidden="true" />
-              <span>{premiumTrialDaysLeft !== null
-                ? premiumTrialStartsAtLaunch
-                  ? t('trial.scheduledCountdown', { ns: 'proPackages', count: premiumTrialDaysLeft })
-                  : t('trial.countdown', { ns: 'proPackages', count: premiumTrialDaysLeft })
-                : t('header.premium')}</span>
-            </>
-          ) : (
-            <span>{t('header.free')}</span>
-          )}
-        </button>
+        <div data-ppm-header-actions="true">
+          <CommunityVoteButton />
+          <button
+            type="button"
+            data-tutorial-target="header-membership"
+            onClick={() => {
+              handleNavigate('/dashboard/pro')
+            }}
+            className={`inline-flex min-w-[104px] items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-semibold transition-colors ${
+              isPremium
+                ? 'border-black/20 bg-white/80 text-black hover:bg-white'
+                : 'border-black/20 bg-white/45 text-black/75 hover:bg-white/65'
+            }`}
+            aria-label={
+              isPremium
+                ? t('header.premiumAccountMember')
+                : t('header.freeAccountMember')
+            }
+            title={
+              isPremium
+                ? t('header.premiumAccount')
+                : t('header.freeAccount')
+            }
+          >
+            {isPremiumStatusLoading ? (
+              <span>{t('header.account')}</span>
+            ) : isPremium ? (
+              <>
+                <Crown size={15} aria-hidden="true" />
+                <span>{premiumTrialDaysLeft !== null
+                  ? premiumTrialStartsAtLaunch
+                    ? t('trial.scheduledCountdown', { ns: 'proPackages', count: premiumTrialDaysLeft })
+                    : t('trial.countdown', { ns: 'proPackages', count: premiumTrialDaysLeft })
+                  : t('header.premium')}</span>
+              </>
+            ) : (
+              <span>{t('header.free')}</span>
+            )}
+          </button>
 
-        {permanentlyRegistered && <div
-          data-tutorial-target="header-coins"
-          className="rounded-md border border-black/35 bg-yellow-300/70 px-3 py-1.5 text-sm font-semibold text-black min-w-[130px] text-center"
-        >
-          ◎ {coinBalance.toLocaleString()}{' '}
-          {coinBalance === 1
-            ? t('header.coin')
-            : t('header.coins')}
-        </div>}
+          {permanentlyRegistered && <div
+            data-tutorial-target="header-coins"
+            className="rounded-md border border-black/35 bg-yellow-300/70 px-3 py-1.5 text-sm font-semibold text-black min-w-[130px] text-center"
+          >
+            ◎ {coinBalance.toLocaleString()}{' '}
+            {coinBalance === 1
+              ? t('header.coin')
+              : t('header.coins')}
+          </div>}
+        </div>
 
         <button
           data-tutorial-target="header-notifications"

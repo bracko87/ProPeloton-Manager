@@ -325,6 +325,11 @@ const votingInstructions: Record<string,[string,string,string]> = {
  ru:['Прямая ссылка · проверьте результат','Завершите голосование на сайте','Откройте страницу игры и проголосуйте'],
 }
 
+const mobileVoteLabels: Record<string, string> = {
+  en: 'Vote', de: 'Abstimmen', sr: 'Glasaj', hr: 'Glasaj',
+  es: 'Vota', it: 'Vota', fr: 'Voter', ru: 'Голосовать',
+}
+
 const labels: Record<string, [string,string,string,string]> = {
   en: ['Vote for us','Support ProPeloton Manager','Vote rewards are not active yet.','Close'],
   de: ['Stimme für uns ab','Unterstütze ProPeloton Manager','Abstimmungsbelohnungen sind noch nicht aktiv.','Schließen'],
@@ -530,7 +535,7 @@ export default function CommunityVoteButton() {
   }, [])
   return <>
     <button ref={trigger} data-tutorial-target="header-vote-for-us" type="button" onClick={() => {dialog.current?.showModal();void refreshRemote()}} aria-haspopup="dialog" aria-label={title} title={title} className="inline-flex items-center gap-1.5 rounded-md border border-black/25 bg-slate-900 px-2 py-1.5 text-sm font-semibold text-white hover:bg-slate-700">
-      <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span>
+      <ThumbsUp size={15} aria-hidden="true" /><span className="hidden lg:inline">{title}</span><span className="hidden" data-ppm-mobile-vote-label="true">{mobileVoteLabels[lang] || mobileVoteLabels.en}</span>
     </button>
     <dialog ref={dialog} onClose={() => trigger.current?.focus()} aria-labelledby="community-vote-title" className="m-auto max-h-[92dvh] w-[min(96vw,64rem)] overflow-auto rounded-2xl bg-slate-50 p-0 text-slate-900 shadow-2xl backdrop:bg-black/65">
       <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-5 py-4 sm:px-7">
