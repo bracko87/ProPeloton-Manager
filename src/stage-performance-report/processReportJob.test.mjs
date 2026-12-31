@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {processReportJob} from './processReportJob.mjs';
+const key={raceId:'r',stageId:'s',teamId:'t',simulationRunId:'x',reportVersion:1};
+const report={teamId:'t',reportVersion:1};
+const base={key,canRun:async()=>true,generate:async()=>report};
+const tx=(acquired,existing=null)=>async fn=>fn({query:async(sql,p)=>{assert.match(sql,/pg_try_advisory_xact_lock/);assert.deepEqual(p,['ppm-stage-report-worker-v1']);return {rows:[{acquired}]};},cache:{get:async()=>existing,put:async(k,r)=>r}});
+test('busy workload defers without transaction',async()=>assert.deepEqual(await processReportJob({...base,canRun:async()=>false,withTransaction:async()=>assert.fail()}),{status:'deferred'}));
+test('contended lock does not generate',async()=>assert.deepEqual(await processReportJob({...base,withTransaction:tx(false),generate:async()=>assert.fail()}),{status:'busy'}));
+test('cached report avoids generation',async()=>assert.deepEqual(await processReportJob({...base,withTransaction:tx(true,report),generate:async()=>assert.fail()}),{status:'cached',report}));
+test('cache miss generates and persists',async()=>assert.deepEqual(await processReportJob({...base,withTransaction:tx(true)}),{status:'generated',report}));
+test('workload rechecked after acquiring lock',async()=>{let calls=0;assert.deepEqual(await processReportJob({...base,withTransaction:tx(true),canRun:async()=>++calls===1,generate:async()=>assert.fail()}),{status:'deferred'});});
+test('generation failure propagates to transaction owner',async()=>await assert.rejects(processReportJob({...base,withTransaction:tx(true),generate:async()=>{throw new Error('generation_failed');}}),/generation_failed/));

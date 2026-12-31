@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reportExpiresAt,reportIsAvailable} from './reportRetention.mjs';
+const completedGameAt='2000-02-25T12:00:00Z';
+const available=nowGameAt=>reportIsAvailable({completedGameAt,nowGameAt});
+test('retention is ten game days across leap day',()=>assert.equal(reportExpiresAt(completedGameAt),'2000-03-06T12:00:00.000Z'));
+test('report available at completion and just before expiry',()=>{assert.equal(available(completedGameAt),true);assert.equal(available('2000-03-06T11:59:59.999Z'),true);});
+test('exact expiry and later denied',()=>{assert.equal(available('2000-03-06T12:00:00Z'),false);assert.equal(available('2000-03-07T12:00:00Z'),false);});
+test('before completion denied',()=>assert.equal(available('2000-02-25T11:59:59Z'),false));
+test('missing or malformed game timestamps fail closed',()=>{for(const t of [null,undefined,'bad','2000-02-25'])assert.equal(available(t),false);});

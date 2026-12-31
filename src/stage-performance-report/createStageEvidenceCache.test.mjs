@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createStageEvidenceCache} from './createStageEvidenceCache.mjs';
+const key={raceId:'r',stageId:'s',simulationRunId:'x'};
+const row=k=>({id:k.simulationRunId,race_id:k.raceId,stage_id:k.stageId,status:'completed'});
+test('same official run reused across team jobs',async()=>{let calls=0;const c=createStageEvidenceCache({load:async k=>{calls++;return row(k)}});await c.get(key);await c.get(key);assert.equal(calls,1);});
+test('new run evicts previous stage evidence',async()=>{let calls=0;const c=createStageEvidenceCache({load:async k=>{calls++;return row(k)}});await c.get(key);await c.get({...key,simulationRunId:'y'});await c.get(key);assert.equal(calls,3);});
+test('oversized evidence not retained',async()=>{let calls=0;const c=createStageEvidenceCache({maxBytes:1,load:async k=>{calls++;return row(k)}});await c.get(key);await c.get(key);assert.equal(calls,2);});
+test('wrong run rejected and not cached',async()=>{const c=createStageEvidenceCache({load:async k=>({...row(k),id:'other'})});await assert.rejects(c.get(key),/run_mismatch/);});
+test('clear releases retained evidence',async()=>{let calls=0;const c=createStageEvidenceCache({load:async k=>{calls++;return row(k)}});await c.get(key);c.clear();await c.get(key);assert.equal(calls,2);});
+test('concurrent identical requests share load',async()=>{let calls=0;const c=createStageEvidenceCache({load:async k=>{calls++;return row(k)}});await Promise.all([c.get(key),c.get(key)]);assert.equal(calls,1);});
+test('failed load can retry',async()=>{let calls=0;const c=createStageEvidenceCache({load:async k=>{if(++calls===1)throw Error('offline');return row(k)}});await assert.rejects(c.get(key),/offline/);await c.get(key);assert.equal(calls,2);});

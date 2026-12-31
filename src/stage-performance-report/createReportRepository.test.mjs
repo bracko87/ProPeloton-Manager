@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createReportRepository} from './createReportRepository.mjs';
+test('ownership uses bound parameters and explicit guest exclusion',async()=>{const repo=createReportRepository(async(sql,p)=>{assert.deepEqual(p,['t','u']);assert.match(sql,/is_anonymous is false/);return {rows:[{}]};});assert.equal(await repo.canManageTeam('u','t'),true);});
+test('missing participation fails before loading snapshot',async()=>{let calls=0;const repo=createReportRepository(async()=>{calls++;return {rows:[]};});await assert.rejects(repo.loadOfficialStage({raceId:'r',stageId:'s',teamId:'t'}),/official_run_required/);assert.equal(calls,1);});
+test('mixed run identifiers rejected',async()=>{const repo=createReportRepository(async()=>({rows:[{simulation_run_id:'a'},{simulation_run_id:'b'}]}));await assert.rejects(repo.loadOfficialStage({raceId:'r',stageId:'s',teamId:'t'}),/official_run_required/);});
+test('cross-team run inconsistency rejected',async()=>{const responses=[[{simulation_run_id:'a'}],[{id:'a'}],[{}]];const repo=createReportRepository(async()=>({rows:responses.shift()}));await assert.rejects(repo.loadOfficialStage({raceId:'r',stageId:'s',teamId:'t'}),/result_run_mismatch/);});
+test('consistent run loads scoped incidents',async()=>{const responses=[[{simulation_run_id:'a'}],[{id:'a'}],[],[],[{stage_id:'s'}]];let calls=0;const repo=createReportRepository(async(sql,p)=>{if(++calls===4)assert.deepEqual(p,['r','s','a','t']);return {rows:responses.shift()};});const result=await repo.loadOfficialStage({raceId:'r',stageId:'s',teamId:'t'});assert.equal(result.run.id,'a');assert.deepEqual(result.incidentRows,[]);});

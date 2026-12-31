@@ -1,0 +1,26 @@
+import React from 'react';
+type Row=Record<string,any>;
+type Props={report:Row;oneDay?:boolean;t:(key:string)=>string;locale:string};
+export default function StagePerformanceReport({report,oneDay=false,t,locale}:Props){
+ const rows=(v:unknown):Row[]=>Array.isArray(v)?v:[];
+ const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
+ const val=(v:unknown)=>v==null?t('unavailable'):typeof v==='number'?fmt.format(v):typeof v==='boolean'?t(v?'yes':'no'):String(v);
+ const term=(v:unknown)=>{if(typeof v!=='string'||!v)return t('unavailable');const translated=t(v);return translated===v?t('unavailable'):translated;};
+ const results=rows(report.results), tactics=rows(report.tactics);
+ const name=(id:unknown)=>results.find(r=>r.rider_id===id)?.rider_name_snapshot??t('unknownRider');
+ const statuses=['effective','partially_effective','ineffective','not_executed','not_assessable'];
+ const section=(key:string,children:React.ReactNode)=><section className="rounded-lg border border-border bg-card p-4 space-y-3"><h3 className="font-semibold text-lg">{t(key)}</h3>{children}</section>;
+ const table=(data:Row[],fields:string[])=><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead><tr>{fields.map(f=><th key={f} className="p-2 border-b">{t(f)}</th>)}</tr></thead><tbody>{data.map((r,i)=><tr key={i} className="border-b">{fields.map(f=><td key={f} className="p-2">{f==='riderId'||f==='rider_id'?name(r[f]):val(r[f])}</td>)}</tr>)}</tbody></table>{!data.length&&<p className="text-muted-foreground">{t('unavailable')}</p>}</div>;
+ return <article className="space-y-4">
+ <header><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-sm text-muted-foreground">{t('evidenceNotice')}</p></header>
+ {section('teamSummary',<div className="grid grid-cols-2 md:grid-cols-5 gap-2">{statuses.map(s=><div key={s} className="rounded border p-3"><div className="text-xl font-semibold">{tactics.filter(r=>r.status===s).length}</div><div className="text-sm">{t(s)}</div></div>)}</div>)}
+ {section('riderResults',table(results.map(r=>({...r,status:term(r.status)})),['rider_id','rank','status','gap_seconds','finish_points','sprint_points','mountain_points']))}
+ {section('tacticalAnalysis',table(tactics.map(r=>({...r,status:t(r.status),reason:t(r.reason),savedCommand:r.savedCommand?term(r.savedCommand):null,resolvedCommand:r.resolvedCommand?term(r.resolvedCommand):null})),['riderId','phaseNumber','savedCommand','resolvedCommand','status','reason']))}
+ {section('recovery',table(rows(report.recovery),['riderId','startEnergy','finishEnergy','energySpent','fatigueBefore','fatigueAfterStage','estimatedDaysToFullRecovery']))}
+ {section('phaseEnergy',table(rows(report.energy).flatMap(r=>rows(r.observations).map(o=>({riderId:r.riderId,phaseNumber:r.phaseNumber,observation:t(o.code),value:o.value}))),['riderId','phaseNumber','observation','value']))}
+ {section('raceObjectives',table(rows(report.objectives).flatMap(r=>rows(r.observations).map(o=>({riderId:r.riderId,phaseNumber:r.phaseNumber,observation:t(o.code),value:o.value}))),['riderId','phaseNumber','observation','value']))}
+ {section('resources',<>{rows(report.resources).map((r,i)=><dl key={i} className="grid grid-cols-2 gap-2 text-sm">{Object.entries(r).map(([k,v])=><React.Fragment key={k}><dt>{t(k)}</dt><dd>{val(v)}</dd></React.Fragment>)}</dl>)}{!rows(report.resources).length&&t('unavailable')}</>)}
+ {section('incidents',table(rows(report.incidents).map(r=>({...r,incident_type:term(r.incident_type),incident_severity:term(r.incident_severity)})),['rider_id','incident_type','incident_severity','km_marker','time_loss_seconds','caused_dnf']))}
+ {section('recommendations',<>{rows(report.recommendations).map((r,i)=><div key={i} className="border-l-2 pl-3"><p className="font-medium">{t(r.code)}</p>{r.riderId&&<p className="text-sm">{name(r.riderId)}</p>}</div>)}{!rows(report.recommendations).length&&t('noRecommendations')}</>)}
+ </article>;
+}

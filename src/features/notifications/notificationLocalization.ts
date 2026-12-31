@@ -1765,6 +1765,7 @@ const ACTION_KEY_BY_LABEL: Record<string, string> = {
 }
 
 export function localizeNotificationActionLabel(label: string): string {
+  if (normalizePhrase(label) === 'read stage report') return String(i18n.t('stagePerformanceReport.readStageReport', { ns: 'raceDetail', defaultValue: label }))
   if (!shouldLocalizeNotifications()) return label
   const normalized = normalizePhrase(label)
   const key = ACTION_KEY_BY_LABEL[normalized]
