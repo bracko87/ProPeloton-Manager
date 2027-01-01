@@ -9441,8 +9441,13 @@ function StageReportResultsPanel({raceId,stageId,participantTeams,currentClubId,
         if(error)throw error
         const payload=normalizeRaceResultsPayload(data)
         if(payload.stage_id!==stageId||payload.race_id!==raceId)throw new Error('stage mismatch')
-        const hydrated=await hydrateStageResultFullNames(payload.stage_results)
-        if(active)setRows(hydrated)
+        // Reuse already-loaded official participant names; make at most one batched
+        // lookup only for riders whose full names are absent from both sources.
+        const knownNames=new Map(participantTeams.flatMap(team=>team.riders.map(r=>[r.rider_id,r.rider_full_name] as const)))
+        const missing=payload.stage_results.filter(r=>!r.full_name&&!r.rider_full_name&&!(r.rider_id&&knownNames.get(r.rider_id)))
+        const hydrated=missing.length?await hydrateStageResultFullNames(missing):[]
+        const updated=new Map(hydrated.map(r=>[r.rider_id,r]))
+        if(active)setRows(payload.stage_results.map(r=>updated.get(r.rider_id)??r))
       }catch{if(active)setError(true)}
     })()
     return()=>{active=false}
