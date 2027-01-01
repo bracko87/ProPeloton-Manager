@@ -20745,6 +20745,7 @@ export default function RaceDetailPage({
         <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} renderRiderCountry={(id) => {
           const rider = participantTeams.flatMap(team => team.riders).find(item => item.rider_id === id)
           return <ReportCountry code={rider?.country_code_snapshot || rider?.country_code} />
+        }} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
       </div>
     )
   }
