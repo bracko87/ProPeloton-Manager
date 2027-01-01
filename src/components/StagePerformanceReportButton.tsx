@@ -1,8 +1,8 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
-type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean};
-export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false}:Props){
+type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string;ownRiders?:{id:string;name:string;country?:string|null}[]};
+export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false,raceId,ownRiders=[]}:Props){
  const [state,setState]=useState<'idle'|'loading'|'ready'|'unavailable'|'error'>('idle');
  const [report,setReport]=useState<Record<string,unknown>|null>(null);
  const autoOpened=useRef(false);
@@ -11,10 +11,24 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  if(state==='loading')return;
  if(state==='ready'){setReport(null);setState('idle');return;}
  setState('loading');
- if(import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && (import.meta.env.VITE_PPM_STAGE_REPORT_FIXTURE==='1' || new URLSearchParams(window.location.search).get('stageReportTest')==='1' || new URLSearchParams(window.location.hash.split('?')[1] || '').get('stageReportTest')==='1')){
- const results=Array.from({length:8},(_,i)=>({rider_id:String(i),rider_name_snapshot:`Sample rider ${i+1}`,rank:i*9+4,status:'finished',gap_seconds:i*45,finish_points:i===0?12:0}));
- setReport({teamId,reportVersion:1,results,tactics:results.map((r,i)=>({riderId:r.rider_id,phaseNumber:2,savedCommand:'attack',resolvedCommand:'attack',status:i===0?'effective':'ineffective',reason:i===0?'successful_attack_recorded':'recorded_attempts_failed'})),recovery:results.map(r=>({riderId:r.rider_id,startEnergy:100,finishEnergy:42,energySpent:58,fatigueBefore:12,fatigueAfterStage:38,estimatedDaysToFullRecovery:3})),resources:[{staffSupportPoints:3,supplyEnergySavingPct:2}],commentary:[{title:'Sample rider 1',description:'Fictional preview: attack recorded during phase 2.',km_marker:45,event_order:1}],recommendations:[{code:'review_recovery_before_next_race',riderId:'0'}]});setState('ready');return;
+ if(import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && import.meta.env.VITE_PPM_STAGE_REPORT_FIXTURE==='1' && raceId && ownRiders.length){
+ try {
+ const ids=new Map(ownRiders.map(r=>[r.id,r]));
+ const response=await supabase.rpc('get_race_results_view_v1',{p_race_id:raceId,p_after_stage_id:stageId});
+ if(response.error)throw response.error;
+ const payload=Array.isArray(response.data)?response.data[0]:response.data;
+ if(payload?.stage_id!==stageId||payload?.race_id!==raceId||!Array.isArray(payload.stage_results))throw Error('Historical results unavailable');
+ const results=payload.stage_results.filter((r:Record<string,unknown>)=>typeof r.rider_id==='string'&&ids.has(r.rider_id)).map((r:Record<string,unknown>)=>({...r,rider_name_snapshot:ids.get(String(r.rider_id))?.name,country_code:ids.get(String(r.rider_id))?.country}));
+ if(!results.length){setState('unavailable');return;}
+ const historical:Record<string,unknown>={teamId,reportVersion:1,results};
+ try {
+ const events=await supabase.rpc('get_race_stage_report_v1',{p_stage_id:stageId});
+ if(!events.error&&Array.isArray(events.data))historical.commentary=events.data.filter((e:Record<string,unknown>)=>e.stage_id===stageId&&(e.team_id===teamId||(typeof e.rider_id==='string'&&ids.has(e.rider_id)))).map((e:Record<string,unknown>)=>({title:e.title,description:e.description,km_marker:e.km_marker,event_order:e.event_order}));
+ }catch{}
+ setReport(historical);setState('ready');return;
+ }catch{setState('error');return;}
  }
+
  try{
  const {data,error}=await supabase.rpc('read_my_stage_report_v1',{p_stage_id:stageId,p_team_id:teamId});
  if(error)throw error;
