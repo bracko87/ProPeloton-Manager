@@ -521,10 +521,12 @@
     "supplyRecoveryBonusPoints": "Bonus recupero da rifornimenti (punti)",
     "equipmentPerformanceBonusPoints": "Bonus prestazioni attrezzatura (punti)",
     "equipmentSuitabilityBonusPoints": "Bonus idoneità attrezzatura (punti)",
-    "reportDeferred": "Il rapporto è in coda. Le operazioni prioritarie del gioco devono terminare prima. Controlla più tardi; nessun tentativo automatico.",
-    "reportBusy": "Un altro rapporto è in elaborazione o la coda è piena. Controlla più tardi.",
-    "reportRetry": "Generazione non completata. La richiesta rimane in coda; controlla dopo almeno cinque minuti.",
+    "reportDeferred": "Le operazioni prioritarie del gioco sono in corso. La richiesta attende capacità disponibile.",
+    "reportBusy": "Un altro rapporto è in elaborazione o la coda è piena.",
+    "reportRetry": "Generazione non completata. La richiesta salvata ha un'attesa di cinque minuti.",
     "reportWorkerError": "Processore dei rapporti non raggiungibile. La richiesta è salvata; controlla il server locale e riprova.",
-    "reportFailed": "Generazione del rapporto fallita dopo i tentativi consentiti."
+    "reportFailed": "Generazione del rapporto fallita dopo i tentativi consentiti.",
+    "reportQueuedTitle": "Rapporto in coda",
+    "reportAutoRetry": "Il rapporto verrà controllato automaticamente finché questa pagina è aperta e visibile."
   }
 }

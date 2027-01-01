@@ -521,10 +521,12 @@
     "supplyRecoveryBonusPoints": "Bonificación de recuperación por suministros (puntos)",
     "equipmentPerformanceBonusPoints": "Bonificación de rendimiento del equipo (puntos)",
     "equipmentSuitabilityBonusPoints": "Bonificación de adecuación del equipo (puntos)",
-    "reportDeferred": "El informe está en cola. Antes deben terminar las tareas prioritarias del juego. Compruébalo más tarde; no hay reintentos automáticos.",
-    "reportBusy": "Se está procesando otro informe o la cola está llena. Compruébalo más tarde.",
-    "reportRetry": "No se pudo terminar la generación. La solicitud sigue en cola; compruébalo después de al menos cinco minutos.",
+    "reportDeferred": "Hay operaciones prioritarias en curso. Tu solicitud espera a que haya capacidad disponible.",
+    "reportBusy": "Se está procesando otro informe o la cola está llena.",
+    "reportRetry": "No se pudo completar la generación. La solicitud guardada tiene una espera de cinco minutos.",
     "reportWorkerError": "No se pudo contactar con el procesador. La solicitud está guardada; comprueba el servidor local y vuelve a intentarlo.",
-    "reportFailed": "La generación del informe falló tras los intentos permitidos."
+    "reportFailed": "La generación del informe falló tras los intentos permitidos.",
+    "reportQueuedTitle": "Informe en cola",
+    "reportAutoRetry": "El informe se comprobará automáticamente mientras esta página esté abierta y visible."
   }
 }

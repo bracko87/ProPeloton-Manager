@@ -523,10 +523,12 @@
     "supplyRecoveryBonusPoints": "Bonus oporavka zbog zaliha (bodovi)",
     "equipmentPerformanceBonusPoints": "Bonus učinka opreme (bodovi)",
     "equipmentSuitabilityBonusPoints": "Bonus prikladnosti opreme (bodovi)",
-    "reportDeferred": "Izveštaj je u redu čekanja. Prioritetne operacije igre moraju prvo da se završe. Proverite kasnije; nema automatskog ponavljanja.",
-    "reportBusy": "Drugi izveštaj se obrađuje ili je red pun. Proverite kasnije.",
-    "reportRetry": "Izrada nije završena. Zahtev ostaje u redu; proverite nakon najmanje pet minuta.",
+    "reportDeferred": "Prioritetne operacije igre su u toku. Zahtev čeka slobodan kapacitet.",
+    "reportBusy": "Drugi izveštaj se obrađuje ili je red pun.",
+    "reportRetry": "Izrada nije završena. Sačuvani zahtev ima odlaganje od pet minuta.",
     "reportWorkerError": "Procesor izveštaja nije dostupan. Zahtev je sačuvan; proverite lokalni server i pokušajte ponovo.",
-    "reportFailed": "Izrada izveštaja nije uspela nakon dozvoljenih pokušaja."
+    "reportFailed": "Izrada izveštaja nije uspela nakon dozvoljenih pokušaja.",
+    "reportQueuedTitle": "Izveštaj u redu čekanja",
+    "reportAutoRetry": "Izveštaj će se automatski proveravati dok je ova stranica otvorena i vidljiva."
   }
 }

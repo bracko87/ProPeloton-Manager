@@ -521,10 +521,12 @@
     "supplyRecoveryBonusPoints": "Supply recovery bonus points",
     "equipmentPerformanceBonusPoints": "Equipment performance bonus points",
     "equipmentSuitabilityBonusPoints": "Equipment suitability bonus points",
-    "reportDeferred": "Report saved in the queue. Priority game operations must finish first. Check again later; no automatic retry runs in the background.",
-    "reportBusy": "Another report is being processed or the queue is full. Check again later.",
-    "reportRetry": "Generation could not finish. The request remains queued; check again in at least five minutes.",
+    "reportDeferred": "Priority game operations are running. Your request will wait for safe capacity.",
+    "reportBusy": "Another report is being processed or the queue is full.",
+    "reportRetry": "Generation could not finish. The saved request has a five-minute retry delay.",
     "reportWorkerError": "Unable to contact the report processor. The request is saved; check the local server and try again.",
-    "reportFailed": "Report generation failed after the allowed attempts."
+    "reportFailed": "Report generation failed after the allowed attempts.",
+    "reportQueuedTitle": "Report queued",
+    "reportAutoRetry": "The report will be checked automatically while this page is open and visible."
   }
 }

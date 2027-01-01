@@ -1,6 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
+import {WAITING_REPORT_STATES,reportRetryDelay,scheduleVisibleReportRetry} from '../stage-performance-report/visibleQueueRetry.mjs';
 type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string;renderRiderCountry?:(riderId:string)=>React.ReactNode};
 declare const __PPM_STAGE_REPORT_LOCAL_CLICK__:boolean;
 type Report=Record<string,unknown>;
@@ -47,16 +48,23 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  const [price,setPrice]=useState(0);
  const inFlight=useRef(false);
  const autoOpened=useRef(false);
+ const queued=useRef(false);
+ const retryAttempt=useRef(0);
  const accept=(a:Access)=>{
-   if(isReady(a,teamId)){setReport(a.report);setState('ready');setPrice(0);}
-   else{setReport(null);setState(a.status);setPrice(a.coinCost===3?3:0)}
+   if(isReady(a,teamId)){queued.current=false;setReport(a.report);setState('ready');setPrice(0);}
+   else{if(a.status!=='pending')queued.current=false;setReport(null);setState(a.status);setPrice(a.coinCost===3?3:0)}
  };
  async function request(confirm=false){
    const params={...args(stageId,teamId),p_confirm_coins:confirm};
    const {data,error}=await supabase.rpc('request_my_stage_report_v2',params);
    if(error)throw error;
    if(data?.status!=='pending'){accept(data??{status:'unavailable'});return;}
-   // One explicitly requested, owner-scoped job per click. No polling or scheduler.
+   await processPending(data,confirm);
+ }
+ async function processPending(data:Access,confirm=false){
+   queued.current=true;
+   // The existing server lease and scheduler gate admit only one report.
+   // Automatic retries only resume this already-requested, owner-scoped job.
    const work=await invokeClickWorker(stageId,teamId);
    // Preserve the stored request, but do not disguise a failed connection or
    // evidence failure as a stabilization delay. Only the server admits work.
@@ -65,16 +73,23 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    if(workStatus==='deferred'){accept(data);setState('deferred');return;}
    if(workStatus==='busy'||workStatus==='busy_or_invalid'){accept(data);setState('busy');return;}
    if(workStatus==='retry'){accept(data);setState('retry');return;}
-   if(workStatus==='failed'){accept(data);setState('failed');return;}
-   if(workStatus==='expired'||workStatus==='ineligible'||workStatus==='unavailable'){accept(data);setState('unavailable');return;}
+   if(workStatus==='failed'){accept(data);queued.current=false;setState('failed');return;}
+   if(workStatus==='expired'||workStatus==='ineligible'||workStatus==='unavailable'){accept(data);queued.current=false;setState('unavailable');return;}
    if(!['completed','idle','stale'].includes(workStatus)){accept(data);setState('worker_error');return;}
-   // Recheck authoritative price and expiration. No charge until the report is stored.
-   const result=await supabase.rpc('request_my_stage_report_v2',params);
-   if(result.error)throw result.error;
-   accept(result.data??{status:'unavailable'});
+   // Recheck read-only access first; an automatic retry never creates a new job.
+   // Coin confirmation is only carried through the original explicit request.
+   const current=await getAccess(stageId,teamId);
+   if(isReady(current,teamId)){accept(current);return;}
+   if((current.status==='ready'&&current.coinCost===0)||(current.status==='unlock'&&confirm)){
+     const result=await supabase.rpc('request_my_stage_report_v2',{...args(stageId,teamId),p_confirm_coins:confirm});
+     if(result.error)throw result.error;
+     accept(result.data??{status:'unavailable'});return;
+   }
+   accept(current);
  }
  async function open(){
    if(inFlight.current)return;
+   retryAttempt.current=0;
    inFlight.current=true;setState('loading');
    try{
      const access=await getAccess(stageId,teamId);
@@ -85,19 +100,47 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  }
  async function confirm(){
    if(inFlight.current)return;
+   retryAttempt.current=0;
    inFlight.current=true;setState('loading');
    try{await request(true)}catch{setState('error')}finally{inFlight.current=false;}
  }
+ async function resumeQueued(){
+   if(inFlight.current||!queued.current)return;
+   inFlight.current=true;setState('loading');
+   try{
+     const access=await getAccess(stageId,teamId);
+     if(access.status==='pending'){await processPending(access,false);return;}
+     if(access.status==='ready'&&access.coinCost===0&&!isReady(access,teamId)){
+       // Fetch the completed free/entitled report, without confirming a coin debit.
+       const result=await supabase.rpc('request_my_stage_report_v2',{...args(stageId,teamId),p_confirm_coins:false});
+       if(result.error)throw result.error;
+       accept(result.data??{status:'unavailable'});return;
+     }
+     accept(access);
+   }catch{setState('worker_error');setReport(null)}finally{inFlight.current=false;}
+ }
  useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
+ const autoWaiting=queued.current&&WAITING_REPORT_STATES.includes(state);
+ useEffect(()=>{
+   if(!autoWaiting)return;
+   const delay=reportRetryDelay(state,retryAttempt.current++);
+   return scheduleVisibleReportRetry({visibility:document,delay,retry:()=>{void resumeQueued();}});
+ },[autoWaiting,state,stageId,teamId]);
+
  const paid=price===3&&['generate','unlock','confirmation_required'].includes(state);
- const canRetry=['idle','error','pending','busy','deferred','retry','worker_error','payment_unavailable'].includes(state);
+ const canRetry=!autoWaiting&&!paid&&['idle','error','generate','pending','busy','deferred','retry','worker_error','payment_unavailable'].includes(state);
  return <div className="w-full space-y-3">
  {paid&&<div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-slate-900">
  <p className="text-sm">{t('coinUnlockNotice')}</p>
  <button type="button" onClick={confirm} className="mt-3 rounded-xl bg-yellow-400 px-5 py-3 font-semibold">{t(state==='generate'?'generateReport':'unlockReport')} · {t('threeCoins')}</button>
  </div>}
  {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(['pending','busy','deferred','retry','worker_error'].includes(state)?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
- <div role="status">{state==='loading'?t('loading'):state==='pending'?t('reportQueued'):state==='deferred'?t('reportDeferred'):state==='busy'?t('reportBusy'):state==='retry'?t('reportRetry'):state==='worker_error'?t('reportWorkerError'):state==='failed'?t('reportFailed'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
+ {(autoWaiting||state==='loading')&&<div className="flex items-center gap-3 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-4 text-slate-900">
+ <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full border-[3px] border-yellow-200 border-t-yellow-600 motion-safe:animate-spin"/>
+ <div><p className="text-sm font-semibold">{t(state==='loading'?'loading':'reportQueuedTitle')}</p>
+ {autoWaiting&&<p className="mt-1 text-xs text-slate-600">{t('reportAutoRetry')}</p>}</div>
+ </div>}
+ <div role="status">{state==='loading'?null:state==='pending'?t('reportQueued'):state==='deferred'?t('reportDeferred'):state==='busy'?t('reportBusy'):state==='retry'?t('reportRetry'):state==='worker_error'?t('reportWorkerError'):state==='failed'?t('reportFailed'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
  {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale} renderRiderCountry={renderRiderCountry}/>}
  </div>;
 }
