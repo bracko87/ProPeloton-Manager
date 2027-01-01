@@ -72,13 +72,15 @@ BEGIN
  END IF;
  SELECT r.report_data INTO payload FROM public.race_stage_team_reports r
  WHERE r.stage_id=p_stage_id AND r.team_id=p_team_id AND r.simulation_run_id=run_id AND r.report_version=1 AND r.expires_game_at>public._get_current_game_clock_ts();
- IF payload IS NULL THEN RETURN jsonb_build_object('status','unavailable'); END IF;
+ IF payload IS NULL OR payload->>'teamId' IS DISTINCT FROM p_team_id::text OR payload->>'reportVersion' IS DISTINCT FROM '1'
+ OR jsonb_typeof(payload->'results') IS DISTINCT FROM 'array' THEN RETURN jsonb_build_object('status','unavailable'); END IF;
+ IF jsonb_array_length(payload->'results')=0 THEN RETURN jsonb_build_object('status','unavailable'); END IF;
  IF cost=3 THEN
   system_key:='stage_report_v2:'||p_stage_id::text||':'||p_team_id::text||':'||run_id::text;
   -- Same user/team/run is serialized by the request advisory lock; transactionally store the unlock.
   BEGIN
    did_debit:=public.debit_user_coins_idempotent_v1(uid,3,'stage_report_unlock',system_key,jsonb_build_object('stage_id',p_stage_id,'team_id',p_team_id,'simulation_run_id',run_id));
-   IF did_debit IS DISTINCT FROM true THEN RETURN jsonb_build_object('status','unavailable'); END IF;
+   IF did_debit IS DISTINCT FROM true THEN RETURN jsonb_build_object('status','payment_unavailable'); END IF;
    INSERT INTO private.stage_report_coin_unlock_v2(user_id,stage_id,team_id,simulation_run_id,report_version,expires_game_at) VALUES(uid,p_stage_id,p_team_id,run_id,1,expiry);
   EXCEPTION WHEN OTHERS THEN RETURN jsonb_build_object('status','payment_unavailable'); END;
  END IF;
@@ -101,3 +103,4 @@ END $$;
 REVOKE ALL ON FUNCTION public.read_my_stage_report_v1(uuid,uuid) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION public.read_my_stage_report_v1(uuid,uuid) TO authenticated;
 COMMIT;
+
