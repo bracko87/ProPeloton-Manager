@@ -412,6 +412,13 @@
     "invalidRaceId": "Neispravan ili nedostajući ID utrke."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 novčića",
+    "coinUnlockNotice": "Tri novčića naplaćuju se tek kada je izvještaj spreman i potvrdiš pristup. Nema naplate za čekanje ili neuspjeh.",
+    "generateReport": "Generiraj izvještaj",
+    "unlockReport": "Otključaj izvještaj",
+    "checkReport": "Provjeri izvještaj",
+    "reportQueued": "Izvještaj je zatražen. Izrada čeka slobodan kapacitet.",
+    "paymentUnavailable": "Plaćanje nije uspjelo. Izvještaj nije otključan.",
     "finishers": "Završili",
     "finished": "Završio",
     "follow_team_plan": "Slijedi plan momčadi",

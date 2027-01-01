@@ -412,6 +412,13 @@
     "invalidRaceId": "Invalid or missing race id."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 coins",
+    "coinUnlockNotice": "A 3-coin unlock is charged only when the generated report is ready and you confirm access. No charge for pending or failed generation.",
+    "generateReport": "Generate report",
+    "unlockReport": "Unlock report",
+    "checkReport": "Check report",
+    "reportQueued": "Report requested. Generation waits for available background capacity.",
+    "paymentUnavailable": "Coin payment could not be completed. No report was unlocked.",
     "finishers": "Finishers",
     "finished": "Finished",
     "follow_team_plan": "Follow team plan",

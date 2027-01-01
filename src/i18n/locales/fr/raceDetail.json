@@ -412,6 +412,13 @@
     "invalidRaceId": "id de course invalide ou manquant."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 pièces",
+    "coinUnlockNotice": "Les 3 pièces ne sont prélevées que lorsque le rapport est prêt et que vous confirmez l'accès. Aucun coût en cas d'attente ou d'échec.",
+    "generateReport": "Générer le rapport",
+    "unlockReport": "Débloquer le rapport",
+    "checkReport": "Vérifier le rapport",
+    "reportQueued": "Rapport demandé. La génération attend une capacité disponible.",
+    "paymentUnavailable": "Le paiement a échoué. Le rapport n'a pas été débloqué.",
     "finishers": "Arrivés",
     "finished": "Terminé",
     "follow_team_plan": "Suivre le plan d'équipe",

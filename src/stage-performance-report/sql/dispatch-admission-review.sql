@@ -24,7 +24,7 @@ BEGIN
 END $$;
 CREATE FUNCTION ppm_global_background_private.cleanup_stage_reports_daily_v1()
 RETURNS integer LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
-DECLARE game_now timestamp; n integer; m integer;
+DECLARE game_now timestamp; n integer; m integer; k integer;
 BEGIN
  IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_global_background_sql_lane_v1',0)) THEN RETURN 0; END IF;
  IF ppm_global_background_private.background_allowed() IS DISTINCT FROM true THEN RETURN 0; END IF;
@@ -37,7 +37,9 @@ BEGIN
  GET DIAGNOSTICS n=ROW_COUNT;
  DELETE FROM public.race_stage_team_report_jobs WHERE id IN (SELECT id FROM public.race_stage_team_report_jobs WHERE expires_game_at<=game_now AND (lease_until IS NULL OR lease_until<=clock_timestamp()) ORDER BY expires_game_at,id LIMIT 100 FOR UPDATE SKIP LOCKED);
  GET DIAGNOSTICS m=ROW_COUNT;
- RETURN n+m;
+ DELETE FROM private.stage_report_coin_unlock_v2 WHERE (user_id,stage_id,team_id,simulation_run_id,report_version) IN (SELECT user_id,stage_id,team_id,simulation_run_id,report_version FROM private.stage_report_coin_unlock_v2 WHERE expires_game_at<=game_now ORDER BY expires_game_at LIMIT 100 FOR UPDATE SKIP LOCKED);
+ GET DIAGNOSTICS k=ROW_COUNT;
+ RETURN n+m+k;
 END $$;
 REVOKE ALL ON FUNCTION ppm_global_background_private.reserve_stage_report_dispatch_v1() FROM PUBLIC,anon,authenticated;
 REVOKE ALL ON FUNCTION ppm_global_background_private.cleanup_stage_reports_daily_v1() FROM PUBLIC,anon,authenticated;
