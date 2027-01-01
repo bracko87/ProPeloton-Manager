@@ -48,10 +48,17 @@ for(const [s,r] of [[stage,run],[otherStage,otherRun]]){
 }
 assert.equal((await access()).status,'unavailable');
 await exec("update public.race_stage_automation_state set last_status='published',last_published_at=clock_timestamp(),details=jsonb_build_object('results_published',true,'official_outputs_persisted',true,'publication_pending',false,'official_results_reveal_game_at','2000-02-05 12:00:00')");
+assert.equal((await access()).status,'unavailable'); // defaults closed even for published participants
+await q('insert into private.stage_report_pilot_teams_v2 values($1)',[team]);
 assert.equal((await access()).status,'generate');assert.equal((await access()).coinCost,0);assert.equal(await jobs(),0);
 assert.equal((await access(stage,other)).status,'unavailable');
 await q("select set_config('request.jwt.claim.sub',$1,false)",[otherUser]);
-assert.equal((await access(stage,other)).status,'unavailable');
+assert.equal((await access(stage,other)).status,'unavailable'); // nonparticipant
+await q("insert into public.race_stage_results values($1,$2,$3,$4,$5,'Other recorded rider',3,'finished',101,1,10,0,0)",[stage,race,other,run,id(11)]);
+assert.equal((await access(stage,other)).status,'unavailable'); // participant, but not approved pilot
+await exec('update private.stage_report_rollout_v2 set allow_all=true');
+assert.equal((await access(stage,other)).status,'generate');assert.equal((await access(stage,other)).coinCost,0);
+await exec('update private.stage_report_rollout_v2 set allow_all=false');
 await q("select set_config('request.jwt.claim.sub',$1,false)",[user]);
 assert.equal((await claim()).status,'idle');assert.equal(await jobs(),0);
 await now('2000-02-08 11:59:59');assert.equal((await access()).coinCost,0);
