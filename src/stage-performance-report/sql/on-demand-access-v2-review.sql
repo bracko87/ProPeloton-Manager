@@ -6,6 +6,8 @@ CREATE TABLE private.stage_report_coin_unlock_v2 (
  report_version integer NOT NULL CHECK(report_version=1),expires_game_at timestamp NOT NULL,
  PRIMARY KEY(user_id,stage_id,team_id,simulation_run_id,report_version)
 );
+CREATE INDEX stage_report_coin_unlock_expiry_v2_idx ON private.stage_report_coin_unlock_v2(expires_game_at);
+CREATE INDEX stage_report_pending_team_v2_idx ON public.race_stage_team_report_jobs(team_id,expires_game_at) WHERE status='pending';
 ALTER TABLE private.stage_report_coin_unlock_v2 ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON private.stage_report_coin_unlock_v2 FROM PUBLIC,anon,authenticated,service_role;
 
@@ -56,12 +58,13 @@ RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE ctx jsonb; uid uuid:=auth.uid(); race_id uuid; run_id uuid; expiry timestamp; cost integer; payload jsonb; did_debit boolean; system_key text;
 BEGIN
  IF uid IS NULL THEN RETURN jsonb_build_object('status','unavailable'); END IF;
- IF NOT pg_try_advisory_xact_lock(hashtextextended('stage-report-request:'||uid::text||':'||coalesce(p_stage_id::text,'')||':'||coalesce(p_team_id::text,''),0)) THEN RETURN jsonb_build_object('status','busy'); END IF;
+ IF NOT pg_try_advisory_xact_lock(hashtextextended('stage-report-request:'||coalesce(p_team_id::text,''),0)) THEN RETURN jsonb_build_object('status','busy'); END IF;
  ctx:=private.stage_report_access_context_v2(p_stage_id,p_team_id);
  IF ctx->>'status' IN ('unavailable','pending') THEN RETURN ctx-'raceId'-'runId'; END IF;
  race_id:=(ctx->>'raceId')::uuid;run_id:=(ctx->>'runId')::uuid;expiry:=(ctx->>'expiresGameAt')::timestamp;cost:=(ctx->>'coinCost')::integer;
  IF cost=3 AND NOT coalesce(p_confirm_coins,false) THEN RETURN jsonb_build_object('status','confirmation_required','coinCost',3,'expiresGameAt',expiry); END IF;
  IF ctx->>'status'='generate' THEN
+  IF EXISTS(SELECT 1 FROM public.race_stage_team_report_jobs j WHERE j.team_id=p_team_id AND j.status='pending' AND j.expires_game_at>public._get_current_game_clock_ts() OFFSET 2 LIMIT 1) THEN RETURN jsonb_build_object('status','busy'); END IF;
   INSERT INTO public.race_stage_team_report_jobs(race_id,stage_id,team_id,simulation_run_id,report_version,expires_game_at)
   VALUES(race_id,p_stage_id,p_team_id,run_id,1,expiry)
   ON CONFLICT(stage_id,team_id,simulation_run_id,report_version) DO NOTHING;
