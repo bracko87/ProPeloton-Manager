@@ -39,9 +39,17 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    else{setReport(null);setState(a.status);setPrice(a.coinCost===3?3:0)}
  };
  async function request(confirm=false){
-   const {data,error}=await supabase.rpc('request_my_stage_report_v2',{...args(stageId,teamId),p_confirm_coins:confirm});
+   const params={...args(stageId,teamId),p_confirm_coins:confirm};
+   const {data,error}=await supabase.rpc('request_my_stage_report_v2',params);
    if(error)throw error;
-   accept(data??{status:'unavailable'});
+   if(data?.status!=='pending'){accept(data??{status:'unavailable'});return;}
+   // One explicitly requested, owner-scoped job per click. No polling or scheduler.
+   const work=await supabase.functions.invoke('stage-performance-report-click',{body:{stageId,teamId}});
+   if(work.error||!['completed','idle'].includes(work.data?.status)){accept(data);return;}
+   // Recheck authoritative price and expiration. No charge until the report is stored.
+   const result=await supabase.rpc('request_my_stage_report_v2',params);
+   if(result.error)throw result.error;
+   accept(result.data??{status:'unavailable'});
  }
  async function open(){
    if(inFlight.current)return;
@@ -49,7 +57,7 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    try{
      const access=await getAccess(stageId,teamId);
      if(isReady(access,teamId)){accept(access);return;}
-     if((access.status==='generate'||access.status==='ready')&&access.coinCost===0)await request(false);
+     if(access.status==='pending'||((access.status==='generate'||access.status==='ready')&&access.coinCost===0))await request(false);
      else accept(access);
    }catch{setState('error');setReport(null)}finally{inFlight.current=false;}
  }
