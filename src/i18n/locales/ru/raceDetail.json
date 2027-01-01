@@ -412,6 +412,13 @@
     "invalidRaceId": "Неверный или отсутствующий гоночный идентификатор."
   },
   "stagePerformanceReport": {
+    "finishers": "Финишировали",
+    "finished": "Финишировал",
+    "follow_team_plan": "Следовать плану команды",
+    "sprinter": "Спринтер",
+    "climber": "Горняк",
+    "free_role": "Свободная роль",
+    "commentary": "Комментарий гонки",
     "stageReport": "Отчёт об эффективности на этапе",
     "raceReport": "Отчёт об эффективности в гонке",
     "closeReport": "Закрыть отчёт",
