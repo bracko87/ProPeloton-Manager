@@ -11538,6 +11538,7 @@ function StageReplayAccessCard({
   currentGameDate,
   canViewRaceReplay,
   replayAccessLoading = false,
+  reportAction,
   onOpenReplay,
 }: {
   race: Race | null
@@ -11548,6 +11549,7 @@ function StageReplayAccessCard({
   currentGameDate?: string | null
   canViewRaceReplay?: boolean | null
   replayAccessLoading?: boolean
+  reportAction?: React.ReactNode
   onOpenReplay: (stage: RaceStage) => void
 }) {
   const { t } = useTranslation('raceDetail')
@@ -11856,6 +11858,7 @@ function StageReplayAccessCard({
                   ? t('replay.unlockFor', { coins: coinAccess?.coin_cost ?? 2 })
                   : t('replay.watch')}
       </button>
+      {reportAction ? <div className="mt-3">{reportAction}</div> : null}
     </div>
   )
 }
@@ -18505,6 +18508,7 @@ function RaceStageProfilePanel({
   viewerClubFamilyIds,
   participantTeams,
   hideLiveResults,
+  reportAction,
   onOpenReplay,
 }: {
   selectedStageId: string | null
@@ -18516,6 +18520,7 @@ function RaceStageProfilePanel({
   viewerClubFamilyIds?: string[]
   participantTeams: RaceParticipantTeam[]
   hideLiveResults: boolean
+  reportAction?: React.ReactNode
   onOpenReplay: (stage: RaceStage) => void
 }) {
   const { t } = useTranslation('raceDetail')
@@ -18818,6 +18823,7 @@ function RaceStageProfilePanel({
           participantTeams={participantTeams}
           currentGameDate={currentGameDate}
           onOpenReplay={onOpenReplay}
+          reportAction={reportAction}
         />
 
         <TerrainSplitCard terrainSplit={profileTerrainSplit} />
@@ -20615,6 +20621,26 @@ export default function RaceDetailPage({
     )
   }
 
+  if (selectedStage && searchParams.get('reportStageId') === selectedStage.id && resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
+            !hideRaceInformation && !isStageWeatherCanceled(selectedStage) &&
+            userTeamParticipatedInRace(participantTeams, [resolvedViewerClubId])) {
+    return (
+      <div className="min-h-screen space-y-5 bg-slate-50 p-4 sm:p-6">
+        <button type="button" className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold" onClick={() => {
+          const next = new URLSearchParams(searchParams)
+          next.delete('reportStageId')
+          setSearchParams(next)
+        }}>{t('application.close')}</button>
+        <div className="rounded-2xl bg-slate-900 p-5 text-white">
+          <h1 className="text-xl font-bold">{race.name}</h1>
+          <p>{selectedStage.name}</p>
+          <h2 className="mt-2 text-lg font-semibold">{t('stagePerformanceReport.' + (!race.is_stage_race ? 'raceReport' : 'stageReport'))}</h2>
+        </div>
+        <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
+      </div>
+    )
+  }
+
   if (replayStageIdFromUrl && replayStage) {
     return (
       <SimpleRaceReplayPage
@@ -21177,21 +21203,20 @@ export default function RaceDetailPage({
             participantTeams={participantTeams}
             hideLiveResults={hideRaceInformation}
             onOpenReplay={handleOpenReplayPage}
-          />
-
-          {resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
+            reportAction={resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
             !hideRaceInformation && !isStageWeatherCanceled(selectedStage) &&
             userTeamParticipatedInRace(participantTeams, [resolvedViewerClubId]) ? (
-              <StagePerformanceReportButton
-                key={selectedStage.id + ':' + resolvedViewerClubId}
-                stageId={selectedStage.id}
-                teamId={resolvedViewerClubId}
-                oneDay={!race.is_stage_race}
-                autoOpen={searchParams.get('reportStageId') === selectedStage.id}
-                locale={i18n.resolvedLanguage || i18n.language || 'en'}
-                t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })}
-              />
+              <button type="button" className="w-full rounded-2xl bg-yellow-400 px-4 py-3 text-sm font-semibold text-yellow-950 hover:bg-yellow-300" onClick={() => {
+                const next = new URLSearchParams(searchParams)
+                next.set('reportStageId', selectedStage.id)
+                next.delete('replayStageId')
+                setSearchParams(next)
+                window.scrollTo({ top: 0, behavior: 'auto' })
+              }}>{t('stagePerformanceReport.' + (!race.is_stage_race ? 'raceReport' : 'stageReport'))}</button>
             ) : null}
+          />
+
+
 
           {!hideRaceInformation ? (
 <div data-tutorial-target="race-review">
