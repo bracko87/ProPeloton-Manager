@@ -1,8 +1,8 @@
 import {validateOfficialRun} from './validateOfficialRun.mjs';
 import {buildTeamReport} from './buildTeamReport.mjs';
 // rpc must be a trusted server-only adapter. Evidence RPC is a pending SQL contract.
-export async function runLeasedReport(rpc){
- const claim=await rpc('claim_stage_report_job_v1',{});
+export async function runLeasedReport(rpc,scope){
+ const claim=scope?await rpc('claim_clicked_stage_report_v1',{p_stage_id:scope.stageId,p_team_id:scope.teamId,p_user_id:scope.userId}):await rpc('claim_stage_report_job_v1',{});
  if(claim?.status!=='claimed')return {status:claim?.status??'unavailable'};
  const j=claim.job;
  if(!j?.id||!j.lease_token)throw Error('invalid_claim');
@@ -22,3 +22,4 @@ export async function runLeasedReport(rpc){
  }catch{return finish(null);}
  return finish(report);
 }
+
