@@ -98,6 +98,7 @@ const esbuildOpts = {
       VITE_SATURN_TEST_ACCOUNTS_ENABLED: process.env.VITE_SATURN_TEST_ACCOUNTS_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_PUBLIC_SIGNUP_ENABLED: process.env.VITE_SATURN_PUBLIC_SIGNUP_ENABLED === 'true' ? 'true' : 'false',
       VITE_SATURN_TURNSTILE_SITE_KEY: process.env.VITE_SATURN_TURNSTILE_SITE_KEY?.trim() || '',
+      VITE_PPM_STAGE_REPORT_FIXTURE: !isProd && process.env.PPM_STAGE_REPORT_FIXTURE === '1' ? '1' : '0',
       DEV: !isProd,
       PROD: isProd,
       MODE: isProd ? 'production' : 'development',
