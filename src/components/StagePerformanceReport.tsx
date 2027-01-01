@@ -16,7 +16,6 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  const results=list(report.results).slice().sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity));
  const tactics=list(report.tactics),recovery=list(report.recovery),commands=list(report.commands);
  const incidents=list(report.incidents),resources=list(report.resources),recommendations=list(report.recommendations);
- const name=(id:unknown)=>results.find(r=>r.rider_id===id)?.rider_name_snapshot;
  const section=(title:string,body:React.ReactNode)=><section className="rounded-2xl border border-slate-200 bg-white text-slate-900 p-4 sm:p-5 space-y-3"><h3 className="text-lg font-bold text-slate-900">{term(title)}</h3>{body}</section>;
  const metric=(label:string,value:unknown)=><div className="min-w-0"><dt className="text-xs font-medium text-slate-500">{term(label)}</dt><dd className="mt-1 text-lg font-bold tabular-nums text-slate-900">{val(value)}</dd></div>;
  const leader=results.find(r=>Number.isFinite(r.rank)&&r.rank>0);
@@ -27,7 +26,7 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-xs text-muted-foreground">{t('evidenceNotice')}</p></div>
  {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-5">
  {leader&&<div><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900">#{val(leader.rank)}</dd><dd className="text-sm text-slate-600">{leader.rider_name_snapshot}</dd></div>}
- {metric('riderResults',finished+' / '+results.length)}
+ {metric('finishers',finished+' / '+results.length)}
  {['finish_points','sprint_points','mountain_points'].map(k=>points(k)!=null?<React.Fragment key={k}>{metric(k,points(k))}</React.Fragment>:null)}
  {report.incidentEvidenceAvailable===true&&metric('incidents',incidents.length)}
  </dl>)}
@@ -41,7 +40,7 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  const objectives=list(report.objectives).filter(p=>p.riderId===id);
  const recs=recommendations.filter(p=>p.riderId===id);
  const riderIncidents=incidents.filter(p=>p.rider_id===id);
- return <details key={id} className="group py-2" open={undefined}>
+ return <details key={id} className="group py-2" open={r===leader?true:undefined}>
  <summary className="list-none cursor-pointer rounded-xl px-2 py-3 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500">
  <div className="flex flex-wrap items-center gap-3">
  <span className={'flex h-11 min-w-11 items-center justify-center rounded-xl px-2 text-lg font-bold tabular-nums '+(r.rank<=3?'bg-yellow-100 text-yellow-950':'bg-slate-100 text-slate-800')}>{r.rank!=null?'#'+val(r.rank):term(r.status)}</span>
