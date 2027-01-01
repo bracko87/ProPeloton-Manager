@@ -28,7 +28,7 @@ import {
   useSearchParams,
 } from 'react-router'
 import { supabase } from '../../lib/supabase'
-import StagePerformanceReportButton from '../../components/StagePerformanceReportButton'
+import StagePerformanceReportButton, { StagePerformanceReportEntry } from '../../components/StagePerformanceReportButton'
 import { resolveClubLogoDisplayUrl } from '../../lib/clubLogoDisplay'
 import { getRiderImageUrl } from '../../features/squad/utils/rider-ui'
 import { getClubDisplayName, useClubDisplayIdentities } from '../../lib/clubDisplayIdentity'
@@ -21271,13 +21271,13 @@ export default function RaceDetailPage({
             reportAction={resolvedViewerClubId && selectedStageLiveState?.results_visible === true &&
             !hideRaceInformation && !isStageWeatherCanceled(selectedStage) &&
             userTeamParticipatedInRace(participantTeams, [resolvedViewerClubId]) ? (
-              <button type="button" className="w-full rounded-2xl bg-yellow-400 px-4 py-3 text-sm font-semibold text-yellow-950 hover:bg-yellow-300" onClick={() => {
+              <StagePerformanceReportEntry key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} oneDay={!race.is_stage_race} t={(key)=>t('stagePerformanceReport.'+key,{defaultValue:key})} onOpen={()=>{
                 const next = new URLSearchParams(searchParams)
                 next.set('reportStageId', selectedStage.id)
                 next.delete('replayStageId')
                 setSearchParams(next)
                 window.scrollTo({ top: 0, behavior: 'auto' })
-              }}>{t('stagePerformanceReport.' + (!race.is_stage_race ? 'raceReport' : 'stageReport'))}</button>
+              }} />
             ) : null}
           />
 
