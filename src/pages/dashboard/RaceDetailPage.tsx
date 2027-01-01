@@ -20631,10 +20631,24 @@ export default function RaceDetailPage({
           next.delete('reportStageId')
           setSearchParams(next)
         }}>{t('application.close')}</button>
-        <div className="rounded-2xl bg-slate-900 p-5 text-white">
-          <h1 className="text-xl font-bold">{race.name}</h1>
-          <p>{selectedStage.name}</p>
-          <h2 className="mt-2 text-lg font-semibold">{t('stagePerformanceReport.' + (!race.is_stage_race ? 'raceReport' : 'stageReport'))}</h2>
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex flex-wrap items-center gap-4 border-b border-yellow-300 bg-yellow-400 p-5 text-slate-950">
+            {race.logo_url && <img src={race.logo_url} alt="" className="h-20 w-20 rounded-xl bg-white object-contain p-2" />}
+            <div className="flex-1">
+              <div className="text-xs font-semibold uppercase tracking-wide">{race.country_code} · {race.category}</div>
+              <h1 className="text-2xl font-bold">{race.name}</h1>
+              {race.is_stage_race && <p className="font-medium">{selectedStage.stage_number} · {selectedStage.name}</p>}
+              <p className="text-sm">{formatStageRoute(selectedStage)} · {selectedStage.distance_km} km</p>
+            </div>
+            {participantTeams.filter(team => getRoadStageReplayTeamId(team) === resolvedViewerClubId).slice(0,1).map(team => <div key={team.id} className="flex items-center gap-3 rounded-xl bg-white p-3">
+              {team.logo_url_snapshot && <img src={team.logo_url_snapshot} alt="" className="h-12 w-12 object-contain" />}
+              <div><div className="font-semibold">{getParticipantTeamName(team)}</div><div className="text-xs">{team.country_code || team.country_code_snapshot}</div></div>
+            </div>)}
+          </div>
+          <div className="p-4">
+            {(selectedStage.profile_image_url || (!race.is_stage_race && race.profile_image_url)) && <img src={selectedStage.profile_image_url || race.profile_image_url || ''} alt={t('stage.profile')} className="mx-auto max-h-56 w-full object-contain" />}
+            {selectedStage.elevation_gain_m != null && <p className="mt-2 text-sm text-slate-600">↗ {selectedStage.elevation_gain_m} m</p>}
+          </div>
         </div>
         <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
       </div>
