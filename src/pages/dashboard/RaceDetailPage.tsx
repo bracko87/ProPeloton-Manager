@@ -935,6 +935,16 @@ function CountryFlag({ code }: { code?: string | null }) {
   )
 }
 
+function ReportCountry({ code }: { code?: string | null }) {
+  const normalized = normalizeCountryCode(code)
+  if (!normalized) return null
+  let name = normalized
+  try {
+    name = new Intl.DisplayNames([i18n.resolvedLanguage || i18n.language || 'en'], { type: 'region' }).of(normalized) || normalized
+  } catch { /* Keep the recorded country code if a locale is unsupported. */ }
+  return <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-normal text-slate-600"><CountryFlag code={normalized} />{name}</span>
+}
+
 function RaceTitleFlag({ code }: { code?: string | null }) {
   const flagUrl = getFlagImageUrl(code)
   const normalized = normalizeCountryCode(code)
@@ -18610,16 +18620,42 @@ function RaceStageProfilePanel({
   }, [selectedStageId])
 
   if (chartOnly) {
-    if (loading || errorMessage || !profile?.has_profile || (profile.profile_points?.length ?? 0) < 2) return null
-    return <div className="px-4 py-3 bg-white">
-      <StageProfileChart
+    if (loading) return <div className="p-4 text-sm text-slate-500">{t('stage.loadingProfile')}</div>
+    const distance = profile?.distance_km ?? selectedStage?.distance_km
+    const terrain = profile?.terrain_type ?? selectedStage?.terrain_type
+    const profileType = profile?.profile_type ?? selectedStage?.profile_type
+    const elevation = profile?.elevation_gain_m ?? selectedStage?.elevation_gain_m
+    const facts = [
+      { label: t('stage.distance'), value: distance != null ? formatKm(distance) : null },
+      { label: t('stage.terrain'), value: terrain ? getLocalizedTerrainLabel(terrain) : null },
+      { label: t('stage.profileLabel'), value: profileType ? getLocalizedRiderProfileLabel(profileType) : null },
+      { label: t('stage.elevation'), value: elevation != null ? formatMeters(Number(elevation)) : null },
+    ].filter(fact => fact.value != null)
+    const hasChart = !errorMessage && profile?.has_profile && (profile.profile_points?.length ?? 0) >= 2
+    return <div className="flex h-full flex-col gap-3 bg-white p-3">
+      {hasChart && profile ? <StageProfileChart
         points={getDisplayOnlyStageProfilePoints(selectedStage?.id, profile.profile_points ?? [], profile.terrain_type)}
         markers={profile.route_markers ?? []}
         distanceKm={Number(profile.distance_km ?? 0)}
         terrainType={profile.terrain_type}
         mountainClimbs={profile.mountain_climbs ?? []}
         minimumVerticalSpanOverride={getDisplayOnlyProfileMinimumVerticalSpan(profile.terrain_type)}
-      />
+      /> : <p className="rounded-xl bg-slate-50 p-3 text-sm text-slate-500">{t('stage.profileUnavailable')}</p>}
+      <section className="flex flex-1 flex-col justify-center rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <h3 className="mb-3 text-sm font-bold text-slate-900">{t('stage.profile')}</h3>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+          {facts.map(fact => <div key={fact.label}><dt className="text-xs text-slate-500">{fact.label}</dt><dd className="mt-1 font-semibold text-slate-950">{fact.value}</dd></div>)}
+        </dl>
+        {profile?.terrain_split && <div className="mt-4 border-t border-slate-200 pt-3">
+          <div className="mb-2 text-xs font-medium text-slate-600">{t('stage.terrainSplit')}</div>
+          <div className="flex h-2 overflow-hidden rounded-full bg-slate-200">
+            {(['flat', 'hilly', 'mountain', 'cobbled'] as const).map((key, index) => <span key={key} className={['bg-emerald-500','bg-yellow-400','bg-rose-500','bg-slate-600'][index]} style={{width: Math.max(0, Math.min(100, profile.terrain_split?.[key] ?? 0)) + '%'}} />)}
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2 text-xs text-slate-600 sm:grid-cols-4">
+            {(['flat', 'hilly', 'mountain', 'cobbled'] as const).map((key, index) => <div key={key} className="flex items-center gap-1.5"><span className={'h-2 w-2 shrink-0 rounded-full ' + ['bg-emerald-500','bg-yellow-400','bg-rose-500','bg-slate-600'][index]} /><span>{t('stage.'+key)}: {Math.round(profile.terrain_split?.[key] ?? 0)}%</span></div>)}
+          </div>
+        </div>}
+      </section>
     </div>
   }
 
@@ -20698,7 +20734,7 @@ export default function RaceDetailPage({
             </div>
             {participantTeams.filter(team => getRoadStageReplayTeamId(team) === resolvedViewerClubId).slice(0,1).map(team => <div key={team.id} className="flex items-center gap-3 rounded-xl bg-white p-3">
               {team.logo_url_snapshot && <img src={team.logo_url_snapshot} alt="" className="h-12 w-12 object-contain" />}
-              <div><div className="font-semibold">{getParticipantTeamName(team)}</div><div className="text-xs">{team.country_code || team.country_code_snapshot}</div></div>
+              <div><div className="font-semibold">{getParticipantTeamName(team)}</div><ReportCountry code={team.country_code || team.country_code_snapshot} /></div>
             </div>)}
           </div>
           <div className="grid gap-3 p-3 xl:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
@@ -20706,7 +20742,9 @@ export default function RaceDetailPage({
             <StageReportResultsPanel key={selectedStage.id} raceId={race.id} stageId={selectedStage.id} participantTeams={participantTeams} currentClubId={resolvedViewerClubId} viewerClubFamilyIds={viewerClubFamilyIds} onOpenTeamProfile={handleOpenTeamProfile} onOpenRiderProfile={handleOpenRiderProfile}/>
           </div>
         </div>
-        <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
+        <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} renderRiderCountry={(id) => {
+          const rider = participantTeams.flatMap(team => team.riders).find(item => item.rider_id === id)
+          return <ReportCountry code={rider?.country_code_snapshot || rider?.country_code} />
       </div>
     )
   }
