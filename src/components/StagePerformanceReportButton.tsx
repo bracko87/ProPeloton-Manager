@@ -134,7 +134,6 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  return <div className="w-full space-y-3">
  {paid&&<div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-slate-900">
  <p className="text-sm">{t('coinUnlockNotice')}</p>
- {localLightweight&&<p className="mt-2 text-sm">{t('lightweightEvidenceNotice')}</p>}
  <button type="button" onClick={confirm} className="mt-3 rounded-xl bg-yellow-400 px-5 py-3 font-semibold">{t(state==='generate'?'generateReport':'unlockReport')} · {t('threeCoins')}</button>
  </div>}
  {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(['pending','busy','deferred','retry','worker_error'].includes(state)?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
