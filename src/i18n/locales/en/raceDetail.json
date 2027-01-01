@@ -412,6 +412,13 @@
     "invalidRaceId": "Invalid or missing race id."
   },
   "stagePerformanceReport": {
+    "finishers": "Finishers",
+    "finished": "Finished",
+    "follow_team_plan": "Follow team plan",
+    "sprinter": "Sprinter",
+    "climber": "Climber",
+    "free_role": "Free role",
+    "commentary": "Race commentary",
     "stageReport": "Stage Performance Report",
     "raceReport": "Race Performance Report",
     "closeReport": "Close report",

@@ -412,6 +412,13 @@
     "invalidRaceId": "id de course invalide ou manquant."
   },
   "stagePerformanceReport": {
+    "finishers": "Arrivés",
+    "finished": "Terminé",
+    "follow_team_plan": "Suivre le plan d'équipe",
+    "sprinter": "Sprinteur",
+    "climber": "Grimpeur",
+    "free_role": "Rôle libre",
+    "commentary": "Commentaire de course",
     "stageReport": "Rapport de performance d’étape",
     "raceReport": "Rapport de performance de course",
     "closeReport": "Fermer le rapport",

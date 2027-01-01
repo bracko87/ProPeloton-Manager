@@ -412,6 +412,13 @@
     "invalidRaceId": "Neispravan ili nedostajući ID utrke."
   },
   "stagePerformanceReport": {
+    "finishers": "Završili",
+    "finished": "Završio",
+    "follow_team_plan": "Slijedi plan momčadi",
+    "sprinter": "Sprinter",
+    "climber": "Penjač",
+    "free_role": "Slobodna uloga",
+    "commentary": "Komentar utrke",
     "stageReport": "Izvješće o učinku etape",
     "raceReport": "Izvješće o učinku utrke",
     "closeReport": "Zatvori izvješće",

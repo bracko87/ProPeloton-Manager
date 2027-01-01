@@ -18504,6 +18504,7 @@ function RaceStageProfilePanel({
   hideLiveResults,
   onOpenReplay,
   reportAction,
+  chartOnly = false,
 }: {
   selectedStageId: string | null
   classificationResultsStageId: string | null
@@ -18516,6 +18517,7 @@ function RaceStageProfilePanel({
   hideLiveResults: boolean
   onOpenReplay: (stage: RaceStage) => void
   reportAction?: React.ReactNode
+  chartOnly?: boolean
 }) {
   const { t } = useTranslation('raceDetail')
   const [profile, setProfile] = useState<StageProfileDetailPayload | null>(null)
@@ -18559,6 +18561,20 @@ function RaceStageProfilePanel({
       cancelled = true
     }
   }, [selectedStageId])
+
+  if (chartOnly) {
+    if (loading || errorMessage || !profile?.has_profile || (profile.profile_points?.length ?? 0) < 2) return null
+    return <div className="px-4 py-3 bg-white">
+      <StageProfileChart
+        points={getDisplayOnlyStageProfilePoints(selectedStage?.id, profile.profile_points ?? [], profile.terrain_type)}
+        markers={profile.route_markers ?? []}
+        distanceKm={Number(profile.distance_km ?? 0)}
+        terrainType={profile.terrain_type}
+        mountainClimbs={profile.mountain_climbs ?? []}
+        minimumVerticalSpanOverride={getDisplayOnlyProfileMinimumVerticalSpan(profile.terrain_type)}
+      />
+    </div>
+  }
 
   if (loading) {
     return (
@@ -20638,10 +20654,7 @@ export default function RaceDetailPage({
               <div><div className="font-semibold">{getParticipantTeamName(team)}</div><div className="text-xs">{team.country_code || team.country_code_snapshot}</div></div>
             </div>)}
           </div>
-          <div className="p-4">
-            {(selectedStage.profile_image_url || (!race.is_stage_race && race.profile_image_url)) && <img src={selectedStage.profile_image_url || race.profile_image_url || ''} alt={t('stage.profile')} className="mx-auto max-h-56 w-full object-contain" />}
-            {selectedStage.elevation_gain_m != null && <p className="mt-2 text-sm text-slate-600">↗ {selectedStage.elevation_gain_m} m</p>}
-          </div>
+          <RaceStageProfilePanel chartOnly selectedStageId={selectedStage.id} classificationResultsStageId={classificationResultsStageId} selectedStage={selectedStage} race={race} currentGameDate={currentGameDate} participantTeams={participantTeams} hideLiveResults={true} onOpenReplay={handleOpenReplayPage} />
         </div>
         <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
       </div>

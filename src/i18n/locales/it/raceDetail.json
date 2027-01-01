@@ -412,6 +412,13 @@
     "invalidRaceId": "Id di gara non valido o mancante."
   },
   "stagePerformanceReport": {
+    "finishers": "Arrivati",
+    "finished": "Terminato",
+    "follow_team_plan": "Segui il piano di squadra",
+    "sprinter": "Velocista",
+    "climber": "Scalatore",
+    "free_role": "Ruolo libero",
+    "commentary": "Commento di gara",
     "stageReport": "Rapporto prestazioni di tappa",
     "raceReport": "Rapporto prestazioni di gara",
     "closeReport": "Chiudi rapporto",

@@ -4,6 +4,9 @@ CREATE FUNCTION public.finish_stage_report_job_v1(p_job_id uuid,p_token uuid,p_r
 RETURNS jsonb LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
 DECLARE j public.race_stage_team_report_jobs%ROWTYPE; game_now timestamp;
 BEGIN
+ IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_global_background_sql_lane_v1',0))
+ OR EXISTS(SELECT 1 FROM ppm_global_background_private.emergency_slots_v1 WHERE status='pending' AND ready_at<=clock_timestamp())
+ THEN RETURN jsonb_build_object('status','deferred'); END IF;
  IF p_token IS NULL OR NOT pg_try_advisory_xact_lock(hashtextextended('ppm-stage-report-worker-v1',0)) THEN RETURN jsonb_build_object('status','busy_or_invalid'); END IF;
  SELECT * INTO j FROM public.race_stage_team_report_jobs WHERE id=p_job_id AND status='pending' AND lease_token=p_token AND lease_until>clock_timestamp() FOR UPDATE;
  IF NOT FOUND THEN RETURN jsonb_build_object('status','stale'); END IF;
