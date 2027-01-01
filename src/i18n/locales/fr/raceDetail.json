@@ -521,10 +521,12 @@
     "supplyRecoveryBonusPoints": "Bonus de récupération du ravitaillement (points)",
     "equipmentPerformanceBonusPoints": "Bonus de performance du matériel (points)",
     "equipmentSuitabilityBonusPoints": "Bonus d’adéquation du matériel (points)",
-    "reportDeferred": "Le rapport est en attente. Les opérations prioritaires du jeu doivent d'abord se terminer. Vérifiez plus tard ; aucune relance automatique.",
-    "reportBusy": "Un autre rapport est en cours de traitement ou la file est pleine. Vérifiez plus tard.",
-    "reportRetry": "La génération n'a pas abouti. La demande reste en attente ; vérifiez dans au moins cinq minutes.",
+    "reportDeferred": "Des opérations prioritaires du jeu sont en cours. Votre demande attend une capacité disponible.",
+    "reportBusy": "Un autre rapport est en cours de traitement ou la file est pleine.",
+    "reportRetry": "La génération n'a pas abouti. La demande enregistrée a un délai de cinq minutes.",
     "reportWorkerError": "Impossible de joindre le processeur. La demande est enregistrée ; vérifiez le serveur local et réessayez.",
-    "reportFailed": "La génération du rapport a échoué après les tentatives autorisées."
+    "reportFailed": "La génération du rapport a échoué après les tentatives autorisées.",
+    "reportQueuedTitle": "Rapport en attente",
+    "reportAutoRetry": "Le rapport est vérifié automatiquement tant que cette page est ouverte et visible."
   }
 }

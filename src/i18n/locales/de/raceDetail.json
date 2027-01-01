@@ -521,10 +521,12 @@
     "supplyRecoveryBonusPoints": "Erholungsbonus durch Versorgung (Punkte)",
     "equipmentPerformanceBonusPoints": "Ausrüstungsleistungsbonus (Punkte)",
     "equipmentSuitabilityBonusPoints": "Ausrüstungseignungsbonus (Punkte)",
-    "reportDeferred": "Der Bericht steht in der Warteschlange. Vorrangige Spielaufgaben müssen zuerst abgeschlossen werden. Prüfen Sie später erneut; es gibt keine automatische Wiederholung.",
-    "reportBusy": "Ein anderer Bericht wird verarbeitet oder die Warteschlange ist voll. Prüfen Sie später erneut.",
-    "reportRetry": "Die Erstellung konnte nicht abgeschlossen werden. Die Anfrage bleibt gespeichert; prüfen Sie frühestens in fünf Minuten erneut.",
+    "reportDeferred": "Vorrangige Spielaufgaben laufen. Ihre Anfrage wartet auf freie Kapazität.",
+    "reportBusy": "Ein anderer Bericht wird verarbeitet oder die Warteschlange ist voll.",
+    "reportRetry": "Die Erstellung konnte nicht abgeschlossen werden. Die gespeicherte Anfrage hat eine Wartezeit von fünf Minuten.",
     "reportWorkerError": "Der Berichtsprozessor ist nicht erreichbar. Die Anfrage ist gespeichert; prüfen Sie den lokalen Server und versuchen Sie es erneut.",
-    "reportFailed": "Die Berichtserstellung ist nach den zulässigen Versuchen fehlgeschlagen."
+    "reportFailed": "Die Berichtserstellung ist nach den zulässigen Versuchen fehlgeschlagen.",
+    "reportQueuedTitle": "Bericht in Warteschlange",
+    "reportAutoRetry": "Der Bericht wird automatisch geprüft, solange diese Seite geöffnet und sichtbar ist."
   }
 }
