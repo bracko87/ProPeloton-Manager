@@ -17,6 +17,7 @@ BEGIN
   WHERE c.id=p_team_id AND c.owner_user_id=p_user_id AND c.deleted_at IS NULL
   AND c.is_ai IS FALSE AND u.is_anonymous IS FALSE
  ) THEN RETURN jsonb_build_object('status','unavailable'); END IF;
+ IF private.stage_report_team_enabled_v2(p_team_id) IS DISTINCT FROM true THEN RETURN jsonb_build_object('status','unavailable'); END IF;
  IF NOT pg_try_advisory_xact_lock(hashtextextended('ppm_global_background_sql_lane_v1',0))
  OR NOT pg_try_advisory_xact_lock(hashtextextended('ppm-stage-report-worker-v1',0))
  OR ppm_global_background_private.background_allowed() IS DISTINCT FROM true
