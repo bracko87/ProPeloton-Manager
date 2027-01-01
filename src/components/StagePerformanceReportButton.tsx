@@ -1,7 +1,7 @@
 import React,{useState,useEffect,useRef} from 'react';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
-type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string};
+type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string;renderRiderCountry?:(riderId:string)=>React.ReactNode};
 type Report=Record<string,unknown>;
 type Access={status:string;coinCost?:number;report?:Report};
 const isReady=(a:any,teamId:string):a is {status:'ready';report:Report}=>a?.status==='ready'&&a.report?.teamId===teamId&&a.report?.reportVersion===1&&Array.isArray(a.report.results)&&a.report.results.length>0;
@@ -16,7 +16,7 @@ async function getAccess(stageId:string,teamId:string):Promise<Access>{
  if(legacy.error)throw legacy.error;
  return isReady(legacy.data,teamId)?legacy.data:{status:'unavailable'};
 }
-export function StagePerformanceReportEntry({stageId,teamId,oneDay,t,onOpen}:Omit<Props,'locale'|'autoOpen'|'raceId'>&{onOpen:()=>void}){
+export function StagePerformanceReportEntry({stageId,teamId,oneDay,t,onOpen}:Omit<Props,'locale'|'autoOpen'|'raceId'|'renderRiderCountry'>&{onOpen:()=>void}){
  const [access,setAccess]=useState<Access|null>(null);
  useEffect(()=>{
    let active=true;setAccess(null);
@@ -28,7 +28,7 @@ export function StagePerformanceReportEntry({stageId,teamId,oneDay,t,onOpen}:Omi
  {t(oneDay?'raceReport':'stageReport')}{access.coinCost===3?' · '+t('threeCoins'):''}
  </button>;
 }
-export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false}:Props){
+export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false,renderRiderCountry}:Props){
  const [state,setState]=useState('idle');
  const [report,setReport]=useState<Report|null>(null);
  const [price,setPrice]=useState(0);
@@ -68,6 +68,6 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  </div>}
  {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(state==='pending'?'checkReport':state==='busy'?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
  <div role="status">{state==='loading'?t('loading'):state==='pending'?t('reportQueued'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
- {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/>}
+ {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale} renderRiderCountry={renderRiderCountry}/>}
  </div>;
 }
