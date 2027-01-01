@@ -520,6 +520,11 @@
     "supplyFatigueReductionPct": "Ermüdungsreduktion durch Versorgung (%)",
     "supplyRecoveryBonusPoints": "Erholungsbonus durch Versorgung (Punkte)",
     "equipmentPerformanceBonusPoints": "Ausrüstungsleistungsbonus (Punkte)",
-    "equipmentSuitabilityBonusPoints": "Ausrüstungseignungsbonus (Punkte)"
+    "equipmentSuitabilityBonusPoints": "Ausrüstungseignungsbonus (Punkte)",
+    "reportDeferred": "Der Bericht steht in der Warteschlange. Vorrangige Spielaufgaben müssen zuerst abgeschlossen werden. Prüfen Sie später erneut; es gibt keine automatische Wiederholung.",
+    "reportBusy": "Ein anderer Bericht wird verarbeitet oder die Warteschlange ist voll. Prüfen Sie später erneut.",
+    "reportRetry": "Die Erstellung konnte nicht abgeschlossen werden. Die Anfrage bleibt gespeichert; prüfen Sie frühestens in fünf Minuten erneut.",
+    "reportWorkerError": "Der Berichtsprozessor ist nicht erreichbar. Die Anfrage ist gespeichert; prüfen Sie den lokalen Server und versuchen Sie es erneut.",
+    "reportFailed": "Die Berichtserstellung ist nach den zulässigen Versuchen fehlgeschlagen."
   }
 }

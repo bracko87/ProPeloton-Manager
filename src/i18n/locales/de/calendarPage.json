@@ -10,6 +10,7 @@
     "mixed": "Gemischt"
   },
   "page": {
+    "myRaces": "Meine Rennen",
     "title": "Kalender",
     "description": "Saisonübersicht, Rennplan und Wetter im Land Ihres Teams für das aktuelle Datum im Spiel.",
     "subtitle": "Saisonübersicht, Rennplan und Wetter im Land Ihres Teams für das aktuelle Datum im Spiel.",
@@ -63,6 +64,11 @@
     "cancelled": "abgebrochen"
   },
   "races": {
+    "participated": "Teilgenommen",
+    "myRacesDescription": "Rennen im ausgewählten Monat, bei denen mindestens ein Start Ihres Teams erfasst wurde.",
+    "noParticipatedRaces": "Keine Rennen mit erfasster Teilnahme in diesem Monat.",
+    "participationLoading": "Rennteilnahmen Ihres Teams werden geprüft…",
+    "participationUnavailable": "Rennteilnahmen konnten nicht geladen werden. Öffnen Sie den Kalender erneut.",
     "seasonRaceCalendar": "Rennkalender Saison {{season}}",
     "description": "Jeder Monat hat eine eigene Registerkarte mit allen angesetzten Rennen.",
     "raceCount": "{{count}} Rennen in dieser Saison",

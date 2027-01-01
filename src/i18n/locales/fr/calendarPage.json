@@ -10,6 +10,7 @@
     "mixed": "Mixte"
   },
   "page": {
+    "myRaces": "Mes courses",
     "title": "Calendrier",
     "description": "Aperçu de la saison, calendrier des courses et météo par équipe pour la date actuelle du match.",
     "subtitle": "Aperçu de la saison, calendrier des courses et météo par équipe pour la date actuelle du match.",
@@ -63,6 +64,11 @@
     "cancelled": "annulé"
   },
   "races": {
+    "participated": "Participation",
+    "myRacesDescription": "Courses du mois sélectionné avec au moins un départ enregistré de votre équipe.",
+    "noParticipatedRaces": "Aucune course avec participation enregistrée ce mois-ci.",
+    "participationLoading": "Vérification des participations de votre équipe…",
+    "participationUnavailable": "Impossible de charger les participations. Rouvrez le calendrier.",
     "seasonRaceCalendar": "Saison {{season}} Calendrier de course",
     "description": "Chaque mois a son propre onglet avec toutes les courses prévues.",
     "raceCount": "{{count}} courses dans cette saison",

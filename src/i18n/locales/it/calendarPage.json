@@ -10,6 +10,7 @@
     "mixed": "Misto"
   },
   "page": {
+    "myRaces": "Le mie gare",
     "title": "Calendario",
     "description": "Panoramica della stagione, calendario delle gare e tempo in squadra per la data attuale del gioco.",
     "subtitle": "Panoramica della stagione, calendario delle gare e tempo in squadra per la data attuale del gioco.",
@@ -63,6 +64,11 @@
     "cancelled": "annullato"
   },
   "races": {
+    "participated": "Partecipato",
+    "myRacesDescription": "Gare del mese selezionato con almeno una partenza registrata della tua squadra.",
+    "noParticipatedRaces": "Nessuna gara con partecipazione registrata questo mese.",
+    "participationLoading": "Verifica della partecipazione della tua squadra…",
+    "participationUnavailable": "Impossibile caricare le partecipazioni. Riapri il calendario.",
     "seasonRaceCalendar": "Calendario della gara {{season}}",
     "description": "Ogni mese ha la sua scheda con tutte le gare programmate.",
     "raceCount": "{{count}} gare in questa stagione",
