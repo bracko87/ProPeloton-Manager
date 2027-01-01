@@ -412,6 +412,13 @@
     "invalidRaceId": "ID de carrera no válido o ausente."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 monedas",
+    "coinUnlockNotice": "Se cobran 3 monedas solo cuando el informe está listo y confirmas el acceso. No se cobra por informes pendientes o fallidos.",
+    "generateReport": "Generar informe",
+    "unlockReport": "Desbloquear informe",
+    "checkReport": "Comprobar informe",
+    "reportQueued": "Informe solicitado. Se generará cuando haya capacidad disponible.",
+    "paymentUnavailable": "No se pudo completar el pago. No se desbloqueó el informe.",
     "finishers": "Finalistas",
     "finished": "Finalizado",
     "follow_team_plan": "Seguir el plan del equipo",
