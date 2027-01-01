@@ -1,0 +1,52 @@
+--- a/supabase/functions/universal-race-stage-runner/index.ts
++++ b/supabase/functions/universal-race-stage-runner/index.ts
+@@ -1,4 +1,5 @@
+ /// <reference lib="deno.ns" />
++import { captureWorkerStageReport } from "../../../src/stage-performance-report/captureWorkerHook.mjs";
+ import { runSelectedRaceEngineV1, selectCompleteRaceEngineLaneV1 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/7bb8cffa1631077d893f60ae0d10bbde3803b751/src/universal-race-engine/runSelectedRaceEngineV1.ts";
+ import { runRaceEngine as runCorrectedMountainPilotRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
+ import { runRaceEngine as runCorrectedFlatBaselineRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEngineDirectWorkerPointCrossingV1.ts";
+@@ -624,6 +625,7 @@
+     }
+ 
+     const calculationCpuMs = performance.now() - started;
++    await captureWorkerStageReport(supabase,stageId,simulationRunId,output,submit);
+     return {
+       status: "calculated_hidden",
+       stage_id: stageId,
+--- a/supabase/functions/universal-race-stage-pass2-resume/index.ts
++++ b/supabase/functions/universal-race-stage-pass2-resume/index.ts
+@@ -1,4 +1,5 @@
+ /// <reference lib="deno.ns" />
++import { captureWorkerStageReport } from "../../../src/stage-performance-report/captureWorkerHook.mjs";
+ import { runSelectedRaceEngineV1, selectCompleteRaceEngineLaneV1 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/7bb8cffa1631077d893f60ae0d10bbde3803b751/src/universal-race-engine/runSelectedRaceEngineV1.ts";
+ import { runRaceEngine as runCorrectedMountainPilotRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runMountainExperimentalEngineV1.ts";
+ import { runRaceEngine as runCorrectedFlatBaselineRaceEngine } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/f86091cd650f33c1cacb8e62eb8953bafd4f9f27/src/universal-race-engine/runRaceEngineDirectWorkerPointCrossingV1.ts";
+@@ -646,6 +647,7 @@
+       fallback_used: useFallback,
+       fallback_reason: fallbackReason,
+     });
++    await captureWorkerStageReport(supabase,stageId,runId,output,submit);
+     return { status: "completed", contract: CONTRACT, stage_id: stageId, simulation_run_id: runId, submit };
+   } catch (error) {
+     const serialized = errorPayload(error);
+--- a/supabase/functions/universal-race-stage-safe-resume/index.ts
++++ b/supabase/functions/universal-race-stage-safe-resume/index.ts
+@@ -1,5 +1,6 @@
+ 
+ /// <reference lib="deno.ns" />
++import { captureWorkerStageReport } from "../../../src/stage-performance-report/captureWorkerHook.mjs";
+ // Prospective-only winner clock. Historical source pins remain for in-flight races.
+ import { BREAKAWAY_RECOVERY_POLICY_V2, applyUniversalBreakawayRecoveryV2 } from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/ed919bdf870f3c8a081eba9b5e36806d284b289c/src/universal-race-engine/applyUniversalBreakawayRecoveryV2.mjs";
+ import * as pointCrossingBaselineCore from "https://raw.githubusercontent.com/bracko87/ProPeloton-Manager/10aa4634882d0c8619a65c03595b960bde1c3996/src/universal-race-engine/runRaceEngineReplayCpuOptimizedPointCrossingV1.ts";
+@@ -1509,7 +1510,9 @@
+     await heartbeat(supabase,stageId,runId,"calculated_hidden",{
+       safe_mode:true,checkpointed:true,total_steps:11,elapsed_ms:performance.now()-started,
+     });
+-    return {status:"completed",stage_id:stageId,simulation_run_id:runId,step,submit,elapsed_ms:performance.now()-started};
++    const elapsedBeforeCapture=performance.now()-started;
++    await captureWorkerStageReport(supabase,stageId,runId,output,submit);
++    return {status:"completed",stage_id:stageId,simulation_run_id:runId,step,submit,elapsed_ms:elapsedBeforeCapture};
+   } else {
+     throw new Error(`Unsupported safe-mode step ${step}`);
+   }
