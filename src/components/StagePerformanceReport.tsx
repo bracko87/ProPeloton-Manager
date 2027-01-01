@@ -21,10 +21,10 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  const leader=results.find(r=>Number.isFinite(r.rank)&&r.rank>0);
  const points=(key:string)=>results.length&&results.every(r=>typeof r[key]==='number')?results.reduce((n,r)=>n+r[key],0):null;
  const finished=results.filter(r=>r.status==='finished').length;
- const observed=(data:Row[])=>data.flatMap(r=>list(r.observations).map(o=>({...o,phaseNumber:r.phaseNumber})));
- return <article className="mx-auto max-w-7xl space-y-5">
+ const observed=(data:Row[])=>data.flatMap(r=>list(r.observations).filter(o=>!['objective_energy_cost','cost_above_baseline'].includes(o.code)).map(o=>({...o,phaseNumber:r.phaseNumber})));
+ return <article className="w-full min-w-0 space-y-5">
  <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-xs text-muted-foreground">{t('evidenceNotice')}</p></div>
- {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-5">
+ {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
  {leader&&<div><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900">#{val(leader.rank)}</dd><dd className="text-sm text-slate-600">{leader.rider_name_snapshot}</dd></div>}
  {metric('finishers',finished+' / '+results.length)}
  {['finish_points','sprint_points','mountain_points'].map(k=>points(k)!=null?<React.Fragment key={k}>{metric(k,points(k))}</React.Fragment>:null)}
@@ -54,7 +54,7 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  </div>
  </summary>
  <div className="space-y-4 rounded-xl bg-slate-50 p-3 sm:p-4">
- {rec&&<div><h4 className="font-semibold mb-2">{term('recovery')}</h4><dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">{['startEnergy','finishEnergy','energySpent','fatigueBefore','fatigueAfterStage','estimatedDaysToFullRecovery'].filter(k=>rec[k]!=null).map(k=><React.Fragment key={k}>{metric(k,rec[k])}</React.Fragment>)}</dl></div>}
+ {rec&&<div><h4 className="font-semibold mb-2">{term('recovery')}</h4><dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">{['startEnergy','finishEnergy','fatigueBefore','fatigueAfterStage','estimatedDaysToFullRecovery'].filter(k=>rec[k]!=null).map(k=><React.Fragment key={k}>{metric(k,rec[k])}</React.Fragment>)}</dl></div>}
  {phases.length>0&&<div><h4 className="font-semibold mb-2">{term('tacticalAnalysis')}</h4><div className="grid gap-3 md:grid-cols-2">{phases.map(p=>{
  const e=observed(energy.filter(x=>x.phaseNumber===p.phaseNumber));
  const o=observed(objectives.filter(x=>x.phaseNumber===p.phaseNumber));
