@@ -31,7 +31,7 @@ insert into public.clubs values('${team}','${user}',null,false),('${other}','${o
 select set_config('request.jwt.claim.sub','${user}',false);
 select set_config('ppm.test_game_now','2000-02-05 12:00:00',false);
 select set_config('ppm.test_premium','off',false);`);
-for(const f of ['storage-review.sql','jobs-review.sql','retention-review.sql','lease-review.sql','lease-claim-review.sql','lease-completion-review.sql','lease-deferral-review.sql','lease-evidence-review.sql','publication-clock-review.sql','on-demand-access-v2-review.sql','click-claim-review.sql'])await load(f);
+for(const f of ['storage-review.sql','jobs-review.sql','retention-review.sql','lease-review.sql','lease-claim-review.sql','click-lease-completion-review.sql','lease-deferral-review.sql','click-lease-evidence-review.sql','publication-clock-review.sql','on-demand-access-v2-review.sql','click-claim-review.sql'])await load(f);
 const now=v=>q("select set_config('ppm.test_game_now',$1,false)",[v]);
 const premium=v=>q("select set_config('ppm.test_premium',$1,false)",[v]);
 const access=(s=stage,t=team)=>scalar('select public.get_my_stage_report_access_v2($1,$2)',[s,t]);
@@ -72,6 +72,10 @@ assert.equal((await claim(otherStage)).status,'idle');
 await exec("insert into ppm_global_background_private.emergency_slots_v1 values('pending',clock_timestamp())");
 assert.equal((await claim()).status,'deferred');
 await exec('delete from ppm_global_background_private.emergency_slots_v1');
+await exec("update ppm_global_background_private.gate set block_critical=true,next_at=clock_timestamp()+interval '1 minute'");
+assert.equal((await claim()).status,'deferred');
+await exec("update ppm_global_background_private.gate set next_at=clock_timestamp()-interval '1 second'");
+
 const rpc=async(name,args)=>{
  if(name==='claim_clicked_stage_report_v1')return scalar('select public.claim_clicked_stage_report_v1($1,$2,$3)',[args.p_stage_id,args.p_team_id,args.p_user_id]);
  if(name==='load_stage_report_evidence_v1')return scalar('select public.load_stage_report_evidence_v1($1,$2)',[args.p_job_id,args.p_token]);

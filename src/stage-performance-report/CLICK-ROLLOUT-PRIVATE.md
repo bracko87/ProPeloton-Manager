@@ -15,7 +15,7 @@ The integration test creates an in-memory PostgreSQL database with fixture roles
 ## Review/activation order (not authorized for production)
 In a disposable local Supabase database with current schema and the existing pilot migration, install the review SQL in this order, only after preflighting all referenced functions/columns and grants:
 1. storage-review.sql, jobs-review.sql, retention-review.sql, lease-review.sql
-2. lease-completion-review.sql, lease-deferral-review.sql, lease-evidence-review.sql
+2. click-lease-completion-review.sql, lease-deferral-review.sql, click-lease-evidence-review.sql
 3. publication-clock-review.sql (table only; no publication hook or trigger)
 4. on-demand-access-v2-review.sql
 5. click-claim-review.sql
@@ -25,3 +25,5 @@ Serve the click Edge function locally with authenticated user JWT and service ro
 The old pilot remains stored and read only; adoption copies existing eligible cache rows, with exact official expiry, without generating reports. Never charge for pending/failed generation.
 
 The rollout scope defaults closed: the adoption script allowlists only the team(s) already in the explicitly approved pilot cache. General availability requires a separate approved change to private.stage_report_rollout_v2.allow_all. The integration test verifies a second real participant fixture is denied in pilot mode and eligible in all-team mode.
+
+For normal localhost game use scripts/start-stage-report-local.ps1, with the authorized project's legacy service_role key entered only in the local hidden prompt. It starts loopback-only game and worker, never deploys. The optional block_critical marker persists after cooldown; the actual scheduler guard is pending_buffer=0, next_at<=clock_timestamp(), matching server start plus all existing background/emergency checks. No change to scheduler state or function.
