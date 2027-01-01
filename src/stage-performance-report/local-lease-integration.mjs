@@ -14,6 +14,7 @@ try{
  await q("set local statement_timeout='10s'");
  for(const name of ['retention-review.sql','lease-review.sql'])await q(load(name));
  await q(`create schema ppm_global_background_private;
+ create table ppm_global_background_private.emergency_slots_v1(status text,ready_at timestamptz);
  create function ppm_global_background_private.background_allowed() returns boolean language sql as $$select true$$;
  create function public._get_current_game_clock_ts() returns timestamp language sql as $$select timestamp '2000-02-05 12:00:00'$$;
  create schema auth;
@@ -21,7 +22,7 @@ try{
  alter table public.clubs add column owner_user_id uuid,add column deleted_at timestamptz,add column is_ai boolean;
  create table public.race_operations_stage_status_v1(stage_id uuid,race_id uuid,calculation_run_id uuid,results_published boolean,completion_status text,calculation_status text,is_cancelled boolean);
  create table public.race_stage_results(stage_id uuid,race_id uuid,team_id uuid,simulation_run_id uuid);`);
- for(const name of ['lease-claim-review.sql','lease-completion-review.sql'])await q(load(name));
+ for(const name of ['lease-claim-review.sql','lease-completion-review.sql','lease-deferral-review.sql'])await q(load(name));
  for(const role of ['anon','authenticated','service_role']){
  const {rows}=await q("select has_function_privilege($1,'public.claim_stage_report_job_v1()','EXECUTE') as claim,has_function_privilege($1,'public.finish_stage_report_job_v1(uuid,uuid,jsonb)','EXECUTE') as finish",[role]);
  assert.equal(rows[0].claim,role==='service_role');
@@ -58,6 +59,9 @@ try{
  const summary={verification_only:false,output_snapshot:{universalResult:{roadCommandResolution:{riders:[own,foreign]},replayTimeline:['private-replay-marker']}}};
  await q('update public.race_stage_simulation_runs set race_id=$1,stage_id=$2,result_summary_json=$3 where id=$4',[race,stage,JSON.stringify(summary),run]);
  await q(load('lease-evidence-review.sql'));
+ await q("insert into ppm_global_background_private.emergency_slots_v1 values('pending',clock_timestamp())");
+ assert.equal((await claim()).status,'deferred');
+ await q("delete from ppm_global_background_private.emergency_slots_v1");
  const first=await claim();assert.equal(first.status,'claimed');assert.equal((await claim()).status,'busy');
  console.log('PASS: active lease prevents second claim');
  const evidence=(await q('select public.load_stage_report_evidence_v1($1,$2) as v',[first.job.id,first.job.lease_token])).rows[0].v;
@@ -138,12 +142,16 @@ try{
  create function ppm_global_background_private.daily_due() returns boolean language sql as $mock$select false$mock$;
  create function ppm_global_background_private.tick() returns text language sql as $mock$select 'idle'::text$mock$;
  create function public.process_forward_daily_automation_safe_v2() returns jsonb language sql as $mock$select '{}'::jsonb$mock$;
+ create function ppm_global_background_private.emergency_job_tick_v1() returns text language sql as $mock$select 'idle'::text$mock$;
  create function ppm_global_background_private.dispatch_stage_report_v1() returns text language sql as $mock$select 'mock_dispatch'::text$mock$;`);
  await q(load('scheduler-wiring-review.sql'));
  await q("set local ppm.stage_report_enabled='off'");
- assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked');
+ assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked;emergency:idle');
  await q("set local ppm.stage_report_enabled='on'");
- assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked;report:mock_dispatch');
+ assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked;emergency:idle;report:mock_dispatch');
+ await q("insert into ppm_global_background_private.emergency_slots_v1 values('pending',clock_timestamp())");
+ assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:checked;emergency:idle');
+ await q('delete from ppm_global_background_private.emergency_slots_v1');
  await q("create or replace function private.ppm_v29_run_scheduled_v1() returns text language sql as $mock$select 'settled'::text$mock$");
  assert.equal((await q('select ppm_global_background_private.run_cycle() as v')).rows[0].v,'background:idle;v29:settled');
  console.log('PASS: scheduler wiring preserves V29 priority and disabled default');
