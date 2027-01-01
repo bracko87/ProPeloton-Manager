@@ -1,6 +1,18 @@
 -- PRIVATE REVIEW: on-demand access only. Requires report storage, jobs, retention,
 -- publication clock, ownership and existing coin wallet infrastructure. No production activation.
 BEGIN;
+-- Default is closed to every team. Adopt only specifically approved pilot teams.
+CREATE TABLE private.stage_report_rollout_v2(singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton),allow_all boolean NOT NULL DEFAULT false);
+INSERT INTO private.stage_report_rollout_v2 DEFAULT VALUES;
+CREATE TABLE private.stage_report_pilot_teams_v2(team_id uuid PRIMARY KEY);
+ALTER TABLE private.stage_report_rollout_v2 ENABLE ROW LEVEL SECURITY;
+ALTER TABLE private.stage_report_pilot_teams_v2 ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON private.stage_report_rollout_v2,private.stage_report_pilot_teams_v2 FROM PUBLIC,anon,authenticated,service_role;
+CREATE FUNCTION private.stage_report_team_enabled_v2(p_team_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $$
+ SELECT EXISTS(SELECT 1 FROM private.stage_report_rollout_v2 WHERE singleton AND allow_all)
+ OR EXISTS(SELECT 1 FROM private.stage_report_pilot_teams_v2 WHERE team_id=p_team_id)
+$$;
+REVOKE ALL ON FUNCTION private.stage_report_team_enabled_v2(uuid) FROM PUBLIC,anon,authenticated,service_role;
 CREATE TABLE private.stage_report_coin_unlock_v2 (
  user_id uuid NOT NULL,stage_id uuid NOT NULL,team_id uuid NOT NULL,simulation_run_id uuid NOT NULL,
  report_version integer NOT NULL CHECK(report_version=1),expires_game_at timestamp NOT NULL,
@@ -18,6 +30,7 @@ RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY INVOKER SET search_path='' AS $$
 DECLARE uid uuid:=auth.uid(); a record; now_game timestamp; published timestamp; expiry timestamp; cost integer; cached boolean; job_status text;
 BEGIN
  IF uid IS NULL OR NOT EXISTS(SELECT 1 FROM public.clubs c JOIN auth.users u ON u.id=c.owner_user_id WHERE c.id=p_team_id AND c.owner_user_id=uid AND c.deleted_at IS NULL AND c.is_ai IS FALSE AND u.is_anonymous IS FALSE) THEN RETURN jsonb_build_object('status','unavailable'); END IF;
+ IF private.stage_report_team_enabled_v2(p_team_id) IS DISTINCT FROM true THEN RETURN jsonb_build_object('status','unavailable'); END IF;
  SELECT s.race_id,s.simulation_run_id,s.details,l.published_game_at INTO a
  FROM public.race_stage_automation_state s LEFT JOIN public.race_stage_report_publication_clock l ON l.stage_id=s.stage_id AND l.simulation_run_id=s.simulation_run_id AND l.race_id=s.race_id
  WHERE s.stage_id=p_stage_id AND s.last_status='published' AND s.last_published_at IS NOT NULL AND s.simulation_run_id IS NOT NULL
