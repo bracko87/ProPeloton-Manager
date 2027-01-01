@@ -22,7 +22,8 @@ BEGIN
  OR NOT pg_try_advisory_xact_lock(hashtextextended('ppm-stage-report-worker-v1',0))
  OR ppm_global_background_private.background_allowed() IS DISTINCT FROM true
  OR EXISTS(SELECT 1 FROM ppm_global_background_private.emergency_slots_v1 WHERE status='pending' AND ready_at<=clock_timestamp())
- OR NOT EXISTS(SELECT 1 FROM ppm_global_background_private.gate WHERE singleton AND pending_buffer=0 AND next_at<=clock_timestamp() AND server_started_at=pg_postmaster_start_time() AND NOT block_critical)
+ -- block_critical persists after optional cooldown; next_at and pending_buffer are authoritative.
+ OR NOT EXISTS(SELECT 1 FROM ppm_global_background_private.gate WHERE singleton AND pending_buffer=0 AND next_at<=clock_timestamp() AND server_started_at=pg_postmaster_start_time() )
  OR EXISTS(SELECT 1 FROM ppm_global_background_private.requests WHERE status='pending')
  THEN RETURN jsonb_build_object('status','deferred'); END IF;
  game_now:=public._get_current_game_clock_ts();
