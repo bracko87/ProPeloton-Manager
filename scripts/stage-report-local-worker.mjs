@@ -38,6 +38,10 @@ export function createLocalStageReportServer({gamePort,verifyUser,rpc,run=runLea
  return server;
 }
 
+export async function runLightweightReport(rpc,scope){
+ return rpc('generate_lightweight_stage_report_v1',{p_stage_id:scope.stageId,p_team_id:scope.teamId,p_user_id:scope.userId});
+}
+
 export async function startLocalStageReportWorker(gamePort){
  const service=process.env.PPM_STAGE_REPORT_SERVICE_ROLE_KEY?.trim();
  // Accept only this project's legacy service_role JWT, never a browser key.
@@ -49,8 +53,11 @@ export async function startLocalStageReportWorker(gamePort){
  const client=createClient(PROJECT,service,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  const verifyUser=async token=>{const {data,error}=await client.auth.getUser(token);return error?null:data?.user;};
  const rpc=async(name,args)=>{const {data,error}=await client.rpc(name,args);if(error)throw Error('worker_rpc_failed');return data;};
- const server=createLocalStageReportServer({gamePort,verifyUser,rpc});
+ // Explicit localhost opt-in; no fallback to the heavy path if the pilot RPC is missing.
+ const lightweight=process.env.PPM_STAGE_REPORT_LIGHTWEIGHT==='1';
+ const run=lightweight?runLightweightReport:runLeasedReport;
+ const server=createLocalStageReportServer({gamePort,verifyUser,rpc,run});
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(8765,'127.0.0.1',resolve);});
- console.log('Local stage report processor ready on loopback (port 8765). No hosted deployment.');
+ console.log(lightweight?'Local lightweight stage report processor ready on loopback (port 8765). Requires the guarded LECO pilot RPC. No hosted deployment.':'Local stage report processor ready on loopback (port 8765). No hosted deployment.');
  return server;
 }

@@ -102,6 +102,7 @@ const esbuildOpts = {
   define: {
     __PPM_PUBLIC_PRODUCTION__: String(isProd),
     __PPM_STAGE_REPORT_LOCAL_CLICK__: String(stageReportLocalClick),
+    __PPM_STAGE_REPORT_LIGHTWEIGHT__: String(stageReportLocalClick && process.env.PPM_STAGE_REPORT_LIGHTWEIGHT === '1'),
     'import.meta.env': JSON.stringify({
       VITE_SUPABASE_URL: !isProd ? process.env.VITE_SUPABASE_URL?.trim() || '' : '',
       VITE_SUPABASE_ANON_KEY: !isProd ? process.env.VITE_SUPABASE_ANON_KEY?.trim() || '' : '',

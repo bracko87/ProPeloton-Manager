@@ -24,6 +24,7 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale,ren
  const observed=(data:Row[])=>data.flatMap(r=>list(r.observations).filter(o=>!['objective_energy_cost','cost_above_baseline'].includes(o.code)).map(o=>({...o,phaseNumber:r.phaseNumber})));
  return <article className="w-full min-w-0 space-y-5">
  <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-xs text-muted-foreground">{t('evidenceNotice')}</p></div>
+ {report.evidenceSource==='official_stage_rows_v1'&&<p className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">{t('lightweightEvidenceNotice')}</p>}
  {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-[minmax(0,2.4fr)_repeat(5,minmax(0,1fr))]">
  {leader&&<div className="col-span-2 min-w-0 md:col-span-1"><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span className="text-lg font-bold tabular-nums text-slate-900">#{val(leader.rank)}</span><span className="text-sm font-semibold text-slate-900">{leader.rider_name_snapshot}</span>{renderRiderCountry?.(leader.rider_id)}</dd></div>}
  {metric('finishers',finished+' / '+results.length)}

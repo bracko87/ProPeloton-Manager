@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createLocalStageReportServer} from './stage-report-local-worker.mjs';
+import {createLocalStageReportServer,runLightweightReport} from './stage-report-local-worker.mjs';
 test('local click bridge validates origin, session, scope and never echoes secrets/evidence',async()=>{
  const stage='00000000-0000-4000-8000-000000000001',team='00000000-0000-4000-8000-000000000002',user='00000000-0000-4000-8000-000000000003';
  let runs=0;
@@ -36,4 +36,12 @@ test('one active computation even with 1, 5, 10 and 25 simultaneous player reque
    release();assert.equal((await first).status,'completed');
   }finally{release();await new Promise(r=>server.close(r));}
  }
+});
+
+test('lightweight pilot uses only the atomic scoped RPC and never falls back to snapshot generation',async()=>{
+ const scope={stageId:'00000000-0000-4000-8000-000000000001',teamId:'efaafbba-f8a7-482f-8e8e-0a4b48d4f0a7',userId:'00000000-0000-4000-8000-000000000003'};
+ let calls=0;
+ assert.deepEqual(await runLightweightReport(async(name,args)=>{calls++;assert.equal(name,'generate_lightweight_stage_report_v1');assert.deepEqual(args,{p_stage_id:scope.stageId,p_team_id:scope.teamId,p_user_id:scope.userId});return {status:'completed'};},scope),{status:'completed'});
+ assert.equal(calls,1);
+ await assert.rejects(runLightweightReport(async()=>{calls++;throw Error('missing RPC');},scope));assert.equal(calls,2);
 });

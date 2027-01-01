@@ -412,6 +412,8 @@
     "invalidRaceId": "ID de carrera no válido o ausente."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Los informes ligeros usan los resultados oficiales de etapa, la energía y fatiga registradas de los ciclistas y los incidentes. No incluyen tácticas por fase, detalles de equipamiento y nutrición ni días estimados de recuperación.",
+    "lightweightWaiting": "Esperando un turno libre o capacidad segura de la base de datos. No es necesario que termine el cálculo de la carrera.",
     "threeCoins": "3 monedas",
     "coinUnlockNotice": "Se cobran 3 monedas solo cuando el informe está listo y confirmas el acceso. No se cobra por informes pendientes o fallidos.",
     "generateReport": "Generar informe",
