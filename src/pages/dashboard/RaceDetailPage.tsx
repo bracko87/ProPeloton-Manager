@@ -20650,7 +20650,7 @@ export default function RaceDetailPage({
             {selectedStage.elevation_gain_m != null && <p className="mt-2 text-sm text-slate-600">↗ {selectedStage.elevation_gain_m} m</p>}
           </div>
         </div>
-        <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
+        <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} ownRiders={participantTeams.filter(team=>getRoadStageReplayTeamId(team)===resolvedViewerClubId).flatMap(team=>team.riders.map(rider=>({id:rider.rider_id,name:getRaceParticipantRiderDisplayName(rider),country:rider.country_code || rider.country_code_snapshot})))} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
       </div>
     )
   }
