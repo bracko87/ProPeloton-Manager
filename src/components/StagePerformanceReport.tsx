@@ -1,33 +1,77 @@
 import React from 'react';
 type Row=Record<string,any>;
 type Props={report:Row;oneDay?:boolean;t:(key:string)=>string;locale:string};
+const list=(v:unknown):Row[]=>Array.isArray(v)?v:[];
+const tone:Record<string,string>={
+ effective:'bg-emerald-50 text-emerald-800 border-emerald-200',
+ partially_effective:'bg-amber-50 text-amber-800 border-amber-200',
+ ineffective:'bg-red-50 text-red-800 border-red-200',
+ not_executed:'bg-slate-100 text-slate-700 border-slate-200',
+ not_assessable:'bg-slate-100 text-slate-700 border-slate-200'
+};
 export default function StagePerformanceReport({report,oneDay=false,t,locale}:Props){
- const rows=(v:unknown):Row[]=>Array.isArray(v)?v:[];
- const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:2});
- const val=(v:unknown)=>v==null?t('unavailable'):typeof v==='number'?fmt.format(v):typeof v==='boolean'?t(v?'yes':'no'):String(v);
- const term=(v:unknown)=>{if(typeof v!=='string'||!v)return t('unavailable');const translated=t(v);return translated===v?v.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, c=>c.toUpperCase()):translated;};
- const results=rows(report.results), tactics=rows(report.tactics);
- const name=(id:unknown)=>results.find(r=>r.rider_id===id)?.rider_name_snapshot??t('unavailable');
- const statuses=['effective','partially_effective','ineffective','not_executed','not_assessable'];
- const section=(key:string,children:React.ReactNode)=><section className="rounded-lg border border-border bg-card p-4 space-y-3"><h3 className="font-semibold text-lg">{key==='commentary'?t('commentary'):t(key)}</h3>{children}</section>;
- const table=(data:Row[],fields:string[])=><div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead><tr>{fields.map(f=><th key={f} className="p-2 border-b">{term(f)}</th>)}</tr></thead><tbody>{data.map((r,i)=><tr key={i} className="border-b">{fields.map(f=><td key={f} className="p-2">{f==='riderId'||f==='rider_id'?name(r[f]):val(r[f])}</td>)}</tr>)}</tbody></table>{!data.length&&<p className="text-muted-foreground">{t('unavailable')}</p>}</div>;
- return <article className="space-y-4">
- <header><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-sm text-muted-foreground">{t('evidenceNotice')}</p></header>
- {section('teamSummary',<div className="grid grid-cols-2 md:grid-cols-4 gap-3">{[
- {label:t('rank'),value:results.filter(r=>typeof r.rank==='number'&&r.rank>0).sort((a,b)=>a.rank-b.rank)[0]?.rank,detail:results.filter(r=>typeof r.rank==='number'&&r.rank>0).sort((a,b)=>a.rank-b.rank)[0]?.rider_name_snapshot},
- {label:t('riderResults'),value:results.length,detail:undefined},
- {label:t('finish_points'),value:results.length>0&&results.every(r=>typeof r.finish_points==='number')?results.reduce((n,r)=>n+r.finish_points,0):null},
- {label:t('incidents'),value:report.incidentEvidenceAvailable===true?rows(report.incidents).length:null}
- ].map((item,i)=><div key={i} className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-slate-900"><div className="text-xs font-semibold uppercase tracking-wide text-slate-600">{item.label}</div><div className="mt-2 text-2xl font-bold">{val(item.value)}</div>{item.detail&&<div className="text-sm">{item.detail}</div>}</div>)}</div>)}
- {tactics.length>0&&section('tacticalAnalysis',<div className="grid grid-cols-2 md:grid-cols-5 gap-2">{statuses.map((status,i)=><div key={status} className={'rounded-xl border-t-4 p-3 bg-slate-50 text-slate-900 '+['border-green-500','border-amber-400','border-red-500','border-slate-400','border-slate-300'][i]}><div className="text-xl font-semibold">{tactics.filter(r=>r.status===status).length} / {tactics.length}</div><div className="text-sm">{term(status)}</div></div>)}</div>)}
- {section('riderResults',table(results.map(r=>({...r,status:term(r.status)})),['rider_id','rank','status','gap_seconds','finish_points','sprint_points','mountain_points']))}
- {tactics.length>0&&section('tacticalAnalysis',table(tactics.map(r=>({...r,status:term(r.status),reason:term(r.reason),savedCommand:r.savedCommand?term(r.savedCommand):null,resolvedCommand:r.resolvedCommand?term(r.resolvedCommand):null})),['riderId','phaseNumber','savedCommand','resolvedCommand','status','reason']))}
- {rows(report.commentary).length>0&&section('commentary',<div className="space-y-2">{rows(report.commentary).slice().sort((a,b)=>Number(a.event_order)-Number(b.event_order)).map((event,i)=><div key={i} className="rounded-xl border-l-4 border-yellow-400 bg-slate-50 p-3 text-slate-900"><div className="text-xs font-semibold text-slate-500">{event.km_marker==null?'':`${val(event.km_marker)} km`}</div><p className="font-semibold">{val(event.title)}</p><p className="text-sm">{val(event.description)}</p></div>)}{!rows(report.commentary).length&&<p>{t('unavailable')}</p>}</div>)}
- {rows(report.recovery).length>0&&section('recovery',table(rows(report.recovery),['riderId','startEnergy','finishEnergy','energySpent','fatigueBefore','fatigueAfterStage','estimatedDaysToFullRecovery']))}
- {rows(report.energy).some(r=>rows(r.observations).length>0)&&section('phaseEnergy',table(rows(report.energy).flatMap(r=>rows(r.observations).map(o=>({riderId:r.riderId,phaseNumber:r.phaseNumber,observation:term(o.code),value:o.value}))),['riderId','phaseNumber','observation','value']))}
- {rows(report.objectives).some(r=>rows(r.observations).length>0)&&section('raceObjectives',table(rows(report.objectives).flatMap(r=>rows(r.observations).map(o=>({riderId:r.riderId,phaseNumber:r.phaseNumber,observation:term(o.code),value:o.value}))),['riderId','phaseNumber','observation','value']))}
- {rows(report.resources).length>0&&section('resources',<>{rows(report.resources).map((r,i)=><dl key={i} className="grid grid-cols-2 gap-2 text-sm">{Object.entries(r).filter(([,v])=>v!=null).map(([k,v])=><React.Fragment key={k}><dt>{term(k)}</dt><dd>{val(v)}</dd></React.Fragment>)}</dl>)}{!rows(report.resources).length&&t('unavailable')}</>)}
- {report.incidentEvidenceAvailable===true&&rows(report.incidents).length===0?section('incidents',<p className="text-sm font-semibold">0</p>):rows(report.incidents).length>0&&section('incidents',table(rows(report.incidents).map(r=>({...r,incident_type:term(r.incident_type),incident_severity:term(r.incident_severity)})),['rider_id','incident_type','incident_severity','km_marker','time_loss_seconds','caused_dnf']))}
- {rows(report.recommendations).length>0&&section('recommendations',<>{rows(report.recommendations).map((r,i)=><div key={i} className="border-l-2 pl-3"><p className="font-medium">{term(r.code)}</p>{r.riderId&&<p className="text-sm">{name(r.riderId)}</p>}</div>)}{!rows(report.recommendations).length&&t('noRecommendations')}</>)}
+ const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
+ const term=(v:unknown)=>{if(typeof v!=='string'||!v)return '';const q=t(v);return q===v?v.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, c=>c.toUpperCase()):q;};
+ const val=(v:unknown)=>v==null?'—':typeof v==='number'?fmt.format(v):typeof v==='boolean'?t(v?'yes':'no'):String(v);
+ const results=list(report.results).slice().sort((a,b)=>(a.rank??Infinity)-(b.rank??Infinity));
+ const tactics=list(report.tactics),recovery=list(report.recovery),commands=list(report.commands);
+ const incidents=list(report.incidents),resources=list(report.resources),recommendations=list(report.recommendations);
+ const name=(id:unknown)=>results.find(r=>r.rider_id===id)?.rider_name_snapshot;
+ const section=(title:string,body:React.ReactNode)=><section className="rounded-2xl border border-slate-200 bg-white text-slate-900 p-4 sm:p-5 space-y-3"><h3 className="text-lg font-bold text-slate-900">{term(title)}</h3>{body}</section>;
+ const metric=(label:string,value:unknown)=><div className="min-w-0"><dt className="text-xs font-medium text-slate-500">{term(label)}</dt><dd className="mt-1 text-lg font-bold tabular-nums text-slate-900">{val(value)}</dd></div>;
+ const leader=results.find(r=>Number.isFinite(r.rank)&&r.rank>0);
+ const points=(key:string)=>results.length&&results.every(r=>typeof r[key]==='number')?results.reduce((n,r)=>n+r[key],0):null;
+ const finished=results.filter(r=>r.status==='finished').length;
+ const observed=(data:Row[])=>data.flatMap(r=>list(r.observations).map(o=>({...o,phaseNumber:r.phaseNumber})));
+ return <article className="mx-auto max-w-7xl space-y-5">
+ <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-xs text-muted-foreground">{t('evidenceNotice')}</p></div>
+ {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-5">
+ {leader&&<div><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900">#{val(leader.rank)}</dd><dd className="text-sm text-slate-600">{leader.rider_name_snapshot}</dd></div>}
+ {metric('riderResults',finished+' / '+results.length)}
+ {['finish_points','sprint_points','mountain_points'].map(k=>points(k)!=null?<React.Fragment key={k}>{metric(k,points(k))}</React.Fragment>:null)}
+ {report.incidentEvidenceAvailable===true&&metric('incidents',incidents.length)}
+ </dl>)}
+ {section('riderResults',<div className="divide-y divide-slate-200">
+ {results.map(r=>{
+ const id=r.rider_id;
+ const phases=tactics.filter(p=>p.riderId===id).sort((a,b)=>a.phaseNumber-b.phaseNumber);
+ const rec=recovery.find(p=>p.riderId===id);
+ const cmd=commands.find(p=>p.riderId===id);
+ const energy=list(report.energy).filter(p=>p.riderId===id);
+ const objectives=list(report.objectives).filter(p=>p.riderId===id);
+ const recs=recommendations.filter(p=>p.riderId===id);
+ const riderIncidents=incidents.filter(p=>p.rider_id===id);
+ return <details key={id} className="group py-2" open={undefined}>
+ <summary className="list-none cursor-pointer rounded-xl px-2 py-3 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500">
+ <div className="flex flex-wrap items-center gap-3">
+ <span className={'flex h-11 min-w-11 items-center justify-center rounded-xl px-2 text-lg font-bold tabular-nums '+(r.rank<=3?'bg-yellow-100 text-yellow-950':'bg-slate-100 text-slate-800')}>{r.rank!=null?'#'+val(r.rank):term(r.status)}</span>
+ <div className="min-w-[150px] flex-1"><div className="font-bold text-base">{r.rider_name_snapshot}</div><div className="text-xs text-slate-600">{[term(cmd?.stageRole),term(r.status)].filter(Boolean).join(' · ')}</div></div>
+ <div className="grid grid-cols-3 gap-x-5 gap-y-2 sm:items-center">
+ {r.gap_seconds!=null&&metric('gap_seconds',r.gap_seconds)}
+ {r.finish_points!=null&&metric('finish_points',r.finish_points)}
+ {rec?.finishEnergy!=null&&metric('finishEnergy',rec.finishEnergy)}
+ </div>
+ <span aria-hidden className="text-slate-500 transition-transform group-open:rotate-180">⌄</span>
+ </div>
+ </summary>
+ <div className="space-y-4 rounded-xl bg-slate-50 p-3 sm:p-4">
+ {rec&&<div><h4 className="font-semibold mb-2">{term('recovery')}</h4><dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">{['startEnergy','finishEnergy','energySpent','fatigueBefore','fatigueAfterStage','estimatedDaysToFullRecovery'].filter(k=>rec[k]!=null).map(k=><React.Fragment key={k}>{metric(k,rec[k])}</React.Fragment>)}</dl></div>}
+ {phases.length>0&&<div><h4 className="font-semibold mb-2">{term('tacticalAnalysis')}</h4><div className="grid gap-3 md:grid-cols-2">{phases.map(p=>{
+ const e=observed(energy.filter(x=>x.phaseNumber===p.phaseNumber));
+ const o=observed(objectives.filter(x=>x.phaseNumber===p.phaseNumber));
+ return <div key={p.phaseNumber} className="rounded-xl border border-slate-200 bg-white p-3">
+ <div className="flex flex-wrap justify-between items-center gap-2"><span className="font-semibold">{term('phaseNumber')} {val(p.phaseNumber)}</span><span className={'rounded-full border px-2 py-1 text-xs font-semibold '+(tone[p.status]??tone.not_assessable)}>{term(p.status)}</span></div>
+ <dl className="mt-3 grid grid-cols-2 gap-3 text-sm"><div><dt className="text-xs text-slate-500">{term('savedCommand')}</dt><dd className="font-medium">{term(p.savedCommand)||'—'}</dd></div><div><dt className="text-xs text-slate-500">{term('resolvedCommand')}</dt><dd className="font-medium">{term(p.resolvedCommand)||'—'}</dd></div></dl>
+ {p.reason&&<p className="mt-3 text-sm text-slate-600">{term(p.reason)}</p>}
+ {e.length+o.length>0&&<dl className="mt-3 border-t border-slate-100 pt-2 grid grid-cols-[1fr_auto] gap-1 text-xs">{[...e,...o].map((x,i)=><React.Fragment key={i}><dt className="text-slate-600">{term(x.code)}</dt><dd className="font-semibold tabular-nums">{val(x.value)}</dd></React.Fragment>)}</dl>}
+ </div>})}</div></div>}
+ {riderIncidents.length>0&&<div><h4 className="font-semibold mb-1">{term('incidents')}</h4>{riderIncidents.map((x,i)=><p key={i} className="text-sm">{term(x.incident_type)} · {term(x.incident_severity)}{x.km_marker!=null?' · '+val(x.km_marker)+' km':''}{x.time_loss_seconds!=null?' · '+term('time_loss_seconds')+': '+val(x.time_loss_seconds):''}</p>)}</div>}
+ {recs.length>0&&<div><h4 className="font-semibold mb-1">{term('recommendations')}</h4><ul className="list-disc ml-5 text-sm space-y-1">{recs.map((x,i)=><li key={i}>{term(x.code)}</li>)}</ul></div>}
+ </div>
+ </details>})}
+ </div>)}
+ {resources.length>0&&section('resources',<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{resources.flatMap((r,i)=>Object.entries(r).filter(([,v])=>v!=null).map(([k,v])=><dl key={i+':'+k} className="rounded-xl bg-slate-50 p-3">{metric(k,v)}</dl>))}</div>)}
+ {list(report.commentary).length>0&&section('commentary',<div className="space-y-2">{list(report.commentary).slice().sort((a,b)=>Number(a.event_order)-Number(b.event_order)).map((event,i)=><div key={i} className="rounded-xl border-l-4 border-yellow-400 bg-slate-50 p-3"><div className="text-xs text-slate-500">{event.km_marker!=null?val(event.km_marker)+' km':''}</div>{event.title&&<p className="font-semibold">{event.title}</p>}{event.description&&<p className="text-sm">{event.description}</p>}</div>)}</div>)}
+ {recommendations.some(r=>!r.riderId)&&section('recommendations',<ul className="list-disc ml-5 text-sm">{recommendations.filter(r=>!r.riderId).map((r,i)=><li key={i}>{term(r.code)}</li>)}</ul>)}
  </article>;
 }
