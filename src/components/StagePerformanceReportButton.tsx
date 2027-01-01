@@ -11,7 +11,7 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  if(state==='loading')return;
  if(state==='ready'){setReport(null);setState('idle');return;}
  setState('loading');
- if(import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && (new URLSearchParams(window.location.search).get('stageReportTest')==='1' || new URLSearchParams(window.location.hash.split('?')[1] || '').get('stageReportTest')==='1')){
+ if(import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && (import.meta.env.VITE_PPM_STAGE_REPORT_FIXTURE==='1' || new URLSearchParams(window.location.search).get('stageReportTest')==='1' || new URLSearchParams(window.location.hash.split('?')[1] || '').get('stageReportTest')==='1')){
  const results=Array.from({length:8},(_,i)=>({rider_id:String(i),rider_name_snapshot:`Sample rider ${i+1}`,rank:i*9+4,status:'finished',gap_seconds:i*45,finish_points:i===0?12:0}));
  setReport({teamId,reportVersion:1,results,tactics:results.map((r,i)=>({riderId:r.rider_id,phaseNumber:2,savedCommand:'attack',resolvedCommand:'attack',status:i===0?'effective':'ineffective',reason:i===0?'successful_attack_recorded':'recorded_attempts_failed'})),recovery:results.map(r=>({riderId:r.rider_id,startEnergy:100,finishEnergy:42,energySpent:58,fatigueBefore:12,fatigueAfterStage:38,estimatedDaysToFullRecovery:3})),resources:[{staffSupportPoints:3,supplyEnergySavingPct:2}],commentary:[{title:'Sample rider 1',description:'Fictional preview: attack recorded during phase 2.',km_marker:45,event_order:1}],recommendations:[{code:'review_recovery_before_next_race',riderId:'0'}]});setState('ready');return;
  }
@@ -31,9 +31,10 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  }catch{setReport(null);setState('error');}
  }
  return <div className="space-y-3">
- <button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-2xl bg-yellow-400 text-yellow-950 px-4 py-3 text-sm font-semibold hover:bg-yellow-300 disabled:opacity-50">
+ {(!autoOpen || state==='error' || state==='unavailable') && <button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-2xl bg-yellow-400 text-yellow-950 px-4 py-3 text-sm font-semibold hover:bg-yellow-300 disabled:opacity-50">
  {t(state==='loading'?'loading':state==='ready'?'closeReport':oneDay?'raceReport':'stageReport')}
- </button>
+ </button>}
+ {autoOpen&&state==='loading'&&<div role="status">{t('loading')}</div>}
  <div role="status">{state==='unavailable'?t('reportUnavailable'):state==='error'?t('reportError'):null}</div>
  {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/>}
  </div>;
