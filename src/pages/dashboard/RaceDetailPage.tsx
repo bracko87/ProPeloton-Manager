@@ -9230,6 +9230,7 @@ function StageResultsTable({
   currentClubId,
   viewerClubFamilyIds,
   ncClubKits,
+  fullReport = false,
   onOpenTeamProfile,
   onOpenRiderProfile,
 }: {
@@ -9239,6 +9240,7 @@ function StageResultsTable({
   currentClubId?: string | null
   viewerClubFamilyIds?: string[]
   ncClubKits?: Record<string, NationalRiderClubKit> | null
+  fullReport?: boolean
   onOpenTeamProfile: (teamId: string) => void
   onOpenRiderProfile: (riderId: string) => void
 }) {
@@ -9307,7 +9309,7 @@ function StageResultsTable({
   const sortedRows = sortRankedRows(rows)
   const winnerElapsedSeconds = (() => {
     const winner = sortedRows.find(
-      (row) => row.elapsed_seconds !== null && row.elapsed_seconds !== undefined
+      (row) => row.rank === 1 && row.elapsed_seconds !== null && row.elapsed_seconds !== undefined
     )
     const parsed = Number(winner?.elapsed_seconds)
 
@@ -9345,6 +9347,19 @@ function StageResultsTable({
     )
   }
 
+  const renderReportTeamName = (row: RaceStageResultRow) => {
+    const team = getResultParticipantTeam(participantTeams, row.team_id, row.team_name_snapshot)
+    const label = team ? getParticipantTeamName(team) : row.team_name_snapshot || '—'
+    const teamId = team?.participating_club_id || team?.club_id || team?.owner_club_id || team?.team_id || team?.id
+    const content = <><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-white border border-slate-100">{team?.logo_url_snapshot && <img src={team.logo_url_snapshot} alt="" className="h-full w-full object-contain" loading="lazy" onError={e=>{e.currentTarget.style.display='none'}}/>}</span><span className="min-w-0 break-words">{label}</span></>
+    return teamId ? <button type="button" className="flex gap-1.5 items-center text-left hover:underline" onClick={()=>onOpenTeamProfile(teamId)}>{content}</button> : <span className="flex gap-1.5 items-center">{content}</span>
+  }
+  const formatReportTime = (row: RaceStageResultRow) => {
+    if (row.rank===1) return formatRaceClock(row.elapsed_seconds)
+    if (row.rank == null) return row.status ? row.status.toUpperCase() : '—'
+    const gap=getStageResultGapSeconds(row,winnerElapsedSeconds)
+    return gap==null?'—':`+${Math.round(gap)} s`
+  }
   const renderLinkedStageResultTeamName = (row: RaceStageResultRow) => (
     <RaceResultRiderKit
       riderId={row.rider_id}
@@ -9359,38 +9374,38 @@ function StageResultsTable({
   const renderRow = (row: RaceStageResultRow) => (
     <tr
       key={`${row.rank}-${row.rider_id}`}
-      className={`${viewerTeamRowClass(row, viewerTeamIds)} border-b border-slate-100`}
+      className={`${fullReport && row.rider_id && userRiderIds.has(row.rider_id) ? VIEWER_TEAM_ROW_HIGHLIGHT_CLASS : viewerTeamRowClass(row, viewerTeamIds)} border-b border-slate-100`}
     >
-      <td className="px-3 py-3 font-semibold text-slate-900">
+      <td className={fullReport?'px-2 py-2 font-semibold text-slate-900':'px-3 py-3 font-semibold text-slate-900'}>
         {row.rank ?? '—'}
       </td>
 
-      <td className="px-3 py-3 font-medium text-slate-900 whitespace-nowrap">
-        {renderLinkedStageResultRiderName(row)}
+      <td className={fullReport?'px-2 py-2 font-medium text-slate-900':'px-3 py-3 font-medium text-slate-900 whitespace-nowrap'}>
+        {fullReport && row.rider_id ? <button type="button" className="text-left break-words hover:underline" onClick={()=>onOpenRiderProfile(row.rider_id!)}>{getFullStageResultRiderName(row)}</button> : renderLinkedStageResultRiderName(row)}
       </td>
 
       <td className="max-w-0 px-2 py-1.5 text-slate-500">
-        {renderLinkedStageResultTeamName(row)}
+        {fullReport?renderReportTeamName(row):renderLinkedStageResultTeamName(row)}
       </td>
 
       <td className="px-3 py-3 text-right">
         <div className="font-semibold text-slate-900">
-          {formatStageResultTime(row, winnerElapsedSeconds)}
+          {fullReport?formatReportTime(row):formatStageResultTime(row, winnerElapsedSeconds)}
         </div>
       </td>
     </tr>
   )
 
   return (
-    <div className="mt-4 overflow-x-auto rounded-xl bg-white">
-      <table className="min-w-full table-fixed text-sm">
+    <div className={fullReport?'max-h-[390px] overflow-auto rounded-xl bg-white':'mt-4 overflow-x-auto rounded-xl bg-white'}>
+      <table className={fullReport?'w-full table-fixed text-xs sm:text-sm':'min-w-full table-fixed text-sm'}>
         <colgroup>
           <col className="w-[8%]" />
-          <col className="w-[44%]" />
-          <col className="w-[36%]" />
-          <col className="w-[12%]" />
+          <col className={fullReport?"w-[37%]":"w-[44%]"} />
+          <col className={fullReport?"w-[37%]":"w-[36%]"} />
+          <col className={fullReport?"w-[18%]":"w-[12%]"} />
         </colgroup>
-        <thead>
+        <thead className={fullReport?'sticky top-0 z-10 bg-slate-50':undefined}>
           <tr className="border-b border-slate-200 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
             <th className="px-3 py-3">#</th>
             <th className="px-3 py-3">{t('results.rider')}</th>
@@ -9400,15 +9415,42 @@ function StageResultsTable({
         </thead>
 
         <tbody>
-          {topRows.map(renderRow)}
+          {(fullReport?sortedRows:topRows).map(renderRow)}
 
-          {rows.length > topRows.length ? <EllipsisTableRow colSpan={4} /> : null}
+          {!fullReport && rows.length > topRows.length ? <EllipsisTableRow colSpan={4} /> : null}
 
-          {extraUserRows.map(renderRow)}
+          {!fullReport&&extraUserRows.map(renderRow)}
         </tbody>
       </table>
     </div>
   )
+}
+
+function StageReportResultsPanel({raceId,stageId,participantTeams,currentClubId,viewerClubFamilyIds,onOpenTeamProfile,onOpenRiderProfile}:{
+  raceId:string;stageId:string;participantTeams:RaceParticipantTeam[];currentClubId?:string|null;viewerClubFamilyIds?:string[];onOpenTeamProfile:(id:string)=>void;onOpenRiderProfile:(id:string)=>void
+}) {
+  const {t}=useTranslation('raceDetail')
+  const [rows,setRows]=useState<RaceStageResultRow[]|null>(null)
+  const [error,setError]=useState(false)
+  useEffect(()=>{
+    let active=true
+    setRows(null);setError(false)
+    void (async()=>{
+      try{
+        const {data,error}=await raceDetailReadRpc('get_race_results_view_v1',{p_race_id:raceId,p_after_stage_id:stageId})
+        if(error)throw error
+        const payload=normalizeRaceResultsPayload(data)
+        if(payload.stage_id!==stageId||payload.race_id!==raceId)throw new Error('stage mismatch')
+        const hydrated=await hydrateStageResultFullNames(payload.stage_results)
+        if(active)setRows(hydrated)
+      }catch{if(active)setError(true)}
+    })()
+    return()=>{active=false}
+  },[raceId,stageId])
+  return <section className="min-w-0 rounded-xl border border-slate-200 bg-white p-3">
+    <h3 className="mb-2 text-sm font-bold text-slate-900">{t('results.stageResults')}</h3>
+    {error?<p role="status" className="text-sm text-slate-600">{t('stagePerformanceReport.reportError')}</p>:rows===null?<p role="status" className="text-sm text-slate-600">{t('stagePerformanceReport.loading')}</p>:<StageResultsTable fullReport rows={rows} participantTeams={participantTeams} currentClubId={currentClubId} viewerClubFamilyIds={viewerClubFamilyIds} onOpenTeamProfile={onOpenTeamProfile} onOpenRiderProfile={onOpenRiderProfile}/>}
+  </section>
 }
 
 function StagePointResultsTable({
@@ -20654,7 +20696,10 @@ export default function RaceDetailPage({
               <div><div className="font-semibold">{getParticipantTeamName(team)}</div><div className="text-xs">{team.country_code || team.country_code_snapshot}</div></div>
             </div>)}
           </div>
-          <RaceStageProfilePanel chartOnly selectedStageId={selectedStage.id} classificationResultsStageId={classificationResultsStageId} selectedStage={selectedStage} race={race} currentGameDate={currentGameDate} participantTeams={participantTeams} hideLiveResults={true} onOpenReplay={handleOpenReplayPage} />
+          <div className="grid gap-3 p-3 xl:grid-cols-[minmax(0,45fr)_minmax(0,55fr)]">
+            <div className="min-w-0"><RaceStageProfilePanel chartOnly selectedStageId={selectedStage.id} classificationResultsStageId={classificationResultsStageId} selectedStage={selectedStage} race={race} currentGameDate={currentGameDate} participantTeams={participantTeams} hideLiveResults={true} onOpenReplay={handleOpenReplayPage} /></div>
+            <StageReportResultsPanel key={selectedStage.id} raceId={race.id} stageId={selectedStage.id} participantTeams={participantTeams} currentClubId={resolvedViewerClubId} viewerClubFamilyIds={viewerClubFamilyIds} onOpenTeamProfile={handleOpenTeamProfile} onOpenRiderProfile={handleOpenRiderProfile}/>
+          </div>
         </div>
         <StagePerformanceReportButton key={selectedStage.id + ':' + resolvedViewerClubId} stageId={selectedStage.id} teamId={resolvedViewerClubId} raceId={race.id} oneDay={!race.is_stage_race} autoOpen locale={i18n.resolvedLanguage || i18n.language || 'en'} t={(key) => t('stagePerformanceReport.' + key, { defaultValue: key })} />
       </div>
