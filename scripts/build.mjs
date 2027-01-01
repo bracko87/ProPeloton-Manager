@@ -16,6 +16,7 @@ if (!isProd) {
   }
 }
 const offlineTutorialPreview = !isProd && process.env.PPM_OFFLINE_TUTORIAL_PREVIEW === '1'
+const stageReportLocalClick = !isProd && process.env.PPM_STAGE_REPORT_LOCAL_CLICK === '1'
 const stageReportPreview = !isProd && process.env.PPM_STAGE_REPORT_PREVIEW === '1'
 const blogPreview = !isProd && process.env.PPM_BLOG_PREVIEW === '1'
 const PUBLIC_PAGE_ROUTES = [
@@ -100,6 +101,7 @@ const esbuildOpts = {
   // public build variables; never serialize process.env or any secret key.
   define: {
     __PPM_PUBLIC_PRODUCTION__: String(isProd),
+    __PPM_STAGE_REPORT_LOCAL_CLICK__: String(stageReportLocalClick),
     'import.meta.env': JSON.stringify({
       VITE_SUPABASE_URL: !isProd ? process.env.VITE_SUPABASE_URL?.trim() || '' : '',
       VITE_SUPABASE_ANON_KEY: !isProd ? process.env.VITE_SUPABASE_ANON_KEY?.trim() || '' : '',
@@ -147,10 +149,19 @@ if (isProd) {
     await ctx.dispose()
     throw new Error('PPM_DEV_PORT must be an integer between 1024 and 65535.')
   }
-  const serveOptions = (offlineTutorialPreview || blogPreview || stageReportPreview)
+  const serveOptions = (offlineTutorialPreview || blogPreview || stageReportPreview || stageReportLocalClick)
     ? { ...(devPort === undefined ? {} : { port: devPort }), host: '127.0.0.1', servedir: 'dist' }
     : (devPort === undefined ? {} : { port: devPort })
   const { hosts, port } = await ctx.serve(serveOptions)
+  if (stageReportLocalClick) {
+    try {
+      const {startLocalStageReportWorker} = await import('./stage-report-local-worker.mjs')
+      await startLocalStageReportWorker(port)
+    } catch (error) {
+      await ctx.dispose()
+      throw error
+    }
+  }
   console.log(`Running on:`)
   hosts.forEach((host) => {
     console.log(`http://${host}:${port}`)
