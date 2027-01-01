@@ -1,6 +1,6 @@
 import React from 'react';
 type Row=Record<string,any>;
-type Props={report:Row;oneDay?:boolean;t:(key:string)=>string;locale:string};
+type Props={report:Row;oneDay?:boolean;t:(key:string)=>string;locale:string;renderRiderCountry?:(riderId:string)=>React.ReactNode};
 const list=(v:unknown):Row[]=>Array.isArray(v)?v:[];
 const tone:Record<string,string>={
  effective:'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -9,7 +9,7 @@ const tone:Record<string,string>={
  not_executed:'bg-slate-100 text-slate-700 border-slate-200',
  not_assessable:'bg-slate-100 text-slate-700 border-slate-200'
 };
-export default function StagePerformanceReport({report,oneDay=false,t,locale}:Props){
+export default function StagePerformanceReport({report,oneDay=false,t,locale,renderRiderCountry}:Props){
  const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:1});
  const term=(v:unknown)=>{if(typeof v!=='string'||!v)return '';const q=t(v);return q===v?v.replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./, c=>c.toUpperCase()):q;};
  const val=(v:unknown)=>v==null?'—':typeof v==='number'?fmt.format(v):typeof v==='boolean'?t(v?'yes':'no'):String(v);
@@ -24,8 +24,8 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  const observed=(data:Row[])=>data.flatMap(r=>list(r.observations).filter(o=>!['objective_energy_cost','cost_above_baseline'].includes(o.code)).map(o=>({...o,phaseNumber:r.phaseNumber})));
  return <article className="w-full min-w-0 space-y-5">
  <div className="flex flex-wrap items-end justify-between gap-2"><h2 className="text-2xl font-bold">{t(oneDay?'raceReport':'stageReport')}</h2><p className="text-xs text-muted-foreground">{t('evidenceNotice')}</p></div>
- {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
- {leader&&<div><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 text-2xl font-bold tabular-nums text-slate-900">#{val(leader.rank)}</dd><dd className="text-sm text-slate-600">{leader.rider_name_snapshot}</dd></div>}
+ {section('teamSummary',<dl className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-[minmax(0,2.4fr)_repeat(5,minmax(0,1fr))]">
+ {leader&&<div className="col-span-2 min-w-0 md:col-span-1"><dt className="text-xs font-medium text-slate-500">{term('rank')}</dt><dd className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-1"><span className="text-lg font-bold tabular-nums text-slate-900">#{val(leader.rank)}</span><span className="text-sm font-semibold text-slate-900">{leader.rider_name_snapshot}</span>{renderRiderCountry?.(leader.rider_id)}</dd></div>}
  {metric('finishers',finished+' / '+results.length)}
  {['finish_points','sprint_points','mountain_points'].map(k=>points(k)!=null?<React.Fragment key={k}>{metric(k,points(k))}</React.Fragment>:null)}
  {report.incidentEvidenceAvailable===true&&metric('incidents',incidents.length)}
@@ -44,7 +44,7 @@ export default function StagePerformanceReport({report,oneDay=false,t,locale}:Pr
  <summary className="list-none cursor-pointer rounded-xl px-2 py-3 hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500">
  <div className="flex flex-wrap items-center gap-3">
  <span className={'flex h-11 min-w-11 items-center justify-center rounded-xl px-2 text-lg font-bold tabular-nums '+(r.rank<=3?'bg-yellow-100 text-yellow-950':'bg-slate-100 text-slate-800')}>{r.rank!=null?'#'+val(r.rank):term(r.status)}</span>
- <div className="min-w-[150px] flex-1"><div className="font-bold text-base">{r.rider_name_snapshot}</div><div className="text-xs text-slate-600">{[term(cmd?.stageRole),term(r.status)].filter(Boolean).join(' · ')}</div></div>
+ <div className="min-w-[150px] flex-1"><div className="flex flex-wrap items-center gap-x-2 gap-y-1"><span className="font-bold text-base">{r.rider_name_snapshot}</span>{renderRiderCountry?.(id)}</div><div className="text-xs text-slate-600">{[term(cmd?.stageRole),term(r.status)].filter(Boolean).join(' · ')}</div></div>
  <div className="grid grid-cols-3 gap-x-5 gap-y-2 sm:items-center">
  {r.gap_seconds!=null&&metric('gap_seconds',r.gap_seconds)}
  {r.finish_points!=null&&metric('finish_points',r.finish_points)}
