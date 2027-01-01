@@ -412,6 +412,13 @@
     "invalidRaceId": "Id di gara non valido o mancante."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 monete",
+    "coinUnlockNotice": "Le 3 monete vengono addebitate solo quando il rapporto è pronto e confermi l'accesso. Nessun costo per richieste in attesa o fallite.",
+    "generateReport": "Genera rapporto",
+    "unlockReport": "Sblocca rapporto",
+    "checkReport": "Controlla rapporto",
+    "reportQueued": "Rapporto richiesto. La generazione attende capacità disponibile.",
+    "paymentUnavailable": "Pagamento non riuscito. Il rapporto non è stato sbloccato.",
     "finishers": "Arrivati",
     "finished": "Terminato",
     "follow_team_plan": "Segui il piano di squadra",
