@@ -520,6 +520,11 @@
     "supplyFatigueReductionPct": "Smanjenje umora zbog zaliha (%)",
     "supplyRecoveryBonusPoints": "Bonus oporavka zbog zaliha (bodovi)",
     "equipmentPerformanceBonusPoints": "Bonus učinka opreme (bodovi)",
-    "equipmentSuitabilityBonusPoints": "Bonus prikladnosti opreme (bodovi)"
+    "equipmentSuitabilityBonusPoints": "Bonus prikladnosti opreme (bodovi)",
+    "reportDeferred": "Izvješće je u redu čekanja. Prioritetne operacije igre moraju završiti prve. Provjerite kasnije; nema automatskog ponavljanja.",
+    "reportBusy": "Drugo izvješće se obrađuje ili je red pun. Provjerite kasnije.",
+    "reportRetry": "Izrada nije dovršena. Zahtjev ostaje u redu; provjerite nakon najmanje pet minuta.",
+    "reportWorkerError": "Procesor izvješća nije dostupan. Zahtjev je spremljen; provjerite lokalni poslužitelj i pokušajte ponovno.",
+    "reportFailed": "Izrada izvješća nije uspjela nakon dopuštenih pokušaja."
   }
 }

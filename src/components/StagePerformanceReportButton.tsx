@@ -58,7 +58,16 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    if(data?.status!=='pending'){accept(data??{status:'unavailable'});return;}
    // One explicitly requested, owner-scoped job per click. No polling or scheduler.
    const work=await invokeClickWorker(stageId,teamId);
-   if(work.error||!['completed','idle'].includes(work.data?.status)){accept(data);return;}
+   // Preserve the stored request, but do not disguise a failed connection or
+   // evidence failure as a stabilization delay. Only the server admits work.
+   if(work.error){accept(data);setState('worker_error');return;}
+   const workStatus=work.data?.status;
+   if(workStatus==='deferred'){accept(data);setState('deferred');return;}
+   if(workStatus==='busy'||workStatus==='busy_or_invalid'){accept(data);setState('busy');return;}
+   if(workStatus==='retry'){accept(data);setState('retry');return;}
+   if(workStatus==='failed'){accept(data);setState('failed');return;}
+   if(workStatus==='expired'||workStatus==='ineligible'||workStatus==='unavailable'){accept(data);setState('unavailable');return;}
+   if(!['completed','idle','stale'].includes(workStatus)){accept(data);setState('worker_error');return;}
    // Recheck authoritative price and expiration. No charge until the report is stored.
    const result=await supabase.rpc('request_my_stage_report_v2',params);
    if(result.error)throw result.error;
@@ -81,14 +90,15 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  }
  useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
  const paid=price===3&&['generate','unlock','confirmation_required'].includes(state);
- const canRetry=['idle','error','pending','busy','payment_unavailable'].includes(state);
+ const canRetry=['idle','error','pending','busy','deferred','retry','worker_error','payment_unavailable'].includes(state);
  return <div className="w-full space-y-3">
  {paid&&<div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-slate-900">
  <p className="text-sm">{t('coinUnlockNotice')}</p>
  <button type="button" onClick={confirm} className="mt-3 rounded-xl bg-yellow-400 px-5 py-3 font-semibold">{t(state==='generate'?'generateReport':'unlockReport')} · {t('threeCoins')}</button>
  </div>}
- {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(state==='pending'?'checkReport':state==='busy'?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
- <div role="status">{state==='loading'?t('loading'):state==='pending'?t('reportQueued'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
+ {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(['pending','busy','deferred','retry','worker_error'].includes(state)?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
+ <div role="status">{state==='loading'?t('loading'):state==='pending'?t('reportQueued'):state==='deferred'?t('reportDeferred'):state==='busy'?t('reportBusy'):state==='retry'?t('reportRetry'):state==='worker_error'?t('reportWorkerError'):state==='failed'?t('reportFailed'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
  {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale} renderRiderCountry={renderRiderCountry}/>}
  </div>;
 }
+

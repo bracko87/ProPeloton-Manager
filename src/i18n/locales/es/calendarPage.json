@@ -10,6 +10,7 @@
     "mixed": "Mixto"
   },
   "page": {
+    "myRaces": "Mis carreras",
     "title": "Calendario",
     "description": "Descripción general de la temporada, calendario de carreras y clima del equipo para la fecha actual del juego.",
     "subtitle": "Descripción general de la temporada, calendario de carreras y clima del equipo para la fecha actual del juego.",
@@ -63,6 +64,11 @@
     "cancelled": "cancelada"
   },
   "races": {
+    "participated": "Participó",
+    "myRacesDescription": "Carreras del mes seleccionado con al menos una salida registrada de tu equipo.",
+    "noParticipatedRaces": "No hay carreras con participación registrada este mes.",
+    "participationLoading": "Comprobando la participación de tu equipo…",
+    "participationUnavailable": "No se pudo cargar la participación. Vuelve a abrir el calendario.",
     "seasonRaceCalendar": "Calendario de carreras {{season}}",
     "description": "Cada mes tiene su propia cuenta con todas las carreras programadas.",
     "raceCount": "{{count}} carreras en esta temporada",

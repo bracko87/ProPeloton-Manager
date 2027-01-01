@@ -10,6 +10,7 @@
     "mixed": "Mješovito"
   },
   "page": {
+    "myRaces": "Moje utrke",
     "title": "Kalendar",
     "description": "Pregled sezone, raspored utrka i vremenski uvjeti zemlje vašeg tima za trenutni datum u igri.",
     "subtitle": "Pregled sezone, raspored utrka i vremenski uvjeti zemlje vašeg tima za trenutni datum u igri.",
@@ -63,6 +64,11 @@
     "cancelled": "otkazano"
   },
   "races": {
+    "participated": "Sudjelovali",
+    "myRacesDescription": "Utrke u odabranom mjesecu s barem jednim zabilježenim startom vašeg tima.",
+    "noParticipatedRaces": "Ovaj mjesec nema utrka sa zabilježenim sudjelovanjem.",
+    "participationLoading": "Provjera sudjelovanja vašeg tima…",
+    "participationUnavailable": "Sudjelovanje nije učitano. Ponovno otvorite kalendar.",
     "seasonRaceCalendar": "Sezona {{season}} · Kalendar utrka",
     "description": "Svaki mjesec ima svoju karticu sa svim zakazanim utrkama.",
     "raceCount": "{{count}} utrka u ovoj sezoni",

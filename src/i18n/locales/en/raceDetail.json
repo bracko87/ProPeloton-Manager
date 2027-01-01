@@ -520,6 +520,11 @@
     "supplyFatigueReductionPct": "Supply fatigue reduction (%)",
     "supplyRecoveryBonusPoints": "Supply recovery bonus points",
     "equipmentPerformanceBonusPoints": "Equipment performance bonus points",
-    "equipmentSuitabilityBonusPoints": "Equipment suitability bonus points"
+    "equipmentSuitabilityBonusPoints": "Equipment suitability bonus points",
+    "reportDeferred": "Report saved in the queue. Priority game operations must finish first. Check again later; no automatic retry runs in the background.",
+    "reportBusy": "Another report is being processed or the queue is full. Check again later.",
+    "reportRetry": "Generation could not finish. The request remains queued; check again in at least five minutes.",
+    "reportWorkerError": "Unable to contact the report processor. The request is saved; check the local server and try again.",
+    "reportFailed": "Report generation failed after the allowed attempts."
   }
 }

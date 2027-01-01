@@ -10,6 +10,7 @@ import { isClubApplicationRestrictedRace } from '../../lib/raceClubApplicationPo
 import TutorialOverlay from '../../components/tutorial/TutorialOverlay'
 import TutorialTargetFrame from '../../components/tutorial/TutorialTargetFrame'
 import PremiumSeasonPlannerPanel from './calendar/PremiumSeasonPlannerPanel'
+import { raceCategoryBadgeClass, participationStageMap, confirmedParticipation, PARTICIPATION_STATUSES } from './calendar/raceParticipation.js'
 import {
   PremiumFeatureLock,
   PremiumFeatureLoading,
@@ -135,7 +136,7 @@ type RaceCalendarEntryWithGameDates = RaceCalendarItem & {
   endGameDate: DerivedGameDateParts
 }
 
-type CalendarView = 'season' | 'races'
+type CalendarView = 'season' | 'races' | 'my-races'
 
 type SeasonCalendarFilters = {
   races: boolean
@@ -458,7 +459,7 @@ function getCalendarDeepLinkParams(search: string): {
   const rawRaceId = params.get('raceId') || params.get('focusRaceId')
 
   return {
-    view: rawView === 'season' || rawView === 'races' ? rawView : null,
+    view: rawView === 'season' || rawView === 'races' || rawView === 'my-races' ? rawView : null,
     monthNumber: Number.isFinite(rawMonth) && rawMonth >= 1 && rawMonth <= 12 ? rawMonth : null,
     raceId: rawRaceId && /^[0-9a-f-]{36}$/i.test(rawRaceId) ? rawRaceId : null,
     source: params.get('source')
@@ -1418,7 +1419,7 @@ export default function CalendarPage(): JSX.Element {
 
     if (!state?.restoreCalendar) return
 
-    if (state.restoreCalendarView === 'season' || state.restoreCalendarView === 'races') {
+    if (state.restoreCalendarView === 'season' || state.restoreCalendarView === 'races' || state.restoreCalendarView === 'my-races') {
       setActiveView(state.restoreCalendarView)
     }
 
@@ -1625,6 +1626,46 @@ export default function CalendarPage(): JSX.Element {
       })
   }, [seasonRaceEntries, resolvedActiveRaceMonth])
 
+  const raceListVisible = activeView !== 'season'
+  const participationStages = useMemo(
+    () => participationStageMap(activeMonthRaces, raceStagesByRaceId, currentGameDate),
+    [activeMonthRaces, raceStagesByRaceId, currentGameDate]
+  )
+  const [participation, setParticipation] = useState<{
+    teamId: string; stages: Map<string, string>; races: Set<string>; status: 'ready' | 'error'
+  } | null>(null)
+  const participationCurrent = participation?.teamId === clubId && participation?.stages === participationStages
+  const participationStatus = participationCurrent ? participation?.status : 'loading'
+  const participatedRaceIds = participationCurrent && participation?.status === 'ready' ? participation.races : null
+  useEffect(() => {
+    if (!raceListVisible || loading || !clubId || !currentGameDate) return
+    const controller = new AbortController()
+    void confirmedParticipation(participationStages, async (stageIds: string[]) => {
+      // Small indexed reads only, no extra RPC, no report generation, no polling.
+      const rows: Array<{ race_id: string; stage_id: string; status: string }> = []
+      const pageSize = 500
+      for (let offset = 0; ; offset += pageSize) {
+        const { data, error } = await supabase.from('race_stage_results')
+          .select('race_id, stage_id, status')
+          .eq('team_id', clubId)
+          .in('stage_id', stageIds)
+          .in('status', PARTICIPATION_STATUSES)
+          .order('id')
+          .range(offset, offset + pageSize - 1)
+          .abortSignal(controller.signal)
+        if (error) throw error
+        rows.push(...(data ?? []))
+        if (!data || data.length < pageSize) return rows
+      }
+    }, controller.signal).then((ids: Set<string>) => {
+      if (!controller.signal.aborted) setParticipation({ teamId: clubId, stages: participationStages, races: ids, status: 'ready' })
+    }).catch(() => {
+      if (!controller.signal.aborted) setParticipation({ teamId: clubId, stages: participationStages, races: new Set(), status: 'error' })
+    })
+    return () => controller.abort()
+  }, [raceListVisible, loading, clubId, currentGameDate, participationStages])
+  const participationCount = participatedRaceIds?.size ?? 0
+
   const locale = i18n.resolvedLanguage ?? i18n.language
   const unknownCountryLabel = t('route.unknownCountry')
 
@@ -1738,6 +1779,7 @@ export default function CalendarPage(): JSX.Element {
   const guideActive = tutorialMode === 'steps' && tutorialStepIndex >= 2
   const filteredActiveMonthRaces = useMemo(() => {
     return activeMonthRaces.filter(race => {
+      if (activeView === 'my-races' && !participatedRaceIds?.has(race.id)) return false
       if (guideActive && race.id === guideRace?.id) return true
       if (!matchesCalendarContinent(race, premiumRaceFilters.continent)) return false
       if (
@@ -1795,6 +1837,8 @@ export default function CalendarPage(): JSX.Element {
     })
   }, [
     activeMonthRaces,
+    activeView,
+    participatedRaceIds,
     guideActive,
     guideRace,
     isPremium,
@@ -1911,7 +1955,7 @@ export default function CalendarPage(): JSX.Element {
       returnScrollY: window.scrollY,
       returnRaceId: raceId,
       returnCalendarView: activeView,
-      returnMonthNumber: activeView === 'races' ? resolvedActiveRaceMonth : resolvedDisplayedSeasonMonth,
+      returnMonthNumber: activeView !== 'season' ? resolvedActiveRaceMonth : resolvedDisplayedSeasonMonth,
     }
   }
 
@@ -2064,7 +2108,7 @@ export default function CalendarPage(): JSX.Element {
     }
   })()
 
-  const upcomingTravelRows = travelRows.flatMap(plan => {
+  const upcomingTravelRows = (activeView === 'my-races' ? [] : travelRows).flatMap(plan => {
     const race = seasonRaceEntries.find(entry => entry.id === plan.race_id)
     if (!race) return []
     const status = getEffectiveRaceCalendarStatus(race)
@@ -2168,8 +2212,13 @@ export default function CalendarPage(): JSX.Element {
                           </span>
                         )}
 
+                        {participatedRaceIds?.has(race.id) ? (
+                          <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-200">
+                            {t('races.participated')}
+                          </span>
+                        ) : null}
                         {race.category ? (
-                          <span className="rounded-full bg-purple-100 px-2.5 py-1 text-xs text-purple-700">
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${raceCategoryBadgeClass(race.category)}`}>
                             {race.category}
                           </span>
                         ) : null}
@@ -2242,6 +2291,14 @@ export default function CalendarPage(): JSX.Element {
               }`}
             >
               {t('page.raceCalendar')}
+            </button>
+            <button
+              type="button"
+              onClick={() => { clearPremiumRaceFilters(); setActiveView('my-races') }}
+              aria-pressed={activeView === 'my-races'}
+              className={`rounded-md px-4 py-2 text-sm font-medium transition ${activeView === 'my-races' ? 'bg-yellow-400 text-black' : 'text-gray-600 hover:bg-gray-100'}`}
+            >
+              {t('page.myRaces')}
             </button>
           </div>
         </div>
@@ -2535,17 +2592,17 @@ export default function CalendarPage(): JSX.Element {
             <div className="mb-6 flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
               <div>
                 <h4 className="font-semibold text-gray-900">
-                  {gameDateParts
+                  {activeView === 'my-races' ? t('page.myRaces') : gameDateParts
                     ? t('races.seasonRaceCalendar', { season: gameDateParts.season_number })
                     : t('page.raceCalendar')}
                 </h4>
                 <p className="text-sm text-gray-500">
-                  {t('races.description')}
+                  {t(activeView === 'my-races' ? 'races.myRacesDescription' : 'races.description')}
                 </p>
               </div>
 
               <div className="text-sm text-gray-500">
-                {seasonRaceEntries.length === 1
+                {activeView === 'my-races' ? (participationStatus === 'ready' ? t('races.raceCount', { count: participationCount }) : null) : seasonRaceEntries.length === 1
                   ? t('races.raceCountOne', { count: seasonRaceEntries.length })
                   : t('races.raceCount', { count: seasonRaceEntries.length })}
               </div>
@@ -2815,7 +2872,7 @@ export default function CalendarPage(): JSX.Element {
                       <div className="text-xs text-gray-500">
                         {t('filters.showing', {
                           shown: filteredActiveMonthRaces.length,
-                          total: activeMonthRaces.length,
+                          total: activeView === 'my-races' ? participationCount : activeMonthRaces.length,
                           month: getGameMonthName(resolvedActiveRaceMonth, t),
                         })}
                       </div>
@@ -2830,13 +2887,18 @@ export default function CalendarPage(): JSX.Element {
               </div>
             ) : null}
 
-            {filteredActiveMonthRaces.length === 0 ? (
+            {participationStatus === 'error' ? (
+              <div role="status" className="mb-3 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">{t('races.participationUnavailable')}</div>
+            ) : null}
+            {activeView === 'my-races' && participationStatus !== 'ready' ? (
+              participationStatus === 'loading' ? <div role="status" className="text-sm text-gray-500">{t('races.participationLoading')}</div> : null
+            ) : filteredActiveMonthRaces.length === 0 ? (
               <div className="rounded-md border border-gray-200 p-4 text-sm text-gray-500">
                 {activePremiumFilterCount > 0
                   ? t('filters.noMatch', {
                       month: getGameMonthName(resolvedActiveRaceMonth, t),
                     })
-                  : t('filters.noScheduled', {
+                  : activeView === 'my-races' ? t('races.noParticipatedRaces') : t('filters.noScheduled', {
                       month: getGameMonthName(resolvedActiveRaceMonth, t),
                     })}
               </div>
@@ -2907,3 +2969,4 @@ export default function CalendarPage(): JSX.Element {
     </div>
   )
 }
+

@@ -10,6 +10,7 @@
     "mixed": "Mešovito"
   },
   "page": {
+    "myRaces": "Moje trke",
     "title": "Kalendar",
     "description": "Pregled sezone, raspored trka i vremenski uslovi zemlje vašeg tima za trenutni datum u igri.",
     "subtitle": "Pregled sezone, raspored trka i vremenski uslovi zemlje vašeg tima za trenutni datum u igri.",
@@ -63,6 +64,11 @@
     "cancelled": "otkazano"
   },
   "races": {
+    "participated": "Učestvovali",
+    "myRacesDescription": "Trke u izabranom mesecu sa barem jednim zabeleženim startom vašeg tima.",
+    "noParticipatedRaces": "Ovog meseca nema trka sa zabeleženim učešćem.",
+    "participationLoading": "Provera učešća vašeg tima…",
+    "participationUnavailable": "Učešće nije učitano. Ponovo otvorite kalendar.",
     "seasonRaceCalendar": "Sezona {{season}} · Kalendar trka",
     "description": "Svaki mesec ima svoju karticu sa svim zakazanim trkama.",
     "raceCount": "{{count}} trka u ovoj sezoni",

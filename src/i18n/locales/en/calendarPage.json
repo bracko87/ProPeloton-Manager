@@ -10,6 +10,7 @@
     "mixed": "Mixed"
   },
   "page": {
+    "myRaces": "My races",
     "title": "Calendar",
     "description": "Season overview, race schedule, and team-country weather for the current in-game date.",
     "subtitle": "Season overview, race schedule, and team-country weather for the current in-game date.",
@@ -63,6 +64,11 @@
     "cancelled": "cancelled"
   },
   "races": {
+    "participated": "Participated",
+    "myRacesDescription": "Races with at least one recorded start by your team in the selected month.",
+    "noParticipatedRaces": "No races with recorded participation this month.",
+    "participationLoading": "Checking your team's race participation…",
+    "participationUnavailable": "Could not load race participation. Reopen the calendar to try again.",
     "seasonRaceCalendar": "Season {{season}} Race Calendar",
     "description": "Each month has its own tab with all scheduled races.",
     "raceCount": "{{count}} races in this season",
