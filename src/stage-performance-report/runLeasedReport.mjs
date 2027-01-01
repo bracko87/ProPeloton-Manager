@@ -9,7 +9,8 @@ export async function runLeasedReport(rpc){
  const defer=()=>rpc('defer_stage_report_job_v1',{p_job_id:j.id,p_token:j.lease_token});
  const finish=async p_report=>{
    const result=await rpc('finish_stage_report_job_v1',{p_job_id:j.id,p_token:j.lease_token,p_report});
-   return result?.status==='deferred'?defer():result;
+   if(result?.status==='deferred'){await defer();return result;}
+   return result;
  };
  let report;
  try{
