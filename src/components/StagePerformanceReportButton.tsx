@@ -1,34 +1,49 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {createPortal} from 'react-dom';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
-type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean};
-export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false}:Props){
+type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string};
+export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false,raceId}:Props){
  const [state,setState]=useState<'idle'|'loading'|'ready'|'unavailable'|'error'>('idle');
  const [report,setReport]=useState<Record<string,unknown>|null>(null);
  const autoOpened=useRef(false);
- useEffect(()=>{if(state!=='ready')return;const old=document.title;document.title=t(oneDay?'raceReport':'stageReport');return()=>{document.title=old}},[state,oneDay,t]);
- useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
- async function open(){
- if(state==='loading')return;
- if(state==='ready'){setReport(null);setState('idle');return;}
- setState('loading');
- if(import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname)){
- const results=Array.from({length:8},(_,i)=>({rider_id:String(i),rider_name_snapshot:`Sample rider ${i+1}`,rank:i*9+4,status:'finished',gap_seconds:i*45,finish_points:i===0?12:0}));
- setReport({teamId,reportVersion:1,results,tactics:results.map((r,i)=>({riderId:r.rider_id,phaseNumber:2,savedCommand:'attack',resolvedCommand:'attack',status:i===0?'effective':'ineffective',reason:i===0?'successful_attack_recorded':'recorded_attempts_failed'})),recovery:results.map(r=>({riderId:r.rider_id,startEnergy:100,finishEnergy:42,energySpent:58,fatigueBefore:12,fatigueAfterStage:38,estimatedDaysToFullRecovery:3})),resources:[{staffSupportPoints:3,supplyEnergySavingPct:2}],recommendations:[{code:'review_recovery_before_next_race',riderId:'0'}]});setState('ready');return;
+ const localReview=import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname) && import.meta.env.VITE_PPM_STAGE_REPORT_FIXTURE==='1';
+ useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;if(!localReview)void open();}},[autoOpen,localReview]);
+ async function attachCommentary(value:Record<string,unknown>){
+   const riderIds=new Set((Array.isArray(value.results)?value.results:[]).map((r:Record<string,unknown>)=>r.rider_id));
+   try{
+     const events=await supabase.rpc('get_race_stage_report_v1',{p_stage_id:stageId});
+     if(!events.error && Array.isArray(events.data)){
+       const commentary=events.data.filter((e:Record<string,unknown>)=>e.stage_id===stageId&&(e.team_id===teamId||riderIds.has(e.rider_id))).map((e:Record<string,unknown>)=>({title:e.title,description:e.description,km_marker:e.km_marker,event_order:e.event_order}));
+       setReport(current=>current===value?{...current,commentary}:current);
+     }
+   }catch{}
  }
- try{
- const {data,error}=await supabase.rpc('read_my_stage_report_v1',{p_stage_id:stageId,p_team_id:teamId});
- if(error)throw error;
- if(data?.status==='ready'&&data.report?.teamId===teamId&&data.report?.reportVersion===1){setReport(data.report);setState('ready');}
- else{setReport(null);setState('unavailable');}
- }catch{setReport(null);setState('error');}
+ async function loadLocal(file:File){
+   if(!localReview)return;
+   setState('loading');setReport(null);
+   try{
+     if(file.size>2_000_000)throw Error('file_too_large');
+     const data=JSON.parse(await file.text());
+     const value=data.report;
+     if(data.stageId!==stageId||data.raceId!==raceId||value?.teamId!==teamId||value?.reportVersion!==1||!Array.isArray(value.results)||!value.results.length)throw Error('report_mismatch');
+     setReport(value);setState('ready');void attachCommentary(value);
+   }catch{setState('error');}
+ }
+ async function open(){
+   if(state==='loading')return;
+   if(state==='ready'){setReport(null);setState('idle');return;}
+   setState('loading');
+   try{
+     const {data,error}=await supabase.rpc('read_my_stage_report_v1',{p_stage_id:stageId,p_team_id:teamId});
+     if(error)throw error;
+     if(data?.status==='ready'&&data.report?.teamId===teamId&&data.report?.reportVersion===1){setReport(data.report);setState('ready');void attachCommentary(data.report);}
+     else{setReport(null);setState('unavailable');}
+   }catch{setReport(null);setState('error');}
  }
  return <div className="space-y-3">
- <button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-lg bg-yellow-400 text-slate-950 hover:bg-yellow-300 px-4 py-3 font-semibold disabled:opacity-50">
- {t(state==='loading'?'loading':state==='ready'?'closeReport':oneDay?'raceReport':'stageReport')}
- </button>
- <div role="status">{state==='unavailable'?t('reportUnavailable'):state==='error'?t('reportError'):null}</div>
- {state==='ready'&&report&&createPortal(<main className="fixed inset-0 z-[100] overflow-y-auto bg-background text-foreground p-4 md:p-8" role="main"><div className="mx-auto max-w-7xl space-y-4"><button type="button" className="mb-4 rounded border px-4 py-2" onClick={()=>{setReport(null);setState('idle')}}>{t('closeReport')}</button>{import.meta.env.DEV && ['localhost','127.0.0.1'].includes(window.location.hostname)&&<p className="mb-4 text-sm">Local test — fictional report data</p>}<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/></div></main>,document.body)}
+ {localReview&&<div className="rounded-xl border border-yellow-300 bg-yellow-50 p-4 text-slate-900"><label className="block text-sm font-semibold">Local review — load your recorded race report<input type="file" accept="application/json,.json" className="mt-2 block w-full text-sm" onChange={event=>{const file=event.target.files?.[0];if(file)void loadLocal(file);}} /></label>{state==='error'&&<p role="alert" className="mt-2 text-sm text-red-700">This file does not match the selected race, stage and team or could not be opened.</p>}</div>}
+ {!localReview&&(!autoOpen||state==='error'||state==='unavailable')&&<button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-2xl bg-yellow-400 text-yellow-950 px-4 py-3 text-sm font-semibold hover:bg-yellow-300 disabled:opacity-50">{t(state==='loading'?'loading':state==='ready'?'closeReport':oneDay?'raceReport':'stageReport')}</button>}
+ <div role="status">{state==='loading'?t('loading'):!localReview&&state==='unavailable'?t('reportUnavailable'):!localReview&&state==='error'?t('reportError'):null}</div>
+ {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/>}
  </div>;
 }
