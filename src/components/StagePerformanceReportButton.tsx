@@ -3,28 +3,71 @@ import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
 type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string};
 type Report=Record<string,unknown>;
+type Access={status:string;coinCost?:number;report?:Report};
+const isReady=(a:any,teamId:string):a is {status:'ready';report:Report}=>a?.status==='ready'&&a.report?.teamId===teamId&&a.report?.reportVersion===1&&Array.isArray(a.report.results)&&a.report.results.length>0;
+const args=(stageId:string,teamId:string)=>({p_stage_id:stageId,p_team_id:teamId});
+async function getAccess(stageId:string,teamId:string):Promise<Access>{
+ const {data,error}=await supabase.rpc('get_my_stage_report_access_v2',args(stageId,teamId));
+ if(!error)return data??{status:'unavailable'};
+ // Only the explicitly approved legacy cache pilot is available before rollout.
+ // Missing RPC is not permission to generate or charge.
+ if(error.code!=='PGRST202'&&error.code!=='42883')throw error;
+ const legacy=await supabase.rpc('read_my_stage_report_v1',args(stageId,teamId));
+ if(legacy.error)throw legacy.error;
+ return isReady(legacy.data,teamId)?legacy.data:{status:'unavailable'};
+}
+export function StagePerformanceReportEntry({stageId,teamId,oneDay,t,onOpen}:Omit<Props,'locale'|'autoOpen'|'raceId'>&{onOpen:()=>void}){
+ const [access,setAccess]=useState<Access|null>(null);
+ useEffect(()=>{
+   let active=true;setAccess(null);
+   void getAccess(stageId,teamId).then(a=>{if(active)setAccess(a)}).catch(()=>{if(active)setAccess(null)});
+   return()=>{active=false};
+ },[stageId,teamId]);
+ if(!access||!['ready','generate','unlock','pending'].includes(access.status))return null;
+ return <button type="button" className="w-full rounded-2xl bg-yellow-400 px-4 py-3 text-sm font-semibold text-yellow-950 hover:bg-yellow-300" onClick={onOpen}>
+ {t(oneDay?'raceReport':'stageReport')}{access.coinCost===3?' · '+t('threeCoins'):''}
+ </button>;
+}
 export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,locale,autoOpen=false}:Props){
- const [state,setState]=useState<'idle'|'loading'|'ready'|'unavailable'|'error'>('idle');
+ const [state,setState]=useState('idle');
  const [report,setReport]=useState<Report|null>(null);
+ const [price,setPrice]=useState(0);
  const inFlight=useRef(false);
  const autoOpened=useRef(false);
- useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
+ const accept=(a:Access)=>{
+   if(isReady(a,teamId)){setReport(a.report);setState('ready');setPrice(0);}
+   else{setReport(null);setState(a.status);setPrice(a.coinCost===3?3:0)}
+ };
+ async function request(confirm=false){
+   const {data,error}=await supabase.rpc('request_my_stage_report_v2',{...args(stageId,teamId),p_confirm_coins:confirm});
+   if(error)throw error;
+   accept(data??{status:'unavailable'});
+ }
  async function open(){
    if(inFlight.current)return;
-   if(state==='ready'){setReport(null);setState('idle');return;}
    inFlight.current=true;setState('loading');
    try{
-     const {data,error}=await supabase.rpc('read_my_stage_report_v1',{p_stage_id:stageId,p_team_id:teamId});
-     if(error)throw error;
-     if(data?.status==='ready'&&data.report?.teamId===teamId&&data.report?.reportVersion===1&&Array.isArray(data.report.results)&&data.report.results.length){
-       setReport(data.report);setState('ready');
-     }else{setReport(null);setState('unavailable');}
-   }catch{setReport(null);setState('error');}
-   finally{inFlight.current=false;}
+     const access=await getAccess(stageId,teamId);
+     if(isReady(access,teamId)){accept(access);return;}
+     if((access.status==='generate'||access.status==='ready')&&access.coinCost===0)await request(false);
+     else accept(access);
+   }catch{setState('error');setReport(null)}finally{inFlight.current=false;}
  }
- return <div className="space-y-3">
- {(!autoOpen||state==='error'||state==='unavailable')&&<button type="button" disabled={state==='loading'} onClick={open} className="w-full rounded-xl bg-yellow-400 text-yellow-950 px-4 py-3 text-sm font-semibold hover:bg-yellow-300 disabled:opacity-50">{t(state==='loading'?'loading':state==='ready'?'closeReport':oneDay?'raceReport':'stageReport')}</button>}
- <div role="status">{state==='loading'?t('loading'):state==='unavailable'?t('reportUnavailable'):state==='error'?t('reportError'):null}</div>
+ async function confirm(){
+   if(inFlight.current)return;
+   inFlight.current=true;setState('loading');
+   try{await request(true)}catch{setState('error')}finally{inFlight.current=false;}
+ }
+ useEffect(()=>{if(autoOpen&&!autoOpened.current){autoOpened.current=true;void open();}},[autoOpen]);
+ const paid=price===3&&['generate','unlock','confirmation_required'].includes(state);
+ const canRetry=['idle','error','pending','busy','payment_unavailable'].includes(state);
+ return <div className="w-full space-y-3">
+ {paid&&<div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-slate-900">
+ <p className="text-sm">{t('coinUnlockNotice')}</p>
+ <button type="button" onClick={confirm} className="mt-3 rounded-xl bg-yellow-400 px-5 py-3 font-semibold">{t(state==='generate'?'generateReport':'unlockReport')} · {t('threeCoins')}</button>
+ </div>}
+ {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(state==='pending'?'checkReport':state==='busy'?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
+ <div role="status">{state==='loading'?t('loading'):state==='pending'?t('reportQueued'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
  {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale}/>}
  </div>;
 }
