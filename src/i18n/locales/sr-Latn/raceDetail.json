@@ -414,6 +414,8 @@
     "invalidRaceId": "Neispravan ili nedostajući ID trke."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Laki izveštaji koriste zvanične rezultate etape, zabeleženu energiju i umor vozača i incidente. Taktika po fazama, detalji opreme i ishrane i procenjeni dani oporavka nisu uključeni.",
+    "lightweightWaiting": "Čeka se slobodan termin za izveštaj ili bezbedan kapacitet baze. Nije potrebno čekati završetak simulacije trke.",
     "threeCoins": "3 novčića",
     "coinUnlockNotice": "Tri novčića se naplaćuju tek kada je izveštaj spreman i potvrdiš pristup. Nema naplate za čekanje ili neuspeh.",
     "generateReport": "Generiši izveštaj",

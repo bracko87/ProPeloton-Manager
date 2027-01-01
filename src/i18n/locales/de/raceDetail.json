@@ -412,6 +412,8 @@
     "invalidRaceId": "Ungültige oder fehlende Renn-ID."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Kompakte Berichte verwenden offizielle Etappenergebnisse, erfasste Energie- und Ermüdungswerte der Fahrer sowie Vorfälle. Phasentaktiken, Ausrüstungs- und Ernährungsdetails sowie geschätzte Erholungstage sind nicht enthalten.",
+    "lightweightWaiting": "Warten auf einen freien Berichtsplatz oder ausreichende Datenbankkapazität. Die Rennberechnung muss nicht abgeschlossen sein.",
     "threeCoins": "3 Coins",
     "coinUnlockNotice": "3 Coins werden erst berechnet, wenn der Bericht fertig ist und du den Zugriff bestätigst. Keine Kosten für ausstehende oder fehlgeschlagene Berichte.",
     "generateReport": "Bericht erstellen",

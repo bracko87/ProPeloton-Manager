@@ -412,6 +412,8 @@
     "invalidRaceId": "Neispravan ili nedostajući ID utrke."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Sažeti izvještaji koriste službene rezultate etape, zabilježenu energiju i umor vozača te incidente. Taktika po fazama, pojedinosti o opremi i prehrani te procijenjeni dani oporavka nisu uključeni.",
+    "lightweightWaiting": "Čeka se slobodan termin za izvještaj ili siguran kapacitet baze podataka. Nije potrebno čekati završetak simulacije utrke.",
     "threeCoins": "3 novčića",
     "coinUnlockNotice": "Tri novčića naplaćuju se tek kada je izvještaj spreman i potvrdiš pristup. Nema naplate za čekanje ili neuspjeh.",
     "generateReport": "Generiraj izvještaj",

@@ -412,6 +412,8 @@
     "invalidRaceId": "Id di gara non valido o mancante."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "I rapporti leggeri usano i risultati ufficiali di tappa, l'energia e la fatica registrate dei corridori e gli incidenti. Non includono le tattiche per fase, i dettagli su equipaggiamento e alimentazione né i giorni di recupero stimati.",
+    "lightweightWaiting": "In attesa di uno slot libero o di capacità sicura del database. Non è necessario attendere la fine del calcolo della gara.",
     "threeCoins": "3 monete",
     "coinUnlockNotice": "Le 3 monete vengono addebitate solo quando il rapporto è pronto e confermi l'accesso. Nessun costo per richieste in attesa o fallite.",
     "generateReport": "Genera rapporto",

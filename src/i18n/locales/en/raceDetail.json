@@ -412,6 +412,8 @@
     "invalidRaceId": "Invalid or missing race id."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Lightweight reports use official stage results, recorded rider energy and fatigue, and incidents. Phase-by-phase tactics, equipment and nutrition details, and estimated recovery days are not included.",
+    "lightweightWaiting": "Waiting for a free report slot or safe database capacity. Race calculations do not need to finish.",
     "threeCoins": "3 coins",
     "coinUnlockNotice": "A 3-coin unlock is charged only when the generated report is ready and you confirm access. No charge for pending or failed generation.",
     "generateReport": "Generate report",

@@ -4,6 +4,7 @@ import StagePerformanceReport from './StagePerformanceReport';
 import {WAITING_REPORT_STATES,reportRetryDelay,scheduleVisibleReportRetry} from '../stage-performance-report/visibleQueueRetry.mjs';
 type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string;renderRiderCountry?:(riderId:string)=>React.ReactNode};
 declare const __PPM_STAGE_REPORT_LOCAL_CLICK__:boolean;
+declare const __PPM_STAGE_REPORT_LIGHTWEIGHT__:boolean;
 type Report=Record<string,unknown>;
 type Access={status:string;coinCost?:number;report?:Report};
 const isReady=(a:any,teamId:string):a is {status:'ready';report:Report}=>a?.status==='ready'&&a.report?.teamId===teamId&&a.report?.reportVersion===1&&Array.isArray(a.report.results)&&a.report.results.length>0;
@@ -127,11 +128,13 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    return scheduleVisibleReportRetry({visibility:document,delay,retry:()=>{void resumeQueued();}});
  },[autoWaiting,state,stageId,teamId]);
 
+ const localLightweight=__PPM_STAGE_REPORT_LIGHTWEIGHT__&&['localhost','127.0.0.1'].includes(window.location.hostname);
  const paid=price===3&&['generate','unlock','confirmation_required'].includes(state);
  const canRetry=!autoWaiting&&!paid&&['idle','error','generate','pending','busy','deferred','retry','worker_error','payment_unavailable'].includes(state);
  return <div className="w-full space-y-3">
  {paid&&<div className="rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-slate-900">
  <p className="text-sm">{t('coinUnlockNotice')}</p>
+ {localLightweight&&<p className="mt-2 text-sm">{t('lightweightEvidenceNotice')}</p>}
  <button type="button" onClick={confirm} className="mt-3 rounded-xl bg-yellow-400 px-5 py-3 font-semibold">{t(state==='generate'?'generateReport':'unlockReport')} · {t('threeCoins')}</button>
  </div>}
  {canRetry&&<button type="button" onClick={open} className="rounded-xl bg-yellow-400 px-5 py-3 font-semibold text-yellow-950">{t(['pending','busy','deferred','retry','worker_error'].includes(state)?'checkReport':oneDay?'raceReport':'stageReport')}</button>}
@@ -140,7 +143,7 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
  <div><p className="text-sm font-semibold">{t(state==='loading'?'loading':'reportQueuedTitle')}</p>
  {autoWaiting&&<p className="mt-1 text-xs text-slate-600">{t('reportAutoRetry')}</p>}</div>
  </div>}
- <div role="status">{state==='loading'?null:state==='pending'?t('reportQueued'):state==='deferred'?t('reportDeferred'):state==='busy'?t('reportBusy'):state==='retry'?t('reportRetry'):state==='worker_error'?t('reportWorkerError'):state==='failed'?t('reportFailed'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
+ <div role="status">{state==='loading'?null:state==='pending'?t('reportQueued'):state==='deferred'?t(localLightweight?'lightweightWaiting':'reportDeferred'):state==='busy'?t('reportBusy'):state==='retry'?t('reportRetry'):state==='worker_error'?t('reportWorkerError'):state==='failed'?t('reportFailed'):state==='unavailable'?t('reportUnavailable'):state==='payment_unavailable'?t('paymentUnavailable'):state==='error'?t('reportError'):null}</div>
  {state==='ready'&&report&&<StagePerformanceReport report={report} oneDay={oneDay} t={t} locale={locale} renderRiderCountry={renderRiderCountry}/>}
  </div>;
 }

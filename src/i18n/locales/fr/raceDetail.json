@@ -412,6 +412,8 @@
     "invalidRaceId": "id de course invalide ou manquant."
   },
   "stagePerformanceReport": {
+    "lightweightEvidenceNotice": "Les rapports allégés utilisent les résultats officiels de l'étape, l'énergie et la fatigue enregistrées des coureurs et les incidents. Les tactiques par phase, les détails d'équipement et de nutrition et les jours de récupération estimés ne sont pas inclus.",
+    "lightweightWaiting": "En attente d'un créneau libre ou d'une capacité suffisante de la base de données. Le calcul de la course n'a pas besoin d'être terminé.",
     "threeCoins": "3 pièces",
     "coinUnlockNotice": "Les 3 pièces ne sont prélevées que lorsque le rapport est prêt et que vous confirmez l'accès. Aucun coût en cas d'attente ou d'échec.",
     "generateReport": "Générer le rapport",
