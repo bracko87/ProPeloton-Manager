@@ -2,6 +2,7 @@ import React,{useState,useEffect,useRef} from 'react';
 import {supabase} from '../lib/supabase';
 import StagePerformanceReport from './StagePerformanceReport';
 type Props={stageId:string;teamId:string;oneDay:boolean;t:(key:string)=>string;locale:string;autoOpen?:boolean;raceId?:string;renderRiderCountry?:(riderId:string)=>React.ReactNode};
+declare const __PPM_STAGE_REPORT_LOCAL_CLICK__:boolean;
 type Report=Record<string,unknown>;
 type Access={status:string;coinCost?:number;report?:Report};
 const isReady=(a:any,teamId:string):a is {status:'ready';report:Report}=>a?.status==='ready'&&a.report?.teamId===teamId&&a.report?.reportVersion===1&&Array.isArray(a.report.results)&&a.report.results.length>0;
@@ -15,6 +16,18 @@ async function getAccess(stageId:string,teamId:string):Promise<Access>{
  const legacy=await supabase.rpc('read_my_stage_report_v1',args(stageId,teamId));
  if(legacy.error)throw legacy.error;
  return isReady(legacy.data,teamId)?legacy.data:{status:'unavailable'};
+}
+async function invokeClickWorker(stageId:string,teamId:string){
+ if(__PPM_STAGE_REPORT_LOCAL_CLICK__&&['localhost','127.0.0.1'].includes(window.location.hostname)){
+   const {data,error}=await supabase.auth.getSession();
+   const token=data.session?.access_token;
+   if(error||!token)return {error:error??new Error('missing_session'),data:null};
+   try{
+     const response=await fetch('http://127.0.0.1:8765/stage-report-click',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({stageId,teamId})});
+     return {error:response.ok?null:new Error('local_worker_unavailable'),data:await response.json()};
+   }catch(error){return {error,data:null};}
+ }
+ return supabase.functions.invoke('stage-performance-report-click',{body:{stageId,teamId}});
 }
 export function StagePerformanceReportEntry({stageId,teamId,oneDay,t,onOpen}:Omit<Props,'locale'|'autoOpen'|'raceId'|'renderRiderCountry'>&{onOpen:()=>void}){
  const [access,setAccess]=useState<Access|null>(null);
@@ -44,7 +57,7 @@ export default function StagePerformanceReportButton({stageId,teamId,oneDay,t,lo
    if(error)throw error;
    if(data?.status!=='pending'){accept(data??{status:'unavailable'});return;}
    // One explicitly requested, owner-scoped job per click. No polling or scheduler.
-   const work=await supabase.functions.invoke('stage-performance-report-click',{body:{stageId,teamId}});
+   const work=await invokeClickWorker(stageId,teamId);
    if(work.error||!['completed','idle'].includes(work.data?.status)){accept(data);return;}
    // Recheck authoritative price and expiration. No charge until the report is stored.
    const result=await supabase.rpc('request_my_stage_report_v2',params);
