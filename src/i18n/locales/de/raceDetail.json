@@ -412,6 +412,13 @@
     "invalidRaceId": "Ungültige oder fehlende Renn-ID."
   },
   "stagePerformanceReport": {
+    "threeCoins": "3 Coins",
+    "coinUnlockNotice": "3 Coins werden erst berechnet, wenn der Bericht fertig ist und du den Zugriff bestätigst. Keine Kosten für ausstehende oder fehlgeschlagene Berichte.",
+    "generateReport": "Bericht erstellen",
+    "unlockReport": "Bericht freischalten",
+    "checkReport": "Bericht prüfen",
+    "reportQueued": "Bericht angefordert. Die Erstellung wartet auf freie Hintergrundkapazität.",
+    "paymentUnavailable": "Die Zahlung konnte nicht abgeschlossen werden. Der Bericht wurde nicht freigeschaltet.",
     "finishers": "Im Ziel",
     "finished": "Im Ziel",
     "follow_team_plan": "Teamplan befolgen",
